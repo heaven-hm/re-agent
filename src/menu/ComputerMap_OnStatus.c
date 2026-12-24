@@ -17,7 +17,7 @@
 
 void ComputerMap_OnStatus(ComputerMap * computerMap, int intValue)
 {
-  rt_native_method_enter(0x00469660u, "ComputerMap_OnStatus", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerMap)), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x00469660u, "ComputerMap_OnStatus", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerMap))))), (uint64_t)(uint32_t)(intValue));
   int32_t map = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerMap)))));
   int32_t state = (int32_t)(intValue);
   if (state == 0) {

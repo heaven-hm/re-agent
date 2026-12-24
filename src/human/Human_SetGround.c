@@ -17,7 +17,7 @@
 
 void Human_SetGround(Human * human2, Task * task2)
 {
-  rt_native_method_enter(0x00463640u, "Human_SetGround", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
+  rt_native_method_enter(0x00463640u, "Human_SetGround", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2))))));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   uint32_t uintValue1;

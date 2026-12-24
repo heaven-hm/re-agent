@@ -17,7 +17,7 @@
 
 void Reader_Free(Reader * reader)
 {
-  rt_native_method_enter(0x004BEFC0u, "Reader_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(reader)));
+  rt_native_method_enter(0x004BEFC0u, "Reader_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((reader))))));
   int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((reader)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((result + 4)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((result + 4)))) = 0;

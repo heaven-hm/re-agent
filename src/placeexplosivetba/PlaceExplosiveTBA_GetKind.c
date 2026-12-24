@@ -17,7 +17,7 @@
 
 void PlaceExplosiveTBA_GetKind(void * dataPtr, int * intPtr)
 {
-  rt_native_method_enter(0x00438BF0u, "PlaceExplosiveTBA_GetKind", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  rt_native_method_enter(0x00438BF0u, "PlaceExplosiveTBA_GetKind", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *out = 0xd;

@@ -17,7 +17,7 @@
 
 void SplinePathNode_GetInfo(SplinePathNode * splinePathNode, ObjInfo * objInfo)
 {
-  rt_native_method_enter(0x005199D0u, "SplinePathNode_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePathNode)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(objInfo)));
+  rt_native_method_enter(0x005199D0u, "SplinePathNode_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathNode))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((objInfo))))));
   int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathNode)))));
   uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(objInfo));
   char * charPtr1;

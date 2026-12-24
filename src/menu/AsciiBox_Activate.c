@@ -17,7 +17,7 @@
 
 void AsciiBox_Activate(AsciiBox * asciiBox)
 {
-  rt_native_method_enter(0x0041D010u, "AsciiBox_Activate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(asciiBox)));
+  rt_native_method_enter(0x0041D010u, "AsciiBox_Activate", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((asciiBox))))));
   int32_t angleBeta = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((asciiBox)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) == 0) {
     *((uint32_t *)igi_ptr((uintptr_t)((angleBeta + 0xf0)))) = 1;

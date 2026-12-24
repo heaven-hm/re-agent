@@ -17,7 +17,7 @@
 
 void RainEffect_Create(RainEffect * rainEffect)
 {
-  rt_native_method_enter(0x00436950u, "RainEffect_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rainEffect)));
+  rt_native_method_enter(0x00436950u, "RainEffect_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rainEffect))))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rainEffect)))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((task + 0x24)))) = 1;

@@ -17,7 +17,7 @@
 
 void PatrolPathCommand_Changed(PatrolCommand * patrolCommand)
 {
-  rt_native_method_enter(0x00453490u, "PatrolPathCommand_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(patrolCommand)));
+  rt_native_method_enter(0x00453490u, "PatrolPathCommand_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrolCommand))))));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrolCommand)))));
   if ((*((int32_t *)igi_ptr((uintptr_t)((count + 0x20)))) < -1) || (8 < *((int32_t *)igi_ptr((uintptr_t)((count + 0x20)))))) {
     *((uint32_t *)igi_ptr((uintptr_t)((count + 0x20)))) = 0xffffffff;

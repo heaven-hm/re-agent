@@ -17,7 +17,7 @@
 
 void ListBox_Clear(ListBox * listBox2)
 {
-  rt_native_method_enter(0x0041E990u, "ListBox_Clear", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(listBox2)));
+  rt_native_method_enter(0x0041E990u, "ListBox_Clear", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((listBox2))))));
   int32_t listBox = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((listBox2)))));
   uint32_t * uintPtr1;
   int32_t intValue2;

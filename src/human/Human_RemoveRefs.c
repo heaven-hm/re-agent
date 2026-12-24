@@ -17,7 +17,7 @@
 
 void Human_RemoveRefs(Human * human2)
 {
-  rt_native_method_enter(0x0045EFD0u, "Human_RemoveRefs", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
+  rt_native_method_enter(0x0045EFD0u, "Human_RemoveRefs", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2))))));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x768)))) != 0) {
     TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((human + 0x768)))))))));

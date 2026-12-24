@@ -17,7 +17,7 @@
 
 void Body_AllocForces(Body * body, int intValue)
 {
-  rt_native_method_enter(0x004EC5B0u, "Body_AllocForces", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(body)), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004EC5B0u, "Body_AllocForces", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((body))))), (uint64_t)(uint32_t)(intValue));
   int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((body)))));
   int32_t count = (int32_t)(intValue);
   uint32_t alloc;

@@ -17,7 +17,7 @@
 
 void Text_Delete(Text * text)
 {
-  rt_native_method_enter(0x004B6E30u, "Text_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  rt_native_method_enter(0x004B6E30u, "Text_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
   int32_t * task = (int32_t *)igi_ptr((uintptr_t)(text));
   uint32_t uintValue1;
 

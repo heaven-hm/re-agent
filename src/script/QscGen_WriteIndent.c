@@ -17,7 +17,7 @@
 
 void QscGen_WriteIndent(void * dataPtr)
 {
-  rt_native_method_enter(0x004BC770u, "QscGen_WriteIndent", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x004BC770u, "QscGen_WriteIndent", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   File_Write(((void *)igi_ptr((uintptr_t)(filePtr))),&globalData_00a442d0,0x14);
   return;

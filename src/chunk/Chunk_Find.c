@@ -18,7 +18,7 @@
 
 Chunk * Chunk_Find(Chunk * block, unsigned int chunk_id)
 {
-  rt_native_method_enter(0x004B7590u, "Chunk_Find", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(block)), (uint64_t)(uint32_t)(chunk_id));
+  rt_native_method_enter(0x004B7590u, "Chunk_Find", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((block))))), (uint64_t)(uint32_t)(chunk_id));
   for (Chunk *current = block; current != 0; current = Chunk_Next(((void *)igi_ptr((uintptr_t)(current))))) {
     GuestChunk *chunk = (GuestChunk *)igi_ptr((uintptr_t)(current));
     if (chunk->id == chunk_id) {

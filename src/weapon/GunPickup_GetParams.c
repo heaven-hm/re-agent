@@ -17,7 +17,7 @@
 
 void GunPickup_GetParams(void * dataPtr, void ** dataPtr2)
 {
-  rt_native_method_enter(0x0046D040u, "GunPickup_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)));
+  rt_native_method_enter(0x0046D040u, "GunPickup_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2))))));
   (void)dataPtr;
   uint32_t *paramsOut = (uint32_t *)igi_ptr((uintptr_t)(dataPtr2));
   *paramsOut = globalData_005be2f8;

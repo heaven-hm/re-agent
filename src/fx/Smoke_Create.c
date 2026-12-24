@@ -17,7 +17,7 @@
 
 void Smoke_Create(Smoke * smoke)
 {
-  rt_native_method_enter(0x00437B90u, "Smoke_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(smoke)));
+  rt_native_method_enter(0x00437B90u, "Smoke_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((smoke))))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((smoke)))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x40)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x48)))) = 0;

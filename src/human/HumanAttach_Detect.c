@@ -17,7 +17,7 @@
 
 void HumanAttach_Detect(HumanAttach * humanAttach, DetectQuery * detectQuery)
 {
-  rt_native_method_enter(0x00465B80u, "HumanAttach_Detect", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAttach)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(detectQuery)));
+  rt_native_method_enter(0x00465B80u, "HumanAttach_Detect", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAttach))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((detectQuery))))));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAttach)))));
   uint8_t * quat = (uint8_t *)igi_ptr((uintptr_t)(detectQuery));
   if ((((*((int32_t *)igi_ptr((uintptr_t)((quat + 8)))) == human) || (*((int32_t *)igi_ptr((uintptr_t)((quat + 8)))) == *((int32_t *)igi_ptr((uintptr_t)((human + 0x14))))))

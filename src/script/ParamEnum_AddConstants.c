@@ -17,7 +17,7 @@
 
 void ParamEnum_AddConstants(ParamEnum * paramEnum, const char * text)
 {
-  rt_native_method_enter(0x004F1DB0u, "ParamEnum_AddConstants", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramEnum)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  rt_native_method_enter(0x004F1DB0u, "ParamEnum_AddConstants", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramEnum))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
   uint32_t entry = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramEnum)))));
   uint32_t pattern = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   uint32_t * alloc;

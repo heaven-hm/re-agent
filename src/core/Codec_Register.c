@@ -17,7 +17,7 @@
 
 void Codec_Register(int intValue, Codec * codec2)
 {
-  rt_native_method_enter(0x00530950u, "Codec_Register", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(codec2)));
+  rt_native_method_enter(0x00530950u, "Codec_Register", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((codec2))))));
   int32_t index = (int32_t)(intValue);
   uint32_t codec = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((codec2)))));
   *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a845d8 + index * 4)))) = codec;

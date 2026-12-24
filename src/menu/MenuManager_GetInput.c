@@ -18,7 +18,7 @@
 
 MenuInput * MenuManager_GetInput(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x00418FB0u, "MenuManager_GetInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  rt_native_method_enter(0x00418FB0u, "MenuManager_GetInput", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))));
   GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(menuManager));
   return (MenuInput *)&self->input;
 

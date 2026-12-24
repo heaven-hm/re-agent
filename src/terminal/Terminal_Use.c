@@ -18,7 +18,7 @@
 
 void Terminal_Use(Terminal * terminal)
 {
-  rt_native_method_enter(0x00443D80u, "Terminal_Use", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terminal)));
+  rt_native_method_enter(0x00443D80u, "Terminal_Use", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((terminal))))));
   GuestTerminal *self = (GuestTerminal *)igi_ptr((uintptr_t)(terminal));
   self->in_use = 1;
   self->use_tick = *((int32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x68))));

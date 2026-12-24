@@ -17,7 +17,7 @@
 
 void AppContext_SetCmdLine(const char * text)
 {
-  rt_native_method_enter(0x0048F0C0u, "AppContext_SetCmdLine", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  rt_native_method_enter(0x0048F0C0u, "AppContext_SetCmdLine", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
   uint32_t cmdLine = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   globalData_005c8bc8 = cmdLine;
   return;

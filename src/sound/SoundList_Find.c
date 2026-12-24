@@ -17,7 +17,7 @@
 
 Sound * SoundList_Find(SoundList * soundList, int bucket_index, int search_key)
 {
-  rt_native_method_enter(0x00496470u, "SoundList_Find", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundList)), (uint64_t)(uint32_t)(bucket_index), (uint64_t)(uint32_t)(search_key));
+  rt_native_method_enter(0x00496470u, "SoundList_Find", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundList))))), (uint64_t)(uint32_t)(bucket_index), (uint64_t)(uint32_t)(search_key));
   int32_t list_base = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundList)))));
   uint32_t * node;
   uint32_t * node_next;

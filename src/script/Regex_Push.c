@@ -17,7 +17,7 @@
 
 void Regex_Push(RegexFrame * regexFrame, int * intPtr, int intValue, int pos, int intValue4, int intValue5)
 {
-  rt_native_method_enter(0x004B0690u, "Regex_Push", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(regexFrame)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(pos), (uint64_t)(uint32_t)(intValue4), (uint64_t)(uint32_t)(intValue5));
+  rt_native_method_enter(0x004B0690u, "Regex_Push", 6u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((regexFrame))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(pos), (uint64_t)(uint32_t)(intValue4), (uint64_t)(uint32_t)(intValue5));
   int32_t stack = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((regexFrame)))));
   int32_t * top = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   int32_t state = (int32_t)(intValue);

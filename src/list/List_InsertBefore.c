@@ -17,7 +17,7 @@
 
 void List_InsertBefore(Node * before_node, Node * node)
 {
-  rt_native_method_enter(0x004AF990u, "List_InsertBefore", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(before_node)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(node)));
+  rt_native_method_enter(0x004AF990u, "List_InsertBefore", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((before_node))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((node))))));
   int32_t before_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((before_node)))));
   int32_t node_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((node)))));
   uint32_t previous = *((uint32_t *)igi_ptr((uintptr_t)((before_address + 4))));

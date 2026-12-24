@@ -18,7 +18,7 @@
 
 int Human_GetState(Human * human)
 {
-  rt_native_method_enter(0x00463110u, "Human_GetState", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)));
+  rt_native_method_enter(0x00463110u, "Human_GetState", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human))))));
   const GuestHuman *self = (const GuestHuman *)igi_ptr((uintptr_t)(human));
 
   return self->state;

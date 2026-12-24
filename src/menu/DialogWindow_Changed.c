@@ -17,7 +17,7 @@
 
 void DialogWindow_Changed(DialogWindow * dialogWindow, void * dataPtr)
 {
-  rt_native_method_enter(0x00419C50u, "DialogWindow_Changed", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dialogWindow)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x00419C50u, "DialogWindow_Changed", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dialogWindow))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   uint32_t window = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dialogWindow)))));
   uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t changedEvent = (uint32_t)Param_GetChangedEvent();

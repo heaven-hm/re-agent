@@ -18,7 +18,7 @@
 
 void MenuManager_MarkBusy(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x004190D0u, "MenuManager_MarkBusy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  rt_native_method_enter(0x004190D0u, "MenuManager_MarkBusy", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))));
   GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(menuManager));
   self->busy = 1;
   return;

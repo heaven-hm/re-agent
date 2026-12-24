@@ -17,7 +17,7 @@
 
 void InputBox_DeleteChar(InputBox * inputBox, int pos)
 {
-  rt_native_method_enter(0x0041D660u, "InputBox_DeleteChar", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(inputBox)), (uint64_t)(uint32_t)(pos));
+  rt_native_method_enter(0x0041D660u, "InputBox_DeleteChar", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((inputBox))))), (uint64_t)(uint32_t)(pos));
   int32_t indexB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((inputBox)))));
   int32_t position = (int32_t)(pos);
   char * charPtr1;

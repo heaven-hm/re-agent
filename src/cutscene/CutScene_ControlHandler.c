@@ -17,7 +17,7 @@
 
 void CutScene_ControlHandler(CutScene * cutScene, int * intPtr)
 {
-  rt_native_method_enter(0x004F6500u, "CutScene_ControlHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cutScene)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  rt_native_method_enter(0x004F6500u, "CutScene_ControlHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cutScene))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cutScene)))));
   uint32_t * tick = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *((uint32_t *)igi_ptr((uintptr_t)((count + 100)))) = *tick;

@@ -17,7 +17,7 @@
 
 void GlobalLightKeyframe_Create(GlobalLightKeyframe * globalLightKeyframe)
 {
-  rt_native_method_enter(0x00528260u, "GlobalLightKeyframe_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(globalLightKeyframe)));
+  rt_native_method_enter(0x00528260u, "GlobalLightKeyframe_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((globalLightKeyframe))))));
   int32_t itemIndex = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((globalLightKeyframe)))));
   uint32_t * uintPtr1;
   int32_t intValue2;

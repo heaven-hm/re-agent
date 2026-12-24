@@ -17,7 +17,7 @@
 
 void Pool_Free(Pool * pool2)
 {
-  rt_native_method_enter(0x004B0B70u, "Pool_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(pool2)));
+  rt_native_method_enter(0x004B0B70u, "Pool_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pool2))))));
   uint32_t * pool = (uint32_t *)igi_ptr((uintptr_t)(pool2));
   Mem_Free(((void *)igi_ptr((uintptr_t)((*pool)))));
   *pool = 0;

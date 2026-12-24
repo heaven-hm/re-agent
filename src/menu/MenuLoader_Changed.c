@@ -17,7 +17,7 @@
 
 void MenuLoader_Changed(MenuLoader * menuLoader)
 {
-  rt_native_method_enter(0x00419210u, "MenuLoader_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuLoader)));
+  rt_native_method_enter(0x00419210u, "MenuLoader_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuLoader))))));
   int32_t model = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuLoader)))));
   uint32_t uintValue1;
   int32_t get;

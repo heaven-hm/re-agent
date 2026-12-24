@@ -17,7 +17,7 @@
 
 void AppContext_SetName(const char * text)
 {
-  rt_native_method_enter(0x0048F100u, "AppContext_SetName", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  rt_native_method_enter(0x0048F100u, "AppContext_SetName", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
   LPCSTR name = (LPCSTR)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   globalData_005c8bd4 = name;
   if (globalData_005c8bc4 != (HWND)0x0) {

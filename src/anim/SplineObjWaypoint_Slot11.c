@@ -17,7 +17,7 @@
 
 void SplineObjWaypoint_Slot11(SplineObjWaypoint * splineObjWaypoint, void * dataPtr)
 {
-  rt_native_method_enter(0x00503180u, "SplineObjWaypoint_Slot11", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splineObjWaypoint)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x00503180u, "SplineObjWaypoint_Slot11", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splineObjWaypoint))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   uint32_t waypoint = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splineObjWaypoint)))));
   uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
 

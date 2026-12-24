@@ -17,7 +17,7 @@
 
 void HumanPlayer_GetParamTableHandler(HumanPlayer * humanPlayer, void ** dataPtr)
 {
-  rt_native_method_enter(0x004108B0u, "HumanPlayer_GetParamTableHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x004108B0u, "HumanPlayer_GetParamTableHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_0056e09c;

@@ -17,7 +17,7 @@
 
 void RenderQueue_Init(RenderNode * renderNode, int intValue)
 {
-  rt_native_method_enter(0x00497880u, "RenderQueue_Init", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(renderNode)), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x00497880u, "RenderQueue_Init", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((renderNode))))), (uint64_t)(uint32_t)(intValue));
   uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(renderNode));
   int32_t num = (int32_t)(intValue);
   if (num != 0) {

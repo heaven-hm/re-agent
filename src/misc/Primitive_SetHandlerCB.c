@@ -17,7 +17,7 @@
 
 void Primitive_SetHandlerCB(const int * intPtr, const PrimHandler * primHandler)
 {
-  rt_native_method_enter(0x00497920u, "Primitive_SetHandlerCB", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(primHandler)));
+  rt_native_method_enter(0x00497920u, "Primitive_SetHandlerCB", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((primHandler))))));
   uint32_t * mode = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   uint32_t * handle = (uint32_t *)igi_ptr((uintptr_t)(primHandler));
   RenderMode_SetMethod(*mode,*handle,handle[1]);

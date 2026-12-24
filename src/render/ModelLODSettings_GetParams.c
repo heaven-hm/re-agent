@@ -17,7 +17,7 @@
 
 void ModelLODSettings_GetParams(ModelLODSettings * modelLODSettings, void ** dataPtr)
 {
-  rt_native_method_enter(0x004EDBF0u, "ModelLODSettings_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(modelLODSettings)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x004EDBF0u, "ModelLODSettings_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((modelLODSettings))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((modelLODSettings)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_00a5efcc;

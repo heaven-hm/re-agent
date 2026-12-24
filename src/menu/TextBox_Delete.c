@@ -17,7 +17,7 @@
 
 void TextBox_Delete(TextBox * textBox2)
 {
-  rt_native_method_enter(0x0041AD20u, "TextBox_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textBox2)));
+  rt_native_method_enter(0x0041AD20u, "TextBox_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textBox2))))));
   int32_t textBox = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textBox2)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((textBox + 0x94)))) != 0) {
     Text_Free(((Text *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((textBox + 0x94)))))))));

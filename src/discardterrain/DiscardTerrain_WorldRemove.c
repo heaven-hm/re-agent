@@ -17,7 +17,7 @@
 
 void DiscardTerrain_WorldRemove(DiscardTerrain * discardTerrain, Terrain ** terrainPtr)
 {
-  rt_native_method_enter(0x0052C580u, "DiscardTerrain_WorldRemove", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(discardTerrain)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrainPtr)));
+  rt_native_method_enter(0x0052C580u, "DiscardTerrain_WorldRemove", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((discardTerrain))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((terrainPtr))))));
   uint32_t deltaTime = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((discardTerrain)))));
   uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(terrainPtr));
   DynCube_Remove(*arg,deltaTime);

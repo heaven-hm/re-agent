@@ -31,7 +31,7 @@ _Static_assert(offsetof(GuestNodeCriterion, name) == 0x4, "GuestNodeCriterion.na
 
 int NodeCriteria_Register(const char * text)
 {
-  rt_native_method_enter(0x005186C0u, "NodeCriteria_Register", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  rt_native_method_enter(0x005186C0u, "NodeCriteria_Register", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   GuestNodeCriterion *criteria =
       (GuestNodeCriterion *)igi_ptr((uintptr_t)US_NODE_CRITERIA_BASE);

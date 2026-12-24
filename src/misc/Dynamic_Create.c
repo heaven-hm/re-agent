@@ -17,7 +17,7 @@
 
 void Dynamic_Create(Task * task2)
 {
-  rt_native_method_enter(0x004F06E0u, "Dynamic_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
+  rt_native_method_enter(0x004F06E0u, "Dynamic_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2))))));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   globalData_00a758ac = task;
   return;

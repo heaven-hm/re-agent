@@ -17,7 +17,7 @@
 
 void MenuManager_FocusItem(MenuManager * menuManager, MenuWindow * menuWindow)
 {
-  rt_native_method_enter(0x00418FE0u, "MenuManager_FocusItem", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuWindow)));
+  rt_native_method_enter(0x00418FE0u, "MenuManager_FocusItem", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuWindow))))));
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
   int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuWindow)))));
   int32_t intValue1;

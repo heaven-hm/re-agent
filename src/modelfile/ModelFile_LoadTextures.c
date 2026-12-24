@@ -20,7 +20,7 @@
 
 void ModelFile_LoadTextures(ModelFile * modelFile)
 {
-  rt_native_method_enter(0x004CF790u, "ModelFile_LoadTextures", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(modelFile)));
+  rt_native_method_enter(0x004CF790u, "ModelFile_LoadTextures", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((modelFile))))));
   uint8_t *file = (uint8_t *)igi_ptr((uintptr_t)modelFile);
   uint32_t chunk = (uint32_t)Mtp_FindChunk((const void *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((file + 8)))))),
                                           US_MODELFILE_TEXTURE_CHUNK, (unsigned int *)0);

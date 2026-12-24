@@ -17,7 +17,7 @@
 
 void Water_GetParamTable(Water * water, ParamTable ** paramTablePtr)
 {
-  rt_native_method_enter(0x00519210u, "Water_GetParamTable", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(water)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramTablePtr)));
+  rt_native_method_enter(0x00519210u, "Water_GetParamTable", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((water))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramTablePtr))))));
   uint32_t weight = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((water)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(paramTablePtr));
   *out = globalData_00a80304;

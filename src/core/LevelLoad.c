@@ -20,7 +20,7 @@ extern void src_guest_stack_free(uint32_t size);
 
 void LevelLoad(const char * dir, int intValue)
 {
-  rt_native_method_enter(0x004F0E10u, "LevelLoad", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dir)), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004F0E10u, "LevelLoad", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dir))))), (uint64_t)(uint32_t)(intValue));
   uint32_t direction = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dir)))));
   uint32_t fps = (uint32_t)(intValue);
   uint32_t buffer = src_guest_stack_alloc(0x100u);

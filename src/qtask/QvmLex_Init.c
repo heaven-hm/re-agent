@@ -17,7 +17,7 @@
 
 void QvmLex_Init(QvmLexer * qvmLexer, List * list, QvmReader * qvmReader)
 {
-  rt_native_method_enter(0x004C0720u, "QvmLex_Init", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvmLexer)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(list)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvmReader)));
+  rt_native_method_enter(0x004C0720u, "QvmLex_Init", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvmLexer))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((list))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvmReader))))));
   uint32_t * lex = (uint32_t *)igi_ptr((uintptr_t)(qvmLexer));
   uint32_t rules = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((list)))));
   uint32_t reader = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvmReader)))));

@@ -17,7 +17,7 @@
 
 void * StatusMessageScreen_GetFont(StatusMessageScreen * statusMessageScreen, int intValue)
 {
-  rt_native_method_enter(0x00485FB0u, "StatusMessageScreen_GetFont", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(statusMessageScreen)), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x00485FB0u, "StatusMessageScreen_GetFont", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statusMessageScreen))))), (uint64_t)(uint32_t)(intValue));
   uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statusMessageScreen)))));
   uint32_t index = (uint32_t)(intValue);
   int32_t message;

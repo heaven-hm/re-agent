@@ -17,7 +17,7 @@
 
 void Plane_Create(Plane * plane)
 {
-  rt_native_method_enter(0x004333F0u, "Plane_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(plane)));
+  rt_native_method_enter(0x004333F0u, "Plane_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((plane))))));
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((plane)))));
   Plane_Reset(((Plane *)igi_ptr((uintptr_t)((param)))));
   VarString_Init(((VarString *)igi_ptr((uintptr_t)((param + 0x838)))));

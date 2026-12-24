@@ -17,7 +17,7 @@
 
 void Grid_Free(Grid * grid)
 {
-  rt_native_method_enter(0x004B76D0u, "Grid_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(grid)));
+  rt_native_method_enter(0x004B76D0u, "Grid_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid))))));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((group + 0xc)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0xc)))) = 0;

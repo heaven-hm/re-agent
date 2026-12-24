@@ -17,7 +17,7 @@
 
 int LocalDevice_Size(int intValue, LocalFile * localFile)
 {
-  rt_native_method_enter(0x0050A510u, "LocalDevice_Size", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(localFile)));
+  rt_native_method_enter(0x0050A510u, "LocalDevice_Size", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((localFile))))));
   uint32_t dev = (uint32_t)(intValue);
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((localFile)))));
   uint32_t uintValue1;

@@ -20,7 +20,7 @@ extern void src_guest_stack_free(uint32_t size);
 
 uint32_t GameMaterial_SetActive(uint32_t * out, uint32_t data, uint32_t args)
 {
-  rt_native_method_enter(0x00407DE0u, "GameMaterial_SetActive", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)), (uint64_t)(uint32_t)(data), (uint64_t)(uint32_t)(args));
+  rt_native_method_enter(0x00407DE0u, "GameMaterial_SetActive", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((out))))), (uint64_t)(uint32_t)(data), (uint64_t)(uint32_t)(args));
   int32_t word_index;
   uint32_t frame = src_guest_stack_alloc(24u);
   uint32_t * value_words = (uint32_t *)igi_ptr((uintptr_t)(frame + 0u));

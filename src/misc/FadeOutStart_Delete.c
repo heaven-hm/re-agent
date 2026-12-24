@@ -17,7 +17,7 @@
 
 void FadeOutStart_Delete(FadeOut * fadeOut)
 {
-  rt_native_method_enter(0x004E93A0u, "FadeOutStart_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fadeOut)));
+  rt_native_method_enter(0x004E93A0u, "FadeOutStart_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fadeOut))))));
   uint32_t filePtr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((fadeOut)))));
   FadeOut_FreeScene(((FadeOut *)igi_ptr((uintptr_t)((filePtr)))));
   return;

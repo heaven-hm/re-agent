@@ -17,7 +17,7 @@
 
 void Param32_Paste(uint32_t * uintPtr, uint32_t ** src)
 {
-  rt_native_method_enter(0x004EFAA0u, "Param32_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(uintPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
+  rt_native_method_enter(0x004EFAA0u, "Param32_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((uintPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((src))))));
   uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(uintPtr));
   uint32_t * source = (uint32_t *)igi_ptr((uintptr_t)(src));
   *vector = *((uint32_t *)igi_ptr((uintptr_t)(*source)));

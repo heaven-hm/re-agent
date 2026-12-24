@@ -17,7 +17,7 @@
 
 void SplinePathNode_Delete(SplinePathNode * splinePathNode)
 {
-  rt_native_method_enter(0x00519B80u, "SplinePathNode_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePathNode)));
+  rt_native_method_enter(0x00519B80u, "SplinePathNode_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathNode))))));
   int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePathNode)))));
   SplinePath_RemoveNode(((SplinePath *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((num + 0x14)))))))), ((SplinePathNode *)igi_ptr((uintptr_t)((num)))));
   return;

@@ -54,7 +54,7 @@ static CHAR directx_msg[1024];
 
 uint32_t AppMain_WinMain(HINSTANCE instance, uint32_t previous_instance, uint32_t command_line, int32_t show_command)
 {
-  rt_native_method_enter(0x0048F530u, "AppMain_WinMain", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(instance)), (uint64_t)(uint32_t)(previous_instance), (uint64_t)(uint32_t)(command_line), (uint64_t)(uint32_t)(show_command));
+  rt_native_method_enter(0x0048F530u, "AppMain_WinMain", 4u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((instance))))), (uint64_t)(uint32_t)(previous_instance), (uint64_t)(uint32_t)(command_line), (uint64_t)(uint32_t)(show_command));
   DWORD DVar1;
   int32_t intValue2;
   int32_t fullscreen;

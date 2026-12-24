@@ -18,7 +18,7 @@
 
 void Cursor_GetState(Cursor * cursor, int * out_x, int * out_y, int * buttons, int * prevButtons)
 {
-  rt_native_method_enter(0x00424E50u, "Cursor_GetState", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cursor)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(out_x)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(out_y)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(buttons)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(prevButtons)));
+  rt_native_method_enter(0x00424E50u, "Cursor_GetState", 5u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cursor))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((out_x))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((out_y))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((buttons))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((prevButtons))))));
   GuestCursor *self = (GuestCursor *)igi_ptr((uintptr_t)(cursor));
   uint32_t *outX = (uint32_t *)igi_ptr((uintptr_t)(out_x));
   uint32_t *outY = (uint32_t *)igi_ptr((uintptr_t)(out_y));

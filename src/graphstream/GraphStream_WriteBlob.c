@@ -17,7 +17,7 @@
 
 char GraphStream_WriteBlob(GraphStream * graphStream, const void * dataPtr, int intValue)
 {
-  rt_native_method_enter(0x004FA7A0u, "GraphStream_WriteBlob", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStream)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004FA7A0u, "GraphStream_WriteBlob", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStream))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)(intValue));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStream)))));
   uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t size = (uint32_t)(intValue);

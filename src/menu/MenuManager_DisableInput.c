@@ -18,7 +18,7 @@
 
 void MenuManager_DisableInput(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x004190B0u, "MenuManager_DisableInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  rt_native_method_enter(0x004190B0u, "MenuManager_DisableInput", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))));
   GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(menuManager));
   self->inputEnabled = 0;
   return;

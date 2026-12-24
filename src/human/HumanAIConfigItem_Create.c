@@ -17,7 +17,7 @@
 
 void HumanAIConfigItem_Create(HumanAIConfigItem * humanAIConfigItem, HumanAIConfigNames * humanAIConfigNames)
 {
-  rt_native_method_enter(0x00406B70u, "HumanAIConfigItem_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAIConfigItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAIConfigNames)));
+  rt_native_method_enter(0x00406B70u, "HumanAIConfigItem_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAIConfigItem))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAIConfigNames))))));
   int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAIConfigItem)))));
   uint32_t * names = (uint32_t *)igi_ptr((uintptr_t)(humanAIConfigNames));
   char charValue1;

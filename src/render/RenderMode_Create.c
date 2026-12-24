@@ -18,7 +18,7 @@
 
 int RenderMode_Create(const char *name)
 {
-  rt_native_method_enter(0x004B0E00u, "RenderMode_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)));
+  rt_native_method_enter(0x004B0E00u, "RenderMode_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((name))))));
   GuestRenderMode *modes = (GuestRenderMode *)igi_ptr((uintptr_t)US_RENDER_MODES_BASE);
   int modeIndex;
 

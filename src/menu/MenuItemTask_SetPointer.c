@@ -17,7 +17,7 @@
 
 void MenuItemTask_SetPointer(MenuItemTask * menuItemTask, int * pos)
 {
-  rt_native_method_enter(0x005053B0u, "MenuItemTask_SetPointer", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuItemTask)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
+  rt_native_method_enter(0x005053B0u, "MenuItemTask_SetPointer", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItemTask))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pos))))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItemTask)))));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x38)))) = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x2c))));

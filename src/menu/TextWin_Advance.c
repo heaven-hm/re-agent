@@ -17,7 +17,7 @@
 
 void TextWin_Advance(TextWin * textWin, int intValue)
 {
-  rt_native_method_enter(0x004E77F0u, "TextWin_Advance", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textWin)), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004E77F0u, "TextWin_Advance", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textWin))))), (uint64_t)(uint32_t)(intValue));
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textWin)))));
   int32_t num = (int32_t)(intValue);
   int32_t intValue1;

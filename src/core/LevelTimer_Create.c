@@ -17,7 +17,7 @@
 
 void LevelTimer_Create(LevelTimer * levelTimer)
 {
-  rt_native_method_enter(0x0051BC60u, "LevelTimer_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(levelTimer)));
+  rt_native_method_enter(0x0051BC60u, "LevelTimer_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((levelTimer))))));
   int32_t timeValue = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((levelTimer)))));
   VarString_Init(((VarString *)igi_ptr((uintptr_t)((timeValue + 0x6c)))));
   VarString_Init(((VarString *)igi_ptr((uintptr_t)((timeValue + 0xbc)))));

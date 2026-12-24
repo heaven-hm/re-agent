@@ -17,7 +17,7 @@
 
 void Particle2D_Create(Particle2DTask * particle2DTask)
 {
-  rt_native_method_enter(0x004FD5E0u, "Particle2D_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(particle2DTask)));
+  rt_native_method_enter(0x004FD5E0u, "Particle2D_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((particle2DTask))))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((particle2DTask)))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x88)))) = 0xffffffff;
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x90)))) = 0xffffffff;

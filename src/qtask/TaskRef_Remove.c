@@ -17,7 +17,7 @@
 
 void TaskRef_Remove(Task ** taskPtr)
 {
-  rt_native_method_enter(0x00401B20u, "TaskRef_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(taskPtr)));
+  rt_native_method_enter(0x00401B20u, "TaskRef_Remove", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((taskPtr))))));
   int32_t * ref = (int32_t *)igi_ptr((uintptr_t)(taskPtr));
   int32_t * ptrVal1;
   int32_t intValue2;

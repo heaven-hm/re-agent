@@ -18,7 +18,7 @@
 
 void CubeModifier_Delete(CubeModifier *modifier)
 {
-  rt_native_method_enter(0x0052B4D0u, "CubeModifier_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(modifier)));
+  rt_native_method_enter(0x0052B4D0u, "CubeModifier_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((modifier))))));
   uint32_t *modifiers = (uint32_t *)igi_ptr((uintptr_t)US_CUBE_MODIFIERS_BASE);
   uint32_t target = (uint32_t)igi_guest_addr(modifier);
   int searchIndex;

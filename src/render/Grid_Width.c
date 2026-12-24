@@ -17,7 +17,7 @@
 
 int Grid_Width(Grid * grid)
 {
-  rt_native_method_enter(0x004B7BF0u, "Grid_Width", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(grid)));
+  rt_native_method_enter(0x004B7BF0u, "Grid_Width", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid))))));
   int32_t grid_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid)))));
   int32_t frame_count = (int32_t)*((int16_t *)igi_ptr((uintptr_t)((grid_address + 6))));
   int32_t widest = 0;

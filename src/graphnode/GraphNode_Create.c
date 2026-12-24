@@ -17,7 +17,7 @@
 
 void GraphNode_Create(GraphNodeTask * graphNodeTask, int * intPtr)
 {
-  rt_native_method_enter(0x00518870u, "GraphNode_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphNodeTask)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  rt_native_method_enter(0x00518870u, "GraphNode_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphNodeTask))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
   int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphNodeTask)))));
   uint32_t * itemId = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *((uint32_t *)igi_ptr((uintptr_t)((num + 0x38)))) = *itemId;

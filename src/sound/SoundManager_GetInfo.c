@@ -17,7 +17,7 @@
 
 void SoundManager_GetInfo(SoundManager * soundManager, void * dataPtr)
 {
-  rt_native_method_enter(0x0051C0C0u, "SoundManager_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundManager)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x0051C0C0u, "SoundManager_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundManager))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   uint32_t manager = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundManager)))));
   uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t target = *(uint32_t *)igi_ptr((uintptr_t)(manager + 0x14u));

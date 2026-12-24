@@ -17,7 +17,7 @@
 
 void SplinePath_Create(SplinePath * splinePath)
 {
-  rt_native_method_enter(0x0051A240u, "SplinePath_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePath)));
+  rt_native_method_enter(0x0051A240u, "SplinePath_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePath))))));
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePath)))));
   int32_t intValue1;
   uint32_t * uintPtr2;

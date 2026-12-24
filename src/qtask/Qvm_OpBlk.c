@@ -18,7 +18,7 @@
 
 void Qvm_OpBlk(Qvm * qvm)
 {
-  rt_native_method_enter(0x004BE980u, "Qvm_OpBlk", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)));
+  rt_native_method_enter(0x004BE980u, "Qvm_OpBlk", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvm))))));
   GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
   int32_t skip = *((int32_t *)igi_ptr((uintptr_t)(machine->code + machine->pc + 1)));
   machine->pc += 5 + skip;

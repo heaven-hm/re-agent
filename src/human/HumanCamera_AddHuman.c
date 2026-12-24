@@ -18,7 +18,7 @@
 
 void HumanCamera_AddHuman(Task *task)
 {
-  rt_native_method_enter(0x00484DC0u, "HumanCamera_AddHuman", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)));
+  rt_native_method_enter(0x00484DC0u, "HumanCamera_AddHuman", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task))))));
   GuestHumanCameraEntry *list = (GuestHumanCameraEntry *)igi_ptr((uintptr_t)US_HUMAN_CAMERA_LIST_BASE);
   int entryIndex;
 

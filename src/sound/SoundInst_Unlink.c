@@ -17,7 +17,7 @@
 
 void SoundInst_Unlink(SoundInst * soundInst, SoundInst ** soundInstPtr)
 {
-  rt_native_method_enter(0x004E63B0u, "SoundInst_Unlink", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundInst)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundInstPtr)));
+  rt_native_method_enter(0x004E63B0u, "SoundInst_Unlink", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundInst))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundInstPtr))))));
   int32_t * text = (int32_t *)igi_ptr((uintptr_t)(soundInst));
   int32_t * list = (int32_t *)igi_ptr((uintptr_t)(soundInstPtr));
   if (((int32_t *)igi_ptr((uintptr_t)(text[1]))) != (int32_t *)0x0) {

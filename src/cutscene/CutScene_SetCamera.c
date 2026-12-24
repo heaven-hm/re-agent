@@ -17,7 +17,7 @@
 
 void CutScene_SetCamera(void * dataPtr)
 {
-  rt_native_method_enter(0x004F65B0u, "CutScene_SetCamera", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x004F65B0u, "CutScene_SetCamera", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   uint32_t camera = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   globalData_00a76c7c = camera;
   return;

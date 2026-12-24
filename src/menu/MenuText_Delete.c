@@ -17,7 +17,7 @@
 
 void MenuText_Delete(MenuText * menuText)
 {
-  rt_native_method_enter(0x00420F00u, "MenuText_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuText)));
+  rt_native_method_enter(0x00420F00u, "MenuText_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuText))))));
   int32_t material = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuText)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((material + 0x114)))) != 0) {
     Text_Free(((Text *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((material + 0x114)))))))));

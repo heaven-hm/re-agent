@@ -17,7 +17,7 @@
 
 IffNode * Iff_FindChunk(IffNode * iffNode, int wanted_id)
 {
-  rt_native_method_enter(0x00517940u, "Iff_FindChunk", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(iffNode)), (uint64_t)(uint32_t)(wanted_id));
+  rt_native_method_enter(0x00517940u, "Iff_FindChunk", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((iffNode))))), (uint64_t)(uint32_t)(wanted_id));
   int32_t form_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((iffNode)))));
   int32_t chunk_id = (int32_t)wanted_id;
   uint32_t chunk = *((uint32_t *)igi_ptr((uintptr_t)((form_address + 8))));

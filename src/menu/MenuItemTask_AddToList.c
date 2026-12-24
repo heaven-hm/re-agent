@@ -17,7 +17,7 @@
 
 void MenuItemTask_AddToList(ItemList ** itemListPtr, ItemNode * itemNode)
 {
-  rt_native_method_enter(0x00504DC0u, "MenuItemTask_AddToList", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(itemListPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(itemNode)));
+  rt_native_method_enter(0x00504DC0u, "MenuItemTask_AddToList", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((itemListPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((itemNode))))));
   uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(itemListPtr));
   uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(itemNode));
   node[1] = 0;

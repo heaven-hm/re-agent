@@ -17,7 +17,7 @@
 
 void MenuManager_RefreshScreen(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x00419090u, "MenuManager_RefreshScreen", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  rt_native_method_enter(0x00419090u, "MenuManager_RefreshScreen", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))));
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))) != 0) {
     MenuManager_ArrangeWindow(((MenuManager *)igi_ptr((uintptr_t)((minimap)))), ((Task *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((minimap + 0x30)))))))));

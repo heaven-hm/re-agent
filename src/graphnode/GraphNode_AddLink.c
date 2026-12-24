@@ -17,7 +17,7 @@
 
 void GraphNode_AddLink(GraphNode * graphNode, GraphLink * graphLink)
 {
-  rt_native_method_enter(0x004F9C10u, "GraphNode_AddLink", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphNode)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphLink)));
+  rt_native_method_enter(0x004F9C10u, "GraphNode_AddLink", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphNode))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphLink))))));
   int32_t node = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphNode)))));
   uint32_t link = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphLink)))));
   int32_t slot_index;

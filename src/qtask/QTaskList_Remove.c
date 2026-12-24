@@ -18,7 +18,7 @@
 
 void QTaskList_Remove(QTaskList * qTaskList, void * dataPtr)
 {
-  rt_native_method_enter(0x004C17C0u, "QTaskList_Remove", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qTaskList)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x004C17C0u, "QTaskList_Remove", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qTaskList))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   GuestQTaskList * self = (GuestQTaskList *)igi_ptr((uintptr_t)(qTaskList));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   int32_t index;

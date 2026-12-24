@@ -17,7 +17,7 @@
 
 PatrolCommand * PatrolRoute_Next(PatrolRoute * patrolRoute)
 {
-  rt_native_method_enter(0x00453730u, "PatrolRoute_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(patrolRoute)));
+  rt_native_method_enter(0x00453730u, "PatrolRoute_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrolRoute))))));
   int32_t route = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrolRoute)))));
   uint32_t active = *((uint32_t *)igi_ptr((uintptr_t)((route + 4))));
   uint32_t command = *((uint32_t *)igi_ptr((uintptr_t)(active)));

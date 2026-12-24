@@ -17,7 +17,7 @@
 
 void GraphNode_Delete(GraphNodeTask * graphNodeTask)
 {
-  rt_native_method_enter(0x005188D0u, "GraphNode_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphNodeTask)));
+  rt_native_method_enter(0x005188D0u, "GraphNode_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphNodeTask))))));
   int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphNodeTask)))));
   int32_t * text_slot;
   int32_t text_count;

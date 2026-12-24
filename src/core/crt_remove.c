@@ -17,7 +17,7 @@
 
 int crt_remove(const char * text)
 {
-  rt_native_method_enter(0x00516C67u, "crt_remove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  rt_native_method_enter(0x00516C67u, "crt_remove", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
   LPCSTR path = (LPCSTR)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   BOOL BVar1;
   DWORD DVar2;

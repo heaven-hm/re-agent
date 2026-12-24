@@ -17,7 +17,7 @@
 
 void PatrolPath_GetParams(PatrolPath * patrolPath, void ** dataPtr)
 {
-  rt_native_method_enter(0x00453670u, "PatrolPath_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(patrolPath)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x00453670u, "PatrolPath_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrolPath))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   uint32_t param = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrolPath)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_005bda7c;

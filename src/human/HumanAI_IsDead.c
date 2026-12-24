@@ -17,7 +17,7 @@
 
 char HumanAI_IsDead(HumanAI * humanAI)
 {
-  rt_native_method_enter(0x00451330u, "HumanAI_IsDead", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
+  rt_native_method_enter(0x00451330u, "HumanAI_IsDead", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI))))));
   int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
   /* Retail returns Human_IsDead's byte directly (0x0045133D). */
   return (char)Human_IsDead(*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x14)))));

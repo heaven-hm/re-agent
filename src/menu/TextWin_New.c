@@ -17,7 +17,7 @@
 
 TextWin * TextWin_New(void * dataPtr, int intValue, int intValue2)
 {
-  rt_native_method_enter(0x004E7600u, "TextWin_New", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
+  rt_native_method_enter(0x004E7600u, "TextWin_New", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   int32_t sprite = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t cols = (uint32_t)(intValue);
   uint32_t rows = (uint32_t)(intValue2);

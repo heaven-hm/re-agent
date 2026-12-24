@@ -18,7 +18,7 @@
 
 void Human_SetAI(Human * human, HumanAI * humanAI)
 {
-  rt_native_method_enter(0x00460C70u, "Human_SetAI", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
+  rt_native_method_enter(0x00460C70u, "Human_SetAI", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI))))));
   GuestHuman *self = (GuestHuman *)igi_ptr((uintptr_t)(human));
   self->ai = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(humanAI))));
   return;

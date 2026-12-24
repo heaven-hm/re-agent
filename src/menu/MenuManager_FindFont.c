@@ -17,7 +17,7 @@
 
 Sprite * MenuManager_FindFont(MenuManager * menuManager, const char * text)
 {
-  rt_native_method_enter(0x00418E40u, "MenuManager_FindFont", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  rt_native_method_enter(0x00418E40u, "MenuManager_FindFont", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
   char * name = (char *)igi_ptr((uintptr_t)(text));
   int32_t intValue1;

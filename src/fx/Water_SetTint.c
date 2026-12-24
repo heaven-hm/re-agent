@@ -17,7 +17,7 @@
 
 void Water_SetTint(const float * floatPtr)
 {
-  rt_native_method_enter(0x005196D0u, "Water_SetTint", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)));
+  rt_native_method_enter(0x005196D0u, "Water_SetTint", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((floatPtr))))));
   uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
   globalData_00ba2030 = *count;
   globalData_00ba2034 = count[1];

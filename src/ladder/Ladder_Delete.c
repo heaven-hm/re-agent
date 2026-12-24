@@ -17,7 +17,7 @@
 
 void Ladder_Delete(Ladder * ladder)
 {
-  rt_native_method_enter(0x004403C0u, "Ladder_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ladder)));
+  rt_native_method_enter(0x004403C0u, "Ladder_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ladder))))));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ladder)))));
   uint32_t taskList0;
 

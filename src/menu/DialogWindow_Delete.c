@@ -17,7 +17,7 @@
 
 void DialogWindow_Delete(DialogWindow * dialogWindow)
 {
-  rt_native_method_enter(0x00419C20u, "DialogWindow_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dialogWindow)));
+  rt_native_method_enter(0x00419C20u, "DialogWindow_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dialogWindow))))));
   uint32_t window = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dialogWindow)))));
   uint32_t deactivateEvent = (uint32_t)Level_GetDeactivateEvent();
   uint32_t slotAddress = 0x00A96AE0u +

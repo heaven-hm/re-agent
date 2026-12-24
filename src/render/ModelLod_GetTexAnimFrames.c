@@ -18,7 +18,7 @@
 
 int ModelLod_GetTexAnimFrames(ModelLod * lod, int index)
 {
-  rt_native_method_enter(0x004D0DA0u, "ModelLod_GetTexAnimFrames", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lod)), (uint64_t)(uint32_t)(index));
+  rt_native_method_enter(0x004D0DA0u, "ModelLod_GetTexAnimFrames", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lod))))), (uint64_t)(uint32_t)(index));
   GuestModelLod *self = (GuestModelLod *)igi_ptr((uintptr_t)(lod));
   GuestMesh *mesh = (GuestMesh *)igi_ptr(self->mesh);
   uint8_t *anims = (uint8_t *)igi_ptr(mesh->anims);

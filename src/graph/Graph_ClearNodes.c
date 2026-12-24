@@ -18,7 +18,7 @@
 
 void Graph_ClearNodes(Graph * graph, int count)
 {
-  rt_native_method_enter(0x004F96E0u, "Graph_ClearNodes", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graph)), (uint64_t)(uint32_t)(count));
+  rt_native_method_enter(0x004F96E0u, "Graph_ClearNodes", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graph))))), (uint64_t)(uint32_t)(count));
   GuestGraph *self = (GuestGraph *)igi_ptr((uintptr_t)(graph));
 
   if (self->nodes != 0) {

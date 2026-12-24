@@ -32,7 +32,7 @@ _Static_assert(offsetof(GuestPtrList, items) == 0x14, "GuestPtrList.items");
 
 int PtrList_Add(PtrList * ptrList, void * dataPtr)
 {
-  rt_native_method_enter(0x004B7430u, "PtrList_Add", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ptrList)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x004B7430u, "PtrList_Add", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ptrList))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   GuestPtrList *list = (GuestPtrList *)igi_ptr((uintptr_t)(ptrList));
   uint32_t dataAddr = (uint32_t)igi_guest_addr((const void *)igi_ptr((uintptr_t)(dataPtr)));
   int32_t index = list->count;

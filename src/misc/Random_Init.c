@@ -17,7 +17,7 @@
 
 void Random_Init(Random * random)
 {
-  rt_native_method_enter(0x004B4720u, "Random_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(random)));
+  rt_native_method_enter(0x004B4720u, "Random_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((random))))));
   uint32_t * randomState = (uint32_t *)igi_ptr((uintptr_t)(random));
   *randomState = 0xc8fb1a07;
   randomState[1] = 0x39ea7756;

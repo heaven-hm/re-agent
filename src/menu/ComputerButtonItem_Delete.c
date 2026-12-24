@@ -17,7 +17,7 @@
 
 void ComputerButtonItem_Delete(ComputerButtonItem * computerButtonItem)
 {
-  rt_native_method_enter(0x0046B5A0u, "ComputerButtonItem_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerButtonItem)));
+  rt_native_method_enter(0x0046B5A0u, "ComputerButtonItem_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerButtonItem))))));
   int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerButtonItem)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))) != 0) {
     Text_Free(((Text *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((item + 0x84)))))))));

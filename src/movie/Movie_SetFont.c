@@ -17,7 +17,7 @@
 
 void Movie_SetFont(Movie * movie, int intValue, const char * text)
 {
-  rt_native_method_enter(0x00491240u, "Movie_SetFont", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(movie)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  rt_native_method_enter(0x00491240u, "Movie_SetFont", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((movie))))), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
   int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((movie)))));
   int32_t index = (int32_t)(intValue);
   int32_t name = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));

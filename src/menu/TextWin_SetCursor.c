@@ -17,7 +17,7 @@
 
 void TextWin_SetCursor(TextWin * textWin, int intValue, int intValue2)
 {
-  rt_native_method_enter(0x004E75C0u, "TextWin_SetCursor", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textWin)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
+  rt_native_method_enter(0x004E75C0u, "TextWin_SetCursor", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textWin))))), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   int32_t weight = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textWin)))));
   uint32_t coordX = (uint32_t)(intValue);
   uint32_t coordY = (uint32_t)(intValue2);

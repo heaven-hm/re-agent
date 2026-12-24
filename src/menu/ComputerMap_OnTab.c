@@ -17,7 +17,7 @@
 
 void ComputerMap_OnTab(ComputerItem * computerItem, int * intPtr)
 {
-  rt_native_method_enter(0x00469D70u, "ComputerMap_OnTab", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  rt_native_method_enter(0x00469D70u, "ComputerMap_OnTab", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerItem))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
   uint32_t item = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerItem)))));
   int32_t * itemId = (int32_t *)igi_ptr((uintptr_t)(intPtr));
   uint32_t pressed;

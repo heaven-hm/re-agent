@@ -17,7 +17,7 @@
 
 Task * Human_GetClimbObject(Human * human2)
 {
-  rt_native_method_enter(0x004636E0u, "Human_GetClimbObject", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
+  rt_native_method_enter(0x004636E0u, "Human_GetClimbObject", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2))))));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   uint32_t climb_object = *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b4))));
   if (climb_object == 0) {

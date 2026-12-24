@@ -20,7 +20,7 @@
 
 uint32_t Resource_Hash(char * name)
 {
-  rt_native_method_enter(0x004B5B30u, "Resource_Hash", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)));
+  rt_native_method_enter(0x004B5B30u, "Resource_Hash", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((name))))));
   uint32_t hash = HASH_SEED;
 
   /* Polynomial hash over the NUL-terminated name; each byte is sign-extended

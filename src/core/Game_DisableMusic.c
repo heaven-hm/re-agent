@@ -20,7 +20,7 @@ extern void src_guest_stack_free(uint32_t size);
 
 ScriptValue * Game_DisableMusic(ScriptValue * scriptValue)
 {
-  rt_native_method_enter(0x00415A60u, "Game_DisableMusic", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)));
+  rt_native_method_enter(0x00415A60u, "Game_DisableMusic", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scriptValue))))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
   uint32_t frame = src_guest_stack_alloc(0x18u);
   uint32_t * slots = (uint32_t *)igi_ptr((uintptr_t)(frame));

@@ -17,7 +17,7 @@
 
 void SplineObj_Create(SplineObj * splineObj)
 {
-  rt_native_method_enter(0x005026E0u, "SplineObj_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splineObj)));
+  rt_native_method_enter(0x005026E0u, "SplineObj_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splineObj))))));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splineObj)))));
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x44)))) = 0x40490fdb;
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x48)))) = 0x40490fdb;

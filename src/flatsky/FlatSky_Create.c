@@ -17,7 +17,7 @@
 
 void FlatSky_Create(FlatSky * flatSky)
 {
-  rt_native_method_enter(0x0051EA10u, "FlatSky_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(flatSky)));
+  rt_native_method_enter(0x0051EA10u, "FlatSky_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((flatSky))))));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((flatSky)))));
   uint32_t uintValue1;
 

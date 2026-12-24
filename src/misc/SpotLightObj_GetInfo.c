@@ -17,7 +17,7 @@
 
 void SpotLightObj_GetInfo(SpotLightObj * spotLightObj, LightInfo * lightInfo)
 {
-  rt_native_method_enter(0x00531480u, "SpotLightObj_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(spotLightObj)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(lightInfo)));
+  rt_native_method_enter(0x00531480u, "SpotLightObj_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((spotLightObj))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lightInfo))))));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((spotLightObj)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(lightInfo));
   char * charPtr1;

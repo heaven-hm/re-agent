@@ -17,7 +17,7 @@
 
 void HumanAIConfigItem_Update(HumanAIConfigItem * humanAIConfigItem)
 {
-  rt_native_method_enter(0x00406D10u, "HumanAIConfigItem_Update", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAIConfigItem)));
+  rt_native_method_enter(0x00406D10u, "HumanAIConfigItem_Update", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAIConfigItem))))));
   int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAIConfigItem)))));
   uint32_t uintValue1;
 

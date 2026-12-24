@@ -18,7 +18,7 @@
 
 int MenuManager_GetFade(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x00419030u, "MenuManager_GetFade", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  rt_native_method_enter(0x00419030u, "MenuManager_GetFade", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))));
   GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(menuManager));
   return self->drawFade;
 

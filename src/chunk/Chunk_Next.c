@@ -18,7 +18,7 @@
 
 Chunk * Chunk_Next(Chunk * chunk)
 {
-  rt_native_method_enter(0x004B7470u, "Chunk_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(chunk)));
+  rt_native_method_enter(0x004B7470u, "Chunk_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((chunk))))));
   const GuestChunk *self = (const GuestChunk *)igi_ptr((uintptr_t)(chunk));
 
   if (self == NULL || self->next == 0) {

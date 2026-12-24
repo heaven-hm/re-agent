@@ -22,7 +22,7 @@
 
 void RainObj_DeleteHandler(RainObj * rainObj)
 {
-  rt_native_method_enter(0x004F72E0u, "RainObj_DeleteHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rainObj)));
+  rt_native_method_enter(0x004F72E0u, "RainObj_DeleteHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rainObj))))));
   uint8_t *obj = (uint8_t *)igi_ptr((uintptr_t)rainObj);
   uint32_t *slots = (uint32_t *)igi_ptr((uintptr_t)US_RAINOBJ_LIST_BASE);
   uint32_t self = (uint32_t)igi_guest_addr(rainObj);

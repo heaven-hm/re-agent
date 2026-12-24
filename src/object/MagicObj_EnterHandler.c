@@ -17,7 +17,7 @@
 
 void MagicObj_EnterHandler(MagicObj * magicObj)
 {
-  rt_native_method_enter(0x004D99E0u, "MagicObj_EnterHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(magicObj)));
+  rt_native_method_enter(0x004D99E0u, "MagicObj_EnterHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((magicObj))))));
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((magicObj)))));
   uint32_t type = (uint32_t)RigidDynCubeObj_GetType();
   GuestCodePointer handler = igi_guest_code_pointer(0x00A982E0u + (type & 0xFFFFu) * 4u);

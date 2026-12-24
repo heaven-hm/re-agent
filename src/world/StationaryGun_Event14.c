@@ -17,7 +17,7 @@
 
 void StationaryGun_Event14(StatGun * statGun, int * intPtr)
 {
-  rt_native_method_enter(0x00474F30u, "StationaryGun_Event14", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(statGun)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  rt_native_method_enter(0x00474F30u, "StationaryGun_Event14", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statGun))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statGun)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   out[2] = 0u;

@@ -17,7 +17,7 @@
 
 void LevelTimer_GetParamTable(LevelTimer * levelTimer, ParamTable ** paramTablePtr)
 {
-  rt_native_method_enter(0x0051BE00u, "LevelTimer_GetParamTable", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(levelTimer)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramTablePtr)));
+  rt_native_method_enter(0x0051BE00u, "LevelTimer_GetParamTable", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((levelTimer))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramTablePtr))))));
   uint32_t timeValue = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((levelTimer)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(paramTablePtr));
   *out = globalData_00a83778;

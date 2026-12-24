@@ -17,7 +17,7 @@
 
 void LightmapInfo_GetParams(LightmapInfo * lightmapInfo, void ** dataPtr)
 {
-  rt_native_method_enter(0x00525370u, "LightmapInfo_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lightmapInfo)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x00525370u, "LightmapInfo_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lightmapInfo))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   uint32_t info = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lightmapInfo)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_00a83b3c;

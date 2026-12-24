@@ -17,7 +17,7 @@
 
 void MenuManager_CollectItems(MenuManager * menuManager, MenuWindow * menuWindow)
 {
-  rt_native_method_enter(0x004187F0u, "MenuManager_CollectItems", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuWindow)));
+  rt_native_method_enter(0x004187F0u, "MenuManager_CollectItems", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuWindow))))));
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
   uint32_t root = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuWindow)))));
   *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0xc0)))) = 0;

@@ -17,7 +17,7 @@
 
 void QCube_RunCallbacks(QCallback * qCallback, void * dataPtr)
 {
-  rt_native_method_enter(0x004D14A0u, "QCube_RunCallbacks", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qCallback)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  rt_native_method_enter(0x004D14A0u, "QCube_RunCallbacks", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qCallback))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
   uint32_t node = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qCallback)))));
   uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   /* retail walks the list: `call dword ptr [esi + 4]` with the argument pushed, then `esi = [esi]` */

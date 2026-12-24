@@ -17,7 +17,7 @@
 
 AIAction * HumanAI_GetTopAction(HumanAI * humanAI)
 {
-  rt_native_method_enter(0x00450DC0u, "HumanAI_GetTopAction", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
+  rt_native_method_enter(0x00450DC0u, "HumanAI_GetTopAction", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI))))));
   int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
   uint32_t action_list = *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x8fc))));
   uint32_t head_action = *((uint32_t *)igi_ptr((uintptr_t)(action_list)));

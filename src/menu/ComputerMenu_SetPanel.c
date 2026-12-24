@@ -17,7 +17,7 @@
 
 void ComputerMenu_SetPanel(Task * task)
 {
-  rt_native_method_enter(0x0046B060u, "ComputerMenu_SetPanel", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)));
+  rt_native_method_enter(0x0046B060u, "ComputerMenu_SetPanel", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task))))));
   uint32_t panel = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task)))));
   int32_t intValue1;
 

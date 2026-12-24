@@ -17,7 +17,7 @@
 
 void ParamEnum_Free(ParamEnum * paramEnum)
 {
-  rt_native_method_enter(0x004F1D80u, "ParamEnum_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramEnum)));
+  rt_native_method_enter(0x004F1D80u, "ParamEnum_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramEnum))))));
   uint32_t head = *((uint32_t *)igi_ptr((uintptr_t)(paramEnum)));
   uint32_t current = head;
   uint32_t next = 0;

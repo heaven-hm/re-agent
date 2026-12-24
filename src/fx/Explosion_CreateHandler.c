@@ -17,7 +17,7 @@
 
 void Explosion_CreateHandler(Explosion * explosion)
 {
-  rt_native_method_enter(0x00480F30u, "Explosion_CreateHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(explosion)));
+  rt_native_method_enter(0x00480F30u, "Explosion_CreateHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((explosion))))));
   int32_t entry = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((explosion)))));
   *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x40)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x84)))) = 0;

@@ -18,7 +18,7 @@
 
 void HumanView_SoundInfoHandler(HumanView * view, void * earArg)
 {
-  rt_native_method_enter(0x004645D0u, "HumanView_SoundInfoHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(view)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(earArg)));
+  rt_native_method_enter(0x004645D0u, "HumanView_SoundInfoHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((view))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((earArg))))));
   GuestHumanView *self = (GuestHumanView *)igi_ptr((uintptr_t)(view));
   uint32_t *ear = (uint32_t *)igi_ptr((uintptr_t)(earArg));
   uint32_t viewAddress = igi_guest_addr(self);

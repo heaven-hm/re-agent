@@ -17,7 +17,7 @@
 
 int Reader_Refill(Reader * reader)
 {
-  rt_native_method_enter(0x004BF1E0u, "Reader_Refill", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(reader)));
+  rt_native_method_enter(0x004BF1E0u, "Reader_Refill", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((reader))))));
   uint32_t reader_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((reader)))));
   /* retail is `call dword ptr [eax + 0x18]` with the reader pushed: one cdecl arg,
    * and the callee's eax is the return value (there is no `xor eax,eax` on this path). */

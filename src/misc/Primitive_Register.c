@@ -17,7 +17,7 @@
 
 int Primitive_Register(const char * text)
 {
-  rt_native_method_enter(0x004978D0u, "Primitive_Register", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  rt_native_method_enter(0x004978D0u, "Primitive_Register", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   /* Retail forwards RenderMode_CreateMethod's method index as its own return (0x004978DA). */
   return RenderMode_CreateMethod(((const char *)igi_ptr((uintptr_t)((name)))));

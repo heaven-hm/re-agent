@@ -17,7 +17,7 @@
 
 void MenuManager_Deactivate(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x00418AA0u, "MenuManager_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  rt_native_method_enter(0x00418AA0u, "MenuManager_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))));
   int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
   if (*((char *)igi_ptr((uintptr_t)((minimap + 0x26bd)))) != '\0') {
     *((uint8_t *)igi_ptr((uintptr_t)((minimap + 0x26bd)))) = 0;

@@ -17,7 +17,7 @@
 
 void ControlsMenu_LoadDefaults(ControlsMenu * controlsMenu)
 {
-  rt_native_method_enter(0x004237C0u, "ControlsMenu_LoadDefaults", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(controlsMenu)));
+  rt_native_method_enter(0x004237C0u, "ControlsMenu_LoadDefaults", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((controlsMenu))))));
   uint32_t cameraMode = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((controlsMenu)))));
   int32_t defaultKeys;
   int32_t actionCount;

@@ -17,7 +17,7 @@
 
 void FlashTask_Delete(FlashTask * flashTask)
 {
-  rt_native_method_enter(0x00530C40u, "FlashTask_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(flashTask)));
+  rt_native_method_enter(0x00530C40u, "FlashTask_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((flashTask))))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((flashTask)))));
   PointLightObj_Delete
             (((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x24)))))))), ((PointLightObj *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x20)))))))));

@@ -20,7 +20,7 @@
 
 void Water_Delete(Water * water)
 {
-  rt_native_method_enter(0x005191E0u, "Water_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(water)));
+  rt_native_method_enter(0x005191E0u, "Water_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((water))))));
   uint8_t *obj = (uint8_t *)igi_ptr((uintptr_t)water);
   int32_t *count = (int32_t *)igi_ptr((uintptr_t)US_WATER_COUNT_ADDR);
   uint32_t *entries = (uint32_t *)igi_ptr((uintptr_t)US_WATER_LIST_BASE);

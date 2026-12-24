@@ -17,7 +17,7 @@
 
 int Keys_WndProc(void * window_handle, unsigned message, int key_code)
 {
-  rt_native_method_enter(0x0048A730u, "Keys_WndProc", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(window_handle)), (uint64_t)(uint32_t)(message), (uint64_t)(uint32_t)(key_code));
+  rt_native_method_enter(0x0048A730u, "Keys_WndProc", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((window_handle))))), (uint64_t)(uint32_t)(message), (uint64_t)(uint32_t)(key_code));
   uint32_t window_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((window_handle)))));
   int32_t window_message = (int32_t)(message);
   int32_t virtual_key = (int32_t)(key_code);

@@ -18,7 +18,7 @@
 
 GraphNode * Graph_GetNode(Graph * graph, int intValue)
 {
-  rt_native_method_enter(0x004F9720u, "Graph_GetNode", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graph)), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004F9720u, "Graph_GetNode", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graph))))), (uint64_t)(uint32_t)(intValue));
   GuestGraph *self = (GuestGraph *)igi_ptr((uintptr_t)(graph));
 
   if (self->nodes == 0 || self->capacity <= intValue || intValue < 0 || intValue == -1) {

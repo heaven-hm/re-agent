@@ -18,7 +18,7 @@
 
 void MenuManager_Pause(MenuManager * menuManager)
 {
-  rt_native_method_enter(0x00418FC0u, "MenuManager_Pause", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  rt_native_method_enter(0x00418FC0u, "MenuManager_Pause", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager))))));
   GuestMenuManager *self = (GuestMenuManager *)igi_ptr((uintptr_t)(menuManager));
   self->state = 3;
   return;

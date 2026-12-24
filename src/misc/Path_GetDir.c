@@ -17,7 +17,7 @@
 
 uint32_t Path_GetDir(uint8_t * out, int32_t size, char * path)
 {
-  rt_native_method_enter(0x004B1EE0u, "Path_GetDir", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)), (uint64_t)(uint32_t)(size), (uint64_t)(uint32_t)igi_guest_addr((const void *)(path)));
+  rt_native_method_enter(0x004B1EE0u, "Path_GetDir", 3u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((out))))), (uint64_t)(uint32_t)(size), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((path))))));
   /* Copy at most `size` path bytes into out; if a separator was copied,
    * terminate the result just after the last one. */
   char *lastSeparator = (char *)0x0;

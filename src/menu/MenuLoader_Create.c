@@ -17,7 +17,7 @@
 
 void MenuLoader_Create(MenuLoader * menuLoader)
 {
-  rt_native_method_enter(0x004191F0u, "MenuLoader_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuLoader)));
+  rt_native_method_enter(0x004191F0u, "MenuLoader_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuLoader))))));
   int32_t model = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuLoader)))));
   *((uint8_t *)igi_ptr((uintptr_t)((model + 0x20)))) = 0;
   *((uint8_t *)igi_ptr((uintptr_t)((model + 0x121)))) = 0;

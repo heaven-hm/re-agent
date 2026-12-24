@@ -17,7 +17,7 @@
 
 void Particle2D_Delete(Particle2DTask * particle2DTask)
 {
-  rt_native_method_enter(0x004FDD70u, "Particle2D_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(particle2DTask)));
+  rt_native_method_enter(0x004FDD70u, "Particle2D_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((particle2DTask))))));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((particle2DTask)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))))))));
   *((uint32_t *)igi_ptr((uintptr_t)((task + 0x68)))) = 0;
