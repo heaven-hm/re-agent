@@ -14318,6 +14318,28 @@
    "notes": "",
    "accepted": true
   },
+  "App_SetErrorHandlers": {
+   "test_node": "tests/native/test_App_SetErrorHandlers.py::test_App_SetErrorHandlers_installs_the_four_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00498900: 68 30 89 49 00 push 0x00498930; call 0x004AF8A0 (Error_SetExitHandler); 68 D0 88 49 00 push 0x004988D0; call 0x004AF860 (Error_SetHandler); push 0x004988D0; call 0x004AF880 (Warning_SetHandler); push 0x004988D0; call 0x004AF890 (Error_SetMessageBoxHandler); add esp,0x10; ret.",
+   "fixture_provenance": "tests/native/test_App_SetErrorHandlers.py seeds the 0x20-byte handler block at 0x0093625C with 0xAA and watches the whole block, so a wrong handler value or a wide store into a neighbouring slot fails. Its three callees were also fixed to store 32 bits: they used to write an 8-byte CodePointer, zeroing the exit handler at 0x0093626C when Error_SetHandler ran.",
+   "observables": [
+    "handler words 0x0093625C..0x0093627C versus retail",
+    "the exit/error/warning/message-box handlers after all four calls"
+   ],
+   "side_effects": "calls the four handler setters, which store the guest code pointers at 0x0093626C, 0x00936268, 0x00936274 and 0x0093625C",
+   "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the second handler given the wrong callback and the Warning_SetHandler call dropped, both as DiffResult comparisons.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the analyzer entry-recovery leftovers: the bare callback names were refused at takes-func-ptr and now go through igi_guest_function(); the callees Error_SetHandler, Error_SetExitHandler and Warning_SetHandler were storing an 8-byte CodePointer into a 4-byte slot and now store 32 bits.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24",
+   "status": "VERIFIED"
+  },
   "Text_GetWidth": {
    "test_node": "tests/native/test_Text_GetWidth.py::test_Text_GetWidth_widest_frame",
    "source_inspected": true,

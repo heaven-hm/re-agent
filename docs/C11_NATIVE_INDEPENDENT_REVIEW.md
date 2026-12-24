@@ -7960,6 +7960,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Forwarding only; the callee's own limits apply.
 - Notes: The decompiled body dropped the forwarded return value.
 
+### `App_SetErrorHandlers` @ `0x00498900`
+
+- Source: `src/core/App_SetErrorHandlers.c`
+- Test: `tests/native/test_App_SetErrorHandlers.py::test_App_SetErrorHandlers_installs_the_four_handlers`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00498900: 68 30 89 49 00 push 0x00498930; call 0x004AF8A0 (Error_SetExitHandler); 68 D0 88 49 00 push 0x004988D0; call 0x004AF860 (Error_SetHandler); push 0x004988D0; call 0x004AF880 (Warning_SetHandler); push 0x004988D0; call 0x004AF890 (Error_SetMessageBoxHandler); add esp,0x10; ret.
+- Fixture provenance: tests/native/test_App_SetErrorHandlers.py seeds the 0x20-byte handler block at 0x0093625C with 0xAA and watches the whole block, so a wrong handler value or a wide store into a neighbouring slot fails. Its three callees were also fixed to store 32 bits: they used to write an 8-byte CodePointer, zeroing the exit handler at 0x0093626C when Error_SetHandler ran.
+- Observables compared: handler words 0x0093625C..0x0093627C versus retail, the exit/error/warning/message-box handlers after all four calls
+- Side effects: c, a, l, l, s,  , t, h, e,  , f, o, u, r,  , h, a, n, d, l, e, r,  , s, e, t, t, e, r, s, ,,  , w, h, i, c, h,  , s, t, o, r, e,  , t, h, e,  , g, u, e, s, t,  , c, o, d, e,  , p, o, i, n, t, e, r, s,  , a, t,  , 0, x, 0, 0, 9, 3, 6, 2, 6, C, ,,  , 0, x, 0, 0, 9, 3, 6, 2, 6, 8, ,,  , 0, x, 0, 0, 9, 3, 6, 2, 7, 4,  , a, n, d,  , 0, x, 0, 0, 9, 3, 6, 2, 5, C
+- Test result: 1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the second handler given the wrong callback and the Warning_SetHandler call dropped, both as DiffResult comparisons.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the analyzer entry-recovery leftovers: the bare callback names were refused at takes-func-ptr and now go through igi_guest_function(); the callees Error_SetHandler, Error_SetExitHandler and Warning_SetHandler were storing an 8-byte CodePointer into a 4-byte slot and now store 32 bits.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
