@@ -18,6 +18,33 @@
 # US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
 
 AppMain_WinMain	0x0048F530	stdcall:0x10	c2 10 00 at 0x0048F8DE -- `ret 0x10`, the callee pops four argument dwords; the declaration now says four parameters with the __stdcall marker (this branch), so it describes this cleanup
+AICombatAnya_Enter	0x0048AC90	cdecl	c3 (`ret`) at 0048ACB0 -- cdecl return with no immediate; the callee pops no arguments
+AICombat_EnterFollow	0x0048C850	cdecl	c3 (`ret`) at 0048C85B -- cdecl return with no immediate; the callee pops no arguments
+AICombat_EnterKneel	0x0048C250	cdecl	c3 (`ret`) at 0048C270 -- cdecl return with no immediate; the callee pops no arguments
+AICombat_EnterLookForTarget	0x0048CAA0	cdecl	c3 (`ret`) at 0048CAAB -- cdecl return with no immediate; the callee pops no arguments
+AICombat_EnterReposition	0x0048C750	cdecl	c3 (`ret`) at 0048C75B -- cdecl return with no immediate; the callee pops no arguments
+AICombat_EnterStand	0x0048BBD0	cdecl	c3 (`ret`) at 0048BBF0 -- cdecl return with no immediate; the callee pops no arguments
+AIDead_Start	0x0048AB70	cdecl	c3 (`ret`) at 0048AB7B -- cdecl return with no immediate; the callee pops no arguments
+AIFallFlat_Start	0x0048EB40	cdecl	c3 (`ret`) at 0048EB55 -- cdecl return with no immediate; the callee pops no arguments
+AIFireAtNode_Start	0x0048ECA0	cdecl	c3 (`ret`) at 0048ECB9 -- cdecl return with no immediate; the callee pops no arguments
+AIFireAtTask_Start	0x0048EDE0	cdecl	c3 (`ret`) at 0048EDF9 -- cdecl return with no immediate; the callee pops no arguments
+AIIdle_Start	0x0048E510	cdecl	c3 (`ret`) at 0048E51B -- cdecl return with no immediate; the callee pops no arguments
+AILookAtEvent_Start	0x0048E080	cdecl	c3 (`ret`) at 0048E095 -- cdecl return with no immediate; the callee pops no arguments
+AIPlayAnim_Start	0x0048DEA0	cdecl	c3 (`ret`) at 0048DEB2 -- cdecl return with no immediate; the callee pops no arguments
+AIPlaySound_Start	0x0048DF70	cdecl	c3 (`ret`) at 0048DF7B -- cdecl return with no immediate; the callee pops no arguments
+AIRunToNode_Start	0x0048EC40	cdecl	c3 (`ret`) at 0048EC4B -- cdecl return with no immediate; the callee pops no arguments
+AISetCombat_Start	0x0048E540	cdecl	c3 (`ret`) at 0048E552 -- cdecl return with no immediate; the callee pops no arguments
+AIStunned_Start	0x0048E130	cdecl	c3 (`ret`) at 0048E145 -- cdecl return with no immediate; the callee pops no arguments
+AIWalkToNode_Start	0x0048EBE0	cdecl	c3 (`ret`) at 0048EBEB -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_WeaponIdleEnter	0x0040E9B0	cdecl	c3 (`ret`) at 0040E9BB -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_WeaponMeleeEnter	0x0040FA60	cdecl	c3 (`ret`) at 0040FA79 -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_WeaponPlaceEnter	0x0040F930	cdecl	c3 (`ret`) at 0040F946 -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_WeaponReloadEnter	0x0040F170	cdecl	c3 (`ret`) at 0040F17B -- cdecl return with no immediate; the callee pops no arguments
+AIAction_SetStep	0x0048AE70	cdecl	c3 (`ret`) at 0048AE8E -- cdecl return with no immediate; the callee pops no arguments
+Reader_Refill	0x004BF1E0	cdecl	c3 (`ret`) at 004BF1EB -- cdecl return with no immediate; the callee pops no arguments
+Texture_EndList	0x004B25F0	cdecl	c3 (`ret`) at 004B2605 -- cdecl return with no immediate; the callee pops no arguments
+QCube_RunCallbacks	0x004D14A0	cdecl	c3 (`ret`) at 004D14BD -- cdecl return with no immediate; the callee pops no arguments
+Display_RunCallbacks	0x00491CA0	cdecl	c3 (`ret`) at 00491CB3 -- cdecl return with no immediate; the callee pops no arguments
 AddAmmo_Close	0x0046DCE0	cdecl	c3 at 0x0046DCFB -- bare `ret`, the void(void) body pops nothing; AddAmmo_Close
 AlarmControl_Close	0x00440BE0	cdecl	c3 at 0x00440BFB -- bare `ret`, the void(void) body pops nothing; AlarmControl_Close
 AlarmLight_Close	0x0043A810	cdecl	c3 at 0x0043A838 -- bare `ret`, the void(void) body pops nothing; AlarmLight_Close
