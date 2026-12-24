@@ -40,6 +40,7 @@ void mem_state_restore(const void *buf);
 
 /* Scratch allocator for host-owned guest structures that live forever. */
 uint32_t scratch_alloc(uint32_t size, uint32_t align);
+uint32_t scratch_top_address(void);
 uint32_t scratch_strdup(const char *s);
 
 /* Reserve/release a guest stack frame below the active function's entry esp.
