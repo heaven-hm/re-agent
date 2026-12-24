@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 786 |
-| - oracle bucket | 786 |
+| VERIFIED (total) | 790 |
+| - oracle bucket | 790 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 786 |
+| VERIFIED | 790 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9300,9 +9300,9 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: Seeds a sub-level whose +8 points to a list-head cell; the cell +0x1c carries event index 7 and its first dword points to a terminal node. A handler-table entry at 0x00A970E0+7*4 is faked, with zero-slot and no-list cases.
 - Observables compared: the list handler receives the list-head pointer, the event slot is looked up by its 16-bit index, and no handler call occurs for a zero slot or empty list.
 - Side effects: reads the sub-level+8 list head, pushes it into the 0x00AFA6E0 stack, looks up the 0x00A970E0 event table by the node +0x1C index, calls the handler through igi_guest_code_pointer/igi_call_guest, then restores the depth.
-- Test result: 3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Test result: 3 differential cases IDENTICAL against retail at this head; the body dispatches from build/gen/src_dispatch.c. Two mutations (the handler argument changed to the sub-level pointer, and the node event-index offset 0x1C changed to 0x20) each turned the dedicated test red with the native still active.
 - Limitations: Recorded from the dedicated differential fixture on this head.
-- Notes: 
+- Notes: The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest(). Guest addresses are carried as uint32_t throughout: the body no longer casts (uint32_t *)(uintptr_t), which the bridge refused as host-width-type and which left the hook present while the native stayed out of the dispatch table.
 
 ### `Level_Run` @ `0x004F0580`
 
@@ -9436,6 +9436,66 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Particle2D_GetLight` @ `0x004FD4E0`
+
+- Source: `src/fx/Particle2D_GetLight.c`
+- Test: `tests/native/test_Particle2D_GetLight.py::test_Particle2D_GetLight_sums_particle_light`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FD4E0, executed in the Unicorn oracle.
+- Fixture provenance: One seeded light entry, base colour, and a 0.5 scale.
+- Observables compared: out rgb
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Water_TestPoints` @ `0x00518E50`
+
+- Source: `src/fx/Water_TestPoints.c`
+- Test: `tests/native/test_Water_TestPoints.py::test_Water_TestPoints_Marks_points_inside_water_bounds`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518E50, executed in the Unicorn oracle.
+- Fixture provenance: One point inside the seeded water bounds and one outside; the result array starts sentinel.
+- Observables compared: results array
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `DiscardTerrain_CollQuery` @ `0x0052BF00`
+
+- Source: `src/discardterrain/DiscardTerrain_CollQuery.c`
+- Test: `tests/native/test_DiscardTerrain_CollQuery.py::test_DiscardTerrain_CollQuery_clears_inside_query_flags`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052BF00, executed in the Unicorn oracle.
+- Fixture provenance: One query point inside the seeded bounding box.
+- Observables compared: query flag
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Asm_FindLabel` @ `0x004BAFA0`
+
+- Source: `src/asm/Asm_FindLabel.c`
+- Test: `tests/native/test_Asm_FindLabel.py::test_Asm_FindLabel_returns_null_when_the_name_is_missing`
+- Oracle provenance: The handler looks the name up in the assembler's symbol table through SymbolTable_Lookup and converts the found entry back to a pointer. 004bafa0 push ecx; 004bafa1 mov eax, dword ptr [esp + 0xc]; 004bafa5 mov edx, dword ptr [esp + 8]; 004bafa9 push eax; 004bafaa lea ecx, [esp + 4]; 004bafae mov eax, dword ptr [edx + 0x1c]; 004bafb1 push ecx; 004bafb2 push eax; 004bafb3 mov dword ptr [esp + 0xc], 0; 004bafbb call 0x4c0620; 004bafc0 mov eax, dword ptr [esp + 0xc]; 004bafc4 add esp, 0x10; 004bafc7 ret
+- Fixture provenance: tests/native/test_Asm_FindLabel.py seeds a QvmAsm block at 0x00B18000 whose +0x1c word points at a one-bucket symbol table (0x00B18100) with a single empty node (0x00B18300), passes the name string at 0x00B18400 and asserts the missing-label path returns 0.
+- Observables compared: eax (the found label pointer, 0 when the name is missing) versus retail, the seeded symbol table, bucket and node versus retail
+- Side effects: SymbolTable_Lookup writes its out-word into a guest scratch word for both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with default (zeroed) surrounding state.
+- Notes: 
+
+### `SplinePath_CollectNodes` @ `0x0051A110`
+
+- Source: `src/anim/SplinePath_CollectNodes.c`
+- Test: `tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_filters_by_type`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051A110: mov eax,[esp+4]; mov ecx,[eax+8]; mov dword [eax+0x1f8],0; mov edx,[ecx]; if edx is zero return; loop: mov si,word [ecx+0x1c]; cmp si,word [0x54ed4c]; jne skip; mov esi,[eax+0x1f8]; cmp esi,0x64; jge skip; mov [eax+esi*4+0x68],ecx; inc esi; mov [eax+0x1f8],esi; skip: mov ecx,edx; mov edx,[edx]; test edx,edx; jne loop; ret. Each node of the chain whose type word at node+0x1c matches the global 0x54ED4C is appended to the path's node table at +0x68 while the count stays below 100.
+- Fixture provenance: tests/native/test_SplinePath_CollectNodes.py seeds a path at 0x00B00000 whose +8 points at a chain of 0x20-byte nodes at 0x00B01000, node types at node+0x1c, and the type word at 0x0054ED4C; the cases cover a filtered chain, no match, an empty chain and 101 matching nodes for the 100-entry cap.
+- Observables compared: the collected count at path+0x1f8 and the node table at path+0x68 versus retail, byte for byte, the path, chain and type-word regions versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the path's collected count and node table only; no external calls
+- Test result: passed at 9dabedfcb: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Chains longer than 101 nodes and node types other than the matched/unmatched pair are not enumerated.
+- Notes: Every guest pointer level is translated through igi_ptr and the chain walk keeps 32-bit address locals, so the nested [node] read never widens to host pointer width.
+
 ### `HumanCamera_FindHuman` @ `0x00482880`
 
 - Source: `src/human/HumanCamera_FindHuman.c`
@@ -9472,30 +9532,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The Error_Show infinite-loop path is not exercised because retail never returns from it.
 - Notes: The wrapped candidate index and the 0x400-byte table offset are 32-bit guest arithmetic; the pointer read uses a dword access through igi_ptr.
 
-### `Parse_Keyword` @ `0x004BF3A0`
-
-- Source: `src/script/Parse_Keyword.c`
-- Test: `tests/native/test_Parse_Keyword.py::test_Parse_Keyword`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BF3A0: loads edi = [lexer+0x1c] (the text pointer), compares the text byte by byte against the guest strings at 0x00547DF0 "{", 0x00547DEC "}", 0x00547DE8 "if", 0x00547DE0 "else", 0x00547DDC "do", 0x00547DD4 "while" and 0x00547DD0 "for", returning 1..7 for the first exact match and 0 otherwise.
-- Fixture provenance: tests/native/test_Parse_Keyword.py seeds a 0x20-byte lexer at 0x00C00000 whose +0x1c holds the text pointer, a text buffer at 0x00B00000 and the seven keyword strings at 0x00547DD0; 11 cases cover each keyword, the near misses whilex, iff, if-space and the empty string, expecting 1..7 or 0.
-- Observables compared: eax versus retail for all 11 cases, the text, lexer and keyword-table regions versus retail, byte for byte, eflags is not compared by the differential harness (difftest.c does not report it)
-- Side effects: none: the body only reads guest memory
-- Test result: passed at 9dabedfcb: 11 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
-- Limitations: The comparison is exact-match only; the sign of the retail byte-wise compare is not observable through this function's return.
-- Notes: The decompiled pair-wise byte comparison is expressed with strcmp over guest-resolved string pointers; the text pointer is read as a 32-bit slot through igi_ptr.
-
-### `SplinePath_CollectNodes` @ `0x0051A110`
-
-- Source: `src/anim/SplinePath_CollectNodes.c`
-- Test: `tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_filters_by_type`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051A110: mov eax,[esp+4]; mov ecx,[eax+8]; mov dword [eax+0x1f8],0; mov edx,[ecx]; if edx is zero return; loop: mov si,word [ecx+0x1c]; cmp si,word [0x54ed4c]; jne skip; mov esi,[eax+0x1f8]; cmp esi,0x64; jge skip; mov [eax+esi*4+0x68],ecx; inc esi; mov [eax+0x1f8],esi; skip: mov ecx,edx; mov edx,[edx]; test edx,edx; jne loop; ret. Each node of the chain whose type word at node+0x1c matches the global 0x54ED4C is appended to the path's node table at +0x68 while the count stays below 100.
-- Fixture provenance: tests/native/test_SplinePath_CollectNodes.py seeds a path at 0x00B00000 whose +8 points at a chain of 0x20-byte nodes at 0x00B01000, node types at node+0x1c, and the type word at 0x0054ED4C; the cases cover a filtered chain, no match, an empty chain and 101 matching nodes for the 100-entry cap.
-- Observables compared: the collected count at path+0x1f8 and the node table at path+0x68 versus retail, byte for byte, the path, chain and type-word regions versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
-- Side effects: writes the path's collected count and node table only; no external calls
-- Test result: passed at 9dabedfcb: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
-- Limitations: Chains longer than 101 nodes and node types other than the matched/unmatched pair are not enumerated.
-- Notes: Every guest pointer level is translated through igi_ptr and the chain walk keeps 32-bit address locals, so the nested [node] read never widens to host pointer width.
-
 ### `Dirlight_Create` @ `0x00527160`
 
 - Source: `src/render/Dirlight_Create.c`
@@ -9507,6 +9543,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test result: passed at 9dabedfcb: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Zero-indices and one non-zero pair are seeded; the 0x3F800000 float parameter is observed as bytes only.
 - Notes: The slot offset is a 32-bit guest address and the store-through-pointer at dirlight+0x60 and slot is expressed as a 32-bit store through igi_ptr, so no guest address is dereferenced at host pointer width.
+
+### `Parse_Keyword` @ `0x004BF3A0`
+
+- Source: `src/script/Parse_Keyword.c`
+- Test: `tests/native/test_Parse_Keyword.py::test_Parse_Keyword`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BF3A0: loads edi = [lexer+0x1c] (the text pointer), compares the text byte by byte against the guest strings at 0x00547DF0 "{", 0x00547DEC "}", 0x00547DE8 "if", 0x00547DE0 "else", 0x00547DDC "do", 0x00547DD4 "while" and 0x00547DD0 "for", returning 1..7 for the first exact match and 0 otherwise.
+- Fixture provenance: tests/native/test_Parse_Keyword.py seeds a 0x20-byte lexer at 0x00C00000 whose +0x1c holds the text pointer, a text buffer at 0x00B00000 and the seven keyword strings at 0x00547DD0; 11 cases cover each keyword, the near misses whilex, iff, if-space and the empty string, expecting 1..7 or 0.
+- Observables compared: eax versus retail for all 11 cases, the text, lexer and keyword-table regions versus retail, byte for byte, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 9dabedfcb: 11 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The comparison is exact-match only; the sign of the retail byte-wise compare is not observable through this function's return.
+- Notes: The decompiled pair-wise byte comparison is expressed with strcmp over guest-resolved string pointers; the text pointer is read as a 32-bit slot through igi_ptr.
 
 ## Faulted functions
 
@@ -9610,7 +9658,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2189 retail-evidenced functions; only the entries
+1. Manually inspect the 2193 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
