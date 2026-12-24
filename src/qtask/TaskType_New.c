@@ -17,12 +17,11 @@
 
 uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t pool_count)
 {
+  rt_native_method_enter(0x00401900u, "TaskType_New", 4u, (uint64_t)(uint32_t)(name), (uint64_t)(uint32_t)(size), (uint64_t)(uint32_t)(parent), (uint64_t)(uint32_t)(pool_count));
   uint32_t uintValue1;
   char * charPtr2;
   uint32_t * uintPtr3;
-  uint16_t extraOutVar;
   uint32_t * uintPtr4;
-  uint16_t extraOutVar00;
   int32_t intValue5;
   int32_t entryOffset;
 
@@ -32,7 +31,7 @@ uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t poo
     charPtr2 = charPtr2 + 0x30;
     intValue5 = intValue5 + 1;
     if (0xafa704 < (int32_t)charPtr2) {
-      Error_Show((const char *)(uintptr_t)(string_Unable_to_allocate_task_type_005361c4));
+      Error_Show(((const char *)igi_ptr((uintptr_t)((string_Unable_to_allocate_task_type_005361c4)))));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
@@ -40,14 +39,14 @@ uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t poo
   }
   entryOffset = intValue5 * 0x30;
   (&globalData_00af5f05)[entryOffset] = 1;
-  *(uint32_t *)(&globalData_00af5ee4 + entryOffset) = size;
+  *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5ee4 + entryOffset)))) = size;
   (&globalData_00af5ee0)[intValue5 * 0xc] = name;
   (&globalData_00af5ee8)[intValue5 * 0x18] = parent;
   if (parent == 0x181) {
-    *(uint32_t *)(&globalData_00af5f0c + entryOffset) = 0x20000000;
+    *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5f0c + entryOffset)))) = 0x20000000;
   }
   else {
-    *(uint32_t *)(&globalData_00af5f0c + entryOffset) = *(uint32_t *)(&globalData_00af5f0c + (uint32_t)parent * 0x30);
+    *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5f0c + entryOffset)))) = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5f0c + (uint32_t)parent * 0x30))));
   }
   if (pool_count == 0) {
     (&globalData_00af5f04)[entryOffset] = 0;
@@ -65,7 +64,8 @@ uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t poo
       entryOffset = entryOffset + -1;
     } while (entryOffset != 0);
     TaskType_UpdateMasks();
-    return ((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)((int16_t)intValue5) & 0xFFFFULL)));
+    /* Retail returns the 16-bit type index in ax (0x004019E5: mov ax, bp). */
+    return (uint32_t)((uint16_t)intValue5);
   }
   uintPtr4 = &globalData_00a96ae0 + intValue5;
   entryOffset = 0xfe;
@@ -78,5 +78,6 @@ uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t poo
     entryOffset = entryOffset + -1;
   } while (entryOffset != 0);
   TaskType_UpdateMasks();
-  return ((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)((int16_t)intValue5) & 0xFFFFULL)));
+  /* Retail returns the 16-bit type index in ax (0x004019E5: mov ax, bp). */
+  return (uint32_t)((uint16_t)intValue5);
 }
