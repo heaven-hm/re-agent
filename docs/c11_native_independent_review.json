@@ -276193,6 +276193,599 @@
    "status": "VERIFIED"
   },
   {
+   "symbol": "MagicObj_RunHandler",
+   "address": "0x004D9970",
+   "module": "object",
+   "source": "src/object/MagicObj_RunHandler.c",
+   "signature": "void MagicObj_RunHandler(MagicObj * magicObj)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_MagicObj_RunHandler.py::test_MagicObj_RunHandler_calls_the_list_handler",
+    "tests/native/test_MagicObj_RunHandler.py::test_MagicObj_RunHandler_skips_when_handler_or_list_is_absent"
+   ],
+   "test_files": [
+    "tests/native/test_MagicObj_RunHandler.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_MagicObj_RunHandler.py::test_MagicObj_RunHandler_calls_the_list_handler": "handwritten",
+    "tests/native/test_MagicObj_RunHandler.py::test_MagicObj_RunHandler_skips_when_handler_or_list_is_absent": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_MagicObj_RunHandler.py"
+    ],
+    "setup": [
+     "tests/native/test_MagicObj_RunHandler.py"
+    ],
+    "direct_check": [
+     "tests/native/test_MagicObj_RunHandler.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D9970: MagicObj_RunHandler"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/object/MagicObj_RunHandler.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "a892c359e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_MagicObj_RunHandler.py::test_MagicObj_RunHandler_calls_the_list_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D9970: 4d9970: 8b 44 24 04                  \tmov\teax, dword ptr [esp + 0x4]; 4d9974: 8b 48 08                     \tmov\tecx, dword ptr [eax + 0x8]; 4d9977: 83 39 00                     \tcmp\tdword ptr [ecx], 0x0; 4d997a: 74 5b                        \tje\t0x4d99d7 <.text+0xd89d7>; 4d997c: 85 c9                        \ttest\tecx, ecx; 4d997e: 74 57                        \tje\t0x4d99d7 <.text+0xd89d7>; 4d9980: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 4d9986: 56                           \tpush\tesi; 4d9987: 8b 31                        \tmov\tesi, dword ptr [ecx]; 4d9989: 85 f6                        \ttest\tesi, esi; 4d998b: 74 0a                        \tje\t0x4d9997 <.text+0xd8997>; 4d998d: 8b 06                        \tmov\teax, dword ptr [esi]; 4d998f: f7 d8                        \tneg\teax; 4d9991: 1b c0                        \tsbb\teax, eax; 4d9993: 23 c6                        \tand\teax, esi; 4d9995: eb 02                        \tjmp\t0x4d9999 <.text+0xd8999>; 4d9997: 33 c0                        \txor\teax, eax; 4d9999: 89 04 95 e0 a6 af 00         \tmov\tdword ptr [4*edx + 0xafa6e0], eax; 4d99a0: 42                           \tinc\tedx; 4d99a1: 33 c0                        \txor\teax, eax; 4d99a3: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 4d99a9: 66 8b 41 1c                  \tmov\tax, word ptr [ecx + 0x1c]; 4d99ad: 8b 04 85 e0 70 a9 00         \tmov\teax, dword ptr [4*eax + 0xa970e0]; 4d99b4: 85 c0                        \ttest\teax, eax; 4d99b6: 74 0c                        \tje\t0x4d99c4 <.text+0xd89c4>; 4d99b8: 51                           \tpush\tecx; 4d99b9: ff d0                        \tcall\teax; 4d99bb: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 4d99c1: 83 c4 04                     \tadd\tesp, 0x4; 4d99c4: 8b 0c 95 dc a6 af 00         \tmov\tecx, dword ptr [4*edx + 0xafa6dc]; 4d99cb: 4a                           \tdec\tedx; 4d99cc: 85 c9                        \ttest\tecx, ecx; 4d99ce: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 4d99d4: 75 b1                        \tjne\t0x4d9987 <.text+0xd8987>; 4d99d6: 5e                           \tpop\tesi; 4d99d7: c3                           \tret; 4d99d8: 90                           \tnop; 4d99d9: 90                           \tnop; 4d99da: 90                           \tnop; 4d99db: 90                           \tnop; 4d99dc: 90                           \tnop; 4d99dd: 90                           \tnop; 4d99de: 90                           \tnop; 4d99df: 90                           \tnop.",
+    "fixture_provenance": "Seeds a magic object whose +8 points to a list-head cell; the cell +0x1c carries event index 7 and its first dword points to a terminal node. A handler-table entry at 0x00A970E0+7*4 is faked, with zero-slot and no-list cases.",
+    "observables": [
+     "the list handler receives the list-head pointer, the event slot is looked up by its 16-bit index, and no handler call occurs for a zero slot or empty list."
+    ],
+    "side_effects": [
+     "reads the object+8 list head, pushes it into the 0x00AFA6E0 stack, looks up the 0x00A970E0 event table by the node +0x1C index, calls the handler through igi_guest_code_pointer/igi_call_guest, then restores the depth."
+    ],
+    "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SubLevel_Run",
+   "address": "0x00488700",
+   "module": "sublevel",
+   "source": "src/sublevel/SubLevel_Run.c",
+   "signature": "void SubLevel_Run(SubLevel * subLevel)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SubLevel_Run.py::test_SubLevel_Run_calls_the_list_handler",
+    "tests/native/test_SubLevel_Run.py::test_SubLevel_Run_skips_when_handler_or_list_is_absent"
+   ],
+   "test_files": [
+    "tests/native/test_SubLevel_Run.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SubLevel_Run.py::test_SubLevel_Run_calls_the_list_handler": "handwritten",
+    "tests/native/test_SubLevel_Run.py::test_SubLevel_Run_skips_when_handler_or_list_is_absent": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SubLevel_Run.py"
+    ],
+    "setup": [
+     "tests/native/test_SubLevel_Run.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SubLevel_Run.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00488700: SubLevel_Run"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sublevel/SubLevel_Run.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "a892c359e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_SubLevel_Run.py::test_SubLevel_Run_calls_the_list_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00488700: 488700: 8b 44 24 04                  \tmov\teax, dword ptr [esp + 0x4]; 488704: 8b 48 08                     \tmov\tecx, dword ptr [eax + 0x8]; 488707: 83 39 00                     \tcmp\tdword ptr [ecx], 0x0; 48870a: 74 5b                        \tje\t0x488767 <.text+0x87767>; 48870c: 85 c9                        \ttest\tecx, ecx; 48870e: 74 57                        \tje\t0x488767 <.text+0x87767>; 488710: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 488716: 56                           \tpush\tesi; 488717: 8b 31                        \tmov\tesi, dword ptr [ecx]; 488719: 85 f6                        \ttest\tesi, esi; 48871b: 74 0a                        \tje\t0x488727 <.text+0x87727>; 48871d: 8b 06                        \tmov\teax, dword ptr [esi]; 48871f: f7 d8                        \tneg\teax; 488721: 1b c0                        \tsbb\teax, eax; 488723: 23 c6                        \tand\teax, esi; 488725: eb 02                        \tjmp\t0x488729 <.text+0x87729>; 488727: 33 c0                        \txor\teax, eax; 488729: 89 04 95 e0 a6 af 00         \tmov\tdword ptr [4*edx + 0xafa6e0], eax; 488730: 42                           \tinc\tedx; 488731: 33 c0                        \txor\teax, eax; 488733: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 488739: 66 8b 41 1c                  \tmov\tax, word ptr [ecx + 0x1c]; 48873d: 8b 04 85 e0 70 a9 00         \tmov\teax, dword ptr [4*eax + 0xa970e0]; 488744: 85 c0                        \ttest\teax, eax; 488746: 74 0c                        \tje\t0x488754 <.text+0x87754>; 488748: 51                           \tpush\tecx; 488749: ff d0                        \tcall\teax; 48874b: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 488751: 83 c4 04                     \tadd\tesp, 0x4; 488754: 8b 0c 95 dc a6 af 00         \tmov\tecx, dword ptr [4*edx + 0xafa6dc]; 48875b: 4a                           \tdec\tedx; 48875c: 85 c9                        \ttest\tecx, ecx; 48875e: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 488764: 75 b1                        \tjne\t0x488717 <.text+0x87717>; 488766: 5e                           \tpop\tesi; 488767: c3                           \tret; 488768: 90                           \tnop; 488769: 90                           \tnop; 48876a: 90                           \tnop; 48876b: 90                           \tnop; 48876c: 90                           \tnop; 48876d: 90                           \tnop; 48876e: 90                           \tnop; 48876f: 90                           \tnop.",
+    "fixture_provenance": "Seeds a sub-level whose +8 points to a list-head cell; the cell +0x1c carries event index 7 and its first dword points to a terminal node. A handler-table entry at 0x00A970E0+7*4 is faked, with zero-slot and no-list cases.",
+    "observables": [
+     "the list handler receives the list-head pointer, the event slot is looked up by its 16-bit index, and no handler call occurs for a zero slot or empty list."
+    ],
+    "side_effects": [
+     "reads the sub-level+8 list head, pushes it into the 0x00AFA6E0 stack, looks up the 0x00A970E0 event table by the node +0x1C index, calls the handler through igi_guest_code_pointer/igi_call_guest, then restores the depth."
+    ],
+    "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Level_Run",
+   "address": "0x004F0580",
+   "module": "core",
+   "source": "src/core/Level_Run.c",
+   "signature": "void Level_Run(Task * task2)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Level_Run.py::test_Level_Run_calls_the_list_handler",
+    "tests/native/test_Level_Run.py::test_Level_Run_skips_when_handler_or_list_is_absent"
+   ],
+   "test_files": [
+    "tests/native/test_Level_Run.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Level_Run.py::test_Level_Run_calls_the_list_handler": "handwritten",
+    "tests/native/test_Level_Run.py::test_Level_Run_skips_when_handler_or_list_is_absent": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Level_Run.py"
+    ],
+    "setup": [
+     "tests/native/test_Level_Run.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Level_Run.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Level_Run.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F0580: Level_Run"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/Level_Run.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "a892c359e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Level_Run.py::test_Level_Run_calls_the_list_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0580: 4f0580: 8b 44 24 04                  \tmov\teax, dword ptr [esp + 0x4]; 4f0584: 8b 48 08                     \tmov\tecx, dword ptr [eax + 0x8]; 4f0587: 83 39 00                     \tcmp\tdword ptr [ecx], 0x0; 4f058a: 74 5b                        \tje\t0x4f05e7 <.text+0xef5e7>; 4f058c: 85 c9                        \ttest\tecx, ecx; 4f058e: 74 57                        \tje\t0x4f05e7 <.text+0xef5e7>; 4f0590: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 4f0596: 56                           \tpush\tesi; 4f0597: 8b 31                        \tmov\tesi, dword ptr [ecx]; 4f0599: 85 f6                        \ttest\tesi, esi; 4f059b: 74 0a                        \tje\t0x4f05a7 <.text+0xef5a7>; 4f059d: 8b 06                        \tmov\teax, dword ptr [esi]; 4f059f: f7 d8                        \tneg\teax; 4f05a1: 1b c0                        \tsbb\teax, eax; 4f05a3: 23 c6                        \tand\teax, esi; 4f05a5: eb 02                        \tjmp\t0x4f05a9 <.text+0xef5a9>; 4f05a7: 33 c0                        \txor\teax, eax; 4f05a9: 89 04 95 e0 a6 af 00         \tmov\tdword ptr [4*edx + 0xafa6e0], eax; 4f05b0: 42                           \tinc\tedx; 4f05b1: 33 c0                        \txor\teax, eax; 4f05b3: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 4f05b9: 66 8b 41 1c                  \tmov\tax, word ptr [ecx + 0x1c]; 4f05bd: 8b 04 85 e0 70 a9 00         \tmov\teax, dword ptr [4*eax + 0xa970e0]; 4f05c4: 85 c0                        \ttest\teax, eax; 4f05c6: 74 0c                        \tje\t0x4f05d4 <.text+0xef5d4>; 4f05c8: 51                           \tpush\tecx; 4f05c9: ff d0                        \tcall\teax; 4f05cb: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 4f05d1: 83 c4 04                     \tadd\tesp, 0x4; 4f05d4: 8b 0c 95 dc a6 af 00         \tmov\tecx, dword ptr [4*edx + 0xafa6dc]; 4f05db: 4a                           \tdec\tedx; 4f05dc: 85 c9                        \ttest\tecx, ecx; 4f05de: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 4f05e4: 75 b1                        \tjne\t0x4f0597 <.text+0xef597>; 4f05e6: 5e                           \tpop\tesi; 4f05e7: a1 a4 58 a7 00               \tmov\teax, dword ptr [0xa758a4]; 4f05ec: 8b 48 30                     \tmov\tecx, dword ptr [eax + 0x30]; 4f05ef: 8b 50 24                     \tmov\tedx, dword ptr [eax + 0x24]; 4f05f2: 03 d1                        \tadd\tedx, ecx; 4f05f4: 89 50 24                     \tmov\tdword ptr [eax + 0x24], edx; 4f05f7: a1 a4 58 a7 00               \tmov\teax, dword ptr [0xa758a4]; 4f05fc: ff 40 28                     \tinc\tdword ptr [eax + 0x28]; 4f05ff: c3                           \tret.",
+    "fixture_provenance": "Seeds a task whose +8 points to a list-head cell and the 0x00A758A4 level pointer with +0x24=5, +0x28=2, +0x30=7; a handler-table entry is faked with zero-slot and no-list cases.",
+    "observables": [
+     "the list handler receives the list-head pointer and the level timer fields advance to +0x24=12, +0x28=3 after the list loop."
+    ],
+    "side_effects": [
+     "runs the same 0x00A970E0 event-table list walk through igi_guest_code_pointer/igi_call_guest, then adds level+0x30 to level+0x24 and increments level+0x28."
+    ],
+    "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Dynamic_Run",
+   "address": "0x004F0660",
+   "module": "misc",
+   "source": "src/misc/Dynamic_Run.c",
+   "signature": "void Dynamic_Run(Task * task2)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Dynamic_Run.py::test_Dynamic_Run_calls_the_list_handler",
+    "tests/native/test_Dynamic_Run.py::test_Dynamic_Run_skips_when_handler_or_list_is_absent"
+   ],
+   "test_files": [
+    "tests/native/test_Dynamic_Run.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Dynamic_Run.py::test_Dynamic_Run_calls_the_list_handler": "handwritten",
+    "tests/native/test_Dynamic_Run.py::test_Dynamic_Run_skips_when_handler_or_list_is_absent": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Dynamic_Run.py"
+    ],
+    "setup": [
+     "tests/native/test_Dynamic_Run.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Dynamic_Run.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F0660: Dynamic_Run"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/Dynamic_Run.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "a892c359e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Dynamic_Run.py::test_Dynamic_Run_calls_the_list_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0660: 4f0660: a0 bd 58 a7 00               \tmov\tal, byte ptr [0xa758bd]; 4f0665: 84 c0                        \ttest\tal, al; 4f0667: 75 67                        \tjne\t0x4f06d0 <.text+0xef6d0>; 4f0669: 8b 44 24 04                  \tmov\teax, dword ptr [esp + 0x4]; 4f066d: 8b 48 08                     \tmov\tecx, dword ptr [eax + 0x8]; 4f0670: 83 39 00                     \tcmp\tdword ptr [ecx], 0x0; 4f0673: 74 5b                        \tje\t0x4f06d0 <.text+0xef6d0>; 4f0675: 85 c9                        \ttest\tecx, ecx; 4f0677: 74 57                        \tje\t0x4f06d0 <.text+0xef6d0>; 4f0679: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 4f067f: 56                           \tpush\tesi; 4f0680: 8b 31                        \tmov\tesi, dword ptr [ecx]; 4f0682: 85 f6                        \ttest\tesi, esi; 4f0684: 74 0a                        \tje\t0x4f0690 <.text+0xef690>; 4f0686: 8b 06                        \tmov\teax, dword ptr [esi]; 4f0688: f7 d8                        \tneg\teax; 4f068a: 1b c0                        \tsbb\teax, eax; 4f068c: 23 c6                        \tand\teax, esi; 4f068e: eb 02                        \tjmp\t0x4f0692 <.text+0xef692>; 4f0690: 33 c0                        \txor\teax, eax; 4f0692: 89 04 95 e0 a6 af 00         \tmov\tdword ptr [4*edx + 0xafa6e0], eax; 4f0699: 42                           \tinc\tedx; 4f069a: 33 c0                        \txor\teax, eax; 4f069c: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 4f06a2: 66 8b 41 1c                  \tmov\tax, word ptr [ecx + 0x1c]; 4f06a6: 8b 04 85 e0 70 a9 00         \tmov\teax, dword ptr [4*eax + 0xa970e0]; 4f06ad: 85 c0                        \ttest\teax, eax; 4f06af: 74 0c                        \tje\t0x4f06bd <.text+0xef6bd>; 4f06b1: 51                           \tpush\tecx; 4f06b2: ff d0                        \tcall\teax; 4f06b4: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 4f06ba: 83 c4 04                     \tadd\tesp, 0x4; 4f06bd: 8b 0c 95 dc a6 af 00         \tmov\tecx, dword ptr [4*edx + 0xafa6dc]; 4f06c4: 4a                           \tdec\tedx; 4f06c5: 85 c9                        \ttest\tecx, ecx; 4f06c7: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 4f06cd: 75 b1                        \tjne\t0x4f0680 <.text+0xef680>; 4f06cf: 5e                           \tpop\tesi; 4f06d0: c3                           \tret; 4f06d1: 90                           \tnop; 4f06d2: 90                           \tnop; 4f06d3: 90                           \tnop; 4f06d4: 90                           \tnop; 4f06d5: 90                           \tnop; 4f06d6: 90                           \tnop; 4f06d7: 90                           \tnop; 4f06d8: 90                           \tnop; 4f06d9: 90                           \tnop; 4f06da: 90                           \tnop; 4f06db: 90                           \tnop; 4f06dc: 90                           \tnop; 4f06dd: 90                           \tnop; 4f06de: 90                           \tnop; 4f06df: 90                           \tnop.",
+    "fixture_provenance": "Seeds a task whose +8 points to a list-head cell and zeroes the 0x00A758BD disabled flag; handler-table entry 7 is faked with zero-slot and no-list cases.",
+    "observables": [
+     "the list handler receives the list-head pointer only when the global guard is clear, and no call occurs for a zero slot or empty list."
+    ],
+    "side_effects": [
+     "returns immediately when 0x00A758BD is set; otherwise walks the task+8 list, dispatches 16-bit event handlers through the 0x00A970E0 table and restores the depth."
+    ],
+    "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Controller_Update",
+   "address": "0x00507EC0",
+   "module": "misc",
+   "source": "src/misc/Controller_Update.c",
+   "signature": "void Controller_Update(Controller * controller, void * dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Controller_Update.py::test_Controller_Update_translates_and_updates_counter_bits",
+    "tests/native/test_Controller_Update.py::test_Controller_Update_skips_callback_when_absent"
+   ],
+   "test_files": [
+    "tests/native/test_Controller_Update.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Controller_Update.py::test_Controller_Update_translates_and_updates_counter_bits": "handwritten",
+    "tests/native/test_Controller_Update.py::test_Controller_Update_skips_callback_when_absent": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Controller_Update.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Controller_Update.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Controller_Update.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00507EC0: Controller_Update"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/Controller_Update.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "a892c359e",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Controller_Update.py::test_Controller_Update_translates_and_updates_counter_bits",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00507EC0: 507ec0: 56                           \tpush\tesi; 507ec1: 8b 74 24 08                  \tmov\tesi, dword ptr [esp + 0x8]; 507ec5: 8b 46 1c                     \tmov\teax, dword ptr [esi + 0x1c]; 507ec8: 89 46 18                     \tmov\tdword ptr [esi + 0x18], eax; 507ecb: 8b 06                        \tmov\teax, dword ptr [esi]; 507ecd: 85 c0                        \ttest\teax, eax; 507ecf: 74 0b                        \tje\t0x507edc <.text+0x106edc>; 507ed1: 8b 4c 24 0c                  \tmov\tecx, dword ptr [esp + 0xc]; 507ed5: 51                           \tpush\tecx; 507ed6: 56                           \tpush\tesi; 507ed7: ff d0                        \tcall\teax; 507ed9: 83 c4 08                     \tadd\tesp, 0x8; 507edc: 8b 46 18                     \tmov\teax, dword ptr [esi + 0x18]; 507edf: 8b 56 1c                     \tmov\tedx, dword ptr [esi + 0x1c]; 507ee2: f7 d0                        \tnot\teax; 507ee4: 23 c2                        \tand\teax, edx; 507ee6: 33 c9                        \txor\tecx, ecx; 507ee8: 89 46 14                     \tmov\tdword ptr [esi + 0x14], eax; 507eeb: 8d 46 20                     \tlea\teax, [esi + 0x20]; 507eee: be 01 00 00 00               \tmov\tesi, 0x1; 507ef3: d3 e6                        \tshl\tesi, cl; 507ef5: 85 f2                        \ttest\tedx, esi; 507ef7: 74 05                        \tje\t0x507efe <.text+0x106efe>; 507ef9: 66 ff 00                     \tinc\tword ptr [eax]; 507efc: eb 05                        \tjmp\t0x507f03 <.text+0x106f03>; 507efe: 66 c7 00 00 00               \tmov\tword ptr [eax], 0x0; 507f03: 41                           \tinc\tecx; 507f04: 83 c0 02                     \tadd\teax, 0x2; 507f07: 83 f9 20                     \tcmp\tecx, 0x20; 507f0a: 7c e2                        \tjl\t0x507eee <.text+0x106eee>; 507f0c: 5e                           \tpop\tesi; 507f0d: c3                           \tret; 507f0e: 90                           \tnop; 507f0f: 90                           \tnop.",
+    "fixture_provenance": "Seeds a controller buffer whose first dword is a faked two-argument callback, +0x18/+0x1C hold the previous and current button masks, and +0x20 holds 32 counters. Two cases exercise callback present and absent.",
+    "observables": [
+     "the callback receives (controller, dataPtr), +0x18 copies +0x1C, +0x14 receives the newly pressed mask, and the 32 counters increment only for set bits."
+    ],
+    "side_effects": [
+     "copies the current mask into +0x18, calls the first-dword callback through igi_guest_code_pointer/igi_call_guest when present, computes ~previous & current into +0x14, and updates the 32 16-bit counters."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "Mesh3D_GetVertex",
    "address": "0x004D0970",
    "module": "render",
@@ -276286,7 +276879,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "65a7863f6",
+    "review_commit": "e87134061",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_Mesh3D_GetVertex.py::test_Mesh3D_GetVertex_scales_indexed_vertex",
     "source_inspected": true,
@@ -276398,7 +276991,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "65a7863f6",
+    "review_commit": "e87134061",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_Mesh3D_GetWorldVertex.py::test_Mesh3D_GetWorldVertex_transforms_indexed_world_vertex",
     "source_inspected": true,
@@ -276510,7 +277103,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "65a7863f6",
+    "review_commit": "e87134061",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_Line2_Intersect.py::test_Line2_Intersect_intersects_two_segments",
     "source_inspected": true,
@@ -278807,8 +279400,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 770,
-  "VERIFIED_oracle_bucket": 770,
+  "VERIFIED_total": 775,
+  "VERIFIED_oracle_bucket": 775,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -278816,7 +279409,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2426
+  "total_records": 2431
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -278830,7 +279423,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 770,
+  "VERIFIED": 775,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
