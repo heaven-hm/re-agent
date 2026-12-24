@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 747 |
-| - oracle bucket | 747 |
+| VERIFIED (total) | 748 |
+| - oracle bucket | 748 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 747 |
+| VERIFIED | 748 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9040,6 +9040,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: A chain that ends at a node with a zero first word rather than a zero next pointer is not seeded separately.
 - Notes: Each guest pointer level is translated through igi_ptr; the path argument's guest address is recovered with igi_guest_addr before the offset arithmetic.
 
+### `RainObj_MoveDrops` @ `0x004F70B0`
+
+- Source: `src/fx/RainObj_MoveDrops.c`
+- Test: `tests/native/test_RainObj_MoveDrops.py::test_RainObj_MoveDrops_advances_two_drop_positions`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F70B0, executed in the Unicorn oracle.
+- Fixture provenance: Two drop pointers with positions and velocities, rain kill threshold 100.0f; retail advances both positions and keeps the drops above the threshold.
+- Observables compared: d1[0..5], d2[0..5]
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9142,7 +9154,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2150 retail-evidenced functions; only the entries
+1. Manually inspect the 2151 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
