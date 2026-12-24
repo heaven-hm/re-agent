@@ -109,20 +109,20 @@ Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
 | :------- | --------: | ----: |
 | Total recovered | **5,724** | 100% |
 | C11 source compiled | **5,724** | 100% |
-| ✅ Active direct-native C11 | **2,049** | 35.8% |
-| 🔄 Recompiled x86 fallback | **3,675** | 64.2% |
+| ✅ Active direct-native C11 | **2,006** | 35.0% |
+| 🔄 Recompiled x86 fallback | **3,718** | 65.0% |
 | Trampolines generated | **220** | 186 natives exercised |
 
 | Independent review | Records | Share of active |
 | :----------------- | ------: | --------------: |
-| VERIFIED | **401** | 19.6% |
+| VERIFIED | **413** | 20.6% |
 | ENTRY_POINT_BLOCKED | **1** | 0.0% |
-| INSUFFICIENT_EVIDENCE | **1,402** | 68.4% |
+| INSUFFICIENT_EVIDENCE | **1,402** | 69.9% |
 | BLOCKED | **0** | 0.0% |
 | REVIEW_FAILED | **0** | 0.0% |
 | NOT_REVIEWED | **0** | 0.0% |
 
-*Counts read from the dispatch totals re-measured at `48bb3275c` and the review ledger's records; commit `48bb3275c`, 2026-12-24. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
+*Counts read from the dispatch totals re-measured at `0a1634eeb` and the review ledger's records; commit `650e97cd3`, 2026-12-24. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
 
 <!-- status-table:end -->
 

@@ -17,19 +17,14 @@
 
 void PointLightObj_GetInfo(PointLightObj * pointLightObj, LightInfo * lightInfo)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(pointLightObj));
+  rt_native_method_enter(0x005313F0u, "PointLightObj_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(pointLightObj)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(lightInfo)));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pointLightObj)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(lightInfo));
   char * charPtr1;
   int32_t intValue2;
-  uint32_t * uintPtr3;
-  uint32_t * uintPtr4;
 
-  uintPtr3 = (uint32_t *)(length + 0x20);
-  uintPtr4 = out;
-  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr4 = *uintPtr3;
-    uintPtr3 = uintPtr3 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  for (intValue2 = 0; intValue2 < 6; intValue2 = intValue2 + 1) {
+    out[intValue2] = *(uint32_t *)igi_ptr((uintptr_t)(length + 0x20 + intValue2 * 4));
   }
   out[6] = 0;
   out[7] = 0;
@@ -44,12 +39,12 @@ void PointLightObj_GetInfo(PointLightObj * pointLightObj, LightInfo * lightInfo)
   out[0x10] = 0;
   out[0x11] = 0x3f800000;
   out[0x12] = 0;
-  out[0x13] = *(uint32_t *)(length + 0x74);
-  charPtr1 = (char *)out[0x14];
+  out[0x13] = *((uint32_t *)igi_ptr((uintptr_t)((length + 0x74))));
+  charPtr1 = ((char *)igi_ptr((uintptr_t)(out[0x14])));
   if (charPtr1 != (char *)0x0) {
-    *(uint32_t *)charPtr1 = igi_subpiece32((const void *)&(string_Pointlight_0054f830), 0);
-    *(uint32_t *)(charPtr1 + 4) = igi_subpiece32((const void *)&(string_Pointlight_0054f830), 4);
-    *(uint16_t *)(charPtr1 + 8) = igi_subpiece16((const void *)&(string_Pointlight_0054f830), 8);
+    *((uint32_t *)igi_ptr((uintptr_t)(charPtr1))) = *(((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x0054F830u)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((charPtr1 + 4)))) = *(((uint32_t *)igi_ptr((uintptr_t)((g_mem + 0x0054F834u)))));
+    *((uint16_t *)igi_ptr((uintptr_t)((charPtr1 + 8)))) = *(((uint16_t *)igi_ptr((uintptr_t)((g_mem + 0x0054F838u)))));
     charPtr1[10] = string_Pointlight_0054f830[10];
   }
   return;

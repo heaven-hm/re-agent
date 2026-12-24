@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 401 |
-| - oracle bucket | 401 |
+| VERIFIED (total) | 421 |
+| - oracle bucket | 421 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 401 |
+| VERIFIED | 421 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -4792,6 +4792,246 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `AnimCam_Create` @ `0x00528760`
+
+- Source: `src/anim/AnimCam_Create.c`
+- Test: `tests/native/test_AnimCam_Create.py::test_AnimCam_Create`
+- Oracle provenance: US retail 0x00528760: rep stosd 10 dwords of 0xFFFFFFFF at [arg+0xd8]; word/byte clears through +0x216; mov ecx,[0x0054F418]/[0x0054F41C] and mov cx,[0x0054F420] copied to +0x1a8/+0x1ac/+0x1b0; call AnimCam_Reset.
+- Fixture provenance: Two cases seed a 0x220-byte AnimCam filled with 0x00 or 0xAA and a distinctive ten-byte string at 0x0054F418; the buffer is read back after the call and the watched region covers it.
+- Observables compared: the whole 0x220-byte AnimCam after the call versus retail, eax versus retail
+- Side effects: c, l, e, a, r, s,  , t, h, e,  , f, i, e, l, d,  , a, r, e, a, ,,  , c, o, p, i, e, s,  , t, h, e,  , t, e, n, -, b, y, t, e,  , n, a, m, e, ,,  , c, a, l, l, s,  , A, n, i, m, C, a, m, _, R, e, s, e, t,  , (, n, a, t, i, v, e,  , o, n,  , o, u, r,  , s, i, d, e, )
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only two initial fill patterns are exercised; the loop runs over one fixed count.
+- Notes: string copy rewritten onto guest reads; the pointer loop was rewritten to an indexed clear.
+
+### `AnimCam_ReadSelectKeys` @ `0x00529AE0`
+
+- Source: `src/anim/AnimCam_ReadSelectKeys.c`
+- Test: `tests/native/test_AnimCam_ReadSelectKeys.py::test_AnimCam_ReadSelectKeys`
+- Oracle provenance: US retail 0x00529AE0: byte [arg2+0xd4]=1; keys at 0x00C28C7F/0x00C28CFF gate the block; modifier 0x00C28C8C/0x00C28C98 selects +0x1bc vs +0x1b8; key bytes 0x00C28C6D,0x00C28C64..6C copy the +0xd8..+0xfc slots; 0x00C28C6C clears +0x1f0; 0x00C28C91..93 with 0x00C28D91..93 clear toggle +0x214..+0x216.
+- Fixture provenance: Five cases seed the 0x200-byte key block at 0x00C28C62 with selected held keys and a 0x220-byte AnimCam whose +0xd8.. slots are distinct; cases cover no keys, direct +0xdc copy, modifier +0xd8 copy, +0x1f0 clear and the three toggles.
+- Observables compared: eax versus retail, the whole key block and AnimCam buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , o, n, l, y,  , t, h, e,  , A, n, i, m, C, a, m,  , s, t, r, u, c, t,  , a, n, d,  , t, h, e,  , k, e, y,  , b, l, o, c, k
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The key block is a synthetic pattern, not a live DirectInput snapshot.
+- Notes: the byte subpiece reads (+2/+3) rewritten to guest reads; the rest was already in the accepted form.
+
+### `D3DTex_GetTMUs` @ `0x0050BB80`
+
+- Source: `src/core/D3DTex_GetTMUs.c`
+- Test: `tests/native/test_D3DTex_GetTMUs.py::test_D3DTex_GetTMUs`
+- Oracle provenance: US retail 0x0050BB80: mov cx, word ptr [0x00BCACBA]; mov eax, dword ptr [0x00BCACB8]; cmp cx, ax; jae 0x0050BB9D; xor eax,eax; mov ax,cx; mov ecx,[esp+4]; mov [ecx],eax; ret (else stores the low word eax & 0xffff).
+- Fixture provenance: Six cases write the low/high words of 0x00BCACB8 from two lists: (4,2), (4,4), (4,6), (0,1), (0xFFFF,0), (0,0xFFFF), and pass a freshly allocated out buffer that is read back.
+- Observables compared: the stored out dword versus retail, the watched global words after the call
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , 4, -, b, y, t, e,  , c, a, l, l, e, r,  , o, u, t,  , s, l, o, t
+- Test result: 6 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two branches (high<low and high>=low) and the 16-bit extremes were exercised.
+- Notes: igi_subpiece16 +2 and the low-word extraction rewritten to guest reads.
+
+### `File_Init` @ `0x004B1200`
+
+- Source: `src/core/File_Init.c`
+- Test: `tests/native/test_File_Init.py::test_File_Init`
+- Oracle provenance: US retail 0x004B1200: call 0x004B12D0; rep stosd 0xAF dwords of 0 at 0x009436B0; mov byte [0x00943A18],0; call 0x005098B0; then relink 0x00943970/74/78/88.
+- Fixture provenance: One case fills 0x009436B0..+0x2BC and the global block at 0x0094396C.. with 0xFF and passes no arguments; the watched windows capture the clear and the four relinked globals.
+- Observables compared: the cleared span and global block after the call versus retail
+- Side effects: c, l, e, a, r, s,  , 0, x, A, F,  , d, w, o, r, d, s, ,,  , r, e, l, i, n, k, s,  , t, h, e,  , l, i, s, t,  , g, l, o, b, a, l, s, ,,  , c, a, l, l, s,  , A, l, i, a, s, _, C, l, e, a, r,  , a, n, d,  , L, o, c, a, l, D, e, v, i, c, e, _, R, e, g, i, s, t, e, r,  , (, b, o, t, h,  , n, a, t, i, v, e, )
+- Test result: 1 dedicated case passed against retail; golden vector recorded.
+- Limitations: The two callees run their native bodies and are observed only through the watched effect windows.
+- Notes: the store_subpiece8 to the 0x00943A18 byte was rewritten to the guest byte store; the pointer-walk clear was rewritten to an indexed clear.
+
+### `Model_Init` @ `0x004CEEB0`
+
+- Source: `src/model/Model_Init.c`
+- Test: `tests/native/test_Model_Init.py::test_Model_Init`
+- Oracle provenance: US retail 0x004CEEB0: rep stosd 0x2A30 dwords of 0 at 0x00A443A0; relinks 0x00A4EC60..; calls RenderMode_CreateMethod four times with 0x00548258..230 and stores the results at 0x00548200..0x0054820C.
+- Fixture provenance: One case seeds 0xFF in the first and last 0x40 bytes of the cleared span plus the global blocks, so a wrong clear length is visible at both boundaries, and passes no arguments.
+- Observables compared: the boundary windows and global blocks after the call versus retail
+- Side effects: c, l, e, a, r, s,  , t, h, e,  , s, p, a, n, ,,  , r, e, l, i, n, k, s,  , g, l, o, b, a, l, s, ,,  , c, a, l, l, s,  , R, e, n, d, e, r, M, o, d, e, _, C, r, e, a, t, e, M, e, t, h, o, d,  , f, o, u, r,  , t, i, m, e, s,  , (, n, a, t, i, v, e, )
+- Test result: 1 dedicated case passed against retail; golden vector recorded.
+- Limitations: Only the boundary windows are watched rather than the whole 43 KiB cleared span; the start and end windows pin the length.
+- Notes: the pointer-walk clear was rewritten to an indexed guest clear and the store_subpiece8 to a guest byte store.
+
+### `PointLightObj_GetInfo` @ `0x005313F0`
+
+- Source: `src/misc/PointLightObj_GetInfo.c`
+- Test: `tests/native/test_PointLightObj_GetInfo.py::test_PointLightObj_GetInfo`
+- Oracle provenance: US retail 0x005313F0: rep movsd 6 words from [arg1+0x20] to arg2; stores zero/1.0 fixed lights at +0x18..+0x48; copies [arg1+0x74] to +0x4c; if [arg2+0x50] is non-null copies the ten bytes at 0x0054F830.
+- Fixture provenance: Two cases seed a source object with distinct words at +0x20..+0x37 and +0x74, an info buffer with the name pointer null or set, and the ten-byte name string.
+- Observables compared: the info buffer and name buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , i, n, f, o,  , b, u, f, f, e, r,  , a, n, d,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two pointer states are exercised.
+- Notes: igi_subpiece32/16 string reads rewritten to guest reads.
+
+### `RigidDynCubeObj_GetEvent1` @ `0x004C56E0`
+
+- Source: `src/anim/RigidDynCubeObj_GetEvent1.c`
+- Test: `tests/native/test_RigidDynCubeObj_GetEvent1.py::test_RigidDynCubeObj_GetEvent1`
+- Oracle provenance: US retail 0x004C56E0: mov al, byte ptr [0x00547F3C+1]; ret.
+- Fixture provenance: Five cases place the value in byte +1 of the dword at 0x00547F3C with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the low byte of eax is defined by retail; the harness compares the full masked return with the event table mask.
+- Notes: igi_subpiece8 +1 rewritten to the guest byte read.
+
+### `RigidDynCubeObj_GetEvent2` @ `0x004C56F0`
+
+- Source: `src/anim/RigidDynCubeObj_GetEvent2.c`
+- Test: `tests/native/test_RigidDynCubeObj_GetEvent2.py::test_RigidDynCubeObj_GetEvent2`
+- Oracle provenance: US retail 0x004C56F0: mov al, byte ptr [0x00547F3C+2]; ret.
+- Fixture provenance: Five cases place the value in byte +2 of the dword at 0x00547F3C with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the low byte of eax is defined by retail; the harness compares the full masked return with the event table mask.
+- Notes: igi_subpiece8 +2 rewritten to the guest byte read.
+
+### `RigidDynCubeObj_GetEvent3` @ `0x004C5700`
+
+- Source: `src/anim/RigidDynCubeObj_GetEvent3.c`
+- Test: `tests/native/test_RigidDynCubeObj_GetEvent3.py::test_RigidDynCubeObj_GetEvent3`
+- Oracle provenance: US retail 0x004C5700: mov al, byte ptr [0x00547F3C+3]; ret.
+- Fixture provenance: Five cases place the value in byte +3 of the dword at 0x00547F3C with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the low byte of eax is defined by retail; the harness compares the full masked return with the event table mask.
+- Notes: igi_subpiece8 +3 rewritten to the guest byte read.
+
+### `ScreenGrab_ParamsChanged` @ `0x004EE600`
+
+- Source: `src/render/ScreenGrab_ParamsChanged.c`
+- Test: `tests/native/test_ScreenGrab_ParamsChanged.py::test_ScreenGrab_ParamsChanged`
+- Oracle provenance: US retail 0x004EE600: if [arg+0x20] is null allocates 0xB bytes and copies the eleven-byte name table 0x0054DCCC..; branch on +0x24 sets 0x0054DCBC=100000 and 0x00A70C5B=1 on the rising edge, else clears 0x00A70C5B and copies +0x24 to +0x25.
+- Fixture provenance: Three cases pass the already-allocated pointer so the name-allocation branch is not entered (the heap address differs between the src allocator and the oracle HeapAlloc stub), and cover the idle, rising-edge and steady states through the +0x24/+0x25 flags.
+- Observables compared: the group bytes and the two watched globals after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r,  , w, h, e, n,  , a, l, l, o, c, a, t, e, d,  , (, s, k, i, p, p, e, d,  , i, n,  , t, h, e, s, e,  , c, a, s, e, s, ),  , a, n, d,  , u, p, d, a, t, e, s,  , t, h, e,  , l, a, t, c, h,  , g, l, o, b, a, l, s
+- Test result: 3 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The allocation branch is not in the case set because the native allocator and the oracle HeapAlloc stub return different guest addresses, so the stored pointer cannot match byte for byte.
+- Notes: the name copy was rewritten to guest reads; the pointer store is a 32-bit guest word.
+
+### `SectorObject_GetType` @ `0x004DEE80`
+
+- Source: `src/object/SectorObject_GetType.c`
+- Test: `tests/native/test_SectorObject_GetType.py::test_SectorObject_GetType`
+- Oracle provenance: US retail 0x004DEE80: mov ax, word ptr [0x00548696]; ret. The high word at 0x00548694+2.
+- Fixture provenance: Five cases pack the low word as 0xDEAD and sweep the high word 0x0000, 0x0001, 0x7FFF, 0x8000, 0xFFFF.
+- Observables compared: eax (16-bit) versus retail, the watched 4-byte global after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece16 +2 rewritten to the guest word read.
+
+### `SplinePathNode_GetInfo` @ `0x005199D0`
+
+- Source: `src/anim/SplinePathNode_GetInfo.c`
+- Test: `tests/native/test_SplinePathNode_GetInfo.py::test_SplinePathNode_GetInfo`
+- Oracle provenance: US retail 0x005199D0: rep movsd 6 words from [arg1+0x20] to arg2; rep movsd 10 words from [arg1+0x38] to arg2+0x24; stores 0x46A00000 at +0x4c; non-null [arg2+0x50] copies the fourteen bytes at 0x0054ED68.
+- Fixture provenance: Two cases seed a source object with distinct words at +0x20..+0x37 and +0x38..+0x5f, an info buffer with the name pointer null or set, and the fourteen-byte name string.
+- Observables compared: the info buffer and name buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , i, n, f, o,  , b, u, f, f, e, r,  , a, n, d,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two pointer states are exercised.
+- Notes: the two pointer-walk copy loops were rewritten to indexed guest copies.
+
+### `SpotLightObj_GetInfo` @ `0x00531480`
+
+- Source: `src/misc/SpotLightObj_GetInfo.c`
+- Test: `tests/native/test_SpotLightObj_GetInfo.py::test_SpotLightObj_GetInfo`
+- Oracle provenance: US retail 0x00531480: same six-word copy from [arg1+0x20], fixed 1.0 light fields at +0x18..+0x48, [arg1+0x74] to +0x4c; non-null [arg2+0x50] copies the ten bytes at 0x0054F83C.
+- Fixture provenance: Two cases seed a source object with distinct words, an info buffer with the name pointer null or set, and the ten-byte name string at 0x0054F83C.
+- Observables compared: the info buffer and name buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , i, n, f, o,  , b, u, f, f, e, r,  , a, n, d,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two pointer states are exercised.
+- Notes: igi_subpiece32/16 string reads rewritten to guest reads.
+
+### `Train_ReadInputHandler` @ `0x0042B2F0`
+
+- Source: `src/vehicle/Train_ReadInputHandler.c`
+- Test: `tests/native/test_Train_ReadInputHandler.py::test_Train_ReadInputHandler`
+- Oracle provenance: US retail 0x0042B2F0: writes 0xBF800000 to the first word of *msg, then per-key throttle values from 0x00C28C62.. to the second word when the 0x00C28C7F/0x00C28CFF activation keys are held; spans the whole 0x3DCCCCCD..0x3F800000 table.
+- Fixture provenance: Three cases seed the 0x200-byte key block and pass a real message-pointer pair pointing at two sentinel words; cases cover no keys, the forward key 0x00C28C64 and the active branch with its negative counterpart clear.
+- Observables compared: both message words after the call versus retail, the key block after the call, eax versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , t, w, o,  , m, e, s, s, a, g, e,  , w, o, r, d, s
+- Test result: 3 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Not every key of the eleven-entry table is pressed in the fixture; the 0x00C28C64 case and the idle case pin the offsets.
+- Notes: the byte subpiece reads (+2/+3) rewritten to guest reads.
+
+### `WeaponType_Close` @ `0x00414810`
+
+- Source: `src/weapon/WeaponType_Close.c`
+- Test: `tests/native/test_WeaponType_Close.py::test_WeaponType_Close`
+- Oracle provenance: US retail 0x00414810: four ParamEnum_Free calls; loop over the 0x0057B18C count with stride 0x6E8 bytes freeing two pointers at each slot; seven TaskEvent_Free calls on the bytes of the two event dwords at 0x005391AC/0x005391B0; clears the count.
+- Fixture provenance: Three cases count 0, 1 and 2 with zeroed slots (so the frees are skipped) and the four ParamEnum headers seeded with the empty self-linked layout; the event dwords carry 0x44332211 and 0x88776655 so all seven byte extractions differ.
+- Observables compared: the table slots, event dword bytes and count after the call versus retail, eax versus retail
+- Side effects: f, r, e, e, s,  , t, a, b, l, e,  , p, o, i, n, t, e, r, s,  , w, h, e, n,  , n, o, n, -, z, e, r, o, ,,  , c, l, e, a, r, s,  , t, h, e,  , P, a, r, a, m, E, n, u, m,  , l, i, s, t,  , h, e, a, d, s,  , (, e, m, p, t, y,  , h, e, r, e, ), ,,  , u, p, d, a, t, e, s,  , t, h, e,  , e, v, e, n, t,  , t, a, b, l, e,  , b, y, t, e, s,  , a, n, d,  , z, e, r, o, s,  , t, h, e,  , c, o, u, n, t
+- Test result: 3 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The Mem_Free path for a non-zero slot is not exercised because the fixture cannot seed a real Mem_Alloc block from the test; the loop body runs with zero slots.
+- Notes: the eight byte subpiece reads and the pointer-walk loop were rewritten onto guest memory; the table loop indexes 0x0056E938 + index*0x6E8.
+
+### `WeaponType_GetInitEvent` @ `0x00413B10`
+
+- Source: `src/weapon/WeaponType_GetInitEvent.c`
+- Test: `tests/native/test_WeaponType_GetInitEvent.py::test_WeaponType_GetInitEvent`
+- Oracle provenance: US retail 0x00413B10: movzx eax, byte ptr [0x005391AD]; ret. Byte +1 of the 0x005391AC dword.
+- Fixture provenance: Five cases place the value in byte +1 with 0xAA/0x55/0xCC sentinels in the other bytes; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: As Weapon_GetFireEvent: the neighbours are sentinels.
+- Notes: igi_subpiece8 +1 rewritten to the guest byte read.
+
+### `WeaponType_GetSizeEvent2` @ `0x00413B30`
+
+- Source: `src/weapon/WeaponType_GetSizeEvent2.c`
+- Test: `tests/native/test_WeaponType_GetSizeEvent2.py::test_WeaponType_GetSizeEvent2`
+- Oracle provenance: US retail 0x00413B30: movzx eax, byte ptr [0x005391AF]; ret. Byte +3 of the 0x005391AC dword.
+- Fixture provenance: Five cases place the value in byte +3 with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece8 +3 rewritten to the guest byte read.
+
+### `Weapon_GetFireEvent` @ `0x00413B20`
+
+- Source: `src/weapon/Weapon_GetFireEvent.c`
+- Test: `tests/native/test_Weapon_GetFireEvent.py::test_Weapon_GetFireEvent`
+- Oracle provenance: US retail 0x00413B20: 0F B6 05 AE 91 53 00 movzx eax, byte ptr [0x005391AE]; C3 ret. The body reads byte +2 of the 0x005391AC event dword.
+- Fixture provenance: Five cases seed the dword at 0x005391AC with 0xAA/0x55/value/0xCC so only the third byte varies; the value sweeps 0x00, 0x01, 0x7F, 0x80, 0xFF. The watched window is the dword itself.
+- Observables compared: eax (zero-extended byte) versus retail, the 0x005391AC dword after the call versus retail
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded (tests/golden/weapon/Weapon_GetFireEvent.json).
+- Limitations: Neighbour bytes are sentinels rather than flushed memory values; the offset, not the neighbours, is what the case proves.
+- Notes: The helper token igi_subpiece8(&globalData_005391ac, 2) was rewritten to the guest-memory byte read.
+
+### `Weapon_GetTypeEvent` @ `0x00413B50`
+
+- Source: `src/weapon/Weapon_GetTypeEvent.c`
+- Test: `tests/native/test_Weapon_GetTypeEvent.py::test_Weapon_GetTypeEvent`
+- Oracle provenance: US retail 0x00413B50: movzx eax, byte ptr [0x005391B1]; ret. Byte +1 of the 0x005391B0 dword.
+- Fixture provenance: Five cases place the value in byte +1 with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece8 +1 rewritten to the guest byte read.
+
+### `Weapon_GetUnusedPointsEvent` @ `0x00413B60`
+
+- Source: `src/weapon/Weapon_GetUnusedPointsEvent.c`
+- Test: `tests/native/test_Weapon_GetUnusedPointsEvent.py::test_Weapon_GetUnusedPointsEvent`
+- Oracle provenance: US retail 0x00413B60: movzx eax, byte ptr [0x005391B2]; ret. Byte +2 of the 0x005391B0 dword.
+- Fixture provenance: Five cases place the value in byte +2 with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece8 +2 rewritten to the guest byte read.
+
 ### `FadeOut_Shutdown` @ `0x004E9410`
 
 - Source: `src/fadeout/FadeOut_Shutdown.c`
@@ -4990,7 +5230,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1804 retail-evidenced functions; only the entries
+1. Manually inspect the 1824 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
