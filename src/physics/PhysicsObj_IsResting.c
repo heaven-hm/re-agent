@@ -17,19 +17,28 @@
 
 int PhysicsObj_IsResting(PhysObj * physObj)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(physObj));
-  char charValue1;
+  rt_native_method_enter(0x004FC7B0u, "PhysicsObj_IsResting", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(physObj)));
+  uint8_t * object = (uint8_t *)igi_ptr((uintptr_t)physObj);
+  uint8_t saved = *((uint8_t *)igi_ptr((uintptr_t)((object + 0x690))));
 
-  charValue1 = *(char *)(object + 0x690);
-  *(uint8_t *)(object + 0x690) = 0;
-  if ((((0 < *(int32_t *)(object + 0x1b8)) && (charValue1 == '\0')) && (*(int32_t *)(object + 0x14c) == 0)) &&
-     ((*(float *)(object + 0xf8) < *(float *)(*(int32_t *)(object + 0x1b4) + 0x2cc) &&
-      (*(float *)(object + 0x140) * *(float *)(object + 0x140) +
-       *(float *)(object + 0x13c) * *(float *)(object + 0x13c) +
-       *(float *)(object + 0x138) * *(float *)(object + 0x138) <
-       *(float *)(*(int32_t *)(object + 0x1b4) + 0x2d0))))) {
-    return (int)(1);
+  *((uint8_t *)igi_ptr((uintptr_t)((object + 0x690)))) = 0;
+  if (!(0 < *((int32_t *)igi_ptr((uintptr_t)((object + 0x1b8))))) || saved != 0 || *((int32_t *)igi_ptr((uintptr_t)((object + 0x14c)))) != 0) {
+    return 0;
   }
-  return (int)(0);
+  uint8_t * body = (uint8_t *)igi_ptr((uintptr_t)*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1b4)))));
+  __typeof__(1.0) pressure = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0xf8)))));
+  __typeof__(1.0) pressure_limit = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((body + 0x2cc)))));
+  if (!((pressure < pressure_limit) || igi_nan_cmp(pressure) || igi_nan_cmp(pressure_limit))) {
+    return 0;
+  }
+  __typeof__(1.0) x = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x140)))));
+  __typeof__(1.0) y = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x13c)))));
+  __typeof__(1.0) z = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x138)))));
+  __typeof__(1.0) speed_limit = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((body + 0x2d0)))));
+  __typeof__(1.0) speed = x * x + y * y + z * z;
+  if (!((speed < speed_limit) || igi_nan_cmp(speed) || igi_nan_cmp(speed_limit))) {
+    return 0;
+  }
+  return 1;
 
 }
