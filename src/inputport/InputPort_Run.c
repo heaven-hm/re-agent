@@ -17,6 +17,7 @@
 
 void InputPort_Run(Task * task2)
 {
+  rt_native_method_enter(0x004ED560u, "InputPort_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   uint8_t * controller_entry;
   int32_t port_index;

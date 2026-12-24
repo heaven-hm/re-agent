@@ -547,3 +547,42 @@ SoldierRPG_UpdateInput	0x00456CF0	cdecl	c3 at 0x00456E32 -- `ret` with no immedi
 Viewport_GetRect	0x004E8200	cdecl	c3 at 0x004E8207 -- `ret` with no immediate, cdecl
 AIAction_MoveToEvent	0x0044D7D0	cdecl	c3 at 0x0044D85E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_MoveToEvent(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
 AIEvent_GetPos	0x0044D850	cdecl	c3 at 0x0044D86E -- bare `ret`, the one Vec3d* argument is popped by the caller (void AIEvent_GetPos(Vec3d * vec3D))
+AIAction_KickGrenade	0x0044D960	cdecl	c3 at 0x0044D9FD -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_KickGrenade(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_SetCombat	0x0044DAE0	cdecl	c3 at 0x0044DBB0 -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_SetCombat(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AnimScaleTask_Create	0x0052AE50	cdecl	c3 at 0x0052AF0D -- `ret` with no immediate, caller pops the arguments
+BinocularOverlay_DrawHandler	0x00472400	cdecl	c3 at 0x0047243D -- `ret` with no immediate, caller pops the arguments
+Grid_Print	0x004B77F0	cdecl	c3 at 0x004B7840 -- `ret` with no immediate, caller pops the arguments
+Hemicube_Free	0x005233A0	cdecl	c3 at 0x00523411 -- `ret` with no immediate, caller pops the arguments
+InputPort_Run	0x004ED560	cdecl	c3 at 0x004ED5A6 -- `ret` with no immediate, caller pops the arguments
+ParamExpression_Parse	0x004F0460	cdecl	c3 at 0x004F0498 -- `ret` with no immediate, caller pops the arguments
+ParamQTaskNote_Copy	0x004EF7F0	cdecl	c3 at 0x004EF824 -- `ret` with no immediate, caller pops the arguments
+SplineObjSegment_Delete	0x004E3F80	cdecl	c3 at 0x004E3FBE -- `ret` with no immediate, caller pops the arguments
+Resource_Find	0x004B64E0	cdecl	c3 at 0x004B64EF -- `ret` with no immediate, caller pops the arguments
+Car_GetMountedGun	0x0042FDD0	cdecl	c3 at 0x0042FDEB -- `ret` with no immediate, caller pops the arguments
+Heli_FindDoor	0x00431AC0	cdecl	c3 at 0x00431AD9 -- `ret` with no immediate, caller pops the arguments
+LocalDevice_Tell	0x0050A550	cdecl	c3 at 0x0050A563 -- `ret` with no immediate, caller pops the arguments
+HumanView_GetForward	0x004658A0	cdecl	c3 at 0x004658C2 -- `ret` with no immediate, cdecl
+SoundDefGraph_SetVolume	0x004EABD0	cdecl	c3 at 0x004EAC08 -- `ret` with no immediate, cdecl
+SoundDefSound_SetVolume	0x004E8B20	cdecl	c3 at 0x004E8B58 -- `ret` with no immediate, cdecl
+TransparencyList_Compare	0x005320D0	cdecl	c3 at 0x005320E6 -- `ret` with no immediate, cdecl
+SCameraLens_Hit	0x004422B0	cdecl	c3 at 0x004422EB -- `ret` with no immediate, cdecl
+ExplodeObject_HitHandler	0x00481E60	cdecl	c3 at 0x00481E98 -- `ret` with no immediate, cdecl
+Water_GetInfo	0x00519220	cdecl	c3 at 0x00519285 -- `ret` with no immediate, cdecl
+HumanPlayer_FadeHitFlash	0x00411300	cdecl	c3 at 0x00411341 -- `ret` with no immediate, cdecl
+ParamBool8_Format	0x004F0530	cdecl	c3 at 0x004F055A -- bare `ret`, the two arguments are popped by the caller (void ParamBool8_Format(char * text, ParamText * paramText))
+ParamExpression_Format	0x004F04A0	cdecl	c3 at 0x004F04C9 -- bare `ret`, the two arguments are popped by the caller (void ParamExpression_Format(char ** text, ParamText * paramText))
+ParamInt16_Format	0x004F0140	cdecl	c3 at 0x004F016A -- bare `ret`, the two arguments are popped by the caller (void ParamInt16_Format(int16_t * int16Ptr, ParamText * paramText))
+ParamInt32_Format	0x004F00E0	cdecl	c3 at 0x004F0109 -- bare `ret`, the two arguments are popped by the caller (void ParamInt32_Format(int * intPtr, ParamText * paramText))
+ParamString_Format	0x004F0430	cdecl	c3 at 0x004F0457 -- bare `ret`, the two arguments are popped by the caller (void ParamString_Format(char * text, ParamText * paramText))
+BandFilter_DrawPrim	0x004A36B0	cdecl	c3 (`ret`) at 004A36CB -- cdecl return with no immediate; the callee pops no arguments
+ComputerStartup_SortDraw	0x00466C60	cdecl	c3 (`ret`) at 00466C82 -- cdecl return with no immediate; the callee pops no arguments
+Display_UnsetMode	0x00491A50	cdecl	c3 (`ret`) at 00491A83 -- cdecl return with no immediate; the callee pops no arguments
+GFXCapsViewer_GetCaps	0x005196F0	cdecl	c3 (`ret`) at 0051970E -- cdecl return with no immediate; the callee pops no arguments
+HandiCamFilter_DrawPrim	0x004A4C90	cdecl	c3 (`ret`) at 004A4CAB -- cdecl return with no immediate; the callee pops no arguments
+LineFilter_DrawPrim	0x004A3530	cdecl	c3 (`ret`) at 004A354B -- cdecl return with no immediate; the callee pops no arguments
+Texture_ReloadAll	0x004B26C0	cdecl	c3 (`ret`) at 004B26DF -- cdecl return with no immediate; the callee pops no arguments
+HumanState_Update20	0x0040AD20	cdecl	c3 (`ret`) at 0040AD4D -- cdecl return with no immediate; the callee pops no arguments
+Qvm_CallHandler	0x004BD3F0	cdecl	c3 (`ret`) at 004BD42C -- cdecl return with no immediate; the callee pops no arguments
+Water_PostDraw	0x00518AB0	cdecl	c3 at 0x00518AE0 and 0x00518AF0 -- `ret` with no immediate, cdecl
+Water_PushLevel	0x00518B00	cdecl	c3 at 0x00518B34 -- `ret` with no immediate, cdecl
+Water_PopLevel	0x00518B40	cdecl	c3 at 0x00518B70 and 0x00518B80 -- `ret` with no immediate, cdecl

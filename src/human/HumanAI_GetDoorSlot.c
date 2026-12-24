@@ -18,7 +18,7 @@
 uint8_t HumanAI_GetDoorSlot(void)
 {
   rt_native_method_enter(0x00450CA0u, "HumanAI_GetDoorSlot", 0u);
-  if (globalData_0053c923 == -1) {
+  if (globalData_0053c923 == 0xFF) {
     globalData_0053c923 = TaskEvent_Alloc(0);
   }
   return (uint8_t)(globalData_0053c923);

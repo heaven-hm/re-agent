@@ -17,14 +17,16 @@
 
 void SCameraLens_Hit(SCameraLens * sCameraLens, float * floatPtr)
 {
-  int32_t length = (int32_t)igi_guest_addr((const void *)(sCameraLens));
-  int32_t arg = (int32_t)igi_guest_addr((const void *)(floatPtr));
-  float floatValue1;
+  rt_native_method_enter(0x004422B0u, "SCameraLens_Hit", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sCameraLens)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)));
+  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sCameraLens)))));
+  int32_t arg = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((floatPtr)))));
 
-  if ((*(char *)(*(int32_t *)(length + 0x25d0) + 0x170) == '\0') &&
-     (floatValue1 = *(float *)(arg + 4) + *(float *)(length + 0x104),
-     *(float *)(length + 0x104) = floatValue1, *(float *)(length + 0x108) <= floatValue1)) {
-    *(uint8_t *)(length + 0x25cc) = 1;
+  if (*((char *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((length + 0x25d0)))) + 0x170)))) == '\0') {
+    uint32_t sum = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((arg + 4))))) + igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x104))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((length + 0x104)))) = sum;
+    if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x108))))) <= igi_bits_float(sum)) {
+      *((uint8_t *)igi_ptr((uintptr_t)((length + 0x25cc)))) = 1;
+    }
   }
   return;
 
