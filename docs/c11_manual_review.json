@@ -1818,6 +1818,28 @@
    "test_result": "tests/test_x87_pair_appmain_winmain.py: 46 passed in 0.23s in my own worktree at head 5aff88298. Activation measured by the bridge myself on two heads: at e35d093be the function is REFUSED at stage abi / uses-x87 with evidence address 0x0048F7F5, mnemonic fld, bytes d9442410, 0 dispatch rows; at 5aff88298 it is ACTIVE with 7 dispatch rows in build/gen/src_dispatch.c and 0 rejections. RECORD NOT PROMOTED: no comparison of retail x86 against this body exists, so this entry is stored with accepted=false and the function stays out of the verified count.",
    "verification_scope": "PART (a), measured: the isolated x87 pair, 46 cases, retail bytes executed in Unicorn under control words 0x0E7F (truncation, the mode in force) and 0x027F (nearest), compared against an independent model of both modes. PART (b), reviewed at instruction level: the FPU self-check (9 instructions, expects -1 not -2), the message loop at 0x0048F841 (39 instructions: PeekMessageA(PM_NOREMOVE), GetMessageA whose zero return carries msg.wParam out, TranslateMessage, DispatchMessageA, exit to teardown on the quit flag) and the teardown at 0x0048F8A7 (17 instructions ending in ret 0x10 at 0x0048F8DE). COVERED SHARE: 65 of 263 instructions = 24.7%. NOT COVERED: the 185-instruction setup path (70.3%), and the 6-instruction self-check failure path at 0x0048F8E1."
   },
+  "App_SetErrorHandlers": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_App_SetErrorHandlers.py seeds the 0x20-byte handler block at 0x0093625C with 0xAA and watches the whole block, so a wrong handler value or a wide store into a neighbouring slot fails. Its three callees were also fixed to store 32 bits: they used to write an 8-byte CodePointer, zeroing the exit handler at 0x0093626C when Error_SetHandler ran.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the analyzer entry-recovery leftovers: the bare callback names were refused at takes-func-ptr and now go through igi_guest_function(); the callees Error_SetHandler, Error_SetExitHandler and Warning_SetHandler were storing an 8-byte CodePointer into a 4-byte slot and now store 32 bits.",
+   "observables": [
+    "handler words 0x0093625C..0x0093627C versus retail",
+    "the exit/error/warning/message-box handlers after all four calls"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00498900: 68 30 89 49 00 push 0x00498930; call 0x004AF8A0 (Error_SetExitHandler); 68 D0 88 49 00 push 0x004988D0; call 0x004AF860 (Error_SetHandler); push 0x004988D0; call 0x004AF880 (Warning_SetHandler); push 0x004988D0; call 0x004AF890 (Error_SetMessageBoxHandler); add esp,0x10; ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "calls the four handler setters, which store the guest code pointers at 0x0093626C, 0x00936268, 0x00936274 and 0x0093625C",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_App_SetErrorHandlers.py::test_App_SetErrorHandlers_installs_the_four_handlers",
+   "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the second handler given the wrong callback and the Warning_SetHandler call dropped, both as DiffResult comparisons."
+  },
   "AreaActivate_Activate": {
    "accepted": true,
    "fixture_provenance": "Retail sets the activation byte at object+0xB5 when it is zero and registers the script symbols through RegisterInt at object+0xa8, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.",
