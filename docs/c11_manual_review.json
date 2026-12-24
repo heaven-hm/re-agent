@@ -1061,6 +1061,23 @@
    "test_node": "tests/native/test_AnimScaleTask_Close.py::test_AnimScaleTask_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "Anim_GetLengthTicks": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the animation table chain for skeleton 0 / item 0 with a 2.5f length; retail rounds the loaded float to an integer.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D7040, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Anim_GetLengthTicks.py::test_Anim_GetLengthTicks_rounds_animation_length",
+   "test_result": ""
+  },
   "AppContext_SetActive": {
    "accepted": true,
    "fixture_provenance": "Two dedicated fixtures, split so each path fails alone. (1) test_AppContext_SetActive.py seeds the flag global 0x005C8BFC with 0xA5A5A5A5 and a null notification pointer, then calls with 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF -- values whose low byte is negative, whose low byte differs from the slot, or whose value a 32-bit-width store would reproduce -- and compares the stored flag against retail. (2) test_AppContext_SetActive_notification.py registers a REAL active native, AppContext_SetActiveCallback @ 0x0048F180, whose body stores its two parameters into 0x005C8C18 and 0x005C8C1C, so the callee itself records what it received; five values including 0x80, 0xFF and 0xFFFFFFFF make the extended byte differ from the raw slot, and the fixture asserts the recorded callback argument equals the RAW value and the recorded context equals 0x11223344. Nothing is faked on the C11 side: the harness runs strict native on both phases.",
@@ -1460,6 +1477,40 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_BackgroundFX_Run.py::test_BackgroundFX_Run_adds_one_to_timer",
+   "test_result": ""
+  },
+  "BandFilter_FillSolid": {
+   "accepted": true,
+   "fixture_provenance": "Seeds three band-filter floats; retail rounds each product by -255/-255/255 and fills the 256-word palette global.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004A26C0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BandFilter_FillSolid.py::test_BandFilter_FillSolid_fills_palette_from_three_floats",
+   "test_result": ""
+  },
+  "BandFilter_FillStripes": {
+   "accepted": true,
+   "fixture_provenance": "Seeds three band-filter floats; retail rounds the -128/-128/128 and -255/-255/255 sets and fills four 64-word stripes.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004A2600, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BandFilter_FillStripes.py::test_BandFilter_FillStripes_fills_striped_palette",
    "test_result": ""
   },
   "BinocularOverlay_Close": {
@@ -2087,6 +2138,23 @@
    "test_node": "tests/native/test_ComputerMap_Delete.py::test_ComputerMap_Delete_deletes_without_view",
    "test_result": ""
   },
+  "ComputerMenu_Create": {
+   "accepted": true,
+   "fixture_provenance": "Zeroed menu object; retail reads the display mode twice and stores half its two dimensions as floats.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046ABE0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ComputerMenu_Create.py::test_ComputerMenu_Create_initializes_menu_from_display_mode",
+   "test_result": ""
+  },
   "ComputerObject_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_ComputerObject_Close.py seeds every task-list pointer global with a real Mem block behind it, each task-type global with its table entry (pooled=0, used=1) and each task-event index global with its event slot, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -2447,6 +2515,23 @@
    "test_node": "tests/native/test_CreateTerrainTileMap.py::test_CreateTerrainTileMap",
    "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head."
   },
+  "CubeModifier_GetInfo": {
+   "accepted": true,
+   "fixture_provenance": "Copies six dwords from cubeModifier+0x28 into objInfo and sets the identity fields; the lod shift word at +0x70 is 2.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052B630, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_CubeModifier_GetInfo.py::test_CubeModifier_GetInfo_fills_object_info",
+   "test_result": ""
+  },
   "CubeModifier_Shutdown": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_CubeModifier_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -2782,6 +2867,23 @@
    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[d3d/Direct3D_RemoveRestoreCallback-1]",
    "test_result": "Reviewer-measured, full mask: OLD body `return 0;` -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30001). NEW body -> IDENTICAL, eax 0x00C30001 (the unlinked head 0x00C30000 | 1). The five committed sweep cases for the batch pass (5 passed) and the reviewer's own full-mask probe passes 8/8 across the four natives and both IsOther seeds. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare \u2014 measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. The native is active in this branch's build (source_file absent from src_native_rejections.json)."
   },
+  "DiscardTerrainArea_GetInfo": {
+   "accepted": true,
+   "fixture_provenance": "Copies six dwords from discardTerrainArea+0x20 into objInfo; the lod shift word at +0x68 is 1.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052BE70, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_DiscardTerrainArea_GetInfo.py::test_DiscardTerrainArea_GetInfo_fills_object_info",
+   "test_result": ""
+  },
   "DiscardTerrainArea_Shutdown": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_DiscardTerrainArea_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -2806,6 +2908,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_DiscardTerrainArea_Shutdown.py::test_DiscardTerrainArea_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "DiscardTerrain_GetInfo": {
+   "accepted": true,
+   "fixture_provenance": "Copies six dwords from discardTerrain+0xf0 into objInfo; the lod shift word at +0x150 is 3.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052C510, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_DiscardTerrain_GetInfo.py::test_DiscardTerrain_GetInfo_fills_object_info",
+   "test_result": ""
   },
   "DiscardTerrain_MaskVisible": {
    "accepted": true,
@@ -4097,6 +4216,23 @@
    "test_node": "tests/native/test_GlobalLight_Close.py::test_GlobalLight_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "GlobalLight_Create": {
+   "accepted": true,
+   "fixture_provenance": "Zeroed global-light object; retail writes five identity transform blocks and links the object into the global light slot.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005280E0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_GlobalLight_Create.py::test_GlobalLight_Create_initializes_light_blocks",
+   "test_result": ""
+  },
   "GraphNode_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_GraphNode_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -4818,6 +4954,24 @@
    "test_node": "tests/native/test_HumanPlayerInput_Close.py::test_HumanPlayerInput_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "HumanPlayer_CheckDeath": {
+   "accepted": true,
+   "fixture_provenance": "Current health 2.0f above threshold 1.0f, so the death branch is skipped.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the dead flag at human+0xcf5",
+    "the flag word at human+0x2f4"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00408420, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanPlayer_CheckDeath.py::test_HumanPlayer_CheckDeath_health_above_threshold_no_change",
+   "test_result": ""
+  },
   "HumanPlayer_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_HumanPlayer_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -4884,6 +5038,40 @@
    "source_inspected": true,
    "test_node": "tests/native/test_HumanPlayer_ParamChangedHandler.py::test_HumanPlayer_ParamChangedHandler",
    "test_result": "1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee."
+  },
+  "HumanPlayer_UpdateBodyInput": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the body-input mask state machine and a human whose input bytes and three movement floats are set; retail rebuilds the flag word at stateMachine+8.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004105C0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanPlayer_UpdateBodyInput.py::test_HumanPlayer_UpdateBodyInput_builds_flags_from_state",
+   "test_result": ""
+  },
+  "HumanPlayer_UpdateWeaponInput": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the weapon state machine, the weapon object chain at human+0x4ec and three action floats; retail rebuilds the flag word.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00410700, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanPlayer_UpdateWeaponInput.py::test_HumanPlayer_UpdateWeaponInput_builds_flags_from_weapon_state",
+   "test_result": ""
   },
   "HumanPlayer_WeaponComputerEnter": {
    "accepted": true,
@@ -5065,6 +5253,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Human_ActivateHandler.py::test_Human_ActivateHandler_activates_an_inactive_human",
    "test_result": "1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee."
+  },
+  "Human_ApplyGravity": {
+   "accepted": true,
+   "fixture_provenance": "Three velocity floats at 100.0f; retail multiplies x and y by 0.99f and computes (z - 84.74169f) * 0.99f.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00463770, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Human_ApplyGravity.py::test_Human_ApplyGravity_scales_three_velocity_components",
+   "test_result": ""
   },
   "Human_DeactivateHandler": {
    "accepted": true,
@@ -5453,6 +5658,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Keyboard_SetBlocked.py::test_Keyboard_SetBlocked_stores_the_byte",
    "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native."
+  },
+  "LODSettings_Changed": {
+   "accepted": true,
+   "fixture_provenance": "Seven float fields and one dword; retail scales six of them by 0.02f, copies the dword and scales the last float by 4096.0f.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EDAA0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_LODSettings_Changed.py::test_LODSettings_Changed_publishes_lod_scales",
+   "test_result": ""
   },
   "LODSettings_Shutdown": {
    "accepted": true,
@@ -6440,6 +6662,23 @@
    "test_node": "tests/native/test_Missile_Close.py::test_Missile_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "Missile_SteerKeyboard": {
+   "accepted": true,
+   "fixture_provenance": "Four keyboard bit bytes; retail shifts each by 7, subtracts the pairs and converts the integer result to a float.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00428A00, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Missile_SteerKeyboard.py::test_Missile_SteerKeyboard_converts_keyboard_bits_to_floats",
+   "test_result": ""
+  },
   "Mission_GetFirst": {
    "accepted": true,
    "fixture_provenance": "No fixture needed: no arguments, no memory access. The dedicated test calls h.check with no args and asserts both the C11 eax and the oracle eax.",
@@ -6572,6 +6811,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_NodeGrid_Find.py::test_NodeGrid_Find_head_hit",
    "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "NodeGrid_GetSize": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a GuestGraph whose single node has a 5.0f size; retail returns round(5.0 * 0.5) through both out pointers.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00453040, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_NodeGrid_GetSize.py::test_NodeGrid_GetSize_reports_grid_size_for_one_node",
+   "test_result": ""
   },
   "NodeGrid_Stamp": {
    "accepted": true,
@@ -7948,6 +8204,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_SoldierRPG_Close.py::test_SoldierRPG_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "SoldierRPG_UpdateInput": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the soldier state machine, its input bytes, two flags and a 3.5f reload float; retail rounds the float into human+0xd04.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the returned register and any watched memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00456CF0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SoldierRPG_UpdateInput.py::test_SoldierRPG_UpdateInput_builds_rpg_flags_and_ammo",
+   "test_result": ""
   },
   "Soldier_Close": {
    "accepted": true,

@@ -31,16 +31,13 @@
 #   allowance that lets the `abi` stage accept this function's x87 use without promoting it.
 0x00419800 BackgroundFX_Run src/fx/BackgroundFX_Run.c  # x87: fld m32, fadd m32, fstp m32
 0x0043C2B0 ExplodeMagicObj_Hit src/fx/ExplodeMagicObj_Hit.c  # x87: fld m32, fadd m32, fstp m32
-0x00429EF0 Missile_CopyParts src/vehicle/Missile_CopyParts.c  # x87: fld m32, fchs, fstp m32
 0x004D6550 BoneObj_UpdateAnimDirection src/anim/BoneObj_UpdateAnimDirection.c  # x87: fld m32, fcomp m32, fnstsw
 0x00498410 OffscreenBuffer_SetTarget src/render/OffscreenBuffer_SetTarget.c  # x87: fild m32, fstp m32
 0x0052B630 CubeModifier_GetInfo src/fx/CubeModifier_GetInfo.c  # x87: fild m32, fmul m32, fstp m32
 0x0052BE70 DiscardTerrainArea_GetInfo src/discardterrainarea/DiscardTerrainArea_GetInfo.c  # x87: fild m32, fstp m32
 0x0052C510 DiscardTerrain_GetInfo src/discardterrain/DiscardTerrain_GetInfo.c  # x87: fild m32, fstp m32
 0x00453040 NodeGrid_GetSize src/nodegrid/NodeGrid_GetSize.c  # x87: fld m32, fmul m32, fistp m64
-0x00452C60 NodeGrid_Acquire src/nodegrid/NodeGrid_Acquire.c  # x87: fld m32, fmul m32, fistp m64
 0x004894B0 LevelFlow_GetTicksLeft src/core/LevelFlow_GetTicksLeft.c  # x87: fld m32, fmul m32, fistp m64
-0x005127E0 Glow_ReadBufferHandler src/fx/Glow_ReadBufferHandler.c  # x87: fld m32, fsub m32, fistp m64
 0x004D7040 Anim_GetLengthTicks src/anim/Anim_GetLengthTicks.c  # x87: fld m32, fistp m64
 0x00428A00 Missile_SteerKeyboard src/vehicle/Missile_SteerKeyboard.c  # x87: fild m32, fstp m32
 0x00408420 HumanPlayer_CheckDeath src/human/HumanPlayer_CheckDeath.c  # x87: fld m32, fcomp m32, fnstsw

@@ -1,0 +1,140 @@
+{
+ "cases": [
+  {
+   "case_id": "test_NodeGrid_GetSize_reports_grid_size_for_one_node-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10973736,
+      "bytes": "0100"
+     },
+     {
+      "addr": 10973740,
+      "bytes": "20000000"
+     },
+     {
+      "addr": 11534364,
+      "bytes": "0100"
+     },
+     {
+      "addr": 11534424,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11534428,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11534444,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11538472,
+      "bytes": "0000a040"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11542532,
+      "bytes": "02000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6c404e9f5bba5ec500b8629e481407e0547275fe037b473bcbdaa69c03930b4e",
+   "inputs": {
+    "args": [
+     11542528,
+     11542532,
+     11534336,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 10973736,
+      "bytes": "0100"
+     },
+     {
+      "addr": 10973740,
+      "bytes": "20000000"
+     },
+     {
+      "addr": 11534364,
+      "bytes": "0100"
+     },
+     {
+      "addr": 11534424,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11534428,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11534444,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11538472,
+      "bytes": "0000a040"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "NodeGrid_GetSize:0",
+    "test_node": "tests/native/test_NodeGrid_GetSize.py::test_NodeGrid_GetSize_reports_grid_size_for_one_node"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f6c9018042d6b52d2b8658b984dcf97d6410701634dc278e56357f12196b7930",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:06:04Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b6d015aa1157ef2d97d8b9947485a67501ca421cbdc8f19ce552462c4aa51379",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@29dff1958"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4534336,
+  "arg_is_ptr": [
+   0,
+   1,
+   2
+  ],
+  "module": "nodegrid",
+  "nargs": 4,
+  "ret_mask": 0,
+  "signature": "void NodeGrid_GetSize(int * intPtr, int * intPtr2, Graph * graph2, int intValue)",
+  "source": "src/nodegrid/NodeGrid_GetSize.c",
+  "symbol": "NodeGrid_GetSize"
+ }
+}

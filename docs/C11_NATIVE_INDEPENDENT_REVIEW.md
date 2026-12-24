@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 432 |
-| - oracle bucket | 432 |
+| VERIFIED (total) | 448 |
+| - oracle bucket | 448 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 432 |
+| VERIFIED | 448 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -5260,6 +5260,198 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Single non-clamped value; the clamp branch is unexercised.
 - Notes: 
 
+### `CubeModifier_GetInfo` @ `0x0052B630`
+
+- Source: `src/fx/CubeModifier_GetInfo.c`
+- Test: `tests/native/test_CubeModifier_GetInfo.py::test_CubeModifier_GetInfo_fills_object_info`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052B630, executed in the Unicorn oracle.
+- Fixture provenance: Copies six dwords from cubeModifier+0x28 into objInfo and sets the identity fields; the lod shift word at +0x70 is 2.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `DiscardTerrainArea_GetInfo` @ `0x0052BE70`
+
+- Source: `src/discardterrainarea/DiscardTerrainArea_GetInfo.c`
+- Test: `tests/native/test_DiscardTerrainArea_GetInfo.py::test_DiscardTerrainArea_GetInfo_fills_object_info`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052BE70, executed in the Unicorn oracle.
+- Fixture provenance: Copies six dwords from discardTerrainArea+0x20 into objInfo; the lod shift word at +0x68 is 1.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `DiscardTerrain_GetInfo` @ `0x0052C510`
+
+- Source: `src/discardterrain/DiscardTerrain_GetInfo.c`
+- Test: `tests/native/test_DiscardTerrain_GetInfo.py::test_DiscardTerrain_GetInfo_fills_object_info`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052C510, executed in the Unicorn oracle.
+- Fixture provenance: Copies six dwords from discardTerrain+0xf0 into objInfo; the lod shift word at +0x150 is 3.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `GlobalLight_Create` @ `0x005280E0`
+
+- Source: `src/globallight/GlobalLight_Create.c`
+- Test: `tests/native/test_GlobalLight_Create.py::test_GlobalLight_Create_initializes_light_blocks`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005280E0, executed in the Unicorn oracle.
+- Fixture provenance: Zeroed global-light object; retail writes five identity transform blocks and links the object into the global light slot.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Missile_SteerKeyboard` @ `0x00428A00`
+
+- Source: `src/vehicle/Missile_SteerKeyboard.c`
+- Test: `tests/native/test_Missile_SteerKeyboard.py::test_Missile_SteerKeyboard_converts_keyboard_bits_to_floats`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00428A00, executed in the Unicorn oracle.
+- Fixture provenance: Four keyboard bit bytes; retail shifts each by 7, subtracts the pairs and converts the integer result to a float.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Human_ApplyGravity` @ `0x00463770`
+
+- Source: `src/human/Human_ApplyGravity.c`
+- Test: `tests/native/test_Human_ApplyGravity.py::test_Human_ApplyGravity_scales_three_velocity_components`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00463770, executed in the Unicorn oracle.
+- Fixture provenance: Three velocity floats at 100.0f; retail multiplies x and y by 0.99f and computes (z - 84.74169f) * 0.99f.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `LODSettings_Changed` @ `0x004EDAA0`
+
+- Source: `src/render/LODSettings_Changed.c`
+- Test: `tests/native/test_LODSettings_Changed.py::test_LODSettings_Changed_publishes_lod_scales`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EDAA0, executed in the Unicorn oracle.
+- Fixture provenance: Seven float fields and one dword; retail scales six of them by 0.02f, copies the dword and scales the last float by 4096.0f.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerMenu_Create` @ `0x0046ABE0`
+
+- Source: `src/menu/ComputerMenu_Create.c`
+- Test: `tests/native/test_ComputerMenu_Create.py::test_ComputerMenu_Create_initializes_menu_from_display_mode`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046ABE0, executed in the Unicorn oracle.
+- Fixture provenance: Zeroed menu object; retail reads the display mode twice and stores half its two dimensions as floats.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanPlayer_UpdateBodyInput` @ `0x004105C0`
+
+- Source: `src/human/HumanPlayer_UpdateBodyInput.c`
+- Test: `tests/native/test_HumanPlayer_UpdateBodyInput.py::test_HumanPlayer_UpdateBodyInput_builds_flags_from_state`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004105C0, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the body-input mask state machine and a human whose input bytes and three movement floats are set; retail rebuilds the flag word at stateMachine+8.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanPlayer_UpdateWeaponInput` @ `0x00410700`
+
+- Source: `src/human/HumanPlayer_UpdateWeaponInput.c`
+- Test: `tests/native/test_HumanPlayer_UpdateWeaponInput.py::test_HumanPlayer_UpdateWeaponInput_builds_flags_from_weapon_state`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00410700, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the weapon state machine, the weapon object chain at human+0x4ec and three action floats; retail rebuilds the flag word.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoldierRPG_UpdateInput` @ `0x00456CF0`
+
+- Source: `src/human/SoldierRPG_UpdateInput.c`
+- Test: `tests/native/test_SoldierRPG_UpdateInput.py::test_SoldierRPG_UpdateInput_builds_rpg_flags_and_ammo`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00456CF0, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the soldier state machine, its input bytes, two flags and a 3.5f reload float; retail rounds the float into human+0xd04.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Anim_GetLengthTicks` @ `0x004D7040`
+
+- Source: `src/anim/Anim_GetLengthTicks.c`
+- Test: `tests/native/test_Anim_GetLengthTicks.py::test_Anim_GetLengthTicks_rounds_animation_length`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D7040, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the animation table chain for skeleton 0 / item 0 with a 2.5f length; retail rounds the loaded float to an integer.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BandFilter_FillSolid` @ `0x004A26C0`
+
+- Source: `src/fx/BandFilter_FillSolid.c`
+- Test: `tests/native/test_BandFilter_FillSolid.py::test_BandFilter_FillSolid_fills_palette_from_three_floats`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004A26C0, executed in the Unicorn oracle.
+- Fixture provenance: Seeds three band-filter floats; retail rounds each product by -255/-255/255 and fills the 256-word palette global.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BandFilter_FillStripes` @ `0x004A2600`
+
+- Source: `src/fx/BandFilter_FillStripes.c`
+- Test: `tests/native/test_BandFilter_FillStripes.py::test_BandFilter_FillStripes_fills_striped_palette`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004A2600, executed in the Unicorn oracle.
+- Fixture provenance: Seeds three band-filter floats; retail rounds the -128/-128/128 and -255/-255/255 sets and fills four 64-word stripes.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `NodeGrid_GetSize` @ `0x00453040`
+
+- Source: `src/nodegrid/NodeGrid_GetSize.c`
+- Test: `tests/native/test_NodeGrid_GetSize.py::test_NodeGrid_GetSize_reports_grid_size_for_one_node`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00453040, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a GuestGraph whose single node has a 5.0f size; retail returns round(5.0 * 0.5) through both out pointers.
+- Observables compared: the returned register and any watched memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanPlayer_CheckDeath` @ `0x00408420`
+
+- Source: `src/human/HumanPlayer_CheckDeath.c`
+- Test: `tests/native/test_HumanPlayer_CheckDeath.py::test_HumanPlayer_CheckDeath_health_above_threshold_no_change`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00408420, executed in the Unicorn oracle.
+- Fixture provenance: Current health 2.0f above threshold 1.0f, so the death branch is skipped.
+- Observables compared: the dead flag at human+0xcf5, the flag word at human+0x2f4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -5362,7 +5554,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1835 retail-evidenced functions; only the entries
+1. Manually inspect the 1851 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

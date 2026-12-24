@@ -1,0 +1,85 @@
+{
+ "cases": [
+  {
+   "case_id": "test_DiscardTerrain_GetInfo_fills_object_info-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534576,
+      "bytes": "0d0c0b0a11100f0e"
+     },
+     {
+      "addr": 11534672,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11535360,
+      "bytes": "0d0c0b0a11100f0e000000000000000000000000000000000000000000000000000000000000803f0000000000000000000000000000803f0000000000000000000000000000803f000000000000004d0000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fc9030972b139c571496fd92bf70fc955c3109f0c24d492a6f5ab5cf2338b81b",
+   "inputs": {
+    "args": [
+     11534336,
+     11535360
+    ],
+    "mem": [
+     {
+      "addr": 11534576,
+      "bytes": "0d0c0b0a11100f0e"
+     },
+     {
+      "addr": 11534672,
+      "bytes": "03000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "DiscardTerrain_GetInfo:0",
+    "test_node": "tests/native/test_DiscardTerrain_GetInfo.py::test_DiscardTerrain_GetInfo_fills_object_info"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "74fde147878f20cceb767ad4b0ec1daf157277613356455fce4692ab47c1ee4d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:06:02Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b6d015aa1157ef2d97d8b9947485a67501ca421cbdc8f19ce552462c4aa51379",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@29dff1958"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5424400,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "discardterrain",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void DiscardTerrain_GetInfo(DiscardTerrain * discardTerrain, ObjInfo * objInfo)",
+  "source": "src/discardterrain/DiscardTerrain_GetInfo.c",
+  "symbol": "DiscardTerrain_GetInfo"
+ }
+}
