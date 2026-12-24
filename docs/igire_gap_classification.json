@@ -4,7 +4,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 248,
+  "without_dedicated_test_file": 246,
   "classes": {
    "PARTIALLY_TESTED": 1100,
    "NO_TEST": 2
@@ -380,7 +380,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "retail_oracle_tests": "tests/native/test_Anim_GetId.py"
   },
   {
    "name": "Anim_GetInst",
@@ -1759,14 +1759,14 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/modules/test_render_handlers.py"
+   "retail_oracle_tests": "tests/igire/animcam_dirlight_test.py"
   },
   {
    "name": "DirlightKeyframe_GetParams",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/modules/test_render_handlers.py"
+   "retail_oracle_tests": "tests/igire/animcam_dirlight_test.py"
   },
   {
    "name": "Dirlight_GetParams",
@@ -2270,14 +2270,14 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_misc.py"
+   "retail_oracle_tests": "tests/igire/define_fade_test.py"
   },
   {
    "name": "FadeOutEnd_New",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_misc.py"
+   "retail_oracle_tests": "tests/igire/define_fade_test.py"
   },
   {
    "name": "FadeOutStart_Delete",
@@ -2291,14 +2291,14 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_FadeOutStart_Draw.py"
+   "retail_oracle_tests": "tests/igire/define_fade_test.py"
   },
   {
    "name": "FadeOutStart_New",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_misc.py"
+   "retail_oracle_tests": "tests/igire/define_fade_test.py"
   },
   {
    "name": "FadeOut_FreeScene",
@@ -2690,14 +2690,14 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_fx.py"
+   "retail_oracle_tests": "tests/igire/define_fade_test.py"
   },
   {
    "name": "GlowTask_Shutdown",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_GlowTask_Shutdown.py"
+   "retail_oracle_tests": "tests/igire/define_fade_test.py"
   },
   {
    "name": "Glow_Shutdown",
@@ -3712,21 +3712,21 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/modules/test_camera_lensflare.py"
+   "retail_oracle_tests": "tests/igire/litmap_lensflare_test.py"
   },
   {
    "name": "LensflareItem_GetParams",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/modules/test_camera_lensflare.py"
+   "retail_oracle_tests": "tests/igire/litmap_lensflare_test.py"
   },
   {
    "name": "Lensflare_Changed",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/modules/test_camera_lensflare.py"
+   "retail_oracle_tests": "tests/igire/litmap_lensflare_test.py"
   },
   {
    "name": "Lensflare_Create",
@@ -3747,7 +3747,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/modules/test_camera_lensflare.py"
+   "retail_oracle_tests": "tests/igire/litmap_lensflare_test.py"
   },
   {
    "name": "LevelFlow_Changed",
@@ -6533,7 +6533,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "retail_oracle_tests": "tests/native/test_SplinePathNode_Delete.py"
   },
   {
    "name": "SplinePathNode_GetParamTable",
@@ -7037,7 +7037,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_misc.py"
+   "retail_oracle_tests": "tests/igire/define_fade_test.py"
   },
   {
    "name": "TerraDraw_Draw",
