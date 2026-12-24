@@ -192624,7 +192624,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_TaskEvent_Alloc2.py::test_TaskEvent_Alloc2_returns_the_first_free_slot",
     "source_inspected": true,
@@ -192745,7 +192745,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_TaskEvent_Set.py::test_TaskEvent_Set_writes_the_event_record",
     "source_inspected": true,
@@ -192866,7 +192866,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_TaskEvent_Set2.py::test_TaskEvent_Set2_writes_the_event_record",
     "source_inspected": true,
@@ -192983,7 +192983,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Task_FindLastChild.py::test_Task_FindLastChild_returns_a_matching_node",
     "source_inspected": true,
@@ -193100,7 +193100,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Task_FindNext.py::test_Task_FindNext_returns_the_matching_node",
     "source_inspected": true,
@@ -193217,7 +193217,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Task_FindPrev.py::test_Task_FindPrev_returns_a_matching_node",
     "source_inspected": true,
@@ -193336,7 +193336,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_TaskType_IsA.py::test_TaskType_IsA_follows_one_hop_to_the_base",
     "source_inspected": true,
@@ -193454,7 +193454,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Game_SetPaused.py::test_Game_SetPaused_stores_the_byte",
     "source_inspected": true,
@@ -193579,7 +193579,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_AITarget_Remove.py::test_AITarget_Remove_shifts_the_entry_out",
     "source_inspected": true,
@@ -193702,7 +193702,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_NodeGrid_Stamp.py::test_NodeGrid_Stamp_adds_the_stamp_value",
     "source_inspected": true,
@@ -193823,7 +193823,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_AIDetection_AddMaskType.py::test_AIDetection_AddMaskType_uses_the_first_free_slot",
     "source_inspected": true,
@@ -193941,7 +193941,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_AppMain_SetRunning.py::test_AppMain_SetRunning_stores_the_byte",
     "source_inspected": true,
@@ -194059,7 +194059,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Keyboard_SetBlocked.py::test_Keyboard_SetBlocked_stores_the_byte",
     "source_inspected": true,
@@ -194177,7 +194177,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_TextWin_SetVisible.py::test_TextWin_SetVisible_stores_the_sign_extended_flag",
     "source_inspected": true,
@@ -194295,7 +194295,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Tga_WriteHeader.py::test_Tga_WriteHeader_fills_the_header",
     "source_inspected": true,
@@ -194416,7 +194416,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_ParamEvent_Free.py::test_ParamEvent_Free_clears_the_indexed_byte",
     "source_inspected": true,
@@ -194539,7 +194539,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Graph_SetNodeSize.py::test_Graph_SetNodeSize_updates_a_known_type",
     "source_inspected": true,
@@ -194659,7 +194659,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Lzss_ContractNode.py::test_Lzss_ContractNode_rewrites_the_left_link",
     "source_inspected": true,
@@ -194773,7 +194773,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "46ec70b0d",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Lzss_FindNextNode.py::test_Lzss_FindNextNode_returns_the_parent_of_a_leaf",
     "source_inspected": true,

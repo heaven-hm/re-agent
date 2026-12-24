@@ -17,7 +17,7 @@
 
 void Heli_LoadState(Heli * heli, void ** msg)
 {
-  rt_native_method_enter(0x00432F20u, "Heli_LoadState", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg))))));
+  rt_native_method_enter(0x00432F20u, "Heli_LoadState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   uint32_t handle = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
   uint32_t message = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg)))));
   Vehicle_LoadState(((Vehicle *)igi_ptr((uintptr_t)((handle)))), ((void **)igi_ptr((uintptr_t)((message)))));

@@ -3,7 +3,7 @@
  *
  * Name      : NodeGrid_Stamp
  * Module    : nodegrid
- * Signature : void NodeGrid_Stamp(NodeGrid * nodeGrid, int intValue, int intValue4, char character)
+ * Signature : void NodeGrid_Stamp(NodeGrid * nodeGrid, int offset_x, int offset_y, char add_value)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,13 @@
  */
 #include "nodegrid.h"
 
-void NodeGrid_Stamp(NodeGrid * nodeGrid, int intValue, int intValue4, char character)
+void NodeGrid_Stamp(NodeGrid * nodeGrid, int offset_x, int offset_y, char add_value)
 {
-  rt_native_method_enter(0x00452B80u, "NodeGrid_Stamp", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(nodeGrid)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue4), (uint64_t)(uint32_t)(character));
+  rt_native_method_enter(0x00452B80u, "NodeGrid_Stamp", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(nodeGrid)), (uint64_t)(uint32_t)(offset_x), (uint64_t)(uint32_t)(offset_y), (uint64_t)(uint32_t)(add_value));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((nodeGrid)))));
-  int32_t coordX = (int32_t)(intValue);
-  int32_t coordY = (int32_t)(intValue4);
-  int32_t add = (int32_t)(character);
+  int32_t coordX = (int32_t)(offset_x);
+  int32_t coordY = (int32_t)(offset_y);
+  int32_t add = (int32_t)(add_value);
   int32_t * ptrVal1;
   int32_t intValue2;
   int32_t intValue3;
