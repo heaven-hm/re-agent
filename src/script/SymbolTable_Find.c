@@ -29,7 +29,10 @@ char SymbolTable_Find(SymbolTable * symbolTable, Symbol ** symbolPtr, const char
   bool byteValue7;
 
   intValue4 = SymbolTable_Hash((const char *)(uintptr_t)(name), (unsigned int)(table[1]));
-  uintPtr2 = *((uint32_t **)igi_ptr((uintptr_t)((*table + intValue4 * 0xc))));
+  /* The bucket slot holds a 32-bit guest address: read it as a dword and translate it.
+     Reading it as a pointer-sized value would both take 8 bytes and leave a guest
+     address in a host pointer (the bucket list head at (*table + hash*0xc), 0x004C04B5). */
+  uintPtr2 = (uint32_t *)igi_ptr((uintptr_t)(*(uint32_t *)igi_ptr((uintptr_t)((*table + intValue4 * 0xc)))));
   uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
   do {
     if (uintPtr3 == (uint32_t *)0x0) {
