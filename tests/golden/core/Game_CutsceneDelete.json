@@ -1,0 +1,103 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Game_CutsceneDelete-0",
+   "expected": {
+    "eax": 11665408,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749424,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11538432,
+      "bytes": ""
+     },
+     {
+      "addr": 11542528,
+      "bytes": "00000000000000000010b000"
+     },
+     {
+      "addr": 11665408,
+      "bytes": "0100000000000000000000000000f03f747c560000000000a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11665664,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3262b72d37029d0508ed6f38c030c916239ac5271d47e8be4605a560f7afd09d",
+   "inputs": {
+    "args": [
+     11665408
+    ],
+    "mem": [
+     {
+      "addr": 5749424,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11538432,
+      "bytes": ""
+     },
+     {
+      "addr": 11542528,
+      "bytes": "00000000000000000010b000"
+     },
+     {
+      "addr": 11665408,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11665664,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_CutsceneDelete:0",
+    "test_node": "tests/native/test_Game_CutsceneDelete.py::test_Game_CutsceneDelete"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "6aaae131fd2809c0489ae676af4a16d334c43cc18018ade1b0b03ae25488f41f",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:44:22Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "fc073de7b20123ff9c84bad90ea3124be3b2ab5e952921483f275448a7ad0fc7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "batch2-head"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4283056,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/Game_CutsceneDelete.c",
+  "symbol": "Game_CutsceneDelete"
+ }
+}
