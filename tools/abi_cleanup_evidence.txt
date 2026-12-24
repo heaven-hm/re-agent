@@ -650,6 +650,9 @@ SectorObject_Slot9	0x004DE2D0	cdecl	c3 (`ret`) at 004DE358 -- cdecl return with 
 SectorObject_Slot10	0x004DE240	cdecl	c3 (`ret`) at 004DE2C8 -- cdecl return with no immediate; the callee pops no arguments
 Mesh3D_GetBoneWorldVertex	0x004D0930	cdecl	c3 at 0x004D0947 -- bare `ret`, the one out pointer argument is popped by the caller (uint32_t Mesh3D_GetBoneWorldVertex(uint32_t * out))
 QscGen_Init	0x004BC920	cdecl	c3 at 0x004BC940 -- bare `ret`, no arguments (void QscGen_Init(void))
+Texture_Shutdown	0x004B2250	cdecl	c3 at 0x004B22E4 -- plain `ret`, caller pops (void, no arguments)
+World_Shutdown	0x004C5AA0	cdecl	c3 at 0x004C5B15 -- plain `ret`, caller pops (void, no arguments)
+QCube_Shutdown	0x004D1260	cdecl	c3 at 0x004D12BA -- plain `ret`, caller pops (void, no arguments)
 StatusMessageScreen_RemoveLine	0x00485D20	cdecl	c3 at 0x00485DA5 -- bare `ret`, the two arguments are popped by the caller (void StatusMessageScreen_RemoveLine(StatusMessageScreen * statusMessageScreen, int intValue))
 SectorObject_Create	0x004DDF60	cdecl	c3 at 0x004DDFE4 -- bare `ret`, the argument is popped by the caller (void SectorObject_Create(SectorObject * sectorObject))
 TaskEvent_WarnLeaks	0x00401270	cdecl	c3 at 0x00401294 -- bare `ret`, no arguments (void TaskEvent_WarnLeaks(void))

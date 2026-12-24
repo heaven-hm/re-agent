@@ -17,6 +17,7 @@
 
 void Texture_Shutdown(void)
 {
+  rt_native_method_enter(0x004B2250u, "Texture_Shutdown", 0u);
   D3DTex_Unregister();
   RenderMode_DeleteMethod((int)(globalData_00546fa8));
   RenderMode_DeleteMethod((int)(globalData_00546fac));

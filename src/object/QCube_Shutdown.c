@@ -17,6 +17,7 @@
 
 void QCube_Shutdown(void)
 {
+  rt_native_method_enter(0x004D1260u, "QCube_Shutdown", 0u);
   TaskEvent_UnmapSlot((uint8_t)(0xf));
   TaskEvent_UnmapSlot((uint8_t)(0x10));
   TaskEvent_Free(0xf);
