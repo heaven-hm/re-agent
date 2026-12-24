@@ -2494,6 +2494,26 @@
    "test_node": "tests/native/test_BoneObj_ReleaseBlendNodeData.py::test_BoneObj_ReleaseBlendNodeData_calls_callback_and_clears",
    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
+  "BoneObj_SetFrameRate": {
+   "accepted": true,
+   "fixture_provenance": "Six cases pass frame-rate bit patterns 0x41700000 (15), 0x45960000 (4800), 0x41200000 (10), 0xBF800000 (-1), 0x00000000 (0) and 0x7FC00000 (NaN) into the global 0x00A54658, which is seeded with 0x11223344 first.",
+   "limitations": [
+    "The 4800.0 constant at 0x534b14 is read from the image; the divide is done in IEEE double then rounded to float."
+   ],
+   "notes": "The decompiled body used a double division with a float parameter; retail is fld/fdiv/fstp on 32-bit floats, so the parameter is uint32_t rate_bits and the body divides through igi_bits_float/igi_float_bits.",
+   "observables": [
+    "global dword at 0x00A54658 equals retail after the divide",
+    "x87 top and control word versus retail"
+   ],
+   "oracle_provenance": "US retail 0x004D2D30: `fld dword ptr [0x534b14]` (4800.0) / `fdiv dword ptr [esp+4]` / `fstp dword ptr [0xa54658]` / `ret`.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+   "side_effects": "writes 4800.0 / rate into 0x00A54658",
+   "source_inspected": true,
+   "test_node": "tests/native/test_BoneObj_SetFrameRate.py::test_BoneObj_SetFrameRate",
+   "test_result": "6 dedicated cases passed against the retail oracle; golden vector recorded."
+  },
   "BoneObj_SetRoot": {
    "accepted": true,
    "fixture_provenance": "Two cases pass distinct non-zero pairs (0x03000010/0x03000040 and 0x04000010/0x04000080) so first-vs-second argument is distinguishable; the test asserts masked eax and both slot writes (0xA538EC, 0xA538E8).",
@@ -8761,6 +8781,27 @@
    "test_node": "tests/native/test_LineFilter_New.py::test_LineFilter_New_returns_the_new_task",
    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation."
   },
+  "LineFilter_SetLevel": {
+   "accepted": true,
+   "fixture_provenance": "Five cases pass the task pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x2c and +0x34 and 0xFFFFFFFF at +0x30 are seeded.",
+   "limitations": [
+    "A synthetic 0x40-byte task block; no caller-side effect is exercised."
+   ],
+   "notes": "Same x87 copy shape as TransContext_SetUnk5C; the parameter is uint32_t level_bits stored unchanged.",
+   "observables": [
+    "dword at task+0x30 equals the argument bit pattern",
+    "sentinel dwords at +0x2c and +0x34 untouched",
+    "eax/esp/x87 top and control word versus retail"
+   ],
+   "oracle_provenance": "US retail 0x004A4FF0: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x30]` / `ret`.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+   "side_effects": "stores the 32-bit float pattern at task+0x30",
+   "source_inspected": true,
+   "test_node": "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel",
+   "test_result": "5 dedicated cases passed against the retail oracle; golden vector recorded."
+  },
   "ListBox_Activate": {
    "accepted": true,
    "fixture_provenance": "Retail sets the activation byte at object+0xBF0 when it is zero and registers the script symbols through RegisterInt2 at object+0xbe8, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.",
@@ -8939,6 +8980,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_List_RemHead.py::test_List_RemHead_non_empty",
    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "LocalDevice_Register": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_LocalDevice_Register.py runs the body through h.check with the seeded guest memory it writes (the device table entry) and watches that region; the fixture passes the state the callee needs.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared where retail returns no value.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare handler name LocalDevice_Init was replaced by igi_guest_function(\"LocalDevice_Init\") as the 32-bit guest address retail pushes to Device_Register.",
+   "observables": [
+    "the device table entry after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005098B0; retail pushes the guest address of LocalDevice_Init to Device_Register and returns at 0x0x005098C2 (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "calls Device_Register with the guest address of LocalDevice_Init",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_LocalDevice_Register.py::test_LocalDevice_Register",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c."
   },
   "LocalDevice_Tell": {
    "accepted": true,
@@ -10252,6 +10314,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_unlinks_and_frees_all_but_the_tail and ::test_ParamEnum_Free_head_only_chain_is_left_alone",
    "test_result": "Passes in the held-session differential run after the body rewrite."
+  },
+  "ParamEnum_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ParamEnum_Init.py runs the body through h.check with the seeded guest memory it writes (the ParamEnum header at the argument pointer) and watches that region; the fixture passes the state the callee needs.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared where retail returns no value.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare handler name ParamEnum_ForEachConstant was replaced by igi_guest_function(\"ParamEnum_ForEachConstant\") as the 32-bit guest address retail pushes to ParamEnum_Setup.",
+   "observables": [
+    "the ParamEnum header at the argument pointer after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1CD0; retail pushes the guest address of ParamEnum_ForEachConstant to ParamEnum_Setup and returns at 0x0x004F1CE2 (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "calls ParamEnum_Setup with the guest address of ParamEnum_ForEachConstant",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_ParamEnum_Init.py::test_ParamEnum_Init",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c."
   },
   "ParamEnum_Setup": {
    "accepted": true,
@@ -12282,6 +12365,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Siren_Delete.py::test_Siren_Delete",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
+  "SkyDome_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_SkyDome_Init.py runs the body through h.check with the seeded guest memory it writes (the SkyDome restore callback slot) and watches that region; the fixture passes the state the callee needs.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared where retail returns no value.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare handler name SkyDome_Restore was replaced by igi_guest_function(\"SkyDome_Restore\") as the 32-bit guest address retail pushes to Direct3D_AddRestoreCallback.",
+   "observables": [
+    "the SkyDome restore callback slot after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052D360; retail pushes the guest address of SkyDome_Restore to Direct3D_AddRestoreCallback and returns at 0x0x0052D36B (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "calls Direct3D_AddRestoreCallback with the guest address of SkyDome_Restore",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_SkyDome_Init.py::test_SkyDome_Init",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c."
   },
   "SkyTask_Shutdown": {
    "accepted": true,
@@ -15530,6 +15634,27 @@
    "test_node": "tests/native/test_TransContext_Queue.py::test_TransContext_Queue_queues_a_transformed_context_packet",
    "test_result": ""
   },
+  "TransContext_SetUnk5C": {
+   "accepted": true,
+   "fixture_provenance": "Five cases pass the context pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x58 and +0x60 and 0xFFFFFFFF at +0x5c are seeded so a wrong offset or a numeric (non-bit) conversion shows.",
+   "limitations": [
+    "A synthetic 0x80-byte context; no caller-side effect is exercised."
+   ],
+   "notes": "The decompiled body cast the float to uint32_t numerically; retail is an x87 copy (fld m32 / fstp m32), so the parameter is now uint32_t value_bits and stored unchanged.",
+   "observables": [
+    "dword at ctx+0x5c equals the argument bit pattern",
+    "sentinel dwords at +0x58 and +0x60 untouched",
+    "eax/esp/x87 top and control word versus retail"
+   ],
+   "oracle_provenance": "US retail 0x00497E60: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x5c]` / `ret`. The float argument is loaded onto the x87 stack and stored back as a 32-bit float, so the bit pattern is copied unchanged.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+   "side_effects": "stores the 32-bit float pattern at ctx+0x5c",
+   "source_inspected": true,
+   "test_node": "tests/native/test_TransContext_SetUnk5C.py::test_TransContext_SetUnk5C",
+   "test_result": "5 dedicated cases passed against the retail oracle; golden vector recorded."
+  },
   "TransparencyList_Compare": {
    "accepted": true,
    "fixture_provenance": "Two float depths 1.0f and 2.0f; retail returns -1 when the first is deeper and 1 for the reverse.",
@@ -15709,6 +15834,23 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_Vec2d_Normalize.py::test_Vec2d_Normalize_normalizes_2_4_3_2_double_vector",
+   "test_result": ""
+  },
+  "Vec3_RayPlane": {
+   "accepted": true,
+   "fixture_provenance": "A ray from z=3 travelling down hits the z=0 plane.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out x, y, z and eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2C70, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Vec3_RayPlane.py::test_Vec3_RayPlane_intersects_ray_with_plane",
    "test_result": ""
   },
   "Vec3d_Equal": {

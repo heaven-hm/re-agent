@@ -17,7 +17,8 @@
 
 void LocalDevice_Register(void)
 {
-  Device_Register(string_LOCAL_0053f30c,((void *)igi_ptr((uintptr_t)(LocalDevice_Init))));
+  rt_native_method_enter(0x005098B0u, "LocalDevice_Register", 0u);
+  Device_Register(string_LOCAL_0053f30c,(uint32_t)igi_guest_function("LocalDevice_Init"));
   return;
 
 }
