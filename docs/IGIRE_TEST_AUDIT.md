@@ -2,7 +2,7 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch5` at `498b3ae8f` - 498b3ae8f Activate nine body-indirect-call natives on the guest adapter
+**Branch:** branch `swarm2700/indirect-call-batch5` at `c85e92039` - c85e92039 Record golden vectors and review evidence for the nine batch-5 natives
 **Integration base:** `origin/develop` at `7e94f9d51` (merge-base `07dc92995`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
@@ -12,12 +12,12 @@
 | Quantity | Value | Source |
 |---|---:|---|
 | Active C11 natives | 2204 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 205 (205 names, 205 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Verified manifest entries | 221 (221 names, 221 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2189 | tree |
+| `tests/native/test_*.py` files | 2205 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
-| `tests/test_*.py` files | 96 | tree |
-| Test modules reaching the retail oracle | 2165 of 2345 | static scan of oracle entry points |
+| `tests/test_*.py` files | 97 | tree |
+| Test modules reaching the retail oracle | 2182 of 2362 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **205 / 205**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **201 / 205**
-- Entries without any recorded passing retail comparison in the last session: **205** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **221 / 221**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **217 / 221**
+- Entries without any recorded passing retail comparison in the last session: **221** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -62,7 +62,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-33 test files exist on the integration base and are absent from this branch: **16** per-function native tests and **17** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+32 test files exist on the integration base and are absent from this branch: **16** per-function native tests and **16** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
@@ -81,7 +81,6 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/golden/varstring/VarString_CheckRefs.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
 | `tests/golden/vehicle/Car_InitWheels.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
 | `tests/golden/vehicle/Train_SaveState.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/golden/virmodel/VirModel_InitAllLods.json` | test module | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
 | `tests/native/test_Car_InitWheels.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
 | `tests/native/test_Direct3DRender_UnloadModel.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
 | `tests/native/test_Grid_LoadCharMap.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
@@ -104,10 +103,10 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 | Directory | modules | with test functions | reaching retail oracle |
 |---|---:|---:|---:|
-| `(root)` | 96 | 96 | 40 |
+| `(root)` | 97 | 97 | 41 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2189 | 2189 | 2065 |
-| **total** | **2345** | **2345** | **2165** |
+| `native` | 2205 | 2205 | 2081 |
+| **total** | **2362** | **2362** | **2182** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -453,6 +452,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Car_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Car_GetSoundParams.py` | 1 | 1 | yes |
 | `tests/native/test_Car_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Car_InitWheels.py` | 1 | 1 | yes |
 | `tests/native/test_Car_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_Car_RegisterSymbols.py` | 2 | 2 | yes |
 | `tests/native/test_Car_SaveState.py` | 1 | 1 | yes |
@@ -651,6 +651,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Direct3DRender_CopyUV.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3DRender_InitModels.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3DRender_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3DRender_UnloadModel.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3D_AddCallback.py` | 2 | 2 | yes |
 | `tests/native/test_Direct3D_AddRestoreCallback.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3D_AddSetModeCallback.py` | 1 | 1 | yes |
@@ -958,6 +959,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Grenade_HitHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Grid_Get.py` | 1 | 1 | yes |
 | `tests/native/test_Grid_Height.py` | 2 | 2 | yes |
+| `tests/native/test_Grid_LoadCharMap.py` | 1 | 1 | yes |
 | `tests/native/test_Grid_Width.py` | 2 | 2 | yes |
 | `tests/native/test_GuardGenerator_Activate.py` | 2 | 2 | yes |
 | `tests/native/test_GuardGenerator_Create.py` | 1 | 1 | yes |
@@ -1157,6 +1159,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Human_ParamChangedHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Human_RegisterVarsHandler.py` | 2 | 2 | yes |
 | `tests/native/test_Human_RemoveRefs.py` | 1 | 1 | yes |
+| `tests/native/test_Human_ResetDamage.py` | 1 | 1 | yes |
 | `tests/native/test_Human_SetAI.py` | 1 | 1 | yes |
 | `tests/native/test_Human_SetAttached.py` | 1 | 1 | yes |
 | `tests/native/test_Human_SetClimbObject.py` | 1 | 1 | yes |
@@ -1219,6 +1222,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_LevelTimer_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_LevelTimer_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_LevelTimer_Register.py` | 2 | 2 | yes |
+| `tests/native/test_Level_Clear.py` | 1 | 1 | yes |
+| `tests/native/test_Level_ClearTaskId.py` | 1 | 1 | yes |
 | `tests/native/test_Level_CountTaskIds.py` | 1 | 1 | yes |
 | `tests/native/test_Level_Create.py` | 1 | 1 | yes |
 | `tests/native/test_Level_Delete.py` | 1 | 1 | yes |
@@ -1233,6 +1238,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Level_GetUnusedNewTaskEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Level_IsRunning.py` | 1 | 1 | yes |
 | `tests/native/test_Level_SetModels.py` | 1 | 1 | yes |
+| `tests/native/test_Level_SetTaskId.py` | 1 | 1 | yes |
 | `tests/native/test_Lex_ReadToken.py` | 1 | 1 | yes |
 | `tests/native/test_Lexer_Init.py` | 1 | 1 | yes |
 | `tests/native/test_Lexer_IsInteger.py` | 3 | 3 | yes |
@@ -1253,6 +1259,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Lightmap_GetDir.py` | 1 | 3 | yes |
 | `tests/native/test_Lightmap_GetResPath.py` | 1 | 1 | yes |
 | `tests/native/test_Lightmap_UploadObject.py` | 1 | 1 | yes |
+| `tests/native/test_Lightmaps_Free.py` | 1 | 1 | yes |
 | `tests/native/test_LineFilter_DrawPrim.py` | 2 | 2 | yes |
 | `tests/native/test_ListBox_Activate.py` | 2 | 2 | yes |
 | `tests/native/test_ListBox_AddItem.py` | 1 | 1 | no |
@@ -1665,6 +1672,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Qvm_OpPush1.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_OpPushIndexed.py` | 1 | 1 | no |
 | `tests/native/test_Qvm_OpPushM.py` | 1 | 1 | yes |
+| `tests/native/test_Qvm_OpPushS.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_Pop.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PopSymbol.py` | 1 | 1 | no |
 | `tests/native/test_Qvm_PushAddress.py` | 1 | 1 | yes |
@@ -1751,6 +1759,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Scene_Free.py` | 1 | 1 | yes |
 | `tests/native/test_Scene_GetVersion.py` | 1 | 1 | yes |
 | `tests/native/test_Scene_InitList.py` | 1 | 1 | yes |
+| `tests/native/test_Scene_QueueClipWindow.py` | 1 | 1 | yes |
 | `tests/native/test_Scene_SetBounds.py` | 1 | 1 | yes |
 | `tests/native/test_ScreenGrab_Close.py` | 1 | 1 | yes |
 | `tests/native/test_ScreenGrab_Create.py` | 1 | 1 | yes |
@@ -1955,6 +1964,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Sound_SetUpdateRate.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_Shutdown.py` | 1 | 2 | yes |
 | `tests/native/test_Sound_Stop.py` | 2 | 2 | yes |
+| `tests/native/test_Sound_StopAll.py` | 1 | 1 | yes |
 | `tests/native/test_Spas12_Close.py` | 1 | 1 | yes |
 | `tests/native/test_SplineCache_Remove.py` | 1 | 5 | yes |
 | `tests/native/test_SplineCache_Reset.py` | 1 | 1 | yes |
@@ -2153,10 +2163,12 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Train_InputChannelHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Train_OnWorldEvent0.py` | 1 | 1 | yes |
 | `tests/native/test_Train_ReadInputHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Train_SaveState.py` | 1 | 1 | yes |
 | `tests/native/test_TransContext_DrawPrim.py` | 1 | 1 | yes |
 | `tests/native/test_TransContext_GetNearClipMethod.py` | 1 | 1 | yes |
 | `tests/native/test_TransContext_GetSelectCount.py` | 1 | 1 | yes |
 | `tests/native/test_TransContext_Invalidate.py` | 1 | 1 | yes |
+| `tests/native/test_TransContext_Queue.py` | 1 | 1 | yes |
 | `tests/native/test_TransContext_SetAutoNear.py` | 1 | 1 | yes |
 | `tests/native/test_TransparencyList_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_TransparencyList_Start.py` | 1 | 1 | yes |
@@ -2167,7 +2179,9 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_TypeWriterBox_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Unresolved_004AB891.py` | 1 | 1 | no |
 | `tests/native/test_Unresolved_004ACD70.py` | 1 | 1 | no |
+| `tests/native/test_VarString_AddRef.py` | 1 | 1 | yes |
 | `tests/native/test_VarString_Bind.py` | 1 | 1 | no |
+| `tests/native/test_VarString_CheckRefs.py` | 1 | 1 | yes |
 | `tests/native/test_VarString_HasExpr.py` | 1 | 1 | yes |
 | `tests/native/test_VarString_Init.py` | 1 | 1 | yes |
 | `tests/native/test_VarString_ParseId.py` | 1 | 2 | yes |
@@ -2203,6 +2217,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Viewport_SetFog.py` | 1 | 1 | yes |
 | `tests/native/test_VirModel_Add.py` | 1 | 1 | yes |
 | `tests/native/test_VirModel_Get.py` | 4 | 4 | yes |
+| `tests/native/test_VirModel_InitAllLods.py` | 1 | 1 | yes |
 | `tests/native/test_VirModel_RestoreCount.py` | 1 | 1 | yes |
 | `tests/native/test_VirModel_SaveCount.py` | 1 | 1 | yes |
 | `tests/native/test_VirModel_StrideRegression.py` | 1 | 1 | yes |
@@ -2381,6 +2396,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/test_ci_suite_split.py` | 3 | 4 | no |
 | `tests/test_coverage_consistency.py` | 4 | 4 | yes |
 | `tests/test_coverage_registry.py` | 7 | 7 | no |
+| `tests/test_coverage_score_register.py` | 6 | 6 | yes |
 | `tests/test_debt_register_rows.py` | 4 | 4 | no |
 | `tests/test_declared_hang_reality.py` | 4 | 4 | no |
 | `tests/test_declared_non_terminating.py` | 12 | 12 | no |
@@ -2442,7 +2458,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/test_sweep_entry_point_lookup.py` | 2 | 2 | no |
 | `tests/test_typed_globals.py` | 4 | 4 | no |
 | `tests/test_unicorn_parity.py` | 1 | 1 | yes |
-| `tests/test_us_catalog_guest_parity.py` | 22 | 25 | no |
+| `tests/test_us_catalog_guest_parity.py` | 38 | 41 | no |
 | `tests/test_us_native_batch.py` | 2 | 2 | yes |
 | `tests/test_us_verified_igire.py` | 78 | 87 | yes |
 | `tests/test_verified_native_manifest_coverage.py` | 3 | 3 | no |

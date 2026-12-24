@@ -2,9 +2,9 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "498b3ae8f22566bfd5576a4967b651756201b5be",
+  "head": "c85e920394b2ac59546a2facf3c0b276d9c63a98",
   "branch": "swarm2700/indirect-call-batch5",
-  "describe": "498b3ae8f Activate nine body-indirect-call natives on the guest adapter",
+  "describe": "c85e92039 Record golden vectors and review evidence for the nine batch-5 natives",
   "base": "07dc929955dbcd49a40ddd6239950899ac7ddf4c",
   "develop": "7e94f9d511cd17d24320264bf233878b8d29315c"
  },
@@ -17,16 +17,16 @@
  },
  "scope": {
   "active_natives": 2204,
-  "manifest_entries": 205,
-  "manifest_unique_names": 205,
-  "manifest_unique_addresses": 205,
+  "manifest_entries": 221,
+  "manifest_unique_names": 221,
+  "manifest_unique_addresses": 221,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2189,
+  "native_test_files": 2205,
   "module_test_files": 60,
-  "runtime_test_files": 96,
-  "test_modules_total": 2345,
-  "test_modules_reaching_oracle": 2165
+  "runtime_test_files": 97,
+  "test_modules_total": 2362,
+  "test_modules_reaching_oracle": 2182
  },
  "suite": null,
  "verified_manifest": {
@@ -1008,6 +1008,182 @@
     "dedicated_file": "tests/native/test_DateTime_FormatMs.py",
     "retail_oracle_test": "tests/native/test_DateTime_FormatMs.py",
     "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Car_InitWheels",
+    "addr": "0x0042F7C0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/vehicle/Car_InitWheels.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Car_InitWheels.py",
+    "retail_oracle_test": "tests/native/test_Car_InitWheels.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Direct3DRender_UnloadModel",
+    "addr": "0x0049FE60",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/d3d/Direct3DRender_UnloadModel.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Direct3DRender_UnloadModel.py",
+    "retail_oracle_test": "tests/native/test_Direct3DRender_UnloadModel.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Grid_LoadCharMap",
+    "addr": "0x004B75C0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/render/Grid_LoadCharMap.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Grid_LoadCharMap.py",
+    "retail_oracle_test": "tests/native/test_Grid_LoadCharMap.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Human_ResetDamage",
+    "addr": "0x00489E30",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/human/Human_ResetDamage.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Human_ResetDamage.py",
+    "retail_oracle_test": "tests/native/test_Human_ResetDamage.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Level_Clear",
+    "addr": "0x004F0E90",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/core/Level_Clear.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Level_Clear.py",
+    "retail_oracle_test": "tests/native/test_Level_Clear.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Level_ClearTaskId",
+    "addr": "0x004F10E0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/core/Level_ClearTaskId.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Level_ClearTaskId.py",
+    "retail_oracle_test": "tests/native/test_Level_ClearTaskId.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Level_SetTaskId",
+    "addr": "0x004F1090",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/core/Level_SetTaskId.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Level_SetTaskId.py",
+    "retail_oracle_test": "tests/native/test_Level_SetTaskId.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Lightmaps_Free",
+    "addr": "0x005237E0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/fx/Lightmaps_Free.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Lightmaps_Free.py",
+    "retail_oracle_test": "tests/native/test_Lightmaps_Free.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Qvm_OpPushS",
+    "addr": "0x004BE9D0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/qtask/Qvm_OpPushS.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Qvm_OpPushS.py",
+    "retail_oracle_test": "tests/native/test_Qvm_OpPushS.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Scene_QueueClipWindow",
+    "addr": "0x004977B0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/render/Scene_QueueClipWindow.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Scene_QueueClipWindow.py",
+    "retail_oracle_test": "tests/native/test_Scene_QueueClipWindow.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Sound_StopAll",
+    "addr": "0x004E7130",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/sound/Sound_StopAll.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Sound_StopAll.py",
+    "retail_oracle_test": "tests/native/test_Sound_StopAll.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Train_SaveState",
+    "addr": "0x0042B240",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/vehicle/Train_SaveState.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Train_SaveState.py",
+    "retail_oracle_test": "tests/native/test_Train_SaveState.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "TransContext_Queue",
+    "addr": "0x00497EE0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/render/TransContext_Queue.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_TransContext_Queue.py",
+    "retail_oracle_test": "tests/native/test_TransContext_Queue.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "VarString_AddRef",
+    "addr": "0x004F13C0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/varstring/VarString_AddRef.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_VarString_AddRef.py",
+    "retail_oracle_test": "tests/native/test_VarString_AddRef.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "VarString_CheckRefs",
+    "addr": "0x004F1740",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/varstring/VarString_CheckRefs.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_VarString_CheckRefs.py",
+    "retail_oracle_test": "tests/native/test_VarString_CheckRefs.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "VirModel_InitAllLods",
+    "addr": "0x004CF050",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/virmodel/VirModel_InitAllLods.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_VirModel_InitAllLods.py",
+    "retail_oracle_test": "tests/native/test_VirModel_InitAllLods.py",
+    "ledger_status": null,
     "oracle_ok": 0
    },
    {
@@ -2287,8 +2463,8 @@
     "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 205,
-  "with_dedicated_file": 201,
+  "with_retail_oracle_test": 221,
+  "with_dedicated_file": 217,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -2379,6 +2555,22 @@
    "Human_GetEvent0",
    "Human_GetEvent1",
    "DateTime_FormatMs",
+   "Car_InitWheels",
+   "Direct3DRender_UnloadModel",
+   "Grid_LoadCharMap",
+   "Human_ResetDamage",
+   "Level_Clear",
+   "Level_ClearTaskId",
+   "Level_SetTaskId",
+   "Lightmaps_Free",
+   "Qvm_OpPushS",
+   "Scene_QueueClipWindow",
+   "Sound_StopAll",
+   "Train_SaveState",
+   "TransContext_Queue",
+   "VarString_AddRef",
+   "VarString_CheckRefs",
+   "VirModel_InitAllLods",
    "TaskType_GetMask",
    "TaskEvent_Free",
    "TaskType_Free",
@@ -15826,12 +16018,6 @@
   },
   {
    "path": "tests/golden/vehicle/Train_SaveState.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records"
-  },
-  {
-   "path": "tests/golden/virmodel/VirModel_InitAllLods.json",
    "kind": "test module",
    "ever_committed_here": false,
    "introduced_on_base": "50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records"
