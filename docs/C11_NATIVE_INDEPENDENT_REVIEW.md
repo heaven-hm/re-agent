@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 702 |
-| - oracle bucket | 702 |
+| VERIFIED (total) | 704 |
+| - oracle bucket | 704 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 702 |
+| VERIFIED | 704 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8452,6 +8452,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `HumanCamera_Close` @ `0x00484CF0`
+
+- Source: `src/human/HumanCamera_Close.c`
+- Test: `tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close`
+- Oracle provenance: US retail 0x00484CF0: mov al,byte ptr [0x540992] / push eax / call 0x4018c0 (TaskEvent_Free), mov cx,word ptr [0x540990] / push ecx / call 0x401a20 (TaskType_Free), then a byte walk from 0x5c118d stepping 8 to 0x5c158d that raises Error_Show on a non-zero byte, and ret.
+- Fixture provenance: Four cases seed the 16-bit task-type id and the 8-bit event id (0/0, 1/2, 12/7, 0xFFFF/0xFF) with their task-type and task-event entries (pooled=0, used=1, event used=1); the entries are compared after the call while the walked list stays clear.
+- Observables compared: task-event slot and task-type entry after the call versus retail, eax versus retail
+- Side effects: c, l, e, a, r, s,  , t, h, e,  , t, a, s, k, -, e, v, e, n, t,  , u, s, e, d,  , f, l, a, g,  , a, n, d,  , t, h, e,  , t, a, s, k, -, t, y, p, e,  , u, s, e, d,  , f, l, a, g
+- Test result: 4 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The error path (non-zero human-list byte) is not exercised: it never returns by design.
+- Notes: The decompiler extraOutVar was the high half of the word read from 0x540990; retail emits mov cx (16-bit) and TaskType_Free takes a uint16_t. The list walk reads only guest memory, so the pointer was rewritten as a guest address walk.
+
+### `Viewport_Shutdown` @ `0x004E80D0`
+
+- Source: `src/camera/Viewport_Shutdown.c`
+- Test: `tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown`
+- Oracle provenance: US retail 0x004E80D0: push 0x4e7e20 / call 0x4916e0 (Display_RemoveFrameCallback(Viewport_ResetFrame)), mov ax,word ptr [0x54d98c] / push eax / call 0x401a20 (TaskType_Free of the 16-bit id), then mov byte ptr [0xa5ec64],0 and ret.
+- Fixture provenance: Four cases seed task-type ids 0, 1, 9 and 16 with their table entries (pooled=0, used=1) and the flag byte at 0xa5ec64 (0, 0, 1, 255); the byte and the task-type entry are compared after the call.
+- Observables compared: task-type entry used flag cleared through TaskType_Free versus retail, byte at 0x00a5ec64 zeroed, eax versus retail
+- Side effects: c, l, e, a, r, s,  , t, h, e,  , t, a, s, k, -, t, y, p, e,  , u, s, e, d,  , f, l, a, g,  , a, n, d,  , t, h, e,  , b, y, t, e,  , a, t,  , 0, x, 0, 0, a, 5, e, c, 6, 4
+- Test result: 4 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Task-type ids are sampled at 0, 1, 9 and 16 only; the pooled branch of TaskType_Free is not taken.
+- Notes: The decompiler extraOutVar was the high half of the word read from 0x54d98c; retail emits mov ax (16-bit) and TaskType_Free takes a uint16_t, so the body passes the global word directly.
+
 ### `AIStationaryGun_Clamp` @ `0x0046F9D0`
 
 - Source: `src/ai/AIStationaryGun_Clamp.c`
@@ -8602,7 +8626,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2105 retail-evidenced functions; only the entries
+1. Manually inspect the 2107 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

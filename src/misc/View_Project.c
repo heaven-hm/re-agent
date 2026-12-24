@@ -46,10 +46,10 @@ void View_Project(TransContext * transContext, float * floatPtr, float * floatPt
         y * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x10))))) +
         z * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x14)))));
     out[0] = igi_float_bits((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x48))))) *
-        (__typeof__(1.0))(float)horizontal / view_depth +
+        (__typeof__(1.0))igi_bits_float(igi_float_bits(horizontal)) / view_depth +
         (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x50))))));
     out[1] = igi_float_bits((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x4c))))) *
-        (__typeof__(1.0))(float)vertical / view_depth +
+        (__typeof__(1.0))igi_bits_float(igi_float_bits(vertical)) / view_depth +
         (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x54))))));
   }
   return;

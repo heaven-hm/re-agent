@@ -45,10 +45,10 @@ void TransContext_Project(float * floatPtr, float * floatPtr2, const double * do
         (__typeof__(1.0))igi_bits_float(_globalData_00bcaaf0) * y +
         (__typeof__(1.0))igi_bits_float(_globalData_00bcaaf4) * z;
     out[0] = igi_float_bits((__typeof__(1.0))igi_bits_float(globalData_00bcab28) *
-        (__typeof__(1.0))(float)horizontal / view_depth +
+        (__typeof__(1.0))igi_bits_float(igi_float_bits(horizontal)) / view_depth +
         (__typeof__(1.0))igi_bits_float(_globalData_00bcab30));
     out[1] = igi_float_bits((__typeof__(1.0))igi_bits_float(globalData_00bcab2c) *
-        (__typeof__(1.0))(float)vertical / view_depth +
+        (__typeof__(1.0))igi_bits_float(igi_float_bits(vertical)) / view_depth +
         (__typeof__(1.0))igi_bits_float(_globalData_00bcab34));
   }
   return;

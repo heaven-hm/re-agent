@@ -1,0 +1,315 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanCamera_Close-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507472,
+      "bytes": "0000"
+     },
+     {
+      "addr": 5507474,
+      "bytes": "00"
+     },
+     {
+      "addr": 5568818,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493124,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493125,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "af09a99f955a388deb3852b697281aa918fe827a181076ea3b19760298cf0efc",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5507472,
+      "bytes": "0000"
+     },
+     {
+      "addr": 5507474,
+      "bytes": "00"
+     },
+     {
+      "addr": 5568818,
+      "bytes": "01"
+     },
+     {
+      "addr": 11493124,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493125,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanCamera_Close:0",
+    "test_node": "tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanCamera_Close-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507472,
+      "bytes": "0100"
+     },
+     {
+      "addr": 5507474,
+      "bytes": "02"
+     },
+     {
+      "addr": 5568830,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493172,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493173,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8c26025c166eb42ecc2072b15bb89cf8fe7666b37aa763a0af756e28be39e8b0",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5507472,
+      "bytes": "0100"
+     },
+     {
+      "addr": 5507474,
+      "bytes": "02"
+     },
+     {
+      "addr": 5568830,
+      "bytes": "01"
+     },
+     {
+      "addr": 11493172,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493173,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanCamera_Close:1",
+    "test_node": "tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanCamera_Close-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507472,
+      "bytes": "0c00"
+     },
+     {
+      "addr": 5507474,
+      "bytes": "07"
+     },
+     {
+      "addr": 5568860,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493700,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493701,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e40976bd70d09c3324c92d2d33ac4fa5520c8037b1c8dff98c43b2eceab8836e",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5507472,
+      "bytes": "0c00"
+     },
+     {
+      "addr": 5507474,
+      "bytes": "07"
+     },
+     {
+      "addr": 5568860,
+      "bytes": "01"
+     },
+     {
+      "addr": 11493700,
+      "bytes": "00"
+     },
+     {
+      "addr": 11493701,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanCamera_Close:2",
+    "test_node": "tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanCamera_Close-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507472,
+      "bytes": "ffff"
+     },
+     {
+      "addr": 5507474,
+      "bytes": "ff"
+     },
+     {
+      "addr": 5570348,
+      "bytes": "00"
+     },
+     {
+      "addr": 14638804,
+      "bytes": "00"
+     },
+     {
+      "addr": 14638805,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cddf17ab90bb22d77bc280c1d7777456fed2353982099863fb57ec55c8d3b03f",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5507472,
+      "bytes": "ffff"
+     },
+     {
+      "addr": 5507474,
+      "bytes": "ff"
+     },
+     {
+      "addr": 5570348,
+      "bytes": "01"
+     },
+     {
+      "addr": 14638804,
+      "bytes": "00"
+     },
+     {
+      "addr": 14638805,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanCamera_Close:3",
+    "test_node": "tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "12f1c081d7ec27838e9cd68acec603e436346107845a04e8ce2bb950701b93ea",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T15:40:54Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "249d9a4cd2253dba727298578780210c36c85e882f416f0f7e68844a0895e756",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@cee2c2cfd"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4738288,
+  "arg_is_ptr": [],
+  "module": "human",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void HumanCamera_Close(void)",
+  "source": "src/human/HumanCamera_Close.c",
+  "symbol": "HumanCamera_Close"
+ }
+}
