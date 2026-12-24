@@ -343,6 +343,28 @@ def _taskevent_free(_rng):
     return (5,), mem, {base: 0x100}
 
 
+def _rocketpod_parseargs(_rng):
+    msg, dest = 0x00C74200, 0x00C74300
+    mem = pf.int_fixture([7], 0)
+    mem[msg] = u32(dest) + u32(pf.ARGS) + u32(0)
+    mem[dest] = u32(0x11111111)
+    return (0x00C74400, msg), mem, {msg: 12, dest: 4, pf.SCRATCH: pf.SPAN}
+
+
+def _animsound_parse(_rng):
+    param, strings = 0x00C74500, 0x00C74600
+    mem = {
+        pf.ARGV: u32(pf.EXPR0) + u32(pf.EXPR0 + 0x20),
+        pf.ARGS: u32(2) + u32(0) + u32(pf.ARGV),
+        pf.EXPR0: pf.expr_const_string(strings),
+        pf.EXPR0 + 0x20: pf.expr_const_int(0x55),
+        strings: cstr("clip"),
+        pf.FIELD: bytes([0x5A]) * 0x40,
+        param: u32(pf.FIELD) + u32(pf.ARGS) + u32(0),
+    }
+    return (0x00C74700, param), mem, {param: 12, pf.FIELD: 0x40, strings: 8}
+
+
 SEEDS = {
     "ParamBool8_Parse": _script_param_int,
     "ParamInt16_Parse": _script_param_int16,
@@ -391,6 +413,8 @@ SEEDS = {
     "MenuExpr_Eval": _menu_expr_eval,
     "HumanAIConfigItem_Create": _humanai_configitem_create,
     "TaskEvent_Free": _taskevent_free,
+    "RocketPod_ParseArgs": _rocketpod_parseargs,
+    "AnimSound_Parse": _animsound_parse,
 }
 
 
