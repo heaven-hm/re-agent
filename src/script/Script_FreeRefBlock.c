@@ -17,7 +17,7 @@
 
 void Script_FreeRefBlock(Node * node)
 {
-  rt_native_method_enter(0x004BADA0u, "Script_FreeRefBlock", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((node))))));
+  rt_native_method_enter(0x004BADA0u, "Script_FreeRefBlock", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(node)));
   uint32_t block = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((node)))));
   List_Remove(((Node *)igi_ptr((uintptr_t)((block)))));
   Mem_Free(((void *)igi_ptr((uintptr_t)((block)))));

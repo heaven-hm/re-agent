@@ -17,7 +17,7 @@
 
 void SCameraControl_GetParams(Task * task2, void ** dataPtr)
 {
-  rt_native_method_enter(0x00440E40u, "SCameraControl_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x00440E40u, "SCameraControl_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(dataPtr));
   *out = globalData_0057c170;

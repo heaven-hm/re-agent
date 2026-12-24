@@ -17,7 +17,7 @@
 
 void PhysicsObj_Free(PhysObj * physObj)
 {
-  rt_native_method_enter(0x004FB980u, "PhysicsObj_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((physObj))))));
+  rt_native_method_enter(0x004FB980u, "PhysicsObj_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(physObj)));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((physObj)))));
   *((uint32_t *)igi_ptr((uintptr_t)((object + 0x1b4)))) = 0;
   Body_Free(((Body *)igi_ptr((uintptr_t)((object + 0xf0)))));

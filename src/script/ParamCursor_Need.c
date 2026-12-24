@@ -17,7 +17,7 @@
 
 void ParamCursor_Need(ParamCursor * paramCursor, int intValue)
 {
-  rt_native_method_enter(0x004F1C20u, "ParamCursor_Need", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramCursor))))), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004F1C20u, "ParamCursor_Need", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramCursor)), (uint64_t)(uint32_t)(intValue));
   int32_t * count = (int32_t *)igi_ptr((uintptr_t)(paramCursor));
   int32_t count2 = (int32_t)(intValue);
   int32_t intValue1;

@@ -17,7 +17,7 @@
 
 void ModelLod_SaveTexAnimState(ModelLod * modelLod, int * intPtr)
 {
-  rt_native_method_enter(0x004D0E60u, "ModelLod_SaveTexAnimState", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((modelLod))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
+  rt_native_method_enter(0x004D0E60u, "ModelLod_SaveTexAnimState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(modelLod)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
   int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((modelLod)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   uint32_t * uintPtr1;

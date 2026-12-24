@@ -17,7 +17,7 @@
 
 void TransContext_DrawPrim(RenderNode * renderNode)
 {
-  rt_native_method_enter(0x00497970u, "TransContext_DrawPrim", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((renderNode))))));
+  rt_native_method_enter(0x00497970u, "TransContext_DrawPrim", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(renderNode)));
   int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((renderNode)))));
   TransContext_Select(((TransContext *)igi_ptr((uintptr_t)((num + 0x10)))));
   return;

@@ -17,7 +17,7 @@
 
 void SoundHandle_Play(SoundHandle * soundHandle)
 {
-  rt_native_method_enter(0x004E6D60u, "SoundHandle_Play", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundHandle))))));
+  rt_native_method_enter(0x004E6D60u, "SoundHandle_Play", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundHandle)));
   uint32_t * handle = (uint32_t *)igi_ptr((uintptr_t)(soundHandle));
   if (globalData_00a5e60a == '\0') {
     if (handle[2] == 0) {

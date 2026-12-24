@@ -17,7 +17,7 @@
 
 void Vehicle_Init(Vehicle * vehicle)
 {
-  rt_native_method_enter(0x004F4680u, "Vehicle_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehicle))))));
+  rt_native_method_enter(0x004F4680u, "Vehicle_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehicle)));
   int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehicle)))));
   PhysicsObj_Init(((PhysObj *)igi_ptr((uintptr_t)((vector)))));
   Vehicle_NewParts(((Vehicle *)igi_ptr((uintptr_t)((vector)))));

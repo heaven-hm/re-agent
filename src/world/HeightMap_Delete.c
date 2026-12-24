@@ -23,7 +23,7 @@
 
 void HeightMap_Delete(HeightMap * heightMap)
 {
-  rt_native_method_enter(0x00507340u, "HeightMap_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heightMap))))));
+  rt_native_method_enter(0x00507340u, "HeightMap_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heightMap)));
   int32_t hitMask = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heightMap)))));
   GuestHeightMap * map = (GuestHeightMap *)igi_ptr((uintptr_t)(hitMask));
   uint8_t * present = (uint8_t *)igi_ptr((uintptr_t)US_HEIGHTMAP_PRESENT);

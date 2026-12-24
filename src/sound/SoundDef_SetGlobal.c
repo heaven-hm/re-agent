@@ -18,7 +18,7 @@
 
 void SoundDef_SetGlobal(void * task, const char * text)
 {
-  rt_native_method_enter(0x004EAC20u, "SoundDef_SetGlobal", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
+  rt_native_method_enter(0x004EAC20u, "SoundDef_SetGlobal", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   GuestSoundDefBase *self = (GuestSoundDefBase *)igi_ptr((uintptr_t)(task));
   char *enabled = (char *)igi_ptr((uintptr_t)(text));
   if (*enabled == '\0') {

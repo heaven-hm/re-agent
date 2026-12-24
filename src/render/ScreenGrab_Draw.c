@@ -17,7 +17,7 @@
 
 void ScreenGrab_Draw(ScreenGrab * screenGrab)
 {
-  rt_native_method_enter(0x004EE5E0u, "ScreenGrab_Draw", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((screenGrab))))));
+  rt_native_method_enter(0x004EE5E0u, "ScreenGrab_Draw", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(screenGrab)));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((screenGrab)))));
   char active;
 

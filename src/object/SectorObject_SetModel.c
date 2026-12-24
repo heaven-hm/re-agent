@@ -17,7 +17,7 @@
 
 void SectorObject_SetModel(SectorObject * sectorObject, const char * text)
 {
-  rt_native_method_enter(0x004DEE90u, "SectorObject_SetModel", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sectorObject))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
+  rt_native_method_enter(0x004DEE90u, "SectorObject_SetModel", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sectorObject)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   int32_t sectorObj = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sectorObject)))));
   uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   int32_t find;

@@ -17,7 +17,7 @@
 
 void SubLevel_Load(SubLevel * subLevel)
 {
-  rt_native_method_enter(0x00488780u, "SubLevel_Load", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((subLevel))))));
+  rt_native_method_enter(0x00488780u, "SubLevel_Load", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(subLevel)));
   int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((subLevel)))));
   int32_t open_004B1510;
 

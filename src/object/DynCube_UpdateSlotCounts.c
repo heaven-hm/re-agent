@@ -17,7 +17,7 @@
 
 void DynCube_UpdateSlotCounts(Terrain * terrain, int intValue)
 {
-  rt_native_method_enter(0x004CE5C0u, "DynCube_UpdateSlotCounts", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((terrain))))), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004CE5C0u, "DynCube_UpdateSlotCounts", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrain)), (uint64_t)(uint32_t)(intValue));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((terrain)))));
   int32_t tree = (int32_t)(intValue);
   uint32_t root;

@@ -17,7 +17,7 @@
 
 void WeaponConfigContainer_GetParams(void * dataPtr, ParamTable ** paramTablePtr)
 {
-  rt_native_method_enter(0x00407B90u, "WeaponConfigContainer_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramTablePtr))))));
+  rt_native_method_enter(0x00407B90u, "WeaponConfigContainer_GetParams", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramTablePtr)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(paramTablePtr));
   *out = _globalData_00569204;

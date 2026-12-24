@@ -17,7 +17,7 @@
 
 void RotatingObject_GetSoundInfo(RotatingObject * rotatingObject, SoundInfo * soundInfo)
 {
-  rt_native_method_enter(0x00439770u, "RotatingObject_GetSoundInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rotatingObject))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundInfo))))));
+  rt_native_method_enter(0x00439770u, "RotatingObject_GetSoundInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rotatingObject)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundInfo)));
   int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rotatingObject)))));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(soundInfo));
   *out = task + 0x20;

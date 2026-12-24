@@ -17,7 +17,7 @@
 
 void Missile_GetSize(Task * task2, int * intPtr)
 {
-  rt_native_method_enter(0x00429720u, "Missile_GetSize", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
+  rt_native_method_enter(0x00429720u, "Missile_GetSize", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   *out = 0x250;

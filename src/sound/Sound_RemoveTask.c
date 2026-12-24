@@ -17,7 +17,7 @@
 
 void Sound_RemoveTask(void * dataPtr)
 {
-  rt_native_method_enter(0x004E6D40u, "Sound_RemoveTask", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))));
+  rt_native_method_enter(0x004E6D40u, "Sound_RemoveTask", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a5e60c)))), ((void *)igi_ptr((uintptr_t)((task)))));
   return;

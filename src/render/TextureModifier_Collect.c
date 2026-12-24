@@ -17,7 +17,7 @@
 
 void TextureModifier_Collect(TextureModifier * textureModifier)
 {
-  rt_native_method_enter(0x00505F20u, "TextureModifier_Collect", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textureModifier))))));
+  rt_native_method_enter(0x00505F20u, "TextureModifier_Collect", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(textureModifier)));
   int32_t timer = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((textureModifier)))));
   if ((-1 < *((int32_t *)igi_ptr((uintptr_t)((timer + 0xbc))))) &&
      (*((int32_t *)igi_ptr((uintptr_t)((&globalData_00ba50a8 + *((int32_t *)igi_ptr((uintptr_t)((timer + 0xe4)))) * 0x30)))) != 0)) {

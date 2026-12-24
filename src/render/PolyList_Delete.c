@@ -17,7 +17,7 @@
 
 void PolyList_Delete(PolyList * polyList)
 {
-  rt_native_method_enter(0x0049A350u, "PolyList_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((polyList))))));
+  rt_native_method_enter(0x0049A350u, "PolyList_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(polyList)));
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((polyList)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((param + 0xa8)))) != 0) {
     DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((param + 0x68)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((param)))), (int)(0));

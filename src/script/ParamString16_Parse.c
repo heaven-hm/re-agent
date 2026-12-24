@@ -17,7 +17,7 @@
 
 void ParamString16_Parse(char * text, ParamCursor * paramCursor)
 {
-  rt_native_method_enter(0x004F0350u, "ParamString16_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramCursor))))));
+  rt_native_method_enter(0x004F0350u, "ParamString16_Parse", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramCursor)));
   uint32_t field = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   int32_t * count = (int32_t *)igi_ptr((uintptr_t)(paramCursor));
   ParamCursor_Need(((ParamCursor *)igi_ptr((uintptr_t)((count)))), (int)(1));

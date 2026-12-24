@@ -18,7 +18,7 @@
 
 void Qvm_Free(Qvm * qvm)
 {
-  rt_native_method_enter(0x004BD380u, "Qvm_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvm))))));
+  rt_native_method_enter(0x004BD380u, "Qvm_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)));
   GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
   int32_t *symRefs = (int32_t *)igi_ptr(machine->symRefs);
 

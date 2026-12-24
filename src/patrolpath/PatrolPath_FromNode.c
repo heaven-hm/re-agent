@@ -17,7 +17,7 @@
 
 PatrolPath * PatrolPath_FromNode(Node * node)
 {
-  rt_native_method_enter(0x00453870u, "PatrolPath_FromNode", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((node))))));
+  rt_native_method_enter(0x00453870u, "PatrolPath_FromNode", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(node)));
   int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((node)))));
   return ((PatrolPath *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(num + -0x20)))));
 

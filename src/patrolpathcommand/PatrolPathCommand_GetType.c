@@ -17,7 +17,7 @@
 
 int PatrolPathCommand_GetType(PatrolCommand * patrolCommand)
 {
-  rt_native_method_enter(0x00453540u, "PatrolPathCommand_GetType", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrolCommand))))));
+  rt_native_method_enter(0x00453540u, "PatrolPathCommand_GetType", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(patrolCommand)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrolCommand)))));
   return (int)(*((uint32_t *)igi_ptr((uintptr_t)((count + 0x20)))));
 

@@ -17,7 +17,7 @@
 
 int Script_HasArg(ScriptArgs * scriptArgs, int intValue)
 {
-  rt_native_method_enter(0x004B8B00u, "Script_HasArg", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scriptArgs))))), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004B8B00u, "Script_HasArg", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptArgs)), (uint64_t)(uint32_t)(intValue));
   int32_t * args = (int32_t *)igi_ptr((uintptr_t)(scriptArgs));
   int32_t index = (int32_t)(intValue);
   return (int)(index < *args);

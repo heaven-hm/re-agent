@@ -18,7 +18,7 @@
 
 int RenderMode_CreateMethod(const char *name)
 {
-  rt_native_method_enter(0x004B0E70u, "RenderMode_CreateMethod", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((name))))));
+  rt_native_method_enter(0x004B0E70u, "RenderMode_CreateMethod", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(name)));
   GuestRenderModeMethod *methods = (GuestRenderModeMethod *)igi_ptr((uintptr_t)US_RENDER_METHODS_BASE);
   int methodIndex;
 

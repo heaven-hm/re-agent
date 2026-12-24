@@ -17,7 +17,7 @@
 
 void Task_YesHandler(void * dataPtr, char * text)
 {
-  rt_native_method_enter(0x004E4280u, "Task_YesHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))));
+  rt_native_method_enter(0x004E4280u, "Task_YesHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(text));
   *out = 1;
