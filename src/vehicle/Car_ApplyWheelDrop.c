@@ -18,23 +18,24 @@
 void Car_ApplyWheelDrop(Car * car)
 {
   rt_native_method_enter(0x0042EC30u, "Car_ApplyWheelDrop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(car)));
-  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car)))));
-  int32_t wheel_list;
-  int32_t wheel_index;
-  int32_t wheel_count;
-  if (*((int32_t *)igi_ptr((uintptr_t)((object + 0x1b4)))) != 0) {
-    wheel_list = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x1b4)))) + 0x2d4))));
-    wheel_count = 0;
-    if (0 < *((int32_t *)igi_ptr((uintptr_t)((wheel_list + 0x118))))) {
-      do {
-        wheel_index = *((int32_t *)igi_ptr((uintptr_t)((wheel_list + 0x124 + wheel_count * 0x14))));
-        if (-1 < wheel_index) {
-          uint32_t drop = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + wheel_index * 0x38 + 0x1d0))))) - igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((wheel_list + 0x25c))))));
-          *((uint32_t *)igi_ptr((uintptr_t)((object + wheel_index * 0x38 + 0x1d0)))) = drop;
-        }
-        wheel_count = wheel_count + 1;
-      } while (wheel_count < *((int32_t *)igi_ptr((uintptr_t)((wheel_list + 0x118)))));
+  uint8_t * object = (uint8_t *)igi_ptr((uintptr_t)car);
+  uint32_t bodyAddress = *((uint32_t *)igi_ptr((uintptr_t)((object + 0x1b4))));
+
+  if (bodyAddress != 0) {
+    uint8_t * body = (uint8_t *)igi_ptr((uintptr_t)bodyAddress);
+    uint32_t modelAddress = *((uint32_t *)igi_ptr((uintptr_t)((body + 0x2d4))));
+    uint8_t * model = (uint8_t *)igi_ptr((uintptr_t)modelAddress);
+    int32_t count = *((int32_t *)igi_ptr((uintptr_t)((model + 0x118))));
+    for (int32_t index = 0; index < count; index = index + 1) {
+      int32_t wheel = *((int32_t *)igi_ptr((uintptr_t)((model + 0x124 + index * 0x14))));
+      if (wheel >= 0) {
+        uint8_t * slot = object + wheel * 0x38 + 0x1d0;
+        __typeof__(1.0) value = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((slot)))));
+        value = value - (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((model + 0x25c)))));
+        *((uint32_t *)igi_ptr((uintptr_t)((slot)))) = igi_float_bits(value);
+      }
     }
   }
   return;
+
 }
