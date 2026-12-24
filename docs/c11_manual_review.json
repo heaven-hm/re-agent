@@ -15036,6 +15036,29 @@
    "test_node": "tests/native/test_TerrainLightMap_Shutdown.py::test_TerrainLightMap_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "TerrainMesh_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_TerrainMesh_Init.py seeds the method slot 0x00A7DA10 with 0xFFFFFFFF, calls with no arguments and watches the slot; the row in tools/gate_fail_differential_evidence.txt carries the retail bytes.",
+   "limitations": [
+    "One call is swept with default (zeroed) surrounding state."
+   ],
+   "notes": "",
+   "observables": [
+    "the method word stored at 0x00A7DA10 versus retail",
+    "every page the two callees touch, compared by the harness's effect check"
+   ],
+   "oracle_provenance": "The handler pushes the TerrainMesh_RenderAll string (0x0054EBA8), calls RenderMode_CreateMethod, stores the returned method word at 0x00A7DA10 and tail-jumps into TerrDraw_Init. 0050fac0 push 0x54eba8; 0050fac5 call 0x4b0e70; 0050faca add esp, 4; 0050facd mov dword ptr [0xa7da10], eax; 0050fad2 jmp 0x516600",
+   "retail_disassembly_inspected": true,
+   "review_commit": "6f735bd08",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "RenderMode_CreateMethod registers the method and TerrDraw_Init initialises the terrain draw state; both run on the same guest memory as retail"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_TerrainMesh_Init.py::test_TerrainMesh_Init_registers_the_render_method",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+  },
   "TextBox_Shutdown": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_TextBox_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
