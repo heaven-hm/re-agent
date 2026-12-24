@@ -17,6 +17,7 @@
 
 void Lzss_Decompress(void * dataPtr, BitStream * bitStream, uint8_t ** dst)
 {
+  rt_native_method_enter(0x00530740u, "Lzss_Decompress", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(bitStream)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
   uint32_t unused = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t input = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bitStream)))));
   uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));

@@ -17,20 +17,21 @@
 
 void Particle2D_Translate(Particle2DTask * particle2DTask, const double * doublePtr)
 {
-  int32_t particleSystem = (int32_t)igi_guest_addr((const void *)(particle2DTask));
-  double * delta = (double *)igi_ptr((uintptr_t)(doublePtr));
-  double * doublePtr1;
-  int32_t intValue2;
+  rt_native_method_enter(0x004FE610u, "Particle2D_Translate", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(particle2DTask)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(doublePtr)));
+  uint8_t * task = (uint8_t *)igi_ptr((uintptr_t)particle2DTask);
+  uint8_t * delta = (uint8_t *)igi_ptr((uintptr_t)doublePtr);
+  int32_t count = *((int32_t *)igi_ptr((uintptr_t)((task + 0xf0))));
+  uint32_t * parts = (uint32_t *)igi_ptr((uintptr_t)*((uint32_t *)igi_ptr((uintptr_t)((task + 0x6c)))));
+  union { uint64_t bits; __typeof__(1.0) value; } a, b, d;
 
-  intValue2 = 0;
-  if (0 < *(int32_t *)(particleSystem + 0xf0)) {
-    do {
-      intValue2 = intValue2 + 1;
-      doublePtr1 = *(double **)(*(int32_t *)(particleSystem + 0x6c) + -4 + intValue2 * 4);
-      *doublePtr1 = *doublePtr1 + *delta;
-      doublePtr1[1] = delta[1] + doublePtr1[1];
-      doublePtr1[2] = doublePtr1[2] + delta[2];
-    } while (intValue2 < *(int32_t *)(particleSystem + 0xf0));
+  for (int32_t index = 0; index < count; index = index + 1) {
+    uint8_t * item = (uint8_t *)igi_ptr((uintptr_t)parts[index]);
+    for (int32_t axis = 0; axis < 3; axis = axis + 1) {
+      a.bits = *((uint64_t *)igi_ptr((uintptr_t)((item + axis * 8))));
+      b.bits = *((uint64_t *)igi_ptr((uintptr_t)((delta + axis * 8))));
+      a.value = a.value + b.value;
+      *((uint64_t *)igi_ptr((uintptr_t)((item + axis * 8)))) = a.bits;
+    }
   }
   return;
 

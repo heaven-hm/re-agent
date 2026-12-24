@@ -17,11 +17,11 @@
 
 void BulletHole_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x0047E6B0u, "BulletHole_Close", 0u);
 
-  Pool_Free((Pool *)(uintptr_t)(&globalData_005c1120));
-  Pool_Free((Pool *)(uintptr_t)(&globalData_005c1108));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1138) & 0xFFFFULL)))));
+  Pool_Free((Pool*)igi_ptr(0x005C1120U));
+  Pool_Free((Pool*)igi_ptr(0x005C1108U));
+  TaskType_Free(globalData_005c1138);
   TaskEvent_Free(globalData_00540904);
   globalData_00540904 = 0xff;
   return;
