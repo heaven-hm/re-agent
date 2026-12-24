@@ -1,0 +1,93 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TransContext_ProjectView_projects_with_reciprocal_depth-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000c03f0000f040"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0000803f0000404000000040"
+     },
+     {
+      "addr": 12364584,
+      "bytes": "0000004000008040"
+     },
+     {
+      "addr": 12364592,
+      "bytes": "0000003f0000c03f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "870cab0713fe82f2ca03792f814538ac7215c3855bf7141b289361630117c607",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432
+    ],
+    "mem": [
+     {
+      "addr": 11538432,
+      "bytes": "0000803f0000404000000040"
+     },
+     {
+      "addr": 12364584,
+      "bytes": "0000004000008040"
+     },
+     {
+      "addr": 12364592,
+      "bytes": "0000003f0000c03f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TransContext_ProjectView:0",
+    "test_node": "tests/native/test_TransContext_ProjectView.py::test_TransContext_ProjectView_projects_with_reciprocal_depth"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a9989410a79b203fa2e1fa0c52c408999e1591eebaaff5b6b9f1988f3983dccc",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T16:02:23Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "79cf1ea55296f4c7690269589ebce57ec069087b60642dbd814c374229f474e7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@71a61c98c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4816896,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "render",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void TransContext_ProjectView(float * floatPtr, const float * floatPtr2)",
+  "source": "src/render/TransContext_ProjectView.c",
+  "symbol": "TransContext_ProjectView"
+ }
+}
