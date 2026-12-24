@@ -561,3 +561,4 @@ Resource_Find	0x004B64E0	cdecl	c3 at 0x004B64EF -- `ret` with no immediate, call
 Car_GetMountedGun	0x0042FDD0	cdecl	c3 at 0x0042FDEB -- `ret` with no immediate, caller pops the arguments
 Heli_FindDoor	0x00431AC0	cdecl	c3 at 0x00431AD9 -- `ret` with no immediate, caller pops the arguments
 LocalDevice_Tell	0x0050A550	cdecl	c3 at 0x0050A563 -- `ret` with no immediate, caller pops the arguments
+AIGraph_Shutdown	0x00509650	cdecl	c3 at 0x0050969A -- `ret` with no immediate, caller pops the arguments
