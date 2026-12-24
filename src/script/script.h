@@ -198,7 +198,7 @@ void Regex_Push(RegexFrame * regexFrame, int * intPtr, int intValue, int pos, in
 int Regex_Run(int * intPtr, int * intPtr2, const char * str, RegexState * regexState, const char * text2, int intValue);
 int Regex_Search(int * intPtr, int * intPtr2, int * intPtr3, const char * str, RegexState * regexState, const char * text2, int intValue);
 void Regex_Substitute(char * text, int intValue, const char * text2, const char * src);
-uint32_t ScriptInit();
+uint32_t ScriptInit(uint32_t file, uint8_t taskNewEnabled, uint32_t line, uint8_t insertHead);
 void Script_AllocRefs(int intValue);
 ScriptValue * Script_Bool8Value(ScriptValue * scriptValue, char * text);
 void Script_ClearRefs(ScriptSymbol * scriptSymbol);
