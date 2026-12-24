@@ -17,19 +17,23 @@
 
 void HumanAI_ClearMoveQueue(HumanAI * humanAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-
-  uintPtr1 = *((uint32_t **)igi_ptr((uintptr_t)((aiState + 0xe0))));
-  for (uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(**(uint32_t **)(aiState + 0xe0)))); uintPtr2 != (uint32_t *)0x0;
-      uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)))) {
-    List_Remove((Node *)(uintptr_t)(uintPtr1));
-    uintPtr1[1] = 0;
-    *uintPtr1 = 0;
-    List_AddTail((List *)(uintptr_t)(&globalData_0058a9c8), (Node *)(uintptr_t)(uintPtr1));
-    uintPtr1 = uintPtr2;
+  rt_native_method_enter(0x0044FF80u, "HumanAI_ClearMoveQueue", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
+  uint32_t human_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(humanAI)));
+  uint32_t current_node = *(uint32_t *)igi_ptr((uintptr_t)(human_address + 0xe0u));
+  uint32_t next_node = *(uint32_t *)igi_ptr((uintptr_t)(current_node));
+  if (next_node == 0) {
+    return;
   }
-  return;
-
+  for (;;) {
+    uint32_t following_node = *(uint32_t *)igi_ptr((uintptr_t)(next_node));
+    List_Remove((Node *)igi_ptr((uintptr_t)(current_node)));
+    *(uint32_t *)igi_ptr((uintptr_t)(current_node + 4u)) = 0;
+    *(uint32_t *)igi_ptr((uintptr_t)(current_node)) = 0;
+    List_AddTail((List *)igi_ptr((uintptr_t)(0x0058A9C8u)), (Node *)igi_ptr((uintptr_t)(current_node)));
+    current_node = next_node;
+    next_node = following_node;
+    if (next_node == 0) {
+      return;
+    }
+  }
 }

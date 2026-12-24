@@ -17200,6 +17200,76 @@
    ],
    "notes": "",
    "accepted": true
+  },
+  "HumanAI_ClearMoveQueue": {
+   "test_node": "tests/native/test_HumanAI_ClearMoveQueue.py::test_HumanAI_ClearMoveQueue_two_nodes",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044FF80: take the queue head at humanAI+0xE0; while the current node has a successor, unlink it with List_Remove, clear its two link words and append it to the global queue at 0x0058A9C8 with List_AddTail, leaving the last node in place.",
+   "fixture_provenance": "tests/native/test_HumanAI_ClearMoveQueue.py seeds a single-node queue (nothing moves) and a two-node queue with prev/next links and the destination list's tail sentinel seeded, so exactly one node is unlinked and re-appended.",
+   "observables": [
+    "eax versus retail for the single-node and two-node queues",
+    "the human object, both queue nodes, the destination list and the tail sentinel, byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
+   ],
+   "side_effects": [
+    "unlinks the queue head through List_Remove and appends it to the list at 0x0058A9C8 through List_AddTail",
+    "clears the moved node's link words before re-appending it"
+   ],
+   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "Queues of three or more nodes are not swept; the loop re-reads the successor each pass, so the two-node case covers the iteration."
+   ],
+   "notes": "The body keeps retail's loop shape: it reads the successor before unlinking, so the last node is left untouched.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "ConditionalSound_UpdatePlaying": {
+   "test_node": "tests/native/test_ConditionalSound_UpdatePlaying.py::test_ConditionalSound_UpdatePlaying_trigger_set",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004252E0: when the play flag at +0xA8 is set, ask SoundHandle_IsPlaying for the handle at +0xB8 and store the answer at +0xB2; otherwise follow the trigger pointer at +0x120 and store 1 when the trigger's first word is non-zero, 0 when the pointer exists with a zero word, and nothing when the pointer is absent.",
+   "fixture_provenance": "tests/native/test_ConditionalSound_UpdatePlaying.py seeds a trigger with a non-zero word, a trigger with a zero word, no trigger, and the play-flag branch, with the sound-playing registry at 0x00A5E5F4 empty so SoundHandle_IsPlaying answers 0.",
+   "observables": [
+    "eax versus retail for all four branches",
+    "the conditional sound object, byte for byte, versus retail (the state byte at +0xB2 is the compared effect)",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
+   ],
+   "side_effects": [
+    "writes the playing state byte at conditionalSound+0xB2"
+   ],
+   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "SoundHandle_Play is not exercised: it needs a playing voice in the registry, which this fixture does not seed."
+   ],
+   "notes": "The body reads the trigger pointer explicitly through igi_ptr rather than indexing a host pointer directly.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "PatrolRoute_Seek": {
+   "test_node": "tests/native/test_PatrolRoute_Seek.py::test_PatrolRoute_Seek_limit_one",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00453880: take the command head from route->owner+8, and while the node exists and the visited count is under the second argument ask PatrolPathCommand_GetType for the node, record a type 2/3 command at route+0xC and a type 6 command at route+8, then advance to the successor only when the successor's own first word is non-zero.",
+   "fixture_provenance": "tests/native/test_PatrolRoute_Seek.py seeds three commands of types 3, 6 and 4 on a route at 0x00B00000 and searches with limits 1 and 2, so both recorded slots and the returned node are exercised.",
+   "observables": [
+    "eax (the node the walk stopped on) versus retail for both limits",
+    "the route's two recorded command slots and every command node, byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
+   ],
+   "side_effects": [
+    "writes the found type 2/3 command to route+0xC and the type 6 command to route+8"
+   ],
+   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "Command types outside 2, 3 and 6 are only covered by the type 4 node, which records nothing."
+   ],
+   "notes": "PatrolPathCommand_GetType is an active native and runs on our side from the fixture's seeded command nodes.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
   }
  },
  "reviewed_at": "2026-12-25",

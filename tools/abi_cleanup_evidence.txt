@@ -727,3 +727,6 @@ Gun_Reset	0x004785F0	cdecl	c3 at 0x00478638 -- bare `ret`, the one gun pointer i
 GunShot_AddBullet	0x0047B190	cdecl	c3 at 0x0047B25B -- `ret` with no immediate, cdecl
 BoneObj_InitAnimInst	0x004D4F60	cdecl	c3 at 0x004D504F -- `ret` with no immediate, cdecl
 Qvm_OpPushF	0x004BE9A0	cdecl	c3 at 0x004BE9C4 -- `ret` with no immediate, cdecl
+HumanAI_ClearMoveQueue	0x0044FF80	cdecl	c3 at 0x0044FFBD -- `ret` with no immediate, cdecl
+ConditionalSound_UpdatePlaying	0x004252E0	cdecl	c3 at 0x00425337 -- `ret` with no immediate, cdecl
+PatrolRoute_Seek	0x00453880	cdecl	c3 at 0x004538DF -- `ret` with no immediate, cdecl
