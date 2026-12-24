@@ -82,4 +82,3 @@
 # --- x87 batch 7 (2026-12-24) ---
 0x004748B0 StationaryGun_Clamp src/world/StationaryGun_Clamp.c  # x87: fld m32, fmul m32, fcomp st, fnstsw, fchs, fcomp m64
 0x00498140 Offscreen_ClipWindow src/offscreen/Offscreen_ClipWindow.c  # x87: fld m32, fcomp m32, fnstsw, fild m32, faddp st, fstp m32
-0x004ECF80 Body_GetPointVelocity src/human/Body_GetPointVelocity.c  # x87: fld m32, fmul m32, faddp st, fsubp st, fstp m32, fchs, fadd m32
