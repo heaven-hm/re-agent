@@ -1,0 +1,148 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SectorObject_Slot8_calls_parent_and_child_handlers-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539476,
+      "bytes": "0500"
+     },
+     {
+      "addr": 11115252,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 11115260,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0cd416e6ef10f385296b66aeacbd7d65849c42c62e1f8354a2edb982896ecc4b",
+   "inputs": {
+    "args": [
+     33554448,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5539476,
+      "bytes": "0500"
+     },
+     {
+      "addr": 11115252,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 11115260,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SectorObject_Slot8:0",
+    "test_node": "tests/native/test_SectorObject_Slot8.py::test_SectorObject_Slot8_calls_parent_and_child_handlers"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SectorObject_Slot8_skips_linked_nodes_without_list-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539476,
+      "bytes": "0500"
+     },
+     {
+      "addr": 11115252,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 11115260,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0cd416e6ef10f385296b66aeacbd7d65849c42c62e1f8354a2edb982896ecc4b",
+   "inputs": {
+    "args": [
+     33554448,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5539476,
+      "bytes": "0500"
+     },
+     {
+      "addr": 11115252,
+      "bytes": "30f54800"
+     },
+     {
+      "addr": 11115260,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SectorObject_Slot8:1",
+    "test_node": "tests/native/test_SectorObject_Slot8.py::test_SectorObject_Slot8_skips_linked_nodes_without_list"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0eb15891d3dd8f146bd8f239b35282ad64fc36bbd23a86de1ff0f276b594dcce",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T18:08:34Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b1d05b8f9ae132690c27fa2e54e183e1d4fa9c67a7a833e17758dfbf0c1ea889",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "9007b1ffb40c2904ea927937610b4ef0735e0a73"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5104480,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "object",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void SectorObject_Slot8(SectorObject * sectorObject, void * dataPtr)",
+  "source": "src/object/SectorObject_Slot8.c",
+  "symbol": "SectorObject_Slot8"
+ }
+}
