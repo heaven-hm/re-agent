@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "6edffb25d12a8f09f624a52dfa0aabe6cee553cf",
-  "branch": "swarm2700/indirect-call-batch8",
-  "describe": "6edffb25d Record golden vectors and review evidence for batch 8",
-  "base": "552228d4e61f8a74885460d7c1536cb057ed2450",
-  "develop": "4307b95deadebc7d6644aa6e0c4e23508d514a8f"
+  "head": "c24228b379faac85853bbdab040b0d41c3a61af5",
+  "branch": "swarm2700/indirect-call-batch9",
+  "describe": "c24228b37 Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch9",
+  "base": "60c46a025a0d76ef336d53261ee0655192550269",
+  "develop": "d42d4c7cb963715b64140f6969be2134a2bb6490"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2334,
-  "manifest_entries": 274,
-  "manifest_unique_names": 274,
-  "manifest_unique_addresses": 274,
+  "active_natives": 2352,
+  "manifest_entries": 281,
+  "manifest_unique_names": 281,
+  "manifest_unique_addresses": 281,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2332,
+  "native_test_files": 2346,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2490,
-  "test_modules_reaching_oracle": 2306
+  "test_modules_total": 2504,
+  "test_modules_reaching_oracle": 2320
  },
  "suite": null,
  "verified_manifest": {
@@ -842,7 +842,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_TaskEvent_Alloc2.py",
     "retail_oracle_test": "tests/native/test_TaskEvent_Alloc2.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -1272,6 +1272,39 @@
     "dedicated_file": "tests/native/test_SplineObjSegment_Delete.py",
     "retail_oracle_test": "tests/native/test_SplineObjSegment_Delete.py",
     "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Lzss_Decompress",
+    "addr": "0x00530740",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/lzss/Lzss_Decompress.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Lzss_Decompress.py",
+    "retail_oracle_test": "tests/native/test_Lzss_Decompress.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "TaskType_Find",
+    "addr": "0x00401A70",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/qtask/TaskType_Find.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_TaskType_Find.py",
+    "retail_oracle_test": "tests/native/test_TaskType_Find.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "VarString_Free",
+    "addr": "0x004F1340",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/varstring/VarString_Free.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_VarString_Free.py",
+    "retail_oracle_test": "tests/native/test_VarString_Free.py",
+    "ledger_status": null,
     "oracle_ok": 0
    },
    {
@@ -2414,7 +2447,7 @@
     "source": "src/camera/LensflareItem_Changed.c",
     "source_exists": true,
     "dedicated_file": "tests/native/test_LensflareItem_Changed.py",
-    "retail_oracle_test": "tests/modules/test_camera_lensflare.py",
+    "retail_oracle_test": "tests/igire/litmap_lensflare_test.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
    },
@@ -2925,6 +2958,39 @@
     "oracle_ok": 0
    },
    {
+    "name": "AIStationaryGun_Clamp",
+    "addr": "0x0046F9D0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/ai/AIStationaryGun_Clamp.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_AIStationaryGun_Clamp.py",
+    "retail_oracle_test": "tests/native/test_AIStationaryGun_Clamp.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "PhysicsObjType_GetSize",
+    "addr": "0x004EE1B0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/physics/PhysicsObjType_GetSize.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_PhysicsObjType_GetSize.py",
+    "retail_oracle_test": "tests/native/test_PhysicsObjType_GetSize.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Car_ApplyWheelDrop",
+    "addr": "0x0042EC30",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/vehicle/Car_ApplyWheelDrop.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Car_ApplyWheelDrop.py",
+    "retail_oracle_test": "tests/native/test_Car_ApplyWheelDrop.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
     "name": "HumanTaskViewReset",
     "addr": "0x004659E0",
     "manifest": "x87_verified_functions.txt",
@@ -3009,18 +3075,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_TransContext_ProjectView.py",
     "retail_oracle_test": "tests/native/test_TransContext_ProjectView.py",
-    "ledger_status": null,
-    "oracle_ok": 0
-   },
-   {
-    "name": "Car_ApplyWheelDrop",
-    "addr": "0x0042EC30",
-    "manifest": "x87_verified_functions.txt",
-    "source": "src/vehicle/Car_ApplyWheelDrop.c",
-    "source_exists": true,
-    "dedicated_file": "tests/native/test_Car_ApplyWheelDrop.py",
-    "retail_oracle_test": "tests/native/test_Car_ApplyWheelDrop.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3031,7 +3086,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Body_GetPointVelocity.py",
     "retail_oracle_test": "tests/native/test_Body_GetPointVelocity.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3042,12 +3097,34 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_TerrainLightMap_SetDrawInfo.py",
     "retail_oracle_test": "tests/native/test_TerrainLightMap_SetDrawInfo.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "StationaryGun_Clamp",
+    "addr": "0x004748B0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/world/StationaryGun_Clamp.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_StationaryGun_Clamp.py",
+    "retail_oracle_test": "tests/native/test_StationaryGun_Clamp.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Offscreen_ClipWindow",
+    "addr": "0x00498140",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/offscreen/Offscreen_ClipWindow.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Offscreen_ClipWindow.py",
+    "retail_oracle_test": "tests/native/test_Offscreen_ClipWindow.py",
     "ledger_status": null,
     "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 274,
-  "with_dedicated_file": 270,
+  "with_retail_oracle_test": 281,
+  "with_dedicated_file": 277,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -3162,6 +3239,9 @@
    "ParamExpression_Parse",
    "ParamQTaskNote_Copy",
    "SplineObjSegment_Delete",
+   "Lzss_Decompress",
+   "TaskType_Find",
+   "VarString_Free",
    "TaskType_GetMask",
    "TaskEvent_Free",
    "TaskType_Free",
@@ -3312,6 +3392,9 @@
    "Water_PostDraw",
    "Water_PushLevel",
    "Water_PopLevel",
+   "AIStationaryGun_Clamp",
+   "PhysicsObjType_GetSize",
+   "Car_ApplyWheelDrop",
    "HumanTaskViewReset",
    "SlideBar_GetPos",
    "SlideBar_SetPos",
@@ -3320,16 +3403,17 @@
    "PhysicsObj_IsResting",
    "ComputerMap_LookAt",
    "TransContext_ProjectView",
-   "Car_ApplyWheelDrop",
    "Body_GetPointVelocity",
-   "TerrainLightMap_SetDrawInfo"
+   "TerrainLightMap_SetDrawInfo",
+   "StationaryGun_Clamp",
+   "Offscreen_ClipWindow"
   ]
  },
  "targets": {
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 248,
+  "without_dedicated_test_file": 246,
   "classes": {
    "PARTIALLY_TESTED": 1100,
    "NO_TEST": 2
@@ -4861,10 +4945,10 @@
    {
     "name": "Anim_GetId",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Anim_GetId.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_anim.py"
+    "retail_oracle_tests": "tests/native/test_Anim_GetId.py"
    },
    {
     "name": "Anim_GetInst",
@@ -6440,7 +6524,7 @@
     "dedicated_file": "tests/native/test_DirlightKeyframe_Delete.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/modules/test_render_handlers.py"
+    "retail_oracle_tests": "tests/igire/animcam_dirlight_test.py"
    },
    {
     "name": "DirlightKeyframe_GetParams",
@@ -6448,7 +6532,7 @@
     "dedicated_file": "tests/native/test_DirlightKeyframe_GetParams.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/modules/test_render_handlers.py"
+    "retail_oracle_tests": "tests/igire/animcam_dirlight_test.py"
    },
    {
     "name": "Dirlight_GetParams",
@@ -7024,7 +7108,7 @@
     "dedicated_file": null,
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_misc.py"
+    "retail_oracle_tests": "tests/igire/define_fade_test.py"
    },
    {
     "name": "FadeOutEnd_New",
@@ -7032,7 +7116,7 @@
     "dedicated_file": null,
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_misc.py"
+    "retail_oracle_tests": "tests/igire/define_fade_test.py"
    },
    {
     "name": "FadeOutStart_Delete",
@@ -7048,7 +7132,7 @@
     "dedicated_file": "tests/native/test_FadeOutStart_Draw.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_FadeOutStart_Draw.py"
+    "retail_oracle_tests": "tests/igire/define_fade_test.py"
    },
    {
     "name": "FadeOutStart_New",
@@ -7056,7 +7140,7 @@
     "dedicated_file": null,
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_misc.py"
+    "retail_oracle_tests": "tests/igire/define_fade_test.py"
    },
    {
     "name": "FadeOut_FreeScene",
@@ -7504,7 +7588,7 @@
     "dedicated_file": null,
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_fx.py"
+    "retail_oracle_tests": "tests/igire/define_fade_test.py"
    },
    {
     "name": "GlowTask_Shutdown",
@@ -7512,7 +7596,7 @@
     "dedicated_file": "tests/native/test_GlowTask_Shutdown.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_GlowTask_Shutdown.py"
+    "retail_oracle_tests": "tests/igire/define_fade_test.py"
    },
    {
     "name": "Glow_Shutdown",
@@ -8672,7 +8756,7 @@
     "dedicated_file": "tests/native/test_LensflareItem_Create.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/modules/test_camera_lensflare.py"
+    "retail_oracle_tests": "tests/igire/litmap_lensflare_test.py"
    },
    {
     "name": "LensflareItem_GetParams",
@@ -8680,7 +8764,7 @@
     "dedicated_file": "tests/native/test_LensflareItem_GetParams.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/modules/test_camera_lensflare.py"
+    "retail_oracle_tests": "tests/igire/litmap_lensflare_test.py"
    },
    {
     "name": "Lensflare_Changed",
@@ -8688,7 +8772,7 @@
     "dedicated_file": "tests/native/test_Lensflare_Changed.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/modules/test_camera_lensflare.py"
+    "retail_oracle_tests": "tests/igire/litmap_lensflare_test.py"
    },
    {
     "name": "Lensflare_Create",
@@ -8712,7 +8796,7 @@
     "dedicated_file": "tests/native/test_Lensflare_GetParams.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/modules/test_camera_lensflare.py"
+    "retail_oracle_tests": "tests/igire/litmap_lensflare_test.py"
    },
    {
     "name": "LevelFlow_Changed",
@@ -11893,10 +11977,10 @@
    {
     "name": "SplinePathNode_Delete",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_SplinePathNode_Delete.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_anim.py"
+    "retail_oracle_tests": "tests/native/test_SplinePathNode_Delete.py"
    },
    {
     "name": "SplinePathNode_GetParamTable",
@@ -12472,7 +12556,7 @@
     "dedicated_file": null,
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_misc.py"
+    "retail_oracle_tests": "tests/igire/define_fade_test.py"
    },
    {
     "name": "TerraDraw_Draw",
@@ -13261,9 +13345,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2334,
-  "with_passing_retail_comparison": 3,
-  "without_passing_retail_comparison": 2331,
+  "active_natives": 2352,
+  "with_passing_retail_comparison": 2,
+  "without_passing_retail_comparison": 2350,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13349,6 +13433,7 @@
    "AddAmmo_Create",
    "AddAmmo_GetParams",
    "AddAmmo_Run",
+   "Adpcm_Init",
    "Afterburner_Close",
    "AlarmControl_Close",
    "AlarmControl_Create",
@@ -13505,6 +13590,7 @@
    "Binocular_Close",
    "BitStream_WriteBit",
    "Body_AllocForces",
+   "Body_GetPointVelocity",
    "BoneDynCubeObj_Close",
    "BoneDynCubeObj_Deinit",
    "BoneDynCubeObj_GetInfo",
@@ -13537,6 +13623,7 @@
    "BoneObj_NewAnimSource",
    "BoneObj_ParentOrientationCB",
    "BoneObj_PruneBone",
+   "BoneObj_ReleaseBlendNodeData",
    "BoneObj_SetBlendSource",
    "BoneObj_SetRoot",
    "BoneObj_Shutdown",
@@ -13544,6 +13631,7 @@
    "BreakScript",
    "Building_Close",
    "Building_GetParamsHandler",
+   "BulletHole_Close",
    "BulletHole_Delete",
    "BulletHole_Forward",
    "BulletHole_GetEvent",
@@ -13577,6 +13665,7 @@
    "CarDoor_Close",
    "CarDoor_GetType",
    "CarDoor_SetOpen",
+   "Car_ApplyWheelDrop",
    "Car_Close",
    "Car_CollFilter",
    "Car_Create",
@@ -13819,6 +13908,7 @@
    "DirlightKeyframe_Create",
    "DirlightKeyframe_Delete",
    "DirlightKeyframe_GetParams",
+   "Dirlight_Close",
    "Dirlight_GetParams",
    "Dirlight_GetType",
    "Dirlight_IsLightSource",
@@ -13891,6 +13981,7 @@
    "EditCamera_GetFilterEnum",
    "EditCamera_GetParams",
    "EditCamera_GetType",
+   "EditCamera_Shutdown",
    "EditHazeLayer_Delete",
    "EditHazeLayer_GetParams",
    "EditHazeLayer_Shutdown",
@@ -14251,6 +14342,7 @@
    "HumanAttach_Detect",
    "HumanCamera_AddHuman",
    "HumanCamera_CleanupList",
+   "HumanCamera_Close",
    "HumanCamera_ControlListInput",
    "HumanCamera_DeathCameraEnter",
    "HumanCamera_FirstPersonEnter",
@@ -14393,6 +14485,7 @@
    "InputPort_Run",
    "InputPort_Shutdown",
    "IntroScreen_Delete",
+   "Joystick_Acquire",
    "Joystick_InitInput",
    "Keyboard_SetBlocked",
    "Keyboard_SetPresent",
@@ -14460,6 +14553,7 @@
    "Lexer_Line",
    "Lexer_LineText",
    "Lexer_TextLine",
+   "LightObj_Shutdown",
    "LightSource_Add",
    "Light_Close",
    "Light_Open",
@@ -14467,6 +14561,7 @@
    "Light_ResetFrame",
    "LightmapInfo_GetParams",
    "LightmapInfo_ScanFile",
+   "LightmapInfo_Shutdown",
    "LightmapTex_Free",
    "Lightmap_FreeBuffers",
    "Lightmap_GetDir",
@@ -14497,6 +14592,7 @@
    "LocalDevice_Unregister",
    "LocalDevice_Write",
    "Lzss_ContractNode",
+   "Lzss_Decompress",
    "Lzss_FindNextNode",
    "Lzss_Register",
    "M16A2_Close",
@@ -15167,6 +15263,7 @@
    "SoundDefGroup_Create",
    "SoundDefGroup_GetName",
    "SoundDefGroup_GetType",
+   "SoundDefGroup_Info",
    "SoundDefGroup_SetPos",
    "SoundDefGroup_Shutdown",
    "SoundDefGroup_Stop",
@@ -15266,6 +15363,7 @@
    "SplinePath_GetParamTable",
    "SplinePath_RemoveNode",
    "SpotLightObj_GetInfo",
+   "Sprite3D_Shutdown",
    "SpriteParticleSystem_Shutdown",
    "Sprite_Advance",
    "Sprite_Delete",
@@ -15343,6 +15441,7 @@
    "TagItem_OnChanged",
    "TagItem_SetParamType",
    "TagItem_Shutdown",
+   "TaskEvent_Alloc2",
    "TaskEvent_Free",
    "TaskEvent_Free2",
    "TaskEvent_ResetAll",
@@ -15400,6 +15499,7 @@
    "TerrainLightMap_GetParams",
    "TerrainLightMap_GetType",
    "TerrainLightMap_Hide",
+   "TerrainLightMap_SetDrawInfo",
    "TerrainLightMap_Show",
    "TerrainLightMap_Shutdown",
    "TerrainMesh_SetAmbient",
@@ -15469,6 +15569,7 @@
    "TransContext_GetNearClipMethod",
    "TransContext_GetSelectCount",
    "TransContext_Invalidate",
+   "TransContext_ProjectView",
    "TransContext_Queue",
    "TransContext_SetAutoNear",
    "TransparencyList_Compare",
@@ -15527,6 +15628,7 @@
    "Viewport_GetType",
    "Viewport_ResetFrame",
    "Viewport_SetFog",
+   "Viewport_Shutdown",
    "VirModel_Find",
    "VirModel_Get",
    "VirModel_InitAllLods",
@@ -15551,6 +15653,7 @@
    "WeaponConfig_Create",
    "WeaponConfig_GetEvent",
    "WeaponConfig_GetParams",
+   "WeaponConfig_Shutdown",
    "WeaponSlots_Get",
    "WeaponSlots_Init",
    "WeaponType_Close",
@@ -16705,136 +16808,76 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/editcamera/EditCamera_Shutdown.json",
+   "path": "tests/golden/ai/AIStationaryGun_Clamp.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
   },
   {
-   "path": "tests/golden/fx/BulletHole_Close.json",
+   "path": "tests/golden/offscreen/Offscreen_ClipWindow.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "aa0b79c31 x87 batch 7: verify Offscreen_ClipWindow"
   },
   {
-   "path": "tests/golden/fx/LightmapInfo_Shutdown.json",
+   "path": "tests/golden/physics/PhysicsObjType_GetSize.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
   },
   {
-   "path": "tests/golden/human/Body_GetPointVelocity.json",
+   "path": "tests/golden/qtask/TaskType_Find.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
+   "introduced_on_base": "05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket"
   },
   {
-   "path": "tests/golden/misc/LightObj_Shutdown.json",
+   "path": "tests/golden/varstring/VarString_Free.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket"
   },
   {
-   "path": "tests/golden/render/Dirlight_Close.json",
+   "path": "tests/golden/world/StationaryGun_Clamp.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
   },
   {
-   "path": "tests/golden/render/Sprite3D_Shutdown.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/golden/render/TransContext_ProjectView.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
-  },
-  {
-   "path": "tests/golden/vehicle/Car_ApplyWheelDrop.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
-  },
-  {
-   "path": "tests/golden/weapon/WeaponConfig_Shutdown.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/golden/world/TerrainLightMap_SetDrawInfo.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
-  },
-  {
-   "path": "tests/native/test_Body_GetPointVelocity.py",
+   "path": "tests/native/test_AIStationaryGun_Clamp.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
+   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
   },
   {
-   "path": "tests/native/test_BulletHole_Close.py",
+   "path": "tests/native/test_Offscreen_ClipWindow.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "aa0b79c31 x87 batch 7: verify Offscreen_ClipWindow"
   },
   {
-   "path": "tests/native/test_Car_ApplyWheelDrop.py",
+   "path": "tests/native/test_PhysicsObjType_GetSize.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
+   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
   },
   {
-   "path": "tests/native/test_Dirlight_Close.py",
+   "path": "tests/native/test_StationaryGun_Clamp.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "9849acfd0 x87 batch 7: verify StationaryGun_Clamp"
   },
   {
-   "path": "tests/native/test_EditCamera_Shutdown.py",
+   "path": "tests/native/test_TaskType_Find.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket"
   },
   {
-   "path": "tests/native/test_LightObj_Shutdown.py",
+   "path": "tests/native/test_VarString_Free.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/native/test_LightmapInfo_Shutdown.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/native/test_Sprite3D_Shutdown.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/native/test_TerrainLightMap_SetDrawInfo.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
-  },
-  {
-   "path": "tests/native/test_TransContext_ProjectView.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
-  },
-  {
-   "path": "tests/native/test_WeaponConfig_Shutdown.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket"
   }
  ]
 }

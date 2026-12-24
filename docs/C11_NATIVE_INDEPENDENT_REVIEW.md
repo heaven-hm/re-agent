@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 711 |
-| - oracle bucket | 711 |
+| VERIFIED (total) | 713 |
+| - oracle bucket | 713 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 711 |
+| VERIFIED | 713 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8572,6 +8572,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body.
 - Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
 
+### `D3DQVertex_SetTextureStates` @ `0x0050DE00`
+
+- Source: `src/core/D3DQVertex_SetTextureStates.c`
+- Test: `tests/native/test_D3DQVertex_SetTextureStates.py::test_D3DQVertex_SetTextureStates_without_texture`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0050DE00: 50de00: 56                           	push	esi; 50de01: 8b 74 24 08                  	mov	esi, dword ptr [esp + 0x8]; 50de05: 8b 46 04                     	mov	eax, dword ptr [esi + 0x4]; 50de08: 85 c0                        	test	eax, eax; 50de0a: 0f 84 42 01 00 00            	je	0x50df52 <.text+0x10cf52>; 50de10: f7 06 00 00 00 01            	test	dword ptr [esi], 0x1000000; 50de16: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50de1b: 8b 08                        	mov	ecx, dword ptr [eax]; 50de1d: 74 18                        	je	0x50de37 <.text+0x10ce37>; 50de1f: 6a 02                        	push	0x2; 50de21: 6a 11                        	push	0x11; 50de23: 6a 00                        	push	0x0; 50de25: 50                           	push	eax; 50de26: ff 91 94 00 00 00            	call	dword ptr [ecx + 0x94]; 50de2c: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50de31: 6a 02                        	push	0x2; 50de33: 8b 10                        	mov	edx, dword ptr [eax]; 50de35: eb 16                        	jmp	0x50de4d <.text+0x10ce4d>; 50de37: 6a 01                        	push	0x1; 50de39: 6a 11                        	push	0x11; 50de3b: 6a 00                        	push	0x0; 50de3d: 50                           	push	eax; 50de3e: ff 91 94 00 00 00            	call	dword ptr [ecx + 0x94]; 50de44: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50de49: 6a 01                        	push	0x1; 50de4b: 8b 10                        	mov	edx, dword ptr [eax]; 50de4d: 6a 10                        	push	0x10; 50de4f: 6a 00                        	push	0x0; 50de51: 50                           	push	eax; 50de52: ff 92 94 00 00 00            	call	dword ptr [edx + 0x94]; 50de58: f7 06 00 00 40 00            	test	dword ptr [esi], 0x400000; 50de5e: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50de63: 74 11                        	je	0x50de76 <.text+0x10ce76>; 50de65: 8b 08                        	mov	ecx, dword ptr [eax]; 50de67: 6a 01                        	push	0x1; 50de69: 6a 0c                        	push	0xc; 50de6b: 6a 00                        	push	0x0; 50de6d: 50                           	push	eax; 50de6e: ff 91 94 00 00 00            	call	dword ptr [ecx + 0x94]; 50de74: eb 0f                        	jmp	0x50de85 <.text+0x10ce85>; 50de76: 8b 10                        	mov	edx, dword ptr [eax]; 50de78: 6a 03                        	push	0x3; 50de7a: 6a 0c                        	push	0xc; 50de7c: 6a 00                        	push	0x0; 50de7e: 50                           	push	eax; 50de7f: ff 92 94 00 00 00            	call	dword ptr [edx + 0x94]; 50de85: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50de8a: 6a 01                        	push	0x1; 50de8c: 6a 12                        	push	0x12; 50de8e: 6a 00                        	push	0x0; 50de90: 8b 08                        	mov	ecx, dword ptr [eax]; 50de92: 50                           	push	eax; 50de93: ff 91 94 00 00 00            	call	dword ptr [ecx + 0x94]; 50de99: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50de9e: 6a 00                        	push	0x0; 50dea0: 6a 0b                        	push	0xb; 50dea2: 6a 00                        	push	0x0; 50dea4: 8b 10                        	mov	edx, dword ptr [eax]; 50dea6: 50                           	push	eax; 50dea7: ff 92 94 00 00 00            	call	dword ptr [edx + 0x94]; 50dead: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50deb2: 6a 04                        	push	0x4; 50deb4: 6a 04                        	push	0x4; 50deb6: 6a 00                        	push	0x0; 50deb8: 8b 08                        	mov	ecx, dword ptr [eax]; 50deba: 50                           	push	eax; 50debb: ff 91 94 00 00 00            	call	dword ptr [ecx + 0x94]; 50dec1: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50dec6: 6a 02                        	push	0x2; 50dec8: 6a 05                        	push	0x5; 50deca: 6a 00                        	push	0x0; 50decc: 8b 10                        	mov	edx, dword ptr [eax]; 50dece: 50                           	push	eax; 50decf: ff 92 94 00 00 00            	call	dword ptr [edx + 0x94]; 50ded5: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50deda: 6a 00                        	push	0x0; 50dedc: 6a 06                        	push	0x6; 50dede: 6a 00                        	push	0x0; 50dee0: 8b 08                        	mov	ecx, dword ptr [eax]; 50dee2: 50                           	push	eax; 50dee3: ff 91 94 00 00 00            	call	dword ptr [ecx + 0x94]; 50dee9: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50deee: 6a 04                        	push	0x4; 50def0: 6a 01                        	push	0x1; 50def2: 6a 00                        	push	0x0; 50def4: 8b 10                        	mov	edx, dword ptr [eax]; 50def6: 50                           	push	eax; 50def7: ff 92 94 00 00 00            	call	dword ptr [edx + 0x94]; 50defd: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50df02: 6a 02                        	push	0x2; 50df04: 6a 02                        	push	0x2; 50df06: 6a 00                        	push	0x0; 50df08: 8b 08                        	mov	ecx, dword ptr [eax]; 50df0a: 50                           	push	eax; 50df0b: ff 91 94 00 00 00            	call	dword ptr [ecx + 0x94]; 50df11: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50df16: 6a 00                        	push	0x0; 50df18: 6a 03                        	push	0x3; 50df1a: 6a 00                        	push	0x0; 50df1c: 8b 10                        	mov	edx, dword ptr [eax]; 50df1e: 50                           	push	eax; 50df1f: ff 92 94 00 00 00            	call	dword ptr [edx + 0x94]; 50df25: a1 14 a1 5c 00               	mov	eax, dword ptr [0x5ca114]; 50df2a: 6a 01                        	push	0x1; 50df2c: 6a 01                        	push	0x1; 50df2e: 6a 01                   .
+- Fixture provenance: Seeds renderer global 0x005CA114 with a vtable whose +0x94 and +0x8C slots are distinct fake hooks (4-arg pop-16 and 3-arg pop-12), and feeds a strip state with flags and an optional texture pointer at +4.
+- Observables compared: the complete call sequence through vtable+0x94 and vtable+0x8C records the exact renderer arguments, including the null-texture path and the final texture-state value read from texture+0x20.
+- Side effects: issues the seven initial state calls, then the flag-dependent texture-mode calls, the shared state calls, and the final 3-arg call with state-derived arguments through igi_call_guest.
+- Test result: 3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Direct3DRender_DeinitModels` @ `0x0049C800`
+
+- Source: `src/d3d/Direct3DRender_DeinitModels.c`
+- Test: `tests/native/test_Direct3DRender_DeinitModels.py::test_Direct3DRender_DeinitModels_releases_each_model`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0049C800: 49c800: a1 0c 35 72 00               	mov	eax, dword ptr [0x72350c]; 49c805: 57                           	push	edi; 49c806: 33 ff                        	xor	edi, edi; 49c808: 85 c0                        	test	eax, eax; 49c80a: 7e 2e                        	jle	0x49c83a <.text+0x9b83a>; 49c80c: 56                           	push	esi; 49c80d: be a0 c0 7a 00               	mov	esi, 0x7ac0a0; 49c812: 8b 06                        	mov	eax, dword ptr [esi]; 49c814: 50                           	push	eax; 49c815: 8b 08                        	mov	ecx, dword ptr [eax]; 49c817: ff 51 08                     	call	dword ptr [ecx + 0x8]; 49c81a: a1 0c 35 72 00               	mov	eax, dword ptr [0x72350c]; 49c81f: c7 06 00 00 00 00            	mov	dword ptr [esi], 0x0; 49c825: 47                           	inc	edi; 49c826: 83 c6 24                     	add	esi, 0x24; 49c829: 3b f8                        	cmp	edi, eax; 49c82b: 7c e5                        	jl	0x49c812 <.text+0x9b812>; 49c82d: 5e                           	pop	esi; 49c82e: c7 05 0c 35 72 00 00 00 00 00	mov	dword ptr [0x72350c], 0x0; 49c838: 5f                           	pop	edi; 49c839: c3                           	ret; 49c83a: c7 05 0c 35 72 00 00 00 00 00	mov	dword ptr [0x72350c], 0x0; 49c844: 5f                           	pop	edi; 49c845: c3                           	ret; 49c846: 90                           	nop; 49c847: 90                           	nop; 49c848: 90                           	nop; 49c849: 90                           	nop; 49c84a: 90                           	nop; 49c84b: 90                           	nop; 49c84c: 90                           	nop; 49c84d: 90                           	nop; 49c84e: 90                           	nop; 49c84f: 90                           	nop.
+- Fixture provenance: Seeds global count 0x0072350C and contiguous model pointers at 0x007AC0A0 in 0x24-byte entries; sets each object vtable+8 to the fake 1-arg pop-4 hook, with cases for three models and an empty count.
+- Observables compared: each object is passed in order to the vtable+8 handler, each table entry is cleared, and the count global is reset to zero; the empty case makes no call.
+- Side effects: loads each model pointer from the stride-0x24 table, calls its vtable+8 release handler through igi_guest_code_pointer and igi_call_guest, zeroes the entry, and clears the global count.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ### `Texture_Shutdown` @ `0x004B2250`
 
 - Source: `src/render/Texture_Shutdown.c`
@@ -8710,7 +8734,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2114 retail-evidenced functions; only the entries
+1. Manually inspect the 2116 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
