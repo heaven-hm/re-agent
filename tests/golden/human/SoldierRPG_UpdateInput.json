@@ -1,0 +1,113 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SoldierRPG_UpdateInput_builds_rpg_flags_and_ammo-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534344,
+      "bytes": "20001c00"
+     },
+     {
+      "addr": 11534960,
+      "bytes": "0004b000"
+     },
+     {
+      "addr": 11535288,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11535364,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11535368,
+      "bytes": "00006040"
+     },
+     {
+      "addr": 11538176,
+      "bytes": "01"
+     },
+     {
+      "addr": 11538180,
+      "bytes": "04000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f902db76100e5815effdac18e2362a4b8d2a4a093ed4861e4ef02b584d1aaf7f",
+   "inputs": {
+    "args": [
+     11534336,
+     11534848
+    ],
+    "mem": [
+     {
+      "addr": 11534960,
+      "bytes": "0004b000"
+     },
+     {
+      "addr": 11535288,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11535364,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11535368,
+      "bytes": "00006040"
+     },
+     {
+      "addr": 11538176,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoldierRPG_UpdateInput:0",
+    "test_node": "tests/native/test_SoldierRPG_UpdateInput.py::test_SoldierRPG_UpdateInput_builds_rpg_flags_and_ammo"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "d82241f655459768a76b1d4ca2eccca98b9fe0733ed4a636a1a408b0e6f11249",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:06:04Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b6d015aa1157ef2d97d8b9947485a67501ca421cbdc8f19ce552462c4aa51379",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@29dff1958"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4549872,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void SoldierRPG_UpdateInput(SoldierSM * soldierStateMachine, Soldier * soldier)",
+  "source": "src/human/SoldierRPG_UpdateInput.c",
+  "symbol": "SoldierRPG_UpdateInput"
+ }
+}

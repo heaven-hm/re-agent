@@ -17,59 +17,60 @@
 
 void HumanPlayer_UpdateBodyInput(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
+  rt_native_method_enter(0x004105C0u, "HumanPlayer_UpdateBodyInput", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)));
+  int32_t stateMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayerStateMachine)))));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer)))));
   uint32_t uintValue1;
   uint32_t uintValue2;
 
-  uintValue1 = *(uint32_t *)(*(int32_t *)(human + 0x70) + 4);
-  uintValue2 = *(uint32_t *)(stateMachine + 8) & 0xfff7001c;
+  uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((human + 0x70)))) + 4))));
+  uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 8)))) & 0xfff7001c;
   if ((uintValue1 & 0x100) != 0) {
     uintValue2 = uintValue2 | 1;
   }
   if ((uintValue1 & 0x10000) != 0) {
     uintValue2 = uintValue2 | 2;
   }
-  if (*(char *)(human + 0xd45) == '\0') {
+  if (*((char *)igi_ptr((uintptr_t)((human + 0xd45)))) == '\0') {
     uintValue2 = uintValue2 & 0xfffbffff;
   }
   else {
     uintValue2 = uintValue2 | 0x40000;
   }
-  if (*(float *)(human + 0x1b8) != 0.0) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x1b8))))) != 0.0) {
     uintValue2 = uintValue2 | 0x20;
   }
-  if (*(float *)(human + 0x1bc) != 0.0) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x1bc))))) != 0.0) {
     uintValue2 = uintValue2 | 0x40;
   }
-  if (*(float *)(human + 0x1c0) != 0.0) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x1c0))))) != 0.0) {
     uintValue2 = uintValue2 | 0x80;
   }
-  if (*(float *)(human + 0x1c4) != 0.0) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x1c4))))) != 0.0) {
     uintValue2 = ((uint32_t)(((uint64_t)((int16_t)(uintValue2 >> 0x10)) << 16) | ((uint64_t)(((uint16_t)(((uint64_t)(1) << 8) | ((uint64_t)((char)uintValue2) & 0xFFULL)))) & 0xFFFFULL)));
   }
-  if (*(float *)(human + 0x1c8) != 0.0) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x1c8))))) != 0.0) {
     uintValue2 = uintValue2 | 0x200;
   }
-  if (*(float *)(human + 0x1cc) != 0.0) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x1cc))))) != 0.0) {
     uintValue2 = uintValue2 | 0x400;
   }
-  if (*(float *)(human + 0x1d0) != 0.0) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x1d0))))) != 0.0) {
     uintValue2 = uintValue2 | 0x800;
   }
-  if (*(float *)(human + 0x1d4) != 0.0) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x1d4))))) != 0.0) {
     uintValue2 = uintValue2 | 0x1000;
   }
-  if (*(float *)(human + 0x1d8) != 0.0) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x1d8))))) != 0.0) {
     uintValue2 = uintValue2 | 0x2000;
   }
-  if (*(float *)(human + 0x1dc) != 0.0) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x1dc))))) != 0.0) {
     uintValue2 = uintValue2 | 0x4000;
   }
-  if (*(float *)(human + 0x204) != 0.0) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((human + 0x204))))) != 0.0) {
     uintValue2 = uintValue2 | 0x80000;
   }
-  *(uint32_t *)(stateMachine + 8) = uintValue2;
+  *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 8)))) = uintValue2;
   return;
 
 }

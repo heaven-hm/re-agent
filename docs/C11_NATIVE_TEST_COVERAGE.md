@@ -61,41 +61,41 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 1993 entries) | 590 |
-| review ledger `summary` block | 590 |
+| review ledger records (`functions[]`, 2015 entries) | 612 |
+| review ledger `summary` block | 612 |
 =======
-| review ledger records (`functions[]`, 1993 entries) | 590 |
-| review ledger `summary` block | 590 |
+| review ledger records (`functions[]`, 2015 entries) | 612 |
+| review ledger `summary` block | 612 |
 =======
-| review ledger records (`functions[]`, 1993 entries) | 590 |
-| review ledger `summary` block | 590 |
+| review ledger records (`functions[]`, 2015 entries) | 612 |
+| review ledger `summary` block | 612 |
 =======
-| review ledger records (`functions[]`, 1993 entries) | 590 |
-| review ledger `summary` block | 590 |
+| review ledger records (`functions[]`, 2015 entries) | 612 |
+| review ledger `summary` block | 612 |
 =======
-| review ledger records (`functions[]`, 1993 entries) | 590 |
-| review ledger `summary` block | 590 |
+| review ledger records (`functions[]`, 2015 entries) | 612 |
+| review ledger `summary` block | 612 |
 =======
-| review ledger records (`functions[]`, 1993 entries) | 590 |
-| review ledger `summary` block | 590 |
+| review ledger records (`functions[]`, 2015 entries) | 612 |
+| review ledger `summary` block | 612 |
 =======
-| review ledger records (`functions[]`, 1993 entries) | 590 |
-| review ledger `summary` block | 590 |
+| review ledger records (`functions[]`, 2015 entries) | 612 |
+| review ledger `summary` block | 612 |
 =======
-| review ledger records (`functions[]`, 1993 entries) | 590 |
-| review ledger `summary` block | 590 |
+| review ledger records (`functions[]`, 2015 entries) | 612 |
+| review ledger `summary` block | 612 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 1993 entries) | 590 |
-| review ledger `summary` block | 590 |
+| review ledger records (`functions[]`, 2015 entries) | 612 |
+| review ledger `summary` block | 612 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 1993 entries) | 590 |
-| review ledger `summary` block | 590 |
+| review ledger records (`functions[]`, 2015 entries) | 612 |
+| review ledger `summary` block | 612 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 1993 entries) | 590 |
-| review ledger `summary` block | 590 |
+| review ledger records (`functions[]`, 2015 entries) | 612 |
+| review ledger `summary` block | 612 |
 >>>>>>> origin/develop
 | this page, as last committed | 10 |
 | the page published on `origin/develop` | 15 |

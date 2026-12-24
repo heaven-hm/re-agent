@@ -17,19 +17,16 @@
 
 void CubeModifier_GetInfo(CubeModifier * cubeModifier, ObjInfo * objInfo)
 {
-  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(cubeModifier));
+  rt_native_method_enter(0x0052B630u, "CubeModifier_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cubeModifier)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(objInfo)));
+  int32_t cameraMode = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cubeModifier)))));
   uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(objInfo));
   uint32_t uintValue1;
   int32_t intValue2;
   uint32_t * uintPtr3;
   uint32_t * uintPtr4;
 
-  uintPtr3 = (uint32_t *)(cameraMode + 0x28);
-  uintPtr4 = info;
-  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr4 = *uintPtr3;
-    uintPtr3 = uintPtr3 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  for (intValue2 = 0; intValue2 != 6; intValue2 = intValue2 + 1) {
+    info[intValue2] = *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x28 + intValue2 * 4))));
   }
   info[6] = 0;
   info[7] = 0;
@@ -44,9 +41,9 @@ void CubeModifier_GetInfo(CubeModifier * cubeModifier, ObjInfo * objInfo)
   info[0x10] = 0;
   info[0x11] = 0x3f800000;
   info[0x12] = 0;
-  uintValue1 = *(uint32_t *)(cameraMode + 0x70);
+  uintValue1 = *((uint32_t *)igi_ptr((uintptr_t)((cameraMode + 0x70))));
   info[0x14] = 0;
-  info[0x13] = (float)(0x40000000 >> ((uint8_t)uintValue1 & 0x1f)) * 4.0;
+  info[0x13] = igi_float_bits(igi_bits_float(igi_float_bits(0x40000000 >> ((uint8_t)uintValue1 & 0x1f))) * igi_bits_float(0x40800000u));
   return;
 
 }
