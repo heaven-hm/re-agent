@@ -280793,6 +280793,762 @@
     "tests/native/test_Config_GraphicOptionsGetDevice.py::test_Config_GraphicOptionsGetDevice_writes_the_script_value",
     "tests/native/test_Config_GraphicOptionsGetDevice.py::test_Config_GraphicOptionsGetDevice_returns_zero_when_no_device_is_listed"
    ]
+  },
+  {
+   "symbol": "SplinePath_CollectNodes",
+   "address": "0x0051A110",
+   "module": "anim",
+   "source": "src/anim/SplinePath_CollectNodes.c",
+   "signature": "void SplinePath_CollectNodes(SplinePath * splinePath)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_caps_at_100",
+    "tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_empty_chain",
+    "tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_filters_by_type",
+    "tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_no_matching_node"
+   ],
+   "test_files": [
+    "tests/native/test_SplinePath_CollectNodes.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_caps_at_100": "handwritten",
+    "tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_empty_chain": "handwritten",
+    "tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_filters_by_type": "handwritten",
+    "tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_no_matching_node": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SplinePath_CollectNodes.py"
+    ],
+    "watch": [
+     "tests/native/test_SplinePath_CollectNodes.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SplinePath_CollectNodes.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0051A110: SplinePath_CollectNodes"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/SplinePath_CollectNodes.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "4 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "9dabedfcb",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_filters_by_type",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0051A110: mov eax,[esp+4]; mov ecx,[eax+8]; mov dword [eax+0x1f8],0; mov edx,[ecx]; if edx is zero return; loop: mov si,word [ecx+0x1c]; cmp si,word [0x54ed4c]; jne skip; mov esi,[eax+0x1f8]; cmp esi,0x64; jge skip; mov [eax+esi*4+0x68],ecx; inc esi; mov [eax+0x1f8],esi; skip: mov ecx,edx; mov edx,[edx]; test edx,edx; jne loop; ret. Each node of the chain whose type word at node+0x1c matches the global 0x54ED4C is appended to the path's node table at +0x68 while the count stays below 100.",
+    "fixture_provenance": "tests/native/test_SplinePath_CollectNodes.py seeds a path at 0x00B00000 whose +8 points at a chain of 0x20-byte nodes at 0x00B01000, node types at node+0x1c, and the type word at 0x0054ED4C; the cases cover a filtered chain, no match, an empty chain and 101 matching nodes for the 100-entry cap.",
+    "observables": [
+     "the collected count at path+0x1f8 and the node table at path+0x68 versus retail, byte for byte",
+     "the path, chain and type-word regions versus retail",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "writes the path's collected count and node table only; no external calls"
+    ],
+    "test_result": "passed at 9dabedfcb: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "Chains longer than 101 nodes and node types other than the matched/unmatched pair are not enumerated."
+    ],
+    "notes": "Every guest pointer level is translated through igi_ptr and the chain walk keeps 32-bit address locals, so the nested [node] read never widens to host pointer width.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanCamera_FindHuman",
+   "address": "0x00482880",
+   "module": "human",
+   "source": "src/human/HumanCamera_FindHuman.c",
+   "signature": "void HumanCamera_FindHuman(HumanCamera * humanCamera)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanCamera_FindHuman.py::test_HumanCamera_FindHuman_first_slot",
+    "tests/native/test_HumanCamera_FindHuman.py::test_HumanCamera_FindHuman_no_flag",
+    "tests/native/test_HumanCamera_FindHuman.py::test_HumanCamera_FindHuman_skips_unflagged_slots"
+   ],
+   "test_files": [
+    "tests/native/test_HumanCamera_FindHuman.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanCamera_FindHuman.py::test_HumanCamera_FindHuman_first_slot": "handwritten",
+    "tests/native/test_HumanCamera_FindHuman.py::test_HumanCamera_FindHuman_no_flag": "handwritten",
+    "tests/native/test_HumanCamera_FindHuman.py::test_HumanCamera_FindHuman_skips_unflagged_slots": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanCamera_FindHuman.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanCamera_FindHuman.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanCamera_FindHuman.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00482880: HumanCamera_FindHuman"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanCamera_FindHuman.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "9dabedfcb",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_HumanCamera_FindHuman.py::test_HumanCamera_FindHuman_first_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00482880: xor ecx,ecx; mov eax,0x5c118d; loop: cmp byte [eax],0; jne found; add eax,8; inc ecx; cmp eax,0x5c158d; jl loop; ret; found: mov eax,[ecx*8+0x5c1188]; cmp dword [eax],0; je error-loop; mov edx,[esp+4]; mov [edx+0x68],eax; mov [edx+0x118],ecx; ret. The 128-entry table at 0x005C1188 has 8-byte slots with the dword pointer at +0 and the flag byte at +5.",
+    "fixture_provenance": "tests/native/test_HumanCamera_FindHuman.py seeds the 128-slot table at 0x005C1188, a human at 0x00B00000 whose first dword is non-zero, and a 0x200-byte camera at 0x00C00000 pre-filled with sentinels; the cases cover a flagged slot 0, a flagged slot 3 behind unflagged slots, and no flagged slot.",
+    "observables": [
+     "the human pointer at camera+0x68 and the slot index at camera+0x118 versus retail",
+     "the 128-slot table and camera regions versus retail, byte for byte",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "writes the two camera fields; the error path calls Error_Show and never returns"
+    ],
+    "test_result": "passed at 9dabedfcb: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The Error_Show infinite-loop path (a flagged slot whose object's first dword is zero) is not exercised because retail never returns from it."
+    ],
+    "notes": "The table slot is read as a 32-bit guest address and translated through igi_ptr, so the dword pointer read stays four bytes wide.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanCamera_NextHuman",
+   "address": "0x00482930",
+   "module": "human",
+   "source": "src/human/HumanCamera_NextHuman.c",
+   "signature": "void HumanCamera_NextHuman(HumanCamera * humanCamera)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_next_slot",
+    "tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_no_match_restores_index",
+    "tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_skips_unflagged_slots",
+    "tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_takes_the_nearest_slot",
+    "tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_wraps_at_128"
+   ],
+   "test_files": [
+    "tests/native/test_HumanCamera_NextHuman.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_next_slot": "handwritten",
+    "tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_no_match_restores_index": "handwritten",
+    "tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_skips_unflagged_slots": "handwritten",
+    "tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_takes_the_nearest_slot": "handwritten",
+    "tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_wraps_at_128": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanCamera_NextHuman.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanCamera_NextHuman.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanCamera_NextHuman.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00482930: HumanCamera_NextHuman"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanCamera_NextHuman.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "9dabedfcb",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_next_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00482930: mov edx,[esp+4]; eax=[edx+0x118]; inc eax; [edx+0x118]=eax; ecx=eax; loop: eax=ecx & 0x8000007f with the negative-sign adjust (signed modulo 128); bl=[eax*8+0x5c118d]; if bl non-zero goto found; inc esi; inc ecx; cmp esi,0x80; jl loop; restore [edx+0x118] to the original; ret; found: ecx=[eax*8+0x5c1188]; if [ecx] is zero error-loop; [edx+0x68]=ecx; [edx+0x118]=eax; ret.",
+    "fixture_provenance": "tests/native/test_HumanCamera_NextHuman.py seeds the 128-slot table at 0x005C1188 with two humans at 0x00B00000 and 0x00B01000 and a camera at 0x00C00000 carrying a previous index; the five cases cover the next slot, wrap from 127 to 0, no match restoring the index, skipping unflagged slots and picking the nearest of two flagged slots.",
+    "observables": [
+     "the human pointer at camera+0x68 and the masked slot index at camera+0x118 versus retail for all five cases",
+     "the table and camera regions versus retail, byte for byte",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "writes the camera index on every path and the human pointer on a match; the error path calls Error_Show and never returns"
+    ],
+    "test_result": "passed at 9dabedfcb: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The Error_Show infinite-loop path is not exercised because retail never returns from it."
+    ],
+    "notes": "The masked slot index and the table base are 32-bit guest arithmetic; every read is translated through igi_ptr at the access width it uses (byte flag, dword pointer).",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanCamera_PrevHuman",
+   "address": "0x004829A0",
+   "module": "human",
+   "source": "src/human/HumanCamera_PrevHuman.c",
+   "signature": "void HumanCamera_PrevHuman(HumanCamera * humanCamera)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_no_match_restores_index",
+    "tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_previous_slot",
+    "tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_skips_unflagged_slots",
+    "tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_takes_the_nearest_slot",
+    "tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_wraps_below_zero"
+   ],
+   "test_files": [
+    "tests/native/test_HumanCamera_PrevHuman.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_no_match_restores_index": "handwritten",
+    "tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_previous_slot": "handwritten",
+    "tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_skips_unflagged_slots": "handwritten",
+    "tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_takes_the_nearest_slot": "handwritten",
+    "tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_wraps_below_zero": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanCamera_PrevHuman.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanCamera_PrevHuman.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanCamera_PrevHuman.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004829A0: HumanCamera_PrevHuman"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanCamera_PrevHuman.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "9dabedfcb",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_previous_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004829A0: eax=[esp+4]; ecx=[eax+0x118]; dec ecx; [eax+0x118]=ecx; eax=ecx; edi=ecx+0x80; edx=ecx*8; loop: ebx=eax; ecx=edx; if eax<0 { ebx=edi; ecx=edx+0x400 }; if byte [ecx+0x5c118d] non-zero goto found; inc esi; sub edx,8; dec eax; dec edi; cmp esi,0x80; jl loop; [eax+0x118]=original; ret; found: ecx=[ecx+0x5c1188]; if [ecx] is zero error-loop; [eax+0x118]=ebx; [eax+0x68]=ecx; ret.",
+    "fixture_provenance": "tests/native/test_HumanCamera_PrevHuman.py seeds the 128-slot table at 0x005C1188 with two humans and a camera carrying a previous index; the five cases cover the previous slot, wrap from 0 to 127, no match restoring the index, skipping unflagged slots and picking the nearest of two flagged slots.",
+    "observables": [
+     "the wrapped slot index at camera+0x118 and the human pointer at camera+0x68 versus retail for all five cases",
+     "the table and camera regions versus retail, byte for byte",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "writes the camera index and human pointer; the error path calls Error_Show and never returns"
+    ],
+    "test_result": "passed at 9dabedfcb: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The Error_Show infinite-loop path is not exercised because retail never returns from it."
+    ],
+    "notes": "The wrapped candidate index and the 0x400-byte table offset are 32-bit guest arithmetic; the pointer read uses a dword access through igi_ptr.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Dirlight_Create",
+   "address": "0x00527160",
+   "module": "render",
+   "source": "src/render/Dirlight_Create.c",
+   "signature": "void Dirlight_Create(Dirlight * dirlight)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Dirlight_Create.py::test_Dirlight_Create_non_zero_indices",
+    "tests/native/test_Dirlight_Create.py::test_Dirlight_Create_zero_indices"
+   ],
+   "test_files": [
+    "tests/native/test_Dirlight_Create.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Dirlight_Create.py::test_Dirlight_Create_non_zero_indices": "handwritten",
+    "tests/native/test_Dirlight_Create.py::test_Dirlight_Create_zero_indices": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Dirlight_Create.py"
+    ],
+    "watch": [
+     "tests/native/test_Dirlight_Create.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Dirlight_Create.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00527160: Dirlight_Create"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/render/Dirlight_Create.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "9dabedfcb",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Dirlight_Create.py::test_Dirlight_Create_non_zero_indices",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00527160: stores the terrain handle 0x00A44344 at dirlight+0x20, clears dirlight+0x24..+0x48, writes 0x3F800000 at +0x2C and 1 at +0x4C/+0x4D, computes slot = table[*(0x00BA1E08)] * *(0x00BA1E10) + *(0x00BA1E00) with table = *(0x00BA1E04), writes the index at 0x00BA1E14 + slot, bumps the index, writes slot at dirlight+0x60 and the dirlight at slot, then calls LightSource_Add (0x005268E0), which allocates its own slot from the 0x00A83CF8 globals.",
+    "fixture_provenance": "tests/native/test_Dirlight_Create.py seeds both arena global sets (bases 0x00100000 and 0x00140000, address tables 0x00B01000 and 0x00B02000, index tables 0x00200000 and 0x00240000, stride 0x10) plus the computed slot and index cells; one case uses indices 1/3 and 2/4, the other the zero pair.",
+    "observables": [
+     "the dirlight object block, both arena slot cells, both index cells and both arena global blocks versus retail, byte for byte",
+     "the LightSource_Add call's placement against retail's 0x005268E0 effects",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "writes the dirlight block, two arena slots and index cells, and bumps both arena counters"
+    ],
+    "test_result": "passed at 9dabedfcb: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "Zero-indices and one non-zero pair are seeded; the 0x3F800000 float parameter is observed as bytes only."
+    ],
+    "notes": "The slot offset is a 32-bit guest address and the store-through-pointer at dirlight+0x60 and slot is expressed as a 32-bit store through igi_ptr, so no guest address is dereferenced at host pointer width.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Parse_Keyword",
+   "address": "0x004BF3A0",
+   "module": "script",
+   "source": "src/script/Parse_Keyword.c",
+   "signature": "int Parse_Keyword(Lexer * lexer)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[-0]",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[do-5]",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[else-4]",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[for-7]",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[if -0]",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[if-3]",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[iff-0]",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[while-6]",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[whilex-0]",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[{-1]",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[}-2]"
+   ],
+   "test_files": [
+    "tests/native/test_Parse_Keyword.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[-0]": "handwritten",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[do-5]": "handwritten",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[else-4]": "handwritten",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[for-7]": "handwritten",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[if -0]": "handwritten",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[if-3]": "handwritten",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[iff-0]": "handwritten",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[while-6]": "handwritten",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[whilex-0]": "handwritten",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[{-1]": "handwritten",
+    "tests/native/test_Parse_Keyword.py::test_Parse_Keyword[}-2]": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Parse_Keyword.py"
+    ],
+    "watch": [
+     "tests/native/test_Parse_Keyword.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Parse_Keyword.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 11,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 11,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 11
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004BF3A0: Parse_Keyword"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/Parse_Keyword.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "11 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 11"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 11"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "9dabedfcb",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Parse_Keyword.py::test_Parse_Keyword",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BF3A0: loads edi = [lexer+0x1c] (the text pointer), compares the text byte by byte against the guest strings at 0x00547DF0 \"{\", 0x00547DEC \"}\", 0x00547DE8 \"if\", 0x00547DE0 \"else\", 0x00547DDC \"do\", 0x00547DD4 \"while\" and 0x00547DD0 \"for\", returning 1..7 for the first exact match and 0 otherwise.",
+    "fixture_provenance": "tests/native/test_Parse_Keyword.py seeds a 0x20-byte lexer at 0x00C00000 whose +0x1c holds the text pointer, a text buffer at 0x00B00000 and the seven keyword strings at 0x00547DD0; 11 cases cover each keyword, the near misses whilex, iff, if-space and the empty string, expecting 1..7 or 0.",
+    "observables": [
+     "eax versus retail for all 11 cases",
+     "the text, lexer and keyword-table regions versus retail, byte for byte",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "none: the body only reads guest memory"
+    ],
+    "test_result": "passed at 9dabedfcb: 11 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The comparison is exact-match only; the sign of the retail byte-wise compare is not observable through this function's return."
+    ],
+    "notes": "The decompiled pair-wise byte comparison is expressed with strcmp over guest-resolved string pointers; the text pointer is read as a 32-bit slot through igi_ptr.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -283073,8 +283829,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 806,
-  "VERIFIED_oracle_bucket": 806,
+  "VERIFIED_total": 812,
+  "VERIFIED_oracle_bucket": 812,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -283082,7 +283838,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2462
+  "total_records": 2468
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -283096,7 +283852,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 806,
+  "VERIFIED": 812,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
