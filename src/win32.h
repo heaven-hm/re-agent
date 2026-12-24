@@ -374,6 +374,12 @@ static inline float igi_bits_float(uint32_t bits) { float f; memcpy(&f, &bits, 4
 uint32_t igi_x87_control(void);
 void igi_x87_set_control(uint32_t control);
 
+/* Guest x87 status word (runtime/src/main.c): the exception bits and condition codes
+ * a recovered body has to model when retail executes an x87 instruction whose only
+ * observable effect is in that word. */
+uint32_t igi_x87_status(void);
+void igi_x87_set_status(uint32_t status);
+
 /* The x87 compare instructions set C3 for both "equal" and "unordered", and the
  * retail code tests C3 (`fnstsw ax; test ah, 0x40`) to accept a component. C's
  * `==` is false for NaN, so use this when reproducing that test. */

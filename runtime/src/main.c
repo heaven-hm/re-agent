@@ -82,6 +82,18 @@ void igi_x87_set_control(uint32_t control)
     rt_current_ctx()->fcw = control & 0xFFFFu;
 }
 
+/* The guest status word, for recovered C11 natives that model an x87 instruction's
+ * exception and condition bits (declared to src/ in win32.h). */
+uint32_t igi_x87_status(void)
+{
+    return rt_current_ctx()->fsw;
+}
+
+void igi_x87_set_status(uint32_t status)
+{
+    rt_current_ctx()->fsw = status & 0xFFFFu;
+}
+
 /* ---- logging ------------------------------------------------------------ */
 
 static FILE *log_file;
@@ -610,6 +622,17 @@ static uint32_t g_igi_call_kind = IGI_CALL_REFUSED;
 uint32_t igi_call_guest_last_kind(void)
 {
     return g_igi_call_kind;
+}
+
+uint32_t igi_guest_function(const char *function_name)
+{
+    uint32_t address = src_symbol_address(function_name);
+    if (address == 0u) {
+        rt_log_force(RT_CAT_CORE, RT_LOG_ERROR,
+                     "igi_guest_function: no recovered symbol named %s; returning 0",
+                     function_name ? function_name : "(null)");
+    }
+    return address;
 }
 
 uint32_t igi_call_guest(uint32_t guest_address, uint32_t argument_count,
