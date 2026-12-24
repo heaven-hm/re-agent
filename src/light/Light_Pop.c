@@ -17,6 +17,7 @@
 
 void Light_Pop(void)
 {
+  rt_native_method_enter(0x004DAA00u, "Light_Pop", 0u);
   if (globalData_00b03f90 == globalData_00b03df0) {
     globalData_00b03df0 = globalData_00b03df0 + -1;
   }

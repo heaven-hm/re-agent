@@ -1,0 +1,219 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Stream_Init_zero_flag-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070672,
+      "bytes": "22222222"
+     },
+     {
+      "addr": 6070676,
+      "bytes": "11111111"
+     },
+     {
+      "addr": 6070708,
+      "bytes": "00"
+     },
+     {
+      "addr": 6832361,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "64e5ba6e1a8f33af429dc4473b2b9f6c5c100f88d1a60e95e2f03e0f28791dbf",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6070672,
+      "bytes": "22222222"
+     },
+     {
+      "addr": 6070676,
+      "bytes": "11111111"
+     },
+     {
+      "addr": 6070708,
+      "bytes": "7f"
+     },
+     {
+      "addr": 6832361,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Stream_Init:0",
+    "test_node": "tests/native/test_Stream_Init.py::test_Stream_Init_zero_flag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Stream_Init_one_flag-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070672,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6070676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6070708,
+      "bytes": "01"
+     },
+     {
+      "addr": 6832361,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cc298ea6864e1fc35073de5db0de3d345f493c01dc39c09794741a4067c04ab0",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6070672,
+      "bytes": "22222222"
+     },
+     {
+      "addr": 6070676,
+      "bytes": "11111111"
+     },
+     {
+      "addr": 6070708,
+      "bytes": "7f"
+     },
+     {
+      "addr": 6832361,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Stream_Init:1",
+    "test_node": "tests/native/test_Stream_Init.py::test_Stream_Init_one_flag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Stream_Init_high_byte_flag-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070672,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6070676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6070708,
+      "bytes": "01"
+     },
+     {
+      "addr": 6832361,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "85083405c08ace9247858e3027e72afdff22df50929f82ddc4c48faf1759bc37",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6070672,
+      "bytes": "22222222"
+     },
+     {
+      "addr": 6070676,
+      "bytes": "11111111"
+     },
+     {
+      "addr": 6070708,
+      "bytes": "7f"
+     },
+     {
+      "addr": 6832361,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Stream_Init:2",
+    "test_node": "tests/native/test_Stream_Init.py::test_Stream_Init_high_byte_flag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "8be30ae5abdda3bbfd6e2e46cf719b12ab31c1975c045eb1d54e46a8353b71ac",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:23:21Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "baff8d3f83e6a0f21eeec15c68f5ece90bfab350fb028946b25e0b34a9ee689a",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@6fc8efe21"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4807264,
+  "arg_is_ptr": [],
+  "module": "misc",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Stream_Init(void)",
+  "source": "src/misc/Stream_Init.c",
+  "symbol": "Stream_Init"
+ }
+}

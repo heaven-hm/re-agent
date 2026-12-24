@@ -17,18 +17,18 @@
 
 void Rotor_ForwardEvent9(Part * part, void * dataPtr)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(part));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  int32_t intValue1;
-  uint32_t event9;
+  rt_native_method_enter(0x0042D9B0u, "Rotor_ForwardEvent9", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(part)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((part)))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t target = *(uint32_t *)igi_ptr((uintptr_t)(object + 0x130u));
+  uint32_t event9 = (uint32_t)Game_GetEvent9();
+  uint32_t slotAddress = 0x00A96AE0u +
+      ((event9 & 0xFFu) * 0x180u + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(target + 0x1Cu))) * 4u;
+  GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
 
-  intValue1 = *(int32_t *)(object + 0x130);
-  event9 = Game_GetEvent9();
-  if ((CodePointer *)(&globalData_00a96ae0)[(event9 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)] !=
-      (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(event9 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
-              (intValue1,arg);
+  if (handler != 0u) {
+    uint32_t arguments[2] = { target, argument };
+    (void)igi_call_guest(handler, 2u, arguments);
   }
   return;
-
 }

@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "case_id": "test_StationaryGun_Event14-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065092,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 11104520,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6d142aa4dd22f6c51687e06a29f0b927dba01cc4ad210f93a56174a72f79c828",
+   "inputs": {
+    "args": [
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 6065092,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11104520,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "StationaryGun_Event14:0",
+    "test_node": "tests/native/test_StationaryGun_Event14.py::test_StationaryGun_Event14"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "d5319443cc9f841703a3e2c37e1814cbff455edce4a9305c0f0c2ff923cbc369",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4673328,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "world",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void StationaryGun_Event14(StatGun * statGun, int * intPtr)",
+  "source": "src/world/StationaryGun_Event14.c",
+  "symbol": "StationaryGun_Event14"
+ }
+}

@@ -17,5 +17,6 @@
 
 uint8_t Weapon_GetUnusedPointsEvent(void)
 {
-  return igi_subpiece8((const void *)&(globalData_005391b0), 2);
+  rt_native_method_enter(0x00413B60u, "Weapon_GetUnusedPointsEvent", 0u);
+  return *(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x005391B2u)))));
 }

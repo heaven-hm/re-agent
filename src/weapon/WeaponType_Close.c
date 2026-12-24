@@ -17,36 +17,33 @@
 
 void WeaponType_Close(void)
 {
-  int32_t * ptrVal1;
+  rt_native_method_enter(0x00414810u, "WeaponType_Close", 0u);
   int32_t intValue2;
 
-  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_0056e248));
-  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_0056e238));
-  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_0056e218));
-  ParamEnum_Free((ParamEnum *)(uintptr_t)(&globalData_0056e228));
-  intValue2 = 0;
-  if (0 < globalData_0057b18c) {
-    ptrVal1 = &globalData_0056e938;
-    do {
-      if (ptrVal1[1] != 0) {
-        Mem_Free((void *)(uintptr_t)(ptrVal1[1]));
-        ptrVal1[1] = 0;
-      }
-      if (*ptrVal1 != 0) {
-        Mem_Free((void *)(uintptr_t)(*ptrVal1));
-        *ptrVal1 = 0;
-      }
-      intValue2 = intValue2 + 1;
-      ptrVal1 = ptrVal1 + 0x1ba;
-    } while (intValue2 < globalData_0057b18c);
+  ParamEnum_Free(((ParamEnum *)igi_ptr((uintptr_t)((g_mem + 0x0056E248u)))));
+  ParamEnum_Free(((ParamEnum *)igi_ptr((uintptr_t)((g_mem + 0x0056E238u)))));
+  ParamEnum_Free(((ParamEnum *)igi_ptr((uintptr_t)((g_mem + 0x0056E218u)))));
+  ParamEnum_Free(((ParamEnum *)igi_ptr((uintptr_t)((g_mem + 0x0056E228u)))));
+  for (intValue2 = 0; intValue2 < globalData_0057b18c; intValue2 = intValue2 + 1) {
+    uint32_t slot = 0x0056E938u + (uint32_t)intValue2 * 0x6E8u;
+    uint32_t second = *(uint32_t *)igi_ptr((uintptr_t)(slot + 4));
+    if (second != 0) {
+      Mem_Free((void *)igi_ptr((uintptr_t)(second)));
+      *(uint32_t *)igi_ptr((uintptr_t)(slot + 4)) = 0;
+    }
+    uint32_t first = *(uint32_t *)igi_ptr((uintptr_t)(slot));
+    if (first != 0) {
+      Mem_Free((void *)igi_ptr((uintptr_t)(first)));
+      *(uint32_t *)igi_ptr((uintptr_t)(slot)) = 0;
+    }
   }
   TaskEvent_Free((uint8_t)globalData_005391ac);
-  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391ac), 1));
-  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391ac), 2));
-  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391ac), 3));
+  TaskEvent_Free(*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x005391ADu))))));
+  TaskEvent_Free(*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x005391AEu))))));
+  TaskEvent_Free(*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x005391AFu))))));
   TaskEvent_Free((uint8_t)globalData_005391b0);
-  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391b0), 1));
-  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_005391b0), 2));
+  TaskEvent_Free(*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x005391B1u))))));
+  TaskEvent_Free(*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x005391B2u))))));
   globalData_0057b18c = 0;
   return;
 

@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanPlayer_WeaponComputerEnter-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "cc030002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "e0000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "59fa11fb5cd50ade7777d369eb39b9d6a26aa706460a9060655f34685ef607af",
+   "inputs": {
+    "args": [
+     33555952,
+     33554656
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanPlayer_WeaponComputerEnter:0",
+    "test_node": "tests/native/test_HumanPlayer_WeaponComputerEnter.py::test_HumanPlayer_WeaponComputerEnter"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7c2d729e4c40598ff9395cafd8ffc15b4c9a32afde3edcbeff189a2ef08c2f56",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:05Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4259232,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void HumanPlayer_WeaponComputerEnter(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)",
+  "source": "src/human/HumanPlayer_WeaponComputerEnter.c",
+  "symbol": "HumanPlayer_WeaponComputerEnter"
+ }
+}

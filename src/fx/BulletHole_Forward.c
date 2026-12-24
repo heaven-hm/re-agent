@@ -17,20 +17,20 @@
 
 void BulletHole_Forward(void * dataPtr, void * dataPtr2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr2));
-  int32_t intValue1;
-  uint32_t event;
+  rt_native_method_enter(0x0047D060u, "BulletHole_Forward", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2)))));
+  uint32_t target = *(uint32_t *)igi_ptr((uintptr_t)(task + 0xE130u));
 
-  intValue1 = *(int32_t *)(task + 0xe130);
-  if (intValue1 != 0) {
-    event = QObj_GetEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)] !=
-        (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
-                (intValue1,arg);
+  if (target != 0u) {
+    uint32_t event = (uint32_t)QObj_GetEvent();
+    uint32_t slotAddress = 0x00A96AE0u +
+        ((event & 0xFFu) * 0x180u + (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(target + 0x1Cu))) * 4u;
+    GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+    if (handler != 0u) {
+      uint32_t arguments[2] = { target, argument };
+      (void)igi_call_guest(handler, 2u, arguments);
     }
   }
   return;
-
 }
