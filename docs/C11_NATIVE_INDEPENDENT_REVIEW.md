@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 203 |
-| - oracle bucket | 203 |
+| VERIFIED (total) | 248 |
+| - oracle bucket | 248 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 203 |
+| VERIFIED | 248 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -2512,6 +2512,546 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The sweep covers a one-hop and a two-hop chain ending at a null link; a cyclic tree is not compared.
 - Notes: Narrow signed word read `movsx eax, word [esp+8]` recorded in tools/narrow_param_verified.txt.
 
+### `SplineObj_Close` @ `0x005031B0`
+
+- Source: `src/anim/SplineObj_Close.c`
+- Test: `tests/native/test_SplineObj_Close.py::test_SplineObj_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005031B0: 5031b0: mov ax, word ptr [0xa7a618]; 5031b6: push eax; 5031b7: call 0x401a20; 5031bc: mov cx, word ptr [0xa7a620]; 5031c3: push ecx; 5031c4: call 0x401a20; 5031c9: mov edx, dword ptr [0xa7a61c]; 5031cf: push edx; 5031d0: call 0x4c1830; 5031d5: mov eax, dword ptr [0xa7a508]; 5031da: push eax; 5031db: call 0x4c1830; 5031e0: add esp, 0x10; 5031e3: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_SplineObj_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `SplinePathNode_Close` @ `0x00519BA0`
+
+- Source: `src/anim/SplinePathNode_Close.c`
+- Test: `tests/native/test_SplinePathNode_Close.py::test_SplinePathNode_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00519BA0: 519ba0: mov eax, dword ptr [0xa8374c]; 519ba5: push eax; 519ba6: call 0x4c1830; 519bab: mov cx, word ptr [0x54ed4c]; 519bb2: push ecx; 519bb3: call 0x401a20; 519bb8: add esp, 8; 519bbb: mov word ptr [0x54ed4c], 0x181; 519bc4: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_SplinePathNode_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `LevelFlow_Close` @ `0x00489430`
+
+- Source: `src/core/LevelFlow_Close.c`
+- Test: `tests/native/test_LevelFlow_Close.py::test_LevelFlow_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00489430: 489430: mov eax, dword ptr [0x5c8aa4]; 489435: push eax; 489436: call 0x4c1830; 48943b: mov cx, word ptr [0x5c8ab8]; 489442: push ecx; 489443: call 0x401a20; 489448: add esp, 8; 48944b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_LevelFlow_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `LevelTimer_Close` @ `0x0051BF90`
+
+- Source: `src/core/LevelTimer_Close.c`
+- Test: `tests/native/test_LevelTimer_Close.py::test_LevelTimer_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051BF90: 51bf90: mov eax, dword ptr [0xa83778]; 51bf95: push eax; 51bf96: call 0x4c1830; 51bf9b: mov cx, word ptr [0xa83774]; 51bfa2: push ecx; 51bfa3: call 0x401a20; 51bfa8: add esp, 8; 51bfab: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_LevelTimer_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `CutScene_Close` @ `0x004F6590`
+
+- Source: `src/cutscene/CutScene_Close.c`
+- Test: `tests/native/test_CutScene_Close.py::test_CutScene_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F6590: 4f6590: mov eax, dword ptr [0xa76c58]; 4f6595: push eax; 4f6596: call 0x4c1830; 4f659b: mov cx, word ptr [0xa76c68]; 4f65a2: push ecx; 4f65a3: call 0x401a20; 4f65a8: add esp, 8; 4f65ab: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_CutScene_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `DiscardTerrain_Shutdown` @ `0x0052C5F0`
+
+- Source: `src/discardterrain/DiscardTerrain_Shutdown.c`
+- Test: `tests/native/test_DiscardTerrain_Shutdown.py::test_DiscardTerrain_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052C5F0: 52c5f0: mov eax, dword ptr [0xa84550]; 52c5f5: push eax; 52c5f6: call 0x4c1830; 52c5fb: mov cx, word ptr [0xa8454c]; 52c602: push ecx; 52c603: call 0x401a20; 52c608: add esp, 8; 52c60b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_DiscardTerrain_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `DiscardTerrainArea_Shutdown` @ `0x0052BEE0`
+
+- Source: `src/discardterrainarea/DiscardTerrainArea_Shutdown.c`
+- Test: `tests/native/test_DiscardTerrainArea_Shutdown.py::test_DiscardTerrainArea_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052BEE0: 52bee0: mov eax, dword ptr [0xa84544]; 52bee5: push eax; 52bee6: call 0x4c1830; 52beeb: mov cx, word ptr [0xa84540]; 52bef2: push ecx; 52bef3: call 0x401a20; 52bef8: add esp, 8; 52befb: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_DiscardTerrainArea_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `EditRigidObj_Close` @ `0x004F3360`
+
+- Source: `src/editrigidobj/EditRigidObj_Close.c`
+- Test: `tests/native/test_EditRigidObj_Close.py::test_EditRigidObj_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3360: 4f3360: mov eax, dword ptr [0xa76c14]; 4f3365: push eax; 4f3366: call 0x4c1830; 4f336b: mov cx, word ptr [0x54e1ac]; 4f3372: push ecx; 4f3373: call 0x401a20; 4f3378: add esp, 8; 4f337b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_EditRigidObj_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `EditVariable_Close` @ `0x00488B90`
+
+- Source: `src/editvariable/EditVariable_Close.c`
+- Test: `tests/native/test_EditVariable_Close.py::test_EditVariable_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00488B90: 488b90: mov eax, dword ptr [0x5c8a9c]; 488b95: push eax; 488b96: call 0x4c1830; 488b9b: mov cx, word ptr [0x5410d0]; 488ba2: push ecx; 488ba3: call 0x401a20; 488ba8: add esp, 8; 488bab: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_EditVariable_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `FlatSky_Close` @ `0x0051EC70`
+
+- Source: `src/flatsky/FlatSky_Close.c`
+- Test: `tests/native/test_FlatSky_Close.py::test_FlatSky_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051EC70: 51ec70: mov eax, dword ptr [0xba1fe0]; 51ec75: push eax; 51ec76: call 0x4c1830; 51ec7b: mov ecx, dword ptr [0xba1fe4]; 51ec81: push ecx; 51ec82: call 0x4c1830; 51ec87: mov dx, word ptr [0xba1fdc]; 51ec8e: push edx; 51ec8f: call 0x401a20; 51ec94: mov ax, word ptr [0xba1fde]; 51ec9a: push eax; 51ec9b: call 0x401a20; 51eca0: add esp, 0x10; 51eca3: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_FlatSky_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `FlatWater_Close` @ `0x0051DDB0`
+
+- Source: `src/flatwater/FlatWater_Close.c`
+- Test: `tests/native/test_FlatWater_Close.py::test_FlatWater_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051DDB0: 51ddb0: mov eax, dword ptr [0xba2024]; 51ddb5: push eax; 51ddb6: call 0x4c1830; 51ddbb: mov ecx, dword ptr [0xba201c]; 51ddc1: push ecx; 51ddc2: call 0x4c1830; 51ddc7: mov dx, word ptr [0xba2018]; 51ddce: push edx; 51ddcf: call 0x401a20; 51ddd4: mov ax, word ptr [0xba2020]; 51ddda: push eax; 51dddb: call 0x401a20; 51dde0: add esp, 0x10; 51dde3: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_FlatWater_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `CubeModifier_Shutdown` @ `0x0052B6A0`
+
+- Source: `src/fx/CubeModifier_Shutdown.c`
+- Test: `tests/native/test_CubeModifier_Shutdown.py::test_CubeModifier_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052B6A0: 52b6a0: mov eax, dword ptr [0xa843a4]; 52b6a5: push eax; 52b6a6: call 0x4c1830; 52b6ab: mov cx, word ptr [0xa843a8]; 52b6b2: push ecx; 52b6b3: call 0x401a20; 52b6b8: add esp, 8; 52b6bb: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_CubeModifier_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `ExplodeObject_Close` @ `0x00482560`
+
+- Source: `src/fx/ExplodeObject_Close.c`
+- Test: `tests/native/test_ExplodeObject_Close.py::test_ExplodeObject_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00482560: 482560: mov eax, dword ptr [0x5c1184]; 482565: push eax; 482566: call 0x4c1830; 48256b: mov cx, word ptr [0x54097c]; 482572: push ecx; 482573: call 0x401a20; 482578: add esp, 8; 48257b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_ExplodeObject_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `RainDynCubeObj_Shutdown` @ `0x004F80B0`
+
+- Source: `src/fx/RainDynCubeObj_Shutdown.c`
+- Test: `tests/native/test_RainDynCubeObj_Shutdown.py::test_RainDynCubeObj_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F80B0: 4f80b0: mov eax, dword ptr [0xa76ccc]; 4f80b5: push eax; 4f80b6: call 0x4c1830; 4f80bb: mov cx, word ptr [0x54e2cc]; 4f80c2: push ecx; 4f80c3: call 0x401a20; 4f80c8: add esp, 8; 4f80cb: mov word ptr [0x54e2cc], 0x181; 4f80d4: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_RainDynCubeObj_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `RainEffect_Close` @ `0x00436AF0`
+
+- Source: `src/fx/RainEffect_Close.c`
+- Test: `tests/native/test_RainEffect_Close.py::test_RainEffect_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00436AF0: 436af0: mov eax, dword ptr [0x57bd88]; 436af5: push eax; 436af6: call 0x4c1830; 436afb: mov cx, word ptr [0x57bd84]; 436b02: push ecx; 436b03: call 0x401a20; 436b08: add esp, 8; 436b0b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_RainEffect_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `SkyTask_Shutdown` @ `0x0052C7F0`
+
+- Source: `src/fx/SkyTask_Shutdown.c`
+- Test: `tests/native/test_SkyTask_Shutdown.py::test_SkyTask_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052C7F0: 52c7f0: mov eax, dword ptr [0xa84558]; 52c7f5: push eax; 52c7f6: call 0x4c1830; 52c7fb: mov cx, word ptr [0x54f6e4]; 52c802: push ecx; 52c803: call 0x401a20; 52c808: add esp, 8; 52c80b: mov word ptr [0x54f6e4], 0x181; 52c814: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_SkyTask_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `Smoke_Close` @ `0x00438370`
+
+- Source: `src/fx/Smoke_Close.c`
+- Test: `tests/native/test_Smoke_Close.py::test_Smoke_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00438370: 438370: mov eax, dword ptr [0x57be10]; 438375: push eax; 438376: call 0x4c1830; 43837b: mov cx, word ptr [0x57be00]; 438382: push ecx; 438383: call 0x401a20; 438388: add esp, 8; 43838b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_Smoke_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `Generator_Close` @ `0x0043B830`
+
+- Source: `src/generator/Generator_Close.c`
+- Test: `tests/native/test_Generator_Close.py::test_Generator_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0043B830: 43b830: mov eax, dword ptr [0x57bf3c]; 43b835: push eax; 43b836: call 0x4c1830; 43b83b: mov cx, word ptr [0x53c2fc]; 43b842: push ecx; 43b843: call 0x401a20; 43b848: add esp, 8; 43b84b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_Generator_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `GenericPhysicsObj_Close` @ `0x0043EEF0`
+
+- Source: `src/genericphysicsobj/GenericPhysicsObj_Close.c`
+- Test: `tests/native/test_GenericPhysicsObj_Close.py::test_GenericPhysicsObj_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0043EEF0: 43eef0: mov eax, dword ptr [0x57c13c]; 43eef5: push eax; 43eef6: call 0x4c1830; 43eefb: mov cx, word ptr [0x53c4a8]; 43ef02: push ecx; 43ef03: call 0x401a20; 43ef08: add esp, 8; 43ef0b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_GenericPhysicsObj_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `GenericPickup_Close` @ `0x0046C950`
+
+- Source: `src/genericpickup/GenericPickup_Close.c`
+- Test: `tests/native/test_GenericPickup_Close.py::test_GenericPickup_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0046C950: 46c950: mov eax, dword ptr [0x5be2d4]; 46c955: push eax; 46c956: call 0x4c1830; 46c95b: mov cx, word ptr [0x5be2d0]; 46c962: push ecx; 46c963: call 0x401a20; 46c968: add esp, 8; 46c96b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_GenericPickup_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `GlobalLight_Close` @ `0x00528420`
+
+- Source: `src/globallight/GlobalLight_Close.c`
+- Test: `tests/native/test_GlobalLight_Close.py::test_GlobalLight_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00528420: 528420: mov eax, dword ptr [0xa83f44]; 528425: push eax; 528426: call 0x4c1830; 52842b: mov ecx, dword ptr [0xa84088]; 528431: push ecx; 528432: call 0x4c1830; 528437: mov dx, word ptr [0xa84374]; 52843e: push edx; 52843f: call 0x401a20; 528444: mov ax, word ptr [0xa8408c]; 52844a: push eax; 52844b: call 0x401a20; 528450: add esp, 0x10; 528453: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_GlobalLight_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `GraphNode_Close` @ `0x00518900`
+
+- Source: `src/graphnode/GraphNode_Close.c`
+- Test: `tests/native/test_GraphNode_Close.py::test_GraphNode_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00518900: 518900: mov eax, dword ptr [0xa801fc]; 518905: push eax; 518906: call 0x4c1830; 51890b: mov cx, word ptr [0x54ec9c]; 518912: mov dword ptr [0xa801fc], 0; 51891c: push ecx; 51891d: call 0x401a20; 518922: add esp, 8; 518925: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_GraphNode_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `HumanAIConfig_Shutdown` @ `0x00406D90`
+
+- Source: `src/human/HumanAIConfig_Shutdown.c`
+- Test: `tests/native/test_HumanAIConfig_Shutdown.py::test_HumanAIConfig_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00406D90: 406d90: mov eax, dword ptr [0x5690b0]; 406d95: push eax; 406d96: call 0x4c1830; 406d9b: mov ecx, dword ptr [0x5690c8]; 406da1: push ecx; 406da2: call 0x4c1830; 406da7: mov dx, word ptr [0x5383d8]; 406dae: push edx; 406daf: call 0x401a20; 406db4: mov ax, word ptr [0x5383da]; 406dba: push eax; 406dbb: call 0x401a20; 406dc0: add esp, 0x10; 406dc3: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_HumanAIConfig_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `HumanPlayerInput_Close` @ `0x0045E040`
+
+- Source: `src/human/HumanPlayerInput_Close.c`
+- Test: `tests/native/test_HumanPlayerInput_Close.py::test_HumanPlayerInput_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0045E040: 45e040: mov eax, dword ptr [0x5bdac8]; 45e045: push eax; 45e046: call 0x4c1830; 45e04b: mov cx, word ptr [0x5bdac4]; 45e052: push ecx; 45e053: call 0x401a20; 45e058: add esp, 8; 45e05b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_HumanPlayerInput_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `HumanPlayer_Close` @ `0x00413770`
+
+- Source: `src/human/HumanPlayer_Close.c`
+- Test: `tests/native/test_HumanPlayer_Close.py::test_HumanPlayer_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00413770: 413770: mov eax, dword ptr [0x56e210]; 413775: push eax; 413776: call 0x4c1830; 41377b: mov ecx, dword ptr [0x56e09c]; 413781: push ecx; 413782: call 0x4c1830; 413787: mov dx, word ptr [0x5385b0]; 41378e: push edx; 41378f: call 0x401a20; 413794: add esp, 0xc; 413797: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_HumanPlayer_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `SoldierFemale_Close` @ `0x00455960`
+
+- Source: `src/human/SoldierFemale_Close.c`
+- Test: `tests/native/test_SoldierFemale_Close.py::test_SoldierFemale_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00455960: 455960: mov eax, dword ptr [0x5bda84]; 455965: push eax; 455966: call 0x4c1830; 45596b: mov cx, word ptr [0x5bda88]; 455972: push ecx; 455973: call 0x401a20; 455978: add esp, 8; 45597b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_SoldierFemale_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `SoldierPistol_Close` @ `0x0045A7C0`
+
+- Source: `src/human/SoldierPistol_Close.c`
+- Test: `tests/native/test_SoldierPistol_Close.py::test_SoldierPistol_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0045A7C0: 45a7c0: mov eax, dword ptr [0x5bdaa4]; 45a7c5: push eax; 45a7c6: call 0x4c1830; 45a7cb: mov cx, word ptr [0x5bdaa8]; 45a7d2: push ecx; 45a7d3: call 0x401a20; 45a7d8: add esp, 8; 45a7db: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_SoldierPistol_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `SoldierRPG_Close` @ `0x004577E0`
+
+- Source: `src/human/SoldierRPG_Close.c`
+- Test: `tests/native/test_SoldierRPG_Close.py::test_SoldierRPG_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004577E0: 4577e0: mov eax, dword ptr [0x5bda98]; 4577e5: push eax; 4577e6: call 0x4c1830; 4577eb: mov cx, word ptr [0x5bda94]; 4577f2: push ecx; 4577f3: call 0x401a20; 4577f8: add esp, 8; 4577fb: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_SoldierRPG_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `Soldier_Close` @ `0x0045D580`
+
+- Source: `src/human/Soldier_Close.c`
+- Test: `tests/native/test_Soldier_Close.py::test_Soldier_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0045D580: 45d580: mov eax, dword ptr [0x5bdab4]; 45d585: push eax; 45d586: call 0x4c1830; 45d58b: mov cx, word ptr [0x5bdabc]; 45d592: push ecx; 45d593: call 0x401a20; 45d598: add esp, 8; 45d59b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_Soldier_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `ComputerHilight_Close` @ `0x00468870`
+
+- Source: `src/menu/ComputerHilight_Close.c`
+- Test: `tests/native/test_ComputerHilight_Close.py::test_ComputerHilight_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00468870: 468870: mov eax, dword ptr [0x5bdc84]; 468875: push eax; 468876: call 0x4c1830; 46887b: mov cx, word ptr [0x53f6d0]; 468882: push ecx; 468883: call 0x401a20; 468888: mov edx, dword ptr [0x5bdc80]; 46888e: push edx; 46888f: call 0x4c1830; 468894: add esp, 0xc; 468897: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_ComputerHilight_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `DialogWindow_Shutdown` @ `0x0041A1A0`
+
+- Source: `src/menu/DialogWindow_Shutdown.c`
+- Test: `tests/native/test_DialogWindow_Shutdown.py::test_DialogWindow_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041A1A0: 41a1a0: mov eax, dword ptr [0x57bb88]; 41a1a5: push eax; 41a1a6: call 0x4c1830; 41a1ab: mov cx, word ptr [0x539c28]; 41a1b2: push ecx; 41a1b3: call 0x401a20; 41a1b8: add esp, 8; 41a1bb: mov word ptr [0x539c28], 0x181; 41a1c4: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_DialogWindow_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `InputBox_Shutdown` @ `0x0041DBF0`
+
+- Source: `src/menu/InputBox_Shutdown.c`
+- Test: `tests/native/test_InputBox_Shutdown.py::test_InputBox_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041DBF0: 41dbf0: mov eax, dword ptr [0x57bbc4]; 41dbf5: push eax; 41dbf6: call 0x4c1830; 41dbfb: mov cx, word ptr [0x53b640]; 41dc02: push ecx; 41dc03: call 0x401a20; 41dc08: add esp, 8; 41dc0b: mov word ptr [0x53b640], 0x181; 41dc14: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_InputBox_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `ListBox_Shutdown` @ `0x0041F2A0`
+
+- Source: `src/menu/ListBox_Shutdown.c`
+- Test: `tests/native/test_ListBox_Shutdown.py::test_ListBox_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041F2A0: 41f2a0: mov eax, dword ptr [0x57bbdc]; 41f2a5: push eax; 41f2a6: call 0x4c1830; 41f2ab: mov cx, word ptr [0x53b694]; 41f2b2: push ecx; 41f2b3: call 0x401a20; 41f2b8: add esp, 8; 41f2bb: mov word ptr [0x53b694], 0x181; 41f2c4: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_ListBox_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `MenuButton_Shutdown` @ `0x00421700`
+
+- Source: `src/menu/MenuButton_Shutdown.c`
+- Test: `tests/native/test_MenuButton_Shutdown.py::test_MenuButton_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00421700: 421700: mov eax, dword ptr [0x57bbfc]; 421705: push eax; 421706: call 0x4c1830; 42170b: mov cx, word ptr [0x53b7f0]; 421712: push ecx; 421713: call 0x401a20; 421718: add esp, 8; 42171b: mov word ptr [0x53b7f0], 0x181; 421724: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_MenuButton_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `MenuFrame_Shutdown` @ `0x00422B10`
+
+- Source: `src/menu/MenuFrame_Shutdown.c`
+- Test: `tests/native/test_MenuFrame_Shutdown.py::test_MenuFrame_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00422B10: 422b10: mov eax, dword ptr [0x57bc10]; 422b15: push eax; 422b16: call 0x4c1830; 422b1b: mov cx, word ptr [0x53b838]; 422b22: push ecx; 422b23: call 0x401a20; 422b28: add esp, 8; 422b2b: mov word ptr [0x53b838], 0x181; 422b34: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_MenuFrame_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `MenuLoader_Shutdown` @ `0x004192B0`
+
+- Source: `src/menu/MenuLoader_Shutdown.c`
+- Test: `tests/native/test_MenuLoader_Shutdown.py::test_MenuLoader_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004192B0: 4192b0: mov eax, dword ptr [0x57baf4]; 4192b5: push eax; 4192b6: call 0x4c1830; 4192bb: mov cx, word ptr [0x539adc]; 4192c2: push ecx; 4192c3: call 0x401a20; 4192c8: add esp, 8; 4192cb: mov word ptr [0x539adc], 0x181; 4192d4: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_MenuLoader_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `MenuManager_Shutdown` @ `0x00418AC0`
+
+- Source: `src/menu/MenuManager_Shutdown.c`
+- Test: `tests/native/test_MenuManager_Shutdown.py::test_MenuManager_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00418AC0: 418ac0: mov eax, dword ptr [0x57bae0]; 418ac5: push eax; 418ac6: call 0x4c1830; 418acb: mov cx, word ptr [0x539824]; 418ad2: push ecx; 418ad3: call 0x401a20; 418ad8: add esp, 8; 418adb: mov word ptr [0x539824], 0x181; 418ae4: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_MenuManager_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `MenuScreen_Shutdown` @ `0x004223A0`
+
+- Source: `src/menu/MenuScreen_Shutdown.c`
+- Test: `tests/native/test_MenuScreen_Shutdown.py::test_MenuScreen_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004223A0: 4223a0: mov eax, dword ptr [0x57bc04]; 4223a5: push eax; 4223a6: call 0x4c1830; 4223ab: mov cx, word ptr [0x53b800]; 4223b2: push ecx; 4223b3: call 0x401a20; 4223b8: add esp, 8; 4223bb: mov word ptr [0x53b800], 0x181; 4223c4: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_MenuScreen_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `MenuTextConditional_Shutdown` @ `0x00420C90`
+
+- Source: `src/menu/MenuTextConditional_Shutdown.c`
+- Test: `tests/native/test_MenuTextConditional_Shutdown.py::test_MenuTextConditional_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00420C90: 420c90: mov eax, dword ptr [0x57bbec]; 420c95: push eax; 420c96: call 0x4c1830; 420c9b: mov cx, word ptr [0x53b700]; 420ca2: push ecx; 420ca3: call 0x401a20; 420ca8: add esp, 8; 420cab: mov word ptr [0x53b700], 0x181; 420cb4: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_MenuTextConditional_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `PictureBox_Shutdown` @ `0x0041B840`
+
+- Source: `src/menu/PictureBox_Shutdown.c`
+- Test: `tests/native/test_PictureBox_Shutdown.py::test_PictureBox_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041B840: 41b840: mov eax, dword ptr [0x57bba8]; 41b845: push eax; 41b846: call 0x4c1830; 41b84b: mov cx, word ptr [0x53b58c]; 41b852: push ecx; 41b853: call 0x401a20; 41b858: add esp, 8; 41b85b: mov word ptr [0x53b58c], 0x181; 41b864: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_PictureBox_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `ScrollListBox_Shutdown` @ `0x0041C660`
+
+- Source: `src/menu/ScrollListBox_Shutdown.c`
+- Test: `tests/native/test_ScrollListBox_Shutdown.py::test_ScrollListBox_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041C660: 41c660: mov eax, dword ptr [0x57bbb4]; 41c665: push eax; 41c666: call 0x4c1830; 41c66b: mov cx, word ptr [0x53b59c]; 41c672: push ecx; 41c673: call 0x401a20; 41c678: add esp, 8; 41c67b: mov word ptr [0x53b59c], 0x181; 41c684: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_ScrollListBox_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `SlideBar_Shutdown` @ `0x004201B0`
+
+- Source: `src/menu/SlideBar_Shutdown.c`
+- Test: `tests/native/test_SlideBar_Shutdown.py::test_SlideBar_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004201B0: 4201b0: mov eax, dword ptr [0x57bbe4]; 4201b5: push eax; 4201b6: call 0x4c1830; 4201bb: mov cx, word ptr [0x53b6bc]; 4201c2: push ecx; 4201c3: call 0x401a20; 4201c8: add esp, 8; 4201cb: mov word ptr [0x53b6bc], 0x181; 4201d4: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_SlideBar_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `StatusMessage_Close` @ `0x00485950`
+
+- Source: `src/menu/StatusMessage_Close.c`
+- Test: `tests/native/test_StatusMessage_Close.py::test_StatusMessage_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00485950: 485950: mov eax, dword ptr [0x5c8a38]; 485955: push eax; 485956: call 0x4c1830; 48595b: mov cx, word ptr [0x540a8c]; 485962: push ecx; 485963: call 0x401a20; 485968: add esp, 8; 48596b: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_StatusMessage_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `TextBox_Shutdown` @ `0x0041B260`
+
+- Source: `src/menu/TextBox_Shutdown.c`
+- Test: `tests/native/test_TextBox_Shutdown.py::test_TextBox_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041B260: 41b260: mov eax, dword ptr [0x57bb98]; 41b265: push eax; 41b266: call 0x4c1830; 41b26b: mov cx, word ptr [0x53b580]; 41b272: push ecx; 41b273: call 0x401a20; 41b278: add esp, 8; 41b27b: mov word ptr [0x53b580], 0x181; 41b284: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_TextBox_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `ToggleBox_Shutdown` @ `0x0041E660`
+
+- Source: `src/menu/ToggleBox_Shutdown.c`
+- Test: `tests/native/test_ToggleBox_Shutdown.py::test_ToggleBox_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041E660: 41e660: mov eax, dword ptr [0x57bbd0]; 41e665: push eax; 41e666: call 0x4c1830; 41e66b: mov cx, word ptr [0x53b674]; 41e672: push ecx; 41e673: call 0x401a20; 41e678: add esp, 8; 41e67b: mov word ptr [0x53b674], 0x181; 41e684: ret . Each task type is loaded with a 16-bit mov into the low half of a register and pushed; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_ToggleBox_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.
+- Observables compared: the watched windows — the task-type table entries, the seeded globals and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free; the freed Mem block leaves the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -2614,7 +3154,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1606 retail-evidenced functions; only the entries
+1. Manually inspect the 1651 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
