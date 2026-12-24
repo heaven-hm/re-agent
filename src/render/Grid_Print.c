@@ -17,6 +17,7 @@
 
 void Grid_Print(Grid * grid, const char * text2, int intValue, int intValue2)
 {
+  rt_native_method_enter(0x004B77F0u, "Grid_Print", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(grid)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid)))));
   uint8_t * text = (uint8_t *)igi_ptr((uintptr_t)(text2));
   int32_t coordX = (int32_t)(intValue);
@@ -31,7 +32,7 @@ void Grid_Print(Grid * grid, const char * text2, int intValue, int intValue2)
     uintPtr2 = ((uint8_t *)igi_ptr((uintptr_t)((group + 0x10 + *((int16_t *)igi_ptr((uintptr_t)((group + 4)))) * coordY + coordX))));
     do {
       text = text + 1;
-      *uintPtr2 = *(uint8_t *)((uint32_t)byteValue3 + intValue1 + 0x10);
+      *uintPtr2 = *((uint8_t *)igi_ptr((uintptr_t)((uint32_t)byteValue3 + intValue1 + 0x10)));
       byteValue3 = *text;
       uintPtr2 = uintPtr2 + 1;
     } while (byteValue3 != 0);
