@@ -17,19 +17,20 @@
 
 void AlarmControl_Create(AlarmControl * alarmControl, void * dataPtr)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(alarmControl));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  rt_native_method_enter(0x00440840u, "AlarmControl_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(alarmControl)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((alarmControl)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t type;
 
   type = Terminal_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(valueA,arg);
-  *(uint8_t *)(valueA + 0x2a0) = 0;
-  *(uint8_t *)(valueA + 0x2a1) = 0;
-  *(uint8_t *)(valueA + 0x2a2) = 0;
-  *(uint32_t *)(valueA + 0x2a4) = 0xffffd8f0;
-  *(uint8_t *)(valueA + 0x2a8) = 0;
-  VarString_Init((VarString *)(uintptr_t)(valueA + 0x2ac));
-  VarString_Init((VarString *)(uintptr_t)(valueA + 0x2fc));
+  { GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + ((type & 0xffff) * 4u)); uint32_t arguments[2] = { valueA,arg }; (void)igi_call_guest(handler, 2u, arguments); }
+  *((uint8_t *)igi_ptr((uintptr_t)((valueA + 0x2a0)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((valueA + 0x2a1)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((valueA + 0x2a2)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x2a4)))) = 0xffffd8f0;
+  *((uint8_t *)igi_ptr((uintptr_t)((valueA + 0x2a8)))) = 0;
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((valueA + 0x2ac)))));
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((valueA + 0x2fc)))));
   return;
 
 }

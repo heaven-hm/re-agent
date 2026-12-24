@@ -17,17 +17,18 @@
 
 void NoiseQTask_Delete(NoiseQTask * noiseQTask)
 {
-  int32_t num = (int32_t)igi_guest_addr((const void *)(noiseQTask));
+  rt_native_method_enter(0x005203A0u, "NoiseQTask_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(noiseQTask)));
+  int32_t num = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((noiseQTask)))));
   int32_t deactivateEvent;
 
-  deactivateEvent = Task_GetId((Task *)(uintptr_t)(num));
+  deactivateEvent = Task_GetId(((Task *)igi_ptr((uintptr_t)((num)))));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(num + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(num + 0x1c)])(num);
+    if (igi_guest_code_pointer(0x00a96ae0u + ((deactivateEvent * 0x180 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((num + 0x1c))))) * 4u)) != 0u) {
+      { GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + ((deactivateEvent * 0x180 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((num + 0x1c))))) * 4u)); uint32_t arguments[1] = { num }; (void)igi_call_guest(handler, 1u, arguments); }
     }
   }
-  VarString_Free((VarString *)(uintptr_t)(num + 0xd8));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((num + 0xd8)))));
   return;
 
 }

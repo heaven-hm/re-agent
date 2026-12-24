@@ -17,21 +17,22 @@
 
 void Generator_Create(Generator * generator, void * dataPtr)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(generator));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  rt_native_method_enter(0x0043B490u, "Generator_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(generator)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((generator)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t type;
 
   type = ExplodeObject_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(group,arg);
-  *(uint32_t *)(group + 0x238) = 0;
-  *(uint8_t *)(group + 0x23c) = 0;
-  *(uint8_t *)(group + 0x23d) = 0;
-  VarString_Init((VarString *)(uintptr_t)(group + 0x240));
-  *(uint8_t *)(group + 0x290) = 0;
-  *(uint8_t *)(group + 0x2a0) = 0;
-  *(uint32_t *)(group + 0x2b0) = 0x41200000;
-  *(uint8_t *)(group + 0x2b4) = 1;
-  *(uint32_t *)(group + 0x2b8) = 0xffffffff;
+  { GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + ((type & 0xffff) * 4u)); uint32_t arguments[2] = { group,arg }; (void)igi_call_guest(handler, 2u, arguments); }
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x238)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x23c)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x23d)))) = 0;
+  VarString_Init(((VarString *)igi_ptr((uintptr_t)((group + 0x240)))));
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x290)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x2a0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x2b0)))) = 0x41200000;
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x2b4)))) = 1;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x2b8)))) = 0xffffffff;
   return;
 
 }
