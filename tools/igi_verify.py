@@ -4155,6 +4155,10 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         exe_check = check_exe(exe)
         igi1_check = check_igi1(igi1)
         checks.extend([exe_check, igi1_check])
+        # The identity and build checks resolve the paths (an explicit --exe/--igi1 or the
+        # discovered default); the live legs use the resolved path, not the raw argument.
+        exe = (exe_check.get("evidence") or {}).get("path") or exe
+        igi1 = (igi1_check.get("evidence") or {}).get("path") or igi1
 
     tree_check = check_tree(root, tools_root)
     manifest_check, rows = check_manifests(root, manifest_paths)
