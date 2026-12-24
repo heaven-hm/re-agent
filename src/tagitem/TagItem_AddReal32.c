@@ -17,38 +17,38 @@
 
 int32_t TagItem_AddReal32(uint32_t parent, char * name, uint32_t value)
 {
-  char charValue1;
-  int32_t intValue2;
-  uint32_t uintValue3;
-  uint32_t uintValue4;
-  char * charPtr5;
-  char * charPtr6;
+  char name_char;
+  int32_t tag_task;
+  uint32_t name_length;
+  uint32_t dword_count;
+  char * name_source;
+  char * name_target;
 
-  intValue2 = Task_New(parent,globalData_00a7a4e0,0);
-  uintValue3 = 0xffffffff;
-  charPtr5 = name;
+  tag_task = Task_New(parent,globalData_00a7a4e0,0);
+  name_length = 0xffffffff;
+  name_source = name;
   do {
-    charPtr6 = charPtr5;
-    if (uintValue3 == 0) break;
-    uintValue3 = uintValue3 - 1;
-    charPtr6 = charPtr5 + 1;
-    charValue1 = *charPtr5;
-    charPtr5 = charPtr6;
-  } while (charValue1 != '\0');
-  uintValue3 = ~uintValue3;
-  charPtr5 = charPtr6 - uintValue3;
-  charPtr6 = (char *)(intValue2 + 0x20);
-  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
-    *(uint32_t *)charPtr6 = *(uint32_t *)charPtr5;
-    charPtr5 = charPtr5 + 4;
-    charPtr6 = charPtr6 + 4;
+    name_target = name_source;
+    if (name_length == 0) break;
+    name_length = name_length - 1;
+    name_target = name_source + 1;
+    name_char = *name_source;
+    name_source = name_target;
+  } while (name_char != '\0');
+  name_length = ~name_length;
+  name_source = name_target - name_length;
+  name_target = (char *)(tag_task + 0x20);
+  for (dword_count = name_length >> 2; dword_count != 0; dword_count = dword_count - 1) {
+    *(uint32_t *)name_target = *(uint32_t *)name_source;
+    name_source = name_source + 4;
+    name_target = name_target + 4;
   }
-  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *charPtr6 = *charPtr5;
-    charPtr5 = charPtr5 + 1;
-    charPtr6 = charPtr6 + 1;
+  for (name_length = name_length & 3; name_length != 0; name_length = name_length - 1) {
+    *name_target = *name_source;
+    name_source = name_source + 1;
+    name_target = name_target + 1;
   }
-  *(uint32_t *)(intValue2 + 0x124) = value;
-  Debug_Log(intValue2,name);
-  return intValue2;
+  *(uint32_t *)(tag_task + 0x124) = value;
+  Debug_Log(tag_task,name);
+  return tag_task;
 }

@@ -1,0 +1,185 @@
+{
+  "module": "noiseqtask",
+  "functions": {
+    "NoiseQTask_Changed": {
+      "address": "00520630",
+      "locals": [
+        {
+          "index": 0,
+          "original": "num",
+          "type": "int32_t",
+          "name": "noise_object"
+        },
+        {
+          "index": 1,
+          "original": "arg",
+          "type": "char *",
+          "name": "field_name"
+        },
+        {
+          "index": 2,
+          "original": "ptrVal1",
+          "type": "int32_t *",
+          "name": "child_task"
+        },
+        {
+          "index": 4,
+          "original": "uintPtr3",
+          "type": "uint32_t *",
+          "name": "next_task"
+        }
+      ],
+      "body_digest": "268e7d0ff616a9db03fa99191885d2c3d5ac74b169dc38432e4e2f32ba72f734"
+    },
+    "NoiseQTask_Update": {
+      "address": "00520400",
+      "locals": [
+        {
+          "index": 0,
+          "original": "num",
+          "type": "int32_t",
+          "name": "noise_object"
+        },
+        {
+          "index": 1,
+          "original": "ptrVal1",
+          "type": "int32_t *",
+          "name": "child_task"
+        },
+        {
+          "index": 2,
+          "original": "doubleValue2",
+          "type": "double",
+          "name": "frame_delta"
+        },
+        {
+          "index": 3,
+          "original": "expr",
+          "type": "char",
+          "name": "has_expression"
+        },
+        {
+          "index": 4,
+          "original": "uintValue4",
+          "type": "uint32_t",
+          "name": "live_task"
+        },
+        {
+          "index": 5,
+          "original": "intValue5",
+          "type": "int32_t",
+          "name": "random_offset"
+        },
+        {
+          "index": 6,
+          "original": "uintPtr6",
+          "type": "uint32_t *",
+          "name": "next_task"
+        },
+        {
+          "index": 7,
+          "original": "floatValue7",
+          "type": "long double",
+          "name": "evaluated_value"
+        }
+      ],
+      "body_digest": "7c79a2a14e86b67007fab15867b07461e4802b225f88b8f461f8eedc28d7f48c"
+    },
+    "NoiseQTask_Init": {
+      "address": "0051FEF0",
+      "locals": [
+        {
+          "index": 6,
+          "original": "localVar_130",
+          "type": "uint8_t",
+          "name": "param_name_buffer"
+        },
+        {
+          "index": 7,
+          "original": "localVar_110",
+          "type": "uint8_t",
+          "name": "default_object_pos"
+        },
+        {
+          "index": 8,
+          "original": "localVar_f8",
+          "type": "uint8_t",
+          "name": "default_rotation"
+        },
+        {
+          "index": 9,
+          "original": "localVar_a8",
+          "type": "uint8_t",
+          "name": "default_real_a"
+        },
+        {
+          "index": 10,
+          "original": "localVar_a0",
+          "type": "uint8_t",
+          "name": "default_real_b"
+        },
+        {
+          "index": 11,
+          "original": "localVar_98",
+          "type": "uint8_t",
+          "name": "default_real_c"
+        },
+        {
+          "index": 12,
+          "original": "localVar_90",
+          "type": "uint8_t",
+          "name": "default_real_d"
+        },
+        {
+          "index": 13,
+          "original": "localVar_88",
+          "type": "uint8_t",
+          "name": "default_real_e"
+        },
+        {
+          "index": 14,
+          "original": "localVar_80",
+          "type": "uint8_t",
+          "name": "default_real_f"
+        },
+        {
+          "index": 15,
+          "original": "localVar_78",
+          "type": "uint8_t",
+          "name": "default_count"
+        },
+        {
+          "index": 16,
+          "original": "localVar_74",
+          "type": "uint8_t",
+          "name": "default_delay"
+        },
+        {
+          "index": 17,
+          "original": "localVar_70",
+          "type": "uint8_t",
+          "name": "default_real_g"
+        },
+        {
+          "index": 18,
+          "original": "localVar_68",
+          "type": "uint8_t",
+          "name": "default_real_h"
+        },
+        {
+          "index": 19,
+          "original": "localVar_60",
+          "type": "uint8_t",
+          "name": "default_real_i"
+        },
+        {
+          "index": 20,
+          "original": "localVar_58",
+          "type": "uint8_t",
+          "name": "default_expression"
+        }
+      ],
+      "body_digest": "609d8b7785816ed903153a2f491fa3299094a35d469a13aeb5ca8ef4dade103a"
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+ "cases": [
+  {
+   "case_id": "test_function_matches_retail_x86[script/Script_GetArgInt-1]-0",
+   "expected": {
+    "eax": 305441741,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "01000000000000000df0ad0b0000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0100000000000000cdab34120000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0000b0002000b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "02000000000000000001b000"
+     },
+     {
+      "addr": 11534656,
+      "bytes": "010000002001b0000000000000000000"
+     },
+     {
+      "addr": 11534688,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "728e53b0f06bf054f4efc3195d4cc17352b6bdb61b61143f022de7c372527ac1",
+   "inputs": {
+    "args": [
+     11534624,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "01000000000000000df0ad0b0000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0100000000000000cdab34120000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0000b0002000b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "02000000000000000001b000"
+     },
+     {
+      "addr": 11534656,
+      "bytes": "010000002001b0000000000000000000"
+     },
+     {
+      "addr": 11534688,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_GetArgInt:0",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_GetArgInt-1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_function_matches_retail_x86[script/Script_GetArgInt-2]-1",
+   "expected": {
+    "eax": 305441741,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "01000000000000000df0ad0b0000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0100000000000000cdab34120000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0000b0002000b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "02000000000000000001b000"
+     },
+     {
+      "addr": 11534656,
+      "bytes": "010000002001b0000000000000000000"
+     },
+     {
+      "addr": 11534688,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "728e53b0f06bf054f4efc3195d4cc17352b6bdb61b61143f022de7c372527ac1",
+   "inputs": {
+    "args": [
+     11534624,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "01000000000000000df0ad0b0000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0100000000000000cdab34120000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0000b0002000b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "02000000000000000001b000"
+     },
+     {
+      "addr": 11534656,
+      "bytes": "010000002001b0000000000000000000"
+     },
+     {
+      "addr": 11534688,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_GetArgInt:1",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[script/Script_GetArgInt-2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "acf5b40e5687f898f86defa3b5e3a6ee20d2ad46d143175b54f26fda04dbe3d9",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:26:37Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4950560,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "script",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Script_GetArgInt.c",
+  "symbol": "Script_GetArgInt"
+ }
+}

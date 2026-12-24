@@ -17,13 +17,13 @@
 
 void Model_Init(void)
 {
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  int32_t word_count;
+  uint32_t * model_word_cursor;
 
-  uintPtr2 = &globalData_00a443a0;
-  for (intValue1 = 0x2a30; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 1;
+  model_word_cursor = &globalData_00a443a0;
+  for (word_count = 0x2a30; word_count != 0; word_count = word_count + -1) {
+    *model_word_cursor = 0;
+    model_word_cursor = model_word_cursor + 1;
   }
   globalData_00a4ec60 = &globalData_00a4ec64;
   globalData_00a4ec68 = &globalData_00a4ec60;

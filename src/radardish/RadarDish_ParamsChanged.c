@@ -17,42 +17,42 @@
 
 void RadarDish_ParamsChanged(RadarDish * radarDish, char * text)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(radarDish));
+  int32_t dish_object = (int32_t)igi_guest_addr((const void *)(radarDish));
   char * arg = (char *)igi_ptr((uintptr_t)(text));
-  int32_t * ptrVal1;
+  int32_t * child_task;
   uint32_t changedEvent;
-  int32_t intValue3;
-  uint32_t * uintPtr4;
-  uint32_t * uintPtr5;
-  uint32_t * uintPtr6;
+  int32_t word_count;
+  uint32_t * matrix_source;
+  uint32_t * next_task;
+  uint32_t * matrix_target;
 
-  uintPtr4 = (uint32_t *)(result + 0x70);
-  uintPtr6 = (uint32_t *)(result + 0x148);
-  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *uintPtr6 = *uintPtr4;
-    uintPtr4 = uintPtr4 + 1;
-    uintPtr6 = uintPtr6 + 1;
+  matrix_source = (uint32_t *)(dish_object + 0x70);
+  matrix_target = (uint32_t *)(dish_object + 0x148);
+  for (word_count = 10; word_count != 0; word_count = word_count + -1) {
+    *matrix_target = *matrix_source;
+    matrix_source = matrix_source + 1;
+    matrix_target = matrix_target + 1;
   }
   if ((((arg == (char *)0x0) || (*arg == '\0')) &&
-      (uintPtr5 = *(uint32_t **)(result + 8), *uintPtr5 != 0)) && (uintPtr5 != (uint32_t *)0x0)) {
+      (next_task = *(uint32_t **)(dish_object + 8), *next_task != 0)) && (next_task != (uint32_t *)0x0)) {
     do {
-      ptrVal1 = (int32_t *)*uintPtr5;
-      if (ptrVal1 == (int32_t *)0x0) {
+      child_task = (int32_t *)*next_task;
+      if (child_task == (int32_t *)0x0) {
         changedEvent = 0;
       }
       else {
-        changedEvent = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
+        changedEvent = -(uint32_t)(*child_task != 0) & (uint32_t)child_task;
       }
       (&globalData_00afa6e0)[globalData_00afa7e0] = changedEvent;
       globalData_00afa7e0 = globalData_00afa7e0 + 1;
       changedEvent = Param_GetChangedEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]] != (CodePointer *)0x0)
+      if ((CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)next_task[7]] != (CodePointer *)0x0)
       {
-        (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]])(uintPtr5,0);
+        (*(CodePointer *)(&globalData_00a96ae0)[(changedEvent & 0xff) * 0x180 + (uint32_t)(uint16_t)next_task[7]])(next_task,0);
       }
       globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uintPtr5 != (uint32_t *)0x0);
+      next_task = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
+    } while (next_task != (uint32_t *)0x0);
   }
   return;
 

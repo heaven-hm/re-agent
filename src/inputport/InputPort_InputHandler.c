@@ -17,74 +17,74 @@
 
 void InputPort_InputHandler(InputState * inputState)
 {
-  int32_t out = (int32_t)igi_guest_addr((const void *)(inputState));
-  float floatValue1;
-  uint32_t uintValue2;
+  int32_t state_object = (int32_t)igi_guest_addr((const void *)(inputState));
+  float axis_value;
+  uint32_t binding_kind;
   int32_t entryOffset;
-  uint32_t * uintPtr4;
-  uint32_t uintValue5;
-  int32_t intValue6;
-  float stackFloat_10;
-  float stackFloat_c;
-  float stackFloat_8;
-  float stackFloat_4;
+  uint32_t * binding;
+  uint32_t pressed_mask;
+  int32_t binding_count;
+  float analog_w;
+  float analog_x;
+  float analog_z;
+  float analog_y;
 
   entryOffset = globalData_00a5ef9c * 0xb0;
-  uintValue5 = 0;
-  intValue6 = *(int32_t *)(&globalData_00bc20a4 + entryOffset);
-  uintPtr4 = *(uint32_t **)(&globalData_00bc20a8 + entryOffset);
-  stackFloat_c = 0.0;
-  stackFloat_4 = 0.0;
-  stackFloat_8 = 0.0;
-  if (0 < intValue6) {
+  pressed_mask = 0;
+  binding_count = *(int32_t *)(&globalData_00bc20a4 + entryOffset);
+  binding = *(uint32_t **)(&globalData_00bc20a8 + entryOffset);
+  analog_x = 0.0;
+  analog_y = 0.0;
+  analog_z = 0.0;
+  if (0 < binding_count) {
     do {
-      uintValue2 = uintPtr4[1];
-      if (uintValue2 == 1) {
-        if ((*(uint8_t *)((int32_t)&globalData_00c28c62 + uintPtr4[2]) & 0x80) != 0) goto label_004ed081;
+      binding_kind = binding[1];
+      if (binding_kind == 1) {
+        if ((*(uint8_t *)((int32_t)&globalData_00c28c62 + binding[2]) & 0x80) != 0) goto label_004ed081;
       }
       else {
-        if (uintValue2 == 2) {
-          uintValue2 = uintPtr4[2] & (&globalData_00bcaa20)[globalData_00a5ef9c * 10];
+        if (binding_kind == 2) {
+          binding_kind = binding[2] & (&globalData_00bcaa20)[globalData_00a5ef9c * 10];
         }
         else {
-          if (uintValue2 != 3) goto label_004ed083;
-          uintValue2 = uintPtr4[2] & globalData_00c28f8c;
+          if (binding_kind != 3) goto label_004ed083;
+          binding_kind = binding[2] & globalData_00c28f8c;
         }
-        if (uintValue2 != 0) {
+        if (binding_kind != 0) {
 label_004ed081:
-          uintValue5 = uintValue5 | *uintPtr4;
+          pressed_mask = pressed_mask | *binding;
         }
       }
 label_004ed083:
-      uintPtr4 = uintPtr4 + 3;
-      intValue6 = intValue6 + -1;
-    } while (intValue6 != 0);
+      binding = binding + 3;
+      binding_count = binding_count + -1;
+    } while (binding_count != 0);
   }
   if (*(int32_t *)(&globalData_00bc20ac + entryOffset) == 2) {
-    stackFloat_c = (float)(&globalData_00bcaa0c)[globalData_00a5ef9c * 10];
-    stackFloat_4 = (float)(&globalData_00bcaa18)[globalData_00a5ef9c * 10];
-    stackFloat_8 = (float)(&globalData_00bcaa1c)[globalData_00a5ef9c * 10];
-    stackFloat_10 = (float)(&globalData_00bcaa08)[globalData_00a5ef9c * 10];
+    analog_x = (float)(&globalData_00bcaa0c)[globalData_00a5ef9c * 10];
+    analog_y = (float)(&globalData_00bcaa18)[globalData_00a5ef9c * 10];
+    analog_z = (float)(&globalData_00bcaa1c)[globalData_00a5ef9c * 10];
+    analog_w = (float)(&globalData_00bcaa08)[globalData_00a5ef9c * 10];
   }
   else {
-    stackFloat_10 = 0.0;
+    analog_w = 0.0;
     if (*(int32_t *)(&globalData_00bc20ac + entryOffset) == 3) {
-      stackFloat_c = globalData_00c28f88;
-      stackFloat_10 = _globalData_00c28f84;
+      analog_x = globalData_00c28f88;
+      analog_w = _globalData_00c28f84;
     }
   }
-  if ((uintValue5 & 0x10) == 0) {
-    if ((uintValue5 & 0x20) == 0) {
+  if ((pressed_mask & 0x10) == 0) {
+    if ((pressed_mask & 0x20) == 0) {
       if (0.0 <= *(float *)(&globalData_00bc20b0 + entryOffset)) {
         if ((0.0 < *(float *)(&globalData_00bc20b0 + entryOffset)) &&
-           (floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset),
-           *(float *)(&globalData_00bc20b0 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20e0 + entryOffset),
-           floatValue1 - *(float *)(&globalData_00bc20e0 + entryOffset) < 0.0)) goto label_004ed26f;
+           (axis_value = *(float *)(&globalData_00bc20b0 + entryOffset),
+           *(float *)(&globalData_00bc20b0 + entryOffset) = axis_value - *(float *)(&globalData_00bc20e0 + entryOffset),
+           axis_value - *(float *)(&globalData_00bc20e0 + entryOffset) < 0.0)) goto label_004ed26f;
       }
       else {
-        floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset);
-        *(float *)(&globalData_00bc20b0 + entryOffset) = *(float *)(&globalData_00bc20e0 + entryOffset) + floatValue1;
-        if (0.0 < *(float *)(&globalData_00bc20e0 + entryOffset) + floatValue1) {
+        axis_value = *(float *)(&globalData_00bc20b0 + entryOffset);
+        *(float *)(&globalData_00bc20b0 + entryOffset) = *(float *)(&globalData_00bc20e0 + entryOffset) + axis_value;
+        if (0.0 < *(float *)(&globalData_00bc20e0 + entryOffset) + axis_value) {
 label_004ed26f:
           *(uint32_t *)(&globalData_00bc20b0 + entryOffset) = 0;
         }
@@ -92,117 +92,117 @@ label_004ed26f:
     }
     else if (*(float *)(&globalData_00bc20c0 + entryOffset) <= *(float *)(&globalData_00bc20b0 + entryOffset)) {
       if ((*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20b0 + entryOffset)) &&
-         (floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset),
-         *(float *)(&globalData_00bc20b0 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20d0 + entryOffset),
-         floatValue1 - *(float *)(&globalData_00bc20d0 + entryOffset) < *(float *)(&globalData_00bc20c0 + entryOffset))) {
+         (axis_value = *(float *)(&globalData_00bc20b0 + entryOffset),
+         *(float *)(&globalData_00bc20b0 + entryOffset) = axis_value - *(float *)(&globalData_00bc20d0 + entryOffset),
+         axis_value - *(float *)(&globalData_00bc20d0 + entryOffset) < *(float *)(&globalData_00bc20c0 + entryOffset))) {
         *(uint32_t *)(&globalData_00bc20b0 + entryOffset) = *(uint32_t *)(&globalData_00bc20c0 + entryOffset);
       }
     }
     else {
-      floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset);
-      *(float *)(&globalData_00bc20b0 + entryOffset) = *(float *)(&globalData_00bc20d0 + entryOffset) + floatValue1;
-      if (*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d0 + entryOffset) + floatValue1) {
+      axis_value = *(float *)(&globalData_00bc20b0 + entryOffset);
+      *(float *)(&globalData_00bc20b0 + entryOffset) = *(float *)(&globalData_00bc20d0 + entryOffset) + axis_value;
+      if (*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d0 + entryOffset) + axis_value) {
         *(uint32_t *)(&globalData_00bc20b0 + entryOffset) = *(uint32_t *)(&globalData_00bc20c0 + entryOffset);
       }
     }
   }
   else if (-*(float *)(&globalData_00bc20c0 + entryOffset) <= *(float *)(&globalData_00bc20b0 + entryOffset)) {
     if (-*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20b0 + entryOffset)) {
-      floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset);
-      *(float *)(&globalData_00bc20b0 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20d0 + entryOffset);
-      if (floatValue1 - *(float *)(&globalData_00bc20d0 + entryOffset) < -*(float *)(&globalData_00bc20c0 + entryOffset)) {
+      axis_value = *(float *)(&globalData_00bc20b0 + entryOffset);
+      *(float *)(&globalData_00bc20b0 + entryOffset) = axis_value - *(float *)(&globalData_00bc20d0 + entryOffset);
+      if (axis_value - *(float *)(&globalData_00bc20d0 + entryOffset) < -*(float *)(&globalData_00bc20c0 + entryOffset)) {
         *(float *)(&globalData_00bc20b0 + entryOffset) = -*(float *)(&globalData_00bc20c0 + entryOffset);
       }
     }
   }
   else {
-    floatValue1 = *(float *)(&globalData_00bc20b0 + entryOffset);
-    *(float *)(&globalData_00bc20b0 + entryOffset) = *(float *)(&globalData_00bc20d0 + entryOffset) + floatValue1;
-    if (-*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d0 + entryOffset) + floatValue1) {
+    axis_value = *(float *)(&globalData_00bc20b0 + entryOffset);
+    *(float *)(&globalData_00bc20b0 + entryOffset) = *(float *)(&globalData_00bc20d0 + entryOffset) + axis_value;
+    if (-*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d0 + entryOffset) + axis_value) {
       *(float *)(&globalData_00bc20b0 + entryOffset) = -*(float *)(&globalData_00bc20c0 + entryOffset);
     }
   }
-  if ((uintValue5 & 0x40) == 0) {
-    if ((uintValue5 & 0x80) == 0) {
+  if ((pressed_mask & 0x40) == 0) {
+    if ((pressed_mask & 0x80) == 0) {
       if (0.0 <= *(float *)(&globalData_00bc20b4 + entryOffset)) {
         if ((*(float *)(&globalData_00bc20b4 + entryOffset) <= 0.0) ||
-           (floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset),
-           *(float *)(&globalData_00bc20b4 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20e4 + entryOffset),
-           0.0 <= floatValue1 - *(float *)(&globalData_00bc20e4 + entryOffset))) goto label_004ed420;
+           (axis_value = *(float *)(&globalData_00bc20b4 + entryOffset),
+           *(float *)(&globalData_00bc20b4 + entryOffset) = axis_value - *(float *)(&globalData_00bc20e4 + entryOffset),
+           0.0 <= axis_value - *(float *)(&globalData_00bc20e4 + entryOffset))) goto label_004ed420;
       }
       else {
-        floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset);
-        *(float *)(&globalData_00bc20b4 + entryOffset) = *(float *)(&globalData_00bc20e4 + entryOffset) + floatValue1;
-        if (*(float *)(&globalData_00bc20e4 + entryOffset) + floatValue1 <= 0.0) goto label_004ed420;
+        axis_value = *(float *)(&globalData_00bc20b4 + entryOffset);
+        *(float *)(&globalData_00bc20b4 + entryOffset) = *(float *)(&globalData_00bc20e4 + entryOffset) + axis_value;
+        if (*(float *)(&globalData_00bc20e4 + entryOffset) + axis_value <= 0.0) goto label_004ed420;
       }
       *(uint32_t *)(&globalData_00bc20b4 + entryOffset) = 0;
     }
     else if (*(float *)(&globalData_00bc20c0 + entryOffset) <= *(float *)(&globalData_00bc20b4 + entryOffset)) {
       if ((*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20b4 + entryOffset)) &&
-         (floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset),
-         *(float *)(&globalData_00bc20b4 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20d4 + entryOffset),
-         floatValue1 - *(float *)(&globalData_00bc20d4 + entryOffset) < *(float *)(&globalData_00bc20c0 + entryOffset))) {
+         (axis_value = *(float *)(&globalData_00bc20b4 + entryOffset),
+         *(float *)(&globalData_00bc20b4 + entryOffset) = axis_value - *(float *)(&globalData_00bc20d4 + entryOffset),
+         axis_value - *(float *)(&globalData_00bc20d4 + entryOffset) < *(float *)(&globalData_00bc20c0 + entryOffset))) {
         *(uint32_t *)(&globalData_00bc20b4 + entryOffset) = *(uint32_t *)(&globalData_00bc20c0 + entryOffset);
       }
     }
     else {
-      floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset);
-      *(float *)(&globalData_00bc20b4 + entryOffset) = *(float *)(&globalData_00bc20d4 + entryOffset) + floatValue1;
-      if (*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d4 + entryOffset) + floatValue1) {
+      axis_value = *(float *)(&globalData_00bc20b4 + entryOffset);
+      *(float *)(&globalData_00bc20b4 + entryOffset) = *(float *)(&globalData_00bc20d4 + entryOffset) + axis_value;
+      if (*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d4 + entryOffset) + axis_value) {
         *(uint32_t *)(&globalData_00bc20b4 + entryOffset) = *(uint32_t *)(&globalData_00bc20c0 + entryOffset);
       }
     }
   }
   else if (-*(float *)(&globalData_00bc20c0 + entryOffset) <= *(float *)(&globalData_00bc20b4 + entryOffset)) {
     if (-*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20b4 + entryOffset)) {
-      floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset);
-      *(float *)(&globalData_00bc20b4 + entryOffset) = floatValue1 - *(float *)(&globalData_00bc20d4 + entryOffset);
-      if (floatValue1 - *(float *)(&globalData_00bc20d4 + entryOffset) < -*(float *)(&globalData_00bc20c0 + entryOffset)) {
+      axis_value = *(float *)(&globalData_00bc20b4 + entryOffset);
+      *(float *)(&globalData_00bc20b4 + entryOffset) = axis_value - *(float *)(&globalData_00bc20d4 + entryOffset);
+      if (axis_value - *(float *)(&globalData_00bc20d4 + entryOffset) < -*(float *)(&globalData_00bc20c0 + entryOffset)) {
         *(float *)(&globalData_00bc20b4 + entryOffset) = -*(float *)(&globalData_00bc20c0 + entryOffset);
       }
     }
   }
   else {
-    floatValue1 = *(float *)(&globalData_00bc20b4 + entryOffset);
-    *(float *)(&globalData_00bc20b4 + entryOffset) = *(float *)(&globalData_00bc20d4 + entryOffset) + floatValue1;
-    if (-*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d4 + entryOffset) + floatValue1) {
+    axis_value = *(float *)(&globalData_00bc20b4 + entryOffset);
+    *(float *)(&globalData_00bc20b4 + entryOffset) = *(float *)(&globalData_00bc20d4 + entryOffset) + axis_value;
+    if (-*(float *)(&globalData_00bc20c0 + entryOffset) < *(float *)(&globalData_00bc20d4 + entryOffset) + axis_value) {
       *(float *)(&globalData_00bc20b4 + entryOffset) = -*(float *)(&globalData_00bc20c0 + entryOffset);
     }
   }
 label_004ed420:
-  stackFloat_10 = stackFloat_10 + *(float *)(&globalData_00bc20b0 + entryOffset);
-  stackFloat_c = stackFloat_c + *(float *)(&globalData_00bc20b4 + entryOffset);
-  if (-1.0 <= stackFloat_10) {
-    if (1.0 < stackFloat_10) {
-      stackFloat_10 = 1.0;
+  analog_w = analog_w + *(float *)(&globalData_00bc20b0 + entryOffset);
+  analog_x = analog_x + *(float *)(&globalData_00bc20b4 + entryOffset);
+  if (-1.0 <= analog_w) {
+    if (1.0 < analog_w) {
+      analog_w = 1.0;
     }
   }
   else {
-    stackFloat_10 = -1.0;
+    analog_w = -1.0;
   }
-  if (-1.0 <= stackFloat_c) {
-    if (1.0 < stackFloat_c) {
-      stackFloat_c = 1.0;
+  if (-1.0 <= analog_x) {
+    if (1.0 < analog_x) {
+      analog_x = 1.0;
     }
   }
   else {
-    stackFloat_c = -1.0;
+    analog_x = -1.0;
   }
-  stackFloat_4 = stackFloat_4 + *(float *)(&globalData_00bc20b8 + entryOffset);
-  floatValue1 = *(float *)(&globalData_00bc20bc + entryOffset);
-  if (0.0 <= stackFloat_4) {
-    if (1.0 < stackFloat_4) {
-      stackFloat_4 = 1.0;
+  analog_y = analog_y + *(float *)(&globalData_00bc20b8 + entryOffset);
+  axis_value = *(float *)(&globalData_00bc20bc + entryOffset);
+  if (0.0 <= analog_y) {
+    if (1.0 < analog_y) {
+      analog_y = 1.0;
     }
   }
   else {
-    stackFloat_4 = 0.0;
+    analog_y = 0.0;
   }
-  *(float *)(out + 4) = stackFloat_10;
-  *(uint32_t *)(out + 0x1c) = uintValue5;
-  *(float *)(out + 0xc) = stackFloat_4;
-  *(float *)(out + 8) = stackFloat_c;
-  *(float *)(out + 0x10) = stackFloat_8 + floatValue1;
+  *(float *)(state_object + 4) = analog_w;
+  *(uint32_t *)(state_object + 0x1c) = pressed_mask;
+  *(float *)(state_object + 0xc) = analog_y;
+  *(float *)(state_object + 8) = analog_x;
+  *(float *)(state_object + 0x10) = analog_z + axis_value;
   return;
 
 }
