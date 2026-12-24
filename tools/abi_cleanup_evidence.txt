@@ -621,6 +621,13 @@ TransContext_ProjectView	0x00498000	cdecl	c3 at 0x00498039 -- `ret` with no imme
 Car_ApplyWheelDrop	0x0042EC30	cdecl	c3 at 0x0042EC90 -- `ret` with no immediate, cdecl
 Body_GetPointVelocity	0x004ECF80	cdecl	c3 at 0x004ECFF9 -- `ret` with no immediate, cdecl
 TerrainLightMap_SetDrawInfo	0x004F8EF0	cdecl	c3 at 0x004F8FA0 -- `ret` with no immediate, cdecl
+Sprite3D_Shutdown	0x00531F40	cdecl	c3 at 0x00531F59 -- bare `ret`, the void(void) body pops nothing; Sprite3D_Shutdown
+BulletHole_Close	0x0047E6B0	cdecl	c3 at 0x0047E6E6 -- bare `ret`, the void(void) body pops nothing; BulletHole_Close
+Dirlight_Close	0x00527480	cdecl	c3 at 0x005274BD -- bare `ret`, the void(void) body pops nothing; Dirlight_Close
+EditCamera_Shutdown	0x005085E0	cdecl	c3 at 0x00508605 -- bare `ret`, the void(void) body pops nothing; EditCamera_Shutdown
+LightObj_Shutdown	0x005314F0	cdecl	c3 at 0x00531532 -- bare `ret`, the void(void) body pops nothing; LightObj_Shutdown
+WeaponConfig_Shutdown	0x00407D00	cdecl	c3 at 0x00407D53 -- bare `ret`, the void(void) body pops nothing; WeaponConfig_Shutdown
+LightmapInfo_Shutdown	0x00526860	cdecl	c3 at 0x005268D7 -- bare `ret`, the void(void) body pops nothing; LightmapInfo_Shutdown
 Texture_Shutdown	0x004B2250	cdecl	c3 at 0x004B22E4 -- plain `ret`, caller pops (void, no arguments)
 World_Shutdown	0x004C5AA0	cdecl	c3 at 0x004C5B15 -- plain `ret`, caller pops (void, no arguments)
 QCube_Shutdown	0x004D1260	cdecl	c3 at 0x004D12BA -- plain `ret`, caller pops (void, no arguments)
