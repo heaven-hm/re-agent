@@ -17,6 +17,7 @@
 
 void Stream_Init(void)
 {
+  rt_native_method_enter(0x00495A60u, "Stream_Init", 0u);
   if (globalData_006840e9 != '\0') {
     globalData_005ca194 = 0;
     globalData_005ca190 = 0;

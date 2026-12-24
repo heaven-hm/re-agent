@@ -1978,12 +1978,36 @@ class FuncGen:
         raise Unsupported('x87 %02X %02X' % (op, modrm))
 
 
+def _symbol_entry_seeds():
+    """Function entry addresses recovered in symbols/symbols.tsv.
+
+    The recompiled guest and the bridge must agree on the function map: an
+    entry the bridge activates but the recompiled code never defines is a call
+    into an unknown address on the guest side of the differential.
+    """
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'symbols', 'symbols.tsv')
+    if not os.path.isfile(path):
+        return set()
+    seeds = set()
+    with open(path) as fh:
+        cols = fh.readline().rstrip('\n').split('\t')
+        address_col = cols.index('address') if 'address' in cols else 0
+        for line in fh:
+            parts = line.rstrip('\n').split('\t')
+            if len(parts) > address_col:
+                try:
+                    seeds.add(int(parts[address_col], 16))
+                except ValueError:
+                    pass
+    return seeds
+
+
 class Generator:
     FUNCS_PER_FILE = 150
 
     def __init__(self, exe, hooks_json=None):
         self.an = Analyzer(exe)
-        self.funcs, self.entries = self.an.run()
+        self.funcs, self.entries = self.an.run(entry_seeds=_symbol_entry_seeds())
         self.funcs = {e: f for e, f in self.funcs.items() if not f.bad}
         self.func_set = set(self.funcs)
         self.tick_mem, self.tick_imm, self.tick_slots = tick_rate.build(self.an)

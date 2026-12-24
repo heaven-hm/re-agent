@@ -1,0 +1,164 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Rotor_ForwardEvent9_calls_the_rotor_handler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477705,
+      "bytes": "08"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "eeffc000"
+     },
+     {
+      "addr": 11115288,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4c0c04204733cbd37252e2ed4cd17911362a0972fb3333802eb8d2f68c83bbc1",
+   "inputs": {
+    "args": [
+     33554528,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5477705,
+      "bytes": "08"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11115288,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rotor_ForwardEvent9:0",
+    "test_node": "tests/native/test_Rotor_ForwardEvent9.py::test_Rotor_ForwardEvent9_calls_the_rotor_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rotor_ForwardEvent9_skips_an_empty_slot-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477705,
+      "bytes": "08"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11115288,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f349a80c0c63b2b18af35b76cbe8b2854c2afe5eb4d6e4efbb6e547d21e74847",
+   "inputs": {
+    "args": [
+     33554528,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5477705,
+      "bytes": "08"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11115288,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rotor_ForwardEvent9:1",
+    "test_node": "tests/native/test_Rotor_ForwardEvent9.py::test_Rotor_ForwardEvent9_skips_an_empty_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5207aae38199b77024133a803c7af14b2b08e4bbc52dd9c8d9df316756a2f12c",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:03Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4381104,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "vehicle",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Rotor_ForwardEvent9(Part * part, void * dataPtr)",
+  "source": "src/vehicle/Rotor_ForwardEvent9.c",
+  "symbol": "Rotor_ForwardEvent9"
+ }
+}

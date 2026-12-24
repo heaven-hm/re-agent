@@ -1,0 +1,196 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanPlayer_DeactivateHandler_deactivates_an_active_human-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538167,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5539352,
+      "bytes": "0d00"
+     },
+     {
+      "addr": 6021836,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "eeffc000"
+     },
+     {
+      "addr": 11118356,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "abcc2e13b1f78d3065ddb782da453a72cdbf7359c479b75ac1644d0d101016fb",
+   "inputs": {
+    "args": [
+     33554448,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5538167,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5539352,
+      "bytes": "0d00"
+     },
+     {
+      "addr": 6021836,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11118356,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanPlayer_DeactivateHandler:0",
+    "test_node": "tests/native/test_HumanPlayer_DeactivateHandler.py::test_HumanPlayer_DeactivateHandler_deactivates_an_active_human"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanPlayer_DeactivateHandler_skips_an_inactive_human-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538167,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5539352,
+      "bytes": "0d00"
+     },
+     {
+      "addr": 6021836,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11118356,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "abcc2e13b1f78d3065ddb782da453a72cdbf7359c479b75ac1644d0d101016fb",
+   "inputs": {
+    "args": [
+     33554448,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5538167,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5539352,
+      "bytes": "0d00"
+     },
+     {
+      "addr": 6021836,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11118356,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanPlayer_DeactivateHandler:1",
+    "test_node": "tests/native/test_HumanPlayer_DeactivateHandler.py::test_HumanPlayer_DeactivateHandler_skips_an_inactive_human"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5a1ff4f54e963707dc6873c6ef52eec12405fc2c04fbde71ec3b16355dadbfd9",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:04Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4262144,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void HumanPlayer_DeactivateHandler(HumanPlayer * humanPlayer, void * dataPtr)",
+  "source": "src/human/HumanPlayer_DeactivateHandler.c",
+  "symbol": "HumanPlayer_DeactivateHandler"
+ }
+}
