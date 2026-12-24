@@ -17,11 +17,10 @@
 
 void Viewport_Shutdown(void)
 {
-  uint16_t extraOutVar;
-
-  Display_RemoveFrameCallback(Viewport_ResetFrame);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d98c) & 0xFFFFULL)))));
+  rt_native_method_enter(0x004E80D0u, "Viewport_Shutdown", 0u);
+  Display_RemoveFrameCallback(igi_guest_function("Viewport_ResetFrame"));
+  /* Retail reads only `mov ax, word ptr [0x54d98c]`, so TaskType_Free takes that word. */
+  TaskType_Free(globalData_0054d98c);
   globalData_00a5ec64 = 0;
   return;
-
 }

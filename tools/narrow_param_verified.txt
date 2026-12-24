@@ -21,6 +21,7 @@
 0x00401CF0 TaskType_IsA src/qtask/TaskType_IsA.c  # mov eax, [esp+4]; mov cx, word [esp+8]; cmp ax, cx; je 0x401D1B
 0x00489640 AIDetection_AddMaskType src/ai/AIDetection_AddMaskType.c  # mov ax, word [esp+4]; mov word [ecx*2+0x5C8AC4], ax; mov eax, 1; shl eax, cl
 0x004F1B50 ParamEvent_Free src/script/ParamEvent_Free.c  # movsx eax, byte [esp+4]; mov byte [eax+0xA758C8], 0; ret
+0x00401810 TaskEvent_Alloc2 src/qtask/TaskEvent_Alloc2.c  # mov dx, word [esp+4]; lea ecx, [eax+eax*2]; shl ecx, 1; mov [ecx+0x54F930], dx
 0x00452B80 NodeGrid_Stamp src/nodegrid/NodeGrid_Stamp.c  # mov bl, byte [esp+0x14]; test bl, bl; je 0x452BC9 (dword [eax] -= ecx) else += ecx
 0x005305F0 Lzss_FindNextNode src/lzss/Lzss_FindNextNode.c  # movsx eax, word [esp+8]; mov edx, [esp+4]; mov cx, word [edx+eax*2+2]
 0x004512A0 AITarget_Remove src/ai/AITarget_Remove.c  # mov cl, byte [esp+0x14]; test cl, cl; je ... (increment skipped when zero)
