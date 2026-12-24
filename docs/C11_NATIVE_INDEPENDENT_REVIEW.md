@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 754 |
-| - oracle bucket | 754 |
+| VERIFIED (total) | 755 |
+| - oracle bucket | 755 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 754 |
+| VERIFIED | 755 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9124,6 +9124,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Config_GetActivePlayerProfileIndex` @ `0x00405010`
+
+- Source: `src/config/Config_GetActivePlayerProfileIndex.c`
+- Test: `tests/native/test_Config_GetActivePlayerProfileIndex.py::test_Config_GetActivePlayerProfileIndex_writes_the_script_value`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00405010: `mov eax,[0xBC2384]` and `fild dword [0xBC2384]` (0x00405019), the integer is written at esp+0, `fstp qword [esp+0x10]` (0x0040502d) writes the double at esp+8, `mov dword [esp+0x18], 0x567C74` (0x00405037) is the ScriptValue type pointer, then `rep movsd` copies six dwords from esp+0 to the out pointer loaded from [esp+0x20], and `ret` at 0x00405046 returns with eax = that out pointer. Dwords 1 and 5 of the struct are never written by retail.
+- Fixture provenance: tests/native/test_Config_GetActivePlayerProfileIndex.py::test_Config_GetActivePlayerProfileIndex_writes_the_script_value seeds the active-profile-index global 0x00BC2384 and a 24-byte out buffer filled with 0xA5 sentinels, then calls with the buffer address for six values (0, 5, -1, 123456789, 0x7FFFFFFF, -0x80000000) and watches the whole struct. Both implementations run over the same guest memory and nothing is faked.
+- Observables compared: the 24-byte ScriptValue returned through the out pointer versus retail (index, the two untouched dwords as the oracle leaves them, the double bit pattern, the type pointer 0x00567C74), eax (the returned out pointer) versus retail, the six values cover zero, both signs and both int32 extremes so the int-to-double conversion is compared bit for bit
+- Side effects: writes only the 24-byte out struct; no callee is invoked
+- Test result: passes at the submitted head: six values green in tests/native/test_Config_GetActivePlayerProfileIndex.py; the symbol passes in tests/test_x87_native_batch.py through its tools/x87_verified_functions.txt row. Mutating the high double dword to 0 turned the test red while the native stayed active (present in build/gen/src_dispatch.c), then the restored body passed again.
+- Limitations: Retail leaves dwords 1 and 5 of the struct untouched; the oracle's stack is zero there, so the body writes 0 and the comparison pins that. A caller that expects different garbage in those dwords is not modelled.
+- Notes: First member of the ScriptValue getter family: the rewritten body drops the local array (blocked as local-stack-array) and the raw uintptr_t/global-address forms (host-width-type, untyped-global-arith), produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, and returns the out pointer retail returns instead of the NULL the decompiler emitted (unrecorded-ret-mask-shrink).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9226,7 +9238,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2157 retail-evidenced functions; only the entries
+1. Manually inspect the 2158 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
