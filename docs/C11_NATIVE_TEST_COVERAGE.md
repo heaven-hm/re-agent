@@ -61,41 +61,74 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 2100 entries) | 697 |
-| review ledger `summary` block | 697 |
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
 =======
-| review ledger records (`functions[]`, 2100 entries) | 697 |
-| review ledger `summary` block | 697 |
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
 =======
-| review ledger records (`functions[]`, 2100 entries) | 697 |
-| review ledger `summary` block | 697 |
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
 =======
-| review ledger records (`functions[]`, 2100 entries) | 697 |
-| review ledger `summary` block | 697 |
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
 =======
-| review ledger records (`functions[]`, 2100 entries) | 697 |
-| review ledger `summary` block | 697 |
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
 =======
-| review ledger records (`functions[]`, 2100 entries) | 697 |
-| review ledger `summary` block | 697 |
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
 =======
-| review ledger records (`functions[]`, 2100 entries) | 697 |
-| review ledger `summary` block | 697 |
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
 =======
-| review ledger records (`functions[]`, 2100 entries) | 697 |
-| review ledger `summary` block | 697 |
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 2100 entries) | 697 |
-| review ledger `summary` block | 697 |
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 2100 entries) | 697 |
-| review ledger `summary` block | 697 |
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
+=======
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
+=======
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
+=======
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
+=======
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
+=======
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
+=======
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
+=======
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
+=======
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 2100 entries) | 697 |
-| review ledger `summary` block | 697 |
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
+>>>>>>> origin/develop
+=======
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
+>>>>>>> origin/develop
+=======
+| review ledger records (`functions[]`, 2106 entries) | 703 |
+| review ledger `summary` block | 703 |
+>>>>>>> origin/develop
 >>>>>>> origin/develop
 | this page, as last committed | 10 |
 | the page published on `origin/develop` | 15 |
