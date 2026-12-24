@@ -41,8 +41,8 @@ retail-derived fixture built for a function that used to fault):
 | VERIFIED (total) | 67 |
 | - oracle bucket | 67 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1469 |
-| - oracle bucket | 1402 |
+| INSUFFICIENT_EVIDENCE (total) | 1488 |
+| - oracle bucket | 1421 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -54,7 +54,7 @@ Oracle bucket (1441 retail-evidenced functions):
 |---|---:|
 | VERIFIED | 67 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1402 |
+| INSUFFICIENT_EVIDENCE | 1421 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 | ENTRY_POINT_BLOCKED (register, never promoted) | 1 |
@@ -982,7 +982,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1470 retail-evidenced functions; only the entries
+1. Manually inspect the 1489 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

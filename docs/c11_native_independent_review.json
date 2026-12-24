@@ -13,7 +13,7 @@
  "summary": {
   "VERIFIED": 67,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1402,
+  "INSUFFICIENT_EVIDENCE": 1421,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0,
   "ENTRY_POINT_BLOCKED": 1
@@ -30,12 +30,12 @@
   "VERIFIED_oracle_bucket": 67,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE_total": 1469,
-  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1402,
+  "INSUFFICIENT_EVIDENCE_total": 1488,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1421,
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 1723
+  "total_records": 1742
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -186577,6 +186577,1898 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "TaskEvent_Alloc2",
+   "address": "0x00401810",
+   "module": "qtask",
+   "source": "src/qtask/TaskEvent_Alloc2.c",
+   "signature": "int TaskEvent_Alloc2(uint16_t uint16Value)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TaskEvent_Alloc2.py::test_TaskEvent_Alloc2_returns_the_first_free_slot",
+    "tests/native/test_TaskEvent_Alloc2.py::test_TaskEvent_Alloc2_skips_a_used_slot",
+    "tests/test_us_catalog_guest_parity.py::test_task_event_alloc2_guest_parity"
+   ],
+   "test_files": [
+    "tests/native/test_TaskEvent_Alloc2.py",
+    "tests/test_us_catalog_guest_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TaskEvent_Alloc2.py::test_TaskEvent_Alloc2_returns_the_first_free_slot": "handwritten",
+    "tests/native/test_TaskEvent_Alloc2.py::test_TaskEvent_Alloc2_skips_a_used_slot": "handwritten",
+    "tests/test_us_catalog_guest_parity.py::test_task_event_alloc2_guest_parity": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TaskEvent_Alloc2.py"
+    ],
+    "watch": [
+     "tests/native/test_TaskEvent_Alloc2.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TaskEvent_Alloc2.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_TaskEvent_Alloc2.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00401810: TaskEvent_Alloc2"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/TaskEvent_Alloc2.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 2 files (2 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "TaskEvent_Set",
+   "address": "0x00401860",
+   "module": "qtask",
+   "source": "src/qtask/TaskEvent_Set.c",
+   "signature": "void TaskEvent_Set(uint16_t uint16Value, uint8_t byteValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TaskEvent_Set.py::test_TaskEvent_Set_writes_the_event_record",
+    "tests/test_us_catalog_guest_parity.py::test_task_event_set_guest_parity"
+   ],
+   "test_files": [
+    "tests/native/test_TaskEvent_Set.py",
+    "tests/test_us_catalog_guest_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TaskEvent_Set.py::test_TaskEvent_Set_writes_the_event_record": "handwritten",
+    "tests/test_us_catalog_guest_parity.py::test_task_event_set_guest_parity": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TaskEvent_Set.py"
+    ],
+    "watch": [
+     "tests/native/test_TaskEvent_Set.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TaskEvent_Set.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_TaskEvent_Set.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00401860: TaskEvent_Set"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/TaskEvent_Set.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 2 files (2 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "TaskEvent_Set2",
+   "address": "0x00401890",
+   "module": "qtask",
+   "source": "src/qtask/TaskEvent_Set2.c",
+   "signature": "void TaskEvent_Set2(uint16_t uint16Value, int intValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TaskEvent_Set2.py::test_TaskEvent_Set2_writes_the_event_record",
+    "tests/test_us_catalog_guest_parity.py::test_task_event_set2_guest_parity"
+   ],
+   "test_files": [
+    "tests/native/test_TaskEvent_Set2.py",
+    "tests/test_us_catalog_guest_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TaskEvent_Set2.py::test_TaskEvent_Set2_writes_the_event_record": "handwritten",
+    "tests/test_us_catalog_guest_parity.py::test_task_event_set2_guest_parity": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TaskEvent_Set2.py"
+    ],
+    "watch": [
+     "tests/native/test_TaskEvent_Set2.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TaskEvent_Set2.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_TaskEvent_Set2.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00401890: TaskEvent_Set2"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/TaskEvent_Set2.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 2 files (2 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "Task_FindLastChild",
+   "address": "0x00401C10",
+   "module": "qtask",
+   "source": "src/qtask/Task_FindLastChild.c",
+   "signature": "Task * Task_FindLastChild(Task * task2, uint16_t uint16Value)",
+   "return_type": "Task *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Task_FindLastChild.py::test_Task_FindLastChild_returns_a_matching_node",
+    "tests/native/test_Task_FindLastChild.py::test_Task_FindLastChild_walks_past_a_non_matching_node"
+   ],
+   "test_files": [
+    "tests/native/test_Task_FindLastChild.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Task_FindLastChild.py::test_Task_FindLastChild_returns_a_matching_node": "handwritten",
+    "tests/native/test_Task_FindLastChild.py::test_Task_FindLastChild_walks_past_a_non_matching_node": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Task_FindLastChild.py"
+    ],
+    "watch": [
+     "tests/native/test_Task_FindLastChild.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Task_FindLastChild.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00401C10: Task_FindLastChild"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/Task_FindLastChild.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "Task_FindNext",
+   "address": "0x00401C40",
+   "module": "qtask",
+   "source": "src/qtask/Task_FindNext.c",
+   "signature": "Task * Task_FindNext(Task * task2, uint16_t uint16Value)",
+   "return_type": "Task *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Task_FindNext.py::test_Task_FindNext_returns_null_at_the_end_of_the_chain",
+    "tests/native/test_Task_FindNext.py::test_Task_FindNext_returns_the_matching_node"
+   ],
+   "test_files": [
+    "tests/native/test_Task_FindNext.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Task_FindNext.py::test_Task_FindNext_returns_null_at_the_end_of_the_chain": "handwritten",
+    "tests/native/test_Task_FindNext.py::test_Task_FindNext_returns_the_matching_node": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Task_FindNext.py"
+    ],
+    "watch": [
+     "tests/native/test_Task_FindNext.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Task_FindNext.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00401C40: Task_FindNext"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/Task_FindNext.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "Task_FindPrev",
+   "address": "0x00401C80",
+   "module": "qtask",
+   "source": "src/qtask/Task_FindPrev.c",
+   "signature": "Task * Task_FindPrev(Task * task2, uint16_t uint16Value)",
+   "return_type": "Task *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Task_FindPrev.py::test_Task_FindPrev_returns_a_matching_node",
+    "tests/native/test_Task_FindPrev.py::test_Task_FindPrev_returns_null_when_the_chain_ends"
+   ],
+   "test_files": [
+    "tests/native/test_Task_FindPrev.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Task_FindPrev.py::test_Task_FindPrev_returns_a_matching_node": "handwritten",
+    "tests/native/test_Task_FindPrev.py::test_Task_FindPrev_returns_null_when_the_chain_ends": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Task_FindPrev.py"
+    ],
+    "watch": [
+     "tests/native/test_Task_FindPrev.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Task_FindPrev.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00401C80: Task_FindPrev"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/Task_FindPrev.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "TaskType_IsA",
+   "address": "0x00401CF0",
+   "module": "qtask",
+   "source": "src/qtask/TaskType_IsA.c",
+   "signature": "char TaskType_IsA(uint16_t uint16Value, uint16_t uint16Value2)",
+   "return_type": "char",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TaskType_IsA.py::test_TaskType_IsA_follows_one_hop_to_the_base",
+    "tests/native/test_TaskType_IsA.py::test_TaskType_IsA_matches_the_base_directly",
+    "tests/native/test_TaskType_IsA.py::test_TaskType_IsA_reaches_the_sentinel_without_the_base",
+    "tests/test_us_catalog_guest_parity.py::test_task_type_is_a_guest_parity"
+   ],
+   "test_files": [
+    "tests/native/test_TaskType_IsA.py",
+    "tests/test_us_catalog_guest_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TaskType_IsA.py::test_TaskType_IsA_follows_one_hop_to_the_base": "handwritten",
+    "tests/native/test_TaskType_IsA.py::test_TaskType_IsA_matches_the_base_directly": "handwritten",
+    "tests/native/test_TaskType_IsA.py::test_TaskType_IsA_reaches_the_sentinel_without_the_base": "handwritten",
+    "tests/test_us_catalog_guest_parity.py::test_task_type_is_a_guest_parity": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TaskType_IsA.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TaskType_IsA.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00401CF0: TaskType_IsA"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/TaskType_IsA.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "4 nodes in 2 files (2 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "Game_SetPaused",
+   "address": "0x00416D60",
+   "module": "core",
+   "source": "src/core/Game_SetPaused.c",
+   "signature": "void Game_SetPaused(char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Game_SetPaused.py::test_Game_SetPaused_stores_the_byte"
+   ],
+   "test_files": [
+    "tests/native/test_Game_SetPaused.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Game_SetPaused.py::test_Game_SetPaused_stores_the_byte": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Game_SetPaused.py"
+    ],
+    "watch": [
+     "tests/native/test_Game_SetPaused.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Game_SetPaused.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Game_SetPaused.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00416D60: Game_SetPaused"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/Game_SetPaused.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "AITarget_Remove",
+   "address": "0x004512A0",
+   "module": "ai",
+   "source": "src/ai/AITarget_Remove.c",
+   "signature": "void AITarget_Remove(AITarget * aiTarget, HumanAI * humanAI, char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AITarget_Remove.py::test_AITarget_Remove_ignores_an_flagged_increment_at_zero",
+    "tests/native/test_AITarget_Remove.py::test_AITarget_Remove_returns_without_a_match",
+    "tests/native/test_AITarget_Remove.py::test_AITarget_Remove_shifts_the_entry_out",
+    "tests/test_us_catalog_guest_parity.py::test_ai_target_remove_guest_parity"
+   ],
+   "test_files": [
+    "tests/native/test_AITarget_Remove.py",
+    "tests/test_us_catalog_guest_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AITarget_Remove.py::test_AITarget_Remove_ignores_an_flagged_increment_at_zero": "handwritten",
+    "tests/native/test_AITarget_Remove.py::test_AITarget_Remove_returns_without_a_match": "handwritten",
+    "tests/native/test_AITarget_Remove.py::test_AITarget_Remove_shifts_the_entry_out": "handwritten",
+    "tests/test_us_catalog_guest_parity.py::test_ai_target_remove_guest_parity": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AITarget_Remove.py"
+    ],
+    "watch": [
+     "tests/native/test_AITarget_Remove.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AITarget_Remove.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AITarget_Remove.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004512A0: AITarget_Remove"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AITarget_Remove.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "4 nodes in 2 files (2 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "NodeGrid_Stamp",
+   "address": "0x00452B80",
+   "module": "nodegrid",
+   "source": "src/nodegrid/NodeGrid_Stamp.c",
+   "signature": "void NodeGrid_Stamp(NodeGrid * nodeGrid, int intValue, int intValue4, char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_NodeGrid_Stamp.py::test_NodeGrid_Stamp_adds_the_stamp_value",
+    "tests/native/test_NodeGrid_Stamp.py::test_NodeGrid_Stamp_subtracts_when_the_flag_is_zero",
+    "tests/test_us_catalog_guest_parity.py::test_node_grid_stamp_guest_parity"
+   ],
+   "test_files": [
+    "tests/native/test_NodeGrid_Stamp.py",
+    "tests/test_us_catalog_guest_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_NodeGrid_Stamp.py::test_NodeGrid_Stamp_adds_the_stamp_value": "handwritten",
+    "tests/native/test_NodeGrid_Stamp.py::test_NodeGrid_Stamp_subtracts_when_the_flag_is_zero": "handwritten",
+    "tests/test_us_catalog_guest_parity.py::test_node_grid_stamp_guest_parity": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_NodeGrid_Stamp.py"
+    ],
+    "watch": [
+     "tests/native/test_NodeGrid_Stamp.py"
+    ],
+    "direct_check": [
+     "tests/native/test_NodeGrid_Stamp.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_NodeGrid_Stamp.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00452B80: NodeGrid_Stamp"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/nodegrid/NodeGrid_Stamp.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 2 files (2 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "AIDetection_AddMaskType",
+   "address": "0x00489640",
+   "module": "ai",
+   "source": "src/ai/AIDetection_AddMaskType.c",
+   "signature": "int AIDetection_AddMaskType(uint16_t uint16Value)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIDetection_AddMaskType.py::test_AIDetection_AddMaskType_uses_the_first_free_slot",
+    "tests/test_us_catalog_guest_parity.py::test_ai_detection_add_mask_type_guest_parity"
+   ],
+   "test_files": [
+    "tests/native/test_AIDetection_AddMaskType.py",
+    "tests/test_us_catalog_guest_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIDetection_AddMaskType.py::test_AIDetection_AddMaskType_uses_the_first_free_slot": "handwritten",
+    "tests/test_us_catalog_guest_parity.py::test_ai_detection_add_mask_type_guest_parity": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIDetection_AddMaskType.py"
+    ],
+    "watch": [
+     "tests/native/test_AIDetection_AddMaskType.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIDetection_AddMaskType.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIDetection_AddMaskType.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00489640: AIDetection_AddMaskType"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIDetection_AddMaskType.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 2 files (2 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "AppMain_SetRunning",
+   "address": "0x0048F480",
+   "module": "core",
+   "source": "src/core/AppMain_SetRunning.c",
+   "signature": "void AppMain_SetRunning(char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AppMain_SetRunning.py::test_AppMain_SetRunning_stores_the_byte"
+   ],
+   "test_files": [
+    "tests/native/test_AppMain_SetRunning.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AppMain_SetRunning.py::test_AppMain_SetRunning_stores_the_byte": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AppMain_SetRunning.py"
+    ],
+    "watch": [
+     "tests/native/test_AppMain_SetRunning.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AppMain_SetRunning.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AppMain_SetRunning.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0048F480: AppMain_SetRunning"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/AppMain_SetRunning.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "Keyboard_SetBlocked",
+   "address": "0x00490350",
+   "module": "keyboard",
+   "source": "src/keyboard/Keyboard_SetBlocked.c",
+   "signature": "void Keyboard_SetBlocked(char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Keyboard_SetBlocked.py::test_Keyboard_SetBlocked_stores_the_byte"
+   ],
+   "test_files": [
+    "tests/native/test_Keyboard_SetBlocked.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Keyboard_SetBlocked.py::test_Keyboard_SetBlocked_stores_the_byte": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Keyboard_SetBlocked.py"
+    ],
+    "watch": [
+     "tests/native/test_Keyboard_SetBlocked.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Keyboard_SetBlocked.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Keyboard_SetBlocked.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00490350: Keyboard_SetBlocked"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/keyboard/Keyboard_SetBlocked.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "TextWin_SetVisible",
+   "address": "0x004E7830",
+   "module": "menu",
+   "source": "src/menu/TextWin_SetVisible.c",
+   "signature": "void TextWin_SetVisible(TextWin * textWin, char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TextWin_SetVisible.py::test_TextWin_SetVisible_stores_the_sign_extended_flag"
+   ],
+   "test_files": [
+    "tests/native/test_TextWin_SetVisible.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TextWin_SetVisible.py::test_TextWin_SetVisible_stores_the_sign_extended_flag": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TextWin_SetVisible.py"
+    ],
+    "watch": [
+     "tests/native/test_TextWin_SetVisible.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TextWin_SetVisible.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_TextWin_SetVisible.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E7830: TextWin_SetVisible"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/TextWin_SetVisible.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "Tga_WriteHeader",
+   "address": "0x004EE8E0",
+   "module": "core",
+   "source": "src/core/Tga_WriteHeader.c",
+   "signature": "void Tga_WriteHeader(void * dataPtr, TgaHeader * tgaHeader, uint16_t uint16Value, uint16_t uint16Value2)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Tga_WriteHeader.py::test_Tga_WriteHeader_fills_the_header"
+   ],
+   "test_files": [
+    "tests/native/test_Tga_WriteHeader.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Tga_WriteHeader.py::test_Tga_WriteHeader_fills_the_header": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Tga_WriteHeader.py"
+    ],
+    "watch": [
+     "tests/native/test_Tga_WriteHeader.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Tga_WriteHeader.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Tga_WriteHeader.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004EE8E0: Tga_WriteHeader"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/Tga_WriteHeader.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "ParamEvent_Free",
+   "address": "0x004F1B50",
+   "module": "script",
+   "source": "src/script/ParamEvent_Free.c",
+   "signature": "void ParamEvent_Free(char character)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ParamEvent_Free.py::test_ParamEvent_Free_clears_the_indexed_byte",
+    "tests/test_us_catalog_guest_parity.py::test_param_event_free_guest_parity"
+   ],
+   "test_files": [
+    "tests/native/test_ParamEvent_Free.py",
+    "tests/test_us_catalog_guest_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ParamEvent_Free.py::test_ParamEvent_Free_clears_the_indexed_byte": "handwritten",
+    "tests/test_us_catalog_guest_parity.py::test_param_event_free_guest_parity": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ParamEvent_Free.py"
+    ],
+    "watch": [
+     "tests/native/test_ParamEvent_Free.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ParamEvent_Free.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ParamEvent_Free.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F1B50: ParamEvent_Free"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/ParamEvent_Free.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 2 files (2 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "Graph_SetNodeSize",
+   "address": "0x004F9460",
+   "module": "graph",
+   "source": "src/graph/Graph_SetNodeSize.c",
+   "signature": "void Graph_SetNodeSize(uint16_t uint16Value, int intValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Graph_SetNodeSize.py::test_Graph_SetNodeSize_fills_the_first_free_slot",
+    "tests/native/test_Graph_SetNodeSize.py::test_Graph_SetNodeSize_updates_a_known_type",
+    "tests/test_us_catalog_guest_parity.py::test_graph_set_node_size_guest_parity"
+   ],
+   "test_files": [
+    "tests/native/test_Graph_SetNodeSize.py",
+    "tests/test_us_catalog_guest_parity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Graph_SetNodeSize.py::test_Graph_SetNodeSize_fills_the_first_free_slot": "handwritten",
+    "tests/native/test_Graph_SetNodeSize.py::test_Graph_SetNodeSize_updates_a_known_type": "handwritten",
+    "tests/test_us_catalog_guest_parity.py::test_graph_set_node_size_guest_parity": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Graph_SetNodeSize.py"
+    ],
+    "watch": [
+     "tests/native/test_Graph_SetNodeSize.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Graph_SetNodeSize.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Graph_SetNodeSize.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F9460: Graph_SetNodeSize"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/graph/Graph_SetNodeSize.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 2 files (2 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "Lzss_ContractNode",
+   "address": "0x00530520",
+   "module": "lzss",
+   "source": "src/lzss/Lzss_ContractNode.c",
+   "signature": "void Lzss_ContractNode(LzssNode * lzssNode, short int16Value, short int16Value2)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Lzss_ContractNode.py::test_Lzss_ContractNode_rewrites_the_left_link",
+    "tests/native/test_Lzss_ContractNode.py::test_Lzss_ContractNode_rewrites_the_right_link"
+   ],
+   "test_files": [
+    "tests/native/test_Lzss_ContractNode.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Lzss_ContractNode.py::test_Lzss_ContractNode_rewrites_the_left_link": "handwritten",
+    "tests/native/test_Lzss_ContractNode.py::test_Lzss_ContractNode_rewrites_the_right_link": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Lzss_ContractNode.py"
+    ],
+    "watch": [
+     "tests/native/test_Lzss_ContractNode.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Lzss_ContractNode.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Lzss_ContractNode.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00530520: Lzss_ContractNode"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/lzss/Lzss_ContractNode.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "symbol": "Lzss_FindNextNode",
+   "address": "0x005305F0",
+   "module": "lzss",
+   "source": "src/lzss/Lzss_FindNextNode.c",
+   "signature": "int Lzss_FindNextNode(LzssNode * lzssNode, short int16Value)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Lzss_FindNextNode.py::test_Lzss_FindNextNode_returns_the_parent_of_a_leaf",
+    "tests/native/test_Lzss_FindNextNode.py::test_Lzss_FindNextNode_walks_the_link_chain"
+   ],
+   "test_files": [
+    "tests/native/test_Lzss_FindNextNode.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Lzss_FindNextNode.py::test_Lzss_FindNextNode_returns_the_parent_of_a_leaf": "handwritten",
+    "tests/native/test_Lzss_FindNextNode.py::test_Lzss_FindNextNode_walks_the_link_chain": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Lzss_FindNextNode.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Lzss_FindNextNode.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 005305F0: Lzss_FindNextNode"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/lzss/Lzss_FindNextNode.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": null,
+   "status": "INSUFFICIENT_EVIDENCE"
   }
  ],
  "faults": [
