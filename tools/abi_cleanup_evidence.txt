@@ -617,3 +617,7 @@ ScriptInit	0x004F0E50	cdecl	c3 at 0x004F0E80 -- bare `ret`, the four arguments a
 HumanAI_Send	0x00450D50	cdecl	c3 (`ret`) at 00450D7E -- cdecl return with no immediate; the callee pops no arguments
 GunCasing_DrawHandler	0x00478510	cdecl	c3 (`ret`) at 00478539 -- cdecl return with no immediate; the callee pops no arguments
 AlarmLightReflector_Draw	0x00439EC0	cdecl	c3 (`ret`) at 00439F07 -- cdecl return with no immediate; the callee pops no arguments
+TransContext_ProjectView	0x00498000	cdecl	c3 at 0x00498039 -- `ret` with no immediate, cdecl
+Car_ApplyWheelDrop	0x0042EC30	cdecl	c3 at 0x0042EC90 -- `ret` with no immediate, cdecl
+Body_GetPointVelocity	0x004ECF80	cdecl	c3 at 0x004ECFF9 -- `ret` with no immediate, cdecl
+TerrainLightMap_SetDrawInfo	0x004F8EF0	cdecl	c3 at 0x004F8FA0 -- `ret` with no immediate, cdecl
