@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 166,
+  "VERIFIED": 167,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 166,
-  "VERIFIED_oracle_bucket": 166,
+  "VERIFIED_total": 167,
+  "VERIFIED_oracle_bucket": 167,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 1822
+  "total_records": 1823
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -193452,6 +193452,125 @@
      "The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call."
     ],
     "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ParamEnum_Free",
+   "address": "0x004F1D80",
+   "module": "script",
+   "source": "src/script/ParamEnum_Free.c",
+   "signature": "void ParamEnum_Free(ParamEnum * paramEnum)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_head_only_chain_is_left_alone",
+    "tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_unlinks_and_frees_all_but_the_tail"
+   ],
+   "test_files": [
+    "tests/native/test_ParamEnum_Free.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_head_only_chain_is_left_alone": "handwritten",
+    "tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_unlinks_and_frees_all_but_the_tail": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_ParamEnum_Free.py"
+    ],
+    "fakes": [
+     "tests/native/test_ParamEnum_Free.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ParamEnum_Free.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ParamEnum_Free.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 2,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F1D80: ParamEnum_Free"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/ParamEnum_Free.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "56133d0fe",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_unlinks_and_frees_all_but_the_tail and ::test_ParamEnum_Free_head_only_chain_is_left_alone",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x004F1D80: edi=[paramEnum]; esi=[edi]; while(esi!=0){ call 0x004AF960 (List_Remove) on edi; call 0x004B0D10 (Mem_Free) on edi; edi=esi; esi=[esi]; } ret. The loop stops when the successor is null, so the tail node is never freed.",
+    "fixture_provenance": "Three Mem_Alloc-shaped blocks linked in the mem list and chained A->B->C; A and B are unlinked and freed, C (whose successor is null) is untouched; a single-node chain case checks the zero-iteration path. The body's pointer-to-pointer loop read was rewritten as a typed 32-bit read to clear guest-read-width.",
+    "observables": [
+     "eax versus retail",
+     "unlinked and zeroed A/B headers, freed mem-list headers, C left in place",
+     "the mem-list count"
+    ],
+    "side_effects": "List_Remove and Mem_Free on every node with a non-null successor; crt_free is faked on the guest side only.",
+    "test_result": "Passes in the held-session differential run after the body rewrite.",
+    "limitations": [],
+    "notes": "",
     "accepted": true
    },
    "status": "VERIFIED"
