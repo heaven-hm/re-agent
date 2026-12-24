@@ -24387,154 +24387,6 @@
    ]
   },
   {
-   "address": "0x004D74F0",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 004D74F0: Anim_Exists",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/anim/Anim_Exists.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "15 nodes in 7 files (7 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 20",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 11",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "call_src": [
-     "tests/test_us_native_batch.py"
-    ],
-    "direct_check": [
-     "tests/native/test_Anim_Exists.py",
-     "tests/test_all_active_functions.py",
-     "tests/test_us_verified_igire.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py",
-     "tests/test_us_native_batch.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "fakes": [
-     "tests/test_us_verified_igire.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py",
-     "tests/test_us_native_batch.py"
-    ],
-    "setup": [
-     "tests/native/test_Anim_Exists.py",
-     "tests/test_all_active_functions.py",
-     "tests/test_us_verified_igire.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 4,
-     "diff_identical": 10,
-     "oracle_fault": 0,
-     "oracle_ok": 11,
-     "oracle_unsupported": 2,
-     "src_different": 0,
-     "src_fault": 2,
-     "src_identical": 4
-    },
-    "detail": "touched unmodelled memory @0CB14EFC",
-    "status": "oracle_verified",
-    "verified_cases": 14
-   },
-   "manual_review": null,
-   "module": "anim",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 2,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "int",
-   "signature": "int Anim_Exists(BoneObj * obj, int intValue, int intValue2)",
-   "source": "src/anim/Anim_Exists.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "Anim_Exists",
-   "test_files": [
-    "tests/native/test_Anim_Exists.py",
-    "tests/native/test_anim.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_unicorn_parity.py",
-    "tests/test_us_native_batch.py",
-    "tests/test_us_verified_igire.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[bonebig]": "handwritten",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[idbig]": "handwritten",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[missing]": "handwritten",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[neg]": "handwritten",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[nobones]": "handwritten",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[nocount]": "handwritten",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[null]": "handwritten",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[ok]": "handwritten",
-    "tests/native/test_anim.py::test_src_anim_Anim_Exists": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/Anim_Exists-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/Anim_Exists-2]": "generic_sweep",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten",
-    "tests/test_us_native_batch.py::test_native_batch_matches_retail_x86[004D74F0/Anim_Exists]": "handwritten",
-    "tests/test_us_verified_igire.py::test_bone_obj_exists_and_free": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[bonebig]",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[idbig]",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[missing]",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[neg]",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[nobones]",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[nocount]",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[null]",
-    "tests/native/test_Anim_Exists.py::test_Anim_Exists[ok]",
-    "tests/native/test_anim.py::test_src_anim_Anim_Exists",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/Anim_Exists-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[anim/Anim_Exists-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86",
-    "tests/test_us_native_batch.py::test_native_batch_matches_retail_x86[004D74F0/Anim_Exists]",
-    "tests/test_us_verified_igire.py::test_bone_obj_exists_and_free"
-   ]
-  },
-  {
    "address": "0x004D6460",
    "automated_checks": [
     {
@@ -144456,125 +144308,6 @@
    ]
   },
   {
-   "address": "0x004AF960",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 004AF960: List_Remove",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/list/List_Remove.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "6 nodes in 5 files (5 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 10",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 3",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_List_Remove.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "memory_assert": [
-     "tests/native/test_List_Remove.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/native/test_List_Remove.py",
-     "tests/test_all_active_functions.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 4,
-     "diff_identical": 3,
-     "oracle_fault": 0,
-     "oracle_ok": 3,
-     "oracle_unsupported": 1,
-     "src_different": 0,
-     "src_fault": 2,
-     "src_identical": 1
-    },
-    "detail": "src_fault_signal_10",
-    "status": "oracle_verified",
-    "verified_cases": 4
-   },
-   "manual_review": null,
-   "module": "list",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 1,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void List_Remove(Node * node2)",
-   "source": "src/list/List_Remove.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "List_Remove",
-   "test_files": [
-    "tests/native/test_List_Remove.py",
-    "tests/native/test_list.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_unicorn_parity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_List_Remove.py::test_List_Remove": "handwritten",
-    "tests/native/test_list.py::test_src_list_List_Remove": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[list/List_Remove-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[list/List_Remove-2]": "generic_sweep",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_List_Remove.py::test_List_Remove",
-    "tests/native/test_list.py::test_src_list_List_Remove",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[list/List_Remove-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[list/List_Remove-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ]
-  },
-  {
    "address": "0x0050A430",
    "automated_checks": [
     {
@@ -149200,128 +148933,6 @@
    ]
   },
   {
-   "address": "0x00419070",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 00419070: MenuExpr_Eval",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/menu/MenuExpr_Eval.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "7 nodes in 6 files (6 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 9",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 2",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_MenuExpr_Eval.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_modules_igire_style.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/native/test_MenuExpr_Eval.py",
-     "tests/test_all_active_functions.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 2,
-     "diff_identical": 4,
-     "oracle_fault": 0,
-     "oracle_ok": 2,
-     "oracle_unsupported": 2,
-     "src_different": 0,
-     "src_fault": 1,
-     "src_identical": 2
-    },
-    "detail": "touched unmodelled memory @01010102",
-    "status": "oracle_verified",
-    "verified_cases": 6
-   },
-   "manual_review": null,
-   "module": "menu",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 2,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "uint32_t",
-   "signature": "uint32_t MenuExpr_Eval(int32_t entry)",
-   "source": "src/menu/MenuExpr_Eval.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "MenuExpr_Eval",
-   "test_files": [
-    "tests/native/test_MenuExpr_Eval.py",
-    "tests/native/test_menu.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_modules_igire_style.py",
-    "tests/test_unicorn_parity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_MenuExpr_Eval.py::test_MenuExpr_Eval": "handwritten",
-    "tests/native/test_menu.py::test_src_menu_MenuExpr_Eval": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuExpr_Eval-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuExpr_Eval-2]": "generic_sweep",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_MenuExpr_Eval.py::test_MenuExpr_Eval",
-    "tests/native/test_menu.py::test_src_menu_MenuExpr_Eval",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuExpr_Eval-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuExpr_Eval-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ]
-  },
-  {
    "address": "0x00422B00",
    "automated_checks": [
     {
@@ -149567,128 +149178,6 @@
    },
    "test_nodes": [
     "tests/native/test_MenuFrame_Shutdown.py::test_MenuFrame_Shutdown"
-   ]
-  },
-  {
-   "address": "0x00504DC0",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 00504DC0: MenuItemTask_AddToList",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/menu/MenuItemTask_AddToList.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "7 nodes in 6 files (6 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 9",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 1",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_MenuItemTask_AddToList.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_modules_igire_style.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/native/test_MenuItemTask_AddToList.py",
-     "tests/test_all_active_functions.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 5,
-     "diff_identical": 1,
-     "oracle_fault": 0,
-     "oracle_ok": 1,
-     "oracle_unsupported": 0,
-     "src_different": 0,
-     "src_fault": 3,
-     "src_identical": 0
-    },
-    "detail": "src_fault_signal_10",
-    "status": "oracle_verified",
-    "verified_cases": 1
-   },
-   "manual_review": null,
-   "module": "menu",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 0,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void MenuItemTask_AddToList(ItemList ** itemListPtr, ItemNode * itemNode)",
-   "source": "src/menu/MenuItemTask_AddToList.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "MenuItemTask_AddToList",
-   "test_files": [
-    "tests/native/test_MenuItemTask_AddToList.py",
-    "tests/native/test_menu.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_modules_igire_style.py",
-    "tests/test_unicorn_parity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_MenuItemTask_AddToList.py::test_MenuItemTask_AddToList": "handwritten",
-    "tests/native/test_menu.py::test_src_menu_MenuItemTask_AddToList": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuItemTask_AddToList-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuItemTask_AddToList-2]": "generic_sweep",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_MenuItemTask_AddToList.py::test_MenuItemTask_AddToList",
-    "tests/native/test_menu.py::test_src_menu_MenuItemTask_AddToList",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuItemTask_AddToList-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuItemTask_AddToList-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
    ]
   },
   {
@@ -225868,360 +225357,6 @@
    ]
   },
   {
-   "address": "0x004E6290",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 004E6290: SoundInst_Push",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/sound/SoundInst_Push.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "6 nodes in 5 files (5 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 8",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 2",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_SoundInst_Push.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/native/test_SoundInst_Push.py",
-     "tests/test_all_active_functions.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 3,
-     "diff_identical": 2,
-     "oracle_fault": 0,
-     "oracle_ok": 2,
-     "oracle_unsupported": 1,
-     "src_different": 0,
-     "src_fault": 1,
-     "src_identical": 2
-    },
-    "detail": "touched unmodelled memory @01010101",
-    "status": "oracle_verified",
-    "verified_cases": 4
-   },
-   "manual_review": null,
-   "module": "sound",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 1,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void SoundInst_Push(SoundInst * soundInst, SoundInst ** soundInstPtr)",
-   "source": "src/sound/SoundInst_Push.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "SoundInst_Push",
-   "test_files": [
-    "tests/native/test_SoundInst_Push.py",
-    "tests/native/test_sound.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_unicorn_parity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_SoundInst_Push.py::test_SoundInst_Push": "handwritten",
-    "tests/native/test_sound.py::test_src_sound_SoundInst_Push": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundInst_Push-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundInst_Push-2]": "generic_sweep",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_SoundInst_Push.py::test_SoundInst_Push",
-    "tests/native/test_sound.py::test_src_sound_SoundInst_Push",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundInst_Push-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundInst_Push-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ]
-  },
-  {
-   "address": "0x004E63B0",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 004E63B0: SoundInst_Unlink",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/sound/SoundInst_Unlink.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "6 nodes in 5 files (5 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 8",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 2",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_SoundInst_Unlink.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/native/test_SoundInst_Unlink.py",
-     "tests/test_all_active_functions.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 3,
-     "diff_identical": 2,
-     "oracle_fault": 0,
-     "oracle_ok": 2,
-     "oracle_unsupported": 1,
-     "src_different": 0,
-     "src_fault": 1,
-     "src_identical": 2
-    },
-    "detail": "touched unmodelled memory @01010101",
-    "status": "oracle_verified",
-    "verified_cases": 4
-   },
-   "manual_review": null,
-   "module": "sound",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 1,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void SoundInst_Unlink(SoundInst * soundInst, SoundInst ** soundInstPtr)",
-   "source": "src/sound/SoundInst_Unlink.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "SoundInst_Unlink",
-   "test_files": [
-    "tests/native/test_SoundInst_Unlink.py",
-    "tests/native/test_sound.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_unicorn_parity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_SoundInst_Unlink.py::test_SoundInst_Unlink": "handwritten",
-    "tests/native/test_sound.py::test_src_sound_SoundInst_Unlink": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundInst_Unlink-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundInst_Unlink-2]": "generic_sweep",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_SoundInst_Unlink.py::test_SoundInst_Unlink",
-    "tests/native/test_sound.py::test_src_sound_SoundInst_Unlink",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundInst_Unlink-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundInst_Unlink-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ]
-  },
-  {
-   "address": "0x00496250",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 00496250: SoundList_Add",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/sound/SoundList_Add.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "6 nodes in 5 files (5 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 8",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 1",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_SoundList_Add.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/native/test_SoundList_Add.py",
-     "tests/test_all_active_functions.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 3,
-     "diff_identical": 2,
-     "oracle_fault": 0,
-     "oracle_ok": 1,
-     "oracle_unsupported": 3,
-     "src_different": 0,
-     "src_fault": 1,
-     "src_identical": 2
-    },
-    "detail": "src_fault_signal_10",
-    "status": "oracle_verified",
-    "verified_cases": 4
-   },
-   "manual_review": null,
-   "module": "sound",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 3,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void SoundList_Add(SoundList * soundList, int intValue, int intValue2, Sound * sound)",
-   "source": "src/sound/SoundList_Add.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "SoundList_Add",
-   "test_files": [
-    "tests/native/test_SoundList_Add.py",
-    "tests/native/test_sound.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_unicorn_parity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_SoundList_Add.py::test_SoundList_Add": "handwritten",
-    "tests/native/test_sound.py::test_src_sound_SoundList_Add": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundList_Add-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundList_Add-2]": "generic_sweep",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_SoundList_Add.py::test_SoundList_Add",
-    "tests/native/test_sound.py::test_src_sound_SoundList_Add",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundList_Add-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/SoundList_Add-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ]
-  },
-  {
    "address": "0x00496470",
    "automated_checks": [
     {
@@ -263741,124 +262876,6 @@
    ]
   },
   {
-   "address": "0x004966B0",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 004966B0: Voice_Unlink",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/sound/Voice_Unlink.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "6 nodes in 5 files (5 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 8",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 2",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_Voice_Unlink.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/native/test_Voice_Unlink.py",
-     "tests/test_all_active_functions.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 3,
-     "diff_identical": 2,
-     "oracle_fault": 0,
-     "oracle_ok": 2,
-     "oracle_unsupported": 1,
-     "src_different": 0,
-     "src_fault": 1,
-     "src_identical": 2
-    },
-    "detail": "touched unmodelled memory @01010105",
-    "status": "oracle_verified",
-    "verified_cases": 4
-   },
-   "manual_review": null,
-   "module": "sound",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 1,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void Voice_Unlink(Voice * voice, Voice ** voicePtr)",
-   "source": "src/sound/Voice_Unlink.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "Voice_Unlink",
-   "test_files": [
-    "tests/native/test_Voice_Unlink.py",
-    "tests/native/test_sound.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_unicorn_parity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_Voice_Unlink.py::test_Voice_Unlink": "handwritten",
-    "tests/native/test_sound.py::test_src_sound_Voice_Unlink": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/Voice_Unlink-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/Voice_Unlink-2]": "generic_sweep",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_Voice_Unlink.py::test_Voice_Unlink",
-    "tests/native/test_sound.py::test_src_sound_Voice_Unlink",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/Voice_Unlink-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/Voice_Unlink-2]",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ]
-  },
-  {
    "address": "0x004AF880",
    "automated_checks": [
     {
@@ -282569,6 +281586,1157 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "List_Remove",
+   "address": "0x004AF960",
+   "module": "list",
+   "source": "src/list/List_Remove.c",
+   "signature": "void List_Remove(Node * node)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_List_Remove.py::test_List_Remove_unlinks_middle_node"
+   ],
+   "test_files": [
+    "tests/native/test_List_Remove.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_List_Remove.py::test_List_Remove_unlinks_middle_node": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_List_Remove.py"
+    ],
+    "watch": [
+     "tests/native/test_List_Remove.py"
+    ],
+    "direct_check": [
+     "tests/native/test_List_Remove.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004AF960: List_Remove"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/list/List_Remove.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "d2cc6e9f9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_List_Remove.py::test_List_Remove_unlinks_middle_node",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a linked node between two non-zero neighbours and watches the node, next and previous buffers.",
+    "observables": [
+     "removed node fields",
+     "neighbour link repairs",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Single node with both neighbours populated."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ModelLod_SaveTexAnimState",
+   "address": "0x004D0E60",
+   "module": "render",
+   "source": "src/render/ModelLod_SaveTexAnimState.c",
+   "signature": "void ModelLod_SaveTexAnimState(ModelLod * modelLod, int * intPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ModelLod_SaveTexAnimState.py::test_ModelLod_SaveTexAnimState_writes_two_animation_frames"
+   ],
+   "test_files": [
+    "tests/native/test_ModelLod_SaveTexAnimState.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ModelLod_SaveTexAnimState.py::test_ModelLod_SaveTexAnimState_writes_two_animation_frames": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ModelLod_SaveTexAnimState.py"
+    ],
+    "watch": [
+     "tests/native/test_ModelLod_SaveTexAnimState.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ModelLod_SaveTexAnimState.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D0E60: ModelLod_SaveTexAnimState"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/render/ModelLod_SaveTexAnimState.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "d2cc6e9f9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_ModelLod_SaveTexAnimState.py::test_ModelLod_SaveTexAnimState_writes_two_animation_frames",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a model with two animation entries at the 0x14 stride and watches the serialized output dwords.",
+    "observables": [
+     "two copied animation frame dwords",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Only two animation entries are exercised."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ModelLod_LoadTexAnimState",
+   "address": "0x004D0EA0",
+   "module": "render",
+   "source": "src/render/ModelLod_LoadTexAnimState.c",
+   "signature": "void ModelLod_LoadTexAnimState(ModelLod * modelLod, const int * intPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ModelLod_LoadTexAnimState.py::test_ModelLod_LoadTexAnimState_loads_two_animation_frames"
+   ],
+   "test_files": [
+    "tests/native/test_ModelLod_LoadTexAnimState.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ModelLod_LoadTexAnimState.py::test_ModelLod_LoadTexAnimState_loads_two_animation_frames": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ModelLod_LoadTexAnimState.py"
+    ],
+    "watch": [
+     "tests/native/test_ModelLod_LoadTexAnimState.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ModelLod_LoadTexAnimState.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D0EA0: ModelLod_LoadTexAnimState"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/render/ModelLod_LoadTexAnimState.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "d2cc6e9f9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_ModelLod_LoadTexAnimState.py::test_ModelLod_LoadTexAnimState_loads_two_animation_frames",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a model with two animation entries and two input frames; watches the animation table writes at the 0x14 stride.",
+    "observables": [
+     "two loaded animation frame dwords",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Only two animation entries are exercised."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundInst_Push",
+   "address": "0x004E6290",
+   "module": "sound",
+   "source": "src/sound/SoundInst_Push.c",
+   "signature": "void SoundInst_Push(SoundInst * soundInst, SoundInst ** soundInstPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundInst_Push.py::test_SoundInst_Push_pushes_node_onto_nonempty_list"
+   ],
+   "test_files": [
+    "tests/native/test_SoundInst_Push.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundInst_Push.py::test_SoundInst_Push_pushes_node_onto_nonempty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SoundInst_Push.py"
+    ],
+    "watch": [
+     "tests/native/test_SoundInst_Push.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundInst_Push.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E6290: SoundInst_Push"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundInst_Push.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "d2cc6e9f9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SoundInst_Push.py::test_SoundInst_Push_pushes_node_onto_nonempty_list",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a non-empty sound instance list and a fresh node, watching the node links, list head, and old head.",
+    "observables": [
+     "pushed node links",
+     "list head",
+     "old head backlink",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Non-empty list push only."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundInst_Unlink",
+   "address": "0x004E63B0",
+   "module": "sound",
+   "source": "src/sound/SoundInst_Unlink.c",
+   "signature": "void SoundInst_Unlink(SoundInst * soundInst, SoundInst ** soundInstPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundInst_Unlink.py::test_SoundInst_Unlink_unlinks_middle_node"
+   ],
+   "test_files": [
+    "tests/native/test_SoundInst_Unlink.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundInst_Unlink.py::test_SoundInst_Unlink_unlinks_middle_node": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SoundInst_Unlink.py"
+    ],
+    "watch": [
+     "tests/native/test_SoundInst_Unlink.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundInst_Unlink.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E63B0: SoundInst_Unlink"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundInst_Unlink.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "d2cc6e9f9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SoundInst_Unlink.py::test_SoundInst_Unlink_unlinks_middle_node",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a three-link sound instance node and watches the repaired next/previous links and list head.",
+    "observables": [
+     "repaired neighbour links",
+     "list head",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Middle-node unlink only."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Voice_Unlink",
+   "address": "0x004966B0",
+   "module": "sound",
+   "source": "src/sound/Voice_Unlink.c",
+   "signature": "void Voice_Unlink(Voice * voice, Voice ** voicePtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Voice_Unlink.py::test_Voice_Unlink_unlinks_middle_voice"
+   ],
+   "test_files": [
+    "tests/native/test_Voice_Unlink.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Voice_Unlink.py::test_Voice_Unlink_unlinks_middle_voice": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Voice_Unlink.py"
+    ],
+    "watch": [
+     "tests/native/test_Voice_Unlink.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Voice_Unlink.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004966B0: Voice_Unlink"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/Voice_Unlink.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "d2cc6e9f9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Voice_Unlink.py::test_Voice_Unlink_unlinks_middle_voice",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a middle voice node between two neighbours and watches the repaired links and head.",
+    "observables": [
+     "repaired neighbour links",
+     "head",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Middle-node unlink only."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Anim_Exists",
+   "address": "0x004D74F0",
+   "module": "anim",
+   "source": "src/anim/Anim_Exists.c",
+   "signature": "int Anim_Exists(BoneObj * obj, int intValue, int intValue2)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Anim_Exists.py::test_Anim_Exists_finds_nonzero_animation_at_index_one"
+   ],
+   "test_files": [
+    "tests/native/test_Anim_Exists.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Anim_Exists.py::test_Anim_Exists_finds_nonzero_animation_at_index_one": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Anim_Exists.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Anim_Exists.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D74F0: Anim_Exists"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/Anim_Exists.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "d2cc6e9f9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Anim_Exists.py::test_Anim_Exists_finds_nonzero_animation_at_index_one",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds the US skeleton and animation-set tables at skeleton index 1, animation index 1, and a non-zero byId entry.",
+    "observables": [
+     "return value",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Single skeleton and animation index."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "MenuItemTask_AddToList",
+   "address": "0x00504DC0",
+   "module": "menu",
+   "source": "src/menu/MenuItemTask_AddToList.c",
+   "signature": "void MenuItemTask_AddToList(ItemList ** itemListPtr, ItemNode * itemNode)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_MenuItemTask_AddToList.py::test_MenuItemTask_AddToList_appends_item_node_to_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_MenuItemTask_AddToList.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_MenuItemTask_AddToList.py::test_MenuItemTask_AddToList_appends_item_node_to_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_MenuItemTask_AddToList.py"
+    ],
+    "watch": [
+     "tests/native/test_MenuItemTask_AddToList.py"
+    ],
+    "direct_check": [
+     "tests/native/test_MenuItemTask_AddToList.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00504DC0: MenuItemTask_AddToList"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/MenuItemTask_AddToList.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "d2cc6e9f9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_MenuItemTask_AddToList.py::test_MenuItemTask_AddToList_appends_item_node_to_empty_list",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a list pointer slot, an empty list tail pointing at its own head, and a zeroed item node.",
+    "observables": [
+     "item node links",
+     "list head and tail pointers",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Appending to an empty list only."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundList_Add",
+   "address": "0x00496250",
+   "module": "sound",
+   "source": "src/sound/SoundList_Add.c",
+   "signature": "void SoundList_Add(SoundList * soundList, int intValue, int intValue2, Sound * sound)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundList_Add.py::test_SoundList_Add_adds_sound_to_keyed_list"
+   ],
+   "test_files": [
+    "tests/native/test_SoundList_Add.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundList_Add.py::test_SoundList_Add_adds_sound_to_keyed_list": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SoundList_Add.py"
+    ],
+    "watch": [
+     "tests/native/test_SoundList_Add.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundList_Add.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00496250: SoundList_Add"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundList_Add.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "d2cc6e9f9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SoundList_Add.py::test_SoundList_Add_adds_sound_to_keyed_list",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a keyed sound list at key 1 and a zeroed sound node; watches the list links and node key fields.",
+    "observables": [
+     "list links",
+     "node key fields",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Empty keyed list at key 1 only."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "MenuExpr_Eval",
+   "address": "0x00419070",
+   "module": "menu",
+   "source": "src/menu/MenuExpr_Eval.c",
+   "signature": "uint32_t MenuExpr_Eval(int32_t entry)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_MenuExpr_Eval.py::test_MenuExpr_Eval_returns_zero_for_absent_expression"
+   ],
+   "test_files": [
+    "tests/native/test_MenuExpr_Eval.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_MenuExpr_Eval.py::test_MenuExpr_Eval_returns_zero_for_absent_expression": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_MenuExpr_Eval.py"
+    ],
+    "direct_check": [
+     "tests/native/test_MenuExpr_Eval.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00419070: MenuExpr_Eval"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/MenuExpr_Eval.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "d2cc6e9f9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_MenuExpr_Eval.py::test_MenuExpr_Eval_returns_zero_for_absent_expression",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds an entry whose expression pointer at +8 is zero, exercising the early-return branch.",
+    "observables": [
+     "return value",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Only the absent-expression branch is exercised; expression evaluation calls an inactive callee."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -284849,16 +285017,16 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 819,
-  "VERIFIED_oracle_bucket": 819,
+  "VERIFIED_total": 829,
+  "VERIFIED_oracle_bucket": 829,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE_total": 1469,
-  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1402,
+  "INSUFFICIENT_EVIDENCE_total": 1461,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1394,
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2475
+  "total_records": 2477
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -284872,9 +285040,9 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 819,
+  "VERIFIED": 829,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1402,
+  "INSUFFICIENT_EVIDENCE": 1394,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0,
   "ENTRY_POINT_BLOCKED": 1

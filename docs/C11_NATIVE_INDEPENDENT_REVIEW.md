@@ -38,11 +38,11 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 819 |
-| - oracle bucket | 819 |
+| VERIFIED (total) | 829 |
+| - oracle bucket | 829 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1469 |
-| - oracle bucket | 1402 |
+| INSUFFICIENT_EVIDENCE (total) | 1461 |
+| - oracle bucket | 1394 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -52,9 +52,9 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 819 |
+| VERIFIED | 829 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1402 |
+| INSUFFICIENT_EVIDENCE | 1394 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 | ENTRY_POINT_BLOCKED (register, never promoted) | 1 |
@@ -9904,6 +9904,126 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `List_Remove` @ `0x004AF960`
+
+- Source: `src/list/List_Remove.c`
+- Test: `tests/native/test_List_Remove.py::test_List_Remove_unlinks_middle_node`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a linked node between two non-zero neighbours and watches the node, next and previous buffers.
+- Observables compared: removed node fields, neighbour link repairs, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single node with both neighbours populated.
+- Notes: 
+
+### `ModelLod_SaveTexAnimState` @ `0x004D0E60`
+
+- Source: `src/render/ModelLod_SaveTexAnimState.c`
+- Test: `tests/native/test_ModelLod_SaveTexAnimState.py::test_ModelLod_SaveTexAnimState_writes_two_animation_frames`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a model with two animation entries at the 0x14 stride and watches the serialized output dwords.
+- Observables compared: two copied animation frame dwords, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only two animation entries are exercised.
+- Notes: 
+
+### `ModelLod_LoadTexAnimState` @ `0x004D0EA0`
+
+- Source: `src/render/ModelLod_LoadTexAnimState.c`
+- Test: `tests/native/test_ModelLod_LoadTexAnimState.py::test_ModelLod_LoadTexAnimState_loads_two_animation_frames`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a model with two animation entries and two input frames; watches the animation table writes at the 0x14 stride.
+- Observables compared: two loaded animation frame dwords, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only two animation entries are exercised.
+- Notes: 
+
+### `SoundInst_Push` @ `0x004E6290`
+
+- Source: `src/sound/SoundInst_Push.c`
+- Test: `tests/native/test_SoundInst_Push.py::test_SoundInst_Push_pushes_node_onto_nonempty_list`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-empty sound instance list and a fresh node, watching the node links, list head, and old head.
+- Observables compared: pushed node links, list head, old head backlink, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Non-empty list push only.
+- Notes: 
+
+### `SoundInst_Unlink` @ `0x004E63B0`
+
+- Source: `src/sound/SoundInst_Unlink.c`
+- Test: `tests/native/test_SoundInst_Unlink.py::test_SoundInst_Unlink_unlinks_middle_node`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a three-link sound instance node and watches the repaired next/previous links and list head.
+- Observables compared: repaired neighbour links, list head, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Middle-node unlink only.
+- Notes: 
+
+### `Voice_Unlink` @ `0x004966B0`
+
+- Source: `src/sound/Voice_Unlink.c`
+- Test: `tests/native/test_Voice_Unlink.py::test_Voice_Unlink_unlinks_middle_voice`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a middle voice node between two neighbours and watches the repaired links and head.
+- Observables compared: repaired neighbour links, head, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Middle-node unlink only.
+- Notes: 
+
+### `Anim_Exists` @ `0x004D74F0`
+
+- Source: `src/anim/Anim_Exists.c`
+- Test: `tests/native/test_Anim_Exists.py::test_Anim_Exists_finds_nonzero_animation_at_index_one`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the US skeleton and animation-set tables at skeleton index 1, animation index 1, and a non-zero byId entry.
+- Observables compared: return value, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single skeleton and animation index.
+- Notes: 
+
+### `MenuItemTask_AddToList` @ `0x00504DC0`
+
+- Source: `src/menu/MenuItemTask_AddToList.c`
+- Test: `tests/native/test_MenuItemTask_AddToList.py::test_MenuItemTask_AddToList_appends_item_node_to_empty_list`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a list pointer slot, an empty list tail pointing at its own head, and a zeroed item node.
+- Observables compared: item node links, list head and tail pointers, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Appending to an empty list only.
+- Notes: 
+
+### `SoundList_Add` @ `0x00496250`
+
+- Source: `src/sound/SoundList_Add.c`
+- Test: `tests/native/test_SoundList_Add.py::test_SoundList_Add_adds_sound_to_keyed_list`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a keyed sound list at key 1 and a zeroed sound node; watches the list links and node key fields.
+- Observables compared: list links, node key fields, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Empty keyed list at key 1 only.
+- Notes: 
+
+### `MenuExpr_Eval` @ `0x00419070`
+
+- Source: `src/menu/MenuExpr_Eval.c`
+- Test: `tests/native/test_MenuExpr_Eval.py::test_MenuExpr_Eval_returns_zero_for_absent_expression`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds an entry whose expression pointer at +8 is zero, exercising the early-return branch.
+- Observables compared: return value, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the absent-expression branch is exercised; expression evaluation calls an inactive callee.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10006,7 +10126,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2222 retail-evidenced functions; only the entries
+1. Manually inspect the 2224 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

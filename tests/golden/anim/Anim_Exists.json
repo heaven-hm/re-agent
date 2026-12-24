@@ -135,19 +135,87 @@
     "esi": "the harness did not report the stack delta and callee-saved registers for this call",
     "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
    }
+  },
+  {
+   "case_id": "test_Anim_Exists_finds_nonzero_animation_at_index_one-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10828056,
+      "bytes": "000000000000b1000000000000000000000000000000000000000000000000000000000003000000"
+     },
+     {
+      "addr": 10830588,
+      "bytes": "040000000000000000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "01000000000000000000b200"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "000000000000b300"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f4d05dc357d8de844fd308f84a71b034583f0e67a2ef412dbfb8ed230fd28ab1",
+   "inputs": {
+    "args": [
+     11534336,
+     1,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 10828056,
+      "bytes": "000000000000b1000000000000000000000000000000000000000000000000000000000003000000"
+     },
+     {
+      "addr": 10830588,
+      "bytes": "040000000000000000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "01000000000000000000b200"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "000000000000b300"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Anim_Exists:0",
+    "test_node": "tests/native/test_Anim_Exists.py::test_Anim_Exists_finds_nonzero_animation_at_index_one"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
   }
  ],
- "content_hash": "3504efb62278bec80a7fe6a9fec97c5d0f01e5e131f8558bb0d6a3395b9d160c",
+ "content_hash": "f7c7532f0ab5a0f0a59e728e3ec16b5311fd6761e079a337415f8b9286b492c6",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-24T00:26:40Z",
+  "at": "2026-12-24T22:57:47Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "",
+  "igi1_sha256": "22d64e2af786f270c8c678c23b9e7dc70af19552bb4934fa275783c39cf20418",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@10e1ba932"
+  "tree": "HEAD@d2cc6e9f9"
  },
  "schema": "igi-golden-vector/1",
  "target": {

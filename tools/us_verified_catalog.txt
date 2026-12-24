@@ -130,3 +130,13 @@
 0x004F16C0 VarString_HasExpr src/varstring/VarString_HasExpr.c
 0x004D0DA0 ModelLod_GetTexAnimFrames src/render/ModelLod_GetTexAnimFrames.c
 0x004D0DC0 ModelLod_SetTexAnimFrame src/render/ModelLod_SetTexAnimFrame.c
+0x004AF960 List_Remove src/list/List_Remove.c
+0x004D0E60 ModelLod_SaveTexAnimState src/render/ModelLod_SaveTexAnimState.c
+0x004D0EA0 ModelLod_LoadTexAnimState src/render/ModelLod_LoadTexAnimState.c
+0x004E6290 SoundInst_Push src/sound/SoundInst_Push.c
+0x004E63B0 SoundInst_Unlink src/sound/SoundInst_Unlink.c
+0x004966B0 Voice_Unlink src/sound/Voice_Unlink.c
+0x004D74F0 Anim_Exists src/anim/Anim_Exists.c
+0x00504DC0 MenuItemTask_AddToList src/menu/MenuItemTask_AddToList.c
+0x00496250 SoundList_Add src/sound/SoundList_Add.c
+0x00419070 MenuExpr_Eval src/menu/MenuExpr_Eval.c

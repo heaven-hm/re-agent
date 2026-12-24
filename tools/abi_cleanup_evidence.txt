@@ -763,3 +763,13 @@ Lexer_TextLine	0x004C0230	cdecl	c3 at 0x004C0239 -- `ret` with no immediate, cal
 VarString_HasExpr	0x004F16C0	cdecl	c3 at 0x004F16CB and 0x004F16D6 and 0x004F16DF -- `ret` with no immediate, caller pops the arguments
 ModelLod_GetTexAnimFrames	0x004D0DA0	cdecl	c3 at 0x004D0DB4 -- `ret` with no immediate, caller pops the arguments
 ModelLod_SetTexAnimFrame	0x004D0DC0	cdecl	c3 at 0x004D0DD9 -- `ret` with no immediate, caller pops the arguments
+List_Remove	0x004AF960	cdecl	c3 at 0x004AF980 -- `ret` with no immediate, caller pops the arguments
+ModelLod_SaveTexAnimState	0x004D0E60	cdecl	c3 at 0x004D0E97 -- `ret` with no immediate, caller pops the arguments
+ModelLod_LoadTexAnimState	0x004D0EA0	cdecl	c3 at 0x004D0ED8 -- `ret` with no immediate, caller pops the arguments
+SoundInst_Push	0x004E6290	cdecl	c3 at 0x004E62AD -- `ret` with no immediate, caller pops the arguments
+SoundInst_Unlink	0x004E63B0	cdecl	c3 at 0x004E63D8 -- `ret` with no immediate, caller pops the arguments
+Voice_Unlink	0x004966B0	cdecl	c3 at 0x004966D7 -- `ret` with no immediate, caller pops the arguments
+Anim_Exists	0x004D74F0	cdecl	c3 at 0x004D753E and 0x004D7541 -- `ret` with no immediate, caller pops the arguments
+MenuItemTask_AddToList	0x00504DC0	cdecl	c3 at 0x00504DE1 -- `ret` with no immediate, caller pops the arguments
+SoundList_Add	0x00496250	cdecl	c3 at 0x0049627A -- `ret` with no immediate, caller pops the arguments
+MenuExpr_Eval	0x00419070	cdecl	c3 at 0x00419086 -- `ret` with no immediate, caller pops the arguments
