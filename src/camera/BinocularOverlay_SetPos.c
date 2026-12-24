@@ -17,17 +17,16 @@
 
 void BinocularOverlay_SetPos(BinocularOverlay * binocularOverlay, const Vec3d * pos)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(binocularOverlay));
+  rt_native_method_enter(0x00472630u, "BinocularOverlay_SetPos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(binocularOverlay)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((binocularOverlay)))));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
 
-  uintPtr2 = (uint32_t *)(object + 0x60);
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *position;
-    position = position + 1;
-    uintPtr2 = uintPtr2 + 1;
-  }
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x60)) = position[0];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x64)) = position[1];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x68)) = position[2];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x6c)) = position[3];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x70)) = position[4];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x74)) = position[5];
   return;
 
 }

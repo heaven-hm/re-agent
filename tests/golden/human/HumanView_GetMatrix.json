@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanView_GetMatrix_copies_the_ten_word_matrix-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "051c334a61788fa6bdd4eb021930475e758ca3bad1e8ff162d445b7289a0b7cee5fc132a41586f869db4cbe2f910273e556c839ab1c8dff60d243b52698097aec5dcf30a21384f667d94abc2d9f0071e354c637a91a8bfd6ed041b324960778ea5bcd3ea01182f465d748ba2b9d0e7fe152c435a71889fb6cde4fb122940576e859cb3cae1f80f263d546b8299b0c7def50c233a51687f96adc4dbf20920374e657c93aac1d8ef061d344b627990a7bed5ec031a31485f768da4bbd2e900172e455c738aa1b8cfe6fd142b425970879eb5cce3fa11283f566d849bb2c9e0f70e253c536a8198afc6ddf40b223950677e95acc3daf1081f364d647b92a9c0d7ee051c334a61788fa6bdd4eb021930475e758ca3bad1e8ff162d445b7289a0b7cee5fc132a41586f869db4cbe2f910273e556c839ab1c8dff60d243b52698097aec5dcf30a21384f667d94abc2d9f0071e354c637a91a8bfd6ed041b324960778ea5bcd3ea01182f465d748ba2b9d0e7fe152c435a71889fb6cde4fb122940576e"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "4d647b92a9c0d7ee051c334a61788fa6bdd4eb021930475e758ca3bad1e8ff162d445b7289a0b7ce"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9807443e8a8a151ac0bb396fd0e7696620374cdd1c684db9a64ee59d7bf6c3a3",
+   "inputs": {
+    "args": [
+     33554848,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "051c334a61788fa6bdd4eb021930475e758ca3bad1e8ff162d445b7289a0b7cee5fc132a41586f869db4cbe2f910273e556c839ab1c8dff60d243b52698097aec5dcf30a21384f667d94abc2d9f0071e354c637a91a8bfd6ed041b324960778ea5bcd3ea01182f465d748ba2b9d0e7fe152c435a71889fb6cde4fb122940576e859cb3cae1f80f263d546b8299b0c7def50c233a51687f96adc4dbf20920374e657c93aac1d8ef061d344b627990a7bed5ec031a31485f768da4bbd2e900172e455c738aa1b8cfe6fd142b425970879eb5cce3fa11283f566d849bb2c9e0f70e253c536a8198afc6ddf40b223950677e95acc3daf1081f364d647b92a9c0d7ee051c334a61788fa6bdd4eb021930475e758ca3bad1e8ff162d445b7289a0b7cee5fc132a41586f869db4cbe2f910273e556c839ab1c8dff60d243b52698097aec5dcf30a21384f667d94abc2d9f0071e354c637a91a8bfd6ed041b324960778ea5bcd3ea01182f465d748ba2b9d0e7fe152c435a71889fb6cde4fb122940576e"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanView_GetMatrix:0",
+    "test_node": "tests/native/test_HumanView_GetMatrix.py::test_HumanView_GetMatrix_copies_the_ten_word_matrix"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "bc8ddd0c4ce46b318d4558ef853c83ac38f42747bd8919cece85e5d80bd1fb76",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T20:33:31Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b7698ed44bd16685bb07e8eac531244da40a36f776c6f4d438ebbee3e3a05828",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@215ce5a15"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4610176,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void HumanView_GetMatrix(Matrix * matrix, HumanView * humanView)",
+  "source": "src/human/HumanView_GetMatrix.c",
+  "symbol": "HumanView_GetMatrix"
+ }
+}
