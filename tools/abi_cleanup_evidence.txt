@@ -569,3 +569,7 @@ SCameraLens_Hit	0x004422B0	cdecl	c3 at 0x004422EB -- `ret` with no immediate, cd
 ExplodeObject_HitHandler	0x00481E60	cdecl	c3 at 0x00481E98 -- `ret` with no immediate, cdecl
 Water_GetInfo	0x00519220	cdecl	c3 at 0x00519285 -- `ret` with no immediate, cdecl
 HumanPlayer_FadeHitFlash	0x00411300	cdecl	c3 at 0x00411341 -- `ret` with no immediate, cdecl
+HumanPlayer_FadeFlash	0x00411350	cdecl	c3 at 0x004113B1 -- `ret` with no immediate, cdecl
+CarAI_GetPedals	0x00426260	cdecl	c3 at 0x004262DF -- `ret` with no immediate, cdecl
+BoneObj_FadeSelectCB	0x004D63B0	cdecl	c3 at 0x004D63D4 -- `ret` with no immediate, cdecl
+HumanView_WeaponAtTarget	0x004647D0	cdecl	c3 at 0x004647FC -- `ret` with no immediate, cdecl
