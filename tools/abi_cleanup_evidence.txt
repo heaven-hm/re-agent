@@ -628,6 +628,11 @@ EditCamera_Shutdown	0x005085E0	cdecl	c3 at 0x00508605 -- bare `ret`, the void(vo
 LightObj_Shutdown	0x005314F0	cdecl	c3 at 0x00531532 -- bare `ret`, the void(void) body pops nothing; LightObj_Shutdown
 WeaponConfig_Shutdown	0x00407D00	cdecl	c3 at 0x00407D53 -- bare `ret`, the void(void) body pops nothing; WeaponConfig_Shutdown
 LightmapInfo_Shutdown	0x00526860	cdecl	c3 at 0x005268D7 -- bare `ret`, the void(void) body pops nothing; LightmapInfo_Shutdown
+SoundDefGroup_Info	0x004EB620	cdecl	c3 (`ret`) at 004EB665 -- cdecl return with no immediate; the callee pops no arguments
+Joystick_Acquire	0x00509CC0	cdecl	c3 (`ret`) at 00509CE5 -- cdecl return with no immediate; the callee pops no arguments
+BoneObj_ReleaseBlendNodeData	0x004D36E0	cdecl	c3 (`ret`) at 004D370F -- cdecl return with no immediate; the callee pops no arguments
+Viewport_Shutdown	0x004E80D0	cdecl	c3 at 0x004E80F0 -- `ret` with no immediate, cdecl (void Viewport_Shutdown(void))
+HumanCamera_Close	0x00484CF0	cdecl	c3 at 0x00484D1F -- `ret` with no immediate, cdecl (void HumanCamera_Close(void))
 SymbolTable_Find	0x004C04B0	cdecl	c3 at 0x004C0522 -- bare `ret`, the three arguments are popped by the caller (char SymbolTable_Find(SymbolTable * symbolTable, Symbol ** symbolPtr, const char * text))
 TagItem_Find	0x004FE730	cdecl	c3 at 0x004FE7B2 -- bare `ret`, the two arguments are popped by the caller (TagItem * TagItem_Find(Task * task, const char * text))
 TaskNote_Find	0x004F11A0	cdecl	c3 at 0x004F11E3 -- bare `ret`, the task argument is popped by the caller (TaskNote * TaskNote_Find(Task * task2))
