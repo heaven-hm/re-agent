@@ -668,3 +668,9 @@ SymbolTable_Find	0x004C04B0	cdecl	c3 at 0x004C0522 -- bare `ret`, the three argu
 TagItem_Find	0x004FE730	cdecl	c3 at 0x004FE7B2 -- bare `ret`, the two arguments are popped by the caller (TagItem * TagItem_Find(Task * task, const char * text))
 TaskNote_Find	0x004F11A0	cdecl	c3 at 0x004F11E3 -- bare `ret`, the task argument is popped by the caller (TaskNote * TaskNote_Find(Task * task2))
 ModelLod_Find	0x004CEE30	cdecl	c3 at 0x004CEE93 -- bare `ret`, the text argument is popped by the caller (ModelLod * ModelLod_Find(const char * text))
+ControlsMenu_Shutdown	0x00423F90	cdecl	c3 at 0x00423FBC -- bare `ret`, the void(void) body pops nothing; ControlsMenu_Shutdown
+MenuWindow_Shutdown	0x00424790	cdecl	c3 at 0x00424848 -- bare `ret`, the void(void) body pops nothing; MenuWindow_Shutdown
+DiscardTerrain_Draw	0x0052BFF0	cdecl	jmp 0x004F1160 at 0x0052BFF0 -- a tail jump, so the callee returns directly to the caller (int DiscardTerrain_Draw(void))
+GlowTask_Draw	0x004E94D0	cdecl	jmp 0x00512BA0 at 0x004E94D0 -- a tail jump, so the callee returns directly to the caller (void GlowTask_Draw(void))
+LightObj_Pop	0x00531470	cdecl	jmp 0x004DAA00 at 0x00531470 -- a tail jump, so the callee returns directly to the caller (void LightObj_Pop(void))
+App_ResetErrorHandlers	0x00498950	cdecl	call 0x004AF8C0 at 0x00498950 then jmp 0x00498900 -- calls Error_ResetHandlers and tail-jumps into App_SetErrorHandlers (void App_ResetErrorHandlers(void))
