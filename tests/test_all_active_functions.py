@@ -16,6 +16,7 @@ from tests import declared_non_terminating
 from tests.emu import Emu
 from tests.entry_points import skip_reason as entry_point_skip_reason
 from tests.generic_sweep import blocked_pairs, recorded_blocked_pairs, seed_arguments
+from tests import sweep_seeds
 # Requires the retail IGI.EXE and a built igi1, so it belongs to the exe-gated suite rather
 # than the portable one CI can always run.
 pytestmark = pytest.mark.retail
@@ -507,7 +508,7 @@ def test_function_matches_retail_x86(h, fn_ref, seed):
     if registered_reason is not None:
         pytest.skip(registered_reason)
 
-    modelled = _modelled_setup(name, rng)
+    modelled = _modelled_setup(name, rng) or sweep_seeds.seed_for(name, rng)
     if modelled is not None:
         args, mem, watch = modelled
         # The record declares which seeds do not return; a seed it does not name is a
