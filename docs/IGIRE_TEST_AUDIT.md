@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch11` at `956668e01` - 956668e01 Record golden vectors and review evidence for batch 11
-**Integration base:** `origin/develop` at `92f2ab351` (merge-base `215ce5a15`)
+**Branch:** branch `swarm2700/indirect-call-batch11` at `c64845070` - c64845070 Restore native entry markers for list-loop bodies
+**Integration base:** `origin/develop` at `8a001eed7` (merge-base `92f2ab351`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -14,10 +14,10 @@
 | Active C11 natives | 2399 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 295 (295 names, 295 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2399 | tree |
+| `tests/native/test_*.py` files | 2402 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2374 of 2557 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2377 of 2560 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -43,14 +43,14 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 `docs/igire_gap_classification.json` carries the per-name classification; `docs/igire_test_audit.json` carries the same entries with their ledger status.
 
-- Targets with their own `tests/native/test_<Name>.py`: **863**; without: **239** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
-- Those 239 gap targets: NO_TEST 2, PARTIALLY_TESTED 237; with a passing retail comparison anywhere: **0**.
+- Targets with their own `tests/native/test_<Name>.py`: **864**; without: **238** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
+- Those 238 gap targets: NO_TEST 2, PARTIALLY_TESTED 236; with a passing retail comparison anywhere: **0**.
 
 - Targets with a passing retail-verified execution anywhere: **0 / 1102**; without: **1102** (named in the JSON ledger).
 
 ## Documented limits (recorded, not fixed)
 
-1. **239 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
+1. **238 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
 2. **2394 of 2399 active hooks have no passing retail comparison** in the last recorded session: 5 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
@@ -62,24 +62,15 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-14 test files exist on the integration base and are absent from this branch: **7** per-function native tests and **7** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+5 test files exist on the integration base and are absent from this branch: **3** per-function native tests and **2** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/anim/BoneObj_SetFrameRate.json` | test module | 47291a8b5 Activate three x87 float-copy natives (batch 8) |
-| `tests/golden/core/Vec3_RayPlane.json` | test module | 7b4a97ff5 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-9 |
-| `tests/golden/fx/SkyDome_Init.json` | test module | c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies |
-| `tests/golden/localdevice/LocalDevice_Register.json` | test module | c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies |
-| `tests/golden/misc/LineFilter_SetLevel.json` | test module | 47291a8b5 Activate three x87 float-copy natives (batch 8) |
-| `tests/golden/render/TransContext_SetUnk5C.json` | test module | 47291a8b5 Activate three x87 float-copy natives (batch 8) |
-| `tests/golden/script/ParamEnum_Init.json` | test module | c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies |
-| `tests/native/test_BoneObj_SetFrameRate.py` | per-function test | 47291a8b5 Activate three x87 float-copy natives (batch 8) |
-| `tests/native/test_LineFilter_SetLevel.py` | per-function test | 47291a8b5 Activate three x87 float-copy natives (batch 8) |
-| `tests/native/test_LocalDevice_Register.py` | per-function test | c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies |
-| `tests/native/test_ParamEnum_Init.py` | per-function test | c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies |
-| `tests/native/test_SkyDome_Init.py` | per-function test | c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies |
-| `tests/native/test_TransContext_SetUnk5C.py` | per-function test | 47291a8b5 Activate three x87 float-copy natives (batch 8) |
-| `tests/native/test_Vec3_RayPlane.py` | per-function test | 8f5f80de0 x87 batch 9: activate Vec3_RayPlane |
+| `tests/golden/menu/MenuText_Shutdown.json` | test module | e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10) |
+| `tests/golden/sound/SoundSys_Shutdown.json` | test module | e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10) |
+| `tests/native/test_BoneObj_DeleteBlendNode.py` | per-function test | 54e8725e3 tests: anim family batch 5 — BoneObj_DeleteBlendNode blend-node pool fixture |
+| `tests/native/test_MenuText_Shutdown.py` | per-function test | e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10) |
+| `tests/native/test_SoundSys_Shutdown.py` | per-function test | e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10) |
 
 ## Test modules in this tree
 
@@ -87,8 +78,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2399 | 2399 | 2272 |
-| **total** | **2557** | **2557** | **2374** |
+| `native` | 2402 | 2402 | 2275 |
+| **total** | **2560** | **2560** | **2377** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -401,6 +392,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_BoneObj_AllocBlendSource.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_AllocFade.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_AllocOrientation.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_DeleteBlendNode.py` | 2 | 2 | yes |
 | `tests/native/test_BoneObj_FadeFreeCB.py` | 3 | 3 | yes |
 | `tests/native/test_BoneObj_FadeSelectCB.py` | 2 | 2 | yes |
 | `tests/native/test_BoneObj_FindBlendParent.py` | 1 | 1 | yes |
@@ -1450,6 +1442,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_MenuTextConditional_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_MenuText_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_MenuText_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_MenuText_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_MenuWindow_Changed.py` | 1 | 1 | yes |
 | `tests/native/test_MenuWindow_Create.py` | 1 | 1 | yes |
 | `tests/native/test_MenuWindow_FindMenu.py` | 1 | 1 | yes |
@@ -2069,6 +2062,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SoundSysMicrophone_GetPos.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_New.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_SoundSys_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_Find.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_GetDurationEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_GetFindEvent.py` | 1 | 1 | yes |

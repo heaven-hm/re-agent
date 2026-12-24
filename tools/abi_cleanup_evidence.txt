@@ -685,6 +685,8 @@ SkyDome_Init	0x0052D360	cdecl	c3 at 0x0052D36B -- plain `ret`, caller pops
 ParamEnum_Init	0x004F1CD0	cdecl	c3 at 0x004F1CE2 -- plain `ret`, caller pops
 LocalDevice_Register	0x005098B0	cdecl	c3 at 0x005098C2 -- plain `ret`, caller pops
 Vec3_RayPlane	0x004B2C70	cdecl	c3 at 0x004B2CF8 -- `ret` with no immediate, cdecl
+MenuText_Shutdown	0x004213E0	cdecl	c3 at 0x0042142C -- bare `ret`, the void(void) body pops nothing; MenuText_Shutdown
+SoundSys_Shutdown	0x004E63E0	cdecl	c3 at 0x004E652A -- bare `ret`, the void(void) body pops nothing; SoundSys_Shutdown
 MagicObj_RunHandler	0x004D9970	cdecl	c3 (`ret`) at 004D99D7 -- cdecl return with no immediate; the callee pops no arguments
 SubLevel_Run	0x00488700	cdecl	c3 (`ret`) at 00488767 -- cdecl return with no immediate; the callee pops no arguments
 Level_Run	0x004F0580	cdecl	c3 (`ret`) at 004F05FF -- cdecl return with no immediate; the callee pops no arguments

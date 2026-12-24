@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "956668e0199100b2325f33ff591716d64cb99bce",
+  "head": "c648450703b4f3dfff0cce5c8e6674fc1c25031a",
   "branch": "swarm2700/indirect-call-batch11",
-  "describe": "956668e01 Record golden vectors and review evidence for batch 11",
-  "base": "215ce5a151073238d848bb39a4b36ac1e0241621",
-  "develop": "92f2ab3519d61695f6998b117904abe914b26a8c"
+  "describe": "c64845070 Restore native entry markers for list-loop bodies",
+  "base": "92f2ab3519d61695f6998b117904abe914b26a8c",
+  "develop": "8a001eed7174d7dfd267c53bd4c98cb6603a1cb0"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -22,11 +22,11 @@
   "manifest_unique_addresses": 295,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2399,
+  "native_test_files": 2402,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2557,
-  "test_modules_reaching_oracle": 2374
+  "test_modules_total": 2560,
+  "test_modules_reaching_oracle": 2377
  },
  "suite": null,
  "verified_manifest": {
@@ -3581,7 +3581,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 239,
+  "without_dedicated_test_file": 238,
   "classes": {
    "PARTIALLY_TESTED": 1100,
    "NO_TEST": 2
@@ -5465,10 +5465,10 @@
    {
     "name": "BoneObj_DeleteBlendNode",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_BoneObj_DeleteBlendNode.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_anim.py"
+    "retail_oracle_tests": "tests/native/test_BoneObj_DeleteBlendNode.py"
    },
    {
     "name": "BoneObj_DeleteBlendNodeBranch",
@@ -17020,88 +17020,34 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/anim/BoneObj_SetFrameRate.json",
+   "path": "tests/golden/menu/MenuText_Shutdown.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
+   "introduced_on_base": "e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10)"
   },
   {
-   "path": "tests/golden/core/Vec3_RayPlane.json",
+   "path": "tests/golden/sound/SoundSys_Shutdown.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "7b4a97ff5 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-9"
+   "introduced_on_base": "e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10)"
   },
   {
-   "path": "tests/golden/fx/SkyDome_Init.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
-  },
-  {
-   "path": "tests/golden/localdevice/LocalDevice_Register.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
-  },
-  {
-   "path": "tests/golden/misc/LineFilter_SetLevel.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
-  },
-  {
-   "path": "tests/golden/render/TransContext_SetUnk5C.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
-  },
-  {
-   "path": "tests/golden/script/ParamEnum_Init.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
-  },
-  {
-   "path": "tests/native/test_BoneObj_SetFrameRate.py",
+   "path": "tests/native/test_BoneObj_DeleteBlendNode.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
+   "introduced_on_base": "54e8725e3 tests: anim family batch 5 \u2014 BoneObj_DeleteBlendNode blend-node pool fixture"
   },
   {
-   "path": "tests/native/test_LineFilter_SetLevel.py",
+   "path": "tests/native/test_MenuText_Shutdown.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
+   "introduced_on_base": "e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10)"
   },
   {
-   "path": "tests/native/test_LocalDevice_Register.py",
+   "path": "tests/native/test_SoundSys_Shutdown.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
-  },
-  {
-   "path": "tests/native/test_ParamEnum_Init.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
-  },
-  {
-   "path": "tests/native/test_SkyDome_Init.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
-  },
-  {
-   "path": "tests/native/test_TransContext_SetUnk5C.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
-  },
-  {
-   "path": "tests/native/test_Vec3_RayPlane.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "8f5f80de0 x87 batch 9: activate Vec3_RayPlane"
+   "introduced_on_base": "e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10)"
   }
  ]
 }
