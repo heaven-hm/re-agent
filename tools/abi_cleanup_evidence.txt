@@ -300,6 +300,27 @@ BoneObj_AllocAnimInst	0x004D4F20	cdecl	c3 at 0x004D4F53 -- plain ret, no immedia
 BoneObj_AllocBlendSource	0x004D4710	cdecl	c3 at 0x004D4743 -- plain ret, no immediate: the void body pops nothing (BlendSource * BoneObj_AllocBlendSource(void))
 BoneObj_AllocFade	0x004D5F90	cdecl	c3 at 0x004D5FC3 -- plain ret, no immediate: the void body pops nothing (Fade * BoneObj_AllocFade(void))
 BoneObj_AllocOrientation	0x004D5750	cdecl	c3 at 0x004D5783 -- plain ret, no immediate: the void body pops nothing (OrientData * BoneObj_AllocOrientation(void))
+BoneDynCubeObj_Close	0x004D95E0	cdecl	c3 at 0x004D960B -- plain `ret`, caller pops (void, no arguments)
+InputPort_ResetUnused	0x004ED000	cdecl	c3 at 0x004ED00A -- plain `ret`, caller pops (void, no arguments)
+Light_Pop	0x004DAA00	cdecl	c3 at 0x004DAA1C -- plain `ret`, caller pops (void, no arguments)
+QObj_Close	0x004D9790	cdecl	c3 at 0x004D97D0 -- plain `ret`, caller pops (void, no arguments)
+Stream_Init	0x00495A60	cdecl	c3 at 0x00495A82 -- plain `ret`, caller pops (void, no arguments)
+VirModel_SaveCount	0x004CEF30	cdecl	c3 at 0x004CEF3A -- plain `ret`, caller pops (void, no arguments)
+# ABI callee-cleanup evidence -- the retail return form of every native a diff activates.
+#
+# An activation is where a wrong declaration stops being academic: the body becomes reachable, and if
+# retail pops four argument dwords while our signature says three parameters, the guest stack is wrong
+# on the first call. The bridge validates `ret imm16 == 4 x params` only for a declaration that already
+# carries the marker, and `stdcall_validation` iterates functions the bridge *rejected* at
+# `stdcall-ret-imm` -- so a function refused earlier (at `abi` or `safety`) never reached either check.
+# This file is that hole's guard: the lane that activates a native records its retail return form in the
+# same PR, and `check_callee_cleanup` refuses the activation when the declaration does not describe it.
+# A native this diff activates with no row here is reported UNSUPPORTED, never passed: not knowing the
+# retail return form is not evidence that the declaration is right.
+# Row shape: `Symbol<TAB>address<TAB>cleanup<TAB>evidence`
+#   cleanup   `cdecl` (ret with no immediate) or `stdcall:0xNN` (the `ret imm16` immediate, in hex)
+#   evidence  the retail bytes and where they are, so a reader can re-check the row
+# US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
 
 
 

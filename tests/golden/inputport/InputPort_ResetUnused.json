@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_InputPort_ResetUnused-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10874776,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ece48565286fd721c1bd3a93fd3ff22c168e79d78802991fecec4428d9150088",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10874776,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "InputPort_ResetUnused:0",
+    "test_node": "tests/native/test_InputPort_ResetUnused.py::test_InputPort_ResetUnused"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "393e841c3b1747622784d216b7851b2367f459327542eacffdbce4eada21a417",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:23:22Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "baff8d3f83e6a0f21eeec15c68f5ece90bfab350fb028946b25e0b34a9ee689a",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@6fc8efe21"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5165056,
+  "arg_is_ptr": [],
+  "module": "inputport",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void InputPort_ResetUnused(void)",
+  "source": "src/inputport/InputPort_ResetUnused.c",
+  "symbol": "InputPort_ResetUnused"
+ }
+}

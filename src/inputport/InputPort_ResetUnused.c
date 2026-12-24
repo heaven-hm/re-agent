@@ -17,6 +17,7 @@
 
 void InputPort_ResetUnused(void)
 {
+  rt_native_method_enter(0x004ED000u, "InputPort_ResetUnused", 0u);
   _globalData_00a5ef98 = 0;
   return;
 
