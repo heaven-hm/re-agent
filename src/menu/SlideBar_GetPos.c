@@ -17,15 +17,15 @@
 
 int SlideBar_GetPos(SlideBar * slideBar2)
 {
-  int32_t slideBar = (int32_t)igi_guest_addr((const void *)(slideBar2));
-  uint32_t localVar_8;
+  rt_native_method_enter(0x00420290u, "SlideBar_GetPos", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(slideBar2)));
+  uint8_t * slideBar = (uint8_t *)igi_ptr((uintptr_t)slideBar2);
+  int32_t count = *((int32_t *)igi_ptr((uintptr_t)((slideBar + 0x248))));
+  union { uint64_t bits; __typeof__(1.0) value; } scale;
 
-  if (*(int32_t *)(slideBar + 0x248) == 0) {
-    return (int)(0);
+  if (count == 0) {
+    return 0;
   }
-  localVar_8 = (uint32_t)
-            (int64_t)
-            ROUND((double)(*(int32_t *)(slideBar + 0x248) + -1) * *(double *)(slideBar + 0xa0) + 0.5);
-  return (int)(localVar_8);
+  scale.bits = *((uint64_t *)igi_ptr((uintptr_t)((slideBar + 0xa0))));
+  return (int)(uint32_t)(int64_t)ROUND((__typeof__(1.0))(count - 1) * scale.value + 0.5);
 
 }

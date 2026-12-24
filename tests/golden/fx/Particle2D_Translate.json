@@ -1,0 +1,113 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Particle2D_Translate_translates_each_particle-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534444,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11534576,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b0000030b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "000000000000f83f00000000000002400000000000000940"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "000000000000124000000000000015400000000000801840"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "000000000000e03f000000000000d03f000000000000c03f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "00aca901f74bd361a01bcbab12cdaf89c42ea57ee10ff9c9dd6d78408dfe2454",
+   "inputs": {
+    "args": [
+     11534336,
+     11550720
+    ],
+    "mem": [
+     {
+      "addr": 11534444,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11534576,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b0000030b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "000000000000f03f00000000000000400000000000000840"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "000000000000104000000000000014400000000000001840"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "000000000000e03f000000000000d03f000000000000c03f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Particle2D_Translate:0",
+    "test_node": "tests/native/test_Particle2D_Translate.py::test_Particle2D_Translate_translates_each_particle"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "abfc70c7560ce3f5dda6793cfa64b0a0b58cb57268592506394de5d927c1a26b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T15:11:37Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "e15d03aa55da768d2629940c777721ed3ba0705331aab85b9690cb79cd89ad50",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c7145ad18"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5236240,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "fx",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Particle2D_Translate(Particle2DTask * particle2DTask, const double * doublePtr)",
+  "source": "src/fx/Particle2D_Translate.c",
+  "symbol": "Particle2D_Translate"
+ }
+}
