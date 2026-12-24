@@ -17,12 +17,14 @@
 
 Bone * BoneObj_FindBlendParent(Bone * bone)
 {
+  rt_native_method_enter(0x004D47B0u, "BoneObj_FindBlendParent", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bone)));
   int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bone)))));
   int32_t intValue1;
 
   for (intValue1 = *((int32_t *)igi_ptr((uintptr_t)((valueB + 0x74)))); (intValue1 != 0 && ((*((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 4)))) & 0x20000) == 0));
       intValue1 = *((int32_t *)igi_ptr((uintptr_t)((intValue1 + 0x74))))) {
   }
-  return ((Bone *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  /* Retail returns the chain node eax ends on, null included (0x004D47CC). */
+  return ((Bone *)igi_ptr((uintptr_t)(intValue1)));
 
 }

@@ -293,6 +293,13 @@ MenuManager_RequestScreen	0x004174A0	cdecl	c3 at 0x00417513 -- plain ret, caller
 MenuManager_SetEnabled	0x004179B0	cdecl	c3 at 0x00417A17 -- plain ret, caller cleans the three arguments
 MenuManager_SetLanguage	0x00417810	cdecl	c3 at 0x00417872 -- plain ret, caller cleans the three arguments
 Script_SetWarningLevelCmd	0x004B8C60	cdecl	c3 at 0x004B8CB0 -- plain ret, caller cleans the three arguments
+Game_CountHuman	0x00416FC0	cdecl	c3 at 0x00416FD5 -- plain ret, no immediate: the caller pops nothing (int Game_CountHuman(void))
+BoneObj_FindBlendParent	0x004D47B0	cdecl	c3 at 0x004D47CC -- plain ret, no immediate: the caller pops the single argument (Bone * BoneObj_FindBlendParent(Bone * bone))
+HumanAI_FindFreeAction	0x00450DE0	cdecl	c3 at 0x00450E0A -- plain ret, no immediate: the caller pops the single argument (AIAction * HumanAI_FindFreeAction(HumanAI * humanAI))
+BoneObj_AllocAnimInst	0x004D4F20	cdecl	c3 at 0x004D4F53 -- plain ret, no immediate: the void body pops nothing (AnimInst * BoneObj_AllocAnimInst(void))
+BoneObj_AllocBlendSource	0x004D4710	cdecl	c3 at 0x004D4743 -- plain ret, no immediate: the void body pops nothing (BlendSource * BoneObj_AllocBlendSource(void))
+BoneObj_AllocFade	0x004D5F90	cdecl	c3 at 0x004D5FC3 -- plain ret, no immediate: the void body pops nothing (Fade * BoneObj_AllocFade(void))
+BoneObj_AllocOrientation	0x004D5750	cdecl	c3 at 0x004D5783 -- plain ret, no immediate: the void body pops nothing (OrientData * BoneObj_AllocOrientation(void))
 BoneDynCubeObj_Close	0x004D95E0	cdecl	c3 at 0x004D960B -- plain `ret`, caller pops (void, no arguments)
 InputPort_ResetUnused	0x004ED000	cdecl	c3 at 0x004ED00A -- plain `ret`, caller pops (void, no arguments)
 Light_Pop	0x004DAA00	cdecl	c3 at 0x004DAA1C -- plain `ret`, caller pops (void, no arguments)

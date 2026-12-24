@@ -17,6 +17,7 @@
 
 AIAction * HumanAI_FindFreeAction(HumanAI * humanAI)
 {
+  rt_native_method_enter(0x00450DE0u, "HumanAI_FindFreeAction", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
   int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
   int32_t intValue1;
 
@@ -24,7 +25,8 @@ AIAction * HumanAI_FindFreeAction(HumanAI * humanAI)
   aiState = aiState + 0x908;
   do {
     if (*((char *)igi_ptr((uintptr_t)((aiState + 0x2c)))) == '\0') {
-      return ((AIAction *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+      /* Retail returns the address of the free 0x30-byte slot it found (0x00450DEB). */
+      return ((AIAction *)igi_ptr((uintptr_t)(aiState)));
     }
     intValue1 = intValue1 + 1;
     aiState = aiState + 0x30;
