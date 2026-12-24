@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 616 |
-| - oracle bucket | 616 |
+| VERIFIED (total) | 624 |
+| - oracle bucket | 624 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 616 |
+| VERIFIED | 624 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7468,6 +7468,102 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
 - Notes: 
 
+### `AnimScaleTask_Create` @ `0x0052AE50`
+
+- Source: `src/anim/AnimScaleTask_Create.c`
+- Test: `tests/native/test_AnimScaleTask_Create.py::test_AnimScaleTask_Create_initialises_task_fields_and_resets_the_transform`
+- Oracle provenance: 0052ae50 push ebx; 0052ae51 push ebp; 0052ae52 push esi; 0052ae53 mov esi, dword ptr [esp + 0x10]; 0052ae57 or eax, 0xffffffff; 0052ae5a xor ebx, ebx; 0052ae5c mov dword ptr [esi + 0x20154], eax; 0052ae62 mov dword ptr [esi + 0x2014c], eax; 0052ae68 lea eax, [esi + 0x200f8]; 0052ae6e push edi; 0052ae6f mov ebp, 0x3f800000; 0052ae74 mov ecx, 1; 0052ae79 mov dword ptr [esi + 0x20], ebx; 0052ae7c mov dword ptr [esi + 0x28], ebx; 0052ae7f mov dword ptr [esi + 0x30], ebx; 0052ae82 push eax; 0052ae83 mov dword ptr [esi + 0x24], ebx; 0052ae86 mov dword ptr [esi + 0x2c], ebx; 0052ae89 mov dword ptr [esi + 0x34], ebx; 0052ae8c mov dword ptr [esi + 0x38], ebp; 0052ae8f mov dword ptr [esi + 0x3c], ebx; 0052ae92 mov dword ptr [esi + 0x40], ebx; 0052ae95 mov dword ptr [esi + 0x44], ebx; 0052ae98 mov dword ptr [esi + 0x48], ebp; 0052ae9b mov dword ptr [esi + 0x4c], ebx; 0052ae9e mov dword ptr [esi + 0x50], ebx; 0052aea1 mov dword ptr [esi + 0x54], ebx; 0052aea4 mov dword ptr [esi + 0x58], ebp; 0052aea7 mov dword ptr [esi + 0x5c], ebx; 0052aeaa mov dword ptr [esi + 0x20150], ecx; 0052aeb0 mov byte ptr [esi + 0xf4], 0x20; 0052aeb7 mov dword ptr [esi + 0xf8], ebx; 0052aebd mov byte ptr [esi + 0x200f4], cl; 0052aec3 mov byte ptr [esi + 0x200f5], bl; 0052aec9 mov dword ptr [esi + 0x20148], ebx; 0052aecf call 0x4f1320; 0052aed4 mov ecx, 0x22; 0052aed9 xor eax, eax; 0052aedb lea edi, [esi + 0x6c]; 0052aede add esp, 4; 0052aee1 rep stosd dword ptr es:[edi], eax; 0052aee3 lea eax, [esi + 0x60]; 0052aee6 mov dword ptr [esi + 0x64], ebx; 0052aee9 push eax; 0052aeea mov dword ptr [eax], ebx; 0052aeec call 0x4f4150; 0052aef1 push eax; 0052aef2 call 0x4af8f0; 0052aef7 add esp, 8; 0052aefa mov dword ptr [esi + 0x68], esi; 0052aefd mov dword ptr [esi + 0x20160], ebp; 0052af03 mov dword ptr [esi + 0x20164], ebx; 0052af09 pop edi; 0052af0a pop esi; 0052af0b pop ebp; 0052af0c pop ebx; 0052af0d ret
+- Fixture provenance: Seeds a 0x20200-byte AnimScaleTask with initialized list and string helpers faked; the body sets the transform defaults, string fields, clears the 34-dword table, and records the task in its own field.
+- Observables compared: t, h, e,  , c, l, e, a, r, e, d,  , t, a, s, k,  , f, i, e, l, d, s,  , a, n, d,  , d, e, f, a, u, l, t,  , f, l, o, a, t, s
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the normal construction path is swept; the task list is seeded as an empty circular list.
+- Notes: 
+
+### `BinocularOverlay_DrawHandler` @ `0x00472400`
+
+- Source: `src/camera/BinocularOverlay_DrawHandler.c`
+- Test: `tests/native/test_BinocularOverlay_DrawHandler.py::test_BinocularOverlay_DrawHandler_copies_global_overlay_state_then_draws`
+- Oracle provenance: 00472400 mov eax, dword ptr [esp + 4]; 00472404 push esi; 00472405 push edi; 00472406 mov ecx, 6; 0047240b lea edi, [eax + 0x60]; 0047240e mov esi, 0xbcab08; 00472413 rep movsd dword ptr es:[edi], dword ptr [esi]; 00472415 mov edx, dword ptr [0xbcaaf8]; 0047241b lea ecx, [eax + 0x7c]; 0047241e push eax; 0047241f mov dword ptr [ecx], edx; 00472421 mov edx, dword ptr [0xbcaafc]; 00472427 mov dword ptr [ecx + 4], edx; 0047242a mov edx, dword ptr [0xbcab00]; 00472430 mov dword ptr [ecx + 8], edx; 00472433 call 0x471480; 00472438 add esp, 4; 0047243b pop edi; 0047243c pop esi; 0047243d ret
+- Fixture provenance: Seeds the overlay object and the global camera color fields; the body copies six dwords and three colors before calling the draw callee.
+- Observables compared: t, h, e,  , s, i, x,  , c, o, p, i, e, d,  , f, i, e, l, d, s,  , a, t,  , o, b, j, e, c, t, +, 0, x, 6, 0,  , a, n, d,  , t, h, r, e, e,  , c, o, l, o, r, s,  , a, t,  , o, b, j, e, c, t, +, 0, x, 7, c
+- Side effects: none observed
+- Test result: 
+- Limitations: T; h; e;  ; d; r; a; w;  ; c; a; l; l; e; e;  ; i; s;  ; f; a; k; e; d; ;;  ; o; n; l; y;  ; t; h; e;  ; s; t; a; t; e;  ; s; e; t; u; p;  ; i; s;  ; c; o; m; p; a; r; e; d; .
+- Notes: 
+
+### `Grid_Print` @ `0x004B77F0`
+
+- Source: `src/render/Grid_Print.c`
+- Test: `tests/native/test_Grid_Print.py::test_Grid_Print_writes_glyphs_through_the_font_table_and_updates_the_row`
+- Oracle provenance: 004b77f0 push ebp; 004b77f1 mov ebp, dword ptr [esp + 0x14]; 004b77f5 push esi; 004b77f6 push edi; 004b77f7 mov edi, dword ptr [esp + 0x10]; 004b77fb mov edx, dword ptr [esp + 0x18]; 004b77ff mov esi, dword ptr [esp + 0x14]; 004b7803 movsx eax, word ptr [edi + 4]; 004b7807 imul eax, ebp; 004b780a mov ecx, dword ptr [edi + 8]; 004b780d add eax, edx; 004b780f mov edx, dword ptr [ecx + 0xc]; 004b7812 mov cl, byte ptr [esi]; 004b7814 add edx, 0x10; 004b7817 test cl, cl; 004b7819 je 0x4b7833; 004b781b lea eax, [edi + eax + 0x10]; 004b781f and ecx, 0xff; 004b7825 inc eax; 004b7826 inc esi; 004b7827 mov cl, byte ptr [ecx + edx]; 004b782a mov byte ptr [eax - 1], cl; 004b782d mov cl, byte ptr [esi]; 004b782f test cl, cl; 004b7831 jne 0x4b781f; 004b7833 push ebp; 004b7834 push edi; 004b7835 call 0x4b7730; 004b783a add esp, 8; 004b783d pop edi; 004b783e pop esi; 004b783f pop ebp; 004b7840 ret
+- Fixture provenance: Seeds a row-width grid, a renderer pointer with a glyph table, and the two-character text buffer; the body writes the glyphs and updates the row.
+- Observables compared: t, h, e,  , g, l, y, p, h,  , b, y, t, e, s,  , w, r, i, t, t, e, n,  , a, t,  , g, r, i, d, +, 0, x, 1, 0, +, w, i, d, t, h, *, y, +, x
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the glyph-copy path is swept; the grid type is set to skip full-row width recalculation.
+- Notes: 
+
+### `Hemicube_Free` @ `0x005233A0`
+
+- Source: `src/misc/Hemicube_Free.c`
+- Test: `tests/native/test_Hemicube_Free.py::test_Hemicube_Free_frees_every_hemicube_allocation_and_zeroes_fields`
+- Oracle provenance: 005233a0 push ebx; 005233a1 push ebp; 005233a2 push esi; 005233a3 push edi; 005233a4 mov edi, dword ptr [esp + 0x14]; 005233a8 mov eax, dword ptr [edi + 0x34]; 005233ab push eax; 005233ac call 0x4b0d10; 005233b1 mov ecx, dword ptr [edi + 0x30]; 005233b4 xor ebx, ebx; 005233b6 push ecx; 005233b7 mov dword ptr [edi + 0x34], ebx; 005233ba call 0x4b0d10; 005233bf mov edx, dword ptr [edi + 0x1c]; 005233c2 mov dword ptr [edi + 0x30], ebx; 005233c5 push edx; 005233c6 call 0x4b0d10; 005233cb mov eax, dword ptr [edi + 8]; 005233ce mov dword ptr [edi + 0x1c], ebx; 005233d1 push eax; 005233d2 call 0x4b0d10; 005233d7 add esp, 0x10; 005233da mov dword ptr [edi + 8], ebx; 005233dd lea esi, [edi + 0xc]; 005233e0 mov ebp, 4; 005233e5 mov ecx, dword ptr [esi + 0x14]; 005233e8 push ecx; 005233e9 call 0x4b0d10; 005233ee mov dword ptr [esi + 0x14], ebx; 005233f1 mov edx, dword ptr [esi]; 005233f3 push edx; 005233f4 call 0x4b0d10; 005233f9 mov dword ptr [esi], ebx; 005233fb add esp, 8; 005233fe add esi, 4; 00523401 dec ebp; 00523402 jne 0x5233e5; 00523404 push edi; 00523405 call 0x4b0d10; 0052340a add esp, 4; 0052340d pop edi; 0052340e pop esi; 0052340f pop ebp; 00523410 pop ebx; 00523411 ret
+- Fixture provenance: Seeds all allocation pointers in a Hemicube and frees the structure; the body clears each pointer after its free call.
+- Observables compared: t, h, e,  , c, l, e, a, r, e, d,  , a, l, l, o, c, a, t, i, o, n,  , f, i, e, l, d, s,  , w, a, t, c, h, e, d,  , a, c, r, o, s, s,  , t, h, e,  , o, b, j, e, c, t
+- Side effects: none observed
+- Test result: 
+- Limitations: T; h; e;  ; f; r; e; e;  ; c; a; l; l; e; e;  ; i; s;  ; f; a; k; e; d; ;;  ; t; h; e;  ; b; o; d; y;  ; o; w; n; s;  ; t; h; e;  ; p; o; i; n; t; e; r;  ; z; e; r; o; i; n; g; .
+- Notes: 
+
+### `InputPort_Run` @ `0x004ED560`
+
+- Source: `src/inputport/InputPort_Run.c`
+- Test: `tests/native/test_InputPort_Run.py::test_InputPort_Run_updates_keyboard_mouse_joystick_and_one_controller`
+- Oracle provenance: 004ed560 push ebx; 004ed561 push esi; 004ed562 push edi; 004ed563 call 0x490230; 004ed568 call 0x48fc20; 004ed56d call 0x509cf0; 004ed572 mov ebx, dword ptr [esp + 0x10]; 004ed576 xor edi, edi; 004ed578 mov esi, 0xbc20f0; 004ed57d mov eax, dword ptr [esi - 0x50]; 004ed580 test eax, eax; 004ed582 je 0x4ed594; 004ed584 push ebx; 004ed585 push esi; 004ed586 mov dword ptr [0xa5ef9c], edi; 004ed58c call 0x507ec0; 004ed591 add esp, 8; 004ed594 add esi, 0xb0; 004ed59a inc edi; 004ed59b cmp esi, 0xbc23b0; 004ed5a1 jl 0x4ed57d; 004ed5a3 pop edi; 004ed5a4 pop esi; 004ed5a5 pop ebx; 004ed5a6 ret
+- Fixture provenance: Seeds the first controller slot active and the others inactive in the controller table, then fakes the four input/controller updates deterministically so the selection loop and port-index write are compared.
+- Observables compared: the selected controller pointer and task argument passed to Controller_Update, the active-port global 0x00A5EF9C, the fake call log versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: Keyboard, mouse, joystick and controller updates are faked because their platform state is not the logic under test.
+- Notes: 
+
+### `ParamExpression_Parse` @ `0x004F0460`
+
+- Source: `src/script/ParamExpression_Parse.c`
+- Test: `tests/native/test_ParamExpression_Parse.py::test_ParamExpression_Parse_passes_the_string_and_length_to_the_argument_parser`
+- Oracle provenance: 004f0460 push esi; 004f0461 mov esi, dword ptr [esp + 0xc]; 004f0465 push edi; 004f0466 push 1; 004f0468 push esi; 004f0469 call 0x4f1c20; 004f046e mov eax, dword ptr [esp + 0x14]; 004f0472 or ecx, 0xffffffff; 004f0475 mov edx, dword ptr [eax]; 004f0477 xor eax, eax; 004f0479 mov edi, edx; 004f047b repne scasb al, byte ptr es:[edi]; 004f047d not ecx; 004f047f dec ecx; 004f0480 push ecx; 004f0481 mov ecx, dword ptr [esi]; 004f0483 push edx; 004f0484 mov edx, dword ptr [esi + 4]; 004f0487 push ecx; 004f0488 push edx; 004f0489 call 0x4b8a80; 004f048e mov eax, dword ptr [esi]; 004f0490 add esp, 0x18; 004f0493 inc eax; 004f0494 mov dword ptr [esi], eax; 004f0496 pop edi; 004f0497 pop esi; 004f0498 ret
+- Fixture provenance: Seeds a string pointer and a parameter cursor; the body measures the string and passes the argument string to the script parser before incrementing the cursor count.
+- Observables compared: t, h, e,  , i, n, c, r, e, m, e, n, t, e, d,  , c, u, r, s, o, r,  , c, o, u, n, t,  , a, n, d,  , w, a, t, c, h, e, d,  , f, i, e, l, d
+- Side effects: none observed
+- Test result: 
+- Limitations: T; h; e;  ; c; u; r; s; o; r; -; n; e; e; d;  ; a; n; d;  ; a; r; g; u; m; e; n; t; -; s; t; r; i; n; g;  ; c; a; l; l; e; e; s;  ; a; r; e;  ; f; a; k; e; d; .
+- Notes: 
+
+### `ParamQTaskNote_Copy` @ `0x004EF7F0`
+
+- Source: `src/script/ParamQTaskNote_Copy.c`
+- Test: `tests/native/test_ParamQTaskNote_Copy.py::test_ParamQTaskNote_Copy_copies_the_task_note_text_to_the_destination`
+- Oracle provenance: 004ef7f0 mov eax, dword ptr [esp + 4]; 004ef7f4 push esi; 004ef7f5 push edi; 004ef7f6 push eax; 004ef7f7 call 0x4f1180; 004ef7fc mov edi, eax; 004ef7fe or ecx, 0xffffffff; 004ef801 xor eax, eax; 004ef803 add esp, 4; 004ef806 repne scasb al, byte ptr es:[edi]; 004ef808 mov eax, dword ptr [esp + 0x10]; 004ef80c not ecx; 004ef80e sub edi, ecx; 004ef810 mov edx, ecx; 004ef812 mov esi, edi; 004ef814 mov edi, dword ptr [eax]; 004ef816 shr ecx, 2; 004ef819 rep movsd dword ptr es:[edi], dword ptr [esi]; 004ef81b mov ecx, edx; 004ef81d and ecx, 3; 004ef820 rep movsb byte ptr es:[edi], byte ptr [esi]; 004ef822 pop edi; 004ef823 pop esi; 004ef824 ret
+- Fixture provenance: Seeds a task and destination pointer with a note string returned by the faked task-note getter; the body copies the note bytes to the destination.
+- Observables compared: t, h, e,  , c, o, p, i, e, d,  , d, e, s, t, i, n, a, t, i, o, n,  , b, u, f, f, e, r,  , a, n, d,  , d, e, s, t, i, n, a, t, i, o, n,  , p, o, i, n, t, e, r
+- Side effects: none observed
+- Test result: 
+- Limitations: T; h; e;  ; t; a; s; k; -; n; o; t; e;  ; g; e; t; t; e; r;  ; i; s;  ; f; a; k; e; d; .
+- Notes: 
+
+### `SplineObjSegment_Delete` @ `0x004E3F80`
+
+- Source: `src/anim/SplineObjSegment_Delete.c`
+- Test: `tests/native/test_SplineObjSegment_Delete.py::test_SplineObjSegment_Delete_removes_the_segment_and_frees_two_weight_tables`
+- Oracle provenance: 004e3f80 push esi; 004e3f81 mov esi, dword ptr [esp + 8]; 004e3f85 push edi; 004e3f86 push esi; 004e3f87 mov eax, dword ptr [esi + 0xf0]; 004e3f8d push eax; 004e3f8e call 0x4c7560; 004e3f93 add esp, 8; 004e3f96 add esi, 0x5a0; 004e3f9c mov edi, 2; 004e3fa1 mov eax, dword ptr [esi]; 004e3fa3 test eax, eax; 004e3fa5 je 0x4e3fb6; 004e3fa7 push eax; 004e3fa8 call 0x4b0d10; 004e3fad add esp, 4; 004e3fb0 mov dword ptr [esi], 0; 004e3fb6 add esi, 8; 004e3fb9 dec edi; 004e3fba jne 0x4e3fa1; 004e3fbc pop edi; 004e3fbd pop esi; 004e3fbe ret
+- Fixture provenance: Seeds a segment with a DynCube handle and two weight-table pointers; the body removes the cube and frees and clears both tables.
+- Observables compared: t, h, e,  , c, l, e, a, r, e, d,  , w, e, i, g, h, t, -, t, a, b, l, e,  , p, o, i, n, t, e, r, s,  , a, n, d,  , t, h, e,  , w, a, t, c, h, e, d,  , s, e, g, m, e, n, t
+- Side effects: none observed
+- Test result: 
+- Limitations: The DynCube removal is faked; the body updating the two weight tables is compared.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -7570,7 +7666,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2019 retail-evidenced functions; only the entries
+1. Manually inspect the 2027 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
