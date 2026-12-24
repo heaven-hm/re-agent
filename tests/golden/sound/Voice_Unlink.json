@@ -1,0 +1,148 @@
+{
+ "cases": [
+  {
+   "case_id": "test_function_matches_retail_x86[sound/Voice_Unlink-1]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 13004800,
+      "bytes": "0071c60000000000"
+     },
+     {
+      "addr": 13005056,
+      "bytes": "1111111100000000"
+     },
+     {
+      "addr": 13005312,
+      "bytes": "0071c600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7e731198fb0fd99ff5951b72dcce3343523a00ead6202d3f8a2e87c6095f3890",
+   "inputs": {
+    "args": [
+     13004800,
+     13005312
+    ],
+    "mem": [
+     {
+      "addr": 13004800,
+      "bytes": "0071c60000000000"
+     },
+     {
+      "addr": 13005056,
+      "bytes": "1111111100000000"
+     },
+     {
+      "addr": 13005312,
+      "bytes": "0070c600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Voice_Unlink:0",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/Voice_Unlink-1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_function_matches_retail_x86[sound/Voice_Unlink-2]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 13004800,
+      "bytes": "0071c60000000000"
+     },
+     {
+      "addr": 13005056,
+      "bytes": "1111111100000000"
+     },
+     {
+      "addr": 13005312,
+      "bytes": "0071c600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7e731198fb0fd99ff5951b72dcce3343523a00ead6202d3f8a2e87c6095f3890",
+   "inputs": {
+    "args": [
+     13004800,
+     13005312
+    ],
+    "mem": [
+     {
+      "addr": 13004800,
+      "bytes": "0071c60000000000"
+     },
+     {
+      "addr": 13005056,
+      "bytes": "1111111100000000"
+     },
+     {
+      "addr": 13005312,
+      "bytes": "0070c600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Voice_Unlink:1",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[sound/Voice_Unlink-2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "969e8d1a9231bee43215c2bafd22fc0536027d5133095c4e5cbd58d605acb31f",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:26:37Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4810416,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "sound",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Voice_Unlink(Voice * voice, Voice ** voicePtr)",
+  "source": "src/sound/Voice_Unlink.c",
+  "symbol": "Voice_Unlink"
+ }
+}

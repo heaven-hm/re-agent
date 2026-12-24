@@ -1,0 +1,124 @@
+{
+ "cases": [
+  {
+   "case_id": "test_function_matches_retail_x86[menu/MenuWindow_Changed-1]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 13043200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 13043268,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ba24ce0bd04505372d8dbfe63815157a6d85cfdc38b4c1740743d357af2c7dbf",
+   "inputs": {
+    "args": [
+     13043200,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 13043200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MenuWindow_Changed:0",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuWindow_Changed-1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_function_matches_retail_x86[menu/MenuWindow_Changed-2]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 13043200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 13043268,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ba24ce0bd04505372d8dbfe63815157a6d85cfdc38b4c1740743d357af2c7dbf",
+   "inputs": {
+    "args": [
+     13043200,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 13043200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MenuWindow_Changed:1",
+    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/MenuWindow_Changed-2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "02b2bd6be83ac7696e6d36112ee2c06c47ee502d323d23db34a6220def93dfb7",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:26:35Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4342368,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "menu",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void MenuWindow_Changed(MenuWindow * menuWindow, const char * text)",
+  "source": "src/menu/MenuWindow_Changed.c",
+  "symbol": "MenuWindow_Changed"
+ }
+}
