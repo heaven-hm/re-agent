@@ -17,5 +17,6 @@
 
 uint8_t Weapon_GetFireEvent(void)
 {
-  return igi_subpiece8((const void *)&(globalData_005391ac), 2);
+  rt_native_method_enter(0x00413B20u, "Weapon_GetFireEvent", 0u);
+  return *(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x005391AEu)))));
 }
