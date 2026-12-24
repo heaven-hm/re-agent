@@ -1,0 +1,281 @@
+{
+ "cases": [
+  {
+   "case_id": "test_List_GetNth_head_and_middle-0",
+   "expected": {
+    "eax": 11538432,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b00000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b00000000000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f833ffa0030f60ed21f7b4888c9686dc231c040b91741d4e7359cbaca09807ac",
+   "inputs": {
+    "args": [
+     11534336,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b00000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b00000000000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "List_GetNth:0",
+    "test_node": "tests/native/test_List_GetNth.py::test_List_GetNth_head_and_middle"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_List_GetNth_head_and_middle-1",
+   "expected": {
+    "eax": 11542528,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b00000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b00000000000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8c2c5ba526fc30faa4f84797982a5176bc930015589c1674fb5bbd99696c9639",
+   "inputs": {
+    "args": [
+     11534336,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b00000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b00000000000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "List_GetNth:1",
+    "test_node": "tests/native/test_List_GetNth.py::test_List_GetNth_head_and_middle"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_List_GetNth_out_of_range-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b00000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b00000000000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5b180d418591435428779ec1132ae7938c2c0555697167825e1b0f651398911f",
+   "inputs": {
+    "args": [
+     11534336,
+     5
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b00000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b00000000000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "List_GetNth:2",
+    "test_node": "tests/native/test_List_GetNth.py::test_List_GetNth_out_of_range"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_List_GetNth_single_node_list-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b0d3e4ab84616b297172499ae693f479d153bc1e3353345e02e383ac20ab361d",
+   "inputs": {
+    "args": [
+     11534336,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "List_GetNth:3",
+    "test_node": "tests/native/test_List_GetNth.py::test_List_GetNth_single_node_list"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4936d2628cee65a2ec74f917526d4c64fd495eaa06f230ea1de91f76f09b23cc",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:24:09Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "42157aea1884decb7f20152cd211695aabf34780de13ae9a65e248982655bee7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@bf18ff1bc"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5042944,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "list",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/list/List_GetNth.c",
+  "symbol": "List_GetNth"
+ }
+}

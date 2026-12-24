@@ -17,16 +17,12 @@
 
 Node * HumanAI_AllocParam(HumanAI * humanAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
-  int32_t * ptrVal1;
-  int32_t * ptrVal2;
-
-  ptrVal1 = *((int32_t **)igi_ptr((uintptr_t)((aiState + 0x1508))));
-  ptrVal2 = (int32_t *)0x0;
-  if (*ptrVal1 != 0) {
-    List_Remove((Node *)(uintptr_t)(ptrVal1));
-    ptrVal2 = ptrVal1;
+  rt_native_method_enter(0x00451030u, "HumanAI_AllocParam", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  uint32_t candidate = *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x1508))));
+  if (*((uint32_t *)igi_ptr((uintptr_t)(candidate))) == 0) {
+    return (Node *)0;
   }
-  return (Node *)(ptrVal2);
-
+  List_Remove((Node *)igi_ptr((uintptr_t)(candidate)));
+  return ((Node *)igi_ptr((uintptr_t)(igi_guest_ptr(candidate))));
 }
