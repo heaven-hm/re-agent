@@ -1,0 +1,319 @@
+{
+ "cases": [
+  {
+   "case_id": "test_LevelFlow_LevelFailed_writes_the_script_value-0",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "00000000000000000000000000000000747c560000000000"
+     },
+     {
+      "addr": 11665505,
+      "bytes": "00"
+     },
+     {
+      "addr": 12329824,
+      "bytes": "0000b200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ea18d2b4e82edb817c6b98e560b7193aeb9311f8680b5bc97a69228bec30bc08",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11665505,
+      "bytes": "00"
+     },
+     {
+      "addr": 12329824,
+      "bytes": "0000b200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LevelFlow_LevelFailed:0",
+    "test_node": "tests/native/test_LevelFlow_LevelFailed.py::test_LevelFlow_LevelFailed_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LevelFlow_LevelFailed_writes_the_script_value-1",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "0100000000000000000000000000f03f747c560000000000"
+     },
+     {
+      "addr": 11665505,
+      "bytes": "01"
+     },
+     {
+      "addr": 12329824,
+      "bytes": "0000b200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "825a2e9c7adbe9494af39b3b6faba5c88b0cd59d985aa85452c0b7674200f8ab",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11665505,
+      "bytes": "01"
+     },
+     {
+      "addr": 12329824,
+      "bytes": "0000b200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LevelFlow_LevelFailed:1",
+    "test_node": "tests/native/test_LevelFlow_LevelFailed.py::test_LevelFlow_LevelFailed_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LevelFlow_LevelFailed_writes_the_script_value-2",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "7f000000000000000000000000c05f40747c560000000000"
+     },
+     {
+      "addr": 11665505,
+      "bytes": "7f"
+     },
+     {
+      "addr": 12329824,
+      "bytes": "0000b200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ea150be431fc17761f5c222a281d76382973a17112ce32413ddeebdb8690be6b",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11665505,
+      "bytes": "7f"
+     },
+     {
+      "addr": 12329824,
+      "bytes": "0000b200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LevelFlow_LevelFailed:2",
+    "test_node": "tests/native/test_LevelFlow_LevelFailed.py::test_LevelFlow_LevelFailed_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LevelFlow_LevelFailed_writes_the_script_value-3",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "80ffffff0000000000000000000060c0747c560000000000"
+     },
+     {
+      "addr": 11665505,
+      "bytes": "80"
+     },
+     {
+      "addr": 12329824,
+      "bytes": "0000b200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dd20eca5941914ae45688c14c46210277cd01f1b80c02b6d33e7ad2d654646bc",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11665505,
+      "bytes": "80"
+     },
+     {
+      "addr": 12329824,
+      "bytes": "0000b200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LevelFlow_LevelFailed:3",
+    "test_node": "tests/native/test_LevelFlow_LevelFailed.py::test_LevelFlow_LevelFailed_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LevelFlow_LevelFailed_writes_the_script_value-4",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "ffffffff00000000000000000000f0bf747c560000000000"
+     },
+     {
+      "addr": 11665505,
+      "bytes": "ff"
+     },
+     {
+      "addr": 12329824,
+      "bytes": "0000b200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "891d2ac9f73ace8023d446de1b8ed5fa2f80f8caede5b892a970defca4e2e997",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11665505,
+      "bytes": "ff"
+     },
+     {
+      "addr": 12329824,
+      "bytes": "0000b200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LevelFlow_LevelFailed:4",
+    "test_node": "tests/native/test_LevelFlow_LevelFailed.py::test_LevelFlow_LevelFailed_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "b234b5ea4c2c5b62639372f6aa490c0c8464ef45a0ce28e82d3cbc42d076877e",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T21:41:54Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aae3ac1a00863a3ad7326001d29a3c6eb65ef6b70b1e00635938decf1eb4df7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@2e0d64f4c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4755024,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/LevelFlow_LevelFailed.c",
+  "symbol": "LevelFlow_LevelFailed"
+ }
+}
