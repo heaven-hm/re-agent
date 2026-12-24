@@ -586,3 +586,7 @@ Qvm_CallHandler	0x004BD3F0	cdecl	c3 (`ret`) at 004BD42C -- cdecl return with no 
 Water_PostDraw	0x00518AB0	cdecl	c3 at 0x00518AE0 and 0x00518AF0 -- `ret` with no immediate, cdecl
 Water_PushLevel	0x00518B00	cdecl	c3 at 0x00518B34 -- `ret` with no immediate, cdecl
 Water_PopLevel	0x00518B40	cdecl	c3 at 0x00518B70 and 0x00518B80 -- `ret` with no immediate, cdecl
+Text_GetWidth	0x004B7DF0	cdecl	c3 at 0x004B7DFF -- `ret` with no immediate
+Text_GetHeight	0x004B7E00	cdecl	c3 at 0x004B7E0F -- `ret` with no immediate
+Text_Width	0x004B6E70	cdecl	c3 at 0x004B6E7D -- `ret` with no immediate
+Text_Height	0x004B6E80	cdecl	c3 at 0x004B6E8D -- `ret` with no immediate
