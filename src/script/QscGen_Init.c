@@ -17,6 +17,7 @@
 
 void QscGen_Init(void)
 {
+  rt_native_method_enter(0x004BC920u, "QscGen_Init", 0u);
   globalData_00a442c4 = 0;
   globalData_00a442c0 = 0;
   _globalData_00a442b8 = 0;

@@ -1,0 +1,230 @@
+{
+ "name": "x87-float-batch7",
+ "rows": [
+  {
+   "function": "AIStationaryGun_Clamp",
+   "va": "0x0046F9D0",
+   "module": "ai",
+   "case": "clamps_value_to_low_limit",
+   "code": "import struct\ngroup, limits = 0x00B00000, 0x00B01000\nmem = {group + 0x1b8: struct.pack(\"<I\", limits), group + 0x1bc: struct.pack(\"<I\", 0x40000000),\n       group + 0x1c0: struct.pack(\"<I\", 0x3F000000),\n       limits + 0x20: struct.pack(\"<I\", 0x3DCCCCCD), limits + 0x24: struct.pack(\"<I\", 0x3F800000),\n       limits + 0x28: struct.pack(\"<I\", 0x3F800000)}\nres = h.check(\"AIStationaryGun_Clamp\", args=[group], mem=mem, watch={group + 0x1bc: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Value 2 above high limit 1 and low limit 0.1; the angle is 1 and current slope 0.5.",
+    "observables": [
+     "group+0x1bc and group+0x1c0"
+    ]
+   }
+  },
+  {
+   "function": "AIStationaryGun_Clamp",
+   "va": "0x0046F9D0",
+   "module": "ai",
+   "case": "clamps_angle_to_lower_bound",
+   "code": "import struct\ngroup, limits = 0x00B00000, 0x00B01000\nmem = {group + 0x1b8: struct.pack(\"<I\", limits), group + 0x1bc: struct.pack(\"<I\", 0x3F000000),\n       group + 0x1c0: struct.pack(\"<I\", 0x3F800000),\n       limits + 0x20: struct.pack(\"<I\", 0), limits + 0x24: struct.pack(\"<I\", 0x40000000),\n       limits + 0x28: struct.pack(\"<I\", 0x3DCCCCCD)}\nres = h.check(\"AIStationaryGun_Clamp\", args=[group], mem=mem, watch={group + 0x1bc: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Value 0.5 in range, angle 0.1 and current slope 1.0, so the slope clamps to the angle.",
+    "observables": [
+     "group+0x1bc and group+0x1c0"
+    ]
+   }
+  },
+  {
+   "function": "TransContext_Project",
+   "va": "0x00497F20",
+   "module": "render",
+   "case": "projects_point_through_context",
+   "code": "import struct\nout, depth, point = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {point: struct.pack(\"<ddd\", 5.0, 6.0, 7.0),\n       0x00BCAB08: struct.pack(\"<d\", 1.0), 0x00BCAB10: struct.pack(\"<d\", 2.0),\n       0x00BCAB18: struct.pack(\"<d\", 3.0),\n       0x00BCAAE0: struct.pack(\"<II\", 0x3F800000, 0x40000000),\n       0x00BCAAE8: struct.pack(\"<II\", 0x3F000000, 0x3F800000),\n       0x00BCAAF0: struct.pack(\"<II\", 0x40000000, 0x3F000000),\n       0x00BCAAF8: struct.pack(\"<II\", 0x3F800000, 0x40000000),\n       0x00BCAB00: struct.pack(\"<I\", 0x3F000000),\n       0x00BCAB28: struct.pack(\"<II\", 0x40000000, 0x3F000000),\n       0x00BCAB30: struct.pack(\"<II\", 0x3F800000, 0x40000000)}\nres = h.check(\"TransContext_Project\", args=[out, depth, point], mem=mem, watch={out: 8, depth: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00497F20, executed in the Unicorn oracle.",
+    "fixture_provenance": "A point and seeded context basis; retail subtracts the translation, writes depth, and projects x/y.",
+    "observables": [
+     "depth and the two out coordinates"
+    ]
+   }
+  },
+  {
+   "function": "View_Project",
+   "va": "0x00470EC0",
+   "module": "misc",
+   "case": "projects_point_through_view",
+   "code": "import struct\nctx, out, depth, point = 0x00B00000, 0x00B02000, 0x00B03000, 0x00B04000\nctx_bytes = bytearray(0x60)\nctx_bytes[0:12] = struct.pack(\"<III\", 0x3F800000, 0x40000000, 0x3F000000)\nctx_bytes[0xc:0x18] = struct.pack(\"<III\", 0x40000000, 0x3F800000, 0x40400000)\nctx_bytes[0x18:0x24] = struct.pack(\"<III\", 0x3F000000, 0x40400000, 0x3F800000)\nctx_bytes[0x28:0x40] = struct.pack(\"<ddd\", 1.0, 2.0, 3.0)\nctx_bytes[0x48:0x58] = struct.pack(\"<IIII\", 0x40000000, 0x3F000000, 0x3F800000, 0x40000000)\nmem = {ctx: bytes(ctx_bytes), point: struct.pack(\"<ddd\", 5.0, 6.0, 7.0)}\nres = h.check(\"View_Project\", args=[ctx, out, depth, point], mem=mem, watch={out: 8, depth: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470EC0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A seeded view matrix and camera point; retail writes depth and the two projected coordinates.",
+    "observables": [
+     "depth and the two out coordinates"
+    ]
+   }
+  },
+  {
+   "function": "RainObj_IsCameraOutside",
+   "va": "0x004F6FE0",
+   "module": "fx",
+   "case": "camera_inside_bounds_returns_zero",
+   "code": "import struct\nrain = 0x00B00000\nmem = {rain + 0x2c38: struct.pack(\"<d\", 1.0), rain + 0x2c18: struct.pack(\"<d\", 1.0),\n       rain + 0x2c08: struct.pack(\"<d\", 10.0), rain + 0x2c10: struct.pack(\"<d\", 20.0),\n       rain + 0x2c20: struct.pack(\"<d\", 2058.0), rain + 0x2c40: struct.pack(\"<d\", 1.0),\n       rain + 0x2c28: struct.pack(\"<d\", 2068.0)}\nres = h.check(\"RainObj_IsCameraOutside\", args=[rain], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F6FE0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A camera between the seeded rain bounds; retail returns zero.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "RainObj_IsCameraOutside",
+   "va": "0x004F6FE0",
+   "module": "fx",
+   "case": "camera_beyond_bound_returns_one",
+   "code": "import struct\nrain = 0x00B00000\nmem = {rain + 0x2c38: struct.pack(\"<d\", 0.0), rain + 0x2c18: struct.pack(\"<d\", 1.0),\n       rain + 0x2c08: struct.pack(\"<d\", 10.0), rain + 0x2c10: struct.pack(\"<d\", 20.0),\n       rain + 0x2c20: struct.pack(\"<d\", 20.0), rain + 0x2c40: struct.pack(\"<d\", 0.0),\n       rain + 0x2c28: struct.pack(\"<d\", 2068.0)}\nres = h.check(\"RainObj_IsCameraOutside\", args=[rain], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F6FE0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The camera x is past the seeded lower bound; retail returns one.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "AIStationaryGun_Clamp",
+   "va": "0x0046F9D0",
+   "module": "ai",
+   "case": "clamps_pitch_to_upper_limit",
+   "code": "import struct\ngroup, limits = 0x00B00000, 0x00B01000\nmem = {group + 0x1b8: struct.pack(\"<I\", limits), group + 0x1bc: struct.pack(\"<I\", 0x41200000), group + 0x1c0: struct.pack(\"<I\", 0),\n       limits + 0x20: struct.pack(\"<I\", 0), limits + 0x24: struct.pack(\"<I\", 0x40A00000), limits + 0x28: struct.pack(\"<I\", 0x3F800000)}\nres = h.check(\"AIStationaryGun_Clamp\", args=[group], mem=mem, watch={group + 0x1bc: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Pitch 10.0 above the 5.0 upper limit with yaw 0 inside the hinge range; retail clamps pitch to 5.0 and leaves yaw.",
+    "observables": [
+     "group+0x1bc",
+     "group+0x1c0"
+    ]
+   }
+  },
+  {
+   "function": "AIStationaryGun_Clamp",
+   "va": "0x0046F9D0",
+   "module": "ai",
+   "case": "clamps_yaw_to_hinge_angle",
+   "code": "import struct\ngroup, limits = 0x00B00000, 0x00B01000\nmem = {group + 0x1b8: struct.pack(\"<I\", limits), group + 0x1bc: struct.pack(\"<I\", 0x40400000), group + 0x1c0: struct.pack(\"<I\", 0x40000000),\n       limits + 0x20: struct.pack(\"<I\", 0), limits + 0x24: struct.pack(\"<I\", 0x40A00000), limits + 0x28: struct.pack(\"<I\", 0x3F800000)}\nres = h.check(\"AIStationaryGun_Clamp\", args=[group], mem=mem, watch={group + 0x1bc: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Pitch 3.0 inside the limits and yaw 2.0 above the 1.0 hinge angle; retail clamps yaw to 1.0.",
+    "observables": [
+     "group+0x1bc",
+     "group+0x1c0"
+    ]
+   }
+  },
+  {
+   "function": "PhysicsObjType_GetSize",
+   "va": "0x004EE1B0",
+   "module": "physics",
+   "case": "returns_size_pointer_when_initialised",
+   "code": "import struct\nobj = 0x00B00000\nmem = {obj + 0xc: struct.pack(\"<III\", 0x3F800000, 0x40000000, 0x40400000)}\nres = h.check(\"PhysicsObjType_GetSize\", args=[obj], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EE1B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "All three size floats are non-zero so the calc path is skipped; retail returns the address of the size vector.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "StationaryGun_Clamp",
+   "va": "0x004748B0",
+   "module": "world",
+   "case": "clamps_pitch_and_yaw",
+   "code": "import struct\ngun = 0x00B00000\nmem = {gun + 0x1e4: struct.pack(\"<I\", 0x41F00000), gun + 0x1e0: struct.pack(\"<I\", 0xC1F00000), gun + 0x1e8: struct.pack(\"<I\", 0x41200000),\n       gun + 0x1f8: struct.pack(\"<I\", 0x3F800000), gun + 0x1fc: struct.pack(\"<I\", 0)}\nres = h.check(\"StationaryGun_Clamp\", args=[gun], mem=mem, watch={gun + 0x1f8: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004748B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Upper/lower 30 degrees and hinge 10 degrees; retail clamps pitch into the lower limit and leaves yaw at zero.",
+    "observables": [
+     "gun+0x1f8",
+     "gun+0x1fc"
+    ]
+   }
+  },
+  {
+   "function": "StationaryGun_Clamp",
+   "va": "0x004748B0",
+   "module": "world",
+   "case": "clamps_unsigned_limits",
+   "code": "import struct\ngun = 0x00B00000\nmem = {gun + 0x1e4: struct.pack(\"<I\", 0x41F00000), gun + 0x1e0: struct.pack(\"<I\", 0xC1F00000), gun + 0x1e8: struct.pack(\"<I\", 0x41200000),\n       gun + 0x1f8: struct.pack(\"<I\", 0x3DCCCCCD), gun + 0x1fc: struct.pack(\"<I\", 0x3F800000)}\nres = h.check(\"StationaryGun_Clamp\", args=[gun], mem=mem, watch={gun + 0x1f8: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004748B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Pitch below the upper converted limit and yaw above the hinge converted angle; retail clamps both to the converted limits.",
+    "observables": [
+     "gun+0x1f8",
+     "gun+0x1fc"
+    ]
+   }
+  },
+  {
+   "function": "Offscreen_ClipWindow",
+   "va": "0x00498140",
+   "module": "offscreen",
+   "case": "clips_to_integer_window_limits",
+   "code": "import struct\nprim = 0x00B00000\nmem = {0x00BCAAA0: struct.pack(\"<ii\", 100, 200), prim + 0xc: struct.pack(\"<IIII\", 0x41200000, 0x41A00000, 0x42480000, 0x42C80000)}\nres = h.check(\"Offscreen_ClipWindow\", args=[prim], mem=mem, watch={0x00BCAAC0: 16})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498140, executed in the Unicorn oracle.",
+    "fixture_provenance": "Scaled window (10,20) within limit (50,100) and integer backing size (100,200); retail writes min/scaled width and height into the four clip globals.",
+    "observables": [
+     "globals 0xBCAAC0..0xBCAACC"
+    ]
+   }
+  },
+  {
+   "function": "Body_GetPointVelocity",
+   "va": "0x004ECF80",
+   "module": "human",
+   "case": "cross_product_plus_linear_velocity",
+   "code": "import struct\nout, body, param = 0x00B00800, 0x00B00000, 0x00B00400\nmem = {body + 0x48: struct.pack(\"<III\", 0, 0x3F800000, 0), body + 0x18: struct.pack(\"<III\", 0x41200000, 0x41A00000, 0x41F00000),\n       param: struct.pack(\"<III\", 0x3F800000, 0x40000000, 0x40400000)}\nres = h.check(\"Body_GetPointVelocity\", args=[out, body, param], mem=mem, watch={out: 12})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECF80, executed in the Unicorn oracle.",
+    "fixture_provenance": "Point (1,2,3), angular velocity (0,1,0), linear velocity (10,20,30); retail writes the cross-product point velocity plus linear velocity.",
+    "observables": [
+     "out[0..2]"
+    ]
+   }
+  }
+ ]
+}

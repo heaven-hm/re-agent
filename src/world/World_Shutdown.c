@@ -17,6 +17,7 @@
 
 void World_Shutdown(void)
 {
+  rt_native_method_enter(0x004C5AA0u, "World_Shutdown", 0u);
   TaskEvent_UnmapSlot((uint8_t)(4));
   TaskEvent_UnmapSlot((uint8_t)(5));
   TaskEvent_UnmapSlot((uint8_t)(8));
