@@ -631,3 +631,5 @@ LightmapInfo_Shutdown	0x00526860	cdecl	c3 at 0x005268D7 -- bare `ret`, the void(
 SoundDefGroup_Info	0x004EB620	cdecl	c3 (`ret`) at 004EB665 -- cdecl return with no immediate; the callee pops no arguments
 Joystick_Acquire	0x00509CC0	cdecl	c3 (`ret`) at 00509CE5 -- cdecl return with no immediate; the callee pops no arguments
 BoneObj_ReleaseBlendNodeData	0x004D36E0	cdecl	c3 (`ret`) at 004D370F -- cdecl return with no immediate; the callee pops no arguments
+D3DQVertex_SetTextureStates	0x0050DE00	cdecl	c3 (`ret`) at 0050E0C7 -- cdecl return with no immediate; the callee pops no arguments
+Direct3DRender_DeinitModels	0x0049C800	cdecl	c3 (`ret`) at 0049C839 and 0049C845 -- cdecl return with no immediate; the callee pops no arguments

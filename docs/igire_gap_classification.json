@@ -4,7 +4,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 248,
+  "without_dedicated_test_file": 247,
   "classes": {
    "PARTIALLY_TESTED": 1100,
    "NO_TEST": 2
@@ -380,7 +380,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "retail_oracle_tests": "tests/native/test_Anim_GetId.py"
   },
   {
    "name": "Anim_GetInst",

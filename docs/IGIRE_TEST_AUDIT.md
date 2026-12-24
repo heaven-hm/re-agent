@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch8` at `6edffb25d` - 6edffb25d Record golden vectors and review evidence for batch 8
-**Integration base:** `origin/develop` at `4307b95de` (merge-base `552228d4e`)
+**Branch:** branch `swarm2700/indirect-call-batch9` at `213294799` - 213294799 Activate D3DQVertex_SetTextureStates and Direct3DRender_DeinitModels
+**Integration base:** `origin/develop` at `6d0f14323` (merge-base `0d5b546ac`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2334 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 2347 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 274 (274 names, 274 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2332 | tree |
+| `tests/native/test_*.py` files | 2335 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2306 of 2490 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2309 of 2493 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -43,16 +43,16 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 `docs/igire_gap_classification.json` carries the per-name classification; `docs/igire_test_audit.json` carries the same entries with their ledger status.
 
-- Targets with their own `tests/native/test_<Name>.py`: **854**; without: **248** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
-- Those 248 gap targets: NO_TEST 2, PARTIALLY_TESTED 246; with a passing retail comparison anywhere: **0**.
+- Targets with their own `tests/native/test_<Name>.py`: **855**; without: **247** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
+- Those 247 gap targets: NO_TEST 2, PARTIALLY_TESTED 245; with a passing retail comparison anywhere: **0**.
 
 - Targets with a passing retail-verified execution anywhere: **0 / 1102**; without: **1102** (named in the JSON ledger).
 
 ## Documented limits (recorded, not fixed)
 
-1. **248 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
+1. **247 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2331 of 2334 active hooks have no passing retail comparison** in the last recorded session: 3 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2345 of 2347 active hooks have no passing retail comparison** in the last recorded session: 2 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,32 +62,14 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-22 test files exist on the integration base and are absent from this branch: **11** per-function native tests and **11** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+4 test files exist on the integration base and are absent from this branch: **2** per-function native tests and **2** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/editcamera/EditCamera_Shutdown.json` | test module | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/golden/fx/BulletHole_Close.json` | test module | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/golden/fx/LightmapInfo_Shutdown.json` | test module | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/golden/human/Body_GetPointVelocity.json` | test module | 7890abf39 x87 batch 6: re-record on latest develop |
-| `tests/golden/misc/LightObj_Shutdown.json` | test module | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/golden/render/Dirlight_Close.json` | test module | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/golden/render/Sprite3D_Shutdown.json` | test module | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/golden/render/TransContext_ProjectView.json` | test module | 7890abf39 x87 batch 6: re-record on latest develop |
-| `tests/golden/vehicle/Car_ApplyWheelDrop.json` | test module | 7890abf39 x87 batch 6: re-record on latest develop |
-| `tests/golden/weapon/WeaponConfig_Shutdown.json` | test module | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/golden/world/TerrainLightMap_SetDrawInfo.json` | test module | 7890abf39 x87 batch 6: re-record on latest develop |
-| `tests/native/test_Body_GetPointVelocity.py` | per-function test | 82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder |
-| `tests/native/test_BulletHole_Close.py` | per-function test | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/native/test_Car_ApplyWheelDrop.py` | per-function test | 82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder |
-| `tests/native/test_Dirlight_Close.py` | per-function test | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/native/test_EditCamera_Shutdown.py` | per-function test | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/native/test_LightObj_Shutdown.py` | per-function test | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/native/test_LightmapInfo_Shutdown.py` | per-function test | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/native/test_Sprite3D_Shutdown.py` | per-function test | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
-| `tests/native/test_TerrainLightMap_SetDrawInfo.py` | per-function test | 82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder |
-| `tests/native/test_TransContext_ProjectView.py` | per-function test | 82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder |
-| `tests/native/test_WeaponConfig_Shutdown.py` | per-function test | fb30487b7 Activate seven extra-out shutdown natives (batch 7) |
+| `tests/golden/camera/Viewport_Shutdown.json` | test module | 85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family) |
+| `tests/golden/human/HumanCamera_Close.json` | test module | 85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family) |
+| `tests/native/test_HumanCamera_Close.py` | per-function test | 85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family) |
+| `tests/native/test_Viewport_Shutdown.py` | per-function test | 85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family) |
 
 ## Test modules in this tree
 
@@ -95,8 +77,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2332 | 2332 | 2204 |
-| **total** | **2490** | **2490** | **2306** |
+| `native` | 2335 | 2335 | 2207 |
+| **total** | **2493** | **2493** | **2309** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -306,6 +288,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AnimTrigger_GetSizeEvent.py` | 1 | 1 | yes |
 | `tests/native/test_AnimTrigger_Shutdown.py` | 1 | 2 | yes |
 | `tests/native/test_Anim_Exists.py` | 1 | 1 | yes |
+| `tests/native/test_Anim_GetId.py` | 1 | 1 | yes |
 | `tests/native/test_Anim_GetInst.py` | 1 | 1 | yes |
 | `tests/native/test_Anim_GetLengthTicks.py` | 1 | 1 | yes |
 | `tests/native/test_Anim_GetPosKey.py` | 1 | 1 | yes |
@@ -617,6 +600,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_CutScene_SetFilterParent.py` | 1 | 1 | yes |
 | `tests/native/test_CutScene_SetTicksPerSecond.py` | 1 | 1 | yes |
 | `tests/native/test_D3DQVertex_SetBlendStates.py` | 1 | 1 | yes |
+| `tests/native/test_D3DQVertex_SetTextureStates.py` | 3 | 3 | yes |
 | `tests/native/test_D3DTex_DeAllocPalette.py` | 1 | 1 | yes |
 | `tests/native/test_D3DTex_EnumFormats.py` | 1 | 1 | yes |
 | `tests/native/test_D3DTex_GetActiveTMU.py` | 1 | 1 | yes |
@@ -669,6 +653,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_DialogWindow_Run.py` | 1 | 1 | yes |
 | `tests/native/test_DialogWindow_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3DRender_CopyUV.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3DRender_DeinitModels.py` | 2 | 2 | yes |
 | `tests/native/test_Direct3DRender_InitModels.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3DRender_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3DRender_UnloadModel.py` | 1 | 1 | yes |

@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "6edffb25d12a8f09f624a52dfa0aabe6cee553cf",
-  "branch": "swarm2700/indirect-call-batch8",
-  "describe": "6edffb25d Record golden vectors and review evidence for batch 8",
-  "base": "552228d4e61f8a74885460d7c1536cb057ed2450",
-  "develop": "4307b95deadebc7d6644aa6e0c4e23508d514a8f"
+  "head": "2132947994846eb847a889d2e3e709c7e0e5d5b8",
+  "branch": "swarm2700/indirect-call-batch9",
+  "describe": "213294799 Activate D3DQVertex_SetTextureStates and Direct3DRender_DeinitModels",
+  "base": "0d5b546ac69c40b7de15f0f21cb9f4ddb93f1d5d",
+  "develop": "6d0f143238f163332fc865a4b61f018192fe76fc"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2334,
+  "active_natives": 2347,
   "manifest_entries": 274,
   "manifest_unique_names": 274,
   "manifest_unique_addresses": 274,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2332,
+  "native_test_files": 2335,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2490,
-  "test_modules_reaching_oracle": 2306
+  "test_modules_total": 2493,
+  "test_modules_reaching_oracle": 2309
  },
  "suite": null,
  "verified_manifest": {
@@ -3009,7 +3009,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_TransContext_ProjectView.py",
     "retail_oracle_test": "tests/native/test_TransContext_ProjectView.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3020,7 +3020,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Car_ApplyWheelDrop.py",
     "retail_oracle_test": "tests/native/test_Car_ApplyWheelDrop.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3031,7 +3031,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Body_GetPointVelocity.py",
     "retail_oracle_test": "tests/native/test_Body_GetPointVelocity.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -3042,7 +3042,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_TerrainLightMap_SetDrawInfo.py",
     "retail_oracle_test": "tests/native/test_TerrainLightMap_SetDrawInfo.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    }
   ],
@@ -3329,7 +3329,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 248,
+  "without_dedicated_test_file": 247,
   "classes": {
    "PARTIALLY_TESTED": 1100,
    "NO_TEST": 2
@@ -4861,10 +4861,10 @@
    {
     "name": "Anim_GetId",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Anim_GetId.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_anim.py"
+    "retail_oracle_tests": "tests/native/test_Anim_GetId.py"
    },
    {
     "name": "Anim_GetInst",
@@ -13261,9 +13261,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2334,
-  "with_passing_retail_comparison": 3,
-  "without_passing_retail_comparison": 2331,
+  "active_natives": 2347,
+  "with_passing_retail_comparison": 2,
+  "without_passing_retail_comparison": 2345,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13505,6 +13505,7 @@
    "Binocular_Close",
    "BitStream_WriteBit",
    "Body_AllocForces",
+   "Body_GetPointVelocity",
    "BoneDynCubeObj_Close",
    "BoneDynCubeObj_Deinit",
    "BoneDynCubeObj_GetInfo",
@@ -13537,6 +13538,7 @@
    "BoneObj_NewAnimSource",
    "BoneObj_ParentOrientationCB",
    "BoneObj_PruneBone",
+   "BoneObj_ReleaseBlendNodeData",
    "BoneObj_SetBlendSource",
    "BoneObj_SetRoot",
    "BoneObj_Shutdown",
@@ -13544,6 +13546,7 @@
    "BreakScript",
    "Building_Close",
    "Building_GetParamsHandler",
+   "BulletHole_Close",
    "BulletHole_Delete",
    "BulletHole_Forward",
    "BulletHole_GetEvent",
@@ -13577,6 +13580,7 @@
    "CarDoor_Close",
    "CarDoor_GetType",
    "CarDoor_SetOpen",
+   "Car_ApplyWheelDrop",
    "Car_Close",
    "Car_CollFilter",
    "Car_Create",
@@ -13819,6 +13823,7 @@
    "DirlightKeyframe_Create",
    "DirlightKeyframe_Delete",
    "DirlightKeyframe_GetParams",
+   "Dirlight_Close",
    "Dirlight_GetParams",
    "Dirlight_GetType",
    "Dirlight_IsLightSource",
@@ -13891,6 +13896,7 @@
    "EditCamera_GetFilterEnum",
    "EditCamera_GetParams",
    "EditCamera_GetType",
+   "EditCamera_Shutdown",
    "EditHazeLayer_Delete",
    "EditHazeLayer_GetParams",
    "EditHazeLayer_Shutdown",
@@ -14393,6 +14399,7 @@
    "InputPort_Run",
    "InputPort_Shutdown",
    "IntroScreen_Delete",
+   "Joystick_Acquire",
    "Joystick_InitInput",
    "Keyboard_SetBlocked",
    "Keyboard_SetPresent",
@@ -14460,6 +14467,7 @@
    "Lexer_Line",
    "Lexer_LineText",
    "Lexer_TextLine",
+   "LightObj_Shutdown",
    "LightSource_Add",
    "Light_Close",
    "Light_Open",
@@ -14467,6 +14475,7 @@
    "Light_ResetFrame",
    "LightmapInfo_GetParams",
    "LightmapInfo_ScanFile",
+   "LightmapInfo_Shutdown",
    "LightmapTex_Free",
    "Lightmap_FreeBuffers",
    "Lightmap_GetDir",
@@ -15167,6 +15176,7 @@
    "SoundDefGroup_Create",
    "SoundDefGroup_GetName",
    "SoundDefGroup_GetType",
+   "SoundDefGroup_Info",
    "SoundDefGroup_SetPos",
    "SoundDefGroup_Shutdown",
    "SoundDefGroup_Stop",
@@ -15266,6 +15276,7 @@
    "SplinePath_GetParamTable",
    "SplinePath_RemoveNode",
    "SpotLightObj_GetInfo",
+   "Sprite3D_Shutdown",
    "SpriteParticleSystem_Shutdown",
    "Sprite_Advance",
    "Sprite_Delete",
@@ -15400,6 +15411,7 @@
    "TerrainLightMap_GetParams",
    "TerrainLightMap_GetType",
    "TerrainLightMap_Hide",
+   "TerrainLightMap_SetDrawInfo",
    "TerrainLightMap_Show",
    "TerrainLightMap_Shutdown",
    "TerrainMesh_SetAmbient",
@@ -15469,6 +15481,7 @@
    "TransContext_GetNearClipMethod",
    "TransContext_GetSelectCount",
    "TransContext_Invalidate",
+   "TransContext_ProjectView",
    "TransContext_Queue",
    "TransContext_SetAutoNear",
    "TransparencyList_Compare",
@@ -15551,6 +15564,7 @@
    "WeaponConfig_Create",
    "WeaponConfig_GetEvent",
    "WeaponConfig_GetParams",
+   "WeaponConfig_Shutdown",
    "WeaponSlots_Get",
    "WeaponSlots_Init",
    "WeaponType_Close",
@@ -16705,136 +16719,28 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/editcamera/EditCamera_Shutdown.json",
+   "path": "tests/golden/camera/Viewport_Shutdown.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family)"
   },
   {
-   "path": "tests/golden/fx/BulletHole_Close.json",
+   "path": "tests/golden/human/HumanCamera_Close.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family)"
   },
   {
-   "path": "tests/golden/fx/LightmapInfo_Shutdown.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/golden/human/Body_GetPointVelocity.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
-  },
-  {
-   "path": "tests/golden/misc/LightObj_Shutdown.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/golden/render/Dirlight_Close.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/golden/render/Sprite3D_Shutdown.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/golden/render/TransContext_ProjectView.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
-  },
-  {
-   "path": "tests/golden/vehicle/Car_ApplyWheelDrop.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
-  },
-  {
-   "path": "tests/golden/weapon/WeaponConfig_Shutdown.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/golden/world/TerrainLightMap_SetDrawInfo.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "7890abf39 x87 batch 6: re-record on latest develop"
-  },
-  {
-   "path": "tests/native/test_Body_GetPointVelocity.py",
+   "path": "tests/native/test_HumanCamera_Close.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
+   "introduced_on_base": "85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family)"
   },
   {
-   "path": "tests/native/test_BulletHole_Close.py",
+   "path": "tests/native/test_Viewport_Shutdown.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/native/test_Car_ApplyWheelDrop.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
-  },
-  {
-   "path": "tests/native/test_Dirlight_Close.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/native/test_EditCamera_Shutdown.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/native/test_LightObj_Shutdown.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/native/test_LightmapInfo_Shutdown.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/native/test_Sprite3D_Shutdown.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
-  },
-  {
-   "path": "tests/native/test_TerrainLightMap_SetDrawInfo.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
-  },
-  {
-   "path": "tests/native/test_TransContext_ProjectView.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "82d23bf17 x87 batch 6: four more native bodies verified through the batch recorder"
-  },
-  {
-   "path": "tests/native/test_WeaponConfig_Shutdown.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "fb30487b7 Activate seven extra-out shutdown natives (batch 7)"
+   "introduced_on_base": "85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family)"
   }
  ]
 }
