@@ -8829,6 +8829,23 @@
    "test_node": "tests/native/test_Lightmaps_Free.py::test_Lightmaps_Free_frees_an_empty_lightmaps_object",
    "test_result": ""
   },
+  "Line2_Intersect": {
+   "accepted": true,
+   "fixture_provenance": "Two crossing segments with a seeded intersection.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out x,y"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005251D0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Line2_Intersect.py::test_Line2_Intersect_intersects_two_segments",
+   "test_result": ""
+  },
   "LineFilter_DrawPrim": {
    "accepted": true,
    "fixture_provenance": "Seeds the handler-table index global 0x00936010 with 4, writes the active entry-point native 0x0048F530 into table 0x00A94E84+4*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.",
@@ -9864,6 +9881,40 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Mesh3D_GetBoneWorldVertex.py::test_Mesh3D_GetBoneWorldVertex_clears_six_dwords",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+  },
+  "Mesh3D_GetVertex": {
+   "accepted": true,
+   "fixture_provenance": "A seeded mesh vertex chain and scale vector at index 1.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out x,y,z"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D0970, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Mesh3D_GetVertex.py::test_Mesh3D_GetVertex_scales_indexed_vertex",
+   "test_result": ""
+  },
+  "Mesh3D_GetWorldVertex": {
+   "accepted": true,
+   "fixture_provenance": "A seeded identity transform and scaled vertex at index 0.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out world x,y,z"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D0A50, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Mesh3D_GetWorldVertex.py::test_Mesh3D_GetWorldVertex_transforms_indexed_world_vertex",
+   "test_result": ""
   },
   "Mesh3D_SetLodScale": {
    "accepted": true,
