@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "measured_head": "4c50cfcc7",
   "measured_branch": "docs/coverage-regen",
   "started_at": "2026-12-23T10:25:41Z",
@@ -47,4 +48,54 @@
     "measured_at": "2026-12-24",
     "source": "build/gen/src_dispatch.c on swarm2700/indirect-call-batch2 after merging origin/develop 6db990ec1 (g_src_compiled_total, g_src_active_total); 1896 -> 1897 after 6db990ec1"
   }
+=======
+ "measured_head": "4c50cfcc7",
+ "measured_branch": "docs/coverage-regen",
+ "started_at": "2026-12-23T10:25:41Z",
+ "finished_at": "2026-12-23T11:25:41Z",
+ "duration_seconds": 3598.47,
+ "load_at_start": "2.94 2.66 3.20",
+ "build": "from scratch (rm -rf build build/gen), cmake configure + ninja, IGI_EXE=US retail IGI.EXE",
+ "report": "build/reports/native_runtime_coverage.json",
+ "golden_recorder": true,
+ "dispatch": {
+  "compiled": 5724,
+  "active": 1710,
+  "source": "build/gen/src_dispatch.c at 4c50cfcc7 (g_src_compiled_total, g_src_active_total)"
+ },
+ "runtime_totals": {
+  "active_functions_executed": 186,
+  "active_functions_registered": 1710,
+  "differential_mismatch": 0,
+  "guest_fallback_invoked": 712,
+  "hook_entered": 1339,
+  "native_failed": 0,
+  "returned_ok": 627,
+  "trampoline_calls": 44,
+  "trampolines_executed": 14,
+  "trampolines_generated": 220
+ },
+ "suite": {
+  "passed": 8077,
+  "failed": 6,
+  "skipped": 1436,
+  "subtests_passed": 17,
+  "exit": 1
+ },
+ "failures": [
+  "tests/test_coverage_consistency.py::test_published_verified_matches_the_ledger -- the page published VERIFIED 61 against the ledger's 64; this regeneration is that fix",
+  "tests/test_igi_verify_gate.py (4 checks) -- the base tree's own gate self-tests fail at origin/develop 1d4d960a5 with no diff involved, reproduced on a clean develop worktree: 4 failed, 58 passed",
+  "tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic -- native mode cannot execute AppMain_WinMain at 0048F530 (caller FDFDFD00), one function earlier than the AppContext_SetCountry refusal that test asserts"
+ ],
+ "note": "The active-native sweep raised `NameError: name 'entry_point_skip_reason' is not defined` from `8cac40996` until the entry-point lookup was restored, so no earlier run on this branch compared an active native at all. These figures are the first census whose sweep reached the harness. The review ledger's figure is read when this page is generated, so it can be newer than the inventory counts, which stay those of the measured run.",
+ "measured_tree": "1797bfd79601250ebedd6767757ad85111a40fb2",
+ "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
+ "dispatch_current": {
+  "compiled": 5724,
+  "active": 1914,
+  "measured_head": "e31465741",
+  "measured_at": "2026-12-24",
+  "source": "build/gen/src_dispatch.c from a configure of this branch after merging develop 6db990ec1 (the 52 natives of batch 3 included)"
+ }
+>>>>>>> origin/develop
 }
