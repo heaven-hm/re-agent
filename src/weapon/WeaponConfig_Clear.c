@@ -17,17 +17,14 @@
 
 void WeaponConfig_Clear(WeaponConfig * weaponConfig)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(weaponConfig));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x00407BB0u, "WeaponConfig_Clear", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(weaponConfig)));
+  int32_t base = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((weaponConfig)))));
+  int32_t entry_index;
 
-  uintPtr2 = (uint32_t *)(count + 0x20);
-  for (intValue1 = 0x1ba; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 1;
+  for (entry_index = 0; entry_index < 0x1ba; entry_index = entry_index + 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)((uint32_t)base + 0x20u + (uint32_t)entry_index * 4u))) = 0;
   }
-  *(uint8_t *)(count + 0x6fc) = 1;
-  *(uint32_t *)(count + 0x20) = 0xffffffff;
+  *((uint8_t *)igi_ptr((uintptr_t)((uint32_t)base + 0x6fcu))) = 1;
+  *((uint32_t *)igi_ptr((uintptr_t)((uint32_t)base + 0x20u))) = 0xffffffffu;
   return;
-
 }

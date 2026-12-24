@@ -1,0 +1,79 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Texture_SetColorParams_copies_seven_words-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9714464,
+      "bytes": "4433221188776655ccbbaa9900ffeedd04030201080706050c0b0a09a5a5a5a5"
+     },
+     {
+      "addr": 11624448,
+      "bytes": "4433221188776655ccbbaa9900ffeedd04030201080706050c0b0a09"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "80da40bc674d98150e0234a40c755d7959b639882bc1f02a746796f0403b4665",
+   "inputs": {
+    "args": [
+     11624448
+    ],
+    "mem": [
+     {
+      "addr": 9714464,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 11624448,
+      "bytes": "4433221188776655ccbbaa9900ffeedd04030201080706050c0b0a09"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Texture_SetColorParams:0",
+    "test_node": "tests/native/test_Texture_SetColorParams.py::test_Texture_SetColorParams_copies_seven_words"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4503bb97ffaa4472a149adc67c8935b14e30fea632aeeba2df41109b667fd17d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T20:26:44Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "2c6f72a15aa46820be40c55e92d56bcaa16f9c9f5614e504fd5a3297486d9561",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@92f2ab351"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4925216,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "render",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Texture_SetColorParams(const float * floatPtr)",
+  "source": "src/render/Texture_SetColorParams.c",
+  "symbol": "Texture_SetColorParams"
+ }
+}
