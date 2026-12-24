@@ -85,7 +85,10 @@
 0x00497F20 TransContext_Project src/render/TransContext_Project.c  # x87: fld m64, fsub m64, fld m32, fmul m32, faddp, fstp m32, fdivr m64
 0x00470EC0 View_Project src/misc/View_Project.c  # x87: fld m64, fsub m64, fld m32, fmul m32, faddp, fstp m32, fcom m32
 0x004F6FE0 RainObj_IsCameraOutside src/fx/RainObj_IsCameraOutside.c  # x87: fld m64, fadd m64, fcomp m64, fmul m64, fsub m64, fstp m64
-# --- x87 batch 8 (2026-12-25) ---
+0x004B2900 Vec2_Normalize src/core/Vec2_Normalize.c  # x87: fdivr m64, fmul, fstp m32
+0x004B29A0 Vec2d_Normalize src/core/Vec2d_Normalize.c  # x87: fdivr m64, fmull, fstpl
+0x004B3100 Vec3d_Normalize src/core/Vec3d_Normalize.c  # x87: fdivr m64, fmull, fstpl
+# --- x87 batch 9 (2026-12-25) ---
 0x00497E60 TransContext_SetUnk5C src/render/TransContext_SetUnk5C.c  # x87: fld m32, fstp m32
 0x004A4FF0 LineFilter_SetLevel src/misc/LineFilter_SetLevel.c  # x87: fld m32, fstp m32
 0x004D2D30 BoneObj_SetFrameRate src/anim/BoneObj_SetFrameRate.c  # x87: fld m32, fdiv m32, fstp m32

@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 744 |
-| - oracle bucket | 744 |
+| VERIFIED (total) | 747 |
+| - oracle bucket | 747 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 744 |
+| VERIFIED | 747 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8968,6 +8968,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The handler pointers are compared as guest state, not by calling them.
 - Notes: 
 
+### `Vec2_Normalize` @ `0x004B2900`
+
+- Source: `src/core/Vec2_Normalize.c`
+- Test: `tests/native/test_Vec2_Normalize.py::test_Vec2_Normalize_normalizes_3_4_vector`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2900, executed in the Unicorn oracle.
+- Fixture provenance: A 3-4 float vector scaled by the reciprocal of its x87-computed length.
+- Observables compared: vector x and y
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Vec2d_Normalize` @ `0x004B29A0`
+
+- Source: `src/core/Vec2d_Normalize.c`
+- Test: `tests/native/test_Vec2d_Normalize.py::test_Vec2d_Normalize_normalizes_2_4_3_2_double_vector`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B29A0, executed in the Unicorn oracle.
+- Fixture provenance: A 2.4-3.2 double vector (length 4) scaled by the reciprocal of its x87-computed length.
+- Observables compared: vector x and y
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Vec3d_Normalize` @ `0x004B3100`
+
+- Source: `src/core/Vec3d_Normalize.c`
+- Test: `tests/native/test_Vec3d_Normalize.py::test_Vec3d_Normalize_normalizes_2_3_6_vector`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3100, executed in the Unicorn oracle.
+- Fixture provenance: A 2-3-6 double vector scaled by the reciprocal of its x87-computed length.
+- Observables compared: vector x, y and z
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `TransContext_SetUnk5C` @ `0x00497E60`
 
 - Source: `src/render/TransContext_SetUnk5C.c`
@@ -9106,7 +9142,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2147 retail-evidenced functions; only the entries
+1. Manually inspect the 2150 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
