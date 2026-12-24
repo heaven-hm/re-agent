@@ -45,6 +45,6 @@
   "active": 2302,
   "measured_head": "fae04de8d",
   "measured_at": "2026-12-24",
-  "source": "build/gen/src_dispatch.c from a configure of proj27/store-width-setters after merging origin/develop c03db5653 (g_src_compiled_total, g_src_active_total)"
+  "source": "build/gen/src_dispatch.c from a configure of proj27/store-width-setters after merging origin/develop 7d6f186d4 (g_src_compiled_total, g_src_active_total)"
  }
 }
