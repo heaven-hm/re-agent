@@ -69,7 +69,6 @@ Config_Write	no tests/native/test_Config_Write.py and no evidence record; nothin
 
 # core: 15
 AppContext_Open	no tests/native/test_AppContext_Open.py and no evidence record; nothing compares this body against retail
-File_CompareTime	no tests/native/test_File_CompareTime.py and no evidence record; nothing compares this body against retail
 File_Exists	no tests/native/test_File_Exists.py and no evidence record; nothing compares this body against retail
 Flow_DeleteHandler	no tests/native/test_Flow_DeleteHandler.py and no evidence record; nothing compares this body against retail
 Flow_New	no tests/native/test_Flow_New.py and no evidence record; nothing compares this body against retail
