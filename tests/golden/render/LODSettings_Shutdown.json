@@ -1,0 +1,877 @@
+{
+ "cases": [
+  {
+   "case_id": "test_LODSettings_Shutdown-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561308,
+      "bytes": "0200"
+     },
+     {
+      "addr": 5561310,
+      "bytes": "0100"
+     },
+     {
+      "addr": 5561312,
+      "bytes": "0000"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10874824,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 10874828,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "cf713657bef19cf8b388a1cbfd4603f609a4a29aba76df4769d5e4103eb576a1",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561308,
+      "bytes": "0200"
+     },
+     {
+      "addr": 5561310,
+      "bytes": "0100"
+     },
+     {
+      "addr": 5561312,
+      "bytes": "0000"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 10874824,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 10874828,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000060000002"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "f460a90010000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LODSettings_Shutdown:0",
+    "test_node": "tests/native/test_LODSettings_Shutdown.py::test_LODSettings_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LODSettings_Shutdown-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561308,
+      "bytes": "0300"
+     },
+     {
+      "addr": 5561310,
+      "bytes": "0200"
+     },
+     {
+      "addr": 5561312,
+      "bytes": "0100"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10874824,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 10874828,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493232,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "14959396ba855eccade50e4e8f8bb7f8a477876ea7dd95f63b5284b42803aab7",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561308,
+      "bytes": "0300"
+     },
+     {
+      "addr": 5561310,
+      "bytes": "0200"
+     },
+     {
+      "addr": 5561312,
+      "bytes": "0100"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 10874824,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 10874828,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000060000002"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493232,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "f460a90010000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LODSettings_Shutdown:1",
+    "test_node": "tests/native/test_LODSettings_Shutdown.py::test_LODSettings_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LODSettings_Shutdown-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561308,
+      "bytes": "0400"
+     },
+     {
+      "addr": 5561310,
+      "bytes": "0300"
+     },
+     {
+      "addr": 5561312,
+      "bytes": "0200"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10874824,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 10874828,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493232,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493280,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "fc509e3c760253b29e7e315d9bf787a1b374438f390d17107a2c26ef416de852",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561308,
+      "bytes": "0400"
+     },
+     {
+      "addr": 5561310,
+      "bytes": "0300"
+     },
+     {
+      "addr": 5561312,
+      "bytes": "0200"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 10874824,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 10874828,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000060000002"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493232,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 11493280,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "f460a90010000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LODSettings_Shutdown:2",
+    "test_node": "tests/native/test_LODSettings_Shutdown.py::test_LODSettings_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LODSettings_Shutdown-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561308,
+      "bytes": "0180"
+     },
+     {
+      "addr": 5561310,
+      "bytes": "0080"
+     },
+     {
+      "addr": 5561312,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10874824,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 10874828,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 13065952,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 13066000,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "91c607d7c73303298ae506e4549106cffde11d99f0d0c40af16630194c653ef6",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561308,
+      "bytes": "0180"
+     },
+     {
+      "addr": 5561310,
+      "bytes": "0080"
+     },
+     {
+      "addr": 5561312,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 10874824,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 10874828,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000060000002"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 13065952,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 13066000,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "f460a90010000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LODSettings_Shutdown:3",
+    "test_node": "tests/native/test_LODSettings_Shutdown.py::test_LODSettings_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LODSettings_Shutdown-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561308,
+      "bytes": "0000"
+     },
+     {
+      "addr": 5561310,
+      "bytes": "ffff"
+     },
+     {
+      "addr": 5561312,
+      "bytes": "feff"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10874824,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 10874828,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 14638720,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 14638768,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "50f32225bc7a86462332c242569826ffad7f7f32d94e2c27fa403cb05c2af2e1",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561308,
+      "bytes": "0000"
+     },
+     {
+      "addr": 5561310,
+      "bytes": "ffff"
+     },
+     {
+      "addr": 5561312,
+      "bytes": "feff"
+     },
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 10874824,
+      "bytes": "7c000002"
+     },
+     {
+      "addr": 10874828,
+      "bytes": "2c000002"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000060000002"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 14638720,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 14638768,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "f460a90010000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000024000000020000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LODSettings_Shutdown:4",
+    "test_node": "tests/native/test_LODSettings_Shutdown.py::test_LODSettings_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f3fdc44843500205745b4393a1eec44b05d331e6e101f1e31bae0847ad564841",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T03:24:15Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "640ed40e16f6e1f81c415902161f292208ed74ea272a4477aae64539b8012a80",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@de00b7b5e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5168224,
+  "arg_is_ptr": [],
+  "module": "render",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void LODSettings_Shutdown(void)",
+  "source": "src/render/LODSettings_Shutdown.c",
+  "symbol": "LODSettings_Shutdown"
+ }
+}

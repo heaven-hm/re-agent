@@ -17,10 +17,10 @@
 
 void Particle2D_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x004FDEC0u, "Particle2D_Close", 0u);
 
   TaskEvent_Free(globalData_0054e56a);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e568) & 0xFFFFULL)))));
+  TaskType_Free(globalData_0054e568);
   globalData_0054e568 = 0x181;
   return;
 

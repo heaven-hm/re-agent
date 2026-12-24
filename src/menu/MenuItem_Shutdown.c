@@ -17,12 +17,12 @@
 
 void MenuItem_Shutdown(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x005058E0u, "MenuItem_Shutdown", 0u);
 
   TaskEvent_Free(globalData_0054e71e);
   TaskEvent_Free(globalData_0054e71d);
   TaskEvent_Free(globalData_0054e71c);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e720) & 0xFFFFULL)))));
+  TaskType_Free(globalData_0054e720);
   globalData_0054e720 = 0x181;
   return;
 
