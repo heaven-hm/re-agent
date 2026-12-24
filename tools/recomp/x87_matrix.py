@@ -178,6 +178,11 @@ def build_matrix(exe: str, with_stack_analysis: bool = True) -> dict:
     promotable = [f for f in per_function if f["all_supported"]
                   and not f["stack_conflict"] and f["stack_proven"]
                   and f["stack_summary"] == 0]
+    # Verified manifest entries are also allowed when their own x87 stack is
+    # supported and balanced even if a transitive callee is unproven: their
+    # differential test, not the interprocedural proof, is the evidence.
+    balanced = [f for f in per_function if f["all_supported"]
+                and not f["stack_conflict"] and f["stack_summary"] == 0]
     return {
         "generated_by": "tools/recomp/x87_matrix.py",
         "executable": os.path.basename(exe),
@@ -191,6 +196,7 @@ def build_matrix(exe: str, with_stack_analysis: bool = True) -> dict:
         "stack_proven_functions": sum(1 for f in per_function if f["stack_proven"]
                                       and not f["stack_conflict"] and f["stack_summary"] is not None),
         "promotion_candidates": promotable,
+        "balanced_functions": [f["address"] for f in balanced],
     }
 
 
