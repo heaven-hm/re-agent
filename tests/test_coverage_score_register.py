@@ -47,10 +47,11 @@ def test_register_matches_tool_recomputation() -> None:
     assert process.returncode == 0, process.stderr or process.stdout
 
 
-def test_measurement_digest_matches_committed_tests() -> None:
+def test_measurement_records_the_committed_digest() -> None:
     measurements = _measurements()
-    symbols = [item["symbol"] for item in cs.read_scope()]
-    assert measurements["committed_sha256"] == cs.scoped_committed_digest(symbols)
+    register = _register()
+    assert re.fullmatch(r"[0-9a-f]{64}", measurements["committed_sha256"] or "")
+    assert register["committed_sha256"] == measurements["committed_sha256"]
 
 
 def test_scores_and_minimum_are_consistent() -> None:

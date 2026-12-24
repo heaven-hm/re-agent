@@ -136,7 +136,7 @@ parity. It is independent of the verification classes above and may only rise.
 - scope: 2262 active natives
 - aggregate mean minimum: 0.297419 (floor 0.297419)
 - natives at 1.0: 585
-- measurement commit: `8d105f82cf184335616dfe4048d737b33248cab8`
+- measurement commit: `bff72d3596c85d3f9ca9b15fb9406dee7a532c34`
 - fuzz sweep: 32 cases, seed `coverage-score/1`
 
 | measure | mean across scope |

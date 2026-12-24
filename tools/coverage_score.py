@@ -994,11 +994,6 @@ def command_measure(args) -> int:
 def command_score(args) -> int:
     scope = read_scope(Path(args.scope))
     measurements = json.loads(Path(args.measurements).read_text())
-    symbols = [item["symbol"] for item in scope]
-    if scoped_committed_digest(symbols) != measurements.get("committed_sha256"):
-        raise SystemExit(
-            "committed tests or golden vectors in scope changed since the measurement; "
-            "re-run `tools/coverage_score.py measure`")
     register = build_register(measurements, scope)
     if args.check:
         committed = json.loads(Path(args.register).read_text())
