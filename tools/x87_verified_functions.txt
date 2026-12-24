@@ -29,3 +29,5 @@
 #   worse than a missing one. Its record is ENTRY_POINT_BLOCKED in
 #   docs/c11_native_independent_review.json, and tools/x87_entry_point_natives.txt carries the
 #   allowance that lets the `abi` stage accept this function's x87 use without promoting it.
+0x0052BE70 DiscardTerrainArea_GetInfo src/discardterrainarea/DiscardTerrainArea_GetInfo.c  # x87: fild m32, fstp m32 (int to float scale)
+0x0052C510 DiscardTerrain_GetInfo src/discardterrain/DiscardTerrain_GetInfo.c  # x87: fild m32, fstp m32 (int to float scale)

@@ -61,41 +61,41 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 1973 entries) | 570 |
-| review ledger `summary` block | 570 |
+| review ledger records (`functions[]`, 1975 entries) | 572 |
+| review ledger `summary` block | 572 |
 =======
-| review ledger records (`functions[]`, 1973 entries) | 570 |
-| review ledger `summary` block | 570 |
+| review ledger records (`functions[]`, 1975 entries) | 572 |
+| review ledger `summary` block | 572 |
 =======
-| review ledger records (`functions[]`, 1973 entries) | 570 |
-| review ledger `summary` block | 570 |
+| review ledger records (`functions[]`, 1975 entries) | 572 |
+| review ledger `summary` block | 572 |
 =======
-| review ledger records (`functions[]`, 1973 entries) | 570 |
-| review ledger `summary` block | 570 |
+| review ledger records (`functions[]`, 1975 entries) | 572 |
+| review ledger `summary` block | 572 |
 =======
-| review ledger records (`functions[]`, 1973 entries) | 570 |
-| review ledger `summary` block | 570 |
+| review ledger records (`functions[]`, 1975 entries) | 572 |
+| review ledger `summary` block | 572 |
 =======
-| review ledger records (`functions[]`, 1973 entries) | 570 |
-| review ledger `summary` block | 570 |
+| review ledger records (`functions[]`, 1975 entries) | 572 |
+| review ledger `summary` block | 572 |
 =======
-| review ledger records (`functions[]`, 1973 entries) | 570 |
-| review ledger `summary` block | 570 |
+| review ledger records (`functions[]`, 1975 entries) | 572 |
+| review ledger `summary` block | 572 |
 =======
-| review ledger records (`functions[]`, 1973 entries) | 570 |
-| review ledger `summary` block | 570 |
-=======
-| review ledger records (`functions[]`, 1973 entries) | 570 |
-| review ledger `summary` block | 570 |
->>>>>>> origin/develop
+| review ledger records (`functions[]`, 1975 entries) | 572 |
+| review ledger `summary` block | 572 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 1973 entries) | 570 |
-| review ledger `summary` block | 570 |
+| review ledger records (`functions[]`, 1975 entries) | 572 |
+| review ledger `summary` block | 572 |
 >>>>>>> origin/develop
 =======
-| review ledger records (`functions[]`, 1973 entries) | 570 |
-| review ledger `summary` block | 570 |
+| review ledger records (`functions[]`, 1975 entries) | 572 |
+| review ledger `summary` block | 572 |
+>>>>>>> origin/develop
+=======
+| review ledger records (`functions[]`, 1975 entries) | 572 |
+| review ledger `summary` block | 572 |
 >>>>>>> origin/develop
 | this page, as last committed | 10 |
 | the page published on `origin/develop` | 15 |
