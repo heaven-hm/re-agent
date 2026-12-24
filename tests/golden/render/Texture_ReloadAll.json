@@ -1,0 +1,115 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Texture_ReloadAll_calls_handler_with_zero-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5533592,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11095696,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b2081e8d32734f4f8d0d7b93a2f01d98c7eb4813a328a16517433c2336811f30",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5533592,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11095696,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Texture_ReloadAll:0",
+    "test_node": "tests/native/test_Texture_ReloadAll.py::test_Texture_ReloadAll_calls_handler_with_zero"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Texture_ReloadAll_skips_without_handler-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5533592,
+      "bytes": "03000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6a5ecc260309829b5013365c0b6de44ea13dbd9f5c944910325c41730dac5306",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5533592,
+      "bytes": "03000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Texture_ReloadAll:1",
+    "test_node": "tests/native/test_Texture_ReloadAll.py::test_Texture_ReloadAll_skips_without_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "be2e4cc7ac65ebc9ad6169a0eea76abd6b57e17bab639b88feb49e9752e626ee",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T06:23:53Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "7d3bb5f45c3ea0b7d76f90c38115901cfa7a838c17aba8098fab0ed2e2b9f06d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "498b3ae8f22566bfd5576a4967b651756201b5be"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4925120,
+  "arg_is_ptr": [],
+  "module": "render",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Texture_ReloadAll(void)",
+  "source": "src/render/Texture_ReloadAll.c",
+  "symbol": "Texture_ReloadAll"
+ }
+}

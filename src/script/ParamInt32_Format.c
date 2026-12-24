@@ -17,20 +17,14 @@
 
 void ParamInt32_Format(int * intPtr, ParamText * paramText)
 {
-  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(paramText));
-  char * charPtr1;
-  char charValue2;
-  char * charPtr3;
+  rt_native_method_enter(0x004F00E0u, "ParamInt32_Format", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramText)));
+  uint32_t * value = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
+  int32_t param_text_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramText)))));
+  uint32_t name_address = *((uint32_t *)igi_ptr((uintptr_t)(param_text_address + 4)));
+  char * symbol_name = (char *)igi_ptr((uintptr_t)(name_address));
 
-  charPtr3 = *((char **)igi_ptr((uintptr_t)((task + 4))));
-  charValue2 = *charPtr3;
-  while (charValue2 != '\0') {
-    charPtr1 = charPtr3 + 1;
-    charPtr3 = charPtr3 + 1;
-    charValue2 = *charPtr1;
+  while (*symbol_name != '\0') {
+    symbol_name = symbol_name + 1;
   }
-  Game_DataSymbolLoad(charPtr3,&globalData_0053fde4,*vector);
-  return;
-
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))), &globalData_0053fde4, *value);
 }
