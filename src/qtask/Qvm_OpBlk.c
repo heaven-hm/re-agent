@@ -15,15 +15,12 @@
  */
 #include "qtask.h"
 #include "../us_guest_types.h"
-#include <string.h>
 
 void Qvm_OpBlk(Qvm * qvm)
 {
+  rt_native_method_enter(0x004BE980u, "Qvm_OpBlk", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)));
   GuestQvm *machine = (GuestQvm *)igi_ptr((uintptr_t)(qvm));
-  unsigned char *code = (unsigned char *)igi_ptr(machine->code);
-  int32_t skip;
-  memcpy(&skip, code + machine->pc + 1, sizeof(skip));
+  int32_t skip = *((int32_t *)igi_ptr((uintptr_t)(machine->code + machine->pc + 1)));
   machine->pc += 5 + skip;
   return;
-
 }

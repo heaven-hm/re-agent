@@ -17,23 +17,21 @@
 
 int Grid_Width(Grid * grid)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(grid));
-  int16_t shortValue1;
-  int32_t intValue2;
-  int16_t * shortPtr3;
-
-  shortValue1 = 0;
-  intValue2 = (int32_t)*((int16_t *)igi_ptr((uintptr_t)((group + 6))));
-  if (0 < intValue2) {
-    shortPtr3 = *((int16_t **)igi_ptr((uintptr_t)((group + 0xc))));
-    do {
-      if (shortValue1 < *shortPtr3) {
-        shortValue1 = *shortPtr3;
+  rt_native_method_enter(0x004B7BF0u, "Grid_Width", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(grid)));
+  int32_t grid_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid)))));
+  int32_t frame_count = (int32_t)*((int16_t *)igi_ptr((uintptr_t)((grid_address + 6))));
+  int32_t widest = 0;
+  if (frame_count > 0) {
+    uint32_t widths_address = *((uint32_t *)igi_ptr((uintptr_t)((grid_address + 0xc))));
+    int32_t remaining = frame_count;
+    while (remaining != 0) {
+      int32_t frame_width = (int32_t)*((int16_t *)igi_ptr((uintptr_t)(widths_address)));
+      if (frame_width > widest) {
+        widest = frame_width;
       }
-      shortPtr3 = shortPtr3 + 1;
-      intValue2 = intValue2 + -1;
-    } while (intValue2 != 0);
+      widths_address += 2;
+      remaining -= 1;
+    }
   }
-  return (int)(0);
-
+  return widest;
 }
