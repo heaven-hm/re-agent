@@ -16,6 +16,7 @@
 #include "sublevel.h"
 void SubLevel_Run(SubLevel * sub_level)
 {
+  rt_native_method_enter(0x00488700u, "SubLevel_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sub_level)));
   uint32_t object = (uint32_t)igi_guest_addr((const void *)sub_level);
   uint32_t current = *(uint32_t *)igi_ptr((uintptr_t)(object + 8u));
   if (current != 0 && *(uint32_t *)igi_ptr((uintptr_t)current) != 0) {

@@ -16,6 +16,7 @@
 #include "misc.h"
 void Dynamic_Run(Task * task2)
 {
+  rt_native_method_enter(0x004F0660u, "Dynamic_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
   if (globalData_00a758bd != 0) return;
   uint32_t object = (uint32_t)igi_guest_addr((const void *)task2);
   uint32_t current = *(uint32_t *)igi_ptr((uintptr_t)(object + 8u));

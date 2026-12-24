@@ -16,6 +16,7 @@
 #include "object.h"
 void MagicObj_RunHandler(MagicObj * magicObj)
 {
+  rt_native_method_enter(0x004D9970u, "MagicObj_RunHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(magicObj)));
   uint32_t object = (uint32_t)igi_guest_addr((const void *)magicObj);
   uint32_t current = *(uint32_t *)igi_ptr((uintptr_t)(object + 8u));
   if (current != 0 && *(uint32_t *)igi_ptr((uintptr_t)current) != 0) {
