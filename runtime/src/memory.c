@@ -85,6 +85,8 @@ uint32_t mem_heap_limit(void) { return g_guest_mem_size; }
 
 static uint32_t scratch_top = GUEST_SCRATCH_BASE;
 
+uint32_t scratch_top_address(void) { return scratch_top; }
+
 uint32_t scratch_alloc(uint32_t size, uint32_t align)
 {
     uint32_t a = (scratch_top + align - 1u) & ~(align - 1u);
