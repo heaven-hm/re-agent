@@ -1,0 +1,183 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SoldierPistol_State19Update_first_branch-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "20040002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "50040002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "17b01e5c1b07e07acedde8020617b0751a062a8f2f309d4485543f84c47c1416",
+   "inputs": {
+    "args": [
+     33555488,
+     33555536
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoldierPistol_State19Update:0",
+    "test_node": "tests/native/test_SoldierPistol_State19Update.py::test_SoldierPistol_State19Update_first_branch"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SoldierPistol_State19Update_second_branch-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "20040002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "50040002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "17b01e5c1b07e07acedde8020617b0751a062a8f2f309d4485543f84c47c1416",
+   "inputs": {
+    "args": [
+     33555488,
+     33555536
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoldierPistol_State19Update:1",
+    "test_node": "tests/native/test_SoldierPistol_State19Update.py::test_SoldierPistol_State19Update_second_branch"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SoldierPistol_State19Update_deeper_branch-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "20040002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "50040002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "17b01e5c1b07e07acedde8020617b0751a062a8f2f309d4485543f84c47c1416",
+   "inputs": {
+    "args": [
+     33555488,
+     33555536
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoldierPistol_State19Update:2",
+    "test_node": "tests/native/test_SoldierPistol_State19Update.py::test_SoldierPistol_State19Update_deeper_branch"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "76ca8d42a732a7c4dd626d94d559467f8e1d0bf3c28d5765c57264adadad5b2a",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:08:40Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "151b532c8cac9613fcc50462548c9827c383e43653ae1d03563afcf5fdd935b3",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "2888174cb8289d3fdf22cf74b5e0bff98bfcf2a3"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4557808,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void SoldierPistol_State19Update(SoldierSM * soldierStateMachine, Soldier * soldier)",
+  "source": "src/human/SoldierPistol_State19Update.c",
+  "symbol": "SoldierPistol_State19Update"
+ }
+}
