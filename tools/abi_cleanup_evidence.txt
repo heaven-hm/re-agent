@@ -705,3 +705,4 @@ SubLevel_Run	0x00488700	cdecl	c3 (`ret`) at 00488767 -- cdecl return with no imm
 Level_Run	0x004F0580	cdecl	c3 (`ret`) at 004F05FF -- cdecl return with no immediate; the callee pops no arguments
 Dynamic_Run	0x004F0660	cdecl	c3 (`ret`) at 004F06D0 -- cdecl return with no immediate; the callee pops no arguments
 Controller_Update	0x00507EC0	cdecl	c3 (`ret`) at 00507F0D -- cdecl return with no immediate; the callee pops no arguments
+SoundDefGroup_Run	0x004EB3D0	cdecl	c3 (`ret`) at 004EB455 -- cdecl return with no immediate; the callee pops no arguments

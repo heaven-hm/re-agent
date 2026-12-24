@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch11` at `e40a81f95` - e40a81f95 Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch11
-**Integration base:** `origin/develop` at `65a7863f6` (merge-base `408c8bbda`)
+**Branch:** branch `swarm2700/indirect-call-batch12` at `148cfc4fc` - 148cfc4fc Activate SoundDefGroup_Run
+**Integration base:** `origin/develop` at `ccb9df248` (merge-base `909eb0316`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2408 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 2419 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 298 (298 names, 298 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2413 | tree |
+| `tests/native/test_*.py` files | 2414 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2388 of 2571 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2389 of 2572 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **238 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2403 of 2408 active hooks have no passing retail comparison** in the last recorded session: 5 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2418 of 2419 active hooks have no passing retail comparison** in the last recorded session: 1 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,14 +62,22 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-4 test files exist on the integration base and are absent from this branch: **2** per-function native tests and **2** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+12 test files exist on the integration base and are absent from this branch: **6** per-function native tests and **6** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/menu/Text_GetRect.json` | test module | 6aa7e9c63 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-10-p2 |
-| `tests/golden/world/Door_FindNearest.json` | test module | 6aa7e9c63 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-10-p2 |
-| `tests/native/test_Door_FindNearest.py` | per-function test | fd85edc7d x87 batch 10: activate Door_FindNearest and Text_GetRect |
-| `tests/native/test_Text_GetRect.py` | per-function test | fd85edc7d x87 batch 10: activate Door_FindNearest and Text_GetRect |
+| `tests/golden/ai/AIDetection_Init.json` | test module | 4177c23c8 Activate AIDetection_Init through guest-indexed table writes |
+| `tests/golden/core/Matrix_SetScale.json` | test module | 3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat) |
+| `tests/golden/misc/Line2_Intersect.json` | test module | 20d3d2c09 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-11 |
+| `tests/golden/qtask/Qvm_PushFloat.json` | test module | 3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat) |
+| `tests/golden/render/Mesh3D_GetVertex.json` | test module | 20d3d2c09 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-11 |
+| `tests/golden/render/Mesh3D_GetWorldVertex.json` | test module | 20d3d2c09 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-11 |
+| `tests/native/test_AIDetection_Init.py` | per-function test | 4177c23c8 Activate AIDetection_Init through guest-indexed table writes |
+| `tests/native/test_Line2_Intersect.py` | per-function test | e87134061 x87 batch 11: activate three geometry natives |
+| `tests/native/test_Matrix_SetScale.py` | per-function test | 3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat) |
+| `tests/native/test_Mesh3D_GetVertex.py` | per-function test | e87134061 x87 batch 11: activate three geometry natives |
+| `tests/native/test_Mesh3D_GetWorldVertex.py` | per-function test | e87134061 x87 batch 11: activate three geometry natives |
+| `tests/native/test_Qvm_PushFloat.py` | per-function test | 3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat) |
 
 ## Test modules in this tree
 
@@ -77,8 +85,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2413 | 2413 | 2286 |
-| **total** | **2571** | **2571** | **2388** |
+| `native` | 2414 | 2414 | 2287 |
+| **total** | **2572** | **2572** | **2389** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -2025,6 +2033,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SoundDefGroup_GetName.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_Info.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGroup_Run.py` | 2 | 2 | yes |
 | `tests/native/test_SoundDefGroup_SetPos.py` | 1 | 3 | yes |
 | `tests/native/test_SoundDefGroup_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_Stop.py` | 1 | 1 | yes |

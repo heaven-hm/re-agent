@@ -16749,6 +16749,27 @@
    "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
+  },
+  "SoundDefGroup_Run": {
+   "test_node": "tests/native/test_SoundDefGroup_Run.py::test_SoundDefGroup_Run_calls_the_list_handler",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004EB3D0: 4eb3d0: 57                           \tpush\tedi; 4eb3d1: 8b 7c 24 08                  \tmov\tedi, dword ptr [esp + 0x8]; 4eb3d5: 8b 4f 08                     \tmov\tecx, dword ptr [edi + 0x8]; 4eb3d8: 83 39 00                     \tcmp\tdword ptr [ecx], 0x0; 4eb3db: 74 5b                        \tje\t0x4eb438 <.text+0xea438>; 4eb3dd: 85 c9                        \ttest\tecx, ecx; 4eb3df: 74 57                        \tje\t0x4eb438 <.text+0xea438>; 4eb3e1: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 4eb3e7: 56                           \tpush\tesi; 4eb3e8: 8b 31                        \tmov\tesi, dword ptr [ecx]; 4eb3ea: 85 f6                        \ttest\tesi, esi; 4eb3ec: 74 0a                        \tje\t0x4eb3f8 <.text+0xea3f8>; 4eb3ee: 8b 06                        \tmov\teax, dword ptr [esi]; 4eb3f0: f7 d8                        \tneg\teax; 4eb3f2: 1b c0                        \tsbb\teax, eax; 4eb3f4: 23 c6                        \tand\teax, esi; 4eb3f6: eb 02                        \tjmp\t0x4eb3fa <.text+0xea3fa>; 4eb3f8: 33 c0                        \txor\teax, eax; 4eb3fa: 89 04 95 e0 a6 af 00         \tmov\tdword ptr [4*edx + 0xafa6e0], eax; 4eb401: 42                           \tinc\tedx; 4eb402: 33 c0                        \txor\teax, eax; 4eb404: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 4eb40a: 66 8b 41 1c                  \tmov\tax, word ptr [ecx + 0x1c]; 4eb40e: 8b 04 85 e0 70 a9 00         \tmov\teax, dword ptr [4*eax + 0xa970e0]; 4eb415: 85 c0                        \ttest\teax, eax; 4eb417: 74 0c                        \tje\t0x4eb425 <.text+0xea425>; 4eb419: 51                           \tpush\tecx; 4eb41a: ff d0                        \tcall\teax; 4eb41c: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 4eb422: 83 c4 04                     \tadd\tesp, 0x4; 4eb425: 8b 0c 95 dc a6 af 00         \tmov\tecx, dword ptr [4*edx + 0xafa6dc]; 4eb42c: 4a                           \tdec\tedx; 4eb42d: 85 c9                        \ttest\tecx, ecx; 4eb42f: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 4eb435: 75 b1                        \tjne\t0x4eb3e8 <.text+0xea3e8>; 4eb437: 5e                           \tpop\tesi; 4eb438: 8b 47 08                     \tmov\teax, dword ptr [edi + 0x8]; 4eb43b: 83 38 00                     \tcmp\tdword ptr [eax], 0x0; 4eb43e: 74 04                        \tje\t0x4eb444 <.text+0xea444>; 4eb440: 85 c0                        \ttest\teax, eax; 4eb442: 75 10                        \tjne\t0x4eb454 <.text+0xea454>; 4eb444: 8a 47 20                     \tmov\tal, byte ptr [edi + 0x20]; 4eb447: 84 c0                        \ttest\tal, al; 4eb449: 75 09                        \tjne\t0x4eb454 <.text+0xea454>; 4eb44b: 57                           \tpush\tedi; 4eb44c: e8 9f 61 f1 ff               \tcall\t0x4015f0 <.text+0x5f0>; 4eb451: 83 c4 04                     \tadd\tesp, 0x4; 4eb454: 5f                           \tpop\tedi; 4eb455: c3                           \tret; 4eb456: 90                           \tnop; 4eb457: 90                           \tnop; 4eb458: 90                           \tnop; 4eb459: 90                           \tnop; 4eb45a: 90                           \tnop; 4eb45b: 90                           \tnop; 4eb45c: 90                           \tnop; 4eb45d: 90                           \tnop; 4eb45e: 90                           \tnop; 4eb45f: 90                           \tnop.",
+   "fixture_provenance": "Seeds a sound group whose +8 points to a list-head cell with event index 7 and a terminal node, plus the 0x00A970E0 handler table slot and the +0x20 keep-alive flag. Cases cover a populated list and an empty list.",
+   "observables": [
+    "the list handler receives the list-head pointer; the empty-list case makes no handler call."
+   ],
+   "side_effects": [
+    "walks the group+8 list while recording the 0x00AFA6E0 depth stack, invokes the 16-bit event handler through igi_guest_code_pointer/igi_call_guest, and clears the depth on exit."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
   }
  },
  "reviewed_at": "2026-12-25",

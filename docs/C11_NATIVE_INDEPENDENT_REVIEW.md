@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 772 |
-| - oracle bucket | 772 |
+| VERIFIED (total) | 773 |
+| - oracle bucket | 773 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 772 |
+| VERIFIED | 773 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9340,6 +9340,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `SoundDefGroup_Run` @ `0x004EB3D0`
+
+- Source: `src/sound/SoundDefGroup_Run.c`
+- Test: `tests/native/test_SoundDefGroup_Run.py::test_SoundDefGroup_Run_calls_the_list_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EB3D0: 4eb3d0: 57                           	push	edi; 4eb3d1: 8b 7c 24 08                  	mov	edi, dword ptr [esp + 0x8]; 4eb3d5: 8b 4f 08                     	mov	ecx, dword ptr [edi + 0x8]; 4eb3d8: 83 39 00                     	cmp	dword ptr [ecx], 0x0; 4eb3db: 74 5b                        	je	0x4eb438 <.text+0xea438>; 4eb3dd: 85 c9                        	test	ecx, ecx; 4eb3df: 74 57                        	je	0x4eb438 <.text+0xea438>; 4eb3e1: 8b 15 e0 a7 af 00            	mov	edx, dword ptr [0xafa7e0]; 4eb3e7: 56                           	push	esi; 4eb3e8: 8b 31                        	mov	esi, dword ptr [ecx]; 4eb3ea: 85 f6                        	test	esi, esi; 4eb3ec: 74 0a                        	je	0x4eb3f8 <.text+0xea3f8>; 4eb3ee: 8b 06                        	mov	eax, dword ptr [esi]; 4eb3f0: f7 d8                        	neg	eax; 4eb3f2: 1b c0                        	sbb	eax, eax; 4eb3f4: 23 c6                        	and	eax, esi; 4eb3f6: eb 02                        	jmp	0x4eb3fa <.text+0xea3fa>; 4eb3f8: 33 c0                        	xor	eax, eax; 4eb3fa: 89 04 95 e0 a6 af 00         	mov	dword ptr [4*edx + 0xafa6e0], eax; 4eb401: 42                           	inc	edx; 4eb402: 33 c0                        	xor	eax, eax; 4eb404: 89 15 e0 a7 af 00            	mov	dword ptr [0xafa7e0], edx; 4eb40a: 66 8b 41 1c                  	mov	ax, word ptr [ecx + 0x1c]; 4eb40e: 8b 04 85 e0 70 a9 00         	mov	eax, dword ptr [4*eax + 0xa970e0]; 4eb415: 85 c0                        	test	eax, eax; 4eb417: 74 0c                        	je	0x4eb425 <.text+0xea425>; 4eb419: 51                           	push	ecx; 4eb41a: ff d0                        	call	eax; 4eb41c: 8b 15 e0 a7 af 00            	mov	edx, dword ptr [0xafa7e0]; 4eb422: 83 c4 04                     	add	esp, 0x4; 4eb425: 8b 0c 95 dc a6 af 00         	mov	ecx, dword ptr [4*edx + 0xafa6dc]; 4eb42c: 4a                           	dec	edx; 4eb42d: 85 c9                        	test	ecx, ecx; 4eb42f: 89 15 e0 a7 af 00            	mov	dword ptr [0xafa7e0], edx; 4eb435: 75 b1                        	jne	0x4eb3e8 <.text+0xea3e8>; 4eb437: 5e                           	pop	esi; 4eb438: 8b 47 08                     	mov	eax, dword ptr [edi + 0x8]; 4eb43b: 83 38 00                     	cmp	dword ptr [eax], 0x0; 4eb43e: 74 04                        	je	0x4eb444 <.text+0xea444>; 4eb440: 85 c0                        	test	eax, eax; 4eb442: 75 10                        	jne	0x4eb454 <.text+0xea454>; 4eb444: 8a 47 20                     	mov	al, byte ptr [edi + 0x20]; 4eb447: 84 c0                        	test	al, al; 4eb449: 75 09                        	jne	0x4eb454 <.text+0xea454>; 4eb44b: 57                           	push	edi; 4eb44c: e8 9f 61 f1 ff               	call	0x4015f0 <.text+0x5f0>; 4eb451: 83 c4 04                     	add	esp, 0x4; 4eb454: 5f                           	pop	edi; 4eb455: c3                           	ret; 4eb456: 90                           	nop; 4eb457: 90                           	nop; 4eb458: 90                           	nop; 4eb459: 90                           	nop; 4eb45a: 90                           	nop; 4eb45b: 90                           	nop; 4eb45c: 90                           	nop; 4eb45d: 90                           	nop; 4eb45e: 90                           	nop; 4eb45f: 90                           	nop.
+- Fixture provenance: Seeds a sound group whose +8 points to a list-head cell with event index 7 and a terminal node, plus the 0x00A970E0 handler table slot and the +0x20 keep-alive flag. Cases cover a populated list and an empty list.
+- Observables compared: the list handler receives the list-head pointer; the empty-list case makes no handler call.
+- Side effects: walks the group+8 list while recording the 0x00AFA6E0 depth stack, invokes the 16-bit event handler through igi_guest_code_pointer/igi_call_guest, and clears the depth on exit.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9442,7 +9454,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2175 retail-evidenced functions; only the entries
+1. Manually inspect the 2176 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
