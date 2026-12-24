@@ -17,18 +17,19 @@
 
 void AnimCam_LoadState(AnimCam * animCam, void ** msg)
 {
+  rt_native_method_enter(0x0052A1F0u, "AnimCam_LoadState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(animCam)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
   int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((animCam)))));
-  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
+  uint32_t message = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(msg))));
+  uint32_t source;
+  uint32_t destination;
   int32_t intValue1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
 
-  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*message)));
-  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((count + 0x100))));
+  source = *((uint32_t *)igi_ptr((uintptr_t)message));
+  destination = (uint32_t)(count + 0x100);
   for (intValue1 = 0x2a; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr3 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr3 = uintPtr3 + 1;
+    *((uint32_t *)igi_ptr((uintptr_t)destination)) = *((uint32_t *)igi_ptr((uintptr_t)source));
+    source = source + 4;
+    destination = destination + 4;
   }
   return;
 

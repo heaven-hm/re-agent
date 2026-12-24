@@ -1,0 +1,127 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AITarget_Free_frees_target-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5667904,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667916,
+      "bytes": "00fe0000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000000000000002b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534848,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11535104,
+      "bytes": "000000001003b0000000000000000000"
+     },
+     {
+      "addr": 11535120,
+      "bytes": "0003b00000000000"
+     },
+     {
+      "addr": 11538456,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "38d1d27ece999064e2a0d4d906c1a189275f29afd2e54e186b09f20838a6209e",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 5667904,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 5667916,
+      "bytes": "00fe0000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0003b0001003b000010000000002b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534848,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11535104,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11535120,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11538456,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AITarget_Free:0",
+    "test_node": "tests/native/test_AITarget_Free.py::test_AITarget_Free_frees_target"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f0c8506e7ad0bdb117cc0841dee4b03f983d0082c5d80b6662b4f4338b8454e6",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:48:22Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "fced25bd2bdfc5830454cc73edc2553b5ef8447ba8775aa977996aec34a2f9a6",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4526544,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "ai",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void AITarget_Free(AITarget * aiTarget)",
+  "source": "src/ai/AITarget_Free.c",
+  "symbol": "AITarget_Free"
+ }
+}

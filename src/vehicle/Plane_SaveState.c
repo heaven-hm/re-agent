@@ -17,12 +17,13 @@
 
 void Plane_SaveState(Plane * plane, void ** msg)
 {
+  rt_native_method_enter(0x00434DA0u, "Plane_SaveState", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((plane))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg))))));
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((plane)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
 
   intValue1 = *message;
-  Vehicle_SaveState((Vehicle *)(uintptr_t)(param), (void **)(uintptr_t)(message));
+  Vehicle_SaveState(((Vehicle *)igi_ptr((uintptr_t)((param)))), ((void **)igi_ptr((uintptr_t)((message)))));
   *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x70)))) = *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82c))));
   *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x71)))) = *((uint8_t *)igi_ptr((uintptr_t)((param + 0x82d))));
   *((uint8_t *)igi_ptr((uintptr_t)((intValue1 + 0x72)))) = *((uint8_t *)igi_ptr((uintptr_t)((param + 0x744))));
