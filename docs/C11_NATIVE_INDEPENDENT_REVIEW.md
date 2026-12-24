@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 721 |
-| - oracle bucket | 721 |
+| VERIFIED (total) | 724 |
+| - oracle bucket | 724 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 721 |
+| VERIFIED | 724 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8500,18 +8500,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The empty-stream early-exit branch is swept; literal-copy and back-reference paths are not exercised.
 - Notes: 
 
-### `AIStationaryGun_Clamp` @ `0x0046F9D0`
-
-- Source: `src/ai/AIStationaryGun_Clamp.c`
-- Test: `tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_pitch_to_upper_limit`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.
-- Fixture provenance: Pitch 10.0 above the 5.0 upper limit with yaw 0 inside the hinge range; retail clamps pitch to 5.0 and leaves yaw.
-- Observables compared: group+0x1bc, group+0x1c0
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
 ### `PhysicsObjType_GetSize` @ `0x004EE1B0`
 
 - Source: `src/physics/PhysicsObjType_GetSize.c`
@@ -8728,6 +8716,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The fixture stops at the first mismatching byte; the 0x82-byte full match path into Lzss_ReplaceNode is not exercised by these cases.
 - Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
 
+### `AIStationaryGun_Clamp` @ `0x0046F9D0`
+
+- Source: `src/ai/AIStationaryGun_Clamp.c`
+- Test: `tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_angle_to_lower_bound`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.
+- Fixture provenance: Value 2 above high limit 1 and low limit 0.1; the angle is 1 and current slope 0.5.
+- Observables compared: group+0x1bc and group+0x1c0
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TransContext_Project` @ `0x00497F20`
+
+- Source: `src/render/TransContext_Project.c`
+- Test: `tests/native/test_TransContext_Project.py::test_TransContext_Project_projects_point_through_context`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00497F20, executed in the Unicorn oracle.
+- Fixture provenance: A point and seeded context basis; retail subtracts the translation, writes depth, and projects x/y.
+- Observables compared: depth and the two out coordinates
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `View_Project` @ `0x00470EC0`
+
+- Source: `src/misc/View_Project.c`
+- Test: `tests/native/test_View_Project.py::test_View_Project_projects_point_through_view`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470EC0, executed in the Unicorn oracle.
+- Fixture provenance: A seeded view matrix and camera point; retail writes depth and the two projected coordinates.
+- Observables compared: depth and the two out coordinates
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `RainObj_IsCameraOutside` @ `0x004F6FE0`
+
+- Source: `src/fx/RainObj_IsCameraOutside.c`
+- Test: `tests/native/test_RainObj_IsCameraOutside.py::test_RainObj_IsCameraOutside_camera_beyond_bound_returns_one`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F6FE0, executed in the Unicorn oracle.
+- Fixture provenance: A camera between the seeded rain bounds; retail returns zero.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8830,7 +8866,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2124 retail-evidenced functions; only the entries
+1. Manually inspect the 2127 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
