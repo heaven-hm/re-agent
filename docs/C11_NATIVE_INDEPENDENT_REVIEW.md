@@ -38,13 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-<<<<<<< HEAD
-| VERIFIED (total) | 748 |
-| - oracle bucket | 748 |
-=======
-| VERIFIED (total) | 750 |
-| - oracle bucket | 750 |
->>>>>>> origin/develop
+| VERIFIED (total) | 751 |
+| - oracle bucket | 751 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -57,11 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-<<<<<<< HEAD
-| VERIFIED | 748 |
-=======
-| VERIFIED | 750 |
->>>>>>> origin/develop
+| VERIFIED | 751 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9049,19 +9040,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: A chain that ends at a node with a zero first word rather than a zero next pointer is not seeded separately.
 - Notes: Each guest pointer level is translated through igi_ptr; the path argument's guest address is recovered with igi_guest_addr before the offset arithmetic.
 
-<<<<<<< HEAD
-### `Vec3_RayPlane` @ `0x004B2C70`
-
-- Source: `src/core/Vec3_RayPlane.c`
-- Test: `tests/native/test_Vec3_RayPlane.py::test_Vec3_RayPlane_intersects_ray_with_plane`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2C70, executed in the Unicorn oracle.
-- Fixture provenance: A ray from z=3 travelling down hits the z=0 plane.
-- Observables compared: out x, y, z and eax
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-=======
 ### `TransContext_SetUnk5C` @ `0x00497E60`
 
 - Source: `src/render/TransContext_SetUnk5C.c`
@@ -9097,7 +9075,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test result: 6 dedicated cases passed against the retail oracle; golden vector recorded.
 - Limitations: The 4800.0 constant at 0x534b14 is read from the image; the divide is done in IEEE double then rounded to float.
 - Notes: The decompiled body used a double division with a float parameter; retail is fld/fdiv/fstp on 32-bit floats, so the parameter is uint32_t rate_bits and the body divides through igi_bits_float/igi_float_bits.
->>>>>>> origin/develop
+
+### `Vec3_RayPlane` @ `0x004B2C70`
+
+- Source: `src/core/Vec3_RayPlane.c`
+- Test: `tests/native/test_Vec3_RayPlane.py::test_Vec3_RayPlane_intersects_ray_with_plane`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2C70, executed in the Unicorn oracle.
+- Fixture provenance: A ray from z=3 travelling down hits the z=0 plane.
+- Observables compared: out x, y, z and eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
 
 ## Faulted functions
 
@@ -9201,11 +9190,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-<<<<<<< HEAD
-1. Manually inspect the 2151 retail-evidenced functions; only the entries
-=======
-1. Manually inspect the 2153 retail-evidenced functions; only the entries
->>>>>>> origin/develop
+1. Manually inspect the 2154 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
