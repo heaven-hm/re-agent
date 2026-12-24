@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 723,
+  "VERIFIED": 724,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 723,
-  "VERIFIED_oracle_bucket": 723,
+  "VERIFIED_total": 724,
+  "VERIFIED_oracle_bucket": 724,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2379
+  "total_records": 2380
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -264321,6 +264321,129 @@
    "status": "VERIFIED"
   },
   {
+   "symbol": "Lzss_AddString",
+   "address": "0x00530630",
+   "module": "lzss",
+   "source": "src/lzss/Lzss_AddString.c",
+   "signature": "int Lzss_AddString(LzssNode * lzssNode, const uint8_t * bytePtr, short int16Value, short * int16Ptr)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Lzss_AddString.py::test_Lzss_AddString_inserts_the_node_on_the_left_link",
+    "tests/native/test_Lzss_AddString.py::test_Lzss_AddString_returns_zero_for_a_null_node"
+   ],
+   "test_files": [
+    "tests/native/test_Lzss_AddString.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Lzss_AddString.py::test_Lzss_AddString_inserts_the_node_on_the_left_link": "handwritten",
+    "tests/native/test_Lzss_AddString.py::test_Lzss_AddString_returns_zero_for_a_null_node": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Lzss_AddString.py"
+    ],
+    "watch": [
+     "tests/native/test_Lzss_AddString.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Lzss_AddString.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Lzss_AddString.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00530630: Lzss_AddString"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/lzss/Lzss_AddString.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "4412c633c",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Lzss_AddString.py::test_Lzss_AddString_inserts_the_node_on_the_left_link",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00530630: it reads the node index with `mov ax, word [esp+0xc]`, compares the string at the tree root (word at tree+0x3004) against the string at the node through the 0x800-byte window, walks one 6-byte node link per mismatch and inserts the node where the link is null. The bridge had refused the body at narrow-stack-param; the narrow read is now recorded in tools/narrow_param_verified.txt and the two window reads go through igi_ptr so the C11 side indexes the guest window rather than a host address.",
+    "fixture_provenance": "The fixture seeds the LZSS tree in the first argument buffer: root index 1 at tree+0x3004, an empty node 1, and a window whose byte 1 is 'A' and byte 2 is 'B', so the root and node strings differ on the first byte. The second case passes node index 0 for the retail short-circuit.",
+    "observables": [
+     "eax (the running match length) against retail",
+     "the tree links after the call: node 1's left link, the inserted node's parent",
+     "the whole tree buffer and the window byte for byte"
+    ],
+    "side_effects": [
+     "writes the tree links in the first argument buffer and nothing else"
+    ],
+    "test_result": "Both dedicated differential cases pass against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same cases rides with the activation.",
+    "limitations": [
+     "The fixture stops at the first mismatching byte; the 0x82-byte full match path into Lzss_ReplaceNode is not exercised by these cases."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "AIStationaryGun_Clamp",
    "address": "0x0046F9D0",
    "module": "ai",
@@ -264420,7 +264543,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "b84146b65",
+    "review_commit": "6c6cb38da",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_angle_to_lower_bound",
     "source_inspected": true,
@@ -264532,7 +264655,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "b84146b65",
+    "review_commit": "6c6cb38da",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_TransContext_Project.py::test_TransContext_Project_projects_point_through_context",
     "source_inspected": true,
@@ -264644,7 +264767,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "b84146b65",
+    "review_commit": "6c6cb38da",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_View_Project.py::test_View_Project_projects_point_through_view",
     "source_inspected": true,
@@ -264755,7 +264878,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "b84146b65",
+    "review_commit": "6c6cb38da",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_RainObj_IsCameraOutside.py::test_RainObj_IsCameraOutside_camera_beyond_bound_returns_one",
     "source_inspected": true,

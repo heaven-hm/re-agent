@@ -8804,6 +8804,29 @@
    "test_node": "tests/native/test_LocalDevice_Tell.py::test_LocalDevice_Tell_reports_the_stream_position",
    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation."
   },
+  "Lzss_AddString": {
+   "accepted": true,
+   "fixture_provenance": "The fixture seeds the LZSS tree in the first argument buffer: root index 1 at tree+0x3004, an empty node 1, and a window whose byte 1 is 'A' and byte 2 is 'B', so the root and node strings differ on the first byte. The second case passes node index 0 for the retail short-circuit.",
+   "limitations": [
+    "The fixture stops at the first mismatching byte; the 0x82-byte full match path into Lzss_ReplaceNode is not exercised by these cases."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+   "observables": [
+    "eax (the running match length) against retail",
+    "the tree links after the call: node 1's left link, the inserted node's parent",
+    "the whole tree buffer and the window byte for byte"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00530630: it reads the node index with `mov ax, word [esp+0xc]`, compares the string at the tree root (word at tree+0x3004) against the string at the node through the 0x800-byte window, walks one 6-byte node link per mismatch and inserts the node where the link is null. The bridge had refused the body at narrow-stack-param; the narrow read is now recorded in tools/narrow_param_verified.txt and the two window reads go through igi_ptr so the C11 side indexes the guest window rather than a host address.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "side_effects": [
+    "writes the tree links in the first argument buffer and nothing else"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Lzss_AddString.py::test_Lzss_AddString_inserts_the_node_on_the_left_link",
+   "test_result": "Both dedicated differential cases pass against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same cases rides with the activation."
+  },
   "Lzss_ContractNode": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Lzss_ContractNode.py Builds 6-byte LZSS nodes at 0x00B00000: node 3 parented by 5, then contracts node 3 into 2 with the parent's left link and right link in two cases; the whole tree is compared with the oracle.",

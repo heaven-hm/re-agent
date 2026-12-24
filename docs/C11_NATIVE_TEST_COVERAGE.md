@@ -61,10 +61,10 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 2126 entries) | 723 |
-| review ledger `summary` block | 723 |
+| review ledger records (`functions[]`, 2127 entries) | 724 |
+| review ledger `summary` block | 724 |
 | this page, as last committed | 10 |
-| the page published on `origin/develop` | 15 |
+| the page published on `origin/develop` | 10 |
 
 ## Measured session
 
