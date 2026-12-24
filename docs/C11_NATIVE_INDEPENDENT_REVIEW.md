@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 794 |
-| - oracle bucket | 794 |
+| VERIFIED (total) | 796 |
+| - oracle bucket | 796 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 794 |
+| VERIFIED | 796 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9604,6 +9604,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `TaskEvent_UnmapSlot` @ `0x00401D50`
+
+- Source: `src/qtask/TaskEvent_UnmapSlot.c`
+- Test: `tests/native/test_TaskEvent_UnmapSlot.py::test_TaskEvent_UnmapSlot`
+- Oracle provenance: US retail 0x00401D50: `mov eax,[esp+4]` / `and eax,0xff` / `movsx ecx, byte ptr [eax+0xa969e0]` / `lea eax,[eax+0xa969e0]` / `mov byte ptr [ecx+0x54ff24],0xff` / `mov byte ptr [eax],0xff` / `jmp 0x4014b0` (tail call to TaskType_UpdateMasks).
+- Fixture provenance: Three cases pass slots 0, 5 and 0xff with the slot byte seeded to signed event ids 0, 7 and 0x7f in the table at 0x00A969E0 and the mask byte at 0x0054FF24+id pre-cleared; slot byte and mask byte are watched.
+- Observables compared: slot byte at 0x00A969E0+slot becomes 0xff, mask byte at 0x0054FF24+id becomes 0xff, TaskType_UpdateMasks side effects, eax/esp versus retail
+- Side effects: m, a, r, k, s,  , t, h, e,  , s, l, o, t,  , a, n, d,  , i, t, s,  , e, v, e, n, t,  , m, a, s, k,  , a, s,  , u, n, u, s, e, d, ,,  , t, h, e, n,  , r, e, f, r, e, s, h, e, s,  , t, h, e,  , t, a, s, k, -, t, y, p, e,  , m, a, s, k, s
+- Test result: 3 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: A zeroed task-type table, so TaskType_UpdateMasks walks empty entries.; Negative (>= 0x80) event ids are not exercised.
+- Notes: Gate-fail row cleared through tools/gate_fail_differential_evidence.txt; the CFG gate cannot derive FAIL from a branchless body whose only control transfer is a tail call.
+
+### `D3DTex_Unregister` @ `0x00509920`
+
+- Source: `src/core/D3DTex_Unregister.c`
+- Test: `tests/native/test_D3DTex_Unregister.py::test_D3DTex_Unregister`
+- Oracle provenance: US retail 0x00509920: `call 0x50bd70` (D3DTex_Shutdown) then `jmp 0x4c1780` (Debug_Log, a tail call); the only bytes are e8 4b 24 00 00 / e9 56 7e fb ff.
+- Fixture provenance: One case seeds a real Mem_Alloc-shaped block (tests/fixtures/res_sprite.py mem_block + link_mem_blocks) behind the D3DTex pool head at 0x00A7C128; crt_free is faked on both sides and the pool head and free order are asserted.
+- Observables compared: pool head at 0x00A7C128 zeroed by D3DTex_Shutdown, crt_free argument (the Mem_Alloc base), allocator list restored, eax versus retail
+- Side effects: f, r, e, e, s,  , t, h, e,  , D, 3, D, T, e, x,  , p, o, o, l,  , a, n, d,  , l, o, g, s
+- Test result: 1 dedicated case passed against the retail oracle; golden vector recorded.
+- Limitations: A single pool configuration; the pooled branch of TaskType/Pool_Free is not exercised beyond this block.
+- Notes: Gate-fail row cleared through tools/gate_fail_differential_evidence.txt.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9706,7 +9730,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2197 retail-evidenced functions; only the entries
+1. Manually inspect the 2199 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

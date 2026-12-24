@@ -727,3 +727,5 @@ Gun_Reset	0x004785F0	cdecl	c3 at 0x00478638 -- bare `ret`, the one gun pointer i
 GunShot_AddBullet	0x0047B190	cdecl	c3 at 0x0047B25B -- `ret` with no immediate, cdecl
 BoneObj_InitAnimInst	0x004D4F60	cdecl	c3 at 0x004D504F -- `ret` with no immediate, cdecl
 Qvm_OpPushF	0x004BE9A0	cdecl	c3 at 0x004BE9C4 -- `ret` with no immediate, cdecl
+TaskEvent_UnmapSlot	0x00401D50	cdecl	jmp 0x004014B0 at 0x00401D70 -- a tail jump, so the callee returns directly to the caller (void TaskEvent_UnmapSlot(uint8_t byteValue))
+D3DTex_Unregister	0x00509920	cdecl	call 0x0050BD70 at 0x00509920 then jmp 0x004C1780 at 0x00509925 -- calls D3DTex_Shutdown and tail-jumps into Debug_Log (void D3DTex_Unregister(void))

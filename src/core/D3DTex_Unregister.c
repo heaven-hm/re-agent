@@ -17,8 +17,9 @@
 
 void D3DTex_Unregister(void)
 {
+  rt_native_method_enter(0x00509920u, "D3DTex_Unregister", 0u);
+  /* Retail: `call 0x50bd70` (D3DTex_Shutdown) then `jmp 0x4c1780` (Debug_Log, a tail call). */
   D3DTex_Shutdown();
   Debug_Log();
   return;
-
 }
