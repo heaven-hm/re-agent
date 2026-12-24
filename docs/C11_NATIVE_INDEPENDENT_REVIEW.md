@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 794 |
-| - oracle bucket | 794 |
+| VERIFIED (total) | 795 |
+| - oracle bucket | 795 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 794 |
+| VERIFIED | 795 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9604,6 +9604,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `TransContext_RegisterModeCB` @ `0x00497950`
+
+- Source: `src/render/TransContext_RegisterModeCB.c`
+- Test: `tests/native/test_TransContext_RegisterModeCB.py::test_TransContext_RegisterModeCB_stores_the_draw_primitive`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00497950; retail pushes the guest address of TransContext_DrawPrim to RenderMode_SetMethod and returns at 0x0049796A (c3).
+- Fixture provenance: tests/native/test_TransContext_RegisterModeCB.py seeds the mode index at the argument pointer (3), the method index globalData_00543A68 (5) and a zeroed 0x820-byte render-mode table at 0x00A950A0, then watches that table so the stored callback word is compared byte for byte.
+- Observables compared: the callback word at 0x00A950A0 + 3*0x208 + 4 + 5*4 after the call versus retail
+- Side effects: c, a, l, l, s,  , R, e, n, d, e, r, M, o, d, e, _, S, e, t, M, e, t, h, o, d,  , w, i, t, h,  , t, h, e,  , g, u, e, s, t,  , a, d, d, r, e, s, s,  , o, f,  , T, r, a, n, s, C, o, n, t, e, x, t, _, D, r, a, w, P, r, i, m
+- Test result: 1 case passes; oracle_verified on this branch. One mutant killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare callback name TransContext_DrawPrim was replaced by (uint32_t)igi_guest_function("TransContext_DrawPrim"), the 32-bit guest address retail pushes as the third argument of RenderMode_SetMethod.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9706,7 +9718,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2197 retail-evidenced functions; only the entries
+1. Manually inspect the 2198 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
