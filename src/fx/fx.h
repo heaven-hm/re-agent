@@ -35,7 +35,7 @@ BandFilter * BandFilter_New(void * dataPtr, float floatValue, float floatValue2,
 void BandFilter_NextCamera(void);
 void BandFilter_Run(BandFilter * bandFilter);
 void BandFilter_SetColor(BandFilter * bandFilter, float floatValue, float floatValue2, float floatValue3);
-void BandFilter_SetFont(const char * text, float floatValue, float floatValue2, float floatValue3, float floatValue4);
+void BandFilter_SetFont(const char * text, uint32_t value_a, uint32_t value_b, uint32_t count_value, uint32_t distance_value);
 void BulletHole_Close(void);
 void BulletHole_Delete(BulletHole * bulletHole);
 void BulletHole_Draw(BulletHole * bulletHole, DrawMsg * msg);

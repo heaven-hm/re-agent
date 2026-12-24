@@ -1,0 +1,22 @@
+{
+  "active_native_functions": 0,
+  "native_tests_generated": 1,
+  "native_tests_passed": 0,
+  "native_tests_failed": 0,
+  "native_tests_skipped": 1,
+  "module_tests": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+  },
+  "runtime_tests": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+  },
+  "unverified": [
+    "tests/native/test_AIAction_Dead.py::test_AIAction_Dead_pushes_action_and_returns_script_value"
+  ]
+}
