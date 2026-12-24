@@ -15,11 +15,15 @@
  */
 #include "misc.h"
 
-void LineFilter_SetLevel(LineFilter * lineFilter, float floatValue)
+void LineFilter_SetLevel(LineFilter * lineFilter, uint32_t level_bits)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(lineFilter));
-  uint32_t level = (uint32_t)(floatValue);
-  *(uint32_t *)(task + 0x30) = level;
+  rt_native_method_enter(0x004A4FF0u, "LineFilter_SetLevel", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lineFilter)), (uint64_t)(uint32_t)(level_bits));
+  rt_native_method_enter(0x004A4FF0u, "LineFilter_SetLevel", 2u,
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lineFilter))))),
+                         (uint64_t)(uint32_t)(level_bits));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lineFilter)))));
+  /* Retail copies the float argument through the x87 stack: fld dword ptr [esp+8] /
+     fstp dword ptr [eax+0x30], so the 32-bit pattern is stored unchanged. */
+  *(uint32_t *)igi_ptr((uintptr_t)(task + 0x30)) = level_bits;
   return;
-
 }

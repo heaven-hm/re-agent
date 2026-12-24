@@ -17,6 +17,7 @@
 
 void LightObj_Pop(void)
 {
+  rt_native_method_enter(0x00531470u, "LightObj_Pop", 0u);
   Light_Pop();
   return;
 

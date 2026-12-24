@@ -17,18 +17,19 @@
 
 void Gun_Reset(Gun * gun)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
-  *(uint8_t *)(group + 0xf0) = 0;
-  *(uint8_t *)(group + 0x134) = 0;
-  *(uint32_t *)(group + 0x13c) = 0;
-  *(uint32_t *)(group + 0x140) = 0;
-  *(uint32_t *)(group + 0x148) = 0;
-  *(uint32_t *)(group + 0x1a4) = 0;
-  *(uint32_t *)(group + 0x1a8) = 0;
-  *(uint32_t *)(group + 0x19c) = 0;
-  *(uint32_t *)(group + 0x1a0) = 0;
-  *(uint32_t *)(group + 0x198) = 0;
-  *(uint32_t *)(group + 0x1ac) = 0;
+  rt_native_method_enter(0x004785F0u, "Gun_Reset", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0xf0)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((group + 0x134)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x13c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x140)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x148)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x1a4)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x1a8)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x19c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x1a0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x198)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((group + 0x1ac)))) = 0;
   return;
 
 }

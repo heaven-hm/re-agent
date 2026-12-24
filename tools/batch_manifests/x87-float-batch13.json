@@ -1,0 +1,29 @@
+{
+ "name": "x87-float-batch13",
+ "rows": [
+  {
+   "function": "GunShot_AddBullet",
+   "va": "0x0047B190",
+   "module": "weapon",
+   "case": "writes_one_bullet_slot",
+   "code": "import struct\nshot, bullet_type, pos, direction = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\nmem = {shot+0x90: struct.pack('<II',0,0), bullet_type+0x650: struct.pack('<I',0x3F000000), bullet_type+0x654: struct.pack('<I',0x11223344), bullet_type+0x658: struct.pack('<I',0x55667788), pos: struct.pack('<dddddd',1.0,2.0,3.0,4.0,5.0,6.0), direction: struct.pack('<fff',0.25,0.5,0.75)}\nres = h.check('GunShot_AddBullet', args=[shot,pos,direction,bullet_type,9,10], mem=mem, watch={shot+0x90: 8, shot+0xa4: 4, shot+0xe0: 0x48})\nassert res.status == 'IDENTICAL'\n",
+   "review": {"accepted": true, "source_inspected": true, "retail_disassembly_inspected": true, "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0047B190, executed in the Unicorn oracle.", "fixture_provenance": "An empty fifteen-slot bullet list, a seeded bullet type with a half-speed float, and one position/direction pair.", "observables": ["bullet list pointer", "bullet record fields", "list counters"]}
+  },
+  {
+   "function": "BoneObj_InitAnimInst",
+   "va": "0x004D4F60",
+   "module": "anim",
+   "case": "initialises_an_anim_instance_with_negated_global",
+   "code": "import struct\ninst, desc, data, positions = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\nmem = {desc+8: struct.pack('<I',data), data+4: struct.pack('<I',positions), positions: struct.pack('<fff',1.5,2.5,3.5), 0x00a54658: struct.pack('<I',0x3FC00000)}\nres = h.check('BoneObj_InitAnimInst', args=[inst,desc,2,0,0x11223344,0x55667788], mem=mem, watch={inst: 0x34})\nassert res.status == 'IDENTICAL'\n",
+   "review": {"accepted": true, "source_inspected": true, "retail_disassembly_inspected": true, "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4F60, executed in the Unicorn oracle.", "fixture_provenance": "A zeroed skeleton table slot, a two-node animation description, and flags selecting the negated global-fade branch.", "observables": ["anim instance fields", "source offset copies", "negated fade global"]}
+  },
+  {
+   "function": "Qvm_OpPushF",
+   "va": "0x004BE9A0",
+   "module": "qtask",
+   "case": "pushes_float_from_instruction_stream",
+   "code": "import struct\nqvm, code, stack, types = 0x00B00000, 0x00B04000, 0x00B05000, 0x00B06000\nmem = {qvm: struct.pack('<I',code), qvm+0x14: struct.pack('<I',4), code+5: struct.pack('<I',0x3FC00000), qvm+0x18: struct.pack('<i',10), qvm+0x1c: struct.pack('<i',10), qvm+0x24: struct.pack('<I',stack), qvm+0x28: struct.pack('<I',types)}\nres = h.check('Qvm_OpPushF', args=[qvm], mem=mem, watch={qvm: 0x30, stack: 0x30, types: 0x30})\nassert res.status == 'IDENTICAL'\n",
+   "review": {"accepted": true, "source_inspected": true, "retail_disassembly_inspected": true, "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004BE9A0, executed in the Unicorn oracle.", "fixture_provenance": "A seeded Qvm operand stream, stack and type arrays, with the opcode pointer at stream offset four.", "observables": ["qvm offset increment", "value stack slot", "type stack slot"]}
+  }
+ ]
+}

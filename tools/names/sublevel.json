@@ -14,30 +14,18 @@
       "locals": [
         {
           "index": 0,
-          "original": "text",
-          "type": "int32_t",
-          "name": "sub_level_address"
+          "original": "object",
+          "type": "uint32_t",
+          "name": "object"
         },
         {
           "index": 1,
-          "original": "ptrVal1",
-          "type": "int32_t *",
-          "name": "first_child"
-        },
-        {
-          "index": 2,
-          "original": "uintValue2",
+          "original": "current_node",
           "type": "uint32_t",
-          "name": "child_address"
-        },
-        {
-          "index": 3,
-          "original": "uintPtr3",
-          "type": "uint32_t *",
           "name": "current_node"
         }
       ],
-      "body_digest": "05c005639d86cbd146b2fe75e5575139499db7cb36426081eaee1f68aeb5a4e0"
+      "body_digest": "13f40bcc1e3473dc92caca62ffeeb55d84dd892eec1067ee6e4302f0dc90952c"
     },
     "SubLevel_Init": {
       "address": "00488620",

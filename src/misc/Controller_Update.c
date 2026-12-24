@@ -14,33 +14,26 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
-
 void Controller_Update(Controller * controller, void * dataPtr)
 {
-  uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(controller));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t uintValue1;
-  int16_t * shortPtr2;
-  int32_t intValue3;
-
-  count[6] = count[7];
-  if ((CodePointer *)*count != (CodePointer *)0x0) {
-    (*(CodePointer *)*count)(count,arg);
+  rt_native_method_enter(0x00507EC0u, "Controller_Update", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(controller)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t base = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(controller))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(dataPtr))));
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0x18u)) = *(uint32_t *)igi_ptr((uintptr_t)(base + 0x1cu));
+  GuestCodePointer handler = igi_guest_code_pointer(base);
+  if (handler != 0) {
+    uint32_t arguments[2] = { base, argument };
+    (void)igi_call_guest(handler, 2u, arguments);
   }
-  uintValue1 = count[7];
-  intValue3 = 0;
-  count[5] = ~count[6] & uintValue1;
-  shortPtr2 = (int16_t *)(count + 8);
-  do {
-    if ((uintValue1 & 1 << ((uint8_t)intValue3 & 0x1f)) == 0) {
-      *shortPtr2 = 0;
-    }
-    else {
-      *shortPtr2 = *shortPtr2 + 1;
-    }
-    intValue3 = intValue3 + 1;
-    shortPtr2 = shortPtr2 + 1;
-  } while (intValue3 < 0x20);
+  uint32_t value = *(uint32_t *)igi_ptr((uintptr_t)(base + 0x1cu));
+  uint32_t previous = *(uint32_t *)igi_ptr((uintptr_t)(base + 0x18u));
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0x14u)) = ~previous & value;
+  for (int index = 0; index < 0x20; index++) {
+    uint16_t *entry = (uint16_t *)igi_ptr((uintptr_t)(base + 0x20u + (uint32_t)index * 2u));
+    if ((value & (1u << ((uint32_t)index & 0x1fu))) == 0)
+      *entry = 0;
+    else
+      *entry = (uint16_t)(*entry + 1u);
+  }
   return;
-
 }

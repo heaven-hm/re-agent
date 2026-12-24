@@ -1,0 +1,187 @@
+{
+ "cases": [
+  {
+   "case_id": "test_DiscardTerrain_Draw_returns_the_level_running_flag-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "86959cc4ca469a6ab6e26f7a10cdfa644201d82aa633600366bede0e6ed558e3",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "DiscardTerrain_Draw:0",
+    "test_node": "tests/native/test_DiscardTerrain_Draw.py::test_DiscardTerrain_Draw_returns_the_level_running_flag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_DiscardTerrain_Draw_returns_the_level_running_flag-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "0100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "942432d15e625de1901d2c1d0ba6a0ac449141046b80394b5045c8e3b70bfa07",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "0100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "DiscardTerrain_Draw:1",
+    "test_node": "tests/native/test_DiscardTerrain_Draw.py::test_DiscardTerrain_Draw_returns_the_level_running_flag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_DiscardTerrain_Draw_returns_the_level_running_flag-2",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "0101"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "213452b2ec458db734c8b164b2ead254f80e53b3ebe872aac365c62991165b9c",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "0101"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "DiscardTerrain_Draw:2",
+    "test_node": "tests/native/test_DiscardTerrain_Draw.py::test_DiscardTerrain_Draw_returns_the_level_running_flag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_DiscardTerrain_Draw_returns_the_level_running_flag-3",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "0001"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9ab71d2d2b6358cc437894511b6ae3f830b2f1c91dcea747942cc94d329e74ed",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "0001"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "DiscardTerrain_Draw:3",
+    "test_node": "tests/native/test_DiscardTerrain_Draw.py::test_DiscardTerrain_Draw_returns_the_level_running_flag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ec6a66e8707e33616b688eabd742c428094e4e95bab59bef1594f1cc6b68ce4c",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T19:04:24Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "18b60d3602b09258108fb7e5d092d6bb2a8178badd9f23b97d19970f3648cb53",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@27416bf03"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5423088,
+  "arg_is_ptr": [],
+  "module": "discardterrain",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/discardterrain/DiscardTerrain_Draw.c",
+  "symbol": "DiscardTerrain_Draw"
+ }
+}

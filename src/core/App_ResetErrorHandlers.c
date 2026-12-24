@@ -17,6 +17,7 @@
 
 void App_ResetErrorHandlers(void)
 {
+  rt_native_method_enter(0x00498950u, "App_ResetErrorHandlers", 0u);
   Error_ResetHandlers();
   App_SetErrorHandlers();
   return;
