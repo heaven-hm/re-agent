@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 729 |
-| - oracle bucket | 729 |
+| VERIFIED (total) | 733 |
+| - oracle bucket | 733 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 729 |
+| VERIFIED | 733 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8824,6 +8824,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: eflags is not compared by the differential harness; the warning handler pointer is zero, so the call is not observed by a faked callee
 - Notes: The loop bound is the record table end 0x0054FF26 in steps of 6; the fixture drives both the quiet and the live-record path.
 
+### `DiscardTerrain_Draw` @ `0x0052BFF0`
+
+- Source: `src/discardterrain/DiscardTerrain_Draw.c`
+- Test: `tests/native/test_DiscardTerrain_Draw.py::test_DiscardTerrain_Draw_returns_the_level_running_flag`
+- Oracle provenance: The handler tail-jumps into Level_IsRunning (0x004F1160), so its eax is that function's result. 0052bff0 jmp 0x4f1160
+- Fixture provenance: tests/native/test_DiscardTerrain_Draw.py seeds the two level run flag bytes at 0x00A758BD (flagBD, flagBE) with all four combinations and asserts eax is 0 only when flagBE is clear and flagBD is set.
+- Observables compared: eax (0 when paused, 1 otherwise) versus retail, the two flag bytes at 0x00A758BD versus retail
+- Side effects: no writes; the callee only reads the flag bytes
+- Test result: 4 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: All four flag pairs are swept.
+- Notes: 
+
+### `GlowTask_Draw` @ `0x004E94D0`
+
+- Source: `src/fx/GlowTask_Draw.c`
+- Test: `tests/native/test_GlowTask_Draw.py::test_GlowTask_Draw_delegates_to_Glow_QueueAll`
+- Oracle provenance: The handler tail-jumps into Glow_QueueAll (0x00512BA0). 004e94d0 jmp 0x512ba0
+- Fixture provenance: tests/native/test_GlowTask_Draw.py runs with the glow queue counter 0x00A800EC at 0 and four guard bytes above it; Glow_QueueAll clears the counter and returns without allocating a frame record.
+- Observables compared: the glow queue counter at 0x00A800EC versus retail
+- Side effects: the callee writes the glow queue counter
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Only the empty glow queue is swept; the queued-record path is not.
+- Notes: 
+
+### `LightObj_Pop` @ `0x00531470`
+
+- Source: `src/misc/LightObj_Pop.c`
+- Test: `tests/native/test_LightObj_Pop.py::test_LightObj_Pop_delegates_to_Light_Pop`
+- Oracle provenance: The handler tail-jumps into Light_Pop (0x004DAA00). 00531470 jmp 0x4daa00
+- Fixture provenance: tests/native/test_LightObj_Pop.py seeds the light stack cursor 0x00B03F90 and limit 0x00B03DF0 with three pairs (equal, cursor above limit, both zero) and asserts the cursor decrements and the limit decrements only when the two were equal.
+- Observables compared: the light stack cursor and limit versus retail
+- Side effects: the callee writes the light stack cursor and limit
+- Test result: 3 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Three cursor/limit pairs are swept.
+- Notes: 
+
+### `App_ResetErrorHandlers` @ `0x00498950`
+
+- Source: `src/core/App_ResetErrorHandlers.c`
+- Test: `tests/native/test_App_ResetErrorHandlers.py::test_App_ResetErrorHandlers_resets_then_sets_the_handlers`
+- Oracle provenance: The handler calls Error_ResetHandlers (0x004AF8C0) and tail-jumps into App_SetErrorHandlers (0x00498900). 00498950 call 0x4af8c0; 00498955 jmp 0x498900
+- Fixture provenance: tests/native/test_App_ResetErrorHandlers.py runs with a 0x40-byte region at 0x00C30000 pre-filled with 0xFF and watches it; the two callees clear then re-point every error, warning and message-box handler.
+- Observables compared: the watched 0x40-byte handler region versus retail
+- Side effects: the two callees write the error handler function pointers
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The handler pointers are compared as guest state, not by calling them.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8926,7 +8974,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2132 retail-evidenced functions; only the entries
+1. Manually inspect the 2136 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

@@ -15819,6 +15819,95 @@
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
    "reviewed_at": "2026-12-24"
+  },
+  "DiscardTerrain_Draw": {
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "27416bf03",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_DiscardTerrain_Draw.py::test_DiscardTerrain_Draw_returns_the_level_running_flag",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The handler tail-jumps into Level_IsRunning (0x004F1160), so its eax is that function's result. 0052bff0 jmp 0x4f1160",
+   "fixture_provenance": "tests/native/test_DiscardTerrain_Draw.py seeds the two level run flag bytes at 0x00A758BD (flagBD, flagBE) with all four combinations and asserts eax is 0 only when flagBE is clear and flagBD is set.",
+   "observables": [
+    "eax (0 when paused, 1 otherwise) versus retail",
+    "the two flag bytes at 0x00A758BD versus retail"
+   ],
+   "side_effects": [
+    "no writes; the callee only reads the flag bytes"
+   ],
+   "test_result": "4 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "All four flag pairs are swept."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "GlowTask_Draw": {
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "27416bf03",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_GlowTask_Draw.py::test_GlowTask_Draw_delegates_to_Glow_QueueAll",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The handler tail-jumps into Glow_QueueAll (0x00512BA0). 004e94d0 jmp 0x512ba0",
+   "fixture_provenance": "tests/native/test_GlowTask_Draw.py runs with the glow queue counter 0x00A800EC at 0 and four guard bytes above it; Glow_QueueAll clears the counter and returns without allocating a frame record.",
+   "observables": [
+    "the glow queue counter at 0x00A800EC versus retail"
+   ],
+   "side_effects": [
+    "the callee writes the glow queue counter"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "Only the empty glow queue is swept; the queued-record path is not."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "LightObj_Pop": {
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "27416bf03",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_LightObj_Pop.py::test_LightObj_Pop_delegates_to_Light_Pop",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The handler tail-jumps into Light_Pop (0x004DAA00). 00531470 jmp 0x4daa00",
+   "fixture_provenance": "tests/native/test_LightObj_Pop.py seeds the light stack cursor 0x00B03F90 and limit 0x00B03DF0 with three pairs (equal, cursor above limit, both zero) and asserts the cursor decrements and the limit decrements only when the two were equal.",
+   "observables": [
+    "the light stack cursor and limit versus retail"
+   ],
+   "side_effects": [
+    "the callee writes the light stack cursor and limit"
+   ],
+   "test_result": "3 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "Three cursor/limit pairs are swept."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "App_ResetErrorHandlers": {
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "27416bf03",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_App_ResetErrorHandlers.py::test_App_ResetErrorHandlers_resets_then_sets_the_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The handler calls Error_ResetHandlers (0x004AF8C0) and tail-jumps into App_SetErrorHandlers (0x00498900). 00498950 call 0x4af8c0; 00498955 jmp 0x498900",
+   "fixture_provenance": "tests/native/test_App_ResetErrorHandlers.py runs with a 0x40-byte region at 0x00C30000 pre-filled with 0xFF and watches it; the two callees clear then re-point every error, warning and message-box handler.",
+   "observables": [
+    "the watched 0x40-byte handler region versus retail"
+   ],
+   "side_effects": [
+    "the two callees write the error handler function pointers"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "The handler pointers are compared as guest state, not by calling them."
+   ],
+   "notes": "",
+   "accepted": true
   }
  },
  "reviewed_at": "2026-12-23",
