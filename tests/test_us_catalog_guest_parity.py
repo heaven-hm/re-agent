@@ -138,7 +138,7 @@ GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
     | set(NARROW_PARAM_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
-    | {"DateTime_FormatMs"}
+    | {"DateTime_FormatMs", "TaskType_New", "TaskType_UpdateMasks"}
     | {name for name, _ in COPY_PASTE}
     | {
         "ParamString_Paste",
@@ -385,3 +385,15 @@ def test_date_time_format_ms_guest_parity(emu: Emu) -> None:
     emu.write(date_time, struct.pack("<8I", 2024, 12, 24, 9, 30, 15, 250, 0))
     emu.write(text, bytes(0x80))
     _assert_guest_identical(emu, "DateTime_FormatMs", [date_time, text])
+
+
+def test_task_type_new_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    emu.write(0x00AF5F05, b"\x00" * 0x30)
+    _assert_guest_identical(emu, "TaskType_New", [0x1234, 0x40, 0x181, 0])
+
+
+def test_task_type_update_masks_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    emu.write(0x00AF5F05, b"\x01" + b"\x00" * 0x2f)
+    _assert_guest_identical(emu, "TaskType_UpdateMasks", [])
