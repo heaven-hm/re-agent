@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 1993,
-  "measured_head": "8c7851646",
+  "active": 2008,
+  "measured_head": "09f2a587f",
   "measured_at": "2026-12-24",
-  "source": "build/gen/src_dispatch.c after the batch-2 frame-recovery activations merged with origin/develop (g_src_compiled_total, g_src_active_total)"
+  "source": "build/gen/src_dispatch.c from a configure of this branch after merging develop 4e492640d (the 8 natives of batch 4 included)"
  }
 }
