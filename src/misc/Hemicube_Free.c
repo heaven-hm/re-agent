@@ -17,6 +17,7 @@
 
 void Hemicube_Free(Hemicube * hemicube)
 {
+  rt_native_method_enter(0x005233A0u, "Hemicube_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(hemicube)));
   int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hemicube)))));
   int32_t intValue1;
   uint32_t * uintPtr2;

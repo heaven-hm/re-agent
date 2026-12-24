@@ -1,0 +1,71 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Heli_FindDoor_returns_the_matching_door_task-0",
+   "expected": {
+    "eax": 33554832,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5487384,
+      "bytes": "2143"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ce498404d3fb04459ab165396d25e44a6b637ca8d9f64d1b960a3de1c0e6ff67",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5487384,
+      "bytes": "2143"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Heli_FindDoor:0",
+    "test_node": "tests/native/test_Heli_FindDoor.py::test_Heli_FindDoor_returns_the_matching_door_task"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "51f4dee74dfbd4c35522acce0cf60a32b0bdb77ce88356ec22dd2d9414ef35a0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T09:15:29Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "7388f4c91d89d8d061efbdc78aca874ba181a4d2eae48f99f4efca9a9d8d975b",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@f82374ebc"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4397760,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "vehicle",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/vehicle/Heli_FindDoor.c",
+  "symbol": "Heli_FindDoor"
+ }
+}

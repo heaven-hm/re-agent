@@ -31,12 +31,19 @@ extern void win32_difftest_reset_clock(void);
 
 /* Guest memory regions compared on every differential call:
  *   0. Scratch / TIB        : [0x00010000 .. 0x00400000)
- *   1. Image .data + .bss   : [0x00530000 .. 0x00C40000)
+ *   1. Image .data + .bss   : [0x00400000 .. 0x01000000)
  *   2. Caller stack         : [call_esp + 4 .. 0x01800000)
  *   3. Active guest heap    : [0x02000000 .. 0x03000000)
+ *
+ * Region 1 spans the whole image window rather than its .data+.bss span
+ * (0x00530000..0x00C40000): a fixture may place an object anywhere in the
+ * image range, and the restore must cover it or the src leg starts from what
+ * the retail leg wrote there. PROJ-6 measured a seed at 0x00C6xxxx surviving
+ * retail into the src leg (2026-12-24). The 12 MiB snapshot per leg is the cost
+ * of including every seeded address in both the restore and the comparison.
  */
-#define IMG_DATA_LO  0x00530000u
-#define IMG_DATA_HI  0x00C40000u
+#define IMG_DATA_LO  GUEST_IMAGE_BASE
+#define IMG_DATA_HI  GUEST_STACK_BASE
 #define HEAP_CMP_LO  GUEST_HEAP_BASE
 #define HEAP_CMP_HI  0x03000000u
 #define STACK_HI     (GUEST_STACK_BASE + GUEST_STACK_SIZE)

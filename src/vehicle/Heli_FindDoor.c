@@ -17,11 +17,11 @@
 
 Task * Heli_FindDoor(Heli * heli)
 {
+  rt_native_method_enter(0x00431AC0u, "Heli_FindDoor", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)));
   int32_t handle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
   uint32_t type;
 
   type = HeliDoor_GetType();
-  Task_FindChild(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((handle + 0xe8)))))))), (uint16_t)(type));
-  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  return Task_FindChild(((Task *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)((handle + 0xe8)))))))), (uint16_t)(type));
 
 }
