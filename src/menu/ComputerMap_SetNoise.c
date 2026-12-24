@@ -18,7 +18,7 @@
 void ComputerMap_SetNoise(ComputerMap * computerMap, uint32_t noise_level_bits, int32_t noise_time)
 {
   rt_native_method_enter(0x0046A080u, "ComputerMap_SetNoise", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerMap)), (uint64_t)(uint32_t)(noise_level_bits), (uint64_t)(uint32_t)(noise_time));
-  int32_t map = (int32_t)igi_guest_addr((const void *)(computerMap));
+  int32_t map = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerMap)))));
   uint32_t level = noise_level_bits;
   uint32_t time = (uint32_t)noise_time;
   *((uint32_t *)igi_ptr((uintptr_t)((map + 0x7c)))) = time;
