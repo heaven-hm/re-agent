@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 773 |
-| - oracle bucket | 773 |
+| VERIFIED (total) | 776 |
+| - oracle bucket | 776 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 773 |
+| VERIFIED | 776 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9340,6 +9340,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Mesh3D_GetVertex` @ `0x004D0970`
+
+- Source: `src/render/Mesh3D_GetVertex.c`
+- Test: `tests/native/test_Mesh3D_GetVertex.py::test_Mesh3D_GetVertex_scales_indexed_vertex`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D0970, executed in the Unicorn oracle.
+- Fixture provenance: A seeded mesh vertex chain and scale vector at index 1.
+- Observables compared: out x,y,z
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Mesh3D_GetWorldVertex` @ `0x004D0A50`
+
+- Source: `src/render/Mesh3D_GetWorldVertex.c`
+- Test: `tests/native/test_Mesh3D_GetWorldVertex.py::test_Mesh3D_GetWorldVertex_transforms_indexed_world_vertex`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D0A50, executed in the Unicorn oracle.
+- Fixture provenance: A seeded identity transform and scaled vertex at index 0.
+- Observables compared: out world x,y,z
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Line2_Intersect` @ `0x005251D0`
+
+- Source: `src/misc/Line2_Intersect.c`
+- Test: `tests/native/test_Line2_Intersect.py::test_Line2_Intersect_intersects_two_segments`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005251D0, executed in the Unicorn oracle.
+- Fixture provenance: Two crossing segments with a seeded intersection.
+- Observables compared: out x,y
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Config_GetActivePlayerProfileIndex` @ `0x00405010`
 
 - Source: `src/config/Config_GetActivePlayerProfileIndex.c`
@@ -9454,7 +9490,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2176 retail-evidenced functions; only the entries
+1. Manually inspect the 2179 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
