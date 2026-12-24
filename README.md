@@ -122,7 +122,7 @@ Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
 | REVIEW_FAILED | **0** | 0.0% |
 | NOT_REVIEWED | **0** | 0.0% |
 
-*Counts read from the dispatch totals re-measured at `cf14be573` and the review ledger's records; commit `426a929da`, 2026-12-24. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
+*Counts read from the dispatch totals re-measured at `cf14be573` and the review ledger's records; commit `e0c9496c8`, 2026-12-24. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
 
 <!-- status-table:end -->
 

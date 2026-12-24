@@ -155,7 +155,7 @@ EVIDENCE_BATCH_NAMES = [
 
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
-    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval'}
+    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval', 'HitZone_ClearHit', 'Regex_Push', 'Regex_Pop', 'MenuManager_SetFocus', 'SectorObject_MatchLightmaps', 'Particle2D_Remove', 'SlideBar_SetRange', 'GlobalLightKeyframe_Delete', 'TransparencyList_Start'}
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
@@ -767,3 +767,68 @@ def test_menu_expr_eval_guest_parity(emu: Emu) -> None:
     emu.reset()
     entry = emu.alloc(0x10)
     _assert_guest_identical(emu, "MenuExpr_Eval", [entry])
+
+
+def test_hit_zone_clear_hit_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    slot = emu.alloc(0x10); arg = emu.alloc(0x40); obj = emu.alloc(0x80)
+    emu.u32(slot, arg); emu.u32(arg + 0x20, obj)
+    _assert_guest_identical(emu, "HitZone_ClearHit", [slot, slot])
+
+
+def test_regex_push_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    stack = emu.alloc(0x40); top = emu.alloc(4)
+    _assert_guest_identical(emu, "Regex_Push", [stack, top, 0x11, 4, 2, 3])
+
+
+def test_regex_pop_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    stack = emu.alloc(0x20); top = emu.alloc(4); state = emu.alloc(4)
+    pos = emu.alloc(4); groups = emu.alloc(4); depth = emu.alloc(4)
+    _assert_guest_identical(emu, "Regex_Pop", [stack, top, state, pos, groups, depth])
+
+
+def test_menu_manager_set_focus_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    menu = emu.alloc(0x250); old = emu.alloc(0x50); new = emu.alloc(0x50)
+    emu.u32(menu + 0x38, old); emu.u32(menu + 0x3C + 4, new)
+    _assert_guest_identical(emu, "MenuManager_SetFocus", [menu, 1])
+
+
+def test_sector_object_match_lightmaps_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    obj = emu.alloc(0x80); arg = emu.alloc(8); model = emu.alloc(8)
+    emu.u32(model + 4, 0x1234); emu.u32(obj + 0x6C, 0x1234); emu.u32(arg, model)
+    _assert_guest_identical(emu, "SectorObject_MatchLightmaps", [obj, arg])
+
+
+def test_particle2d_remove_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    task = emu.alloc(0x100); arr = emu.alloc(0x10)
+    emu.u32(task + 0x6C, arr); emu.u32(task + 0xF0, 3)
+    emu.u32(arr, 0x10); emu.u32(arr + 4, 0x20); emu.u32(arr + 8, 0x30); emu.u32(arr + 12, 0x40)
+    _assert_guest_identical(emu, "Particle2D_Remove", [task, 1])
+
+
+def test_slide_bar_set_range_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    slide = emu.alloc(0x250); p1 = emu.alloc(0x40); p2 = emu.alloc(0x40)
+    emu.u32(p1 + 0x2C, 0x40); emu.u32(p2 + 0x2C, 0x50)
+    emu.u32(slide + 0x98, p1); emu.u32(slide + 0x9C, p2)
+    _assert_guest_identical(emu, "SlideBar_SetRange", [slide, 0x10, 0x20, 0x30, 0x40, 0x50])
+
+
+def test_global_light_keyframe_delete_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    item = emu.alloc(0x20); target = emu.alloc(0x1A0)
+    emu.u32(item + 0x14, target)
+    _assert_guest_identical(emu, "GlobalLightKeyframe_Delete", [item])
+
+
+def test_transparency_list_start_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    node = emu.alloc(0x10); state = emu.alloc(0x80)
+    emu.u32(node + 0xC, state); emu.u32(state + 0x6C, 0x10)
+    emu.u32(state + 0x70, 0x20); emu.u32(state + 0x74, 0x30); emu.u32(state + 0x78, 0x40)
+    _assert_guest_identical(emu, "TransparencyList_Start", [node])
