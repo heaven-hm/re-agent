@@ -278055,6 +278055,348 @@
    "test_nodes": [
     "tests/native/test_DiscardTerrain_CollQuery.py::test_DiscardTerrain_CollQuery_clears_inside_query_flags"
    ]
+  },
+  {
+   "symbol": "GunShot_AddBullet",
+   "address": "0x0047B190",
+   "module": "weapon",
+   "source": "src/weapon/GunShot_AddBullet.c",
+   "signature": "void GunShot_AddBullet(GunShot * gunShot, Vec3d * pos, Vec3f * dir, char * text2, int intValue, int intValue4)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_GunShot_AddBullet.py::test_GunShot_AddBullet_writes_one_bullet_slot"
+   ],
+   "test_files": [
+    "tests/native/test_GunShot_AddBullet.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GunShot_AddBullet.py::test_GunShot_AddBullet_writes_one_bullet_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_GunShot_AddBullet.py"
+    ],
+    "watch": [
+     "tests/native/test_GunShot_AddBullet.py"
+    ],
+    "direct_check": [
+     "tests/native/test_GunShot_AddBullet.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0047B190: GunShot_AddBullet"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/weapon/GunShot_AddBullet.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "2ea8e9f78",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_GunShot_AddBullet.py::test_GunShot_AddBullet_writes_one_bullet_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0047B190, executed in the Unicorn oracle.",
+    "fixture_provenance": "An empty fifteen-slot bullet list, a seeded bullet type with a half-speed float, and one position/direction pair.",
+    "observables": [
+     "bullet list pointer",
+     "bullet record fields",
+     "list counters"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "BoneObj_InitAnimInst",
+   "address": "0x004D4F60",
+   "module": "anim",
+   "source": "src/anim/BoneObj_InitAnimInst.c",
+   "signature": "void BoneObj_InitAnimInst(AnimInst * animInst, AnimDesc * animDesc, unsigned int uintValue, int intValue, int intValue2, int intValue3)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BoneObj_InitAnimInst.py::test_BoneObj_InitAnimInst_initialises_an_anim_instance_with_negated_global"
+   ],
+   "test_files": [
+    "tests/native/test_BoneObj_InitAnimInst.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_BoneObj_InitAnimInst.py::test_BoneObj_InitAnimInst_initialises_an_anim_instance_with_negated_global": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_BoneObj_InitAnimInst.py"
+    ],
+    "watch": [
+     "tests/native/test_BoneObj_InitAnimInst.py"
+    ],
+    "direct_check": [
+     "tests/native/test_BoneObj_InitAnimInst.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D4F60: BoneObj_InitAnimInst"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/BoneObj_InitAnimInst.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "2ea8e9f78",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_BoneObj_InitAnimInst.py::test_BoneObj_InitAnimInst_initialises_an_anim_instance_with_negated_global",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4F60, executed in the Unicorn oracle.",
+    "fixture_provenance": "A zeroed skeleton table slot, a two-node animation description, and flags selecting the negated global-fade branch.",
+    "observables": [
+     "anim instance fields",
+     "source offset copies",
+     "negated fade global"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Qvm_OpPushF",
+   "address": "0x004BE9A0",
+   "module": "qtask",
+   "source": "src/qtask/Qvm_OpPushF.c",
+   "signature": "void Qvm_OpPushF(Qvm * qvm)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Qvm_OpPushF.py::test_Qvm_OpPushF_pushes_float_from_instruction_stream"
+   ],
+   "test_files": [
+    "tests/native/test_Qvm_OpPushF.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Qvm_OpPushF.py::test_Qvm_OpPushF_pushes_float_from_instruction_stream": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Qvm_OpPushF.py"
+    ],
+    "watch": [
+     "tests/native/test_Qvm_OpPushF.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Qvm_OpPushF.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004BE9A0: Qvm_OpPushF"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/Qvm_OpPushF.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "2ea8e9f78",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Qvm_OpPushF.py::test_Qvm_OpPushF_pushes_float_from_instruction_stream",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004BE9A0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A seeded Qvm operand stream, stack and type arrays, with the opcode pointer at stream offset four.",
+    "observables": [
+     "qvm offset increment",
+     "value stack slot",
+     "type stack slot"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -280335,8 +280677,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 783,
-  "VERIFIED_oracle_bucket": 783,
+  "VERIFIED_total": 786,
+  "VERIFIED_oracle_bucket": 786,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -280344,7 +280686,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2439
+  "total_records": 2442
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -280358,7 +280700,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 783,
+  "VERIFIED": 786,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,

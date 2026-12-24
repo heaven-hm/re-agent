@@ -107,3 +107,7 @@
 0x004FD4E0 Particle2D_GetLight src/fx/Particle2D_GetLight.c  # x87: fld m32, fmul, faddp, fstp m32
 0x00518E50 Water_TestPoints src/fx/Water_TestPoints.c  # x87: fld m64, fcomp, fadd, fld m32
 0x0052BF00 DiscardTerrain_CollQuery src/discardterrain/DiscardTerrain_CollQuery.c  # x87: fld m64, fcomp, fstp m64
+# --- x87 batch 13 (2026-12-25) ---
+0x0047B190 GunShot_AddBullet src/weapon/GunShot_AddBullet.c  # x87: fld m32, fmul m32, fstp m32
+0x004D4F60 BoneObj_InitAnimInst src/anim/BoneObj_InitAnimInst.c  # x87: fld m32, fchs, fstp m32
+0x004BE9A0 Qvm_OpPushF src/qtask/Qvm_OpPushF.c  # x87: fld m32, fstp m32
