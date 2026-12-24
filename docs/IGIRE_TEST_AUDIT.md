@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch9` at `213294799` - 213294799 Activate D3DQVertex_SetTextureStates and Direct3DRender_DeinitModels
-**Integration base:** `origin/develop` at `6d0f14323` (merge-base `0d5b546ac`)
+**Branch:** branch `swarm2700/indirect-call-batch9` at `dad1b6851` - dad1b6851 Record golden vectors and review evidence for batch 9
+**Integration base:** `origin/develop` at `60c46a025` (merge-base `0d5b546ac`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2347 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 274 (274 names, 274 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Active C11 natives | 2351 | `build/gen/active_src_files.txt` |
+| Verified manifest entries | 275 (275 names, 275 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2335 | tree |
+| `tests/native/test_*.py` files | 2340 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2309 of 2493 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2314 of 2498 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **274 / 274**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **270 / 274**
-- Entries without any recorded passing retail comparison in the last session: **274** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **275 / 275**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **271 / 275**
+- Entries without any recorded passing retail comparison in the last session: **275** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -43,16 +43,16 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 `docs/igire_gap_classification.json` carries the per-name classification; `docs/igire_test_audit.json` carries the same entries with their ledger status.
 
-- Targets with their own `tests/native/test_<Name>.py`: **855**; without: **247** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
-- Those 247 gap targets: NO_TEST 2, PARTIALLY_TESTED 245; with a passing retail comparison anywhere: **0**.
+- Targets with their own `tests/native/test_<Name>.py`: **856**; without: **246** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
+- Those 246 gap targets: NO_TEST 2, PARTIALLY_TESTED 244; with a passing retail comparison anywhere: **0**.
 
 - Targets with a passing retail-verified execution anywhere: **0 / 1102**; without: **1102** (named in the JSON ledger).
 
 ## Documented limits (recorded, not fixed)
 
-1. **247 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
+1. **246 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2345 of 2347 active hooks have no passing retail comparison** in the last recorded session: 2 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2349 of 2351 active hooks have no passing retail comparison** in the last recorded session: 2 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,13 +62,21 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-4 test files exist on the integration base and are absent from this branch: **2** per-function native tests and **2** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+12 test files exist on the integration base and are absent from this branch: **5** per-function native tests and **7** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
 | `tests/golden/camera/Viewport_Shutdown.json` | test module | 85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family) |
 | `tests/golden/human/HumanCamera_Close.json` | test module | 85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family) |
+| `tests/golden/lzss/Lzss_Decompress.json` | test module | b72899bfe Activate Lzss_Decompress with retail differential evidence |
+| `tests/golden/misc/Adpcm_Init.json` | test module | c1edcf65e Activate Adpcm_Init through its 16-bit channels argument |
+| `tests/igire/animcam_dirlight_test.py` | test module | e492bdd96 port: IGI-RE animcam_dirlight and litmap_lensflare scenario files |
+| `tests/igire/define_fade_test.py` | test module | db2efb8cf port: IGI-RE define_fade scenario file (4 executed cases, rest blocked markers) |
+| `tests/igire/litmap_lensflare_test.py` | test module | 5f8d68e0b port: fix the lensflare fixture layout and block the terrain-dependent create/delete cases |
+| `tests/native/test_Adpcm_Init.py` | per-function test | c1edcf65e Activate Adpcm_Init through its 16-bit channels argument |
 | `tests/native/test_HumanCamera_Close.py` | per-function test | 85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family) |
+| `tests/native/test_Lzss_Decompress.py` | per-function test | b72899bfe Activate Lzss_Decompress with retail differential evidence |
+| `tests/native/test_SplinePathNode_Delete.py` | per-function test | ad18c0d28 test: SplinePathNode_Delete fixture (anim family, batch 2) |
 | `tests/native/test_Viewport_Shutdown.py` | per-function test | 85224dd80 activate Viewport_Shutdown and HumanCamera_Close (extra-out family) |
 
 ## Test modules in this tree
@@ -77,8 +85,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2335 | 2335 | 2207 |
-| **total** | **2493** | **2493** | **2309** |
+| `native` | 2340 | 2340 | 2212 |
+| **total** | **2498** | **2498** | **2314** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -221,6 +229,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AddAmmo_Close.py` | 1 | 1 | yes |
 | `tests/native/test_AddAmmo_Create.py` | 1 | 1 | yes |
 | `tests/native/test_AddAmmo_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Adpcm_Init.py` | 1 | 1 | yes |
 | `tests/native/test_Afterburner_Close.py` | 1 | 1 | yes |
 | `tests/native/test_AlarmControl_Close.py` | 1 | 1 | yes |
 | `tests/native/test_AlarmControl_Create.py` | 1 | 1 | yes |
@@ -1078,6 +1087,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanAttach_Detect.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_AddHuman.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_CleanupList.py` | 1 | 1 | yes |
+| `tests/native/test_HumanCamera_Close.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_ControlListInput.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_DeathCameraEnter.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_FirstPersonEnter.py` | 1 | 1 | yes |
@@ -1327,6 +1337,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_LocalDevice_Tell.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_Write.py` | 1 | 1 | yes |
 | `tests/native/test_Lzss_ContractNode.py` | 2 | 2 | yes |
+| `tests/native/test_Lzss_Decompress.py` | 1 | 1 | yes |
 | `tests/native/test_Lzss_FindNextNode.py` | 2 | 2 | yes |
 | `tests/native/test_Lzss_Register.py` | 1 | 2 | yes |
 | `tests/native/test_M16A2_Close.py` | 1 | 1 | yes |
@@ -2067,6 +2078,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SplinePathGuide_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePathGuide_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePathNode_Close.py` | 1 | 1 | yes |
+| `tests/native/test_SplinePathNode_Delete.py` | 4 | 4 | yes |
 | `tests/native/test_SplinePathNode_GetInfo.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePathNode_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePath_Close.py` | 1 | 1 | yes |
@@ -2311,6 +2323,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Viewport_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_ResetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_SetFog.py` | 1 | 1 | yes |
+| `tests/native/test_Viewport_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_VirModel_Add.py` | 1 | 1 | yes |
 | `tests/native/test_VirModel_Get.py` | 4 | 4 | yes |
 | `tests/native/test_VirModel_InitAllLods.py` | 1 | 1 | yes |
@@ -2496,7 +2509,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/test_c11_natives_list_report_counts.py` | 6 | 6 | yes |
 | `tests/test_cfg_differential.py` | 7 | 7 | no |
 | `tests/test_ci_suite_split.py` | 3 | 4 | no |
-| `tests/test_coverage_consistency.py` | 4 | 4 | yes |
+| `tests/test_coverage_consistency.py` | 5 | 5 | yes |
 | `tests/test_coverage_registry.py` | 7 | 7 | no |
 | `tests/test_coverage_score_register.py` | 7 | 7 | yes |
 | `tests/test_debt_register_rows.py` | 4 | 4 | no |
@@ -2520,7 +2533,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/test_harness_ret_mask.py` | 5 | 7 | no |
 | `tests/test_harness_session_restart.py` | 2 | 2 | yes |
 | `tests/test_igi_call_guest.py` | 4 | 4 | no |
-| `tests/test_igi_verify_gate.py` | 76 | 76 | yes |
+| `tests/test_igi_verify_gate.py` | 78 | 78 | yes |
 | `tests/test_igire_assist.py` | 2 | 2 | yes |
 | `tests/test_independent_review.py` | 9 | 9 | no |
 | `tests/test_live_engine_boot.py` | 1 | 1 | yes |
@@ -2561,7 +2574,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/test_sweep_entry_point_lookup.py` | 2 | 2 | no |
 | `tests/test_typed_globals.py` | 4 | 4 | no |
 | `tests/test_unicorn_parity.py` | 1 | 1 | yes |
-| `tests/test_us_catalog_guest_parity.py` | 48 | 51 | no |
+| `tests/test_us_catalog_guest_parity.py` | 49 | 52 | no |
 | `tests/test_us_native_batch.py` | 2 | 2 | yes |
 | `tests/test_us_verified_igire.py` | 114 | 131 | yes |
 | `tests/test_verified_native_manifest_coverage.py` | 3 | 3 | no |
