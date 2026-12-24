@@ -17,12 +17,13 @@
 
 void TaskEvent_WarnLeaks(void)
 {
+  rt_native_method_enter(0x00401270u, "TaskEvent_WarnLeaks", 0u);
   char * charPtr1;
 
   charPtr1 = &globalData_0054f932;
   do {
     if (*charPtr1 != '\0') {
-      Warning_Show((const char *)(uintptr_t)(string_QTask_event_not_deallocated_0053618c));
+      Warning_Show(((const char *)igi_ptr((uintptr_t)((string_QTask_event_not_deallocated_0053618c)))));
     }
     charPtr1 = charPtr1 + 6;
   } while ((int32_t)charPtr1 < 0x54ff26);
