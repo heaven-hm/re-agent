@@ -1,0 +1,95 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Mp5sd_Unzoom-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6022086,
+      "bytes": "0600"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10972164,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11106040,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2562a486dab6f4229003733687a4c188c3e2385326322aef6187c4dbd8ca5307",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 6022086,
+      "bytes": "0600"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10972164,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11106040,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mp5sd_Unzoom:0",
+    "test_node": "tests/native/test_Mp5sd_Unzoom.py::test_Mp5sd_Unzoom"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5315793594d7467a85f2ea11d64a5675a24fe1b0a3d2d52a23f4511e4b57ccdb",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4667792,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "mp",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Mp5sd_Unzoom(ZoomGun * zoomGun)",
+  "source": "src/mp/Mp5sd_Unzoom.c",
+  "symbol": "Mp5sd_Unzoom"
+ }
+}

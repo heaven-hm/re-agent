@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Gun_DrawHandler_skips_when_hidden_and_ammo_display_is_five-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "0800"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11109120,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "70929bd47300cad0a7bea4516d90ab9225ca143df9c4f2ac44b41469d1b8186a",
+   "inputs": {
+    "args": [
+     33556256
+    ],
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "0800"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11109120,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_DrawHandler:0",
+    "test_node": "tests/native/test_Gun_DrawHandler.py::test_Gun_DrawHandler_skips_when_hidden_and_ammo_display_is_five"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Gun_DrawHandler_calls_when_rounds_are_nonzero-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "0800"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "20070002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11109120,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "70929bd47300cad0a7bea4516d90ab9225ca143df9c4f2ac44b41469d1b8186a",
+   "inputs": {
+    "args": [
+     33556256
+    ],
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "0800"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11109120,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_DrawHandler:1",
+    "test_node": "tests/native/test_Gun_DrawHandler.py::test_Gun_DrawHandler_calls_when_rounds_are_nonzero"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Gun_DrawHandler_calls_when_display_is_not_five-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "0800"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "20070002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11109120,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "70929bd47300cad0a7bea4516d90ab9225ca143df9c4f2ac44b41469d1b8186a",
+   "inputs": {
+    "args": [
+     33556256
+    ],
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "0800"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11109120,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_DrawHandler:2",
+    "test_node": "tests/native/test_Gun_DrawHandler.py::test_Gun_DrawHandler_calls_when_display_is_not_five"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fed2e2d8730dc20e2f3a12d91eb8fbcab03d9f4f5d6cb1e2f4af9fd36bf8495e",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:18:59Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4688240,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "weapon",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Gun_DrawHandler(Gun * gun)",
+  "source": "src/weapon/Gun_DrawHandler.c",
+  "symbol": "Gun_DrawHandler"
+ }
+}

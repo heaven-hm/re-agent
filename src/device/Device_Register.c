@@ -15,13 +15,14 @@
  */
 #include "device.h"
 
-uint32_t Device_Register(uint32_t device_type, CodePointer * register_callback)
+uint32_t Device_Register(uint32_t device_type, GuestCodePointer register_callback)
 {
-  int32_t device_index;
+  rt_native_method_enter(0x004B1B90u, "Device_Register", 2u, (uint64_t)(uint32_t)(device_type), (uint64_t)(uint32_t)(register_callback));
+  uint32_t arguments[1] = { device_type };
+  uint32_t device_index = igi_call_guest(register_callback, 1u, arguments);
 
-  device_index = (*register_callback)(device_type);
-  if (device_index != 0) {
-    *(uint32_t *)(&globalData_00943708 + device_index * 0x8c) = 1;
+  if (device_index != 0u) {
+    *(uint32_t *)igi_ptr((uintptr_t)(0x00943708u + device_index * 0x8cu)) = 1u;
   }
-  return 0;
+  return device_index;
 }
