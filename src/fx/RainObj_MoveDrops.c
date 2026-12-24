@@ -18,34 +18,22 @@
 void RainObj_MoveDrops(RainObj * rainObj)
 {
   rt_native_method_enter(0x004F70B0u, "RainObj_MoveDrops", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rainObj)));
-  uint8_t * object = (uint8_t *)igi_ptr((uintptr_t)rainObj);
-  int32_t index;
-  uint32_t drop;
-
-  index = 0;
-  while (index < *((int32_t *)igi_ptr((uintptr_t)(object + 0x2ca8)))) {
-    __typeof__(1.0) x;
-    __typeof__(1.0) y;
-    __typeof__(1.0) z;
-    __typeof__(1.0) limit;
-
-    drop = *((uint32_t *)igi_ptr((uintptr_t)(object + 0x2b4c + index * 4)));
-    x = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(drop + 0x0c)))) +
-        (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(drop + 0x00))));
-    y = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(drop + 0x10)))) +
-        (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(drop + 0x04))));
-    z = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(drop + 0x14)))) +
-        (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(drop + 0x08))));
-    *((uint32_t *)igi_ptr((uintptr_t)(drop + 0x00))) = igi_float_bits(x);
-    *((uint32_t *)igi_ptr((uintptr_t)(drop + 0x04))) = igi_float_bits(y);
-    *((uint32_t *)igi_ptr((uintptr_t)(drop + 0x08))) = igi_float_bits(z);
-    limit = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(object + 0x2c7c)))) *
-        (__typeof__(1.0))igi_bits_float(0xbf000000u);
-    if (z < limit) {
-      RainObj_RemoveDrop(((RainObj *)igi_ptr((uintptr_t)(rainObj))), (int)index);
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rainObj)))));
+  int32_t drop_count = *((int32_t *)igi_ptr((uintptr_t)((result + 0x2ca8))));
+  if (0 < drop_count) {
+    for (int32_t idx = 0; idx < drop_count; idx++) {
+      int32_t drop = *((int32_t *)igi_ptr((uintptr_t)((result + 0x2b4c + idx * 4))));
+      uint32_t x = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((drop + 0x0))))) + igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((drop + 0xc))))));
+      uint32_t y = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((drop + 0x4))))) + igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((drop + 0x10))))));
+      uint32_t z = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((drop + 0x8))))) + igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((drop + 0x14))))));
+      *((uint32_t *)igi_ptr((uintptr_t)((drop + 0x0)))) = x;
+      *((uint32_t *)igi_ptr((uintptr_t)((drop + 0x4)))) = y;
+      *((uint32_t *)igi_ptr((uintptr_t)((drop + 0x8)))) = z;
+      uint32_t limit = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((result + 0x2c7c))))) * igi_bits_float(0xbf000000u));
+      if (igi_bits_float(z) < igi_bits_float(limit)) {
+        RainObj_RemoveDrop(((RainObj *)igi_ptr((uintptr_t)((result)))), (int)(idx));
+      }
     }
-    index = index + 1;
   }
   return;
-
 }

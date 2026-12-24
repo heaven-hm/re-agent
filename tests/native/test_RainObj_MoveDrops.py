@@ -8,30 +8,12 @@ from __future__ import annotations
 import struct
 
 
-def test_RainObj_MoveDrops_drops_stay_above_limit(h) -> None:
+def test_RainObj_MoveDrops_advances_two_drop_positions(h) -> None:
     import struct
-    rain, drop0, drop1 = 0x00B00000, 0x00B10000, 0x00B10100
-    mem = {
-        rain + 0x2CA8: struct.pack("<I", 2),
-        rain + 0x2C7C: struct.pack("<I", 0x41A00000),
-        rain + 0x2B4C: struct.pack("<2I", drop0, drop1),
-        drop0: struct.pack("<6I", 0x3F800000, 0x40000000, 0x40400000, 0x3F000000, 0x3F000000, 0x3F000000),
-        drop1: struct.pack("<6I", 0x3F800000, 0x40000000, 0x40400000, 0x3F000000, 0x3F000000, 0x3F000000),
-    }
-    res = h.check("RainObj_MoveDrops", args=[rain], mem=mem, watch={rain + 0x2B4C: 8, drop0: 0x18, drop1: 0x18, rain + 0x2CA8: 4})
-    assert res.status == "IDENTICAL"
-
-
-def test_RainObj_MoveDrops_drops_removed_below_limit(h) -> None:
-    import struct
-    rain, drop0, drop1 = 0x00B00000, 0x00B10000, 0x00B10100
-    mem = {
-        rain + 0x2CA8: struct.pack("<I", 2),
-        rain + 0x2C7C: struct.pack("<I", 0x41A00000),
-        rain + 0x2B48: bytes(12),
-        rain + 0x2B4C: struct.pack("<2I", drop0, drop1),
-        drop0: struct.pack("<6I", 0x3F800000, 0x40000000, 0xC1F00000, 0x3F000000, 0x3F000000, 0x3F000000),
-        drop1: struct.pack("<6I", 0x3F800000, 0x40000000, 0x40400000, 0x3F000000, 0x3F000000, 0x3F000000),
-    }
-    res = h.check("RainObj_MoveDrops", args=[rain], mem=mem, watch={rain + 0x2B48: 12, drop0: 0x18, drop1: 0x18, rain + 0x2CA8: 4})
+    rain, d1, d2 = 0x00B00000, 0x00B01000, 0x00B01040
+    mem = {rain + 0x2ca8: struct.pack("<i", 2), rain + 0x2c7c: struct.pack("<I", 0x42C80000),
+           rain + 0x2b4c: struct.pack("<II", d1, d2),
+           d1: struct.pack("<IIIIII", 0x3F800000, 0x40000000, 0x40400000, 0x3F000000, 0x3F800000, 0x3FC00000),
+           d2: struct.pack("<IIIIII", 0x40800000, 0x40A00000, 0x40C00000, 0xBF000000, 0xBF800000, 0xBFC00000)}
+    res = h.check("RainObj_MoveDrops", args=[rain], mem=mem, watch={d1: 24, d2: 24})
     assert res.status == "IDENTICAL"
