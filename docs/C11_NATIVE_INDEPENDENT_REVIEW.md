@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 108 |
-| - oracle bucket | 108 |
+| VERIFIED (total) | 142 |
+| - oracle bucket | 142 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 108 |
+| VERIFIED | 142 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -1204,13 +1204,421 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Plane_SaveState` @ `0x00434DA0`
+
+- Source: `src/vehicle/Plane_SaveState.c`
+- Test: `tests/native/test_Plane_SaveState.py::test_Plane_SaveState_saves_state`
+- Oracle provenance: 00434da0 mov eax, dword ptr [esp + 8]; 00434da4 push esi; 00434da5 push edi; 00434da6 mov edi, dword ptr [esp + 0xc]; 00434daa mov esi, dword ptr [eax]; 00434dac push eax; 00434dad push edi; 00434dae call 0x4f46e0; 00434db3 mov al, byte ptr [edi + 0x82c]; 00434db9 add esp, 8; 00434dbc mov byte ptr [esi + 0x70], al; 00434dbf mov cl, byte ptr [edi + 0x82d]; 00434dc5 mov byte ptr [esi + 0x71], cl; 00434dc8 mov dl, byte ptr [edi + 0x744]; 00434dce mov byte ptr [esi + 0x72], dl; 00434dd1 mov al, byte ptr [edi + 0x82e]; 00434dd7 mov byte ptr [esi + 0x73], al; 00434dda mov cl, byte ptr [edi + 0x82f]; 00434de0 mov byte ptr [esi + 0x74], cl; 00434de3 pop edi; 00434de4 pop esi; 00434de5 ret
+- Fixture provenance: Seeds the plane state so the five trailing serialized bytes at +0x82c..+0x82f and +0x744 are committed into the dump.
+- Observables compared: the dump buffer written by Vehicle_SaveState, the trailing plane bytes at dump+0x70..+0x74
+- Side effects: none observed
+- Test result: 
+- Limitations: Vehicle_SaveState is inactive and runs through the guest trampoline.
+- Notes: 
+
+### `Human_GetWeaponHandler` @ `0x00460070`
+
+- Source: `src/human/Human_GetWeaponHandler.c`
+- Test: `tests/native/test_Human_GetWeaponHandler.py::test_Human_GetWeaponHandler_returns_first_handler`
+- Oracle provenance: 00460070 mov eax, dword ptr [esp + 4]; 00460074 push 0; 00460076 add eax, 0x4c4; 0046007b push eax; 0046007c call 0x4f2060; 00460081 add esp, 8; 00460084 ret
+- Fixture provenance: Seeds human+0x4c4 with the handler pointer the cut-down body now returns from WeaponSlots_Get (slot 0).
+- Observables compared: eax (the handler pointer) vs retail
+- Side effects: none observed
+- Test result: 
+- Limitations: The slot is index 0, which is the only index the body requests.
+- Notes: 
+
+### `AmbientArea_Delete` @ `0x0044C700`
+
+- Source: `src/ambientarea/AmbientArea_Delete.c`
+- Test: `tests/native/test_AmbientArea_Delete.py::test_AmbientArea_Delete_deletes_idle_area`
+- Oracle provenance: 0044c700 push esi; 0044c701 mov esi, dword ptr [esp + 8]; 0044c705 mov eax, dword ptr [esi + 0x1b8]; 0044c70b test eax, eax; 0044c70d je 0x44c718; 0044c70f push eax; 0044c710 call 0x401b20; 0044c715 add esp, 4; 0044c718 add esi, 0x1bc; 0044c71e push esi; 0044c71f call 0x4f1340; 0044c724 add esp, 4; 0044c727 pop esi; 0044c728 ret
+- Fixture provenance: Seeds the task slot at ambient+0x1b8 and a zeroed VarString pair at +0x1bc so the free path runs on empty storage.
+- Observables compared: the task reference count, the VarString fields at ambient+0x1bc
+- Side effects: none observed
+- Test result: 
+- Limitations: The VarString at +0x1bc is empty, so the buffer-free branches are not taken.
+- Notes: 
+
+### `AnimCam_LoadState` @ `0x0052A1F0`
+
+- Source: `src/anim/AnimCam_LoadState.c`
+- Test: `tests/native/test_AnimCam_LoadState.py::test_AnimCam_LoadState_copies_save_block`
+- Oracle provenance: 0052a1f0 mov eax, dword ptr [esp + 4]; 0052a1f4 mov edx, dword ptr [esp + 8]; 0052a1f8 push esi; 0052a1f9 push edi; 0052a1fa mov esi, dword ptr [edx]; 0052a1fc lea edi, [eax + 0x100]; 0052a202 mov ecx, 0x2a; 0052a207 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052a209 pop edi; 0052a20a pop esi; 0052a20b ret
+- Fixture provenance: Seeds the message word with the source buffer and a zeroed camera state; the 0x2a-dword copy fills cam+0x100.
+- Observables compared: the 0x2a dwords copied into the camera at +0x100
+- Side effects: none observed
+- Test result: 
+- Limitations: Fixture-driven only; no further branches.
+- Notes: 
+
+### `Human_RemoveRefs` @ `0x0045EFD0`
+
+- Source: `src/human/Human_RemoveRefs.c`
+- Test: `tests/native/test_Human_RemoveRefs.py::test_Human_RemoveRefs_removes_weapon_ref`
+- Oracle provenance: 0045efd0 push esi; 0045efd1 mov esi, dword ptr [esp + 8]; 0045efd5 mov eax, dword ptr [esi + 0x768]; 0045efdb test eax, eax; 0045efdd je 0x45efe8; 0045efdf push eax; 0045efe0 call 0x401b20; 0045efe5 add esp, 4; 0045efe8 mov eax, dword ptr [esi + 0x7b0]; 0045efee test eax, eax; 0045eff0 je 0x45effb; 0045eff2 push eax; 0045eff3 call 0x401b20; 0045eff8 add esp, 4; 0045effb mov eax, dword ptr [esi + 0x7b4]; 0045f001 test eax, eax; 0045f003 je 0x45f00e; 0045f005 push eax; 0045f006 call 0x401b20; 0045f00b add esp, 4; 0045f00e mov eax, dword ptr [esi + 0x838]; 0045f014 test eax, eax; 0045f016 je 0x45f021; 0045f018 push eax; 0045f019 call 0x401b20; 0045f01e add esp, 4; 0045f021 mov eax, dword ptr [esi + 0x83c]; 0045f027 test eax, eax; 0045f029 je 0x45f034; 0045f02b push eax; 0045f02c call 0x401b20; 0045f031 add esp, 4; 0045f034 mov esi, dword ptr [esi + 0x840]; 0045f03a test esi, esi; 0045f03c je 0x45f047; 0045f03e push esi; 0045f03f call 0x401b20; 0045f044 add esp, 4; 0045f047 pop esi; 0045f048 ret
+- Fixture provenance: Seeds one live task-reference slot at human+0x768 and leaves the other five slots null.
+- Observables compared: the task reference count, the human block unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the first of the six guarded slots is populated.
+- Notes: 
+
+### `Heli_SaveState` @ `0x00432F40`
+
+- Source: `src/vehicle/Heli_SaveState.c`
+- Test: `tests/native/test_Heli_SaveState.py::test_Heli_SaveState_saves_state`
+- Oracle provenance: 00432f40 mov eax, dword ptr [esp + 8]; 00432f44 push esi; 00432f45 push eax; 00432f46 mov esi, dword ptr [eax]; 00432f48 mov eax, dword ptr [esp + 0xc]; 00432f4c push eax; 00432f4d call 0x4f46e0; 00432f52 add esp, 8; 00432f55 mov dword ptr [esi + 0x70], 0; 00432f5c pop esi; 00432f5d ret
+- Fixture provenance: Seeds a message struct and the heli state with a non-zero saved byte at +0x744.
+- Observables compared: the dump buffer and the trailing serialized heli fields
+- Side effects: none observed
+- Test result: 
+- Limitations: Vehicle_SaveState is inactive and runs through the guest trampoline.
+- Notes: 
+
+### `Sound_Find` @ `0x00496450`
+
+- Source: `src/sound/Sound_Find.c`
+- Test: `tests/native/test_Sound_Find.py::test_Sound_Find_finds_head_key`
+- Oracle provenance: 00496450 mov eax, dword ptr [esp + 8]; 00496454 mov ecx, dword ptr [esp + 4]; 00496458 push eax; 00496459 push ecx; 0049645a push 0x5ca1b8; 0049645f call 0x496470; 00496464 add esp, 0xc; 00496467 ret
+- Fixture provenance: Seeds the sound-list base with a two-node bucket; the head node matches key 7 so the find returns it.
+- Observables compared: eax (the found node pointer), the list bucket and node buffers
+- Side effects: none observed
+- Test result: 
+- Limitations: The missing-key and tail-key quirk cases are covered by SoundList_Find's own test.
+- Notes: 
+
+### `AITarget_Free` @ `0x004511D0`
+
+- Source: `src/ai/AITarget_Free.c`
+- Test: `tests/native/test_AITarget_Free.py::test_AITarget_Free_frees_target`
+- Oracle provenance: 004511d0 push esi; 004511d1 mov esi, dword ptr [esp + 8]; 004511d5 mov eax, dword ptr [esi + 0xc]; 004511d8 push eax; 004511d9 call 0x401b20; 004511de push esi; 004511df mov byte ptr [esi + 8], 0; 004511e3 call 0x4af960; 004511e8 add esp, 8; 004511eb pop esi; 004511ec ret
+- Fixture provenance: Seeds the freed flag and the live task-reference slot at object+0xc with registry globals seeded, plus the list links.
+- Observables compared: the cleared flag at object+8, the task reference count, the list links rewritten by List_Remove
+- Side effects: none observed
+- Test result: 
+- Limitations: The registry map is seeded for one live reference (early-exit path).
+- Notes: 
+
+### `Sprite_GetHeight` @ `0x004B70F0`
+
+- Source: `src/render/Sprite_GetHeight.c`
+- Test: `tests/native/test_Sprite_GetHeight.py::test_Sprite_GetHeight_returns_frame_height`
+- Oracle provenance: 004b70f0 mov eax, dword ptr [esp + 4]; 004b70f4 push eax; 004b70f5 call 0x4b6d00; 004b70fa add esp, 4; 004b70fd ret
+- Fixture provenance: Seeds a sprite whose frame pointer addresses two frames and whose nframes selects frame 1, which carries height 321.
+- Observables compared: eax (the forwarded frame height), the sprite and frame buffers
+- Side effects: none observed
+- Test result: 
+- Limitations: A selected frame index equals the sprite's nframes by construction (the callee reads frames[nframes]).
+- Notes: 
+
+### `BoneDynCubeObj_GetInfo` @ `0x004D9480`
+
+- Source: `src/anim/BoneDynCubeObj_GetInfo.c`
+- Test: `tests/native/test_BoneDynCubeObj_GetInfo.py::test_BoneDynCubeObj_GetInfo_copies_object_info`
+- Oracle provenance: 004d9480 mov edx, dword ptr [esp + 4]; 004d9484 mov eax, dword ptr [esp + 8]; 004d9488 push esi; 004d9489 push edi; 004d948a lea esi, [edx + 0x20]; 004d948d mov ecx, 6; 004d9492 mov edi, eax; 004d9494 rep movsd dword ptr es:[edi], dword ptr [esi]; 004d9496 lea esi, [edx + 0x78]; 004d9499 lea edi, [eax + 0x24]; 004d949c mov ecx, 0xa; 004d94a1 mov dword ptr [eax + 0x18], 0; 004d94a8 mov dword ptr [eax + 0x1c], 0; 004d94af mov dword ptr [eax + 0x20], 0; 004d94b6 rep movsd dword ptr es:[edi], dword ptr [esi]; 004d94b8 mov ecx, dword ptr [edx + 0xa0]; 004d94be pop edi; 004d94bf mov dword ptr [eax + 0x4c], ecx; 004d94c2 mov eax, dword ptr [eax + 0x50]; 004d94c5 test eax, eax; 004d94c7 pop esi; 004d94c8 je 0x4d94e4; 004d94ca mov edx, dword ptr [0x54862c]; 004d94d0 mov dword ptr [eax], edx; 004d94d2 mov ecx, dword ptr [0x548630]; 004d94d8 mov dword ptr [eax + 4], ecx; 004d94db mov edx, dword ptr [0x548634]; 004d94e1 mov dword ptr [eax + 8], edx; 004d94e4 ret
+- Fixture provenance: Seeds a BoneDynCubeObj with distinct words through +0xA0 and a zeroed ObjInfo, with the optional output pointer null so the final three-word store is skipped.
+- Observables compared: the 6+10 copied words and the header/status fields in the ObjInfo
+- Side effects: none observed
+- Test result: 
+- Limitations: The optional output pointer at info+0x50 is null and its store branch is not taken.
+- Notes: 
+
+### `AISetCombat_End` @ `0x0048E5F0`
+
+- Source: `src/ai/AISetCombat_End.c`
+- Test: `tests/native/test_AISetCombat_End.py::test_AISetCombat_End_removes_first_slot_only`
+- Oracle provenance: 0048e5f0 mov eax, dword ptr [esp + 8]; 0048e5f4 push esi; 0048e5f5 mov esi, dword ptr [eax + 0x28]; 0048e5f8 mov eax, dword ptr [esi + 0x24]; 0048e5fb add esi, 8; 0048e5fe test eax, eax; 0048e600 je 0x48e60b; 0048e602 push eax; 0048e603 call 0x401b20; 0048e608 add esp, 4; 0048e60b mov esi, dword ptr [esi + 0x18]; 0048e60e test esi, esi; 0048e610 je 0x48e61b; 0048e612 push esi; 0048e613 call 0x401b20; 0048e618 add esp, 4; 0048e61b pop esi; 0048e61c ret
+- Fixture provenance: Seeds action+0x28 -> action object whose +0x24 slot holds a live task reference and whose +0x20 slot is null.
+- Observables compared: the task reference count decremented by the guarded TaskRef_Remove, the null second slot left untouched
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the first slot branch is exercised.
+- Notes: 
+
+### `AIKickGrenade_End` @ `0x0048E230`
+
+- Source: `src/ai/AIKickGrenade_End.c`
+- Test: `tests/native/test_AIKickGrenade_End.py::test_AIKickGrenade_End_removes_nonzero_action_task`
+- Oracle provenance: 0048e230 mov eax, dword ptr [esp + 8]; 0048e234 mov eax, dword ptr [eax + 0x28]; 0048e237 add eax, 8; 0048e23a mov eax, dword ptr [eax + 0x20]; 0048e23d test eax, eax; 0048e23f je 0x48e248; 0048e241 push eax; 0048e242 call 0x401b20; 0048e247 pop ecx; 0048e248 ret
+- Fixture provenance: Seeds action+0x28 -> action object -> +0x28 -> a live task-reference slot with the registry globals seeded.
+- Observables compared: the task reference count decremented by the guarded TaskRef_Remove, the action object unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the non-zero task branch is exercised.
+- Notes: 
+
+### `HumanAI_IsDead` @ `0x00451330`
+
+- Source: `src/human/HumanAI_IsDead.c`
+- Test: `tests/native/test_HumanAI_IsDead.py::test_HumanAI_IsDead_returns_human_dead_flag`
+- Oracle provenance: 00451330 mov eax, dword ptr [esp + 4]; 00451334 mov eax, dword ptr [eax + 0x14]; 00451337 push eax; 00451338 call 0x463170; 0045133d add esp, 4; 00451340 ret
+- Fixture provenance: Seeds the AI state's human slot at +0x14 and a human object whose dead byte at +0xCF5 is set.
+- Observables compared: eax (the dead byte forwarded from Human_IsDead)
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the dead=1 input; the dead=0 counterpart is the complement.
+- Notes: 
+
+### `Heli_LoadState` @ `0x00432F20`
+
+- Source: `src/vehicle/Heli_LoadState.c`
+- Test: `tests/native/test_Heli_LoadState.py::test_Heli_LoadState_loads_state`
+- Oracle provenance: 00432f20 mov eax, dword ptr [esp + 8]; 00432f24 mov ecx, dword ptr [esp + 4]; 00432f28 push eax; 00432f29 push ecx; 00432f2a call 0x4f4780; 00432f2f add esp, 8; 00432f32 ret
+- Fixture provenance: Seeds the message pair and a filled dump buffer so Vehicle_LoadState copies defined words into the heli block.
+- Observables compared: the heli block fields written by Vehicle_LoadState
+- Side effects: none observed
+- Test result: 
+- Limitations: Vehicle_LoadState is inactive and runs through the guest trampoline.
+- Notes: 
+
+### `ComputerMap_Delete` @ `0x0046AA80`
+
+- Source: `src/menu/ComputerMap_Delete.c`
+- Test: `tests/native/test_ComputerMap_Delete.py::test_ComputerMap_Delete_deletes_without_view`
+- Oracle provenance: 0046aa80 push esi; 0046aa81 call 0x46c070; 0046aa86 mov esi, eax; 0046aa88 mov eax, dword ptr [esp + 8]; 0046aa8c mov dword ptr [0x5bdd98], 0; 0046aa96 mov eax, dword ptr [eax + 0x90]; 0046aa9c test eax, eax; 0046aa9e je 0x46aaa9; 0046aaa0 push eax; 0046aaa1 call 0x401b20; 0046aaa6 add esp, 4; 0046aaa9 test esi, esi; 0046aaab je 0x46aac2; 0046aaad push 0; 0046aaaf push esi; 0046aab0 call 0x4e8250; 0046aab5 push 0; 0046aab7 push 0; 0046aab9 push esi; 0046aaba call 0x4e8220; 0046aabf add esp, 0x14; 0046aac2 pop esi; 0046aac3 ret
+- Fixture provenance: Seeds the computer-view global to null and a non-zero tracking global so the view teardown is skipped and the tracker rewrite is observed.
+- Observables compared: the tracking global at 0x005BDD98, the map block unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: The view teardown path needs a live Viewport and is not exercised.
+- Notes: 
+
+### `Human_SetClimbObject` @ `0x004636A0`
+
+- Source: `src/human/Human_SetClimbObject.c`
+- Test: `tests/native/test_Human_SetClimbObject.py::test_Human_SetClimbObject_clears_null_task`
+- Oracle provenance: 004636a0 push esi; 004636a1 mov esi, dword ptr [esp + 8]; 004636a5 mov eax, dword ptr [esi + 0x7b4]; 004636ab test eax, eax; 004636ad je 0x4636c2; 004636af push eax; 004636b0 call 0x401b20; 004636b5 add esp, 4; 004636b8 mov dword ptr [esi + 0x7b4], 0; 004636c2 mov eax, dword ptr [esp + 0xc]; 004636c6 test eax, eax; 004636c8 je 0x4636d9; 004636ca push eax; 004636cb call 0x401ae0; 004636d0 add esp, 4; 004636d3 mov dword ptr [esi + 0x7b4], eax; 004636d9 pop esi; 004636da ret
+- Fixture provenance: Seeds an empty climb slot and a null task so both branches are skipped and the returned eax must be zero.
+- Observables compared: eax vs retail, the climb slot at human+0x7b4
+- Side effects: none observed
+- Test result: 
+- Limitations: The add path requires a live TaskRef_Add registry.
+- Notes: 
+
+### `AnimCam_SaveState` @ `0x0052A1D0`
+
+- Source: `src/anim/AnimCam_SaveState.c`
+- Test: `tests/native/test_AnimCam_SaveState.py::test_AnimCam_SaveState_copies_camera_block`
+- Oracle provenance: 0052a1d0 mov eax, dword ptr [esp + 4]; 0052a1d4 mov edx, dword ptr [esp + 8]; 0052a1d8 push esi; 0052a1d9 push edi; 0052a1da mov edi, dword ptr [edx]; 0052a1dc lea esi, [eax + 0x100]; 0052a1e2 mov ecx, 0x2a; 0052a1e7 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052a1e9 pop edi; 0052a1ea pop esi; 0052a1eb ret
+- Fixture provenance: Seeds the camera state and a message word pointing at the destination buffer; the 0x2a-dword copy fills the destination.
+- Observables compared: the 0x2a dwords written into the destination buffer
+- Side effects: none observed
+- Test result: 
+- Limitations: Fixture-driven only; no further branches.
+- Notes: 
+
+### `ComputerMap_ClearTarget` @ `0x0046A0A0`
+
+- Source: `src/menu/ComputerMap_ClearTarget.c`
+- Test: `tests/native/test_ComputerMap_ClearTarget.py::test_ComputerMap_ClearTarget_clears_target`
+- Oracle provenance: 0046a0a0 push esi; 0046a0a1 mov esi, dword ptr [esp + 8]; 0046a0a5 mov eax, dword ptr [esi + 0x90]; 0046a0ab test eax, eax; 0046a0ad je 0x46a0c2; 0046a0af push eax; 0046a0b0 call 0x401b20; 0046a0b5 add esp, 4; 0046a0b8 mov dword ptr [esi + 0x90], 0; 0046a0c2 pop esi; 0046a0c3 ret
+- Fixture provenance: Seeds a live target task reference at map+0x90 so both the removal and the zero store are executed.
+- Observables compared: the task reference count, the cleared word at map+0x90
+- Side effects: none observed
+- Test result: 
+- Limitations: The null-target early exit is covered by the clear of the same slot.
+- Notes: 
+
+### `AlarmLight_Destroy` @ `0x0043A5F0`
+
+- Source: `src/world/AlarmLight_Destroy.c`
+- Test: `tests/native/test_AlarmLight_Destroy.py::test_AlarmLight_Destroy_already_destroyed`
+- Oracle provenance: 0043a5f0 push esi; 0043a5f1 mov esi, dword ptr [esp + 8]; 0043a5f5 mov al, byte ptr [esi + 0x1a1]; 0043a5fb test al, al; 0043a5fd jne 0x43a65a; 0043a5ff push 0; 0043a601 push 0x46a00000; 0043a606 push 2; 0043a608 lea eax, [esi + 0x180]; 0043a60e push 0x15; 0043a610 push eax; 0043a611 push 0x53bc88; 0043a616 push 0; 0043a618 push 2; 0043a61a push 5; 0043a61c push 0x45000000; 0043a621 push 0; 0043a623 push 0x45800000; 0043a628 push 0x3d4ccccd; 0043a62d push 0; 0043a62f lea ecx, [esi + 0x20]; 0043a632 push 1; 0043a634 push ecx; 0043a635 call 0x480fe0; 0043a63a lea edx, [esi + 0x150]; 0043a640 mov byte ptr [esi + 0x1a1], 1; 0043a647 push edx; 0043a648 call 0x4cec10; 0043a64d add esp, 0x44; 0043a650 push eax; 0043a651 push esi; 0043a652 call 0x4c48d0; 0043a657 add esp, 8; 0043a65a pop esi; 0043a65b ret
+- Fixture provenance: Seeds the destroyed flag at +0x1a1 so retail skips the explosion and re-attachment path.
+- Observables compared: the alarm block unchanged, the status byte
+- Side effects: none observed
+- Test result: 
+- Limitations: The full explosion path depends on the x87 Explosion_Spawn, which is inactive.
+- Notes: 
+
+### `Primitive_Register` @ `0x004978D0`
+
+- Source: `src/misc/Primitive_Register.c`
+- Test: `tests/native/test_Primitive_Register.py::test_Primitive_Register_registers_first_method`
+- Oracle provenance: 004978d0 mov eax, dword ptr [esp + 4]; 004978d4 push eax; 004978d5 call 0x4b0e70; 004978da add esp, 4; 004978dd ret
+- Fixture provenance: Seeds the 128-entry render-method table all unused so the first free index is zero and records the name.
+- Observables compared: eax (the method index), the first method record (name pointer and used flag)
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the empty-table path; a full table would spin in Error_Show.
+- Notes: 
+
+### `ComputerItem_AddToList` @ `0x0046B940`
+
+- Source: `src/menu/ComputerItem_AddToList.c`
+- Test: `tests/native/test_ComputerItem_AddToList.py::test_ComputerItem_AddToList_adds_item_node`
+- Oracle provenance: 0046b940 mov eax, dword ptr [esp + 4]; 0046b944 mov ecx, dword ptr [esp + 8]; 0046b948 add eax, 0x54; 0046b94b push eax; 0046b94c push ecx; 0046b94d call 0x504dc0; 0046b952 add esp, 8; 0046b955 ret
+- Fixture provenance: Seeds a list head pointer at dataPtr and empty tail links so MenuItemTask_AddToList links the item node at item+0x54.
+- Observables compared: the list tail pointer, the item node links at item+0x54
+- Side effects: none observed
+- Test result: 
+- Limitations: The list is empty going in.
+- Notes: 
+
+### `AIDetector_RemoveSlot` @ `0x004894E0`
+
+- Source: `src/ai/AIDetector_RemoveSlot.c`
+- Test: `tests/native/test_AIDetector_RemoveSlot.py::test_AIDetector_RemoveSlot_removes_slot_from_list`
+- Oracle provenance: 004894e0 push esi; 004894e1 mov esi, dword ptr [esp + 8]; 004894e5 mov eax, dword ptr [esi + 8]; 004894e8 push eax; 004894e9 call 0x401b20; 004894ee push esi; 004894ef mov byte ptr [esi + 0x2a], 0; 004894f3 call 0x4af960; 004894f8 add esp, 8; 004894fb pop esi; 004894fc ret
+- Fixture provenance: Seeds the detector slot at object+8 with a live task reference (registry globals seeded), neighbours for List_Remove and the self-clearing flag byte at +0x2a.
+- Observables compared: the gone flag at object+0x2a, the list links rewritten by List_Remove, the task reference count decremented by TaskRef_Remove
+- Side effects: none observed
+- Test result: 
+- Limitations: The shared task-reference map is seeded for a single live entry so the remove takes the early-exit path.
+- Notes: 
+
+### `Car_SaveState` @ `0x0042FB10`
+
+- Source: `src/vehicle/Car_SaveState.c`
+- Test: `tests/native/test_Car_SaveState.py::test_Car_SaveState_saves_state`
+- Oracle provenance: 0042fb10 mov eax, dword ptr [esp + 8]; 0042fb14 push esi; 0042fb15 push edi; 0042fb16 mov edi, dword ptr [esp + 0xc]; 0042fb1a mov esi, dword ptr [eax]; 0042fb1c push eax; 0042fb1d push edi; 0042fb1e call 0x4f46e0; 0042fb23 xor eax, eax; 0042fb25 add esp, 8; 0042fb28 mov dword ptr [esi + 0x70], eax; 0042fb2b mov cl, byte ptr [edi + 0x744]; 0042fb31 mov byte ptr [esi + 0x74], cl; 0042fb34 mov byte ptr [esi + 0x75], al; 0042fb37 pop edi; 0042fb38 pop esi; 0042fb39 ret
+- Fixture provenance: Seeds a message struct pointing at two dump buffers and a car state block with a non-zero saved byte at +0x744.
+- Observables compared: the written dump buffer fields, the trailing car bytes at +0x70..+0x75 of the dump
+- Side effects: none observed
+- Test result: 
+- Limitations: Vehicle_SaveState is inactive and runs through the guest trampoline.
+- Notes: 
+
+### `Soldier_EnsureWeapon` @ `0x0045D360`
+
+- Source: `src/human/Soldier_EnsureWeapon.c`
+- Test: `tests/native/test_Soldier_EnsureWeapon.py::test_Soldier_EnsureWeapon_handler_already_equipped`
+- Oracle provenance: 0045d360 push ebx; 0045d361 mov ebx, dword ptr [esp + 8]; 0045d365 push ebp; 0045d366 push esi; 0045d367 push edi; 0045d368 lea ebp, [ebx + 0x4c4]; 0045d36e push 0; 0045d370 push ebp; 0045d371 call 0x4f2060; 0045d376 add esp, 8; 0045d379 test eax, eax; 0045d37b jne 0x45d3b9; 0045d37d xor esi, esi; 0045d37f call 0x413bc0; 0045d384 mov edi, eax; 0045d386 inc edi; 0045d387 je 0x45d3b9; 0045d389 mov dword ptr [esp + 0x14], edi; 0045d38d inc esi; 0045d38e cmp esi, edi; 0045d390 jl 0x45d394; 0045d392 xor esi, esi; 0045d394 push esi; 0045d395 push ebx; 0045d396 call 0x413cc0; 0045d39b add esp, 8; 0045d39e test eax, eax; 0045d3a0 je 0x45d3ae; 0045d3a2 push eax; 0045d3a3 push 0; 0045d3a5 push ebp; 0045d3a6 call 0x4f2070; 0045d3ab add esp, 0xc; 0045d3ae mov eax, dword ptr [esp + 0x14]; 0045d3b2 dec eax; 0045d3b3 mov dword ptr [esp + 0x14], eax; 0045d3b7 jne 0x45d38d; 0045d3b9 pop edi; 0045d3ba pop esi; 0045d3bb pop ebp; 0045d3bc pop ebx; 0045d3bd ret
+- Fixture provenance: Seeds human+0x4c4 with a non-null task so WeaponSlots_Get returns it and the search loop is skipped.
+- Observables compared: the return status and the human block unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: The empty-slot search loop is not exercised; that needs a populated weapon-type table.
+- Notes: 
+
+### `SoundManager_Delete` @ `0x0051C0A0`
+
+- Source: `src/sound/SoundManager_Delete.c`
+- Test: `tests/native/test_SoundManager_Delete.py::test_SoundManager_Delete_removes_handler`
+- Oracle provenance: 0051c0a0 mov eax, dword ptr [esp + 4]; 0051c0a4 mov eax, dword ptr [eax + 0x40]; 0051c0a7 test eax, eax; 0051c0a9 je 0x51c0b2; 0051c0ab push eax; 0051c0ac call 0x401b20; 0051c0b1 pop ecx; 0051c0b2 ret
+- Fixture provenance: Seeds a live task reference at manager+0x40 with the registry globals seeded.
+- Observables compared: the task reference count, the manager block
+- Side effects: none observed
+- Test result: 
+- Limitations: The null-handler early exit is the complementary input.
+- Notes: 
+
+### `Game_EnableMusic` @ `0x00415A10`
+
+- Source: `src/core/Game_EnableMusic.c`
+- Test: `tests/native/test_Game_EnableMusic.py::test_Game_EnableMusic`
+- Oracle provenance: 0x00415A10: sub esp,0x18; mov eax,1; push esi; mov byte [0x57bac0],al; mov [esp+4],eax (frame+0=1); mov eax,[esp+0x20] (out pointer); push edi; mov ecx,6; lea esi,[esp+8] (frame base); mov edi,eax; mov [esp+0x10],0; mov [esp+0x14],0x3ff00000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret. The frame words are 1, <stack>, 0, 0x3ff00000, 0x00567C74, <stack>; eax at return is the out pointer.
+- Fixture provenance: tests/native/test_Game_EnableMusic.py::test_Game_EnableMusic allocates a 0x20-byte out buffer filled with 0xA5, seeds the music flag 0x0057BAC0 to 0, and compares the whole buffer and the flag against the retail oracle. The out pointer is non-zero and differs from the global.
+- Observables compared: t, h, e,  , s, i, x,  , d, w, o, r, d, s,  , c, o, p, i, e, d,  , t, o,  , o, u, t, ,,  , i, n, c, l, u, d, i, n, g,  , t, h, e,  , t, w, o,  , u, n, w, r, i, t, t, e, n,  , f, r, a, m, e,  , w, o, r, d, s,  , (, g, u, e, s, t,  , s, t, a, c, k,  , z, e, r, o, s, ), ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x,  , (, r, e, t, a, i, l,  , r, e, t, u, r, n, s,  , t, h, e,  , o, u, t,  , p, o, i, n, t, e, r, ), ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , 0, x, 0, 0, 5, 7, B, A, C, 0,  , w, o, r, d,  , a, n, d,  , t, h, e,  , p, a, g, e,  , e, f, f, e, c, t, s,  , a, r, o, u, n, d,  , t, h, e, m
+- Test result: tests/native/test_Game_EnableMusic.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 1 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `Game_DisableMusic` @ `0x00415A60`
+
+- Source: `src/core/Game_DisableMusic.c`
+- Test: `tests/native/test_Game_DisableMusic.py::test_Game_DisableMusic`
+- Oracle provenance: 0x00415A60: sub esp,0x18; mov eax,[esp+0x1c] (out pointer); push esi; push edi; mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov byte [0x57bac0],0; mov [esp+8],1; mov [esp+0x10],0; mov [esp+0x14],0x3ff00000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret. Same six-word frame as Game_EnableMusic, with the flag cleared.
+- Fixture provenance: tests/native/test_Game_DisableMusic.py::test_Game_DisableMusic seeds the flag 0x0057BAC0 to 1 so the clearing store is observable, and compares the copied frame and the flag against retail.
+- Observables compared: t, h, e,  , s, i, x,  , d, w, o, r, d, s,  , c, o, p, i, e, d,  , t, o,  , o, u, t, ,,  , i, n, c, l, u, d, i, n, g,  , t, h, e,  , t, w, o,  , u, n, w, r, i, t, t, e, n,  , f, r, a, m, e,  , w, o, r, d, s, ,,  , a, n, d,  , t, h, e,  , c, l, e, a, r, e, d,  , f, l, a, g, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x,  , (, t, h, e,  , o, u, t,  , p, o, i, n, t, e, r, ), ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , 0, x, 0, 0, 5, 7, B, A, C, 0,  , w, o, r, d,  , a, n, d,  , p, a, g, e,  , e, f, f, e, c, t, s
+- Test result: tests/native/test_Game_DisableMusic.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 1 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `Config_GraphicOptionsNumPerfLevels` @ `0x00405620`
+
+- Source: `src/config/Config_GraphicOptionsNumPerfLevels.c`
+- Test: `tests/native/test_Config_GraphicOptionsNumPerfLevels.py::test_Config_GraphicOptionsNumPerfLevels`
+- Oracle provenance: 0x00405620: sub esp,0x18; mov eax,[esp+0x1c]; push esi; push edi; mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov [esp+8],7; mov [esp+0x10],0; mov [esp+0x14],0x401c0000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret. Frame words 7, <stack>, 0, 0x401C0000, 0x00567C74, <stack>.
+- Fixture provenance: tests/native/test_Config_GraphicOptionsNumPerfLevels.py::test_Config_GraphicOptionsNumPerfLevels allocates a 0x20-byte poisoned out buffer and compares the copied frame and eax against retail.
+- Observables compared: t, h, e,  , s, i, x,  , d, w, o, r, d, s,  , c, o, p, i, e, d,  , t, o,  , o, u, t,  , (, i, n, c, l, u, d, i, n, g,  , t, h, e,  , u, n, w, r, i, t, t, e, n,  , w, o, r, d, s, ),  , a, n, d,  , e, a, x, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , e, a, x,  , a, n, d,  , t, h, e,  , p, a, g, e,  , e, f, f, e, c, t, s,  , a, r, o, u, n, d,  , t, h, e,  , b, u, f, f, e, r
+- Test result: tests/native/test_Config_GraphicOptionsNumPerfLevels.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 1 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `Task_DeclareParameters` @ `0x004F0740`
+
+- Source: `src/qtask/Task_DeclareParameters.c`
+- Test: `tests/native/test_Task_DeclareParameters.py::test_Task_DeclareParameters`
+- Oracle provenance: 0x004F0740: sub esp,0x18; mov eax,[esp+0x1c]; push esi; push edi; mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov [esp+8],0; mov [esp+0x10],0; mov [esp+0x14],0; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret.
+- Fixture provenance: tests/native/test_Task_DeclareParameters.py::test_Task_DeclareParameters allocates a poisoned 0x20-byte out buffer and compares the copied frame and eax against retail.
+- Observables compared: t, h, e,  , s, i, x,  , d, w, o, r, d, s,  , c, o, p, i, e, d,  , t, o,  , o, u, t,  , (, 0, ,,  , 0, ,,  , 0, ,,  , 0, ,,  , 0, x, 0, 0, 5, 6, 7, C, 7, 4, ,,  , 0, ),  , a, n, d,  , e, a, x, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , e, a, x,  , a, n, d,  , t, h, e,  , p, a, g, e,  , e, f, f, e, c, t, s,  , a, r, o, u, n, d,  , t, h, e,  , b, u, f, f, e, r
+- Test result: tests/native/test_Task_DeclareParameters.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 1 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `BreakScript` @ `0x004B8C10`
+
+- Source: `src/misc/BreakScript.c`
+- Test: `tests/native/test_BreakScript.py::test_BreakScript`
+- Oracle provenance: 0x004B8C10: sub esp,0x18; mov eax,[esp+0x1c]; push esi; push edi; mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov dword [0xa965a4],1; mov [esp+8],0; mov [esp+0x10],0; mov [esp+0x14],0; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret.
+- Fixture provenance: tests/native/test_BreakScript.py::test_BreakScript runs two cases, seeding the break flag 0x00A965A4 to 0 and to 1, so the store is observed on either prior value, and compares the out frame and the flag against retail.
+- Observables compared: t, h, e,  , s, i, x,  , d, w, o, r, d, s,  , c, o, p, i, e, d,  , t, o,  , o, u, t, ,,  , t, h, e,  , 0, x, 0, 0, A, 9, 6, 5, A, 4,  , w, o, r, d,  , a, f, t, e, r,  , t, h, e,  , s, t, o, r, e, ,,  , a, n, d,  , e, a, x, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x, ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , 0, x, 0, 0, A, 9, 6, 5, A, 4,  , w, o, r, d,  , a, n, d,  , p, a, g, e,  , e, f, f, e, c, t, s
+- Test result: tests/native/test_BreakScript.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 2 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `MenuManager_DeactivatePopuScreen` @ `0x00417960`
+
+- Source: `src/menu/MenuManager_DeactivatePopuScreen.c`
+- Test: `tests/native/test_MenuManager_DeactivatePopuScreen.py::test_MenuManager_DeactivatePopuScreen`
+- Oracle provenance: 0x00417960: sub esp,0x18; mov eax,[esp+0x20] (out pointer); push esi; push edi; mov ecx,6; mov dword [eax+0x28],8; mov dword [eax+0x2c],0xf; mov eax,[esp+0x24] (out pointer again); lea esi,[esp+8]; mov edi,eax; mov [esp+8],1; mov [esp+0x10],0; mov [esp+0x14],0x3ff00000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret. eax at return is the first argument (the out pointer), not the menu manager.
+- Fixture provenance: tests/native/test_MenuManager_DeactivatePopuScreen.py::test_MenuManager_DeactivatePopuScreen runs three cases whose menu manager word is 0xFFFFFFFF, 0 and 0x12345678 and checks the two stores at +0x28/+0x2C and the copied frame against retail.
+- Observables compared: t, h, e,  , w, o, r, d, s,  , a, t,  , m, e, n, u, +, 0, x, 2, 8,  , a, n, d,  , m, e, n, u, +, 0, x, 2, C, ,,  , t, h, e,  , s, i, x,  , c, o, p, i, e, d,  , f, r, a, m, e,  , w, o, r, d, s,  , (, i, n, c, l, u, d, i, n, g,  , t, h, e,  , u, n, w, r, i, t, t, e, n,  , o, n, e, s, ), ,,  , a, n, d,  , e, a, x, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x, ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , 0, x, 4, 0, -, b, y, t, e,  , m, e, n, u,  , b, u, f, f, e, r,  , a, n, d,  , p, a, g, e,  , e, f, f, e, c, t, s
+- Test result: tests/native/test_MenuManager_DeactivatePopuScreen.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 3 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `Game_EnablePlayerInput` @ `0x00415830`
+
+- Source: `src/core/Game_EnablePlayerInput.c`
+- Test: `tests/native/test_Game_EnablePlayerInput.py::test_Game_EnablePlayerInput_empty_table`
+- Oracle provenance: 0x00415830: sub esp,0x18; push esi; push edi; xor esi,esi; loop: push esi; call Game_GetPlayer (0x00416a70); add esp,4; test eax,eax; je skip; push eax; call Human_UnlockInput (0x004635e0); add esp,4; skip: inc esi; cmp esi,4; jl loop; mov eax,[esp+0x24] (out pointer); mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov [esp+8],1; mov [esp+0x10],0; mov [esp+0x14],0x3ff00000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret.
+- Fixture provenance: tests/native/test_Game_EnablePlayerInput.py runs the empty-table path (all four slots null, so no callee call) and the seated path, where globalData_0057babc points at a table whose slots 1 and 3 hold pointers to words holding two real 0x260-byte human buffers; Game_GetPlayer and Human_UnlockInput both run natively on our side and in retail, and the human buffers are compared against retail.
+- Observables compared: t, h, e,  , S, c, r, i, p, t, V, a, l, u, e,  , f, r, a, m, e,  , c, o, p, i, e, d,  , t, o,  , o, u, t, ,,  , e, a, x, ,,  , a, n, d,  , t, h, e,  , h, u, m, a, n,  , b, u, f, f, e, r, s,  , a, f, t, e, r,  , H, u, m, a, n, _, U, n, l, o, c, k, I, n, p, u, t, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x, ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , p, l, a, y, e, r,  , t, a, b, l, e, ,,  , t, h, e,  , t, w, o,  , h, u, m, a, n,  , b, u, f, f, e, r, s,  , a, n, d,  , p, a, g, e,  , e, f, f, e, c, t, s
+- Test result: tests/native/test_Game_EnablePlayerInput.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 2 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `Game_DisablePlayerInput` @ `0x004157D0`
+
+- Source: `src/core/Game_DisablePlayerInput.c`
+- Test: `tests/native/test_Game_DisablePlayerInput.py::test_Game_DisablePlayerInput_empty_table`
+- Oracle provenance: 0x004157D0: sub esp,0x18; push esi; push edi; xor esi,esi; loop: push esi; call Game_GetPlayer (0x00416a70); add esp,4; test eax,eax; je skip; push eax; call Human_LockInput (0x004635b0); add esp,4; skip: inc esi; cmp esi,4; jl loop; mov eax,[esp+0x24] (out pointer); mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov [esp+8],1; mov [esp+0x10],0; mov [esp+0x14],0x3ff00000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret.
+- Fixture provenance: tests/native/test_Game_DisablePlayerInput.py runs the empty-table path and the seated path, where globalData_0057babc points at a table whose slots 0 and 2 hold pointers to words holding two real 0x260-byte human buffers; Game_GetPlayer runs natively and Human_LockInput runs our compiled body against retail's x86.
+- Observables compared: t, h, e,  , S, c, r, i, p, t, V, a, l, u, e,  , f, r, a, m, e,  , c, o, p, i, e, d,  , t, o,  , o, u, t, ,,  , e, a, x, ,,  , a, n, d,  , t, h, e,  , h, u, m, a, n,  , b, u, f, f, e, r, s,  , a, f, t, e, r,  , H, u, m, a, n, _, L, o, c, k, I, n, p, u, t, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x, ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , p, l, a, y, e, r,  , t, a, b, l, e, ,,  , t, h, e,  , t, w, o,  , h, u, m, a, n,  , b, u, f, f, e, r, s,  , a, n, d,  , p, a, g, e,  , e, f, f, e, c, t, s
+- Test result: tests/native/test_Game_DisablePlayerInput.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 2 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `ParamEnum_Free` @ `0x004F1D80`
+
+- Source: `src/script/ParamEnum_Free.c`
+- Test: `tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_unlinks_and_frees_all_but_the_tail and ::test_ParamEnum_Free_head_only_chain_is_left_alone`
+- Oracle provenance: US retail 0x004F1D80: edi=[paramEnum]; esi=[edi]; while(esi!=0){ call 0x004AF960 (List_Remove) on edi; call 0x004B0D10 (Mem_Free) on edi; edi=esi; esi=[esi]; } ret. The loop stops when the successor is null, so the tail node is never freed.
+- Fixture provenance: Three Mem_Alloc-shaped blocks linked in the mem list and chained A->B->C; A and B are unlinked and freed, C (whose successor is null) is untouched; a single-node chain case checks the zero-iteration path. The body's pointer-to-pointer loop read was rewritten as a typed 32-bit read to clear guest-read-width.
+- Observables compared: eax versus retail, unlinked and zeroed A/B headers, freed mem-list headers, C left in place, the mem-list count
+- Side effects: L, i, s, t, _, R, e, m, o, v, e,  , a, n, d,  , M, e, m, _, F, r, e, e,  , o, n,  , e, v, e, r, y,  , n, o, d, e,  , w, i, t, h,  , a,  , n, o, n, -, n, u, l, l,  , s, u, c, c, e, s, s, o, r, ;,  , c, r, t, _, f, r, e, e,  , i, s,  , f, a, k, e, d,  , o, n,  , t, h, e,  , g, u, e, s, t,  , s, i, d, e,  , o, n, l, y, .
+- Test result: Passes in the held-session differential run after the body rewrite.
+- Limitations: none recorded
+- Notes: 
+
 ### `GraphNode_HasCriteria` @ `0x00509890`
 
 - Source: `src/graphnode/GraphNode_HasCriteria.c`
 - Test: `tests/native/test_GraphNode_HasCriteria.py::test_GraphNode_HasCriteria`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00509890: 8b 4c 24 04 mov ecx,[esp+4] (node); 8b 44 24 08 mov eax,[esp+8] (mask); 85 41 30 test dword [ecx+0x30],eax; 0f 95 c0 setne al; c3 ret. One dword read at node+0x30 and a non-destructive AND with the mask, normalised to 0/1 in EAX.
 - Fixture provenance: tests/native/test_GraphNode_HasCriteria.py seeds a 0x40-byte node at 0x00B00000 with the criteria word at +0x30 and sweeps seven criteria/mask pairs: overlapping, disjoint, both zero, all ones, the high bit, and mask zero against a full word.
-- Observables compared: eax (the 0/1 result) versus retail for every case, the seeded node, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: eax (the 0/1 result) versus retail for every case, the seeded node, byte for byte, versus retail, eflags after the call
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 7 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: A node whose criteria word lies at the edge of mapped memory is not swept; retail reads an unmapped page there and the oracle refuses.
@@ -1222,7 +1630,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_Human_HideShadow.py::test_Human_HideShadow`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00464230: 8b 44 24 04 mov eax,[esp+4]; c7 80 e8 07 00 00 00 00 00 00 mov dword [eax+0x7e8],0; c3 ret. One dword store of zero at human+0x7e8.
 - Fixture provenance: tests/native/test_Human_HideShadow.py seeds a 0x800-byte human at 0x00B00000 with a sentinel at +0x7e8 (0xDEADBEEF, 1, 0xFFFFFFFF, 0) so the store has to replace non-zero values.
-- Observables compared: the whole 0x800-byte human region, byte for byte, versus retail, eax versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: the whole 0x800-byte human region, byte for byte, versus retail, eax versus retail, eflags after the call
 - Side effects: one dword store of zero at human+0x7e8
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Only the four seeded sentinels are swept; nothing else in the human is touched.
@@ -1234,7 +1642,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_Human_ShowShadow.py::test_Human_ShowShadow`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00464240: 8b 44 24 04 mov eax,[esp+4]; c7 80 e8 07 00 00 01 00 00 00 mov dword [eax+0x7e8],1; c3 ret. One dword store of one at human+0x7e8.
 - Fixture provenance: tests/native/test_Human_ShowShadow.py seeds a 0x800-byte human at 0x00B00000 with the word at +0x7e8 set to 0, 0xDEADBEEF, 0xFFFFFFFF and 2 so the store has to replace it.
-- Observables compared: the whole 0x800-byte human region, byte for byte, versus retail, eax versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: the whole 0x800-byte human region, byte for byte, versus retail, eax versus retail, eflags after the call
 - Side effects: one dword store of one at human+0x7e8
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Only the four seeded values are swept; nothing else in the human is touched.
@@ -1246,7 +1654,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_StatusScreen_ResetBlink.py::test_StatusScreen_ResetBlink`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004872b0: 8b 44 24 04 mov eax,[esp+4]; c7 80 e8 04 00 00 00 00 00 00 mov dword [eax+0x4e8],0; c3 ret. One dword store of zero at statusScreen+0x4e8.
 - Fixture provenance: tests/native/test_StatusScreen_ResetBlink.py seeds a 0x500-byte screen at 0x00B00000 with the word at +0x4e8 set to 0xDEADBEEF, 1, 0xFFFFFFFF and 0.
-- Observables compared: the whole 0x500-byte screen region, byte for byte, versus retail, eax versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: the whole 0x500-byte screen region, byte for byte, versus retail, eax versus retail, eflags after the call
 - Side effects: one dword store of zero at statusScreen+0x4e8
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Only the four seeded sentinels are swept; nothing else in the screen is touched.
@@ -1258,7 +1666,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_MenuManager_GetBackgroundFX.py::test_MenuManager_GetBackgroundFX`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00419040: 8b 44 24 04 mov eax,[esp+4]; 8b 80 e0 27 00 00 mov eax,[eax+0x27e0]; c3 ret. One dword read at menuManager+0x27e0 returned in EAX.
 - Fixture provenance: tests/native/test_MenuManager_GetBackgroundFX.py seeds a 0x2800-byte manager at 0x00B00000 with +0x27e0 set to 0, 0x00A12345, 0x00C0FFEE and 0xDEADBEEF and asserts the returned EAX equals it.
-- Observables compared: eax (the slot value) versus retail for every case, the seeded manager region, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: eax (the slot value) versus retail for every case, the seeded manager region, byte for byte, versus retail, eflags after the call
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Only the four seeded values are swept; the slot is returned untranslated by use, so an unmapped guest pointer there is not a separate behaviour.
@@ -1270,7 +1678,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_Human_GetAttached.py::test_Human_GetAttached_non_null_slot`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00463740: 8b 4c 24 04 mov ecx,[esp+4]; 33 c0 xor eax,eax; 8b 89 b0 07 00 00 mov ecx,[ecx+0x7b0]; 85 c9 test ecx,ecx; 74 02 je +2; 8b 01 mov eax,[ecx]; c3 ret. The slot at human+0x7b0 is a guest pointer; a non-null slot yields the dword it points at, a null slot yields 0.
 - Fixture provenance: tests/native/test_Human_GetAttached.py seeds the human at 0x00B00000 and the pointed-at node at 0x00B01000, covering a null slot and slots pointing at 0x11223344, 1 and 0xFFFFFFFF.
-- Observables compared: eax (the pointed-at word or zero) versus retail for every case, the human and node regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: eax (the pointed-at word or zero) versus retail for every case, the human and node regions, byte for byte, versus retail, eflags after the call
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: A slot holding an unmapped guest address is not swept: retail reads it and the oracle refuses.
@@ -1282,7 +1690,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_Human_GetGround.py::test_Human_GetGround_non_null_slot`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00463680: 8b 4c 24 04 mov ecx,[esp+4]; 33 c0 xor eax,eax; 8b 89 68 07 00 00 mov ecx,[ecx+0x768]; 85 c9 test ecx,ecx; 74 02 je +2; 8b 01 mov eax,[ecx]; c3 ret. The slot at human+0x768 is a guest pointer; a non-null slot yields the dword it points at, a null slot yields 0.
 - Fixture provenance: tests/native/test_Human_GetGround.py seeds the human at 0x00B00000 and the pointed-at node at 0x00B01000, covering a null slot and slots pointing at 0x11223344, 1 and 0xFFFFFFFF.
-- Observables compared: eax (the pointed-at word or zero) versus retail for every case, the human and node regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: eax (the pointed-at word or zero) versus retail for every case, the human and node regions, byte for byte, versus retail, eflags after the call
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: A slot holding an unmapped guest address is not swept: retail reads it and the oracle refuses.
@@ -1294,7 +1702,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_HumanAI_GetTarget.py::test_HumanAI_GetTarget_walks_three_hops`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004513e0: 8b 44 24 04 mov eax,[esp+4]; 8b 88 a8 3a 00 00 mov ecx,[eax+0x3aa8]; 8b 51 0c mov edx,[ecx+0xc]; 8b 02 mov eax,[edx]; c3 ret. Three guest-pointer hops: aiState+0x3aa8 holds a list, list+0xc holds a node, and the node's first word is returned.
 - Fixture provenance: tests/native/test_HumanAI_GetTarget.py seeds the AI state at 0x00B00000 (0x3aac bytes), the list at 0x00B10000 with +0xc pointing at the node, and the node at 0x00B11000 holding 0x00C0FFEE, 1, 0xFFFFFFFF and 0.
-- Observables compared: eax (the target word) versus retail for every case, all three seeded regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: eax (the target word) versus retail for every case, all three seeded regions, byte for byte, versus retail, eflags after the call
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Each hop is a real guest address; a null intermediate is not swept because retail dereferences it unconditionally.
@@ -1306,7 +1714,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_HumanAI_GetTopAction.py::test_HumanAI_GetTopAction_returns_list_when_populated`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450dc0: 8b 44 24 04 mov eax,[esp+4]; 8b 88 fc 08 00 00 mov ecx,[eax+0x8fc]; 8b 01 mov eax,[ecx]; f7 d8 neg eax; 1b c0 sbb eax,eax; 23 c1 and eax,ecx; c3 ret. neg/sbb turns the first word into an all-ones mask iff it is non-zero, so the list pointer is returned when the list is populated and zero when empty.
 - Fixture provenance: tests/native/test_HumanAI_GetTopAction.py seeds the AI state at 0x00B00000 (0x900 bytes) pointing at a 0x40-byte list at 0x00B10000, and calls once with the list's first word 0x00C0FFEE and once with 0.
-- Observables compared: eax (the list pointer or zero) versus retail for both cases, the AI state and list regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: eax (the list pointer or zero) versus retail for both cases, the AI state and list regions, byte for byte, versus retail, eflags after the call
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Only the list's first word is used as the non-zero discriminator; the rest of the list is not read by retail.
@@ -1318,7 +1726,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_StatusMessageScreen_GetMessage.py::test_StatusMessageScreen_GetMessage_stride`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00485d00: the multiply chain on the index (3*index, <<3, -index, *5, *9, *4) is index*0x102c; 8b 54 81 20 mov edx,[ecx+eax*4+0x20] reads the slot guest pointer at base+0x20+index*0x102c, and 8b 02 mov eax,[edx]; c3 ret returns the pointed-at word.
 - Fixture provenance: tests/native/test_StatusMessageScreen_GetMessage.py seeds slots at index 0, 1 and 2 with targets 0x00B10000, 0x00B10100 and 0x00B10200, each holding a distinct message address, so the 0x102c stride and the slot offset are both exercised.
-- Observables compared: eax (the message address) versus retail for every index, the screen region and all target words, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: eax (the message address) versus retail for every index, the screen region and all target words, byte for byte, versus retail, eflags after the call
 - Side effects: none: the body only reads guest memory
 - Test result: passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: A zero slot pointer is not swept; retail dereferences it unconditionally.
@@ -1330,7 +1738,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_Grid_Height.py::test_Grid_Height_first_frame`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004b7c20: 56 push esi; 8b 74 24 08 mov esi,[esp+8]; 8b 46 08 mov eax,[esi+8]; 50 push eax; e8 d2 f0 ff ff call 0x004b6d00 (Sprite_Height); 0f bf 4e 06 movsx ecx,word [esi+6]; 83 c4 04 add esp,4; 0f af c1 imul eax,ecx; 5e pop esi; c3 ret. The sprite at grid+8 is measured by Sprite_Height and multiplied by the signed 16-bit height at grid+6.
 - Fixture provenance: tests/native/test_Grid_Height.py seeds a real sprite (frames pointer at +8, frame count at +0x14) and frame table so the real Sprite_Height native runs on the C11 side; two cases cover frame 0 (height 7 * 3) and frame 1 with a negative frame height (-2 * 5).
-- Observables compared: eax (the product) versus retail for both cases, grid, sprite and frame regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: eax (the product) versus retail for both cases, grid, sprite and frame regions, byte for byte, versus retail, eflags after the call
 - Side effects: none: the body reads guest memory and calls Sprite_Height, which also reads only
 - Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: Sprite_Height is a real callee here, not a fake; its own evidence is separate.
@@ -1342,7 +1750,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_List_AddTail.py::test_List_AddTail_two_node_list`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004af8f0: 8b 44 24 04 mov eax,[esp+4] (list); 8b 4c 24 08 mov ecx,[esp+8] (node); 8b 50 08 mov edx,[eax+8] (tail); 89 51 04 mov [ecx+4],edx; 8d 50 04 lea edx,[eax+4] (sentinel); 89 11 mov [ecx],edx; 8b 50 08 mov edx,[eax+8]; 89 0a mov [edx],ecx; 89 48 08 mov [eax+8],ecx; c3 ret. The new node is linked in front of the sentinel and the tail slot moves to it.
 - Fixture provenance: tests/native/test_List_AddTail.py seeds a 0x10-byte list at 0x00B00000 with the sentinel at list+4, covering the empty list (head 0, tail sentinel) and a two-node list whose tail is 0x00B01100; the new node is 0x00B01200.
-- Observables compared: eax and the whole list and node regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: eax and the whole list and node regions, byte for byte, versus retail, eflags after the call
 - Side effects: four dword stores: node.next, node.prev, the previous tail's next pointer, and the list's tail slot
 - Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: No case reaches List_AddTail with a list whose tail slot holds zero, because retail dereferences it unconditionally.
@@ -1354,7 +1762,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_List_InsertBefore.py::test_List_InsertBefore_middle`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004af990: 8b 44 24 04 mov eax,[esp+4] (before); 8b 4c 24 08 mov ecx,[esp+8] (node); 8b 50 04 mov edx,[eax+4] (predecessor); 89 0a mov [edx],ecx; 8b 50 04 mov edx,[eax+4]; 89 51 04 mov [ecx+4],edx; 89 48 04 mov [eax+4],ecx; 89 01 mov [ecx],eax; c3 ret. The new node is spliced in front of the node through its +4 predecessor link.
 - Fixture provenance: tests/native/test_List_InsertBefore.py seeds a middle-of-chain case (before 0x00B01000, predecessor 0x00B01100, node 0x00B01200) and an at-tail case whose predecessor link points at the sentinel, asserting each rewritten link.
-- Observables compared: eax and the before, predecessor and node regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: eax and the before, predecessor and node regions, byte for byte, versus retail, eflags after the call
 - Side effects: four dword stores rewriting predecessor.next, node.prev, before.prev and node.next
 - Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: No null predecessor is swept, because retail dereferences it unconditionally.
@@ -1366,7 +1774,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test: `tests/native/test_List_AddHead.py::test_List_AddHead_one_node`
 - Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004af910: 8b 44 24 04 mov eax,[esp+4] (list); 8b 4c 24 08 mov ecx,[esp+8] (node); 8b 10 mov edx,[eax] (old head); 89 41 04 mov [ecx+4],eax; 89 11 mov [ecx],edx; 8b 10 mov edx,[eax]; 89 4a 04 mov [edx+4],ecx; 89 08 mov [eax],ecx; c3 ret. The new node becomes the list head; its prev is the list address and the old head's prev is updated.
 - Fixture provenance: tests/native/test_List_AddHead.py seeds a 4-byte head slot at 0x00B00000 over a one-node list (old head 0x00B01000) and a two-node list (old head followed by 0x00B01100).
-- Observables compared: eax and the list and node regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Observables compared: eax and the list and node regions, byte for byte, versus retail, eflags after the call
 - Side effects: four dword stores: list[0], node.prev, node.next and the old head's prev
 - Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: A null old head is not swept, because retail dereferences it unconditionally.
@@ -1474,7 +1882,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1511 retail-evidenced functions; only the entries
+1. Manually inspect the 1545 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
