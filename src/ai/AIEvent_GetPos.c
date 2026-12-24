@@ -18,17 +18,19 @@
 void AIEvent_GetPos(Vec3d * vec3D)
 {
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(vec3D));
-  int32_t intValue1;
-  int32_t * ptrVal2;
+  uint32_t event_holder = globalData_005bda60;
+  uint32_t event_state = *((uint32_t *)igi_ptr((uintptr_t)(event_holder)));
+  int32_t word_index;
 
-  if (*(int32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60)) != 0) {
-    ptrVal2 = (int32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60)) + 4;
-    for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-      *out = *ptrVal2;
-      ptrVal2 = ptrVal2 + 1;
+  /* Retail dereferences the pointer chain twice: [0x5BDA60] holds the address of
+   * a word that holds the event state, and that state's first word is the flag
+   * that gates the copy. Six dwords then come from event_state+0x10. */
+  if (*((int32_t *)igi_ptr((uintptr_t)(event_state))) != 0) {
+    int32_t * source = (int32_t *)igi_ptr((uintptr_t)(event_state + 0x10));
+    for (word_index = 6; word_index != 0; word_index = word_index - 1) {
+      *out = *source;
+      source = source + 1;
       out = out + 1;
     }
   }
-  return;
-
 }
