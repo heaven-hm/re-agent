@@ -17,6 +17,6 @@
 
 uint32_t DateTime_FormatMs(int32_t date_time, uint32_t text)
 {
-  Game_DataSymbolLoad(text,&globalData_0054f754,*((uint32_t *)igi_ptr((uintptr_t)((date_time + 0x18)))));
-  return 0;
+  rt_native_method_enter(0x0052D610u, "DateTime_FormatMs", 2u, (uint64_t)(uint32_t)(date_time), (uint64_t)(uint32_t)(text));
+  return Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(text))),&globalData_0054f754,*((uint32_t *)igi_ptr((uintptr_t)((date_time + 0x18)))));
 }

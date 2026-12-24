@@ -1,0 +1,183 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanPlayer_State41Update_increments_counter_without_flags-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dcb81d35288df68ea18ffc71321a24c59cc8785acef3fe0bfad1810e851eb679",
+   "inputs": {
+    "args": [
+     33554720,
+     33554768
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanPlayer_State41Update:0",
+    "test_node": "tests/native/test_HumanPlayer_State41Update.py::test_HumanPlayer_State41Update_increments_counter_without_flags"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanPlayer_State41Update_state_bit_calls_handler-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "20010002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "50010002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dcb81d35288df68ea18ffc71321a24c59cc8785acef3fe0bfad1810e851eb679",
+   "inputs": {
+    "args": [
+     33554720,
+     33554768
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanPlayer_State41Update:1",
+    "test_node": "tests/native/test_HumanPlayer_State41Update.py::test_HumanPlayer_State41Update_state_bit_calls_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanPlayer_State41Update_event_bit_sets_flag_only-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dcb81d35288df68ea18ffc71321a24c59cc8785acef3fe0bfad1810e851eb679",
+   "inputs": {
+    "args": [
+     33554720,
+     33554768
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanPlayer_State41Update:2",
+    "test_node": "tests/native/test_HumanPlayer_State41Update.py::test_HumanPlayer_State41Update_event_bit_sets_flag_only"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a9313775bb64696c7361b0bbe1c4f388b9e021b4605ffdd82a3df36ed9a866dd",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:08:31Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "151b532c8cac9613fcc50462548c9827c383e43653ae1d03563afcf5fdd935b3",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "2888174cb8289d3fdf22cf74b5e0bff98bfcf2a3"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4250880,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void HumanPlayer_State41Update(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)",
+  "source": "src/human/HumanPlayer_State41Update.c",
+  "symbol": "HumanPlayer_State41Update"
+ }
+}
