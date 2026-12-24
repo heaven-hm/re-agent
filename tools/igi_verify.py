@@ -2566,6 +2566,249 @@ def check_active_native_tests(root: Path, base_ref: str | None):
     )
 
 
+ABI_CLEANUP_REL = Path("tools") / "abi_cleanup_evidence.txt"
+ABI_CLEANUP_TITLE = "Every native this diff activates declares the callee cleanup retail performs"
+
+
+def read_abi_cleanup_evidence(root: Path) -> tuple[dict[str, dict], list[str]]:
+    """The retail callee-cleanup form of natives, keyed by symbol.
+
+    Row shape, tab separated:
+
+        Symbol<TAB>address<TAB>cleanup<TAB>evidence
+
+    `cleanup` is `cdecl` (ret with no immediate) or `stdcall:0x<bytes>` (the `ret imm16` immediate,
+    in the form retail writes it). `evidence` names the retail bytes, because a row without them is a
+    claim about a function nobody can check.
+
+    The record is written by the lane that activates the native, in the same PR, so the two cannot
+    drift: a diff that activates a function without recording its return form is unverified, not
+    green. `stdcall_validation` covers functions the bridge already refused at `stdcall-ret-imm`;
+    this covers the ones that *become reachable*, which is the set where a wrong declaration stops
+    being academic.
+    """
+    path = root / ABI_CLEANUP_REL
+    rows: dict[str, dict] = {}
+    problems: list[str] = []
+    if not path.is_file():
+        return rows, problems
+    for number, raw in enumerate(path.read_text().splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        where = f"{ABI_CLEANUP_REL}:{number}"
+        parts = [item.strip() for item in raw.split("\t")]
+        if len(parts) < 4 or not parts[0]:
+            problems.append(f"{where} needs Symbol, address, cleanup and evidence as four tab-separated fields")
+            continue
+        symbol, address_text, cleanup_text, evidence = parts[0], parts[1], parts[2], parts[3]
+        try:
+            address = int(address_text, 16)
+        except ValueError:
+            problems.append(f"{where} ({symbol}) has a non-hex address {address_text!r}")
+            continue
+        if cleanup_text == "cdecl":
+            cleanup, immediate = "cdecl", 0
+        elif cleanup_text.startswith("stdcall:"):
+            try:
+                immediate = int(cleanup_text.split(":", 1)[1], 16)
+            except ValueError:
+                problems.append(f"{where} ({symbol}) has a non-hex `ret imm16` in {cleanup_text!r}")
+                continue
+            cleanup = "stdcall"
+        else:
+            problems.append(
+                f"{where} ({symbol}) names cleanup {cleanup_text!r}; expected `cdecl` or `stdcall:0xNN`"
+            )
+            continue
+        if not evidence:
+            problems.append(f"{where} ({symbol}) has no retail evidence for its cleanup form")
+            continue
+        if symbol in rows:
+            problems.append(f"{where} repeats {symbol}")
+            continue
+        rows[symbol] = {"address": address, "cleanup": cleanup, "immediate": immediate,
+                        "evidence": evidence, "line": number}
+    return rows, problems
+
+
+def _declaration_for(root: Path, symbol: str) -> tuple[str | None, int | None]:
+    """(signature, address) as recovered, from `symbols/symbols.tsv`."""
+    path = root / "symbols" / "symbols.tsv"
+    if not path.is_file():
+        return None, None
+    for line in path.read_text(errors="replace").splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 3 and parts[1] == symbol:
+            try:
+                return parts[2], int(parts[0], 16)
+            except ValueError:
+                return parts[2], None
+    return None, None
+
+
+def _outer_declaration(signature: str) -> str:
+    """The declaration up to its own parameter list, with any parameter-list markers cut off.
+
+    `convention_for` reads a convention marker anywhere in the string, so a callback parameter --
+    `void Foo(void (__stdcall *cb)(int))` -- made the *outer* function look like stdcall and would
+    refuse a valid cdecl activation. The outer convention is written before the function's own
+    parameter list, so the marker is looked for there and nowhere inside the parameters.
+    """
+    head, separator, _parameters = signature.partition("(")
+    return head if separator else signature
+
+
+def check_callee_cleanup(root: Path, base_ref: str | None):
+    """Every native a diff activates declares the callee cleanup its retail bytes perform.
+
+    An activation is where a wrong declaration stops being academic: the body becomes reachable, and
+    if retail pops four dwords while our signature says three arguments, the guest stack is wrong on
+    the first call. The bridge validates `ret imm16 == 4 x params` only for a declaration that already
+    carries the marker, and `stdcall_validation` iterates functions the bridge *rejected* at
+    `stdcall-ret-imm` -- so a function refused earlier, at `abi` or `safety`, never reached either.
+
+    A native this diff activates with no row in `tools/abi_cleanup_evidence.txt` is reported
+    UNSUPPORTED rather than passed: not knowing the retail return form is not evidence that the
+    declaration is right.
+    """
+    title = ABI_CLEANUP_TITLE
+    if not base_ref:
+        return make_check(
+            "callee_cleanup", title, FAIL,
+            detail=("no diff base was supplied, so the natives this change activates cannot be "
+                    "determined and their declarations cannot be checked; pass --base-ref"),
+            evidence={"count_kind": "newly_active_natives"},
+            needed_input="--base-ref <base commit or branch>",
+        )
+    try:
+        abi_model = _abi_model_module()
+    except Exception as exc:
+        return make_check(
+            "callee_cleanup", title, UNSUPPORTED,
+            detail=f"tools/abi_model.py is not in this tree ({exc.__class__.__name__}), so the "
+                   "convention model that decides this cannot be consulted",
+            evidence={"count_kind": "newly_active_natives"},
+            needed_input="tools/abi_model.py",
+        )
+
+    activation = activation_state(root, base_ref)
+    newly_active = sorted(set(activation.get("hooks") or ()) | set(activation.get("audit") or ()))
+    rows, register_problems = read_abi_cleanup_evidence(root)
+    failures = list(register_problems)
+    unsupported: list[str] = []
+    checked = 0
+    for symbol in newly_active:
+        row = rows.get(symbol)
+        if row is None:
+            unsupported.append(
+                f"{symbol}: this diff activates it and {ABI_CLEANUP_REL} does not record its retail "
+                "callee cleanup, so its declaration cannot be checked"
+            )
+            continue
+        signature, declared_address = _declaration_for(root, symbol)
+        if not signature:
+            unsupported.append(
+                f"{symbol}: recorded in {ABI_CLEANUP_REL} but `symbols/symbols.tsv` carries no "
+                "declaration to compare it against"
+            )
+            continue
+        if declared_address is not None and declared_address != row["address"]:
+            failures.append(
+                f"{symbol}: {ABI_CLEANUP_REL} cites 0x{row['address']:08X} but the recovered address "
+                f"is 0x{declared_address:08X}, so the row describes a different function"
+            )
+            continue
+        try:
+            params = abi_model.declared_params(signature)
+            convention = abi_model.convention_for(_outer_declaration(signature))
+        except Exception as exc:
+            failures.append(
+                f"{symbol}: the recovered declaration {signature!r} cannot be read "
+                f"({exc.__class__.__name__}), so its convention cannot be checked against retail"
+            )
+            continue
+        checked += 1
+        if abi_model.convention_is_undecidable(row["immediate"], params):
+            continue
+        if row["cleanup"] == "stdcall":
+            if convention != abi_model.STDCALL:
+                failures.append(
+                    f"{symbol}: retail returns `ret 0x{row['immediate']:02X}` (callee pops "
+                    f"{row['immediate']} bytes) but the declaration {signature!r} claims cdecl, so the "
+                    "guest stack is left unbalanced on every call"
+                )
+                continue
+            expected = params * abi_model.ARGUMENT_BYTES
+            if row["immediate"] != expected:
+                failures.append(
+                    f"{symbol}: retail returns `ret 0x{row['immediate']:02X}` but the declaration "
+                    f"{signature!r} has {params} parameter(s), which is 0x{expected:02X} -- the arity "
+                    "and the callee cleanup disagree"
+                )
+        else:
+            if convention == abi_model.STDCALL:
+                failures.append(
+                    f"{symbol}: retail returns with no immediate (cdecl) but the declaration "
+                    f"{signature!r} claims stdcall, so the callee would pop arguments it never owned"
+                )
+
+    evidence = {
+        "count_kind": "newly_active_natives",
+        "newly_active": newly_active,
+        "checked": checked,
+        "recorded": len(rows),
+        "unsupported": unsupported,
+        "problems": failures,
+    }
+    if failures:
+        return make_check(
+            "callee_cleanup", title, FAIL,
+            detail="; ".join(failures[:8]) + (f"; ...and {len(failures) - 8} more" if len(failures) > 8 else ""),
+            evidence=evidence,
+            needed_input=(
+                "A declaration that describes the retail return, or a corrected "
+                f"{ABI_CLEANUP_REL} row if the measurement itself is wrong -- both are evidence, not "
+                "an edit to please the check"
+            ),
+        )
+    if unsupported:
+        return make_check(
+            "callee_cleanup", title, UNSUPPORTED,
+            detail="; ".join(unsupported[:8])
+                   + (f"; ...and {len(unsupported) - 8} more" if len(unsupported) > 8 else ""),
+            evidence=evidence,
+            needed_input=(
+                f"Record each activated native's retail callee cleanup in {ABI_CLEANUP_REL} in the PR "
+                "that activates it: Symbol, address, `cdecl` or `stdcall:0xNN`, and the retail bytes"
+            ),
+        )
+    if not newly_active:
+        return make_check(
+            "callee_cleanup", title, PASS,
+            detail=(f"this diff activates no native, so no declaration became reachable; "
+                    f"{len(rows)} retail cleanup form(s) are recorded for future activations"),
+            evidence=evidence,
+        )
+    # Built with %-formatting rather than a nested f-string: same quotes inside an f-string are a
+    # SyntaxError before Python 3.12, and CI runs 3.11 while this box runs 3.15.
+    described = ", ".join(
+        "%s: %s 0x%02X" % (symbol, rows[symbol]["cleanup"], rows[symbol]["immediate"])
+        for symbol in newly_active
+    )
+    return make_check(
+        "callee_cleanup", title, PASS,
+        detail=(f"{checked} newly active native(s) declare the callee cleanup retail performs "
+                f"({described})"),
+        evidence=evidence,
+    )
+
+
+def _abi_model_module():
+    """`tools/abi_model.py`, imported on use so a stand-in model in a test is actually asked."""
+    return importlib.import_module("tools.abi_model")
+
+
 def check_generated_markers(root: Path):
     """Static backstop for the generated-source hole.
 
@@ -3817,6 +4060,8 @@ def run_gate(root: Path, *, strict: bool, exe: str | None, igi1: str | None,
         # The complementary question, asked of the whole active set instead of the diff: a native that
         # was already live never had to prove itself, and a green gate could not see the gap.
         checks.append(check_active_native_tests(root, base_ref))
+        # An activation is where a wrong calling convention stops being academic.
+        checks.append(check_callee_cleanup(root, base_ref))
 
     if scope in ("live", "all"):
         exe_ok = exe_check["status"] == PASS
