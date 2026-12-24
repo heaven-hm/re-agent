@@ -264,6 +264,84 @@ def body_only_returns_zero(body: str) -> bool:
 RET_MASK_HOLDS = "tools/ret_mask_holds.txt"
 RET_MASK_SHRINK_STAGE = "unrecorded-ret-mask-shrink"
 
+GATE_FAIL_EVIDENCE = "tools/gate_fail_differential_evidence.txt"
+
+
+def load_gate_fail_evidence(root: Path) -> dict[int, dict]:
+    """`gate=FAIL` rows whose retail differential substitutes for the label.
+
+    The `gate` column of `symbols/symbols.tsv` is a build-time artifact of inputs that are
+    not in this repository (docs/STRICT_VERIFY_GATE.md section 3a), so a FAIL row is
+    UNPROVABLE in both directions -- it is not evidence the body is wrong and not evidence
+    it is right. This register is where a lane records the in-repo evidence that replaces
+    it: the retail instruction form and the differential test that compared the compiled
+    C11 body against the retail bytes. A row clears the gate refusal for that address and
+    nothing else; every other safety rule still applies.
+
+    Shape, tab-separated, all five columns mandatory:
+
+      <address> <Symbol> <retail form> <differential test> <verdict>
+
+    `verdict` must be `DIFFERENTIAL_VERIFIED`: a gate label nobody can recompute is not
+    being promoted to VERIFIED by this row, the differential is.
+    """
+    rows: dict[int, dict] = {}
+    path = root / GATE_FAIL_EVIDENCE
+    if not path.is_file():
+        return rows
+    for number, raw in enumerate(path.read_text().splitlines(), start=1):
+        line = raw.split("#", 1)[0].rstrip()
+        if not line.strip():
+            continue
+        where = f"{GATE_FAIL_EVIDENCE}:{number}"
+        columns = line.split("\t")
+        if len(columns) != 5:
+            raise SystemExit(f"{where}: expected 5 tab-separated columns"
+                             " (address, symbol, retail form, differential test, verdict),"
+                             f" found {len(columns)}")
+        address_text, symbol, retail_form, differential, verdict = (c.strip() for c in columns)
+        try:
+            address = int(address_text, 16)
+        except ValueError:
+            raise SystemExit(f"{where}: address {address_text!r} is not hexadecimal")
+        if address in rows:
+            raise SystemExit(f"{where}: 0x{address:08X} is registered twice")
+        for column_name, value in (("symbol", symbol), ("retail_form", retail_form),
+                                   ("differential", differential)):
+            if not value:
+                raise SystemExit(f"{where}: {column_name} is empty")
+        if verdict != "DIFFERENTIAL_VERIFIED":
+            raise SystemExit(f"{where}: verdict {verdict!r} is refused; a row that clears a"
+                             " gate label nobody can recompute has to rest on the"
+                             " differential, and says so as DIFFERENTIAL_VERIFIED")
+        rows[address] = {"address": address, "symbol": symbol, "retail_form": retail_form,
+                         "differential": differential, "verdict": verdict, "where": where}
+    return rows
+
+
+def gate_fail_evidence_problems(row: dict, function_name: str, gate_value: str) -> list[str]:
+    """Reasons this row cannot speak for this function: the row is evidence about one body."""
+    problems: list[str] = []
+    if row["symbol"] != function_name:
+        problems.append(f"row names symbol {row['symbol']!r} but the source defines "
+                        f"{function_name!r}")
+    if gate_value == "PASS":
+        problems.append("row clears a gate value that is PASS; the row is stale")
+    return problems
+
+
+def gate_fail_evidence_stale(rows: dict[int, dict], used: set[int]) -> list[str]:
+    """Rows the bridge never consulted: the function moved, and the row is a standing pass."""
+    problems: list[str] = []
+    for address, row in sorted(rows.items()):
+        if address in used:
+            continue
+        problems.append(
+            f"{row['where']}: 0x{address:08X} {row['symbol']} was not decided at gate-fail"
+            " (no source file reached the safety stage for it); the row is stale")
+    return problems
+
+
 X87_ENTRY_POINT_REGISTER = "tools/x87_entry_point_natives.txt"
 ENTRY_POINT_X87_STATUS = "ENTRY_POINT_BLOCKED"
 X87_UNCOMPARED_COLUMNS = ("control_word", "status_word", "top", "precision", "rounding",
@@ -953,7 +1031,8 @@ def parse_src_signature(path: Path):
 
 def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], body: str,
                      evidence: dict | None = None, relaxed_verified: bool = False,
-                     known_symbols: set[str] | None = None) -> tuple[bool, str]:
+                     known_symbols: set[str] | None = None,
+                     gate_cleared: bool = False) -> tuple[bool, str]:
     """Check the recovered C body for host/guest pointer and ABI hazards.
 
     `evidence` (when given) receives structured details about the primary
@@ -966,7 +1045,7 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
             evidence.update(extra)
         return False, reason
 
-    if row["gate"] != "PASS":
+    if row["gate"] != "PASS" and not gate_cleared:
         return fail("gate-fail", f"gate={row['gate']}")
     strong_verifications = ("callgraph", "registrar", "name-agrees")
     if row["verification"] not in strong_verifications and not relaxed_verified:
@@ -1309,6 +1388,8 @@ def main() -> int:
     # ABI rule still fails on that rule below.
     x87_entry_points = load_x87_entry_point_register(root)
     x87_entry_point_reached: set[int] = set()
+    gate_fail_evidence = load_gate_fail_evidence(root)
+    gate_fail_evidence_used: set[int] = set()
 
     for p in all_src_files:
         info = parsed_by_path.get(p)
@@ -1433,9 +1514,19 @@ def main() -> int:
             continue
         ev_src: dict = {}
         safe_body = wrap_guest_pointer_casts(body)
+        gate_cleared = False
+        if addr in gate_fail_evidence and row["gate"] != "PASS":
+            gate_fail_evidence_used.add(addr)
+            row_problems = gate_fail_evidence_problems(gate_fail_evidence[addr], name, row["gate"])
+            if row_problems:
+                reject(p, "safety", "gate-fail-evidence-invalid",
+                       {"detail": "; ".join(row_problems), "register": GATE_FAIL_EVIDENCE})
+                continue
+            gate_cleared = True
         ok_src, r_src = src_body_is_safe(row, ret_type, params, safe_body, ev_src,
                                          relaxed_verified=(addr in relaxed_verified),
-                                         known_symbols=set(sym_by_name) | set(parsed_by_name))
+                                         known_symbols=set(sym_by_name) | set(parsed_by_name),
+                                         gate_cleared=gate_cleared)
         if not ok_src:
             reject(p, "safety", r_src, ev_src)
             continue
@@ -1496,6 +1587,13 @@ def main() -> int:
             raise SystemExit(f"{X87_ENTRY_POINT_REGISTER}: the register no longer describes this "
                              "tree; remove the row or restore the evidence it states:\n  "
                              + "\n  ".join(stale))
+
+    if gate_fail_evidence:
+        gate_fail_stale = gate_fail_evidence_stale(gate_fail_evidence, gate_fail_evidence_used)
+        if gate_fail_stale:
+            raise SystemExit(f"{GATE_FAIL_EVIDENCE}: the register no longer describes this "
+                             "tree; remove the row or restore the evidence it states:\n  "
+                             + "\n  ".join(gate_fail_stale))
 
     initial_eligible_count = len(active_entries)
 
