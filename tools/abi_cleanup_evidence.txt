@@ -357,6 +357,30 @@ HumanAI_GetEvent3Slot	0x00450CC0	cdecl	c3 at 0x00450CD8 -- `ret` with no immedia
 HumanAI_GetEventSlot	0x00450C80	cdecl	c3 at 0x00450C98 -- `ret` with no immediate, caller pops the arguments
 Human_GetEvent0	0x00460BF0	cdecl	c3 at 0x00460C08 -- `ret` with no immediate, caller pops the arguments
 Human_GetEvent1	0x00460C10	cdecl	c3 at 0x00460C28 -- `ret` with no immediate, caller pops the arguments
+AlarmLight_Activate	0x0043A710	cdecl	c3 at 0x0043A78E -- plain ret, caller cleans the 1 argument(s)
+AnimTask_RegisterSymbols	0x004F3BA0	cdecl	c3 at 0x004F3C1E -- plain ret, caller cleans the 1 argument(s)
+AreaActivate_Activate	0x00504530	cdecl	c3 at 0x00504589 -- plain ret, caller cleans the 1 argument(s)
+Cabinet_AddSymbols	0x004449C0	cdecl	c3 at 0x00444A6A -- plain ret, caller cleans the 1 argument(s)
+Car_RegisterSymbols	0x0042FCE0	cdecl	c3 at 0x0042FD39 -- plain ret, caller cleans the 1 argument(s)
+ConditionalContainer_Activate	0x00487920	cdecl	c3 at 0x00487979 -- plain ret, caller cleans the 1 argument(s)
+ConditionalSound_Activate	0x004253C0	cdecl	c3 at 0x00425492 -- plain ret, caller cleans the 1 argument(s)
+ControlsMenu_Activate	0x00423CB0	cdecl	c3 at 0x00423D2E -- plain ret, caller cleans the 1 argument(s)
+CutScene_RegisterVarsHandler	0x004F4FB0	cdecl	c3 at 0x004F5047 -- plain ret, caller cleans the 1 argument(s)
+Door_AddSymbols	0x00447A90	cdecl	c3 at 0x00447BD7 -- plain ret, caller cleans the 1 argument(s)
+EditVariable_Activate	0x00488AD0	cdecl	c3 at 0x00488B29 -- plain ret, caller cleans the 1 argument(s)
+ExplodeObject_RegisterVarsHandler	0x00481F90	cdecl	c3 at 0x00481FE9 -- plain ret, caller cleans the 1 argument(s)
+GuardGenerator_Activate	0x00488430	cdecl	c3 at 0x004884C7 -- plain ret, caller cleans the 1 argument(s)
+HumanAI_AddSymbols	0x00450770	cdecl	c3 at 0x004507C9 -- plain ret, caller cleans the 1 argument(s)
+Human_RegisterVarsHandler	0x00460850	cdecl	c3 at 0x004608CE -- plain ret, caller cleans the 1 argument(s)
+InputBox_Activate	0x0041DB30	cdecl	c3 at 0x0041DB88 -- plain ret, caller cleans the 1 argument(s)
+LevelTimer_Register	0x0051BCC0	cdecl	c3 at 0x0051BD32 -- plain ret, caller cleans the 1 argument(s)
+ListBox_Activate	0x0041F1E0	cdecl	c3 at 0x0041F239 -- plain ret, caller cleans the 1 argument(s)
+SCamera_AddSymbols	0x00442890	cdecl	c3 at 0x00442962 -- plain ret, caller cleans the 1 argument(s)
+ScrollListBox_Activate	0x0041C5A0	cdecl	c3 at 0x0041C5F9 -- plain ret, caller cleans the 1 argument(s)
+StatusMessage_Activate	0x00485770	cdecl	c3 at 0x00485867 -- plain ret, caller cleans the 1 argument(s)
+Switch_AddSymbols	0x00445860	cdecl	c3 at 0x0044597C -- plain ret, caller cleans the 1 argument(s)
+ToggleBox_Activate	0x0041E5A0	cdecl	c3 at 0x0041E5F9 -- plain ret, caller cleans the 1 argument(s)
+Wire_Activate	0x0043F700	cdecl	c3 at 0x0043F77E -- plain ret, caller cleans the 1 argument(s)
 FadeOut_Shutdown	0x004E9410	cdecl	c3 at 0x004E942C -- bare `ret`, the void(void) body pops nothing; FadeOut_Shutdown
 Explosion_Close	0x00480FA0	cdecl	c3 at 0x00480FD5 -- bare `ret`, the void(void) body pops nothing; Explosion_Close
 SimpointObj_Close	0x00503BD0	cdecl	c3 at 0x00503BEC -- bare `ret`, the void(void) body pops nothing; SimpointObj_Close
