@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "78f2cc7dd2cf5935a99d34d1548bce1dfa40b157",
+  "head": "a1117981bb05ada3de281fe91055747bd7a709e1",
   "branch": "swarm2700/indirect-call-batch5",
-  "describe": "78f2cc7dd Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch5",
-  "base": "1e9828b403001c47c8580ecfb9af3be98e5aed81",
-  "develop": "955d96137fb99cff6b85a06a0ae35127fa4db8e8"
+  "describe": "a1117981b Refresh status table and dispatch count after merging latest develop",
+  "base": "7c7719e5c1ba28426f94446e043dbdd74f27261f",
+  "develop": "b61cf521612a490d3746426dd591aed490751119"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2222,
+  "active_natives": 2224,
   "manifest_entries": 223,
   "manifest_unique_names": 223,
   "manifest_unique_addresses": 223,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2209,
+  "native_test_files": 2232,
   "module_test_files": 60,
   "runtime_test_files": 97,
-  "test_modules_total": 2366,
-  "test_modules_reaching_oracle": 2186
+  "test_modules_total": 2389,
+  "test_modules_reaching_oracle": 2209
  },
  "suite": null,
  "verified_manifest": {
@@ -2470,7 +2470,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_DiscardTerrainArea_GetInfo.py",
     "retail_oracle_test": "tests/native/test_DiscardTerrainArea_GetInfo.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2481,7 +2481,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_DiscardTerrain_GetInfo.py",
     "retail_oracle_test": "tests/native/test_DiscardTerrain_GetInfo.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    }
   ],
@@ -12649,9 +12649,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2222,
+  "active_natives": 2224,
   "with_passing_retail_comparison": 9,
-  "without_passing_retail_comparison": 2213,
+  "without_passing_retail_comparison": 2215,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13182,8 +13182,10 @@
    "Dirlight_GetType",
    "Dirlight_IsLightSource",
    "DiscardTerrainArea_Create",
+   "DiscardTerrainArea_GetInfo",
    "DiscardTerrainArea_GetParams",
    "DiscardTerrainArea_Shutdown",
+   "DiscardTerrain_GetInfo",
    "DiscardTerrain_GetParams",
    "DiscardTerrain_MaskVisible",
    "DiscardTerrain_Shutdown",
@@ -15999,22 +16001,16 @@
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
   },
   {
-   "path": "tests/golden/discardterrain/DiscardTerrain_GetInfo.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest"
-  },
-  {
-   "path": "tests/golden/discardterrainarea/DiscardTerrainArea_GetInfo.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest"
-  },
-  {
    "path": "tests/golden/fx/BackgroundFX_New.json",
    "kind": "test module",
    "ever_committed_here": false,
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/fx/Water_Close.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded"
   },
   {
    "path": "tests/golden/inputport/InputPort_New.json",
@@ -16027,6 +16023,12 @@
    "kind": "test module",
    "ever_committed_here": false,
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/menu/ComputerStartup_Close.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded"
   },
   {
    "path": "tests/golden/menu/MenuButton_New.json",
@@ -16047,6 +16049,12 @@
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
   },
   {
+   "path": "tests/golden/menu/StatusScreen_Close.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded"
+  },
+  {
    "path": "tests/golden/menu/StatusScreen_New.json",
    "kind": "test module",
    "ever_committed_here": false,
@@ -16065,10 +16073,22 @@
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
   },
   {
+   "path": "tests/golden/render/PolyList_Close.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded"
+  },
+  {
    "path": "tests/golden/screen/Screen_New.json",
    "kind": "test module",
    "ever_committed_here": false,
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/golden/screen/Screen_Shutdown.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded"
   },
   {
    "path": "tests/golden/script/ParamTable_New.json",
@@ -16107,22 +16127,16 @@
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
   },
   {
+   "path": "tests/native/test_ComputerStartup_Close.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded"
+  },
+  {
    "path": "tests/native/test_Cursor_New.py",
    "kind": "per-function test",
    "ever_committed_here": false,
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
-  },
-  {
-   "path": "tests/native/test_DiscardTerrainArea_GetInfo.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest"
-  },
-  {
-   "path": "tests/native/test_DiscardTerrain_GetInfo.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest"
   },
   {
    "path": "tests/native/test_GameScreen_New.py",
@@ -16185,10 +16199,22 @@
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
   },
   {
+   "path": "tests/native/test_PolyList_Close.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded"
+  },
+  {
    "path": "tests/native/test_Screen_New.py",
    "kind": "per-function test",
    "ever_committed_here": false,
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_Screen_Shutdown.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded"
   },
   {
    "path": "tests/native/test_SortRender_NewList.py",
@@ -16203,10 +16229,22 @@
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
   },
   {
+   "path": "tests/native/test_StatusScreen_Close.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded"
+  },
+  {
    "path": "tests/native/test_StatusScreen_New.py",
    "kind": "per-function test",
    "ever_committed_here": false,
    "introduced_on_base": "8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket"
+  },
+  {
+   "path": "tests/native/test_Water_Close.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded"
   }
  ]
 }

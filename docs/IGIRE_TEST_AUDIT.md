@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch5` at `78f2cc7dd` - 78f2cc7dd Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch5
-**Integration base:** `origin/develop` at `955d96137` (merge-base `1e9828b40`)
+**Branch:** branch `swarm2700/indirect-call-batch5` at `a1117981b` - a1117981b Refresh status table and dispatch count after merging latest develop
+**Integration base:** `origin/develop` at `b61cf5216` (merge-base `7c7719e5c`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2222 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 2224 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 223 (223 names, 223 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2209 | tree |
+| `tests/native/test_*.py` files | 2232 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 97 | tree |
-| Test modules reaching the retail oracle | 2186 of 2366 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2209 of 2389 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **248 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2213 of 2222 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2215 of 2224 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,7 +62,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-39 test files exist on the integration base and are absent from this branch: **20** per-function native tests and **19** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+45 test files exist on the integration base and are absent from this branch: **23** per-function native tests and **22** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
@@ -70,27 +70,29 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/golden/core/GameScreen_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/golden/core/Level_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/golden/cursor/Cursor_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/discardterrain/DiscardTerrain_GetInfo.json` | test module | bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest |
-| `tests/golden/discardterrainarea/DiscardTerrainArea_GetInfo.json` | test module | bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest |
 | `tests/golden/fx/BackgroundFX_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/fx/Water_Close.json` | test module | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
 | `tests/golden/inputport/InputPort_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/golden/menu/ComputerObject_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/menu/ComputerStartup_Close.json` | test module | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
 | `tests/golden/menu/MenuButton_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/golden/menu/MenuItemTask_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/golden/menu/MenuWindow_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/menu/StatusScreen_Close.json` | test module | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
 | `tests/golden/menu/StatusScreen_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/golden/misc/LineFilter_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/golden/object/MagicObjContainer_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/render/PolyList_Close.json` | test module | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
 | `tests/golden/screen/Screen_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/golden/screen/Screen_Shutdown.json` | test module | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
 | `tests/golden/script/ParamTable_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/golden/sortrender/SortRender_NewList.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/golden/sound/SoundSysMicrophone_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/native/test_BackgroundFX_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/native/test_CameraControl_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/native/test_ComputerObject_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_ComputerStartup_Close.py` | per-function test | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
 | `tests/native/test_Cursor_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_DiscardTerrainArea_GetInfo.py` | per-function test | bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest |
-| `tests/native/test_DiscardTerrain_GetInfo.py` | per-function test | bef3cb4c9 x87: activate DistcardTerrain GetInfo pair via the x87 manifest |
 | `tests/native/test_GameScreen_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/native/test_HumanCamera_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/native/test_InputPort_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
@@ -101,10 +103,14 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_MenuItemTask_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/native/test_MenuWindow_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/native/test_ParamTable_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_PolyList_Close.py` | per-function test | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
 | `tests/native/test_Screen_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_Screen_Shutdown.py` | per-function test | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
 | `tests/native/test_SortRender_NewList.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
 | `tests/native/test_SoundSysMicrophone_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_StatusScreen_Close.py` | per-function test | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
 | `tests/native/test_StatusScreen_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
+| `tests/native/test_Water_Close.py` | per-function test | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
 
 ## Test modules in this tree
 
@@ -112,8 +118,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 97 | 97 | 41 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2209 | 2209 | 2085 |
-| **total** | **2366** | **2366** | **2186** |
+| `native` | 2232 | 2232 | 2108 |
+| **total** | **2389** | **2389** | **2209** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -381,6 +387,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Asm_DefineLabel.py` | 1 | 1 | no |
 | `tests/native/test_BackgroundFX_Create.py` | 1 | 1 | yes |
 | `tests/native/test_BackgroundFX_DrawShape.py` | 1 | 1 | yes |
+| `tests/native/test_BackgroundFX_New.py` | 1 | 1 | yes |
 | `tests/native/test_BackgroundFX_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_BandFilter_AddNoise.py` | 1 | 1 | no |
 | `tests/native/test_BandFilter_DrawPrim.py` | 2 | 2 | yes |
@@ -435,6 +442,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_CamTask_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_CameraBase_Create.py` | 1 | 1 | yes |
 | `tests/native/test_CameraBase_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_CameraControl_New.py` | 1 | 1 | yes |
 | `tests/native/test_CameraControl_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_CameraFilter_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Camera_GetChangedEvent.py` | 1 | 1 | yes |
@@ -523,6 +531,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ComputerObject_GetEvent0.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObject_GetEvent1.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObject_GetEvent2.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerObject_New.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObject_SetFlags.py` | 2 | 2 | yes |
 | `tests/native/test_ComputerObjective_Create.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjective_Delete.py` | 1 | 1 | yes |
@@ -533,6 +542,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ComputerObjectives_OnTab.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjectives_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerRes_Get.py` | 1 | 4 | yes |
+| `tests/native/test_ComputerStartup_Close.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerStartup_SetCallback.py` | 2 | 2 | yes |
 | `tests/native/test_ComputerStartup_SortDraw.py` | 3 | 3 | yes |
 | `tests/native/test_ComputerStartup_Start.py` | 1 | 1 | yes |
@@ -593,6 +603,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Cursor_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Cursor_CreateHandler.py` | 1 | 3 | yes |
 | `tests/native/test_Cursor_GetState.py` | 1 | 1 | yes |
+| `tests/native/test_Cursor_New.py` | 1 | 1 | yes |
 | `tests/native/test_Cursor_SetSprite.py` | 1 | 1 | yes |
 | `tests/native/test_Cursor_WinProc.py` | 1 | 1 | yes |
 | `tests/native/test_CutScene_Cleanup.py` | 1 | 1 | yes |
@@ -849,6 +860,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_GameMaterial_SetActive.py` | 1 | 1 | yes |
 | `tests/native/test_GameScreen_Close.py` | 1 | 1 | yes |
 | `tests/native/test_GameScreen_GetView.py` | 1 | 1 | yes |
+| `tests/native/test_GameScreen_New.py` | 1 | 1 | yes |
 | `tests/native/test_Game_AddSprite.py` | 1 | 1 | no |
 | `tests/native/test_Game_AddTexture.py` | 1 | 1 | no |
 | `tests/native/test_Game_CheatKeyDown.py` | 1 | 1 | yes |
@@ -1071,6 +1083,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanCamera_FirstPersonEnter.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_MovementEnter.py` | 1 | 1 | yes |
+| `tests/native/test_HumanCamera_New.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_ThirdPersonEnter.py` | 1 | 1 | yes |
 | `tests/native/test_HumanDamage_GetZone.py` | 1 | 1 | yes |
 | `tests/native/test_HumanMonitor_FindTargetNode.py` | 1 | 1 | yes |
@@ -1192,6 +1205,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_InputBox_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_InputBox_SetText.py` | 1 | 1 | no |
 | `tests/native/test_InputBox_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_InputPort_New.py` | 1 | 1 | yes |
 | `tests/native/test_InputPort_ResetUnused.py` | 1 | 1 | yes |
 | `tests/native/test_InputPort_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_IntroScreen_Delete.py` | 1 | 1 | yes |
@@ -1246,6 +1260,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Level_GetTick.py` | 1 | 1 | yes |
 | `tests/native/test_Level_GetUnusedNewTaskEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Level_IsRunning.py` | 1 | 1 | yes |
+| `tests/native/test_Level_New.py` | 1 | 1 | yes |
 | `tests/native/test_Level_SetModels.py` | 1 | 1 | yes |
 | `tests/native/test_Level_SetTaskId.py` | 1 | 1 | yes |
 | `tests/native/test_Lex_ReadToken.py` | 1 | 1 | yes |
@@ -1270,6 +1285,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Lightmap_UploadObject.py` | 1 | 1 | yes |
 | `tests/native/test_Lightmaps_Free.py` | 1 | 1 | yes |
 | `tests/native/test_LineFilter_DrawPrim.py` | 2 | 2 | yes |
+| `tests/native/test_LineFilter_New.py` | 1 | 1 | yes |
 | `tests/native/test_ListBox_Activate.py` | 2 | 2 | yes |
 | `tests/native/test_ListBox_AddItem.py` | 1 | 1 | no |
 | `tests/native/test_ListBox_Changed.py` | 1 | 1 | no |
@@ -1301,6 +1317,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_M16A2_GetDataSize.py` | 1 | 1 | yes |
 | `tests/native/test_M203_Close.py` | 1 | 1 | yes |
 | `tests/native/test_MagicObjContainer_Close.py` | 1 | 1 | yes |
+| `tests/native/test_MagicObjContainer_New.py` | 1 | 1 | yes |
 | `tests/native/test_MagicObj_Close.py` | 1 | 1 | yes |
 | `tests/native/test_MagicObj_EnterHandler.py` | 1 | 1 | yes |
 | `tests/native/test_MagicObj_GetMoveEvent.py` | 1 | 1 | yes |
@@ -1317,6 +1334,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Mem_PopMode.py` | 1 | 1 | yes |
 | `tests/native/test_Mem_SetDefaultMode.py` | 1 | 1 | yes |
 | `tests/native/test_MenuButton_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_MenuButton_New.py` | 1 | 1 | yes |
 | `tests/native/test_MenuButton_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_MenuExpr_Eval.py` | 1 | 1 | yes |
 | `tests/native/test_MenuFrame_GetParams.py` | 1 | 1 | yes |
@@ -1325,6 +1343,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_MenuItemTask_Close.py` | 1 | 1 | yes |
 | `tests/native/test_MenuItemTask_GetListEvent.py` | 1 | 1 | yes |
 | `tests/native/test_MenuItemTask_GetPointerEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItemTask_New.py` | 1 | 1 | yes |
 | `tests/native/test_MenuItemTask_SendPointer.py` | 1 | 1 | yes |
 | `tests/native/test_MenuItemTask_SetPointer.py` | 1 | 1 | yes |
 | `tests/native/test_MenuItem_GetCommitEvent.py` | 1 | 1 | yes |
@@ -1389,6 +1408,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_MenuWindow_GetSize.py` | 1 | 1 | yes |
 | `tests/native/test_MenuWindow_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_MenuWindow_GetUpdateTextEvent.py` | 1 | 1 | yes |
+| `tests/native/test_MenuWindow_New.py` | 1 | 1 | yes |
 | `tests/native/test_MenuWindow_Place.py` | 1 | 1 | yes |
 | `tests/native/test_Mesh3D_GetDrawBoneMethod.py` | 1 | 1 | yes |
 | `tests/native/test_Mesh3D_GetDrawRigidMethod.py` | 1 | 1 | yes |
@@ -1534,6 +1554,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ParamString_Copy.py` | 1 | 1 | no |
 | `tests/native/test_ParamString_Paste.py` | 1 | 1 | yes |
 | `tests/native/test_ParamString_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamTable_New.py` | 1 | 1 | yes |
 | `tests/native/test_ParamType_Free.py` | 1 | 4 | yes |
 | `tests/native/test_ParamVarString_Copy.py` | 1 | 1 | yes |
 | `tests/native/test_ParamVarString_Parse.py` | 1 | 1 | no |
@@ -1627,6 +1648,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Plane_SaveState.py` | 1 | 1 | yes |
 | `tests/native/test_PlayerXPHit.py` | 1 | 1 | yes |
 | `tests/native/test_PointLightObj_GetInfo.py` | 1 | 1 | yes |
+| `tests/native/test_PolyList_Close.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_SetUnusedMode.py` | 1 | 1 | yes |
 | `tests/native/test_Primitive_Register.py` | 1 | 1 | yes |
@@ -1782,6 +1804,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Screen_GetDrawEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Screen_GetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_Screen_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_Screen_New.py` | 1 | 1 | yes |
+| `tests/native/test_Screen_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Script_AllocRefs.py` | 1 | 1 | yes |
 | `tests/native/test_Script_Compile.py` | 1 | 1 | no |
 | `tests/native/test_Script_FindSymbol.py` | 1 | 1 | yes |
@@ -1891,6 +1915,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Soldier_State2Update.py` | 3 | 3 | yes |
 | `tests/native/test_Soldier_ToCrouchRun.py` | 2 | 2 | yes |
 | `tests/native/test_SortRender_Begin.py` | 1 | 1 | yes |
+| `tests/native/test_SortRender_NewList.py` | 1 | 1 | yes |
 | `tests/native/test_SortRender_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_Create.py` | 1 | 1 | no |
 | `tests/native/test_SoundDefGraph_Delete.py` | 1 | 1 | yes |
@@ -1945,6 +1970,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SoundSysDef_Create.py` | 1 | 1 | no |
 | `tests/native/test_SoundSysDef_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_GetPlayEvent.py` | 1 | 1 | yes |
+| `tests/native/test_SoundSysMicrophone_New.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_Find.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_GetDurationEvent.py` | 1 | 1 | yes |
@@ -2033,10 +2059,12 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_StatusMessage_Create.py` | 1 | 1 | yes |
 | `tests/native/test_StatusMessage_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_StatusMessage_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_StatusScreen_Close.py` | 1 | 1 | yes |
 | `tests/native/test_StatusScreen_Get.py` | 1 | 1 | yes |
 | `tests/native/test_StatusScreen_GetActionSprites.py` | 1 | 1 | yes |
 | `tests/native/test_StatusScreen_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_StatusScreen_GetPortraitNames.py` | 1 | 1 | yes |
+| `tests/native/test_StatusScreen_New.py` | 1 | 1 | yes |
 | `tests/native/test_StatusScreen_ResetBlink.py` | 1 | 1 | yes |
 | `tests/native/test_Str_ToInt.py` | 1 | 1 | yes |
 | `tests/native/test_Str_ToUpper.py` | 1 | 1 | yes |
@@ -2237,6 +2265,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Voice_Unlink.py` | 1 | 1 | yes |
 | `tests/native/test_Warning_SetHandler.py` | 1 | 1 | yes |
 | `tests/native/test_WaterMesh_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Water_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Water_Create.py` | 1 | 1 | yes |
 | `tests/native/test_Water_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Water_FindById.py` | 1 | 1 | yes |

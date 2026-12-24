@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 576 |
-| - oracle bucket | 576 |
+| VERIFIED (total) | 599 |
+| - oracle bucket | 599 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 576 |
+| VERIFIED | 599 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -6880,6 +6880,282 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The LOD index is sampled at shift counts 0, 1, 5, 15, 20 and 31; the identity stores are fixed constants.
 - Notes: x87 use is only fild m32/fstp m32 (signed int to single), so the standard C cast reproduces it after the bridge float-token rewrite.
 
+### `BackgroundFX_New` @ `0x004199D0`
+
+- Source: `src/fx/BackgroundFX_New.c`
+- Test: `tests/native/test_BackgroundFX_New.py::test_BackgroundFX_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004199D0: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `MenuButton_New` @ `0x00421730`
+
+- Source: `src/menu/MenuButton_New.c`
+- Test: `tests/native/test_MenuButton_New.py::test_MenuButton_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00421730: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `MenuWindow_New` @ `0x00424B60`
+
+- Source: `src/menu/MenuWindow_New.c`
+- Test: `tests/native/test_MenuWindow_New.py::test_MenuWindow_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00424B60: push menu; call 0x424850 (MenuWindow_GetType); push eax; push parent; call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `Cursor_New` @ `0x00424E20`
+
+- Source: `src/cursor/Cursor_New.c`
+- Test: `tests/native/test_Cursor_New.py::test_Cursor_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00424E20: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `ComputerObject_New` @ `0x00467D70`
+
+- Source: `src/menu/ComputerObject_New.c`
+- Test: `tests/native/test_ComputerObject_New.py::test_ComputerObject_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00467D70: call 0x4012a0; add esp, 0xc; mov [eax+0x20], 0; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `HumanCamera_New` @ `0x00484D40`
+
+- Source: `src/human/HumanCamera_New.c`
+- Test: `tests/native/test_HumanCamera_New.py::test_HumanCamera_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00484D40: call 0x4012a0; add esp, 0xc; mov [eax+0x64], edx; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `GameScreen_New` @ `0x00485300`
+
+- Source: `src/core/GameScreen_New.c`
+- Test: `tests/native/test_GameScreen_New.py::test_GameScreen_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00485300: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `StatusScreen_New` @ `0x00487160`
+
+- Source: `src/menu/StatusScreen_New.c`
+- Test: `tests/native/test_StatusScreen_New.py::test_StatusScreen_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00487160: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `LineFilter_New` @ `0x004A23E0`
+
+- Source: `src/misc/LineFilter_New.c`
+- Test: `tests/native/test_LineFilter_New.py::test_LineFilter_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004A23E0: call 0x4012a0; add esp, 0xc; ...; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `SortRender_NewList` @ `0x004B7330`
+
+- Source: `src/sortrender/SortRender_NewList.c`
+- Test: `tests/native/test_SortRender_NewList.py::test_SortRender_NewList_returns_the_new_list`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7330: call 0x4b0c60 (Mem_Alloc); add esp, 8; mov [eax+4], esi; mov [eax], 0; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned NULL.
+- Fixture provenance: The fixture calls the constructor with a capacity and asserts the allocated block's header fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the block header at +0..+8 against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `MagicObjContainer_New` @ `0x004E0930`
+
+- Source: `src/object/MagicObjContainer_New.c`
+- Test: `tests/native/test_MagicObjContainer_New.py::test_MagicObjContainer_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E0930: call 0x4012a0; add esp, 0xc; mov [eax+0x20], owner; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `Screen_New` @ `0x004E7580`
+
+- Source: `src/screen/Screen_New.c`
+- Test: `tests/native/test_Screen_New.py::test_Screen_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E7580: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `CameraControl_New` @ `0x004E7D40`
+
+- Source: `src/camera/CameraControl_New.c`
+- Test: `tests/native/test_CameraControl_New.py::test_CameraControl_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E7D40: call 0x4012a0 (Task_New); add esp, 0xc; ...; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `SoundSysMicrophone_New` @ `0x004EBBA0`
+
+- Source: `src/sound/SoundSysMicrophone_New.c`
+- Test: `tests/native/test_SoundSysMicrophone_New.py::test_SoundSysMicrophone_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EBBA0: call 0x4012a0; add esp, 0xc; ...; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `InputPort_New` @ `0x004ED5C0`
+
+- Source: `src/inputport/InputPort_New.c`
+- Test: `tests/native/test_InputPort_New.py::test_InputPort_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004ED5C0: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `Level_New` @ `0x004F0CB0`
+
+- Source: `src/core/Level_New.c`
+- Test: `tests/native/test_Level_New.py::test_Level_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F0CB0: call 0x4012a0; add esp, 0xc; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `ParamTable_New` @ `0x004F1950`
+
+- Source: `src/script/ParamTable_New.c`
+- Test: `tests/native/test_ParamTable_New.py::test_ParamTable_New_returns_the_new_table`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F1950: call 0x4b0c60 (Mem_Alloc); add esp, 8; mov [eax+4], esi; mov [eax], 0; lea ecx, [eax+0xc]; mov [eax+8], ecx; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned NULL.
+- Fixture provenance: The fixture calls the constructor with a capacity and asserts the allocated block's header fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the block header at +0..+8 against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `MenuItemTask_New` @ `0x00505600`
+
+- Source: `src/menu/MenuItemTask_New.c`
+- Test: `tests/native/test_MenuItemTask_New.py::test_MenuItemTask_New_returns_the_new_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00505600: call 0x4012a0; add esp, 0xc; ...; ret — the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.
+- Fixture provenance: The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.
+- Observables compared: the allocated block's fields against retail, the task type recorded at +0x1C against retail
+- Side effects: T, h, e,  , c, o, n, s, t, r, u, c, t, o, r,  , a, l, l, o, c, a, t, e, s,  , t, h, r, o, u, g, h,  , t, h, e,  , t, a, s, k,  , p, o, o, l,  , o, r,  , M, e, m, _, A, l, l, o, c,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , f, i, e, l, d, s,  , t, h, e,  , f, i, x, t, u, r, e,  , a, s, s, e, r, t, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.
+- Limitations: check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.
+
+### `ComputerStartup_Close` @ `0x00466E10`
+
+- Source: `src/menu/ComputerStartup_Close.c`
+- Test: `tests/native/test_ComputerStartup_Close.py::test_ComputerStartup_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00466E10: 466e10: mov eax, dword ptr [0x5bdc50]; 466e15: push eax; 466e16: call 0x4978e0; 466e1b: mov ecx, dword ptr [0x5bdc54]; 466e21: push ecx; 466e22: call 0x4b0eb0; 466e27: mov dx, word ptr [0x53f520]; 466e2e: push edx; 466e2f: call 0x401a20; 466e34: add esp, 0xc; 466e37: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_ComputerStartup_Close.py seeds a small id for each Unregister global, marks both render-method slots used, seeds the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.
+- Observables compared: the watched windows — the seeded globals, the callee state each one names and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free and the freed Mem blocks leave the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `PolyList_Close` @ `0x0049B260`
+
+- Source: `src/render/PolyList_Close.c`
+- Test: `tests/native/test_PolyList_Close.py::test_PolyList_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0049B260: 49b260: mov eax, dword ptr [0x72057c]; 49b265: mov ecx, dword ptr [0xbcade8]; 49b26b: push eax; 49b26c: push ecx; 49b26d: call 0x4b7450; 49b272: mov edx, dword ptr [0x7205a4]; 49b278: mov eax, dword ptr [0xbcad7c]; 49b27d: push edx; 49b27e: push eax; 49b27f: call 0x4b7450; 49b284: mov ecx, dword ptr [0x7205a8]; 49b28a: mov edx, dword ptr [0xbcadac]; 49b290: push ecx; 49b291: push edx; 49b292: call 0x4b7450; 49b297: mov eax, dword ptr [0x7205a0]; 49b29c: mov ecx, dword ptr [0xbcadc4]; 49b2a2: push eax; 49b2a3: push ecx; 49b2a4: call 0x4b7450; 49b2a9: mov dx, word ptr [0x543c64]; 49b2b0: push edx; 49b2b1: call 0x401a20; 49b2b6: mov eax, dword ptr [0xc311bc]; 49b2bb: push eax; 49b2bc: call 0x4978e0; 49b2c1: add esp, 0x28; 49b2c4: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_PolyList_Close.py gives each list its own guest block with a non-zero slot at its index global, marks the primitive render-method slot used, seeds the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.
+- Observables compared: the watched windows — the seeded globals, the callee state each one names and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free and the freed Mem blocks leave the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `Screen_Shutdown` @ `0x004E7500`
+
+- Source: `src/screen/Screen_Shutdown.c`
+- Test: `tests/native/test_Screen_Shutdown.py::test_Screen_Shutdown`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E7500: 4e7500: mov eax, dword ptr [0x5488c8]; 4e7505: push eax; 4e7506: call 0x4018e0; 4e750b: mov cx, word ptr [0xa5e618]; 4e7512: mov dword ptr [0x5488c8], 0xff; 4e751c: push ecx; 4e751d: call 0x401a20; 4e7522: add esp, 8; 4e7525: mov byte ptr [0xa5ea66], 0; 4e752c: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_Screen_Shutdown.py seeds the task-event slot for each swept index and the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.
+- Observables compared: the watched windows — the seeded globals, the callee state each one names and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free and the freed Mem blocks leave the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `StatusScreen_Close` @ `0x00487130`
+
+- Source: `src/menu/StatusScreen_Close.c`
+- Test: `tests/native/test_StatusScreen_Close.py::test_StatusScreen_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00487130: 487130: mov al, byte ptr [0x540b5c]; 487135: push eax; 487136: call 0x4018c0; 48713b: mov cx, word ptr [0x5c8a74]; 487142: mov byte ptr [0x540b5c], 0xff; 487149: push ecx; 48714a: call 0x401a20; 48714f: push 0x540d04; 487154: call 0x4b13a0; 487159: add esp, 0xc; 48715c: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_StatusScreen_Close.py seeds the task-event slot for each swept index and the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.
+- Observables compared: the watched windows — the seeded globals, the callee state each one names and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free and the freed Mem blocks leave the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `Water_Close` @ `0x00519650`
+
+- Source: `src/fx/Water_Close.c`
+- Test: `tests/native/test_Water_Close.py::test_Water_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00519650: 519650: mov eax, dword ptr [0xa80300]; 519655: push eax; 519656: call 0x4f1a40; 51965b: mov ecx, dword ptr [0xa80304]; 519661: push ecx; 519662: call 0x4c1830; 519667: push 0x40000000; 51966c: call 0x401f80; 519671: mov dx, word ptr [0xa81014]; 519678: push edx; 519679: call 0x401a20; 51967e: add esp, 0x10; 519681: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.
+- Fixture provenance: tests/native/test_Water_Close.py seeds a real Mem block behind the task list, a small parameter-type index, a flag word with the cleared bit set and the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.
+- Observables compared: the watched windows — the seeded globals, the callee state each one names and the freed Mem block — byte for byte versus retail, the faked crt_free call log versus retail, the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero, eflags after the call (not compared by the harness)
+- Side effects: each callee marks its slot free and the freed Mem blocks leave the allocator list
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
 ### `BandFilter_DrawPrim` @ `0x004A36B0`
 
 - Source: `src/fx/BandFilter_DrawPrim.c`
@@ -7090,7 +7366,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1979 retail-evidenced functions; only the entries
+1. Manually inspect the 2002 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

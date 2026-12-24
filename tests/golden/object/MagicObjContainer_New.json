@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "case_id": "test_MagicObjContainer_New_returns_the_new_task-0",
+   "expected": {
+    "eax": 822083612,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10871652,
+      "bytes": "2100"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "80000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9978ea6ae18f5c5418cab6437d263326149e8572fa274db51d8497c2bf4b208f",
+   "inputs": {
+    "args": [
+     0,
+     11259375
+    ],
+    "mem": [
+     {
+      "addr": 10871652,
+      "bytes": "2100"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "80000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MagicObjContainer_New:0",
+    "test_node": "tests/native/test_MagicObjContainer_New.py::test_MagicObjContainer_New_returns_the_new_task"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4b98f71ceb68efe4231f22e1a89543d4cfe1449780e4f0f5a506c1fd709e3b2e",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T06:04:19Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c00acf632262eb44f1efb269bc661605cb0689fc89c25ce89af180ed1620e6e9",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@21098a7fa"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5114160,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "object",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/object/MagicObjContainer_New.c",
+  "symbol": "MagicObjContainer_New"
+ }
+}

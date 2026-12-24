@@ -17,12 +17,13 @@
 
 Task * MagicObjContainer_New(Task * task, void * dataPtr)
 {
+  rt_native_method_enter(0x004E0930u, "MagicObjContainer_New", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task)))));
   uint32_t owner = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
-  int32_t intValue1;
+  int32_t new_task;
 
-  intValue1 = Task_New(parent,globalData_00a5e364,0);
-  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = owner;
-  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  new_task = Task_New(parent,globalData_00a5e364,0);
+  *((uint32_t *)igi_ptr((uintptr_t)((new_task + 0x20)))) = owner;
+  return ((Task *)igi_ptr((uintptr_t)(new_task)));
 
 }
