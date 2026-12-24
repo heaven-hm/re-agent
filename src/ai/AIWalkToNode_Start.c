@@ -17,9 +17,10 @@
 
 void AIWalkToNode_Start(HumanAI * humanAI, AIAction * aiAction)
 {
-  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(humanAI));
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(aiAction));
-  *(CodePointer **)(valueA + 0x18) = AIWalkToNode_Update;
+  rt_native_method_enter(0x0048EBE0u, "AIWalkToNode_Start", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiAction)));
+  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiAction)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x18)))) = igi_guest_function("AIWalkToNode_Update");
   return;
 
 }

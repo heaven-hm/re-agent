@@ -17,8 +17,9 @@
 
 void HumanPlayer_WeaponIdleEnter(HumanPlayerSM * humanPlayerStateMachine)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
-  *(CodePointer **)(stateMachine + 0x14) = HumanPlayer_WeaponIdleRun;
+  rt_native_method_enter(0x0040E9B0u, "HumanPlayer_WeaponIdleEnter", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerStateMachine)));
+  int32_t stateMachine = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayerStateMachine)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((stateMachine + 0x14)))) = igi_guest_function("HumanPlayer_WeaponIdleRun");
   return;
 
 }
