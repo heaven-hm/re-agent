@@ -120,9 +120,24 @@ NARROW_PARAM_NAMES = [
     "NodeGrid_Stamp",
 ]
 
+# Event-slot getters: each returns the byte stored in one task-event slot global and
+# allocates the slot only when it still holds 0xFF, so the parity case seeds a live slot.
+EVENT_SLOT_GETTERS = [
+    ("AIGraph_GetEvent", 0x0054E83E),
+    ("ComputerObject_GetEvent0", 0x0053F582),
+    ("ComputerObject_GetEvent1", 0x0053F583),
+    ("ComputerObject_GetEvent2", 0x0053F584),
+    ("HumanAI_GetDoorSlot", 0x0053C923),
+    ("HumanAI_GetEvent3Slot", 0x0053C924),
+    ("HumanAI_GetEventSlot", 0x0053C922),
+    ("Human_GetEvent0", 0x0053F314),
+    ("Human_GetEvent1", 0x0053F315),
+]
+
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
     | set(NARROW_PARAM_NAMES)
+    | {name for name, _ in EVENT_SLOT_GETTERS}
     | {name for name, _ in COPY_PASTE}
     | {
         "ParamString_Paste",
@@ -353,3 +368,10 @@ def test_ai_target_remove_guest_parity(emu: Emu) -> None:
 def test_status_screen_get_action_sprites_guest_parity(emu: Emu) -> None:
     emu.reset()
     _assert_guest_identical(emu, "StatusScreen_GetActionSprites", [])
+
+
+@pytest.mark.parametrize("name, slot_global", EVENT_SLOT_GETTERS)
+def test_event_slot_getter_guest_parity(emu: Emu, name: str, slot_global: int) -> None:
+    emu.reset()
+    emu.write(slot_global, b"\x05")
+    _assert_guest_identical(emu, name, [])
