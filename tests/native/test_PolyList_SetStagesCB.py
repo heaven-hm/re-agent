@@ -32,6 +32,6 @@ def test_PolyList_SetStagesCB_calls_state_sequence(h) -> None:
         return []
 
     h.check("PolyList_SetStagesCB", setup=setup,
-            fakes={RETAIL_RECORDER_TARGET: (4, 0, FAKE_RETURN)})
+            fakes={RETAIL_RECORDER_TARGET: (4, 16, FAKE_RETURN)})
     expected_calls = [(RETAIL_RECORDER_TARGET, [seen["renderer"], a, b, c]) for a, b, c in EXPECTED]
     assert h.emu.calls(1) == expected_calls

@@ -33,7 +33,7 @@ def _run(h, active):
         return []
 
     h.check("Direct3D_FreeVertexBuffers", setup=setup,
-            fakes={RETAIL_RECORDER_TARGET: (1, 0, FAKE_RETURN)})
+            fakes={RETAIL_RECORDER_TARGET: (1, 4, FAKE_RETURN)})
     return seen
 
 

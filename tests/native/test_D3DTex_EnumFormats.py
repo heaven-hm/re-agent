@@ -30,6 +30,6 @@ def test_D3DTex_EnumFormats_calls_callback(h) -> None:
         return []
 
     h.check("D3DTex_EnumFormats", setup=setup,
-            fakes={RETAIL_RECORDER_TARGET: (3, 0, FAKE_RETURN)})
+            fakes={RETAIL_RECORDER_TARGET: (3, 12, FAKE_RETURN)})
     assert h.emu.calls(1) == [(RETAIL_RECORDER_TARGET, [seen["renderer"], ADD_FORMAT, 0])]
     assert h.emu.read(FORMAT_COUNT_GLOBAL, 4) == b"\0\0\0\0"

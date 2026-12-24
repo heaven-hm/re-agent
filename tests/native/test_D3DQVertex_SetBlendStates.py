@@ -40,6 +40,6 @@ def test_D3DQVertex_SetBlendStates_branches(h, flags, expected) -> None:
         return [state_ptr]
 
     h.check("D3DQVertex_SetBlendStates", setup=setup,
-            fakes={RETAIL_RECORDER_TARGET: (3, 0, FAKE_RETURN)})
+            fakes={RETAIL_RECORDER_TARGET: (3, 12, FAKE_RETURN)})
     calls = [(RETAIL_RECORDER_TARGET, [seen["renderer"], a, b]) for a, b in expected]
     assert h.emu.calls(1) == calls
