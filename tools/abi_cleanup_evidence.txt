@@ -326,6 +326,52 @@ HumanPlayer_WeaponComputerRun	0x0040FDF0	cdecl	c3 (`ret`) at 0040FE27 -- cdecl r
 HumanPlayer_WeaponDisabledRun	0x0040E980	cdecl	c3 (`ret`) at 0040E9AF -- cdecl return with no immediate; the callee pops no arguments
 HumanPlayer_WeaponWaitRun	0x0040FD70	cdecl	c3 (`ret`) at 0040FD9B -- cdecl return with no immediate; the callee pops no arguments
 HumanPlayer_WeaponComputerEnter	0x0040FDA0	cdecl	c3 (`ret`) at 0040FDE4 -- cdecl return with no immediate; the callee pops no arguments
+HumanState_Update17	0x0040AA30	cdecl	c3 (`ret`) at 0040AA5D -- cdecl return with no immediate; the callee pops no arguments
+HumanState_Update18	0x0040AAC0	cdecl	c3 (`ret`) at 0040AAED -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_State41Update	0x0040DD00	cdecl	c3 (`ret`) at 0040DD4B -- cdecl return with no immediate; the callee pops no arguments
+Soldier_State12Update	0x0045B820	cdecl	c3 (`ret`) at 0045B84D -- cdecl return with no immediate; the callee pops no arguments
+Soldier_LowerRun	0x0045BB40	cdecl	c3 (`ret`) at 0045BB6D -- cdecl return with no immediate; the callee pops no arguments
+Soldier_RaiseRun	0x0045BA80	cdecl	c3 (`ret`) at 0045BAAD -- cdecl return with no immediate; the callee pops no arguments
+Soldier_RiseAimRun	0x0045BED0	cdecl	c3 (`ret`) at 0045BEFD -- cdecl return with no immediate; the callee pops no arguments
+Soldier_StandUpRun	0x0045B9C0	cdecl	c3 (`ret`) at 0045B9ED -- cdecl return with no immediate; the callee pops no arguments
+Soldier_ToCrouchRun	0x0045B900	cdecl	c3 (`ret`) at 0045B92D -- cdecl return with no immediate; the callee pops no arguments
+SoldierRPG_AimLowerUpdate	0x004561A0	cdecl	c3 (`ret`) at 004561CD -- cdecl return with no immediate; the callee pops no arguments
+SoldierRPG_AimRaiseUpdate	0x004560F0	cdecl	c3 (`ret`) at 0045611D -- cdecl return with no immediate; the callee pops no arguments
+SoldierRPG_RaiseUpdate	0x00456010	cdecl	c3 (`ret`) at 0045603D -- cdecl return with no immediate; the callee pops no arguments
+SoldierRPG_AnimUpdate	0x00456A10	cdecl	c3 (`ret`) at 00456A3D -- cdecl return with no immediate; the callee pops no arguments
+SoldierPistol_State11Update	0x00458810	cdecl	c3 (`ret`) at 0045883D -- cdecl return with no immediate; the callee pops no arguments
+SoldierPistol_State13Update	0x00458DD0	cdecl	c3 (`ret`) at 00458DFD -- cdecl return with no immediate; the callee pops no arguments
+SoldierPistol_State14Update	0x00458950	cdecl	c3 (`ret`) at 0045897D -- cdecl return with no immediate; the callee pops no arguments
+SoldierPistol_State15Update	0x00458A30	cdecl	c3 (`ret`) at 00458A5D -- cdecl return with no immediate; the callee pops no arguments
+SoldierPistol_State16Update	0x00458B10	cdecl	c3 (`ret`) at 00458B3D -- cdecl return with no immediate; the callee pops no arguments
+SoldierPistol_State25Update	0x00459040	cdecl	c3 (`ret`) at 0045906D -- cdecl return with no immediate; the callee pops no arguments
+SoldierFemale_LowerUpdate	0x00454410	cdecl	c3 (`ret`) at 0045443D -- cdecl return with no immediate; the callee pops no arguments
+SoldierFemale_RaiseUpdate	0x00454330	cdecl	c3 (`ret`) at 0045435D -- cdecl return with no immediate; the callee pops no arguments
+Soldier_AimRun	0x0045BF90	cdecl	c3 (`ret`) at 0045BFBD -- cdecl return with no immediate; the callee pops no arguments
+Soldier_CrouchAimRun	0x0045BDC0	cdecl	c3 (`ret`) at 0045BDED -- cdecl return with no immediate; the callee pops no arguments
+Soldier_State10Update	0x0045B6E0	cdecl	c3 (`ret`) at 0045B70D -- cdecl return with no immediate; the callee pops no arguments
+SoldierRPG_AimUpdate	0x00456250	cdecl	c3 (`ret`) at 0045627D -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_RunBackLeftUpdate	0x0040B410	cdecl	c3 (`ret`) at 0040B43D -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_RunBackRightUpdate	0x0040B5C0	cdecl	c3 (`ret`) at 0040B5ED -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_RunBackUpdate	0x0040B240	cdecl	c3 (`ret`) at 0040B26D -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_RunForwardLeftUpdate	0x0040AEF0	cdecl	c3 (`ret`) at 0040AF1D -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_RunForwardRightUpdate	0x0040B0A0	cdecl	c3 (`ret`) at 0040B0CD -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_RunLeftUpdate	0x0040B760	cdecl	c3 (`ret`) at 0040B78D -- cdecl return with no immediate; the callee pops no arguments
+HumanPlayer_RunRightUpdate	0x0040B920	cdecl	c3 (`ret`) at 0040B94D -- cdecl return with no immediate; the callee pops no arguments
+SoldierFemale_AimUpdate	0x00454220	cdecl	c3 (`ret`) at 0045424D -- cdecl return with no immediate; the callee pops no arguments
+SoldierFemale_RunUpdate	0x00453E50	cdecl	c3 (`ret`) at 00453E7D -- cdecl return with no immediate; the callee pops no arguments
+SoldierFemale_StandUpdate	0x00453AE0	cdecl	c3 (`ret`) at 00453B0D -- cdecl return with no immediate; the callee pops no arguments
+SoldierFemale_WalkUpdate	0x00453CB0	cdecl	c3 (`ret`) at 00453CDD -- cdecl return with no immediate; the callee pops no arguments
+SoldierPistol_State17Update	0x00457FC0	cdecl	c3 (`ret`) at 00457FED -- cdecl return with no immediate; the callee pops no arguments
+SoldierPistol_State19Update	0x00458BF0	cdecl	c3 (`ret`) at 00458C1D -- cdecl return with no immediate; the callee pops no arguments
+SoldierPistol_State1Update	0x00457D30	cdecl	c3 (`ret`) at 00457D5D -- cdecl return with no immediate; the callee pops no arguments
+SoldierPistol_State3Update	0x004582C0	cdecl	c3 (`ret`) at 004582ED -- cdecl return with no immediate; the callee pops no arguments
+SoldierRPG_AimFireRaiseUpdate	0x004565A0	cdecl	c3 (`ret`) at 004565CD -- cdecl return with no immediate; the callee pops no arguments
+SoldierRPG_RunUpdate	0x00455D80	cdecl	c3 (`ret`) at 00455DAD -- cdecl return with no immediate; the callee pops no arguments
+SoldierRPG_StandUpdate	0x00455A40	cdecl	c3 (`ret`) at 00455A6D -- cdecl return with no immediate; the callee pops no arguments
+SoldierRPG_WalkUpdate	0x00455BE0	cdecl	c3 (`ret`) at 00455C0D -- cdecl return with no immediate; the callee pops no arguments
+Soldier_State2Update	0x0045AD10	cdecl	c3 (`ret`) at 0045AD3D -- cdecl return with no immediate; the callee pops no arguments
+SoldierPistol_StandUpdate	0x00457A00	cdecl	c3 (`ret`) at 00457A2D -- cdecl return with no immediate; the callee pops no arguments
 AnimCam_Create	0x00528760	cdecl	c3 at 0x00528849 -- `ret` with no immediate, cdecl; the body pops no argument
 AnimCam_ReadSelectKeys	0x00529AE0	cdecl	c3 at 0x00529C1C -- `ret` with no immediate, cdecl; the body pops no argument
 D3DTex_GetTMUs	0x0050BB80	cdecl	c3 at 0x0050BB9C -- `ret` with no immediate, cdecl; the body pops no argument
@@ -388,5 +434,15 @@ Music_SetSfxVolume	0x00495F30	cdecl	c3 at 0x00495F39 -- `ret` with no immediate,
 ComputerMap_SetNoise	0x0046A080	cdecl	c3 at 0x0046A092 -- `ret` with no immediate, so the caller pops the three argument slots; the declaration `void ComputerMap_SetNoise(ComputerMap * computerMap, uint32_t noise_level_bits, int32_t noise_time)` is cdecl
 BoneObj_InitFade	0x004D5FD0	cdecl	c3 at 0x004D5FEF -- `ret` with no immediate, so the caller pops the three argument slots; the declaration `void BoneObj_InitFade(Fade * fade, uint32_t duration_bits, int32_t result_value)` is cdecl
 BandFilter_SetFont	0x004A28B0	cdecl	c3 at 0x004A28E0 -- `ret` with no immediate, so the caller pops the five argument slots; the declaration `void BandFilter_SetFont(const char * text, uint32_t value_a, uint32_t value_b, uint32_t count_value, uint32_t distance_value)` is cdecl
+AIAction_Activate	0x0044D420	cdecl	c3 at 0x0044D499 -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_Activate(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_Dead	0x0044D260	cdecl	c3 at 0x0044D2B7 -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_Dead(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_Idle	0x0044DA80	cdecl	c3 at 0x0044DAD7 -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_Idle(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_Patrol	0x0044D0E0	cdecl	c3 at 0x0044D159 -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_Patrol(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_PlayAnimation	0x0044D6E0	cdecl	c3 at 0x0044D74E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_PlayAnimation(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_PlaySound	0x0044D750	cdecl	c3 at 0x0044D7CC -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_PlaySound(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_RunToNode	0x0044D510	cdecl	c3 at 0x0044D57E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_RunToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_WalkToNode	0x0044D4A0	cdecl	c3 at 0x0044D50E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_WalkToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+Glow_QueueAll	0x00512BA0	cdecl	c3 at 0x00512C15 and 0x00512C21 -- plain `ret`, caller pops (void, no arguments)
+Script_FreeSymbols	0x004BAD40	cdecl	c3 at 0x004BAD91 -- plain `ret`, caller pops (void, no arguments)
 DateTime_FormatMs	0x0052D610	cdecl	c3 at 0x0052D62A -- `ret` with no immediate, caller pops the arguments
 Script_FindSymbol	0x004BAB80	cdecl	c3 at 0x004BAB99 -- `ret` with no immediate, caller pops the arguments

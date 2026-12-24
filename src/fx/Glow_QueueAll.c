@@ -15,33 +15,34 @@
  */
 #include "fx.h"
 
+#define GLOW_TABLE_BASE 0x00AFA840u
+#define GLOW_RECORD_STRIDE 0x1Cu
+
 void Glow_QueueAll(void)
 {
+  rt_native_method_enter(0x00512BA0u, "Glow_QueueAll", 0u);
+  int32_t index;
   int32_t alloc;
-  uint32_t * uintPtr2;
-  int32_t intValue3;
 
-  intValue3 = 0;
   if (globalData_00a800ec < 1) {
     globalData_00a800ec = 0;
     return;
   }
-  uintPtr2 = &globalData_00afa844;
-  do {
-    alloc = Frame_Alloc((int)(0x28));
-    *(uint32_t *)(alloc + 4) = globalData_00a7dc60;
-    *(uint32_t *)(alloc + 0xc) = uintPtr2[-1];
-    *(uint32_t *)(alloc + 0x10) = *uintPtr2;
-    *(uint32_t *)(alloc + 0x14) = uintPtr2[1];
-    *(uint32_t *)(alloc + 0x18) = uintPtr2[2];
-    *(uint32_t *)(alloc + 0x1c) = uintPtr2[3];
-    *(uint32_t *)(alloc + 0x20) = uintPtr2[4];
-    *(uint32_t *)(alloc + 0x24) = uintPtr2[5];
-    RenderQueue_Add((int)(0), (void *)(uintptr_t)(alloc));
-    intValue3 = intValue3 + 1;
-    uintPtr2 = uintPtr2 + 7;
-  } while (intValue3 < globalData_00a800ec);
+  /* Each queued glow is a 0x28-byte frame record carrying the shared render
+   * context word and seven dwords read from the 0x1c-stride glow table. */
+  for (index = 0; index < globalData_00a800ec; index++) {
+    uint32_t *record = (uint32_t *)igi_ptr(
+        (uintptr_t)(GLOW_TABLE_BASE + (uint32_t)index * GLOW_RECORD_STRIDE));
+    alloc = (int32_t)Frame_Alloc(0x28);
+    *((uint32_t *)igi_ptr((uintptr_t)(alloc + 4))) = globalData_00a7dc60;
+    *((uint32_t *)igi_ptr((uintptr_t)(alloc + 0xc))) = record[0];
+    *((uint32_t *)igi_ptr((uintptr_t)(alloc + 0x10))) = record[1];
+    *((uint32_t *)igi_ptr((uintptr_t)(alloc + 0x14))) = record[2];
+    *((uint32_t *)igi_ptr((uintptr_t)(alloc + 0x18))) = record[3];
+    *((uint32_t *)igi_ptr((uintptr_t)(alloc + 0x1c))) = record[4];
+    *((uint32_t *)igi_ptr((uintptr_t)(alloc + 0x20))) = record[5];
+    *((uint32_t *)igi_ptr((uintptr_t)(alloc + 0x24))) = record[6];
+    RenderQueue_Add(0, (void *)igi_ptr((uintptr_t)alloc));
+  }
   globalData_00a800ec = 0;
-  return;
-
 }

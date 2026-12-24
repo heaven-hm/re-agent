@@ -15,33 +15,36 @@
  */
 #include "ai.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 ScriptValue * AIAction_PlaySound(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)
 {
+  rt_native_method_enter(0x0044D750u, "AIAction_PlaySound", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
-  uint32_t data = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t args = (uint32_t)igi_guest_addr((const void *)(dataPtr2));
+  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t args = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2)))));
   uint8_t argInt;
   int32_t allocParam;
+  int32_t word_index;
   uint32_t argInt2;
-  uint8_t ** uintPtrPtr4;
-  uint8_t * stackPtrArray_18 [6];
+  uint32_t frame = src_guest_stack_alloc(24u);
+  uint32_t * value_words = (uint32_t *)igi_ptr((uintptr_t)(frame + 0u));
 
-  allocParam = HumanAI_AllocParam((HumanAI *)(uintptr_t)(globalData_005bda58));
+  allocParam = HumanAI_AllocParam(((HumanAI *)igi_ptr((uintptr_t)((globalData_005bda58)))));
   Script_GetArgString(args,0,allocParam + 8,0x20);
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(1));
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((args)))), (int)(1));
   *((uint8_t *)igi_ptr((uintptr_t)((allocParam + 0x28)))) = argInt;
-  argInt2 = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(2));
-  HumanAI_PushAction(AIPlaySound_Start,allocParam,argInt2);
-  stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x3)));
-  stackPtrArray_18[2] = (uint8_t *)0x0;
-  stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x40080000)));
-  stackPtrArray_18[4] = &globalData_00567c74;
-  uintPtrPtr4 = stackPtrArray_18;
-  for (allocParam = 6; allocParam != 0; allocParam = allocParam + -1) {
-    *out = *uintPtrPtr4;
-    uintPtrPtr4 = uintPtrPtr4 + 1;
-    out = out + 1;
+  argInt2 = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((args)))), (int)(2));
+  HumanAI_PushAction(igi_guest_function("AIPlaySound_Start"),allocParam,argInt2);
+  value_words[0] = 0x3u;
+  value_words[2] = 0u;
+  value_words[3] = 0x40080000u;
+  value_words[4] = 0x00567C74u;
+  for (word_index = 0; word_index != 6; word_index = word_index + 1) {
+    out[word_index] = value_words[word_index];
   }
-  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+  src_guest_stack_free(24u);
+  return scriptValue;
 
 }
