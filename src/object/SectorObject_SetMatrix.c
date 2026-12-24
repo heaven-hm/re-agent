@@ -17,17 +17,20 @@
 
 void SectorObject_SetMatrix(SectorObject * sectorObject, const Matrix * matrix2)
 {
-  int32_t sectorObj = (int32_t)igi_guest_addr((const void *)(sectorObject));
+  rt_native_method_enter(0x004E0810u, "SectorObject_SetMatrix", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sectorObject)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(matrix2)));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sectorObject)))));
   uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrix2));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
 
-  uintPtr2 = (uint32_t *)(sectorObj + 0x70);
-  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *matrix;
-    matrix = matrix + 1;
-    uintPtr2 = uintPtr2 + 1;
-  }
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x70)) = matrix[0];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x74)) = matrix[1];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x78)) = matrix[2];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x7c)) = matrix[3];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x80)) = matrix[4];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x84)) = matrix[5];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x88)) = matrix[6];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x8c)) = matrix[7];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x90)) = matrix[8];
+  *(uint32_t *)igi_ptr((uintptr_t)(object + 0x94)) = matrix[9];
   return;
 
 }
