@@ -15,31 +15,34 @@
  */
 #include "ai.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 ScriptValue * AIAction_RunToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)
 {
+  rt_native_method_enter(0x0044D510u, "AIAction_RunToNode", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
-  uint32_t data = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t args = (uint32_t)igi_guest_addr((const void *)(dataPtr2));
+  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t args = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2)))));
   int32_t allocParam;
+  int32_t word_index;
   uint32_t argInt;
-  uint8_t ** uintPtrPtr3;
-  uint8_t * stackPtrArray_18 [6];
+  uint32_t frame = src_guest_stack_alloc(24u);
+  uint32_t * value_words = (uint32_t *)igi_ptr((uintptr_t)(frame + 0u));
 
-  allocParam = HumanAI_AllocParam((HumanAI *)(uintptr_t)(globalData_005bda58));
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
+  allocParam = HumanAI_AllocParam(((HumanAI *)igi_ptr((uintptr_t)((globalData_005bda58)))));
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((args)))), (int)(0));
   *((uint32_t *)igi_ptr((uintptr_t)((allocParam + 8)))) = argInt;
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(1));
-  HumanAI_PushAction(AIRunToNode_Start,allocParam,argInt);
-  stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x2)));
-  stackPtrArray_18[2] = (uint8_t *)0x0;
-  stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x40000000)));
-  stackPtrArray_18[4] = &globalData_00567c74;
-  uintPtrPtr3 = stackPtrArray_18;
-  for (allocParam = 6; allocParam != 0; allocParam = allocParam + -1) {
-    *out = *uintPtrPtr3;
-    uintPtrPtr3 = uintPtrPtr3 + 1;
-    out = out + 1;
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((args)))), (int)(1));
+  HumanAI_PushAction(igi_guest_function("AIRunToNode_Start"),allocParam,argInt);
+  value_words[0] = 0x2u;
+  value_words[2] = 0u;
+  value_words[3] = 0x40000000u;
+  value_words[4] = 0x00567C74u;
+  for (word_index = 0; word_index != 6; word_index = word_index + 1) {
+    out[word_index] = value_words[word_index];
   }
-  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+  src_guest_stack_free(24u);
+  return scriptValue;
 
 }
