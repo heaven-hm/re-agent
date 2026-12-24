@@ -17,13 +17,13 @@
 
 void TransContext_ProjectView(float * floatPtr, const float * floatPtr2)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  float * vector = (float *)igi_ptr((uintptr_t)(floatPtr2));
-  float floatValue1;
+  rt_native_method_enter(0x00498000u, "TransContext_ProjectView", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)floatPtr);
+  uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)floatPtr2);
+  __typeof__(1.0) reciprocal = 1.0 / (__typeof__(1.0))igi_bits_float(vector[2]);
 
-  floatValue1 = vector[2];
-  *out = *vector * globalData_00bcab28 * (1.0 / floatValue1) + _globalData_00bcab30;
-  out[1] = vector[1] * globalData_00bcab2c * (1.0 / floatValue1) + _globalData_00bcab34;
+  out[0] = igi_float_bits((__typeof__(1.0))igi_bits_float(vector[0]) * igi_bits_float(globalData_00bcab28) * reciprocal + igi_bits_float(_globalData_00bcab30));
+  out[1] = igi_float_bits((__typeof__(1.0))igi_bits_float(vector[1]) * igi_bits_float(globalData_00bcab2c) * reciprocal + igi_bits_float(_globalData_00bcab34));
   return;
 
 }
