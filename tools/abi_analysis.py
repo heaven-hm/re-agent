@@ -21,9 +21,13 @@ The module has no dependency on the runtime.  It is imported by
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from capstone import x86 as X
+
+# Tail-call exits accepted as a clean call-plus-return, one row per address.
+TAIL_CALL_EXIT_REGISTER = "tools/tail_call_exit_natives.txt"
 
 # Capstone operand access flags (CS_AC_READ = 1, CS_AC_WRITE = 2).
 AC_READ = 1
@@ -68,6 +72,41 @@ def _op_is_gp_reg(an, op) -> Optional[Tuple[str, int]]:
     if op.type != X.X86_OP_REG:
         return None
     return _reg_lane(an, op.reg)
+
+
+def load_tail_call_exit_register(root: Optional[Path] = None) -> Dict[int, dict]:
+    """Read the register of tail-call exits the ABI model may treat as a return.
+
+    A tail call in retail is `call target; return`; the recovered body ends in a
+    call to the same target. The register is evidence about one body, like the
+    gate-fail register, so a row is accepted only for the address it names.
+    """
+    path = (root or Path(__file__).resolve().parent.parent) / TAIL_CALL_EXIT_REGISTER
+    rows: Dict[int, dict] = {}
+    if not path.is_file():
+        return rows
+    for lineno, line in enumerate(path.read_text().splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        columns = [c.strip() for c in line.split("\t")]
+        if len(columns) != 4:
+            raise SystemExit(f"{TAIL_CALL_EXIT_REGISTER}:{lineno}: expected 4 tab-separated columns"
+                             " (address, symbol, retail form, differential test),"
+                             f" found {len(columns)}")
+        address_text, symbol, retail_form, differential = columns
+        try:
+            address = int(address_text, 16)
+        except ValueError:
+            raise SystemExit(f"{TAIL_CALL_EXIT_REGISTER}:{lineno}: address {address_text!r} is not hexadecimal")
+        if address in rows:
+            raise SystemExit(f"{TAIL_CALL_EXIT_REGISTER}:{lineno}: 0x{address:08X} is registered twice")
+        if not symbol or not retail_form or not differential:
+            raise SystemExit(f"{TAIL_CALL_EXIT_REGISTER}:{lineno}: an empty column says nothing")
+        rows[address] = {"address": address, "symbol": symbol, "retail_form": retail_form,
+                         "differential": differential,
+                         "where": f"{TAIL_CALL_EXIT_REGISTER}:{lineno}"}
+    return rows
 
 
 @dataclass
@@ -642,6 +681,8 @@ class AbiModel:
         self.an = an
         self.plans: Dict[int, Plan] = {}
         self._insns: Dict[int, dict] = {}
+        self.tail_call_exit_register = load_tail_call_exit_register()
+        self.tail_call_exit_used: set = set()
         for addr, fn in funcs.items():
             plan = build_plan(fn, an)
             plan._insns = fn.insns
@@ -741,7 +782,9 @@ class AbiModel:
         if plan.bad:
             return False, "bad-cfg", {"bad": plan.bad}
         if plan.tail_calls:
-            return False, "tail-call", {"tail_calls": [f"0x{a:08X}" for a in plan.tail_calls]}
+            ok, detail = self.tail_call_exit(addr)
+            if not ok:
+                return False, "tail-call", {"tail_calls": [f"0x{a:08X}" for a in plan.tail_calls], **detail}
         if plan.special_ret:
             return False, "special-ret", {"mnemonics": sorted(set(plan.special_ret))}
         if res and res.regs_access_failed:
@@ -754,6 +797,49 @@ class AbiModel:
                     ev["required_mask"] = f"0x{res.required[reg]:08X}"
                     return False, f"reads-{reg}-input", ev
         return True, "ok", {}
+
+
+    def tail_call_exit(self, addr: int, seen: frozenset = frozenset()) -> Tuple[bool, dict]:
+        """Classify a tail-call exit as a clean call-plus-return.
+
+        A function whose decoded body ends in `jmp target` (and nowhere else)
+        exits by transferring control to another recovered function instead of
+        returning: the two are equivalent to `target(...); return;` as long as
+        the jump is the last instruction, its target is a recovered function
+        that is present in the model, and the target itself does not hold an
+        argument requirement (nothing may be read from a register the tail
+        jump never sets up).  Any other tail-call shape stays refused.
+        """
+        plan = self.plans.get(addr)
+        if plan is None or not plan.tail_calls:
+            return True, {}
+        if addr in seen:
+            return False, {"detail": "tail-call cycle"}
+        if len(plan.tail_calls) != 1:
+            return False, {"detail": "more than one tail-call exit"}
+        insns = self._insns.get(addr) or {}
+        tail = plan.tail_calls[0]
+        if not insns or tail != max(insns):
+            return False, {"detail": "tail call is not the last instruction"}
+        ins = insns.get(tail)
+        if ins is None or ins.mnem != "jmp" or not ins.ops or ins.ops[0].type != X.X86_OP_IMM:
+            return False, {"detail": "tail jump is not a direct jmp"}
+        target = ins.ops[0].imm & 0xFFFFFFFF
+        if target == addr or target not in self.funcs:
+            return False, {"detail": "tail target is not a recovered function"}
+        tplan = self.plans.get(target)
+        if tplan is None or tplan.bad:
+            return False, {"detail": "tail target is not in the model"}
+        row = self.tail_call_exit_register.get(addr)
+        if row is None:
+            return False, {"detail": "tail-call exit is not in tools/tail_call_exit_natives.txt"}
+        self.tail_call_exit_used.add(addr)
+        if tplan.tail_calls:
+            return self.tail_call_exit(target, seen | {addr})
+        tres = self.results.get(target)
+        if tres and tres.required:
+            return False, {"detail": "tail target reads a register argument"}
+        return True, {"target": f"0x{target:08X}"}
 
     def cdecl_clean(self, addr: int) -> Tuple[bool, str, dict]:
         ok, reason, ev = self.stack_abi(addr)

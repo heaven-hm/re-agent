@@ -151,6 +151,27 @@
    "rule": "body fix: igi_guest_function() for the handlers and 32-bit handler stores in the three callees",
    "measured": "activated by this body fix only: 2262 -> 2263 active with no native removed, measured from a configure of this branch at af2b2b71e",
    "test": "tests/native/test_App_SetErrorHandlers.py"
+  },
+  "Texture_Shutdown": {
+   "address": "0x004B2250",
+   "reason": "unsafe-callee-abi",
+   "rule": "tail-call-exit register: D3DTex_Unregister ends in `jmp 0x4C1780` and is accepted as a call-plus-return",
+   "measured": "activated by this rule change only: 2308 -> 2311 active and 30 -> 28 tail-call rejections, one standalone bridge run each way on IGI.EXE at adfa484be",
+   "test": "tests/native/test_Texture_Shutdown.py"
+  },
+  "World_Shutdown": {
+   "address": "0x004C5AA0",
+   "reason": "unsafe-callee-abi",
+   "rule": "tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` and is accepted as a call-plus-return",
+   "measured": "activated by this rule change only: 2308 -> 2311 active and 30 -> 28 tail-call rejections, one standalone bridge run each way on IGI.EXE at adfa484be",
+   "test": "tests/native/test_World_Shutdown.py"
+  },
+  "QCube_Shutdown": {
+   "address": "0x004D1260",
+   "reason": "unsafe-callee-abi",
+   "rule": "tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` and is accepted as a call-plus-return",
+   "measured": "activated by this rule change only: 2308 -> 2311 active and 30 -> 28 tail-call rejections, one standalone bridge run each way on IGI.EXE at adfa484be",
+   "test": "tests/native/test_QCube_Shutdown.py"
   }
  },
  "rule_changes": [
@@ -319,6 +340,49 @@
     "delta": 0,
     "conclusion": "activates nothing: the rule only adds rt_diag_entry(c, addr, esp) inside the wrapper of an address that is already active and already listed in DIAG_HOOKS, so the dispatch set is identical; the diagnostic events simply also fire when the body runs as C11 (tests/test_player_diagnostics.py::test_active_diag_hooked_natives_emit_the_same_entry_diagnostic guards the emission)."
    }
+  },
+  {
+   "rule": "tail-call exit accepted as a call-plus-return (tools/tail_call_exit_natives.txt + abi_analysis.AbiModel.tail_call_exit)",
+   "branch": "proj27/tail-call-activation",
+   "activating": true,
+   "measured_with": "two standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01 at adfa484be, base and head: the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json",
+   "measurement": {
+    "commit": "adfa484be",
+    "active_before": 2308,
+    "active_after": 2311,
+    "delta": 3,
+    "tail_call_rejections_before": 30,
+    "tail_call_rejections_after": 28,
+    "gate_fail_rejections_before": 166,
+    "gate_fail_rejections_after": 168,
+    "unsafe_callee_abi_rejections_before": 77,
+    "unsafe_callee_abi_rejections_after": 74,
+    "conclusion": "the register names two tail-call exits (D3DTex_Unregister 0x00509920, TaskEvent_UnmapSlot 0x00401D50). Accepting them activates their callers Texture_Shutdown 0x004B2250, World_Shutdown 0x004C5AA0 and QCube_Shutdown 0x004D1260 and moves the two exits themselves from abi/tail-call to safety/gate-fail. A generic rule without the register would have accepted 15 tail-call bodies and activated 5 (CoreTask_Init and Lightmap_UploadRef are left refused because no fixture can drive their callee chains)."
+   },
+   "records": {
+    "Texture_Shutdown": {
+     "address": "0x004B2250",
+     "reason": "unsafe-callee-abi",
+     "rule": "tail-call-exit register: D3DTex_Unregister ends in `jmp 0x4C1780` and is accepted as a call-plus-return",
+     "measured": "activated by this rule change only: 2308 -> 2311 active and 30 -> 28 tail-call rejections, one standalone bridge run each way on IGI.EXE at adfa484be",
+     "test": "tests/native/test_Texture_Shutdown.py"
+    },
+    "World_Shutdown": {
+     "address": "0x004C5AA0",
+     "reason": "unsafe-callee-abi",
+     "rule": "tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` and is accepted as a call-plus-return",
+     "measured": "activated by this rule change only: 2308 -> 2311 active and 30 -> 28 tail-call rejections, one standalone bridge run each way on IGI.EXE at adfa484be",
+     "test": "tests/native/test_World_Shutdown.py"
+    },
+    "QCube_Shutdown": {
+     "address": "0x004D1260",
+     "reason": "unsafe-callee-abi",
+     "rule": "tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` and is accepted as a call-plus-return",
+     "measured": "activated by this rule change only: 2308 -> 2311 active and 30 -> 28 tail-call rejections, one standalone bridge run each way on IGI.EXE at adfa484be",
+     "test": "tests/native/test_QCube_Shutdown.py"
+    }
+   },
+   "rejected_by_this_rule": []
   }
  ]
 }

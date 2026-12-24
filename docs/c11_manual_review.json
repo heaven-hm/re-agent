@@ -9981,6 +9981,29 @@
    "test_node": "tests/native/test_QCube_RunCallbacks.py::test_QCube_RunCallbacks",
    "test_result": "2 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee."
   },
+  "QCube_Shutdown": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_QCube_Shutdown.py seeds the task-type table at 0x00A969E0, the 0x54F930 event table with 0x01 used bytes, the two byte globals at 0x00548440 with 0x22/0x23 and fabricates a Mem_Free block for the pointer global 0x00B16C98 (block word at 0x00B16C9C, two-node list at 0x00B16CB0) in the same global page; HeapFree is stubbed for both sides.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.",
+   "observables": [
+    "the mask and slot bytes for slots 0xF and 0x10",
+    "the freed events 0xF..0x12 and the two slot globals",
+    "the cleared pointer global 0x00B16C98 and the unlinked Mem_Free list neighbours"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D1260 over the same seeded image; retail unmaps 0xF and 0x10, frees 0xF..0x12 and the two byte globals, calls Mem_Free on the pointer at 0x00B16C98 (HeapFree stubbed, 1 = success) and clears that global.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "unmaps two task-event slots, frees six, releases the QCube buffer through Mem_Free (crt_free -> HeapFree) and zeroes the buffer global",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_QCube_Shutdown.py::test_QCube_Shutdown_unmaps_frees_and_releases_the_qcube_buffer",
+   "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the buffer global not cleared and one free index changed."
+  },
   "QObj_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_QObj_Close.py sweeps (type,event) pairs (0,0), (3,9) and (0xFFFF,0xFF). Each case seeds the task-type entry (pooled=0, used=1) and task-event slots for 4,5,6,7 and the byte global (used=1), watches the globals, the type entry and every freed event slot, and asserts the freed flags are cleared and the byte global reads back unchanged.",
@@ -13736,6 +13759,28 @@
    "test_node": "tests/native/test_Texture_ReloadAll.py::test_Texture_ReloadAll_calls_handler_with_zero",
    "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
+  "Texture_Shutdown": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Texture_Shutdown.py seeds the twelve method-index globals at 0x00546F90..0x00546FBC with 1..12, a 0x208-byte method table at 0x00A94A80 with 0xFF, and a fabricated D3DTex pool block at 0x00A7C1A0 whose Mem_Free header and list neighbours live in the same global page, so a skipped free, a wrong slot or a missing unlink is visible.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Activated by the tail-call-exit register: D3DTex_Unregister ends in `jmp 0x4C1780` and was refused at abi tail-call; its exit is now an accepted call-plus-return, which unblocks this caller too.",
+   "observables": [
+    "the used byte of each of the twelve 8-byte method slots at 0x00A94A80",
+    "the D3DTex pool word 0x00A7C128 and the unlinked list neighbours"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B2250 over the same seeded image; retail calls D3DTex_Unregister and then RenderMode_DeleteMethod for each of the twelve globals 0x00546F98..0x00546FBC, 0x00546FA8..0x00546FB0, 0x00546F90..0x00546F9C.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "unregisters the D3DTex pool through D3DTex_Unregister (D3DTex_Shutdown -> Pool_Free -> Mem_Free, Debug_Log) and marks twelve render-mode method slots free",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_Texture_Shutdown.py::test_Texture_Shutdown_frees_the_twelve_method_slots",
+   "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the last free dropped and one slot read twice."
+  },
   "Tga_WriteHeader": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Tga_WriteHeader.py Passes a 0x20-byte zeroed header buffer at 0x00B00000 and no file handle, with width 0x0123 and height 0x4567; the header buffer and eax are compared with the oracle.",
@@ -14409,8 +14454,30 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Wire_Close.py::test_Wire_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "World_Shutdown": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_World_Shutdown.py seeds the task-type table at 0x00A969E0 with zeros (so an unmap writes 0xFF into the mask byte at 0x0054FF24 and the slot byte), the 0x54F930 event table with 0x01 used bytes, and the two slot globals at 0x00548176 with 0x20/0x21.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` (TaskType_UpdateMasks) and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.",
+   "observables": [
+    "the mask bytes at 0x0054FF24 and the slot bytes of 0x00A969E0 unmapped by the seven TaskEvent_UnmapSlot calls",
+    "the used byte of every freed event in the 0x0054F930 table"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C5AA0 over the same seeded image; retail unmaps slots 4, 5, 8, 9, 10, 0xB, 0xD and frees 8..0xD plus the two byte globals 0x00548176/0x00548177.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "unmaps seven task-event slots directly and fourteen through TaskEvent_Free (which also returns 3*index)",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
+   "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
   }
  },
- "reviewed_at": "2026-12-23",
+ "reviewed_at": "2026-12-24",
  "reviewer": "SubQ Savant 1.4 Free (AI agent, OpenCode)"
 }

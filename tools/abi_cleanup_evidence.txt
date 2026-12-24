@@ -594,3 +594,6 @@ HumanPlayer_FadeFlash	0x00411350	cdecl	c3 at 0x004113B1 -- `ret` with no immedia
 CarAI_GetPedals	0x00426260	cdecl	c3 at 0x004262DF -- `ret` with no immediate, cdecl
 BoneObj_FadeSelectCB	0x004D63B0	cdecl	c3 at 0x004D63D4 -- `ret` with no immediate, cdecl
 HumanView_WeaponAtTarget	0x004647D0	cdecl	c3 at 0x004647FC -- `ret` with no immediate, cdecl
+Texture_Shutdown	0x004B2250	cdecl	c3 at 0x004B22E4 -- plain `ret`, caller pops (void, no arguments)
+World_Shutdown	0x004C5AA0	cdecl	c3 at 0x004C5B15 -- plain `ret`, caller pops (void, no arguments)
+QCube_Shutdown	0x004D1260	cdecl	c3 at 0x004D12BA -- plain `ret`, caller pops (void, no arguments)
