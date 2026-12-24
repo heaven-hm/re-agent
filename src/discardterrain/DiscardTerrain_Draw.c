@@ -17,7 +17,7 @@
 
 int DiscardTerrain_Draw(void)
 {
-  Level_IsRunning();
-  return (int)(0);
+  rt_native_method_enter(0x0052BFF0u, "DiscardTerrain_Draw", 0u);
+  return (int)Level_IsRunning();
 
 }
