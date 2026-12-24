@@ -17,51 +17,31 @@
 
 void Particle2D_GetLight(Particle2DTask * particle2DTask, float * floatPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(particle2DTask));
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  int32_t intValue6;
-  int32_t * ptrVal7;
-  int32_t intValue8;
-  float localVar_8;
-  float localVar_4;
-
-  floatValue5 = globalData_00b818a8;
-  floatValue4 = globalData_00b818a4;
-  localVar_8 = 0.0;
-  floatValue1 = 0.0;
-  floatValue2 = 0.0;
-  floatValue3 = 0.0;
-  localVar_4 = 0.0;
-  if (globalData_00b041e8 < 1) {
-    floatValue1 = 0.0;
+  rt_native_method_enter(0x004FD4E0u, "Particle2D_GetLight", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(particle2DTask)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(particle2DTask))));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
+  __typeof__(0.0L) base_x = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00B818A0u));
+  __typeof__(0.0L) base_y = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00B818A4u));
+  __typeof__(0.0L) base_z = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00B818A8u));
+  __typeof__(0.0L) sum_x = 0.0;
+  __typeof__(0.0L) sum_y = 0.0;
+  __typeof__(0.0L) sum_z = 0.0;
+  int32_t count = *(int32_t *)igi_ptr((uintptr_t)0x00B041E8u);
+  if (count >= 1) {
+    uint32_t list = *(uint32_t *)igi_ptr((uintptr_t)0x00B041E4u);
+    uint32_t stride = *(uint32_t *)igi_ptr((uintptr_t)0x00B041F0u);
+    uint32_t base = *(uint32_t *)igi_ptr((uintptr_t)0x00B041E0u);
+    for (int32_t index = 0; index < count; index++) {
+      uint32_t item = *(uint32_t *)igi_ptr((uintptr_t)(list + (uint32_t)index * 4u)) * stride;
+      uint32_t address = base + item;
+      sum_x += (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(address + 0x0c)));
+      sum_y += (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(address + 0x10)));
+      sum_z += (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(address + 0x14)));
+    }
   }
-  else {
-    ptrVal7 = globalData_00b041e4;
-    intValue8 = globalData_00b041e8;
-    do {
-      intValue6 = *ptrVal7;
-      ptrVal7 = ptrVal7 + 1;
-      intValue6 = intValue6 * globalData_00b041f0;
-      floatValue1 = floatValue1 + *(float *)(uintptr_t)(int64_t)((intValue6 + 0xc + globalData_00b041e0));
-      floatValue2 = floatValue2 + *(float *)(uintptr_t)(int64_t)((intValue6 + 0x10 + globalData_00b041e0));
-      floatValue3 = floatValue3 + *(float *)(uintptr_t)(int64_t)((intValue6 + 0x14 + globalData_00b041e0));
-      intValue8 = intValue8 + -1;
-    } while (intValue8 != 0);
-    localVar_8 = floatValue2;
-    localVar_4 = floatValue3;
-  }
-  floatValue1 = floatValue1 + globalData_00b818a0;
-  *out = floatValue1;
-  out[1] = floatValue4 + localVar_8;
-  out[2] = floatValue5 + localVar_4;
-  *out = floatValue1 * *(float *)(task + 0xdc) * 255.0;
-  out[1] = (floatValue4 + localVar_8) * *(float *)(task + 0xdc) * 255.0;
-  out[2] = (floatValue5 + localVar_4) * *(float *)(task + 0xdc) * 255.0;
+  __typeof__(0.0L) scale = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(task + 0xdc)));
+  *(uint32_t *)igi_ptr((uintptr_t)out) = igi_float_bits((base_x + sum_x) * scale * (__typeof__(0.0L))255.0);
+  *(uint32_t *)igi_ptr((uintptr_t)(out + 4)) = igi_float_bits((base_y + sum_y) * scale * (__typeof__(0.0L))255.0);
+  *(uint32_t *)igi_ptr((uintptr_t)(out + 8)) = igi_float_bits((base_z + sum_z) * scale * (__typeof__(0.0L))255.0);
   return;
-
 }

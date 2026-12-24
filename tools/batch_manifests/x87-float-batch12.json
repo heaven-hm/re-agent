@@ -1,0 +1,29 @@
+{
+ "name": "x87-float-batch12",
+ "rows": [
+  {
+   "function": "Particle2D_GetLight",
+   "va": "0x004FD4E0",
+   "module": "fx",
+   "case": "sums_particle_light",
+   "code": "import struct\ntask, out, entries = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {task+0xdc: struct.pack(\"<I\",0x3F000000), 0x00B818A0: struct.pack(\"<III\",0x3F800000,0x40000000,0x40400000), 0x00B041E8: struct.pack(\"<i\",1), 0x00B041E4: struct.pack(\"<I\",entries), 0x00B041F0: struct.pack(\"<I\",0x20), 0x00B041E0: struct.pack(\"<I\",0x00B03000), entries: struct.pack(\"<I\",0), 0x00B03000+0xc: struct.pack(\"<fff\",1.0,2.0,3.0)}\nres = h.check(\"Particle2D_GetLight\", args=[task,out], mem=mem, watch={out: 12})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {"accepted": true, "source_inspected": true, "retail_disassembly_inspected": true, "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FD4E0, executed in the Unicorn oracle.", "fixture_provenance": "One seeded light entry, base colour, and a 0.5 scale.", "observables": ["out rgb"]}
+  },
+  {
+   "function": "Water_TestPoints",
+   "va": "0x00518E50",
+   "module": "fx",
+   "case": "Marks_points_inside_water_bounds",
+   "code": "import struct\nwater, query, points, results = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\nmem = {water+0x4be8: struct.pack(\"<II\",0,0x40000000), water+0x4bf0: struct.pack(\"<I\",0), water+0x4c00: struct.pack(\"<I\",0x40000000), water+0x4c08: struct.pack(\"<I\",0x40000000), water+0x4b78: struct.pack(\"<I\",0x40000000), water+0x4b8c: struct.pack(\"<I\",0x40000000), 0x00A44344: struct.pack(\"<I\",0x00B04000), 0x00B04000+0xd64: struct.pack(\"<I\",0x12345678), query: struct.pack(\"<II\",points,1) + struct.pack(\"<I\",results), points: struct.pack(\"<ddd\",1.0,2.0,1.0), results: struct.pack(\"<I\",0)}\nres = h.check(\"Water_TestPoints\", args=[water,query], mem=mem, watch={results: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {"accepted": true, "source_inspected": true, "retail_disassembly_inspected": true, "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518E50, executed in the Unicorn oracle.", "fixture_provenance": "One point inside the seeded water bounds and one outside; the result array starts sentinel.", "observables": ["results array"]}
+  },
+  {
+   "function": "DiscardTerrain_CollQuery",
+   "va": "0x0052BF00",
+   "module": "discardterrain",
+   "case": "clears_inside_query_flags",
+   "code": "import struct\nterrain, query, points = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {terrain+0x108: struct.pack(\"<ddd\",0.0,0.0,0.0), terrain+0x120: struct.pack(\"<ddd\",4.0,4.0,4.0), query: struct.pack(\"<II\",points,1) + b\"\\xff\"*4, points: struct.pack(\"<ddd\",1.0,2.0,3.0)}\nres = h.check(\"DiscardTerrain_CollQuery\", args=[terrain,query], mem=mem, watch={query+0xc: 1})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {"accepted": true, "source_inspected": true, "retail_disassembly_inspected": true, "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052BF00, executed in the Unicorn oracle.", "fixture_provenance": "One query point inside the seeded bounding box.", "observables": ["query flag"]}
+  }
+ ]
+}
