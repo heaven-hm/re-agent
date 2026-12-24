@@ -1,0 +1,164 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SoundManager_GetInfo_calls_the_target_handler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539859,
+      "bytes": "05"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "eeffc000"
+     },
+     {
+      "addr": 11110692,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4b986ff5bc74edc050c16c54fc7386393b817c8eedb29312eb5a5c238d072a24",
+   "inputs": {
+    "args": [
+     33554528,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5539859,
+      "bytes": "05"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110692,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundManager_GetInfo:0",
+    "test_node": "tests/native/test_SoundManager_GetInfo.py::test_SoundManager_GetInfo_calls_the_target_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SoundManager_GetInfo_skips_an_empty_slot-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539859,
+      "bytes": "05"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110692,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d91d108f937b17b0ab863212a43f5a86f4f54ea272a94242aa52b819ad824cf7",
+   "inputs": {
+    "args": [
+     33554528,
+     12648430
+    ],
+    "mem": [
+     {
+      "addr": 5539859,
+      "bytes": "05"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110692,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundManager_GetInfo:1",
+    "test_node": "tests/native/test_SoundManager_GetInfo.py::test_SoundManager_GetInfo_skips_an_empty_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "84687a043569e19f8db730a7b3aa3238cccd69034292c4323dd57338f2767732",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:04Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5357760,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "sound",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void SoundManager_GetInfo(SoundManager * soundManager, void * dataPtr)",
+  "source": "src/sound/SoundManager_GetInfo.c",
+  "symbol": "SoundManager_GetInfo"
+ }
+}
