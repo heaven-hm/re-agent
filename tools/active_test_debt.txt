@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	248
+ceiling_active_untested	247
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -36,13 +36,12 @@ GuardGenerator_Changed	no tests/native/test_GuardGenerator_Changed.py and no evi
 GuardGenerator_Close	no tests/native/test_GuardGenerator_Close.py and no evidence record; nothing compares this body against retail
 GuardTemplate_New	no tests/native/test_GuardTemplate_New.py and no evidence record; nothing compares this body against retail
 
-# anim: 17
+# anim: 16
 AnimCam_Run	no tests/native/test_AnimCam_Run.py and no evidence record; nothing compares this body against retail
 AnimSound_Fire	no tests/native/test_AnimSound_Fire.py and no evidence record; nothing compares this body against retail
 AnimTask_Close	no tests/native/test_AnimTask_Close.py and no evidence record; nothing compares this body against retail
 AnimTask_Seek	no tests/native/test_AnimTask_Seek.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 AnimTrigger_ParseConfigFile	no tests/native/test_AnimTrigger_ParseConfigFile.py and no evidence record; nothing compares this body against retail
-Anim_GetId	no tests/native/test_Anim_GetId.py and no evidence record; nothing compares this body against retail
 BoneMagicObj_Delete	no tests/native/test_BoneMagicObj_Delete.py and no evidence record; nothing compares this body against retail
 BoneMagicObj_ReadArgs	no tests/native/test_BoneMagicObj_ReadArgs.py and no evidence record; nothing compares this body against retail
 BoneObj_AnimFreeCB	no tests/native/test_BoneObj_AnimFreeCB.py and no evidence record; nothing compares this body against retail

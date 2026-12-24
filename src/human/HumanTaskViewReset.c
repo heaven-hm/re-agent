@@ -17,14 +17,11 @@
 
 void HumanTaskViewReset(HumanView * humanView)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
-  long double floatValue1;
-
-  floatValue1 = (long double)fptan((long double)0.7853981852531433);
-  *(uint32_t *)(vector + 0x1ec) = 0;
-  *(float *)(uintptr_t)(int64_t)((vector + 0x1e4)) = (float)floatValue1;
-  floatValue1 = (long double)fptan((long double)0.5235987901687622);
-  *(float *)(uintptr_t)(int64_t)((vector + 0x1e8)) = (float)floatValue1;
+  rt_native_method_enter(0x004659E0u, "HumanTaskViewReset", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanView)));
+  uint32_t * view = (uint32_t *)igi_ptr((uintptr_t)humanView);
+  view[0x1ec / 4] = 0;
+  view[0x1e4 / 4] = igi_float_bits(fptan(0.7853981852531433));
+  view[0x1e8 / 4] = igi_float_bits(fptan(0.5235987901687622));
   return;
 
 }

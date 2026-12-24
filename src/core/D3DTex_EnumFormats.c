@@ -17,8 +17,12 @@
 
 void D3DTex_EnumFormats(void)
 {
+  rt_native_method_enter(0x0050BBE0u, "D3DTex_EnumFormats", 0u);
   globalData_00a7cebc = 0;
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x10))(globalData_005ca114,D3DTex_AddFormat,0);
+  uint32_t object = globalData_005ca114;
+  uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)object);
+  GuestCodePointer handler = igi_guest_code_pointer(vtable + 0x10u);
+  uint32_t arguments[3] = { object, 0x0050BC00u, 0 };
+  (void)igi_call_guest(handler, 3u, arguments);
   return;
-
 }
