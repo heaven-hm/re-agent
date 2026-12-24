@@ -5761,6 +5761,11 @@ uint32_t igi_call_guest_last_kind(void);
 uint32_t igi_x87_control(void);
 void igi_x87_set_control(uint32_t control);
 
+/* Guest x87 status-word accessors (runtime/src/main.c): the exception bits and
+ * condition codes a recovered body models when retail's x87 instruction leaves them. */
+uint32_t igi_x87_status(void);
+void igi_x87_set_status(uint32_t status);
+
 #ifdef __cplusplus
 }
 #endif
