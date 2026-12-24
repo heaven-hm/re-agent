@@ -17,6 +17,7 @@
 
 MenuItemTask * MenuItemTask_New(void * dataPtr)
 {
+  rt_native_method_enter(0x00505600u, "MenuItemTask_New", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   int32_t intValue1;
 
@@ -27,6 +28,6 @@ MenuItemTask * MenuItemTask_New(void * dataPtr)
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x38)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x3c)))) = 0;
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x40)))) = 0;
-  return ((MenuItemTask *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  return ((MenuItemTask *)igi_ptr((uintptr_t)(intValue1)));
 
 }

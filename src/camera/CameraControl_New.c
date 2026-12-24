@@ -17,11 +17,12 @@
 
 uint32_t CameraControl_New(uint32_t parent, uint32_t camera)
 {
-  int32_t intValue1;
+  rt_native_method_enter(0x004E7D40u, "CameraControl_New", 2u, (uint64_t)(uint32_t)(parent), (uint64_t)(uint32_t)(camera));
+  int32_t new_task;
 
-  intValue1 = Task_New(parent,globalData_0054d974,0);
-  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = camera;
-  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x24)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x28)))) = 0;
-  return 0;
+  new_task = Task_New(parent,globalData_0054d974,0);
+  *((uint32_t *)igi_ptr((uintptr_t)((new_task + 0x20)))) = camera;
+  *((uint32_t *)igi_ptr((uintptr_t)((new_task + 0x24)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((new_task + 0x28)))) = 0;
+  return (uint32_t)new_task;
 }

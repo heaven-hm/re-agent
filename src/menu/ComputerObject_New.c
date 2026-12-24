@@ -17,11 +17,12 @@
 
 ComputerObject * ComputerObject_New(void * dataPtr)
 {
+  rt_native_method_enter(0x00467D70u, "ComputerObject_New", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   int32_t intValue1;
 
   intValue1 = Task_New(parent,globalData_0053f580,0);
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 0x20)))) = 0;
-  return ((ComputerObject *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  return ((ComputerObject *)igi_ptr((uintptr_t)(intValue1)));
 
 }
