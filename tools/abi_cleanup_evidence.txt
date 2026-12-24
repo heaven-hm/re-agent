@@ -480,3 +480,12 @@ TagItem_Shutdown	0x004FEB80	cdecl	c3 at 0x004FEC08 -- bare `ret`, the void(void)
 QvmAsm_RegisterOps	0x004C0900	cdecl	c3 at 0x004C0A03 -- plain `ret`, caller pops (void, no arguments)
 QvmDis_RegisterOps	0x004C10E0	cdecl	c3 at 0x004C11E3 -- plain `ret`, caller pops (void, no arguments)
 TerrDraw_Init	0x00516600	cdecl	c3 at 0x0051663E -- plain `ret`, caller pops (void, no arguments)
+BandFilter_DrawPrim	0x004A36B0	cdecl	c3 (`ret`) at 004A36CB -- cdecl return with no immediate; the callee pops no arguments
+ComputerStartup_SortDraw	0x00466C60	cdecl	c3 (`ret`) at 00466C82 -- cdecl return with no immediate; the callee pops no arguments
+Display_UnsetMode	0x00491A50	cdecl	c3 (`ret`) at 00491A83 -- cdecl return with no immediate; the callee pops no arguments
+GFXCapsViewer_GetCaps	0x005196F0	cdecl	c3 (`ret`) at 0051970E -- cdecl return with no immediate; the callee pops no arguments
+HandiCamFilter_DrawPrim	0x004A4C90	cdecl	c3 (`ret`) at 004A4CAB -- cdecl return with no immediate; the callee pops no arguments
+LineFilter_DrawPrim	0x004A3530	cdecl	c3 (`ret`) at 004A354B -- cdecl return with no immediate; the callee pops no arguments
+Texture_ReloadAll	0x004B26C0	cdecl	c3 (`ret`) at 004B26DF -- cdecl return with no immediate; the callee pops no arguments
+HumanState_Update20	0x0040AD20	cdecl	c3 (`ret`) at 0040AD4D -- cdecl return with no immediate; the callee pops no arguments
+Qvm_CallHandler	0x004BD3F0	cdecl	c3 (`ret`) at 004BD42C -- cdecl return with no immediate; the callee pops no arguments

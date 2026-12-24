@@ -43,8 +43,8 @@
  "dispatch_current": {
   "compiled": 5724,
   "active": 2204,
-  "measured_head": "36746bea7",
+  "measured_head": "498b3ae8f",
   "measured_at": "2026-12-24",
-  "source": "build/gen/src_dispatch.c from a configure of swarm2700/indirect-call-batch4 at 36746bea7 (g_src_compiled_total, g_src_active_total)"
+  "source": "build/gen/src_dispatch.c from a configure of swarm2700/indirect-call-batch5 at 498b3ae8f (g_src_compiled_total, g_src_active_total)"
  }
 }
