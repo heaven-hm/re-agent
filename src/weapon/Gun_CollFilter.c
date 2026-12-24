@@ -17,16 +17,16 @@
 
 void Gun_CollFilter(Gun * gun, char * msg)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
+  rt_native_method_enter(0x0047A8E0u, "Gun_CollFilter", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
   uint8_t * message = (uint8_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
   char charValue2;
   uint32_t type;
-  uint16_t extraOutVar;
 
-  if ((((*(int32_t *)(message + 8) == group) ||
-       (intValue1 = *(int32_t *)(group + 0x14), *(int32_t *)(message + 8) == intValue1)) ||
-      (*(int32_t *)(message + 0xc) == group)) || (*(int32_t *)(message + 0xc) == intValue1)) {
+  if ((((*((int32_t *)igi_ptr((uintptr_t)((message + 8)))) == group) ||
+       (intValue1 = *((int32_t *)igi_ptr((uintptr_t)((group + 0x14)))), *((int32_t *)igi_ptr((uintptr_t)((message + 8)))) == intValue1)) ||
+      (*((int32_t *)igi_ptr((uintptr_t)((message + 0xc)))) == group)) || (*((int32_t *)igi_ptr((uintptr_t)((message + 0xc)))) == intValue1)) {
 label_0047a935:
     *message = 0;
     return;
@@ -34,8 +34,8 @@ label_0047a935:
   if (intValue1 != 0) {
     type = MagicObj_GetType();
     charValue2 = TaskType_IsA
-                      ((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(*(uint16_t *)(*(int32_t *)(group + 0x14) + 0x1c)) & 0xFFFFULL)))), (uint16_t)(type));
-    if ((charValue2 != '\0') && (*(int32_t *)(message + 8) == *(int32_t *)(*(int32_t *)(group + 0x14) + 0x130)))
+                      (*((uint16_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((group + 0x14)))) + 0x1c)))), (uint16_t)(type));
+    if ((charValue2 != '\0') && (*((int32_t *)igi_ptr((uintptr_t)((message + 8)))) == *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((group + 0x14)))) + 0x130))))))
     goto label_0047a935;
   }
   *message = 1;

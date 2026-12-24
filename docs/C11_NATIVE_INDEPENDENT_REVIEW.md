@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 657 |
-| - oracle bucket | 657 |
+| VERIFIED (total) | 665 |
+| - oracle bucket | 665 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 657 |
+| VERIFIED | 665 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7912,6 +7912,102 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Counter values are sampled at 1, 2, 5 and 4 only.
 - Notes: x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.
 
+### `SplineObj_GetWaypointCount` @ `0x00502130`
+
+- Source: `src/anim/SplineObj_GetWaypointCount.c`
+- Test: `tests/native/test_SplineObj_GetWaypointCount.py::test_SplineObj_GetWaypointCount`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00502130: 502130: mov eax, dword ptr [esp + 4]; 502134: push esi; 502135: push eax; 502136: call 0x4f1030; 50213b: add esp, 4; 50213e: xor esi, esi; 502140: test eax, eax; 502142: jne 0x502146; 502144: pop esi; 502145: ret . The decompiled argument was a union of the pseudo high half (extraOutVar) with the low word of a global, wrapped in a (uint16_t) cast; the disassembly loads the word directly (mov cx, word ptr ...) and the cast discards the high half, so the argument is the low word of the global.
+- Fixture provenance: tests/native/test_SplineObj_GetWaypointCount.py seeds a real task table entry and a child node chain (next pointer at node+0, int16 type at node+0x1C) and sweeps the type-id global over matching, mixed, zero and single-node chains against US retail through igi1 DIFF + Unicorn, comparing eax and the seeded tables.
+- Observables compared: the watched/allocated windows — the seeded tables, the message flag byte and the layout — byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: each callee updates the module state it owns; the differential compares the resulting memory
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `Gun_CollFilter` @ `0x0047A8E0`
+
+- Source: `src/weapon/Gun_CollFilter.c`
+- Test: `tests/native/test_Gun_CollFilter.py::test_Gun_CollFilter`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0047A8E0: 47a8e0: push esi; 47a8e1: mov esi, dword ptr [esp + 8]; 47a8e5: push edi; 47a8e6: mov edi, dword ptr [esp + 0x10]; 47a8ea: mov eax, dword ptr [edi + 8]; 47a8ed: cmp eax, esi; 47a8ef: je 0x47a935; 47a8f1: mov ecx, dword ptr [esi + 0x14]; 47a8f4: cmp eax, ecx; 47a8f6: je 0x47a935; 47a8f8: mov eax, dword ptr [edi + 0xc]; 47a8fb: cmp eax, esi; 47a8fd: je 0x47a935; 47a8ff: cmp eax, ecx; 47a901: je 0x47a935; 47a903: test ecx, ecx; 47a905: je 0x47a92f; 47a907: call 0x4d9fa0; 47a90c: push eax; 47a90d: mov eax, dword ptr [esi + 0x14]; 47a910: mov cx, word ptr [eax + 0x1c]; 47a914: push ecx; 47a915: call 0x401cf0; 47a91a: add esp, 8; 47a91d: test al, al; 47a91f: je 0x47a92f; 47a921: mov edx, dword ptr [esi + 0x14]; 47a924: mov eax, dword ptr [edi + 8]; 47a927: cmp eax, dword ptr [edx + 0x130]; 47a92d: je 0x47a935; 47a92f: mov byte ptr [edi], 1; 47a932: pop edi; 47a933: pop esi; 47a934: ret . The decompiled argument was a union of the pseudo high half (extraOutVar) with the low word of a global, wrapped in a (uint16_t) cast; the disassembly loads the word directly (mov cx, word ptr ...) and the cast discards the high half, so the argument is the low word of the global.
+- Fixture provenance: tests/native/test_Gun_CollFilter.py lays out the gun, message and magic object in guest memory (message ids at +8/+0xC, the magic object pointer at gun+0x14, its int16 type at +0x1C and its id at +0x130), seeds the task-type parent chain and the MagicObj type global, and covers every branch against US retail through igi1 DIFF + Unicorn, comparing the message flag byte and the layout.
+- Observables compared: the watched/allocated windows — the seeded tables, the message flag byte and the layout — byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: each callee updates the module state it owns; the differential compares the resulting memory
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
+
+### `Mem_PushMode` @ `0x004B0D60`
+
+- Source: `src/mem/Mem_PushMode.c`
+- Test: `tests/native/test_Mem_PushMode.py::test_Mem_PushMode_saves_the_mode_byte_and_returns_the_new_index`
+- Oracle provenance: The handler reads the current mode byte at 0x009422FD, decrements the mode stack index at 0x00A960E0, stores the previous byte at 0x009422E8+index, writes the new mode byte and returns the index. 004b0d60 mov eax, dword ptr [0xa960e0]; 004b0d65 mov cl, byte ptr [0x9422fd]; 004b0d6b mov dl, byte ptr [esp + 4]; 004b0d6f dec eax; 004b0d70 mov dword ptr [0xa960e0], eax; 004b0d75 mov byte ptr [0x9422fd], dl; 004b0d7b mov byte ptr [eax + 0x9422e8], cl; 004b0d81 ret
+- Fixture provenance: tests/native/test_Mem_PushMode.py seeds the mode byte at 0x009422FD with 0x11 and the stack index at 0x00A960E0 with 5, passes 0x22 as the (one-byte) argument, and watches the mode byte, the index and the stack slot at 0x009422E8+4. The argument is one byte in retail: 0x004B0D6B reads it with `mov dl, byte ptr [esp + 4]`.
+- Observables compared: eax (the decremented stack index) versus retail, the mode byte at 0x009422FD, the index at 0x00A960E0 and the saved byte at 0x009422E8+4 versus retail
+- Side effects: no calls; the only writes are the three globals named above
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seed (index 5) is exercised; the stack-wrap and index-0 boundaries are not.
+- Notes: 
+
+### `App_SetErrorHandlers` @ `0x00498900`
+
+- Source: `src/core/App_SetErrorHandlers.c`
+- Test: `tests/native/test_App_SetErrorHandlers.py::test_App_SetErrorHandlers_installs_the_four_handlers`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00498900: 68 30 89 49 00 push 0x00498930; call 0x004AF8A0 (Error_SetExitHandler); 68 D0 88 49 00 push 0x004988D0; call 0x004AF860 (Error_SetHandler); push 0x004988D0; call 0x004AF880 (Warning_SetHandler); push 0x004988D0; call 0x004AF890 (Error_SetMessageBoxHandler); add esp,0x10; ret.
+- Fixture provenance: tests/native/test_App_SetErrorHandlers.py seeds the 0x20-byte handler block at 0x0093625C with 0xAA and watches the whole block, so a wrong handler value or a wide store into a neighbouring slot fails. Its three callees were also fixed to store 32 bits: they used to write an 8-byte CodePointer, zeroing the exit handler at 0x0093626C when Error_SetHandler ran.
+- Observables compared: handler words 0x0093625C..0x0093627C versus retail, the exit/error/warning/message-box handlers after all four calls
+- Side effects: c, a, l, l, s,  , t, h, e,  , f, o, u, r,  , h, a, n, d, l, e, r,  , s, e, t, t, e, r, s, ,,  , w, h, i, c, h,  , s, t, o, r, e,  , t, h, e,  , g, u, e, s, t,  , c, o, d, e,  , p, o, i, n, t, e, r, s,  , a, t,  , 0, x, 0, 0, 9, 3, 6, 2, 6, C, ,,  , 0, x, 0, 0, 9, 3, 6, 2, 6, 8, ,,  , 0, x, 0, 0, 9, 3, 6, 2, 7, 4,  , a, n, d,  , 0, x, 0, 0, 9, 3, 6, 2, 5, C
+- Test result: 1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the second handler given the wrong callback and the Warning_SetHandler call dropped, both as DiffResult comparisons.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the analyzer entry-recovery leftovers: the bare callback names were refused at takes-func-ptr and now go through igi_guest_function(); the callees Error_SetHandler, Error_SetExitHandler and Warning_SetHandler were storing an 8-byte CodePointer into a 4-byte slot and now store 32 bits.
+
+### `HumanPlayer_FadeFlash` @ `0x00411350`
+
+- Source: `src/human/HumanPlayer_FadeFlash.c`
+- Test: `tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_subtracts_frame_step_below_one`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411350, executed in the Unicorn oracle.
+- Fixture provenance: Flash timer 0.5f (<= 1.0), retail subtracts 0.016666668f and stores the result.
+- Observables compared: human+0xddc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `CarAI_GetPedals` @ `0x00426260`
+
+- Source: `src/vehicle/CarAI_GetPedals.c`
+- Test: `tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_clamps_throttle_above_one_and_hyperbolic_brake`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00426260, executed in the Unicorn oracle.
+- Fixture provenance: Vehicle speed term and large accel produce a throttle over 1.0f; retail clamps throttle to 1.0f and brake to 0 when heading is level and error is not below -5.0.
+- Observables compared: out_throttle, out_brake
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BoneObj_FadeSelectCB` @ `0x004D63B0`
+
+- Source: `src/anim/BoneObj_FadeSelectCB.c`
+- Test: `tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_advances_fade_and_reports_remaining`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D63B0, executed in the Unicorn oracle.
+- Fixture provenance: Fade 0.0f with limit 2.0f advances to 1.0f, computes remaining 0.5f and returns -1.
+- Observables compared: fade[0..3], eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanView_WeaponAtTarget` @ `0x004647D0`
+
+- Source: `src/human/HumanView_WeaponAtTarget.c`
+- Test: `tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_both_pairs_equal_returns_one`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647D0, executed in the Unicorn oracle.
+- Fixture provenance: Both float pairs compare equal; retail returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `SymbolTable_Find` @ `0x004C04B0`
 
 - Source: `src/script/SymbolTable_Find.c`
@@ -7920,7 +8016,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: tests/native/test_SymbolTable_Find.py seeds a two-word SymbolTable at 0x00B00000 (bucket pointer, count 1), one bucket at 0x00B01000 pointing at NODE1, a three-node chain NODE1..NODE3 with names at node+8, an out slot at 0x00B06000 initialised to 0xDEADBEEF and a search string at 0x00B07000 (alpha/beta/delta), plus a single-node chain case.
 - Observables compared: eax (1 on a match, 0 on a miss) versus retail for every case, the out slot and node regions byte for byte versus retail
 - Side effects: the out slot receives the matched node address or 0
-- Test result: passed at 28d242a64: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Test result: passed at b44274d10: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: eflags is not compared by the differential harness; only unit bucket counts are exercised; the hash modulo is proved by SymbolTable_Hash's own test
 - Notes: The body reads the bucket head through the guest pointer adapter (uint32 dword then igi_ptr) instead of a pointer-to-pointer cast and walks the 12-byte node chain; the last node's next word zero ends the search before it is compared, as retail does.
 
@@ -7932,7 +8028,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: tests/native/test_TagItem_Find.py seeds a task at 0x00B00000 with the list head at +8, three 0x40-byte nodes with next/type/name inline, the class word at 0x00A7A4FC (0) and a search string at 0x00B05000 (tank/apc/heli); the type-mismatch case seeds the type chain terminator at 0x00AF5EE8 + 5*0x18*2.
 - Observables compared: eax (node address or 0) versus retail for every case, the node region byte for byte versus retail
 - Side effects: none: the body reads guest memory only
-- Test result: passed at 28d242a64: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Test result: passed at b44274d10: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: eflags is not compared by the differential harness
 - Notes: The body loads the head through the guest-pointer adapter and compares the inline name at node+0x20, keeping retail's quirk that a chain whose next node's successor word is zero ends the search.
 
@@ -7944,7 +8040,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: tests/native/test_TaskNote_Find.py seeds a task at 0x00B00000 (hash 0x85 -> slot 0x00A712E4 holding NODE1), a three-node chain with task-id pointers at node+8, and id words equal to the task, to other values (miss), or moved to the second node.
 - Observables compared: eax (note address or 0) versus retail for every case, the note table slot, node and id words byte for byte versus retail
 - Side effects: a node whose id is zero would call TaskNote_Free; no case seeds a zero id because the free path mutates shared list state
-- Test result: passed at 28d242a64: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Test result: passed at b44274d10: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: eflags is not compared by the differential harness; the TaskNote_Free branch is not exercised: a zero id would free shared registry state
 - Notes: The body indexes the note table by guest address arithmetic (0x00A70CA8 + hash*12) and loads the chain head as a dword; the first node is the value stored in the slot, not the slot address.
 
@@ -7956,7 +8052,7 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: tests/native/test_ModelLod_Find.py seeds the root pointer at 0x00A4EC60, a root at 0x00B00000 whose +0 is the outer chain and +0x28 the inner chain head, a three-node inner chain, an empty outer chain, and a search string at 0x00B06000 (lod0/lod1/absent).
 - Observables compared: eax (lod node address or 0) versus retail for every case, the seeded regions byte for byte versus retail
 - Side effects: none: the body reads guest memory only
-- Test result: passed at 28d242a64: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Test result: passed at b44274d10: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: eflags is not compared by the differential harness; the outer chain is empty in every case, so the outer-loop re-scan is not exercised
 - Notes: The body reads the root pointer through the guest pointer adapter and keeps retail's inner-chain walk, where the last node (next word zero) is never compared; globalData_00a4ec60 is read at its guest address 0x00A4EC60 because its macro is an untyped dword and the bridge rejects untyped global arithmetic.
 
@@ -8062,7 +8158,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2060 retail-evidenced functions; only the entries
+1. Manually inspect the 2068 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
