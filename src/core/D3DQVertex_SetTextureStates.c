@@ -14,51 +14,51 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "core.h"
-
 void D3DQVertex_SetTextureStates(StripState * stripState)
 {
-  uint32_t * state = (uint32_t *)igi_ptr((uintptr_t)(stripState));
-  int32_t intValue1;
-  uint32_t uintValue2;
-
+  rt_native_method_enter(0x0050DE00u, "D3DQVertex_SetTextureStates", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(stripState)));
+  uint32_t *state = (uint32_t *)igi_ptr((uintptr_t)stripState);
+  uint32_t object = globalData_005ca114;
+  uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)object);
+  GuestCodePointer h94 = igi_guest_code_pointer(vtable + 0x94u);
+  GuestCodePointer h8c = igi_guest_code_pointer(vtable + 0x8cu);
+  uint32_t args4[4] = { object, 0, 0, 0 };
+  uint32_t args3[3] = { object, 0, 0 };
   if (state[1] == 0) {
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,4,3);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,5,2);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,6,0);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,1,3);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,2,2);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,3,0);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,1,1,1);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))(globalData_005ca114,0,0);
+  args4[1] = 0; args4[2] = 4; args4[3] = 3; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 5; args4[3] = 2; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 6; args4[3] = 0; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 1; args4[3] = 3; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 2; args4[3] = 2; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 3; args4[3] = 0; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 1; args4[2] = 1; args4[3] = 1; (void)igi_call_guest(h94, 4u, args4);
+  args3[1] = 0; args3[2] = 0; (void)igi_call_guest(h8c, 3u, args3);
     return;
   }
+  uint32_t textureMode;
   if ((*state & 0x1000000) == 0) {
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0x11,1);
-    uintValue2 = 1;
-    intValue1 = (*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114));
+  args4[1] = 0; args4[2] = 0x11; args4[3] = 1; (void)igi_call_guest(h94, 4u, args4);
+    textureMode = 1;
+  } else {
+  args4[1] = 0; args4[2] = 0x11; args4[3] = 2; (void)igi_call_guest(h94, 4u, args4);
+    textureMode = 2;
   }
-  else {
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0x11,2);
-    uintValue2 = 2;
-    intValue1 = (*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114));
-  }
-  (**(CodePointer **)(intValue1 + 0x94))(globalData_005ca114,0,0x10,uintValue2);
+  args4[1] = 0; args4[2] = 0x10; args4[3] = textureMode; (void)igi_call_guest(h94, 4u, args4);
   if ((*state & 0x400000) == 0) {
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0xc,3);
+  args4[1] = 0; args4[2] = 0xc; args4[3] = 3; (void)igi_call_guest(h94, 4u, args4);
+  } else {
+  args4[1] = 0; args4[2] = 0xc; args4[3] = 1; (void)igi_call_guest(h94, 4u, args4);
   }
-  else {
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0xc,1);
-  }
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0x12,1);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,0xb,0);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,4,4);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,5,2);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,6,0);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,1,4);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,2,2);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,0,3,0);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x94))(globalData_005ca114,1,1,1);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x8c))(globalData_005ca114,0,*(uint32_t *)(state[1] + 0x20));
+  args4[1] = 0; args4[2] = 18; args4[3] = 1; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 11; args4[3] = 0; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 4; args4[3] = 4; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 5; args4[3] = 2; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 6; args4[3] = 0; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 1; args4[3] = 4; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 2; args4[3] = 2; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 0; args4[2] = 3; args4[3] = 0; (void)igi_call_guest(h94, 4u, args4);
+  args4[1] = 1; args4[2] = 1; args4[3] = 1; (void)igi_call_guest(h94, 4u, args4);
+  uint32_t textureState = *(uint32_t *)igi_ptr((uintptr_t)(state[1] + 0x20));
+  args3[1] = 0; args3[2] = textureState; (void)igi_call_guest(h8c, 3u, args3);
   return;
-
 }

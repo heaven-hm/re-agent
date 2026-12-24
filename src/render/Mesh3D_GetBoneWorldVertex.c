@@ -17,11 +17,13 @@
 
 uint32_t Mesh3D_GetBoneWorldVertex(uint32_t * out)
 {
+  rt_native_method_enter(0x004D0930u, "Mesh3D_GetBoneWorldVertex", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(out)));
   *out = 0;
   out[2] = 0;
   out[4] = 0;
   out[1] = 0;
   out[3] = 0;
   out[5] = 0;
-  return 0;
+  /* retail leaves eax holding the out pointer it loaded from [esp + 4] */
+  return (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(out))));
 }
