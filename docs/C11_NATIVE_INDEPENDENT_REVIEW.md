@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 658 |
-| - oracle bucket | 658 |
+| VERIFIED (total) | 662 |
+| - oracle bucket | 662 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 658 |
+| VERIFIED | 662 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7960,6 +7960,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
 - Notes: Body fix for the analyzer entry-recovery leftovers: the bare callback names were refused at takes-func-ptr and now go through igi_guest_function(); the callees Error_SetHandler, Error_SetExitHandler and Warning_SetHandler were storing an 8-byte CodePointer into a 4-byte slot and now store 32 bits.
 
+### `HumanPlayer_FadeFlash` @ `0x00411350`
+
+- Source: `src/human/HumanPlayer_FadeFlash.c`
+- Test: `tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_subtracts_frame_step_below_one`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411350, executed in the Unicorn oracle.
+- Fixture provenance: Flash timer 0.5f (<= 1.0), retail subtracts 0.016666668f and stores the result.
+- Observables compared: human+0xddc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `CarAI_GetPedals` @ `0x00426260`
+
+- Source: `src/vehicle/CarAI_GetPedals.c`
+- Test: `tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_clamps_throttle_above_one_and_hyperbolic_brake`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00426260, executed in the Unicorn oracle.
+- Fixture provenance: Vehicle speed term and large accel produce a throttle over 1.0f; retail clamps throttle to 1.0f and brake to 0 when heading is level and error is not below -5.0.
+- Observables compared: out_throttle, out_brake
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BoneObj_FadeSelectCB` @ `0x004D63B0`
+
+- Source: `src/anim/BoneObj_FadeSelectCB.c`
+- Test: `tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_advances_fade_and_reports_remaining`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D63B0, executed in the Unicorn oracle.
+- Fixture provenance: Fade 0.0f with limit 2.0f advances to 1.0f, computes remaining 0.5f and returns -1.
+- Observables compared: fade[0..3], eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanView_WeaponAtTarget` @ `0x004647D0`
+
+- Source: `src/human/HumanView_WeaponAtTarget.c`
+- Test: `tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_both_pairs_equal_returns_one`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647D0, executed in the Unicorn oracle.
+- Fixture provenance: Both float pairs compare equal; retail returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Lzss_Decompress` @ `0x00530740`
 
 - Source: `src/lzss/Lzss_Decompress.c`
@@ -8074,7 +8122,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2061 retail-evidenced functions; only the entries
+1. Manually inspect the 2065 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

@@ -17,19 +17,16 @@
 
 void HumanPlayer_FadeFlash(HumanPlayer * humanPlayer)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
-  float floatValue1;
+  rt_native_method_enter(0x00411350u, "HumanPlayer_FadeFlash", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanPlayer)))));
+  uint32_t *timer = ((uint32_t *)igi_ptr((uintptr_t)((human + 0xddc))));
 
-  if (*(float *)(human + 0xddc) != 0.0) {
-    if (*(float *)(human + 0xddc) <= 1.0) {
-      floatValue1 = *(float *)(human + 0xddc) - 0.016666668;
-    }
-    else {
-      floatValue1 = *(float *)(human + 0xddc) - 0.011111111;
-    }
-    *(float *)(human + 0xddc) = floatValue1;
-    if (*(float *)(human + 0xddc) < 0.0) {
-      *(uint32_t *)(human + 0xddc) = 0;
+  if (igi_bits_float(*timer) != 0.0) {
+    uint32_t decrement = igi_bits_float(*timer) <= 1.0 ? 0x3c888889u : 0x3c360b61u;
+    uint32_t updated = igi_float_bits(igi_bits_float(*timer) - igi_bits_float(decrement));
+    *timer = updated;
+    if (igi_bits_float(updated) < 0.0) {
+      *timer = 0;
     }
   }
   return;
