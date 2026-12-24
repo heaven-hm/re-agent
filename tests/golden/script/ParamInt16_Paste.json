@@ -117,19 +117,78 @@
     "esi": "the harness did not report the stack delta and callee-saved registers for this call",
     "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
    }
+  },
+  {
+   "case_id": "test_ParamInt16_Paste_paramint16_paste_fixture-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "3412aaaa"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "3412"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "17a6d27dea39402c39c227a3e034a1318c04e09322753f57253680b0bd7de71e",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "aaaaaaaa"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "3412"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamInt16_Paste:0",
+    "test_node": "tests/native/test_ParamInt16_Paste.py::test_ParamInt16_Paste_paramint16_paste_fixture"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
   }
  ],
- "content_hash": "185572f611bf29ea0fd2e4a1ee4204b7d8ca59f9bdfdd0a5d7e7729ae11a799b",
+ "content_hash": "8035c881e5f1648c16f63c8b4e03fa71e9b40f9fb5fb86dfc9cf829ad80eafab",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-24T00:26:42Z",
+  "at": "2026-12-24T22:39:12Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "",
+  "igi1_sha256": "c00b9fb1e51bc485b2569a5a269392ea07348f80a4776666d4552b209d0b9917",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@10e1ba932"
+  "tree": "HEAD@e2d1b9f45"
  },
  "schema": "igi-golden-vector/1",
  "target": {

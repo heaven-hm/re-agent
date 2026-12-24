@@ -155,7 +155,7 @@ EVIDENCE_BATCH_NAMES = [
 
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
-    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ParamExpression_Parse', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete'}
+    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free'}
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
@@ -626,3 +626,80 @@ def test_lzss_add_string_guest_parity(emu: Emu) -> None:
     via_tree = emu.alloc(struct.pack("<I", 0))
     _assert_guest_identical(emu, "Lzss_AddString", [tree, window, 2, via_tree])
 
+
+
+def test_param32_copy_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    src = emu.alloc(4); dst = emu.alloc(4); out = emu.alloc(4)
+    emu.u32(src, 0x11223344); emu.u32(dst, out); emu.u32(out, 0xAAAAAAAA)
+    _assert_guest_identical(emu, "Param32_Copy", [src, dst])
+
+
+def test_param32_paste_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    dst = emu.alloc(4); slot = emu.alloc(4); src = emu.alloc(4)
+    emu.u32(dst, 0xAAAAAAAA); emu.u32(slot, src); emu.u32(src, 0x11223344)
+    _assert_guest_identical(emu, "Param32_Paste", [dst, slot])
+
+
+def test_param_bool8_copy_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    src = emu.alloc(4); dst = emu.alloc(4); out = emu.alloc(4)
+    emu.write(src, b"\x5a\0\0\0"); emu.u32(dst, out); emu.write(out, b"\0\0\0\0")
+    _assert_guest_identical(emu, "ParamBool8_Copy", [src, dst])
+
+
+def test_param_bool8_paste_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    dst = emu.alloc(4); slot = emu.alloc(4); src = emu.alloc(4)
+    emu.write(dst, b"\0\0\0\0"); emu.u32(slot, src); emu.write(src, b"\x5a\0\0\0")
+    _assert_guest_identical(emu, "ParamBool8_Paste", [dst, slot])
+
+
+def test_param_int16_copy_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    src = emu.alloc(4); dst = emu.alloc(4); out = emu.alloc(4)
+    emu.write(src, struct.pack("<H", 0x1234)); emu.u32(dst, out); emu.u32(out, 0xAAAAAAAA)
+    _assert_guest_identical(emu, "ParamInt16_Copy", [src, dst])
+
+
+def test_param_int16_paste_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    dst = emu.alloc(4); slot = emu.alloc(4); src = emu.alloc(4)
+    emu.u32(dst, 0xAAAAAAAA); emu.u32(slot, src); emu.write(src, struct.pack("<H", 0x1234))
+    _assert_guest_identical(emu, "ParamInt16_Paste", [dst, slot])
+
+
+def test_lexer_line_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lex = emu.alloc(4); mem = emu.alloc(0x20)
+    emu.u32(lex, mem); emu.u32(mem + 0xC, 0x1234)
+    _assert_guest_identical(emu, "Lexer_Line", [lex])
+
+
+def test_lexer_text_line_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lex = emu.alloc(4); mem = emu.alloc(0x20)
+    emu.u32(lex, mem); emu.u32(mem + 0xC, 0x1234)
+    _assert_guest_identical(emu, "Lexer_TextLine", [lex])
+
+
+def test_var_string_has_expr_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    obj = emu.alloc(0x50); txt = emu.alloc(0x10); exp = emu.alloc(0x10)
+    emu.write(obj, struct.pack("<III", txt, exp, 1)); emu.write(txt, b"x\0"); emu.write(exp, b"y\0")
+    _assert_guest_identical(emu, "VarString_HasExpr", [obj])
+
+
+def test_model_lod_get_tex_anim_frames_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lod = emu.alloc(0x20); mesh = emu.alloc(0x20); anims = emu.alloc(0x40)
+    emu.u32(lod + 0xC, mesh); emu.u32(mesh + 0x14, anims); emu.u32(anims + 2 * 0x14, 0x12345678)
+    _assert_guest_identical(emu, "ModelLod_GetTexAnimFrames", [lod, 2])
+
+
+def test_model_lod_set_tex_anim_frame_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lod = emu.alloc(0x20); mesh = emu.alloc(0x20); anims = emu.alloc(0x40)
+    emu.u32(lod + 0xC, mesh); emu.u32(mesh + 0x14, anims)
+    _assert_guest_identical(emu, "ModelLod_SetTexAnimFrame", [lod, 2, 0x12345678])

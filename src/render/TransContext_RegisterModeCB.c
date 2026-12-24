@@ -17,8 +17,9 @@
 
 void TransContext_RegisterModeCB(const int * intPtr)
 {
+  rt_native_method_enter(0x00497950u, "TransContext_RegisterModeCB", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
   uint32_t * mode = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
-  RenderMode_SetMethod(*mode,globalData_00543a68,TransContext_DrawPrim);
+  RenderMode_SetMethod(*mode,globalData_00543a68,(uint32_t)igi_guest_function("TransContext_DrawPrim"));
   return;
 
 }
