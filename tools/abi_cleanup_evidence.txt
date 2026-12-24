@@ -518,6 +518,11 @@ Screen_New	0x004E7580	cdecl	c3 at 0x004E7596 -- `ret` with no immediate, caller 
 SoundSysMicrophone_New	0x004EBBA0	cdecl	c3 at 0x004EBBE7 -- `ret` with no immediate, caller pops the arguments
 ParamTable_New	0x004F1950	cdecl	c3 at 0x004F1978 -- `ret` with no immediate, caller pops the arguments
 SortRender_NewList	0x004B7330	cdecl	c3 at 0x004B7354 -- `ret` with no immediate, caller pops the arguments
+Screen_Shutdown	0x004E7500	cdecl	c3 at 0x004E752C -- bare `ret`, the void(void) body pops nothing; Screen_Shutdown
+StatusScreen_Close	0x00487130	cdecl	c3 at 0x0048715C -- bare `ret`, the void(void) body pops nothing; StatusScreen_Close
+ComputerStartup_Close	0x00466E10	cdecl	c3 at 0x00466E37 -- bare `ret`, the void(void) body pops nothing; ComputerStartup_Close
+Water_Close	0x00519650	cdecl	c3 at 0x00519681 -- bare `ret`, the void(void) body pops nothing; Water_Close
+PolyList_Close	0x0049B260	cdecl	c3 at 0x0049B2C4 -- bare `ret`, the void(void) body pops nothing; PolyList_Close
 Anim_GetLengthTicks	0x004D7040	cdecl	c3 at 0x004D7065 -- `ret` with no immediate, cdecl
 BackgroundFX_Run	0x00419800	cdecl	c3 at 0x00419810 -- `ret` with no immediate, cdecl
 BandFilter_FillSolid	0x004A26C0	cdecl	c3 at 0x004A2715 -- `ret` with no immediate, cdecl
