@@ -17,9 +17,15 @@
 
 OrientData * BoneObj_AllocOrientation(void)
 {
-  *((int32_t *)igi_ptr((uintptr_t)((globalData_00a5461c + *((int32_t *)igi_ptr((uintptr_t)((globalData_00a5460c + globalData_00a54610 * 4)))) * globalData_00a54618 + globalData_00a54608)))) =
-       globalData_00a54610;
-  globalData_00a54610 = globalData_00a54610 + 1;
-  return ((OrientData *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  rt_native_method_enter(0x004D5750u, "BoneObj_AllocOrientation", 0u);
+  int32_t entry_index;
+  int32_t slot_address;
+
+  entry_index = globalData_00a54610;
+  slot_address = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a5460c + entry_index * 4)))) * globalData_00a54618 + globalData_00a54608;
+  *((int32_t *)igi_ptr((uintptr_t)((globalData_00a5461c + slot_address)))) = entry_index;
+  globalData_00a54610 = entry_index + 1;
+  /* Retail returns the slot address eax holds after the table add (0x004D5761). */
+  return ((OrientData *)igi_ptr((uintptr_t)(slot_address)));
 
 }
