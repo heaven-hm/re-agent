@@ -8722,6 +8722,27 @@
    "test_node": "tests/native/test_Lzss_ContractNode.py::test_Lzss_ContractNode_rewrites_the_left_link",
    "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native."
   },
+  "Lzss_Decompress": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a bitstream at mask 0x80 whose first byte is zero, so the first literal flag and the following 11-bit match distance are both zero and the loop exits immediately. HeapAlloc imports are stubbed so the allocator path runs on both sides; destination pointer and output buffer are watched.",
+   "limitations": [
+    "The empty-stream early-exit branch is swept; literal-copy and back-reference paths are not exercised."
+   ],
+   "notes": "",
+   "observables": [
+    "destination pointer value",
+    "the 0x40-byte output buffer",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Lzss_Decompress.py::test_Lzss_Decompress_empty_bitstream_writes_nothing_and_keeps_destination",
+   "test_result": ""
+  },
   "Lzss_FindNextNode": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Lzss_FindNextNode.py Builds 6-byte LZSS nodes in a 0x180-byte buffer at 0x00B00000: one node whose +2 parent is a leaf (link 0) and one two-step chain; the buffer and eax are compared against the oracle for both.",

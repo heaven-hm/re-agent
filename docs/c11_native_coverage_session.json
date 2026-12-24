@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2352,
-  "measured_head": "c97313bbe",
+  "active": 2353,
+  "measured_head": "PENDING",
   "measured_at": "2026-12-24",
-  "source": "build/gen/src_dispatch.c from a configure of proj27/tail-call-activation merged with origin/develop 2940b4473 (g_src_compiled_total, g_src_active_total)"
+  "source": "build/gen/src_dispatch.c from a configure of proj27/tail-call-activation merged with origin/develop 60c46a025 (g_src_compiled_total, g_src_active_total)"
  }
 }

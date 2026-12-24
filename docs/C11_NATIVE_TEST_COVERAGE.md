@@ -61,44 +61,10 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 2107 entries) | 704 |
-| review ledger `summary` block | 704 |
-=======
-| review ledger records (`functions[]`, 2107 entries) | 704 |
-| review ledger `summary` block | 704 |
-=======
-| review ledger records (`functions[]`, 2107 entries) | 704 |
-| review ledger `summary` block | 704 |
-=======
-| review ledger records (`functions[]`, 2107 entries) | 704 |
-| review ledger `summary` block | 704 |
-=======
-| review ledger records (`functions[]`, 2107 entries) | 704 |
-| review ledger `summary` block | 704 |
-=======
-| review ledger records (`functions[]`, 2107 entries) | 704 |
-| review ledger `summary` block | 704 |
-=======
-| review ledger records (`functions[]`, 2107 entries) | 704 |
-| review ledger `summary` block | 704 |
-=======
-| review ledger records (`functions[]`, 2107 entries) | 704 |
-| review ledger `summary` block | 704 |
->>>>>>> origin/develop
-=======
-| review ledger records (`functions[]`, 2107 entries) | 704 |
-| review ledger `summary` block | 704 |
->>>>>>> origin/develop
-=======
-| review ledger records (`functions[]`, 2107 entries) | 704 |
-| review ledger `summary` block | 704 |
->>>>>>> origin/develop
-=======
-| review ledger records (`functions[]`, 2107 entries) | 704 |
-| review ledger `summary` block | 704 |
->>>>>>> origin/develop
+| review ledger records (`functions[]`, 2108 entries) | 705 |
+| review ledger `summary` block | 705 |
 | this page, as last committed | 10 |
-| the page published on `origin/develop` | 15 |
+| the page published on `origin/develop` | 10 |
 
 ## Measured session
 
@@ -133,18 +99,18 @@ every active native in scope on the owner's four measures: retail CFG block
 coverage, return-value coverage, the argument boundary matrix and fault-path
 parity. It is independent of the verification classes above and may only rise.
 
-- scope: 2262 active natives
-- aggregate mean minimum: 0.297419 (floor 0.297419)
-- natives at 1.0: 585
-- measurement commit: `bff72d3596c85d3f9ca9b15fb9406dee7a532c34`
+- scope: 2304 active natives
+- aggregate mean minimum: 0.294819 (floor 0.294819)
+- natives at 1.0: 597
+- measurement commit: `1dd140dddc9be0113d6090082b52183ee7d19859`
 - fuzz sweep: 32 cases, seed `coverage-score/1`
 
 | measure | mean across scope |
 |---|---:|
-| argument_matrix | 0.534869 |
-| cfg_blocks | 0.822407 |
-| fault_parity | 0.376804 |
-| return_values | 0.773221 |
+| argument_matrix | 0.532208 |
+| cfg_blocks | 0.825984 |
+| fault_parity | 0.372105 |
+| return_values | 0.774389 |
 
 ## Per-module coverage
 
