@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2446,
-  "measured_head": "58df5401d",
+  "active": 2458,
+  "measured_head": "pending-post-merge-configure",
   "measured_at": "2026-12-25",
-  "source": "build/gen/src_dispatch.c from a configure+build of wave2/gate-fail-4-proj32 at e2d1b9f45 plus the six gate-fail batch-4 natives"
+  "source": "2,443 measured by configure at 8458a46fc plus the three x87 batch-13 activations, the twelve x87 script-value getter activations of #325, and these six; awaiting a post-merge configure to confirm"
  }
 }

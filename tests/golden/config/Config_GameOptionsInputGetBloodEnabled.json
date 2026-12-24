@@ -1,0 +1,609 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value-0",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "00000000000000000000000000000000747c560000000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12329872,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4c04f3360bfe44fa79cac4cabc3a704c59167f9e2fba6d10a929588e7feca052",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12329872,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GameOptionsInputGetBloodEnabled:0",
+    "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value-1",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "0100000000000000000000000000f03f747c560000000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12329872,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "132de3a39462eceb491f0706f7460ddec266cbedcaeb729f0dca9a3457429753",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12329872,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GameOptionsInputGetBloodEnabled:1",
+    "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value-2",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "7f000000000000000000000000c05f40747c560000000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12329872,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bdd2782c303d651fe134e85fc459448e6e6386a6b41d5467c0935eb074b720c7",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12329872,
+      "bytes": "7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GameOptionsInputGetBloodEnabled:2",
+    "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value-3",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "80ffffff0000000000000000000060c0747c560000000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12329872,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8a778129c37f9d73018007cfa3751e0a271ec38ae43ddbe7b5095d5b58aa1400",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12329872,
+      "bytes": "80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GameOptionsInputGetBloodEnabled:3",
+    "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value-4",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "ffffffff00000000000000000000f0bf747c560000000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12329872,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "984314295d833a5d6cb13c30559379e7262fda99a9bde8aaefe6dda015d57bf3",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12329872,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GameOptionsInputGetBloodEnabled:4",
+    "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value-5",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "00000000000000000000000000000000747c560000000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12331252,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "21d157504d8dbfd8a4716124daf065db2514d0c799e238b233e7d2597e7ee1da",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12331252,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GameOptionsInputGetBloodEnabled:5",
+    "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value-6",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "0100000000000000000000000000f03f747c560000000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12331252,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3c0d84dc529f86e6a8f0f6893530688722af61d47e1866abd80dcd6e9668ca41",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12331252,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GameOptionsInputGetBloodEnabled:6",
+    "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value-7",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "7f000000000000000000000000c05f40747c560000000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12331252,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fe91d3840b780dd0135267d5ad5b913d57b79ae788f6bda1971c73369dc1dbd1",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12331252,
+      "bytes": "7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GameOptionsInputGetBloodEnabled:7",
+    "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value-8",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "80ffffff0000000000000000000060c0747c560000000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12331252,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e62da2c54dfd94ae97652e7480872992a9cda795d3667a1591ade960e864f325",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12331252,
+      "bytes": "80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GameOptionsInputGetBloodEnabled:8",
+    "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value-9",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "ffffffff00000000000000000000f0bf747c560000000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12331252,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e777b6042148b145f21ce3f1f0da9335c0c90704d32c93e50363221405cde576",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11599872,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12331252,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GameOptionsInputGetBloodEnabled:9",
+    "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "09957a7c74a0699b827aaad5f6e0c5cfa4f0ce5dea4ba690c61c96f241b59643",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T21:41:45Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aae3ac1a00863a3ad7326001d29a3c6eb65ef6b70b1e00635938decf1eb4df7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@2e0d64f4c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4211520,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "config",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/config/Config_GameOptionsInputGetBloodEnabled.c",
+  "symbol": "Config_GameOptionsInputGetBloodEnabled"
+ }
+}
