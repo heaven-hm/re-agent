@@ -155,7 +155,7 @@ EVIDENCE_BATCH_NAMES = [
 
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
-    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval', 'HitZone_ClearHit', 'Regex_Push', 'Regex_Pop', 'MenuManager_SetFocus', 'SectorObject_MatchLightmaps', 'Particle2D_Remove', 'SlideBar_SetRange', 'GlobalLightKeyframe_Delete', 'TransparencyList_Start', 'TextureModifier_Collect'}
+    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval', 'HitZone_ClearHit', 'Regex_Push', 'Regex_Pop', 'MenuManager_SetFocus', 'SectorObject_MatchLightmaps', 'Particle2D_Remove', 'SlideBar_SetRange', 'GlobalLightKeyframe_Delete', 'TransparencyList_Start'}
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
@@ -832,11 +832,3 @@ def test_transparency_list_start_guest_parity(emu: Emu) -> None:
     emu.u32(node + 0xC, state); emu.u32(state + 0x6C, 0x10)
     emu.u32(state + 0x70, 0x20); emu.u32(state + 0x74, 0x30); emu.u32(state + 0x78, 0x40)
     _assert_guest_identical(emu, "TransparencyList_Start", [node])
-
-
-def test_texture_modifier_collect_guest_parity(emu: Emu) -> None:
-    emu.reset()
-    timer = emu.alloc(0x100)
-    emu.u32(timer + 0xBC, 0); emu.u32(timer + 0xE4, 2)
-    emu.u32(0x00BA50A8 + 2 * 0x30, 1); emu.u32(0x00B97DF8, 1)
-    _assert_guest_identical(emu, "TextureModifier_Collect", [timer])

@@ -148,4 +148,3 @@
 0x00420240 SlideBar_SetRange src/menu/SlideBar_SetRange.c
 0x00528400 GlobalLightKeyframe_Delete src/misc/GlobalLightKeyframe_Delete.c
 0x00532100 TransparencyList_Start src/transparencylist/TransparencyList_Start.c
-0x00505F20 TextureModifier_Collect src/render/TextureModifier_Collect.c
