@@ -15,10 +15,10 @@
  */
 #include "anim.h"
 
-void BoneObj_SetFrameRate(float floatValue)
+void BoneObj_SetFrameRate(uint32_t rate_bits)
 {
-  double fps = (double)(floatValue);
-  globalData_00a54658 = 4800.0 / fps;
+  rt_native_method_enter(0x004D2D30u, "BoneObj_SetFrameRate", 1u, (uint64_t)(uint32_t)(rate_bits));
+  /* Retail: fld dword ptr [0x534b14] (4800.0); fdiv dword ptr [esp+4]; fstp dword ptr [0xa54658]. */
+  globalData_00a54658 = igi_float_bits(igi_bits_float(0x45960000u) / igi_bits_float(rate_bits));
   return;
-
 }

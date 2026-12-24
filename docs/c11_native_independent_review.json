@@ -190566,126 +190566,6 @@
    ]
   },
   {
-   "address": "0x004D1260",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 004D1260: QCube_Shutdown",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/object/QCube_Shutdown.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "1 nodes in 1 files (1 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 1",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 1",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_QCube_Shutdown.py"
-    ],
-    "mem": [
-     "tests/native/test_QCube_Shutdown.py"
-    ],
-    "memory_assert": [
-     "tests/native/test_QCube_Shutdown.py"
-    ],
-    "watch": [
-     "tests/native/test_QCube_Shutdown.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 0,
-     "diff_identical": 1,
-     "oracle_fault": 0,
-     "oracle_ok": 1,
-     "oracle_unsupported": 0,
-     "src_different": 0,
-     "src_fault": 0,
-     "src_identical": 0
-    },
-    "detail": "",
-    "status": "oracle_verified",
-    "verified_cases": 1
-   },
-   "manual_review": {
-    "accepted": true,
-    "fixture_provenance": "tests/native/test_QCube_Shutdown.py seeds the task-type table at 0x00A969E0, the 0x54F930 event table with 0x01 used bytes, the two byte globals at 0x00548440 with 0x22/0x23 and fabricates a Mem_Free block for the pointer global 0x00B16C98 (block word at 0x00B16C9C, two-node list at 0x00B16CB0) in the same global page; HeapFree is stubbed for both sides.",
-    "limitations": [
-     "The recovered signature is void, so eax is not compared.",
-     "EFLAGS are not compared by the harness."
-    ],
-    "notes": "Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.",
-    "observables": [
-     "the mask and slot bytes for slots 0xF and 0x10",
-     "the freed events 0xF..0x12 and the two slot globals",
-     "the cleared pointer global 0x00B16C98 and the unlinked Mem_Free list neighbours"
-    ],
-    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D1260 over the same seeded image; retail unmaps 0xF and 0x10, frees 0xF..0x12 and the two byte globals, calls Mem_Free on the pointer at 0x00B16C98 (HeapFree stubbed, 1 = success) and clears that global.",
-    "retail_disassembly_inspected": true,
-    "review_commit": "adfa484be",
-    "reviewed_at": "2026-12-24",
-    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
-    "side_effects": "unmaps two task-event slots, frees six, releases the QCube buffer through Mem_Free (crt_free -> HeapFree) and zeroes the buffer global",
-    "source_inspected": true,
-    "test_node": "tests/native/test_QCube_Shutdown.py::test_QCube_Shutdown_unmaps_frees_and_releases_the_qcube_buffer",
-    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the buffer global not cleared and one free index changed."
-   },
-   "module": "object",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 0,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void QCube_Shutdown(void)",
-   "source": "src/object/QCube_Shutdown.c",
-   "status": "VERIFIED",
-   "symbol": "QCube_Shutdown",
-   "test_files": [
-    "tests/native/test_QCube_Shutdown.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_QCube_Shutdown.py::test_QCube_Shutdown_unmaps_frees_and_releases_the_qcube_buffer": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_QCube_Shutdown.py::test_QCube_Shutdown_unmaps_frees_and_releases_the_qcube_buffer"
-   ]
-  },
-  {
    "address": "0x004D9790",
    "automated_checks": [
     {
@@ -254643,125 +254523,6 @@
    ]
   },
   {
-   "address": "0x004B2250",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 004B2250: Texture_Shutdown",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/render/Texture_Shutdown.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "1 nodes in 1 files (1 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 1",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 1",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_Texture_Shutdown.py"
-    ],
-    "mem": [
-     "tests/native/test_Texture_Shutdown.py"
-    ],
-    "memory_assert": [
-     "tests/native/test_Texture_Shutdown.py"
-    ],
-    "watch": [
-     "tests/native/test_Texture_Shutdown.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 0,
-     "diff_identical": 1,
-     "oracle_fault": 0,
-     "oracle_ok": 1,
-     "oracle_unsupported": 0,
-     "src_different": 0,
-     "src_fault": 0,
-     "src_identical": 0
-    },
-    "detail": "",
-    "status": "oracle_verified",
-    "verified_cases": 1
-   },
-   "manual_review": {
-    "accepted": true,
-    "fixture_provenance": "tests/native/test_Texture_Shutdown.py seeds the twelve method-index globals at 0x00546F90..0x00546FBC with 1..12, a 0x208-byte method table at 0x00A94A80 with 0xFF, and a fabricated D3DTex pool block at 0x00A7C1A0 whose Mem_Free header and list neighbours live in the same global page, so a skipped free, a wrong slot or a missing unlink is visible.",
-    "limitations": [
-     "The recovered signature is void, so eax is not compared.",
-     "EFLAGS are not compared by the harness."
-    ],
-    "notes": "Activated by the tail-call-exit register: D3DTex_Unregister ends in `jmp 0x4C1780` and was refused at abi tail-call; its exit is now an accepted call-plus-return, which unblocks this caller too.",
-    "observables": [
-     "the used byte of each of the twelve 8-byte method slots at 0x00A94A80",
-     "the D3DTex pool word 0x00A7C128 and the unlinked list neighbours"
-    ],
-    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B2250 over the same seeded image; retail calls D3DTex_Unregister and then RenderMode_DeleteMethod for each of the twelve globals 0x00546F98..0x00546FBC, 0x00546FA8..0x00546FB0, 0x00546F90..0x00546F9C.",
-    "retail_disassembly_inspected": true,
-    "review_commit": "adfa484be",
-    "reviewed_at": "2026-12-24",
-    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
-    "side_effects": "unregisters the D3DTex pool through D3DTex_Unregister (D3DTex_Shutdown -> Pool_Free -> Mem_Free, Debug_Log) and marks twelve render-mode method slots free",
-    "source_inspected": true,
-    "test_node": "tests/native/test_Texture_Shutdown.py::test_Texture_Shutdown_frees_the_twelve_method_slots",
-    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the last free dropped and one slot read twice."
-   },
-   "module": "render",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 0,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void Texture_Shutdown(void)",
-   "source": "src/render/Texture_Shutdown.c",
-   "status": "VERIFIED",
-   "symbol": "Texture_Shutdown",
-   "test_files": [
-    "tests/native/test_Texture_Shutdown.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_Texture_Shutdown.py::test_Texture_Shutdown_frees_the_twelve_method_slots": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_Texture_Shutdown.py::test_Texture_Shutdown_frees_the_twelve_method_slots"
-   ]
-  },
-  {
    "address": "0x004EE8E0",
    "automated_checks": [
     {
@@ -271080,122 +270841,6 @@
    ]
   },
   {
-   "address": "0x004C5AA0",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 004C5AA0: World_Shutdown",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/world/World_Shutdown.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "1 nodes in 1 files (1 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 1",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 1",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_World_Shutdown.py"
-    ],
-    "mem": [
-     "tests/native/test_World_Shutdown.py"
-    ],
-    "watch": [
-     "tests/native/test_World_Shutdown.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 0,
-     "diff_identical": 1,
-     "oracle_fault": 0,
-     "oracle_ok": 1,
-     "oracle_unsupported": 0,
-     "src_different": 0,
-     "src_fault": 0,
-     "src_identical": 0
-    },
-    "detail": "",
-    "status": "oracle_verified",
-    "verified_cases": 1
-   },
-   "manual_review": {
-    "accepted": true,
-    "fixture_provenance": "tests/native/test_World_Shutdown.py seeds the task-type table at 0x00A969E0 with zeros (so an unmap writes 0xFF into the mask byte at 0x0054FF24 and the slot byte), the 0x54F930 event table with 0x01 used bytes, and the two slot globals at 0x00548176 with 0x20/0x21.",
-    "limitations": [
-     "The recovered signature is void, so eax is not compared.",
-     "EFLAGS are not compared by the harness."
-    ],
-    "notes": "Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` (TaskType_UpdateMasks) and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.",
-    "observables": [
-     "the mask bytes at 0x0054FF24 and the slot bytes of 0x00A969E0 unmapped by the seven TaskEvent_UnmapSlot calls",
-     "the used byte of every freed event in the 0x0054F930 table"
-    ],
-    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C5AA0 over the same seeded image; retail unmaps slots 4, 5, 8, 9, 10, 0xB, 0xD and frees 8..0xD plus the two byte globals 0x00548176/0x00548177.",
-    "retail_disassembly_inspected": true,
-    "review_commit": "adfa484be",
-    "reviewed_at": "2026-12-24",
-    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
-    "side_effects": "unmaps seven task-event slots directly and fourteen through TaskEvent_Free (which also returns 3*index)",
-    "source_inspected": true,
-    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
-    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
-   },
-   "module": "world",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 0,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void World_Shutdown(void)",
-   "source": "src/world/World_Shutdown.c",
-   "status": "VERIFIED",
-   "symbol": "World_Shutdown",
-   "test_files": [
-    "tests/native/test_World_Shutdown.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots"
-   ]
-  },
-  {
    "address": "0x00532392",
    "automated_checks": [
     {
@@ -273832,6 +273477,2018 @@
    "status": "VERIFIED"
   },
   {
+   "symbol": "TransContext_SetUnk5C",
+   "address": "0x00497E60",
+   "module": "render",
+   "source": "src/render/TransContext_SetUnk5C.c",
+   "signature": "void TransContext_SetUnk5C(TransContext * ctx, float floatValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TransContext_SetUnk5C.py::test_TransContext_SetUnk5C"
+   ],
+   "test_files": [
+    "tests/native/test_TransContext_SetUnk5C.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TransContext_SetUnk5C.py::test_TransContext_SetUnk5C": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TransContext_SetUnk5C.py"
+    ],
+    "watch": [
+     "tests/native/test_TransContext_SetUnk5C.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TransContext_SetUnk5C.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_TransContext_SetUnk5C.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00497E60: TransContext_SetUnk5C"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/render/TransContext_SetUnk5C.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+    "review_commit": "2c75cc8d0",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_TransContext_SetUnk5C.py::test_TransContext_SetUnk5C",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x00497E60: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x5c]` / `ret`. The float argument is loaded onto the x87 stack and stored back as a 32-bit float, so the bit pattern is copied unchanged.",
+    "fixture_provenance": "Five cases pass the context pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x58 and +0x60 and 0xFFFFFFFF at +0x5c are seeded so a wrong offset or a numeric (non-bit) conversion shows.",
+    "observables": [
+     "dword at ctx+0x5c equals the argument bit pattern",
+     "sentinel dwords at +0x58 and +0x60 untouched",
+     "eax/esp/x87 top and control word versus retail"
+    ],
+    "side_effects": "stores the 32-bit float pattern at ctx+0x5c",
+    "test_result": "5 dedicated cases passed against the retail oracle; golden vector recorded.",
+    "limitations": [
+     "A synthetic 0x80-byte context; no caller-side effect is exercised."
+    ],
+    "notes": "The decompiled body cast the float to uint32_t numerically; retail is an x87 copy (fld m32 / fstp m32), so the parameter is now uint32_t value_bits and stored unchanged.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "LineFilter_SetLevel",
+   "address": "0x004A4FF0",
+   "module": "misc",
+   "source": "src/misc/LineFilter_SetLevel.c",
+   "signature": "void LineFilter_SetLevel(LineFilter * lineFilter, float floatValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel"
+   ],
+   "test_files": [
+    "tests/native/test_LineFilter_SetLevel.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_LineFilter_SetLevel.py"
+    ],
+    "watch": [
+     "tests/native/test_LineFilter_SetLevel.py"
+    ],
+    "direct_check": [
+     "tests/native/test_LineFilter_SetLevel.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_LineFilter_SetLevel.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004A4FF0: LineFilter_SetLevel"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/LineFilter_SetLevel.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+    "review_commit": "2c75cc8d0",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x004A4FF0: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x30]` / `ret`.",
+    "fixture_provenance": "Five cases pass the task pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x2c and +0x34 and 0xFFFFFFFF at +0x30 are seeded.",
+    "observables": [
+     "dword at task+0x30 equals the argument bit pattern",
+     "sentinel dwords at +0x2c and +0x34 untouched",
+     "eax/esp/x87 top and control word versus retail"
+    ],
+    "side_effects": "stores the 32-bit float pattern at task+0x30",
+    "test_result": "5 dedicated cases passed against the retail oracle; golden vector recorded.",
+    "limitations": [
+     "A synthetic 0x40-byte task block; no caller-side effect is exercised."
+    ],
+    "notes": "Same x87 copy shape as TransContext_SetUnk5C; the parameter is uint32_t level_bits stored unchanged.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "BoneObj_SetFrameRate",
+   "address": "0x004D2D30",
+   "module": "anim",
+   "source": "src/anim/BoneObj_SetFrameRate.c",
+   "signature": "void BoneObj_SetFrameRate(float floatValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BoneObj_SetFrameRate.py::test_BoneObj_SetFrameRate"
+   ],
+   "test_files": [
+    "tests/native/test_BoneObj_SetFrameRate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_BoneObj_SetFrameRate.py::test_BoneObj_SetFrameRate": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_BoneObj_SetFrameRate.py"
+    ],
+    "watch": [
+     "tests/native/test_BoneObj_SetFrameRate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_BoneObj_SetFrameRate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 6,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 6,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 6
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D2D30: BoneObj_SetFrameRate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/BoneObj_SetFrameRate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 6"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 6"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+    "review_commit": "2c75cc8d0",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_BoneObj_SetFrameRate.py::test_BoneObj_SetFrameRate",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x004D2D30: `fld dword ptr [0x534b14]` (4800.0) / `fdiv dword ptr [esp+4]` / `fstp dword ptr [0xa54658]` / `ret`.",
+    "fixture_provenance": "Six cases pass frame-rate bit patterns 0x41700000 (15), 0x45960000 (4800), 0x41200000 (10), 0xBF800000 (-1), 0x00000000 (0) and 0x7FC00000 (NaN) into the global 0x00A54658, which is seeded with 0x11223344 first.",
+    "observables": [
+     "global dword at 0x00A54658 equals retail after the divide",
+     "x87 top and control word versus retail"
+    ],
+    "side_effects": "writes 4800.0 / rate into 0x00A54658",
+    "test_result": "6 dedicated cases passed against the retail oracle; golden vector recorded.",
+    "limitations": [
+     "The 4800.0 constant at 0x534b14 is read from the image; the divide is done in IEEE double then rounded to float."
+    ],
+    "notes": "The decompiled body used a double division with a float parameter; retail is fld/fdiv/fstp on 32-bit floats, so the parameter is uint32_t rate_bits and the body divides through igi_bits_float/igi_float_bits.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "address": "0x004D1260",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 004D1260: QCube_Shutdown",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/object/QCube_Shutdown.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 1",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 1",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_QCube_Shutdown.py"
+    ],
+    "mem": [
+     "tests/native/test_QCube_Shutdown.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_QCube_Shutdown.py"
+    ],
+    "watch": [
+     "tests/native/test_QCube_Shutdown.py"
+    ]
+   },
+   "ledger": {
+    "counts": {
+     "diff_different": 0,
+     "diff_fault": 0,
+     "diff_identical": 1,
+     "oracle_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "src_identical": 0
+    },
+    "detail": "",
+    "status": "oracle_verified",
+    "verified_cases": 1
+   },
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "tests/native/test_QCube_Shutdown.py seeds the task-type table at 0x00A969E0, the 0x54F930 event table with 0x01 used bytes, the two byte globals at 0x00548440 with 0x22/0x23 and fabricates a Mem_Free block for the pointer global 0x00B16C98 (block word at 0x00B16C9C, two-node list at 0x00B16CB0) in the same global page; HeapFree is stubbed for both sides.",
+    "limitations": [
+     "The recovered signature is void, so eax is not compared.",
+     "EFLAGS are not compared by the harness."
+    ],
+    "notes": "Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.",
+    "observables": [
+     "the mask and slot bytes for slots 0xF and 0x10",
+     "the freed events 0xF..0x12 and the two slot globals",
+     "the cleared pointer global 0x00B16C98 and the unlinked Mem_Free list neighbours"
+    ],
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D1260 over the same seeded image; retail unmaps 0xF and 0x10, frees 0xF..0x12 and the two byte globals, calls Mem_Free on the pointer at 0x00B16C98 (HeapFree stubbed, 1 = success) and clears that global.",
+    "retail_disassembly_inspected": true,
+    "review_commit": "adfa484be",
+    "reviewed_at": "2026-12-24",
+    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+    "side_effects": "unmaps two task-event slots, frees six, releases the QCube buffer through Mem_Free (crt_free -> HeapFree) and zeroes the buffer global",
+    "source_inspected": true,
+    "test_node": "tests/native/test_QCube_Shutdown.py::test_QCube_Shutdown_unmaps_frees_and_releases_the_qcube_buffer",
+    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the buffer global not cleared and one free index changed."
+   },
+   "module": "object",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "void",
+   "signature": "void QCube_Shutdown(void)",
+   "source": "src/object/QCube_Shutdown.c",
+   "status": "VERIFIED",
+   "symbol": "QCube_Shutdown",
+   "test_files": [
+    "tests/native/test_QCube_Shutdown.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_QCube_Shutdown.py::test_QCube_Shutdown_unmaps_frees_and_releases_the_qcube_buffer": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_QCube_Shutdown.py::test_QCube_Shutdown_unmaps_frees_and_releases_the_qcube_buffer"
+   ]
+  },
+  {
+   "address": "0x004B2250",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 004B2250: Texture_Shutdown",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/render/Texture_Shutdown.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 1",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 1",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Texture_Shutdown.py"
+    ],
+    "mem": [
+     "tests/native/test_Texture_Shutdown.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Texture_Shutdown.py"
+    ],
+    "watch": [
+     "tests/native/test_Texture_Shutdown.py"
+    ]
+   },
+   "ledger": {
+    "counts": {
+     "diff_different": 0,
+     "diff_fault": 0,
+     "diff_identical": 1,
+     "oracle_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "src_identical": 0
+    },
+    "detail": "",
+    "status": "oracle_verified",
+    "verified_cases": 1
+   },
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "tests/native/test_Texture_Shutdown.py seeds the twelve method-index globals at 0x00546F90..0x00546FBC with 1..12, a 0x208-byte method table at 0x00A94A80 with 0xFF, and a fabricated D3DTex pool block at 0x00A7C1A0 whose Mem_Free header and list neighbours live in the same global page, so a skipped free, a wrong slot or a missing unlink is visible.",
+    "limitations": [
+     "The recovered signature is void, so eax is not compared.",
+     "EFLAGS are not compared by the harness."
+    ],
+    "notes": "Activated by the tail-call-exit register: D3DTex_Unregister ends in `jmp 0x4C1780` and was refused at abi tail-call; its exit is now an accepted call-plus-return, which unblocks this caller too.",
+    "observables": [
+     "the used byte of each of the twelve 8-byte method slots at 0x00A94A80",
+     "the D3DTex pool word 0x00A7C128 and the unlinked list neighbours"
+    ],
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B2250 over the same seeded image; retail calls D3DTex_Unregister and then RenderMode_DeleteMethod for each of the twelve globals 0x00546F98..0x00546FBC, 0x00546FA8..0x00546FB0, 0x00546F90..0x00546F9C.",
+    "retail_disassembly_inspected": true,
+    "review_commit": "adfa484be",
+    "reviewed_at": "2026-12-24",
+    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+    "side_effects": "unregisters the D3DTex pool through D3DTex_Unregister (D3DTex_Shutdown -> Pool_Free -> Mem_Free, Debug_Log) and marks twelve render-mode method slots free",
+    "source_inspected": true,
+    "test_node": "tests/native/test_Texture_Shutdown.py::test_Texture_Shutdown_frees_the_twelve_method_slots",
+    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the last free dropped and one slot read twice."
+   },
+   "module": "render",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "void",
+   "signature": "void Texture_Shutdown(void)",
+   "source": "src/render/Texture_Shutdown.c",
+   "status": "VERIFIED",
+   "symbol": "Texture_Shutdown",
+   "test_files": [
+    "tests/native/test_Texture_Shutdown.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Texture_Shutdown.py::test_Texture_Shutdown_frees_the_twelve_method_slots": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Texture_Shutdown.py::test_Texture_Shutdown_frees_the_twelve_method_slots"
+   ]
+  },
+  {
+   "address": "0x004C5AA0",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 004C5AA0: World_Shutdown",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/world/World_Shutdown.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 1",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 1",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_World_Shutdown.py"
+    ],
+    "mem": [
+     "tests/native/test_World_Shutdown.py"
+    ],
+    "watch": [
+     "tests/native/test_World_Shutdown.py"
+    ]
+   },
+   "ledger": {
+    "counts": {
+     "diff_different": 0,
+     "diff_fault": 0,
+     "diff_identical": 1,
+     "oracle_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "src_identical": 0
+    },
+    "detail": "",
+    "status": "oracle_verified",
+    "verified_cases": 1
+   },
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "tests/native/test_World_Shutdown.py seeds the task-type table at 0x00A969E0 with zeros (so an unmap writes 0xFF into the mask byte at 0x0054FF24 and the slot byte), the 0x54F930 event table with 0x01 used bytes, and the two slot globals at 0x00548176 with 0x20/0x21.",
+    "limitations": [
+     "The recovered signature is void, so eax is not compared.",
+     "EFLAGS are not compared by the harness."
+    ],
+    "notes": "Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` (TaskType_UpdateMasks) and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.",
+    "observables": [
+     "the mask bytes at 0x0054FF24 and the slot bytes of 0x00A969E0 unmapped by the seven TaskEvent_UnmapSlot calls",
+     "the used byte of every freed event in the 0x0054F930 table"
+    ],
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C5AA0 over the same seeded image; retail unmaps slots 4, 5, 8, 9, 10, 0xB, 0xD and frees 8..0xD plus the two byte globals 0x00548176/0x00548177.",
+    "retail_disassembly_inspected": true,
+    "review_commit": "adfa484be",
+    "reviewed_at": "2026-12-24",
+    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+    "side_effects": "unmaps seven task-event slots directly and fourteen through TaskEvent_Free (which also returns 3*index)",
+    "source_inspected": true,
+    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
+    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
+   },
+   "module": "world",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "void",
+   "signature": "void World_Shutdown(void)",
+   "source": "src/world/World_Shutdown.c",
+   "status": "VERIFIED",
+   "symbol": "World_Shutdown",
+   "test_files": [
+    "tests/native/test_World_Shutdown.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots"
+   ]
+  },
+  {
+   "symbol": "SkyDome_Init",
+   "address": "0x0052D360",
+   "module": "fx",
+   "source": "src/fx/SkyDome_Init.c",
+   "signature": "void SkyDome_Init(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SkyDome_Init.py::test_SkyDome_Init_registers_the_restore_callback"
+   ],
+   "test_files": [
+    "tests/native/test_SkyDome_Init.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SkyDome_Init.py::test_SkyDome_Init_registers_the_restore_callback": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SkyDome_Init.py"
+    ],
+    "watch": [
+     "tests/native/test_SkyDome_Init.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SkyDome_Init.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0052D360: SkyDome_Init"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/SkyDome_Init.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+    "review_commit": "115a6c48b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_SkyDome_Init.py::test_SkyDome_Init",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052D360; retail pushes the guest address of SkyDome_Restore to Direct3D_AddRestoreCallback and returns at 0x0x0052D36B (c3).",
+    "fixture_provenance": "tests/native/test_SkyDome_Init.py runs the body through h.check with the seeded guest memory it writes (the SkyDome restore callback slot) and watches that region; the fixture passes the state the callee needs.",
+    "observables": [
+     "the SkyDome restore callback slot after the call versus retail"
+    ],
+    "side_effects": "calls Direct3D_AddRestoreCallback with the guest address of SkyDome_Restore",
+    "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c.",
+    "limitations": [
+     "The recovered signature is void, so eax is not compared where retail returns no value.",
+     "EFLAGS are not compared by the harness."
+    ],
+    "notes": "Body fix for the takes-func-ptr bucket: the bare handler name SkyDome_Restore was replaced by igi_guest_function(\"SkyDome_Restore\") as the 32-bit guest address retail pushes to Direct3D_AddRestoreCallback.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ParamEnum_Init",
+   "address": "0x004F1CD0",
+   "module": "script",
+   "source": "src/script/ParamEnum_Init.c",
+   "signature": "void ParamEnum_Init(ParamEnum * paramEnum)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ParamEnum_Init.py::test_ParamEnum_Init_stores_the_enumeration_handler"
+   ],
+   "test_files": [
+    "tests/native/test_ParamEnum_Init.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ParamEnum_Init.py::test_ParamEnum_Init_stores_the_enumeration_handler": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ParamEnum_Init.py"
+    ],
+    "watch": [
+     "tests/native/test_ParamEnum_Init.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ParamEnum_Init.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F1CD0: ParamEnum_Init"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/ParamEnum_Init.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+    "review_commit": "115a6c48b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ParamEnum_Init.py::test_ParamEnum_Init",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1CD0; retail pushes the guest address of ParamEnum_ForEachConstant to ParamEnum_Setup and returns at 0x0x004F1CE2 (c3).",
+    "fixture_provenance": "tests/native/test_ParamEnum_Init.py runs the body through h.check with the seeded guest memory it writes (the ParamEnum header at the argument pointer) and watches that region; the fixture passes the state the callee needs.",
+    "observables": [
+     "the ParamEnum header at the argument pointer after the call versus retail"
+    ],
+    "side_effects": "calls ParamEnum_Setup with the guest address of ParamEnum_ForEachConstant",
+    "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c.",
+    "limitations": [
+     "The recovered signature is void, so eax is not compared where retail returns no value.",
+     "EFLAGS are not compared by the harness."
+    ],
+    "notes": "Body fix for the takes-func-ptr bucket: the bare handler name ParamEnum_ForEachConstant was replaced by igi_guest_function(\"ParamEnum_ForEachConstant\") as the 32-bit guest address retail pushes to ParamEnum_Setup.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "LocalDevice_Register",
+   "address": "0x005098B0",
+   "module": "localdevice",
+   "source": "src/localdevice/LocalDevice_Register.c",
+   "signature": "void LocalDevice_Register(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_LocalDevice_Register.py::test_LocalDevice_Register_registers_the_local_device"
+   ],
+   "test_files": [
+    "tests/native/test_LocalDevice_Register.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_LocalDevice_Register.py::test_LocalDevice_Register_registers_the_local_device": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_LocalDevice_Register.py"
+    ],
+    "watch": [
+     "tests/native/test_LocalDevice_Register.py"
+    ],
+    "direct_check": [
+     "tests/native/test_LocalDevice_Register.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 005098B0: LocalDevice_Register"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/localdevice/LocalDevice_Register.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+    "review_commit": "115a6c48b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_LocalDevice_Register.py::test_LocalDevice_Register",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005098B0; retail pushes the guest address of LocalDevice_Init to Device_Register and returns at 0x0x005098C2 (c3).",
+    "fixture_provenance": "tests/native/test_LocalDevice_Register.py runs the body through h.check with the seeded guest memory it writes (the device table entry) and watches that region; the fixture passes the state the callee needs.",
+    "observables": [
+     "the device table entry after the call versus retail"
+    ],
+    "side_effects": "calls Device_Register with the guest address of LocalDevice_Init",
+    "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c.",
+    "limitations": [
+     "The recovered signature is void, so eax is not compared where retail returns no value.",
+     "EFLAGS are not compared by the harness."
+    ],
+    "notes": "Body fix for the takes-func-ptr bucket: the bare handler name LocalDevice_Init was replaced by igi_guest_function(\"LocalDevice_Init\") as the 32-bit guest address retail pushes to Device_Register.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Vec3_RayPlane",
+   "address": "0x004B2C70",
+   "module": "core",
+   "source": "src/core/Vec3_RayPlane.c",
+   "signature": "int Vec3_RayPlane(float * floatPtr, const float * floatPtr2, const float * dir, const float * floatPtr3)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Vec3_RayPlane.py::test_Vec3_RayPlane_intersects_ray_with_plane"
+   ],
+   "test_files": [
+    "tests/native/test_Vec3_RayPlane.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Vec3_RayPlane.py::test_Vec3_RayPlane_intersects_ray_with_plane": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Vec3_RayPlane.py"
+    ],
+    "watch": [
+     "tests/native/test_Vec3_RayPlane.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Vec3_RayPlane.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004B2C70: Vec3_RayPlane"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/Vec3_RayPlane.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "97a922f22",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Vec3_RayPlane.py::test_Vec3_RayPlane_intersects_ray_with_plane",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2C70, executed in the Unicorn oracle.",
+    "fixture_provenance": "A ray from z=3 travelling down hits the z=0 plane.",
+    "observables": [
+     "out x, y, z and eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "MenuText_Shutdown",
+   "address": "0x004213E0",
+   "module": "menu",
+   "source": "src/menu/MenuText_Shutdown.c",
+   "signature": "void MenuText_Shutdown(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_MenuText_Shutdown.py::test_MenuText_Shutdown"
+   ],
+   "test_files": [
+    "tests/native/test_MenuText_Shutdown.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_MenuText_Shutdown.py::test_MenuText_Shutdown": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_MenuText_Shutdown.py"
+    ],
+    "watch": [
+     "tests/native/test_MenuText_Shutdown.py"
+    ],
+    "fakes": [
+     "tests/native/test_MenuText_Shutdown.py"
+    ],
+    "direct_check": [
+     "tests/native/test_MenuText_Shutdown.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_MenuText_Shutdown.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004213E0: MenuText_Shutdown"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/MenuText_Shutdown.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_MenuText_Shutdown.py::test_MenuText_Shutdown",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004213E0. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.",
+    "fixture_provenance": "tests/native/test_MenuText_Shutdown.py seeds a harness-registered one-bucket symbol table holding TEXT_BLACK, TEXT_WHITE, TEXT_GREEN and TEXT_ORANGE, a Mem block behind the task list global, the task-type entry and sweeps boundary type ids.",
+    "observables": [
+     "the watched global windows, the task-type entry and the seeded symbol-table state byte for byte versus retail",
+     "the return (eax) versus retail",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "Script_UnregisterSymbol removes each named symbol from the seeded table and frees its node; TaskType_Free clears the entry; TaskEvent_Free clears the slot; the differential compares the result"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "While building this fixture the bucket sentinel link was found wrong: a removed node's prev link must name the slot that points at it, otherwise List_Remove leaves the bucket head on the freed node and the next lookup loops. Fixed in tests/symbol_table_fixtures.py.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundSys_Shutdown",
+   "address": "0x004E63E0",
+   "module": "sound",
+   "source": "src/sound/SoundSys_Shutdown.c",
+   "signature": "void SoundSys_Shutdown(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundSys_Shutdown.py::test_SoundSys_Shutdown"
+   ],
+   "test_files": [
+    "tests/native/test_SoundSys_Shutdown.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundSys_Shutdown.py::test_SoundSys_Shutdown": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_SoundSys_Shutdown.py"
+    ],
+    "watch": [
+     "tests/native/test_SoundSys_Shutdown.py"
+    ],
+    "fakes": [
+     "tests/native/test_SoundSys_Shutdown.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundSys_Shutdown.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_SoundSys_Shutdown.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E63E0: SoundSys_Shutdown"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundSys_Shutdown.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_SoundSys_Shutdown.py::test_SoundSys_Shutdown",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E63E0. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.",
+    "fixture_provenance": "tests/native/test_SoundSys_Shutdown.py seeds a harness-registered one-bucket symbol table holding DefineGroup, DefineSound, DefineGraph and DefineTriggerOnce, Mem blocks behind both task lists and the sound buffer, three task-type entries and eleven task-event slots, and sweeps boundary type ids.",
+    "observables": [
+     "the watched global windows, the task-type entry and the seeded symbol-table state byte for byte versus retail",
+     "the return (eax) versus retail",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "Script_UnregisterSymbol removes each named symbol from the seeded table and frees its node; TaskType_Free clears the entry; TaskEvent_Free clears the slot; the differential compares the result"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "While building this fixture the bucket sentinel link was found wrong: a removed node's prev link must name the slot that points at it, otherwise List_Remove leaves the bucket head on the freed node and the next lookup loops. Fixed in tests/symbol_table_fixtures.py.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "RainObj_MoveDrops",
+   "address": "0x004F70B0",
+   "module": "fx",
+   "source": "src/fx/RainObj_MoveDrops.c",
+   "signature": "void RainObj_MoveDrops(RainObj * rainObj)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_RainObj_MoveDrops.py::test_RainObj_MoveDrops_advances_two_drop_positions"
+   ],
+   "test_files": [
+    "tests/native/test_RainObj_MoveDrops.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_RainObj_MoveDrops.py::test_RainObj_MoveDrops_advances_two_drop_positions": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_RainObj_MoveDrops.py"
+    ],
+    "watch": [
+     "tests/native/test_RainObj_MoveDrops.py"
+    ],
+    "direct_check": [
+     "tests/native/test_RainObj_MoveDrops.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F70B0: RainObj_MoveDrops"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/RainObj_MoveDrops.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "215ce5a15",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_RainObj_MoveDrops.py::test_RainObj_MoveDrops_advances_two_drop_positions",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F70B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Two drop pointers with positions and velocities, rain kill threshold 100.0f; retail advances both positions and keeps the drops above the threshold.",
+    "observables": [
+     "d1[0..5]",
+     "d2[0..5]"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Light_Remove",
+   "address": "0x004DAAF0",
+   "module": "light",
+   "source": "src/light/Light_Remove.c",
+   "signature": "void Light_Remove(Light * light_handle)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Light_Remove.py::test_Light_Remove_last_light_only",
+    "tests/native/test_Light_Remove.py::test_Light_Remove_swaps_last_light"
+   ],
+   "test_files": [
+    "tests/native/test_Light_Remove.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Light_Remove.py::test_Light_Remove_last_light_only": "handwritten",
+    "tests/native/test_Light_Remove.py::test_Light_Remove_swaps_last_light": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Light_Remove.py"
+    ],
+    "watch": [
+     "tests/native/test_Light_Remove.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Light_Remove.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004DAAF0: Light_Remove"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/light/Light_Remove.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "6fc8efe21",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Light_Remove.py::test_Light_Remove_swaps_last_light",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DAAF0: read the light's index from the map at 0xB041F4 keyed by the light address, decrement the count at 0xB041E8, and when the removed light is not the last one swap the last entry into the freed slot through the slot table at 0xB041E4, the stride at 0xB041F0 and the base at 0xB041E0.",
+    "fixture_provenance": "tests/native/test_Light_Remove.py seeds the light map, slot table and entry data for a two-light table where light index 0 is removed (swap path) and a one-light table where it is already the last entry.",
+    "observables": [
+     "eax versus retail for the swap and last-entry cases",
+     "the count global, the slot table, the index map entries and the swapped index map entry, byte for byte, versus retail",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "decrements the light count global at 0xB041E8",
+     "rewrites the slot table and index map entries for the swapped light"
+    ],
+    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "Only two lights are seeded; a table of three or more is not swept."
+    ],
+    "notes": "The body replaces the decompiler's host-width casts with explicit igi_ptr translation at every level.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Binocular_StopSound",
+   "address": "0x00470800",
+   "module": "camera",
+   "source": "src/camera/Binocular_StopSound.c",
+   "signature": "void Binocular_StopSound(Binocular * binocular)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Binocular_StopSound.py::test_Binocular_StopSound_clears_task_slot",
+    "tests/native/test_Binocular_StopSound.py::test_Binocular_StopSound_no_task"
+   ],
+   "test_files": [
+    "tests/native/test_Binocular_StopSound.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Binocular_StopSound.py::test_Binocular_StopSound_clears_task_slot": "handwritten",
+    "tests/native/test_Binocular_StopSound.py::test_Binocular_StopSound_no_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Binocular_StopSound.py"
+    ],
+    "watch": [
+     "tests/native/test_Binocular_StopSound.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Binocular_StopSound.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00470800: Binocular_StopSound"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/camera/Binocular_StopSound.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "6fc8efe21",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Binocular_StopSound.py::test_Binocular_StopSound_clears_task_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00470800: take the sound task pointer at binocular+0x1C4; when present, stop its sound if the task's first word is non-zero, call TaskRef_Remove on the task pointer, and clear the slot.",
+    "fixture_provenance": "tests/native/test_Binocular_StopSound.py seeds a binocular with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded so the reference swap runs on both sides.",
+    "observables": [
+     "eax versus retail for the no-task and task-present cases",
+     "the binocular object, the task node and the TaskRef registry count, byte for byte, versus retail",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "clears the sound task slot at binocular+0x1C4",
+     "decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove"
+    ],
+    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher, whose table is not part of this fixture."
+    ],
+    "notes": "TaskRef_Remove is an active native and runs on our side from the fixture's seeded registry.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Heli_StopSound",
+   "address": "0x00431A80",
+   "module": "vehicle",
+   "source": "src/vehicle/Heli_StopSound.c",
+   "signature": "void Heli_StopSound(Heli * heli)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Heli_StopSound.py::test_Heli_StopSound_clears_sound_slot",
+    "tests/native/test_Heli_StopSound.py::test_Heli_StopSound_no_task"
+   ],
+   "test_files": [
+    "tests/native/test_Heli_StopSound.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Heli_StopSound.py::test_Heli_StopSound_clears_sound_slot": "handwritten",
+    "tests/native/test_Heli_StopSound.py::test_Heli_StopSound_no_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Heli_StopSound.py"
+    ],
+    "watch": [
+     "tests/native/test_Heli_StopSound.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Heli_StopSound.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00431A80: Heli_StopSound"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/vehicle/Heli_StopSound.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "6fc8efe21",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Heli_StopSound.py::test_Heli_StopSound_clears_sound_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00431A80: take the sound task pointer at heli+0x74C; when present, stop its sound if the task's first word is non-zero, call TaskRef_Remove and clear the slot.",
+    "fixture_provenance": "tests/native/test_Heli_StopSound.py seeds a heli with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded.",
+    "observables": [
+     "eax versus retail for the no-task and task-present cases",
+     "the heli object, the task node and the TaskRef registry count, byte for byte, versus retail",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "clears the sound task slot at heli+0x74C",
+     "decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove"
+    ],
+    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher."
+    ],
+    "notes": "The body translates heli+0x74C and the task pointer explicitly through igi_ptr.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Plane_StopSound",
+   "address": "0x00433760",
+   "module": "vehicle",
+   "source": "src/vehicle/Plane_StopSound.c",
+   "signature": "void Plane_StopSound(Plane * plane)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Plane_StopSound.py::test_Plane_StopSound_keeps_slot",
+    "tests/native/test_Plane_StopSound.py::test_Plane_StopSound_no_task"
+   ],
+   "test_files": [
+    "tests/native/test_Plane_StopSound.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Plane_StopSound.py::test_Plane_StopSound_keeps_slot": "handwritten",
+    "tests/native/test_Plane_StopSound.py::test_Plane_StopSound_no_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Plane_StopSound.py"
+    ],
+    "watch": [
+     "tests/native/test_Plane_StopSound.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Plane_StopSound.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00433760: Plane_StopSound"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/vehicle/Plane_StopSound.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "6fc8efe21",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Plane_StopSound.py::test_Plane_StopSound_keeps_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00433760: take the sound task pointer at plane+0x834; when present, stop its sound if the task's first word is non-zero and call TaskRef_Remove, leaving the slot populated.",
+    "fixture_provenance": "tests/native/test_Plane_StopSound.py seeds a plane with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded.",
+    "observables": [
+     "eax versus retail for the no-task and task-present cases",
+     "the plane object, the task node and the TaskRef registry count, byte for byte, versus retail",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove",
+     "leaves the sound task slot at plane+0x834 unchanged, unlike the binocular and heli bodies"
+    ],
+    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher."
+    ],
+    "notes": "The body translates plane+0x834 and the task pointer explicitly through igi_ptr.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "HumanView_ClearAngles",
    "address": "0x00464720",
    "module": "human",
@@ -273928,7 +275585,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "6ea7fd262",
+    "review_commit": "af12bc0e7",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_HumanView_ClearAngles.py::test_HumanView_ClearAngles_zeroes_the_six_angle_words",
     "source_inspected": true,
@@ -274048,7 +275705,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "6ea7fd262",
+    "review_commit": "af12bc0e7",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_HumanView_GetEye.py::test_HumanView_GetEye_copies_the_six_word_eye_vector",
     "source_inspected": true,
@@ -274167,7 +275824,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "6ea7fd262",
+    "review_commit": "af12bc0e7",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_HumanView_GetMatrix.py::test_HumanView_GetMatrix_copies_the_ten_word_matrix",
     "source_inspected": true,
@@ -274286,7 +275943,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "6ea7fd262",
+    "review_commit": "af12bc0e7",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_BinocularOverlay_SetPos.py::test_BinocularOverlay_SetPos_copies_the_six_word_position",
     "source_inspected": true,
@@ -274406,7 +276063,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "6ea7fd262",
+    "review_commit": "af12bc0e7",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_SectorObject_SetMatrix.py::test_SectorObject_SetMatrix_copies_the_ten_word_matrix",
     "source_inspected": true,
@@ -274526,7 +276183,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "6ea7fd262",
+    "review_commit": "af12bc0e7",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_Gun_Reset.py::test_Gun_Reset_clears_the_flag_bytes_and_dwords",
     "source_inspected": true,
@@ -276828,8 +278485,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 753,
-  "VERIFIED_oracle_bucket": 753,
+  "VERIFIED_total": 767,
+  "VERIFIED_oracle_bucket": 767,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -276837,7 +278494,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2409
+  "total_records": 2423
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -276851,7 +278508,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 753,
+  "VERIFIED": 767,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
