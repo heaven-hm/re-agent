@@ -1,0 +1,405 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Music_SetSfxVolume_stores_the_raw_dword-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "030638a0230cfef9dbe2c180a5becd80d4893ab9fd03703f67431355913941ee",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Music_SetSfxVolume:0",
+    "test_node": "tests/native/test_Music_SetSfxVolume.py::test_Music_SetSfxVolume_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Music_SetSfxVolume_stores_the_raw_dword-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "12e95523574793c62fd7602139e67b6bdb47fccc9f58e600de1886ffa3a36659",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Music_SetSfxVolume:1",
+    "test_node": "tests/native/test_Music_SetSfxVolume.py::test_Music_SetSfxVolume_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Music_SetSfxVolume_stores_the_raw_dword-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "0000803f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ccdefc9f440fc14e6f3eeed386811c2a3622594e60d87495a1f3adf35e3218ca",
+   "inputs": {
+    "args": [
+     1065353216
+    ],
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Music_SetSfxVolume:2",
+    "test_node": "tests/native/test_Music_SetSfxVolume.py::test_Music_SetSfxVolume_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Music_SetSfxVolume_stores_the_raw_dword-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "0000c03f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "394e5ab757f2ab12de8c7a9ca44033b8bdc248e36f8c6f384bd39b8c61e40d71",
+   "inputs": {
+    "args": [
+     1069547520
+    ],
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Music_SetSfxVolume:3",
+    "test_node": "tests/native/test_Music_SetSfxVolume.py::test_Music_SetSfxVolume_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Music_SetSfxVolume_stores_the_raw_dword-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "0000c841"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4afcfa1820fc875e8121de5198c7d16b1b8ebd7206f1bccd74c24831f109a03b",
+   "inputs": {
+    "args": [
+     1103626240
+    ],
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Music_SetSfxVolume:4",
+    "test_node": "tests/native/test_Music_SetSfxVolume.py::test_Music_SetSfxVolume_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Music_SetSfxVolume_stores_the_raw_dword-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "000080bf"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8dd6084e7c8d0b3afdc27577dc1739cb0c5706ef6120d4db8760236ad29161cc",
+   "inputs": {
+    "args": [
+     3212836864
+    ],
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Music_SetSfxVolume:5",
+    "test_node": "tests/native/test_Music_SetSfxVolume.py::test_Music_SetSfxVolume_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Music_SetSfxVolume_stores_the_raw_dword-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "ffff7f7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1bd9224ff840c2542540efc4f014309dfca573f536c8880bd81ea32525b315e3",
+   "inputs": {
+    "args": [
+     2139095039
+    ],
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Music_SetSfxVolume:6",
+    "test_node": "tests/native/test_Music_SetSfxVolume.py::test_Music_SetSfxVolume_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Music_SetSfxVolume_stores_the_raw_dword-7",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e7e5e676644f93b59e51772db97cb31def3d3bcf571cbc0ea29fc33045d02687",
+   "inputs": {
+    "args": [
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Music_SetSfxVolume:7",
+    "test_node": "tests/native/test_Music_SetSfxVolume.py::test_Music_SetSfxVolume_stores_the_raw_dword"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Music_SetSfxVolume_stores_the_float_bits_not_the_truncation-8",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "0000803f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ccdefc9f440fc14e6f3eeed386811c2a3622594e60d87495a1f3adf35e3218ca",
+   "inputs": {
+    "args": [
+     1065353216
+    ],
+    "mem": [
+     {
+      "addr": 5519628,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Music_SetSfxVolume:8",
+    "test_node": "tests/native/test_Music_SetSfxVolume.py::test_Music_SetSfxVolume_stores_the_float_bits_not_the_truncation"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "424980af9b75acf7e32b7f7bcfa9ba95123194544114f95e2795fbe1567f514e",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T05:11:29Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c635454488c662bfb34cb04c5a34bebc470f2917f79461e4bfc494c858d81939",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@0c26da865"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4808496,
+  "arg_is_ptr": [],
+  "module": "sound",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Music_SetSfxVolume(uint32_t volume_bits)",
+  "source": "src/sound/Music_SetSfxVolume.c",
+  "symbol": "Music_SetSfxVolume"
+ }
+}

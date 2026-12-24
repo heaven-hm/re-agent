@@ -168,7 +168,7 @@ void BoneObj_GetRootMotion(float * pos, float * rot, BoneObj * boneObj);
 long double BoneObj_GetTicksPerFrame();
 void BoneObj_Init(void);
 void BoneObj_InitAnimInst(AnimInst * animInst, AnimDesc * animDesc, unsigned int uintValue, int intValue, int intValue2, int intValue3);
-void BoneObj_InitFade(Fade * fade, float floatValue, int intValue);
+void BoneObj_InitFade(Fade * fade, uint32_t duration_bits, int32_t result_value);
 void BoneObj_LerpVec(float * floatPtr, const float * floatPtr2, const float * floatPtr3, float floatValue);
 void BoneObj_Load(const char * text);
 BlendSource * BoneObj_NewAnimSource(int intValue, int intValue2, int intValue3, unsigned int uintValue);
