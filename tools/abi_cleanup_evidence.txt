@@ -496,6 +496,10 @@ TransContext_Queue	0x00497EE0	cdecl	c3 at 0x00497F16 -- `ret` with no immediate,
 VarString_AddRef	0x004F13C0	cdecl	c3 at 0x004F13FF -- `ret` with no immediate, caller pops the arguments
 VarString_CheckRefs	0x004F1740	cdecl	c3 at 0x004F17B7 -- `ret` with no immediate, caller pops the arguments
 VirModel_InitAllLods	0x004CF050	cdecl	c3 at 0x004CF072 -- `ret` with no immediate, caller pops the arguments
+ModelViewBox_Activate	0x00422FC0	cdecl	c3 at 0x00422FFD -- plain ret, caller cleans the 1 argument(s)
+ModelViewBox_Deactivate	0x00423000	cdecl	c3 at 0x00423042 -- plain ret, caller cleans the 1 argument(s)
+DiscardTerrainArea_GetInfo	0x0052BE70	cdecl	c3 at 0x0052BED0 -- `ret` with no immediate, cdecl
+DiscardTerrain_GetInfo	0x0052C510	cdecl	c3 at 0x0052C576 -- `ret` with no immediate, cdecl
 CameraControl_New	0x004E7D40	cdecl	c3 at 0x004E7D6B -- `ret` with no immediate, caller pops the arguments
 GameScreen_New	0x00485300	cdecl	c3 at 0x00485316 -- `ret` with no immediate, caller pops the arguments
 Level_New	0x004F0CB0	cdecl	c3 at 0x004F0CC6 -- `ret` with no immediate, caller pops the arguments

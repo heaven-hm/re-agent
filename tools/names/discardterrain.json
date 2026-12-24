@@ -181,14 +181,14 @@
         {
           "index": 0,
           "original": "deltaTime",
-          "type": "int32_t",
-          "name": "terrain_object"
+          "type": "uint32_t *",
+          "name": "terrain"
         },
         {
           "index": 1,
           "original": "info",
           "type": "uint32_t *",
-          "name": "obj_info"
+          "name": "info"
         },
         {
           "index": 2,
@@ -199,23 +199,11 @@
         {
           "index": 3,
           "original": "intValue2",
-          "type": "int32_t",
-          "name": "word_count"
-        },
-        {
-          "index": 4,
-          "original": "uintPtr3",
-          "type": "uint32_t *",
-          "name": "source_word"
-        },
-        {
-          "index": 5,
-          "original": "uintPtr4",
-          "type": "uint32_t *",
-          "name": "target_word"
+          "type": "uint32_t",
+          "name": "slot"
         }
       ],
-      "body_digest": "a945994b56dbb89a4d802a0bdf91fc93f77fcb4342993a2e257f177fdf7bd184"
+      "body_digest": "6046d1b47223a5be75431ab13b47bf61ee690703518ae088c0907426f6679074"
     },
     "DiscardTerrain_Init": {
       "address": "0052C0C0",
