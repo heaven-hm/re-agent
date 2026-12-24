@@ -186674,7 +186674,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Car_SaveState.py::test_Car_SaveState_writes_the_vehicle_state_and_the_car_extras and ::test_Car_SaveState_copies_a_different_car_state",
     "source_inspected": true,
@@ -186790,7 +186790,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Heli_LoadState.py::test_Heli_LoadState_decodes_the_saved_record and ::test_Heli_LoadState_decodes_a_zeroed_record",
     "source_inspected": true,
@@ -186903,7 +186903,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Heli_SaveState.py::test_Heli_SaveState_writes_the_vehicle_state_and_clears_the_extra",
     "source_inspected": true,
@@ -187019,7 +187019,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Plane_SaveState.py::test_Plane_SaveState_copies_the_five_plane_bytes and ::test_Plane_SaveState_with_zeroed_plane_bytes",
     "source_inspected": true,
@@ -187138,7 +187138,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_AmbientArea_Delete.py::test_AmbientArea_Delete_releases_target_and_frees_varstring and ::test_AmbientArea_Delete_null_reference_only_frees_the_varstring",
     "source_inspected": true,
@@ -187253,7 +187253,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_AITarget_Free.py::test_AITarget_Free_releases_ref_and_unlinks",
     "source_inspected": true,
@@ -187372,7 +187372,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Soldier_EnsureWeapon.py::test_Soldier_EnsureWeapon_keeps_an_existing_slot, ::test_Soldier_EnsureWeapon_walks_the_weapon_type_range and ::test_Soldier_EnsureWeapon_walks_a_two_type_range",
     "source_inspected": true,
@@ -187490,7 +187490,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Human_RemoveRefs.py::test_Human_RemoveRefs_releases_all_six_references, ::test_Human_RemoveRefs_skips_null_references and ::test_Human_RemoveRefs_releases_only_the_populated_fields",
     "source_inspected": true,
@@ -187602,7 +187602,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Human_GetWeaponHandler.py::test_Human_GetWeaponHandler_returns_the_slot_task and ::test_Human_GetWeaponHandler_returns_zero_for_an_empty_slot",
     "source_inspected": true,
@@ -187718,7 +187718,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_Human_SetClimbObject.py::test_Human_SetClimbObject_drops_the_stale_reference, ::test_Human_SetClimbObject_adds_a_reference_and_returns_its_slot and ::test_Human_SetClimbObject_replaces_an_existing_reference",
     "source_inspected": true,
@@ -187834,7 +187834,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_ComputerMap_ClearTarget.py::test_ComputerMap_ClearTarget_releases_and_zeroes_the_target and ::test_ComputerMap_ClearTarget_null_target_is_untouched",
     "source_inspected": true,
@@ -187950,7 +187950,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_ComputerMap_Delete.py::test_ComputerMap_Delete_releases_target_and_clears_view and ::test_ComputerMap_Delete_without_view_or_target_only_clears_the_global",
     "source_inspected": true,
@@ -188065,7 +188065,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_ComputerItem_AddToList.py::test_ComputerItem_AddToList_appends_the_item_node",
     "source_inspected": true,
@@ -188180,7 +188180,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_AIDetector_RemoveSlot.py::test_AIDetector_RemoveSlot_drops_ref_clears_flag_and_unlinks and ::test_AIDetector_RemoveSlot_zero_task_ref_still_unlinks",
     "source_inspected": true,
@@ -188296,7 +188296,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_AIKickGrenade_End.py::test_AIKickGrenade_End_releases_the_state_reference and ::test_AIKickGrenade_End_null_state_reference_skips_the_release",
     "source_inspected": true,
@@ -188414,7 +188414,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_AISetCombat_End.py::test_AISetCombat_End_releases_both_references, ::test_AISetCombat_End_releases_each_single_reference and ::test_AISetCombat_End_skips_both_when_null",
     "source_inspected": true,
@@ -188532,7 +188532,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_unlinks_and_frees_all_but_the_tail and ::test_ParamEnum_Free_head_only_chain_is_left_alone",
     "source_inspected": true,
@@ -188648,7 +188648,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "56133d0fe",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_SoundManager_Delete.py::test_SoundManager_Delete_drops_the_reference and ::test_SoundManager_Delete_null_reference_is_untouched",
     "source_inspected": true,
