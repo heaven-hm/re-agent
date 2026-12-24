@@ -94,15 +94,12 @@
 0x00497E60 TransContext_SetUnk5C src/render/TransContext_SetUnk5C.c  # x87: fld m32, fstp m32
 0x004A4FF0 LineFilter_SetLevel src/misc/LineFilter_SetLevel.c  # x87: fld m32, fstp m32
 0x004D2D30 BoneObj_SetFrameRate src/anim/BoneObj_SetFrameRate.c  # x87: fld m32, fdiv m32, fstp m32
-<<<<<<< HEAD
-# --- x87 batch 10 (2026-12-25) ---
-0x004B3C20 Matrix_SetScale src/core/Matrix_SetScale.c  # x87: fld m32, fstp m32
-0x004BDA30 Qvm_PushFloat src/qtask/Qvm_PushFloat.c  # x87: fld m32, fstp m32
-=======
 0x004B2C70 Vec3_RayPlane src/core/Vec3_RayPlane.c  # x87: fld m32, fmul, faddp, fdivr, fsub, fstp
 0x00446470 Door_FindNearest src/world/Door_FindNearest.c  # x87: fld m64, fsub m64, fmul, faddp
 0x004B6F90 Text_GetRect src/menu/Text_GetRect.c  # x87: fld m32, fstp m32, fild/fistp
 0x004D0970 Mesh3D_GetVertex src/render/Mesh3D_GetVertex.c  # x87: fld m32, fmul, fstp m32
 0x004D0A50 Mesh3D_GetWorldVertex src/render/Mesh3D_GetWorldVertex.c  # x87: fld m32, fmul, faddp, fstp m64
 0x005251D0 Line2_Intersect src/misc/Line2_Intersect.c  # x87: fld m32, fmul, fadd, fstp m32
->>>>>>> origin/develop
+# --- x87 batch 10 (2026-12-25) ---
+0x004B3C20 Matrix_SetScale src/core/Matrix_SetScale.c  # x87: fld m32, fstp m32
+0x004BDA30 Qvm_PushFloat src/qtask/Qvm_PushFloat.c  # x87: fld m32, fstp m32
