@@ -2,7 +2,7 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch10` at `9007b1ffb` - 9007b1ffb Activate Joystick_Shutdown and SectorObject slots 8-10
+**Branch:** branch `swarm2700/indirect-call-batch10` at `6e017cb5e` - 6e017cb5e Record golden vectors and review evidence for batch 10
 **Integration base:** `origin/develop` at `ec48f11fc` (merge-base `345a3eae6`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
@@ -14,10 +14,10 @@
 | Active C11 natives | 2362 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 281 (281 names, 281 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2350 | tree |
+| `tests/native/test_*.py` files | 2351 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2324 of 2508 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2325 of 2509 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -76,8 +76,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2350 | 2350 | 2222 |
-| **total** | **2508** | **2508** | **2324** |
+| `native` | 2351 | 2351 | 2223 |
+| **total** | **2509** | **2509** | **2325** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -195,6 +195,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AIGraph_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_GetViewCriteria.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_OnAlloc.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_AIIdle_Start.py` | 1 | 1 | yes |
 | `tests/native/test_AIKickGrenade_End.py` | 1 | 1 | yes |
 | `tests/native/test_AILookAtEvent_Start.py` | 1 | 1 | yes |
