@@ -92,6 +92,26 @@ The session's failures, named rather than averaged away:
 - tests/test_igi_verify_gate.py (4 checks) -- the base tree's own gate self-tests fail at origin/develop 1d4d960a5 with no diff involved, reproduced on a clean develop worktree: 4 failed, 58 passed
 - tests/test_native_mode.py::test_native_mode_boot_terminates_with_diagnostic -- native mode cannot execute AppMain_WinMain at 0048F530 (caller FDFDFD00), one function earlier than the AppContext_SetCountry refusal that test asserts
 
+## Four-measure coverage score
+
+The parallel coverage register (`tools/coverage_score_register.json`) scores
+every active native in scope on the owner's four measures: retail CFG block
+coverage, return-value coverage, the argument boundary matrix and fault-path
+parity. It is independent of the verification classes above and may only rise.
+
+- scope: 2211 active natives
+- aggregate mean minimum: 0.301679 (floor 0.301679)
+- natives at 1.0: 580
+- measurement commit: `7e94f9d511cd17d24320264bf233878b8d29315c`
+- fuzz sweep: 32 cases, seed `coverage-score/1`
+
+| measure | mean across scope |
+|---|---:|
+| argument_matrix | 0.538191 |
+| cfg_blocks | 0.819101 |
+| fault_parity | 0.381877 |
+| return_values | 0.779184 |
+
 ## Per-module coverage
 
 | Module | Total | VERIFIED | TESTED_NOT_VERIFIED | FAILED | BLOCKED | MISSING_TEST |

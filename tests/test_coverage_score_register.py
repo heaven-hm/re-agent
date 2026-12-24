@@ -69,6 +69,19 @@ def test_scores_and_minimum_are_consistent() -> None:
     assert register["floor"]["mean_minimum"] <= aggregate["mean_minimum"] + 1e-9
 
 
+def test_coverage_page_publishes_the_registered_aggregate() -> None:
+    page = (ROOT / "docs" / "C11_NATIVE_TEST_COVERAGE.md").read_text()
+    register = _register()
+    aggregate = register["aggregate"]
+    assert "## Four-measure coverage score" in page
+    assert f"- scope: {aggregate['rows']} active natives" in page
+    assert f"- aggregate mean minimum: {aggregate['mean_minimum']:.6f}" in page
+    assert f"- natives at 1.0: {aggregate['natives_at_1_0']}" in page
+    assert f"- measurement commit: `{register['measurement_commit']}`" in page
+    for measure, value in aggregate["score_mean"].items():
+        assert f"| {measure} | {value:.6f} |" in page
+
+
 def test_measurement_metadata_is_pinned() -> None:
     register = _register()
     measurements = _measurements()
@@ -79,6 +92,8 @@ def test_measurement_metadata_is_pinned() -> None:
     assert register["measurement_commit"] == measurements["measurement_commit"]
     assert register["sweep"]["size"] > 0
     assert register["sweep"]["seed"]
+    assert register["sweep"]["max_insns"] > 0
+    assert register["aggregate"]["rows"] == len(cs.read_scope())
 
 
 def test_ratchet_refuses_a_falling_aggregate() -> None:
