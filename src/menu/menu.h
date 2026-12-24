@@ -76,7 +76,7 @@ void ComputerMap_OnTab(ComputerItem * computerItem, int * intPtr);
 void ComputerMap_ResetZoom(void);
 void ComputerMap_Run(ComputerMap * computerMap);
 void ComputerMap_SetFov(ComputerMap * computerMap, float floatValue);
-void ComputerMap_SetNoise(ComputerMap * computerMap, float floatValue, int intValue);
+void ComputerMap_SetNoise(ComputerMap * computerMap, uint32_t noise_level_bits, int32_t noise_time);
 void ComputerMap_SetStartTask(Task * task2);
 void ComputerMap_SetTarget(ComputerMap * computerMap, Task * task2);
 void ComputerMap_Shutdown(void);

@@ -68,7 +68,7 @@ int Mesh3D_GetSplineMeshLOD(SplineMeshObj * splineMeshObj);
 void Mesh3D_GetVertex(float * floatPtr, RigidMeshObj * rigidMeshObj, int intValue);
 void Mesh3D_GetWorldVertex(double * doublePtr, RigidMeshObj * rigidMeshObj, int intValue);
 void Mesh3D_Init(void);
-void Mesh3D_SetLodScale(float floatValue);
+void Mesh3D_SetLodScale(uint32_t scale_bits);
 void Mesh3D_Shutdown(void);
 uint32_t MeshBatch_Add();
 void MeshBatch_Flush(int intValue);
