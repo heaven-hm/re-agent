@@ -15,34 +15,37 @@
  */
 #include "menu.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 ScriptValue * MenuManager_PopScreen(ScriptValue * scriptValue, MenuManager * menuManager, void * dataPtr)
 {
+  rt_native_method_enter(0x00417710u, "MenuManager_PopScreen", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
-  int32_t minimap = (int32_t)igi_guest_addr((const void *)(menuManager));
-  uint32_t args = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  int32_t minimap = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
+  uint32_t args = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   int32_t argInt;
-  uint8_t ** uintPtrPtr2;
-  uint8_t * stackPtrArray_18 [6];
+  int32_t word_index;
+  uint32_t frame = src_guest_stack_alloc(24u);
+  uint32_t * value_words = (uint32_t *)igi_ptr((uintptr_t)(frame + 0u));
 
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
+  argInt = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((args)))), (int)(0));
   if (argInt != 0) {
-    MenuManager_ApplyLanguage((MenuManager *)(uintptr_t)(minimap));
+    MenuManager_ApplyLanguage(((MenuManager *)igi_ptr((uintptr_t)((minimap)))));
   }
-  stackPtrArray_18[2] = (uint8_t *)0x0;
-  argInt = *(int32_t *)(uintptr_t)(int64_t)((minimap + 0x27e8)) + -1;
-  stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x3ff00000)));
-  *(int32_t *)(uintptr_t)(int64_t)((minimap + 0x27e8)) = argInt;
-  stackPtrArray_18[4] = &globalData_00567c74;
+  value_words[2] = 0u;
+  argInt = *((int32_t *)igi_ptr((uintptr_t)(minimap + 0x27e8))) + -1;
+  value_words[3] = 0x3ff00000u;
+  *((int32_t *)igi_ptr((uintptr_t)(minimap + 0x27e8))) = argInt;
+  value_words[4] = 0x00567C74u;
   *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x20)))) = *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x27ec + argInt * 4))));
   *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x2c)))) = 1;
-  stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x1)));
+  value_words[0] = 0x1u;
   *((uint32_t *)igi_ptr((uintptr_t)((minimap + 0x28)))) = 6;
-  uintPtrPtr2 = stackPtrArray_18;
-  for (argInt = 6; argInt != 0; argInt = argInt + -1) {
-    *out = *uintPtrPtr2;
-    uintPtrPtr2 = uintPtrPtr2 + 1;
-    out = out + 1;
+  for (word_index = 0; word_index != 6; word_index = word_index + 1) {
+    out[word_index] = value_words[word_index];
   }
-  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+  src_guest_stack_free(24u);
+  return scriptValue;
 
 }
