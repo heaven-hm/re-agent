@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 667 |
-| - oracle bucket | 667 |
+| VERIFIED (total) | 674 |
+| - oracle bucket | 674 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 667 |
+| VERIFIED | 674 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8056,6 +8056,90 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Forwarding only; the callee's own limits apply.
 - Notes: The decompiled body dropped the forwarded return value.
 
+### `HumanTaskViewReset` @ `0x004659E0`
+
+- Source: `src/human/HumanTaskViewReset.c`
+- Test: `tests/native/test_HumanTaskViewReset.py::test_HumanTaskViewReset_sets_tangent_fields`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004659E0, executed in the Unicorn oracle.
+- Fixture provenance: A zeroed HumanView; retail computes tan(pi/4) and tan(pi/6) into +0x1e4 and +0x1e8 and clears +0x1ec.
+- Observables compared: the three written fields at view+0x1e4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SlideBar_GetPos` @ `0x00420290`
+
+- Source: `src/menu/SlideBar_GetPos.c`
+- Test: `tests/native/test_SlideBar_GetPos.py::test_SlideBar_GetPos_rounds_scaled_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00420290, executed in the Unicorn oracle.
+- Fixture provenance: Count 4 and scale 0.25; retail computes round((4-1)*0.25+0.5) = 1.
+- Observables compared: eax, guest memory unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SlideBar_SetPos` @ `0x004202D0`
+
+- Source: `src/menu/SlideBar_SetPos.c`
+- Test: `tests/native/test_SlideBar_SetPos.py::test_SlideBar_SetPos_stores_scaled_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004202D0, executed in the Unicorn oracle.
+- Fixture provenance: Count 4, position 1; retail stores (1+0.5)/4 = 0.375 into the double field.
+- Observables compared: the stored scale at bar+0xa0
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Particle2D_GetCenter` @ `0x004FDCD0`
+
+- Source: `src/fx/Particle2D_GetCenter.c`
+- Test: `tests/native/test_Particle2D_GetCenter.py::test_Particle2D_GetCenter_averages_position_fields`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FDCD0, executed in the Unicorn oracle.
+- Fixture provenance: Two three-coordinate double positions; retail adds each pair and halves it into the output vector.
+- Observables compared: out[0..2]
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Particle2D_Translate` @ `0x004FE610`
+
+- Source: `src/fx/Particle2D_Translate.c`
+- Test: `tests/native/test_Particle2D_Translate.py::test_Particle2D_Translate_translates_each_particle`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FE610, executed in the Unicorn oracle.
+- Fixture provenance: Two particle records and a three-coordinate delta; retail adds the delta to every particle.
+- Observables compared: both particle positions
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `PhysicsObj_IsResting` @ `0x004FC7B0`
+
+- Source: `src/physics/PhysicsObj_IsResting.c`
+- Test: `tests/native/test_PhysicsObj_IsResting.py::test_PhysicsObj_IsResting_pending_flag_returns_zero`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC7B0, executed in the Unicorn oracle.
+- Fixture provenance: Pressure 1 below 2 and speed squared 3 below 4; retail clears the flag and returns 1.
+- Observables compared: eax, obj+0x690
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerMap_LookAt` @ `0x00469D00`
+
+- Source: `src/menu/ComputerMap_LookAt.c`
+- Test: `tests/native/test_ComputerMap_LookAt.py::test_ComputerMap_LookAt_maps_and_offsets_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00469D00, executed in the Unicorn oracle.
+- Fixture provenance: Three map floats and a three-coordinate double point; retail scales the map and writes three globals.
+- Observables compared: the three globals at 0x005BDD78
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Grid_Set` @ `0x004B76F0`
 
 - Source: `src/render/Grid_Set.c`
@@ -8182,7 +8266,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2070 retail-evidenced functions; only the entries
+1. Manually inspect the 2077 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

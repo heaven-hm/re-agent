@@ -17,11 +17,20 @@
 
 void ComputerMap_LookAt(ComputerMap * computerMap, const Vec3d * vec3D)
 {
-  int32_t map = (int32_t)igi_guest_addr((const void *)(computerMap));
-  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
-  _globalData_005bdd78 = (double)(*(float *)(map + 0x4c) * -921600.0 + (float)*param);
-  _globalData_005bdd80 = (double)(*(float *)(map + 0x58) * -921600.0 + (float)param[1]);
-  _globalData_005bdd88 = (double)(*(float *)(map + 100) * -921600.0 + (float)param[2]);
+  rt_native_method_enter(0x00469D00u, "ComputerMap_LookAt", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerMap)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)));
+  uint8_t * map = (uint8_t *)igi_ptr((uintptr_t)computerMap);
+  uint8_t * point = (uint8_t *)igi_ptr((uintptr_t)vec3D);
+  union { uint64_t bits; __typeof__(1.0) value; } coordinate, result;
+
+  coordinate.bits = *((uint64_t *)igi_ptr((uintptr_t)((point))));
+  result.value = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((map + 0x4c))))) * -921600.0 + coordinate.value;
+  *((uint64_t *)igi_ptr((uintptr_t)0x005BDD78u)) = result.bits;
+  coordinate.bits = *((uint64_t *)igi_ptr((uintptr_t)((point + 8))));
+  result.value = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((map + 0x58))))) * -921600.0 + coordinate.value;
+  *((uint64_t *)igi_ptr((uintptr_t)0x005BDD80u)) = result.bits;
+  coordinate.bits = *((uint64_t *)igi_ptr((uintptr_t)((point + 0x10))));
+  result.value = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((map + 100))))) * -921600.0 + coordinate.value;
+  *((uint64_t *)igi_ptr((uintptr_t)0x005BDD88u)) = result.bits;
   return;
 
 }
