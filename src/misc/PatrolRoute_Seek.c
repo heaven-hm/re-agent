@@ -14,35 +14,36 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
-
 PatrolCommand * PatrolRoute_Seek(PatrolRoute * patrolRoute, int intValue)
 {
-  int32_t * result = (int32_t *)igi_ptr((uintptr_t)(patrolRoute));
-  int32_t num = (int32_t)(intValue);
-  int32_t * ptrVal1;
-  int32_t type;
-  uint32_t * uintPtr3;
-  int32_t index;
-
-  uintPtr3 = (uint32_t *)(-(uint32_t)(**(int32_t **)(*result + 8) != 0) & (uint32_t)*(int32_t **)(*result + 8));
-  for (index = 0; (uintPtr3 != (uint32_t *)0x0 && (index < num)); index = index + 1) {
-    type = PatrolPathCommand_GetType((PatrolCommand *)(uintptr_t)(uintPtr3));
-    if (1 < type) {
-      if (type < 4) {
-        result[3] = (int32_t)uintPtr3;
-      }
-      else if (type == 6) {
-        result[2] = (int32_t)uintPtr3;
-      }
-    }
-    ptrVal1 = (int32_t *)*uintPtr3;
-    if (ptrVal1 == (int32_t *)0x0) {
-      uintPtr3 = (uint32_t *)0x0;
-    }
-    else {
-      uintPtr3 = (uint32_t *)(-(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1);
-    }
+  rt_native_method_enter(0x00453880u, "PatrolRoute_Seek", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(patrolRoute)), (uint64_t)(uint32_t)(intValue));
+  uint32_t route_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(patrolRoute)));
+  uint32_t route_owner = *(uint32_t *)igi_ptr((uintptr_t)(route_address));
+  uint32_t command_head = *(uint32_t *)igi_ptr((uintptr_t)(route_owner + 8u));
+  uint32_t command_node = 0;
+  int32_t search_limit = (int32_t)intValue;
+  if (*(uint32_t *)igi_ptr((uintptr_t)(command_head)) != 0) {
+    command_node = command_head;
   }
-  return (PatrolCommand *)(uintPtr3);
-
+  int32_t index = 0;
+  while (command_node != 0 && index < search_limit) {
+    int32_t command_type = PatrolPathCommand_GetType((PatrolCommand *)igi_ptr((uintptr_t)(command_node)));
+    if (command_type >= 2) {
+      if (command_type <= 3) {
+        *(uint32_t *)igi_ptr((uintptr_t)(route_address + 0xcu)) = command_node;
+      }
+      else if (command_type == 6) {
+        *(uint32_t *)igi_ptr((uintptr_t)(route_address + 8u)) = command_node;
+      }
+    }
+    uint32_t next_candidate = *(uint32_t *)igi_ptr((uintptr_t)(command_node));
+    command_node = 0;
+    if (next_candidate != 0) {
+      if (*(uint32_t *)igi_ptr((uintptr_t)(next_candidate)) != 0) {
+        command_node = next_candidate;
+      }
+    }
+    index += 1;
+  }
+  return (PatrolCommand *)igi_ptr((uintptr_t)(command_node));
 }
