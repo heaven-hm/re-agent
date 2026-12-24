@@ -17,6 +17,8 @@
 
 void DiscardTerrain_CollQuery(DiscardTerrain * discardTerrain, CollQuery * collQuery)
 {
+  rt_native_method_enter(0x0052BF00u, "DiscardTerrain_CollQuery", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(discardTerrain)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(collQuery)));
+
   int32_t terrain_object = (int32_t)igi_guest_addr((const void *)discardTerrain);
   int32_t * coll_query = (int32_t *)igi_ptr((uintptr_t)collQuery);
   double * query_point;
