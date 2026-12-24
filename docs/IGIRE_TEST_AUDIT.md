@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch6` at `32c172c7c` - 32c172c7c Refresh status table and dispatch count after resolving batch 6 conflicts
-**Integration base:** `origin/develop` at `25a6acbab` (merge-base `9c2c80a31`)
+**Branch:** branch `swarm2700/indirect-call-batch7` at `9f160b8f3` - 9f160b8f3 Record golden vectors and review evidence for batch 7
+**Integration base:** `origin/develop` at `e5ad401a4` (merge-base `b2ab4bbc8`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2317 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 2328 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 270 (270 names, 270 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2310 | tree |
+| `tests/native/test_*.py` files | 2316 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2288 of 2468 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2290 of 2474 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **248 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2312 of 2317 active hooks have no passing retail comparison** in the last recorded session: 5 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2325 of 2328 active hooks have no passing retail comparison** in the last recorded session: 3 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,23 +62,14 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-13 test files exist on the integration base and are absent from this branch: **7** per-function native tests and **6** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+4 test files exist on the integration base and are absent from this branch: **3** per-function native tests and **1** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/fx/Particle2D_GetCenter.json` | test module | 4748685cb x87 batch 5: record merged-branch coverage and status |
-| `tests/golden/fx/Particle2D_Translate.json` | test module | 4748685cb x87 batch 5: record merged-branch coverage and status |
-| `tests/golden/menu/ComputerMap_LookAt.json` | test module | 4748685cb x87 batch 5: record merged-branch coverage and status |
-| `tests/golden/menu/SlideBar_GetPos.json` | test module | 4748685cb x87 batch 5: record merged-branch coverage and status |
-| `tests/golden/menu/SlideBar_SetPos.json` | test module | 4748685cb x87 batch 5: record merged-branch coverage and status |
-| `tests/golden/physics/PhysicsObj_IsResting.json` | test module | 4748685cb x87 batch 5: record merged-branch coverage and status |
-| `tests/native/test_ComputerMap_LookAt.py` | per-function test | 7859d53a0 x87 batch 5: record the ten verified natives on the merged ledger |
-| `tests/native/test_HumanTaskViewReset.py` | per-function test | 54f9adb45 x87 batch 5: ten more native bodies verified through the batch recorder |
-| `tests/native/test_Particle2D_GetCenter.py` | per-function test | 54f9adb45 x87 batch 5: ten more native bodies verified through the batch recorder |
-| `tests/native/test_Particle2D_Translate.py` | per-function test | 54f9adb45 x87 batch 5: ten more native bodies verified through the batch recorder |
-| `tests/native/test_PhysicsObj_IsResting.py` | per-function test | 54f9adb45 x87 batch 5: ten more native bodies verified through the batch recorder |
-| `tests/native/test_SlideBar_GetPos.py` | per-function test | 54f9adb45 x87 batch 5: ten more native bodies verified through the batch recorder |
-| `tests/native/test_SlideBar_SetPos.py` | per-function test | 54f9adb45 x87 batch 5: ten more native bodies verified through the batch recorder |
+| `tests/native/test_Script_DeleteSymbol.py` | per-function test | 0a960bc70 Recover the script-symbol removal chain bodies and add their differential tests |
+| `tests/native/test_SymbolTable_Find.py` | per-function test | 7d9589a04 Add the SymbolTable_Find tripwire record |
+| `tests/native/test_SymbolTable_Remove.py` | per-function test | 0a960bc70 Recover the script-symbol removal chain bodies and add their differential tests |
+| `tests/symbol_table_fixtures.py` | test module | 0a960bc70 Recover the script-symbol removal chain bodies and add their differential tests |
 
 ## Test modules in this tree
 
@@ -86,8 +77,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2310 | 2310 | 2186 |
-| **total** | **2468** | **2468** | **2288** |
+| `native` | 2316 | 2316 | 2188 |
+| **total** | **2474** | **2474** | **2290** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -237,6 +228,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AlarmControl_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_AlarmControl_IsAlarm.py` | 1 | 1 | yes |
 | `tests/native/test_AlarmControl_IsLastAlarm.py` | 1 | 1 | yes |
+| `tests/native/test_AlarmLightReflector_Draw.py` | 2 | 2 | yes |
 | `tests/native/test_AlarmLight_Activate.py` | 2 | 2 | yes |
 | `tests/native/test_AlarmLight_Close.py` | 1 | 1 | yes |
 | `tests/native/test_AlarmLight_Destroy.py` | 1 | 1 | yes |
@@ -982,6 +974,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_GuardGenerator_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_GuardGenerator_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_GunCA_Close.py` | 1 | 1 | yes |
+| `tests/native/test_GunCasing_DrawHandler.py` | 2 | 2 | yes |
 | `tests/native/test_GunFlame_DeleteHandler.py` | 1 | 1 | yes |
 | `tests/native/test_GunHolder_Close.py` | 1 | 1 | yes |
 | `tests/native/test_GunHolder_GetDetection.py` | 1 | 1 | yes |
@@ -1070,6 +1063,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanAI_IsDead.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAI_PopRoute.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAI_PushAction.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAI_Send.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAttach_Close.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAttach_Detect.py` | 1 | 1 | yes |
 | `tests/native/test_HumanCamera_AddHuman.py` | 1 | 1 | yes |
@@ -1835,7 +1829,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Screen_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Script_AllocRefs.py` | 1 | 1 | yes |
 | `tests/native/test_Script_Compile.py` | 1 | 1 | no |
-| `tests/native/test_Script_FindSymbol.py` | 1 | 1 | yes |
+| `tests/native/test_Script_DeleteSymbol.py` | 1 | 1 | no |
+| `tests/native/test_Script_FindSymbol.py` | 2 | 2 | no |
 | `tests/native/test_Script_FreeSymbols.py` | 1 | 1 | yes |
 | `tests/native/test_Script_GetArgInt.py` | 1 | 1 | yes |
 | `tests/native/test_Script_GetArgString.py` | 1 | 1 | yes |
@@ -2113,7 +2108,9 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Switch_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Switch_Press.py` | 1 | 1 | yes |
 | `tests/native/test_SymbolTable_Add.py` | 1 | 1 | no |
+| `tests/native/test_SymbolTable_Find.py` | 2 | 2 | no |
 | `tests/native/test_SymbolTable_Hash.py` | 1 | 1 | yes |
+| `tests/native/test_SymbolTable_Remove.py` | 1 | 1 | no |
 | `tests/native/test_Sync_Create.py` | 1 | 1 | yes |
 | `tests/native/test_Sync_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Sync_GetEvent0.py` | 1 | 1 | yes |
