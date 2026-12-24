@@ -207,6 +207,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          # Full history, because part of this suite checks the repository rather than the tree:
+          # `tests/test_manual_evidence_citations.py` verifies that every head cited in a manual
+          # evidence record resolves in history. A depth-1 checkout has no history, so the guard can
+          # only skip -- it is inert exactly where it needs to bite, and a skip is not a pass.
+          fetch-depth: 0
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
