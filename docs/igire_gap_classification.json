@@ -394,112 +394,112 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_Close.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_GetCmdLine",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_GetCmdLine.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_GetName",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_GetName.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_IsDebugged",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_IsDebugged.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_IsUSA",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_IsUSA.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_Open",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_core.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_SetActiveCallback",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_SetActiveCallback.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_SetCmdLine",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_SetCmdLine.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_SetFileSysCfg",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_SetFileSysCfg.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_SetName",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_SetName.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_SetQvmOnly",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_SetQvmOnly.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_SetUnused44",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_SetUnused44.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_SetUnused50",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_SetUnused50.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_SetWinInput",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_SetWinInput.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_SethInstance",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_SethInstance.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AppContext_SethWnd",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_AppContext_SethWnd.py"
+   "retail_oracle_tests": "tests/igire/win_app_test.py"
   },
   {
    "name": "AreaActivate_Create",
@@ -4741,21 +4741,21 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/modules/test_script_param_ops.py"
+   "retail_oracle_tests": "tests/igire/level_param_test.py"
   },
   {
    "name": "ParamBool8_Parse",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_ParamBool8_Parse.py"
+   "retail_oracle_tests": "tests/igire/level_param_test.py"
   },
   {
    "name": "ParamBool8_Paste",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/modules/test_script_param_ops.py"
+   "retail_oracle_tests": "tests/igire/level_param_test.py"
   },
   {
    "name": "ParamCursor_Need",
@@ -4804,7 +4804,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/modules/test_script_param_ops.py"
+   "retail_oracle_tests": "tests/igire/level_param_test.py"
   },
   {
    "name": "ParamInt16_Parse",
@@ -4818,7 +4818,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/modules/test_script_param_ops.py"
+   "retail_oracle_tests": "tests/igire/level_param_test.py"
   },
   {
    "name": "ParamInt32_Parse",
@@ -4881,21 +4881,21 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_ParamString16_Parse.py"
+   "retail_oracle_tests": "tests/igire/level_param_test.py"
   },
   {
    "name": "ParamString256_Parse",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_ParamString256_Parse.py"
+   "retail_oracle_tests": "tests/igire/level_param_test.py"
   },
   {
    "name": "ParamString32_Parse",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_ParamString32_Parse.py"
+   "retail_oracle_tests": "tests/igire/level_param_test.py"
   },
   {
    "name": "Param_Close",
