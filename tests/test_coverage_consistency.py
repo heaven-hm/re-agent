@@ -25,6 +25,25 @@ def test_marker_grants_only_the_tolerance_it_names() -> None:
     assert found and int(found.group(1)) == 11 and "9e262eafa" in found.group(2)
 
 
+def test_a_conflicted_page_is_rejected_before_it_is_compared(tmp_path: Path) -> None:
+    """A merge conflict would otherwise be read as ordinary markdown."""
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    page_name = coverage_consistency.PAGE.name
+    ledger_name = coverage_consistency.LEDGER.name
+    row = "| review ledger records (`functions[]`, 1 entries) | 1 |\n"
+    ledger = {"functions": [{"status": "VERIFIED"}]}
+    (docs / ledger_name).write_text(json.dumps(ledger))
+
+    (docs / page_name).write_text(row)
+    assert not coverage_consistency.check(tmp_path)
+
+    conflicted = "<<<<<<< HEAD\n" + row + "=======\n" + row + ">>>>>>> origin/develop\n"
+    (docs / page_name).write_text(conflicted)
+    problems = coverage_consistency.check(tmp_path)
+    assert problems and "conflict marker" in problems[0]
+
+
 def test_a_stale_ledger_row_fails_and_a_current_one_passes(tmp_path: Path) -> None:
     """The compared figure is the page's claim about the ledger, not about its inventory.
 

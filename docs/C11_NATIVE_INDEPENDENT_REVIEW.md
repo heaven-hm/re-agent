@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 703 |
-| - oracle bucket | 703 |
+| VERIFIED (total) | 711 |
+| - oracle bucket | 711 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 703 |
+| VERIFIED | 711 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8476,6 +8476,102 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Task-type ids are sampled at 0, 1, 9 and 16 only; the pooled branch of TaskType_Free is not taken.
 - Notes: The decompiler extraOutVar was the high half of the word read from 0x54d98c; retail emits mov ax (16-bit) and TaskType_Free takes a uint16_t, so the body passes the global word directly.
 
+### `Adpcm_Init` @ `0x00496420`
+
+- Source: `src/misc/Adpcm_Init.c`
+- Test: `tests/native/test_Adpcm_Init.py::test_Adpcm_Init_clears_the_state_and_stores_the_channels_word`
+- Oracle provenance: The handler stores the 16-bit channels argument at state[0], zeroes state[1..4] and the byte at state+0xa, and leaves eax holding the state pointer. 00496420 mov eax, dword ptr [esp + 4]; 00496424 mov cx, word ptr [esp + 8]; 00496429 mov word ptr [eax], cx; 0049642c xor ecx, ecx; 0049642e mov word ptr [eax + 6], cx; 00496432 mov word ptr [eax + 2], cx; 00496436 mov word ptr [eax + 8], cx; 0049643a mov word ptr [eax + 4], cx; 0049643e mov byte ptr [eax + 0xa], cl; 00496441 ret
+- Fixture provenance: tests/native/test_Adpcm_Init.py seeds 16 incrementing bytes at 0x00B12000 and runs four channels seeds (0x1234, 0x0000, 0xABCD and 0xFFFF1234 so the upper half of the argument slot is garbage). It watches the whole 0x10-byte state and asserts the stored word, the five zeroed fields and the untouched tail bytes. Retail 0x00496424 reads the argument with `mov cx, word ptr [esp + 8]`.
+- Observables compared: eax (the state pointer) versus retail, the channels word and the five cleared fields inside the 0x10-byte state versus retail
+- Side effects: no calls; the only writes are the six fields of the state block
+- Test result: 4 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Four channels seeds are swept; the state block is a synthetic 0x10-byte region.
+- Notes: 
+
+### `Lzss_Decompress` @ `0x00530740`
+
+- Source: `src/lzss/Lzss_Decompress.c`
+- Test: `tests/native/test_Lzss_Decompress.py::test_Lzss_Decompress_empty_bitstream_writes_nothing_and_keeps_destination`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a bitstream at mask 0x80 whose first byte is zero, so the first literal flag and the following 11-bit match distance are both zero and the loop exits immediately. HeapAlloc imports are stubbed so the allocator path runs on both sides; destination pointer and output buffer are watched.
+- Observables compared: destination pointer value, the 0x40-byte output buffer, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: The empty-stream early-exit branch is swept; literal-copy and back-reference paths are not exercised.
+- Notes: 
+
+### `AIStationaryGun_Clamp` @ `0x0046F9D0`
+
+- Source: `src/ai/AIStationaryGun_Clamp.c`
+- Test: `tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_pitch_to_upper_limit`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.
+- Fixture provenance: Pitch 10.0 above the 5.0 upper limit with yaw 0 inside the hinge range; retail clamps pitch to 5.0 and leaves yaw.
+- Observables compared: group+0x1bc, group+0x1c0
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `PhysicsObjType_GetSize` @ `0x004EE1B0`
+
+- Source: `src/physics/PhysicsObjType_GetSize.c`
+- Test: `tests/native/test_PhysicsObjType_GetSize.py::test_PhysicsObjType_GetSize_returns_size_pointer_when_initialised`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EE1B0, executed in the Unicorn oracle.
+- Fixture provenance: All three size floats are non-zero so the calc path is skipped; retail returns the address of the size vector.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `StationaryGun_Clamp` @ `0x004748B0`
+
+- Source: `src/world/StationaryGun_Clamp.c`
+- Test: `tests/native/test_StationaryGun_Clamp.py::test_StationaryGun_Clamp_clamps_pitch_and_yaw`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004748B0, executed in the Unicorn oracle.
+- Fixture provenance: Upper/lower 30 degrees and hinge 10 degrees; retail clamps pitch into the lower limit and leaves yaw at zero.
+- Observables compared: gun+0x1f8, gun+0x1fc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Offscreen_ClipWindow` @ `0x00498140`
+
+- Source: `src/offscreen/Offscreen_ClipWindow.c`
+- Test: `tests/native/test_Offscreen_ClipWindow.py::test_Offscreen_ClipWindow_clips_to_integer_window_limits`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498140, executed in the Unicorn oracle.
+- Fixture provenance: Scaled window (10,20) within limit (50,100) and integer backing size (100,200); retail writes min/scaled width and height into the four clip globals.
+- Observables compared: globals 0xBCAAC0..0xBCAACC
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TaskType_Find` @ `0x00401A70`
+
+- Source: `src/qtask/TaskType_Find.c`
+- Test: `tests/native/test_TaskType_Find.py::test_TaskType_Find_returns_the_matching_index`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00401A70, which walk the task-type table from 0x00AF5F05 in 0x30-byte strides; for each entry whose flag byte at +0x25 is set, compare TaskType_GetName(index) with the queried text and return the index. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.
+- Fixture provenance: the fixture seeds entry zero's name pointer at 0x00AF5EE0 and its flag byte at 0x00AF5F05 so the scan compares a real name.
+- Observables compared: eax (the matched index) against retail, the stack frame and callee-saved registers against retail
+- Side effects: The body walks guest memory the fixture seeded; the compared region covers every byte it writes.
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
+
+### `VarString_Free` @ `0x004F1340`
+
+- Source: `src/varstring/VarString_Free.c`
+- Test: `tests/native/test_VarString_Free.py::test_VarString_Free_clears_an_empty_string`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F1340, which release the TaskRef entries a VarString owns, then its text buffer and expression, clearing each pointer. The bridge refused the recovered body at implicit-int-to-ptr-assign; the pointer local assignment now goes through the explicit guest-pointer adapter, igi_ptr((uintptr_t)(...)), which leaves the addressing unchanged.
+- Fixture provenance: the fixture gives the VarString an empty entry list (count at +0x4C is zero) and cleared text and expression slots so both sides walk the same path.
+- Observables compared: eax and the string's cleared slots against retail, the stack frame and callee-saved registers against retail
+- Side effects: The body walks guest memory the fixture seeded; the compared region covers every byte it writes.
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The pointer rewrite only makes the existing decompiled addressing legal for the bridge; the addressing itself is unchanged from the recovered body.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
+
 ### `StatusMessageScreen_RemoveLine` @ `0x00485D20`
 
 - Source: `src/menu/StatusMessageScreen_RemoveLine.c`
@@ -8614,7 +8710,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2106 retail-evidenced functions; only the entries
+1. Manually inspect the 2114 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

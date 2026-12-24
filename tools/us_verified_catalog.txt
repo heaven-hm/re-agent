@@ -112,6 +112,9 @@
 0x004F0460 ParamExpression_Parse src/script/ParamExpression_Parse.c
 0x004EF7F0 ParamQTaskNote_Copy src/script/ParamQTaskNote_Copy.c
 0x004E3F80 SplineObjSegment_Delete src/anim/SplineObjSegment_Delete.c
+0x00530740 Lzss_Decompress src/lzss/Lzss_Decompress.c
+0x00401A70 TaskType_Find src/qtask/TaskType_Find.c
+0x004F1340 VarString_Free src/varstring/VarString_Free.c
 0x004DDF60 SectorObject_Create src/object/SectorObject_Create.c
 0x00485D20 StatusMessageScreen_RemoveLine src/menu/StatusMessageScreen_RemoveLine.c
 0x00401270 TaskEvent_WarnLeaks src/qtask/TaskEvent_WarnLeaks.c

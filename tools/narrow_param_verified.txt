@@ -21,6 +21,7 @@
 0x00401CF0 TaskType_IsA src/qtask/TaskType_IsA.c  # mov eax, [esp+4]; mov cx, word [esp+8]; cmp ax, cx; je 0x401D1B
 0x00489640 AIDetection_AddMaskType src/ai/AIDetection_AddMaskType.c  # mov ax, word [esp+4]; mov word [ecx*2+0x5C8AC4], ax; mov eax, 1; shl eax, cl
 0x004F1B50 ParamEvent_Free src/script/ParamEvent_Free.c  # movsx eax, byte [esp+4]; mov byte [eax+0xA758C8], 0; ret
+0x00401810 TaskEvent_Alloc2 src/qtask/TaskEvent_Alloc2.c  # mov dx, word [esp+4]; lea ecx, [eax+eax*2]; shl ecx, 1; mov [ecx+0x54F930], dx
 0x00452B80 NodeGrid_Stamp src/nodegrid/NodeGrid_Stamp.c  # mov bl, byte [esp+0x14]; test bl, bl; je 0x452BC9 (dword [eax] -= ecx) else += ecx
 0x005305F0 Lzss_FindNextNode src/lzss/Lzss_FindNextNode.c  # movsx eax, word [esp+8]; mov edx, [esp+4]; mov cx, word [edx+eax*2+2]
 0x004512A0 AITarget_Remove src/ai/AITarget_Remove.c  # mov cl, byte [esp+0x14]; test cl, cl; je ... (increment skipped when zero)
@@ -32,3 +33,4 @@
 0x004B0D60 Mem_PushMode src/mem/Mem_PushMode.c  # mov dl, byte [esp+4]; mov cl, byte [0x9422fd]; mov [0x9422fd], dl; ret -- the mode argument is read as one byte
 0x004B76F0 Grid_Set src/render/Grid_Set.c  # mov dl, byte [esp+0x10] -- the fourth argument is read as one byte
 0x004F0E50 ScriptInit src/script/ScriptInit.c  # mov cl, byte [esp+8] -- the taskNewEnabled argument is read as one byte
+0x00496420 Adpcm_Init src/misc/Adpcm_Init.c  # mov cx, word [esp+8]; mov [eax], cx -- the channels argument is read as one 16-bit word
