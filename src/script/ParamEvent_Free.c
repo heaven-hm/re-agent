@@ -17,6 +17,7 @@
 
 void ParamEvent_Free(char character)
 {
+  rt_native_method_enter(0x004F1B50u, "ParamEvent_Free", 1u, (uint64_t)(uint32_t)(character));
   int32_t index = (int32_t)(character);
   (&globalData_00a758c8)[index] = 0;
   return;

@@ -1,0 +1,153 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AppMain_SetRunning_stores_the_byte-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065640,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5ffb32cc995a5392b5d74a9f1b369381adfec4c68d0ff0215629890633791301",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": [
+     {
+      "addr": 6065640,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppMain_SetRunning:0",
+    "test_node": "tests/native/test_AppMain_SetRunning.py::test_AppMain_SetRunning_stores_the_byte"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AppMain_SetRunning_stores_the_byte-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065640,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "300a7a3e31a61e1893abb6b97d0bb710ce4d43510272dc3f449703f448f40f67",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6065640,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppMain_SetRunning:1",
+    "test_node": "tests/native/test_AppMain_SetRunning.py::test_AppMain_SetRunning_stores_the_byte"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AppMain_SetRunning_stores_the_byte-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065640,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4897b3ec71f6a19d74bf07cd5b2879eb67ce6a36887304e8d1017db3df4fedf2",
+   "inputs": {
+    "args": [
+     255
+    ],
+    "mem": [
+     {
+      "addr": 6065640,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppMain_SetRunning:2",
+    "test_node": "tests/native/test_AppMain_SetRunning.py::test_AppMain_SetRunning_stores_the_byte"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5ed13b83902b5f1fd0cd4c031b822a2412e695eb35a28ed1ecd804ce59062f62",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:53:21Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "63fa32560bda1177a539cdd582047b4b5cee414a99ce1107f7460a87023393dd",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@784626c02"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4781184,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void AppMain_SetRunning(char character)",
+  "source": "src/core/AppMain_SetRunning.c",
+  "symbol": "AppMain_SetRunning"
+ }
+}

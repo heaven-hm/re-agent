@@ -17,7 +17,8 @@
 
 int Lzss_FindNextNode(LzssNode * lzssNode, short int16Value)
 {
-  int32_t tree = (int32_t)igi_guest_addr((const void *)(lzssNode));
+  rt_native_method_enter(0x005305F0u, "Lzss_FindNextNode", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lzssNode)), (uint64_t)(uint32_t)(int16Value));
+  int32_t tree = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lzssNode)))));
   int32_t node = (int32_t)(int16Value);
   int16_t shortValue1;
   int16_t shortValue2;

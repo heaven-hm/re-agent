@@ -17,6 +17,7 @@
 
 void Game_SetPaused(char character)
 {
+  rt_native_method_enter(0x00416D60u, "Game_SetPaused", 1u, (uint64_t)(uint32_t)(character));
   uint32_t enabled = (uint32_t)(character);
   *((uint8_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe0)))) = enabled;
   return;

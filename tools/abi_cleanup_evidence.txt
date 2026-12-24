@@ -1,21 +1,4 @@
-# ABI callee-cleanup evidence -- the retail return form of every native a diff activates.
-#
-# An activation is where a wrong declaration stops being academic: the body becomes reachable, and if
-# retail pops four argument dwords while our signature says three parameters, the guest stack is wrong
-# on the first call. The bridge validates `ret imm16 == 4 x params` only for a declaration that already
-# carries the marker, and `stdcall_validation` iterates functions the bridge *rejected* at
-# `stdcall-ret-imm` -- so a function refused earlier (at `abi` or `safety`) never reached either check.
-# This file is that hole's guard: the lane that activates a native records its retail return form in the
-# same PR, and `check_callee_cleanup` refuses the activation when the declaration does not describe it.
-#
-# A native this diff activates with no row here is reported UNSUPPORTED, never passed: not knowing the
-# retail return form is not evidence that the declaration is right.
-#
-# Row shape: `Symbol<TAB>address<TAB>cleanup<TAB>evidence`
-#   cleanup   `cdecl` (ret with no immediate) or `stdcall:0xNN` (the `ret imm16` immediate, in hex)
-#   evidence  the retail bytes and where they are, so a reader can re-check the row
-#
-# US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
+
 
 AppMain_WinMain	0x0048F530	stdcall:0x10	c2 10 00 at 0x0048F8DE -- `ret 0x10`, the callee pops four argument dwords; the declaration now says four parameters with the __stdcall marker (this branch), so it describes this cleanup
 AIDetector_RemoveSlot	0x004894E0	cdecl	c3 at 0x004894FC -- `ret` with no immediate, cdecl (void AIDetector_RemoveSlot(AIDetectSlot * aiDetectSlot))
@@ -100,6 +83,25 @@ Building_Close	0x00448B50	cdecl	c3 at 0x00448B6B -- bare `ret`, the void(void) b
 Cabinet_Close	0x00444B00	cdecl	c3 at 0x00444B28 -- bare `ret`, the void(void) body pops nothing; Cabinet_Close
 CameraFilter_Close	0x004A4F60	cdecl	c3 at 0x004A4FE7 -- bare `ret`, the void(void) body pops nothing; CameraFilter_Close
 CarAI_Close	0x00426610	cdecl	c3 at 0x0042662B -- bare `ret`, the void(void) body pops nothing; CarAI_Close
+AIDetection_AddMaskType	0x00489640	cdecl	c3 at 0x00489668 -- `ret` with no immediate, caller pops the arguments
+AITarget_Remove	0x004512A0	cdecl	c3 at 0x004512CD -- `ret` with no immediate, caller pops the arguments
+AppMain_SetRunning	0x0048F480	cdecl	c3 at 0x0048F489 -- `ret` with no immediate, caller pops the arguments
+Game_SetPaused	0x00416D60	cdecl	c3 at 0x00416D70 -- `ret` with no immediate, caller pops the arguments
+Tga_WriteHeader	0x004EE8E0	cdecl	c3 at 0x004EE934 -- `ret` with no immediate, caller pops the arguments
+Graph_SetNodeSize	0x004F9460	cdecl	c3 at 0x004F94A7 -- `ret` with no immediate, caller pops the arguments
+Keyboard_SetBlocked	0x00490350	cdecl	c3 at 0x00490359 -- `ret` with no immediate, caller pops the arguments
+Lzss_ContractNode	0x00530520	cdecl	c3 at 0x00530564 -- `ret` with no immediate, caller pops the arguments
+Lzss_FindNextNode	0x005305F0	cdecl	c3 at 0x00530626 -- `ret` with no immediate, caller pops the arguments
+NodeGrid_Stamp	0x00452B80	cdecl	c3 at 0x00452BDA -- `ret` with no immediate, caller pops the arguments
+ParamEvent_Free	0x004F1B50	cdecl	c3 at 0x004F1B5C -- `ret` with no immediate, caller pops the arguments
+TaskEvent_Alloc2	0x00401810	cdecl	c3 at 0x00401859 -- `ret` with no immediate, caller pops the arguments
+TaskEvent_Set	0x00401860	cdecl	c3 at 0x00401888 -- `ret` with no immediate, caller pops the arguments
+TaskEvent_Set2	0x00401890	cdecl	c3 at 0x004018B3 -- `ret` with no immediate, caller pops the arguments
+Task_FindLastChild	0x00401C10	cdecl	c3 at 0x00401C34 -- `ret` with no immediate, caller pops the arguments
+Task_FindNext	0x00401C40	cdecl	c3 at 0x00401C71 -- `ret` with no immediate, caller pops the arguments
+Task_FindPrev	0x00401C80	cdecl	c3 at 0x00401CB7 -- `ret` with no immediate, caller pops the arguments
+TaskType_IsA	0x00401CF0	cdecl	c3 at 0x00401D1D -- `ret` with no immediate, caller pops the arguments
+TextWin_SetVisible	0x004E7830	cdecl	c3 at 0x004E783C -- `ret` with no immediate, caller pops the arguments
 SplineObj_Close	0x005031B0	cdecl	c3 at 0x005031E3 -- bare `ret`, the void(void) body pops nothing; SplineObj_Close
 SplinePathNode_Close	0x00519BA0	cdecl	c3 at 0x00519BC4 -- bare `ret`, the void(void) body pops nothing; SplinePathNode_Close
 LevelFlow_Close	0x00489430	cdecl	c3 at 0x0048944B -- bare `ret`, the void(void) body pops nothing; LevelFlow_Close
