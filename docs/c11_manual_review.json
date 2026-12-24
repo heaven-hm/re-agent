@@ -16215,12 +16215,74 @@
    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
    "reviewed_at": "2026-12-24"
   },
-  "MenuText_Shutdown": {
-   "test_node": "tests/native/test_MenuText_Shutdown.py::test_MenuText_Shutdown",
+  "TransContext_SetUnk5C": {
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_TransContext_SetUnk5C.py::test_TransContext_SetUnk5C",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004213E0. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.",
-   "fixture_provenance": "tests/native/test_MenuText_Shutdown.py seeds a harness-registered one-bucket symbol table holding TEXT_BLACK, TEXT_WHITE, TEXT_GREEN and TEXT_ORANGE, a Mem block behind the task list global, the task-type entry and sweeps boundary type ids.",
+   "oracle_provenance": "US retail 0x00497E60: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x5c]` / `ret`. The float argument is loaded onto the x87 stack and stored back as a 32-bit float, so the bit pattern is copied unchanged.",
+   "fixture_provenance": "Five cases pass the context pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x58 and +0x60 and 0xFFFFFFFF at +0x5c are seeded so a wrong offset or a numeric (non-bit) conversion shows.",
+   "observables": [
+    "dword at ctx+0x5c equals the argument bit pattern",
+    "sentinel dwords at +0x58 and +0x60 untouched",
+    "eax/esp/x87 top and control word versus retail"
+   ],
+   "side_effects": "stores the 32-bit float pattern at ctx+0x5c",
+   "test_result": "5 dedicated cases passed against the retail oracle; golden vector recorded.",
+   "limitations": [
+    "A synthetic 0x80-byte context; no caller-side effect is exercised."
+   ],
+   "notes": "The decompiled body cast the float to uint32_t numerically; retail is an x87 copy (fld m32 / fstp m32), so the parameter is now uint32_t value_bits and stored unchanged.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice"
+  },
+  "LineFilter_SetLevel": {
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x004A4FF0: `fld dword ptr [esp+8]` / `mov eax, dword ptr [esp+4]` / `fstp dword ptr [eax+0x30]` / `ret`.",
+   "fixture_provenance": "Five cases pass the task pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x2c and +0x34 and 0xFFFFFFFF at +0x30 are seeded.",
+   "observables": [
+    "dword at task+0x30 equals the argument bit pattern",
+    "sentinel dwords at +0x2c and +0x34 untouched",
+    "eax/esp/x87 top and control word versus retail"
+   ],
+   "side_effects": "stores the 32-bit float pattern at task+0x30",
+   "test_result": "5 dedicated cases passed against the retail oracle; golden vector recorded.",
+   "limitations": [
+    "A synthetic 0x40-byte task block; no caller-side effect is exercised."
+   ],
+   "notes": "Same x87 copy shape as TransContext_SetUnk5C; the parameter is uint32_t level_bits stored unchanged.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice"
+  },
+  "BoneObj_SetFrameRate": {
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_BoneObj_SetFrameRate.py::test_BoneObj_SetFrameRate",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x004D2D30: `fld dword ptr [0x534b14]` (4800.0) / `fdiv dword ptr [esp+4]` / `fstp dword ptr [0xa54658]` / `ret`.",
+   "fixture_provenance": "Six cases pass frame-rate bit patterns 0x41700000 (15), 0x45960000 (4800), 0x41200000 (10), 0xBF800000 (-1), 0x00000000 (0) and 0x7FC00000 (NaN) into the global 0x00A54658, which is seeded with 0x11223344 first.",
+   "observables": [
+    "global dword at 0x00A54658 equals retail after the divide",
+    "x87 top and control word versus retail"
+   ],
+   "side_effects": "writes 4800.0 / rate into 0x00A54658",
+   "test_result": "6 dedicated cases passed against the retail oracle; golden vector recorded.",
+   "limitations": [
+    "The 4800.0 constant at 0x534b14 is read from the image; the divide is done in IEEE double then rounded to float."
+   ],
+   "notes": "The decompiled body used a double division with a float parameter; retail is fld/fdiv/fstp on 32-bit floats, so the parameter is uint32_t rate_bits and the body divides through igi_bits_float/igi_float_bits.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice"
+  },
+  "SoundSys_Shutdown": {
+   "test_node": "tests/native/test_SoundSys_Shutdown.py::test_SoundSys_Shutdown",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E63E0. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.",
+   "fixture_provenance": "tests/native/test_SoundSys_Shutdown.py seeds a harness-registered one-bucket symbol table holding DefineGroup, DefineSound, DefineGraph and DefineTriggerOnce, Mem blocks behind both task lists and the sound buffer, three task-type entries and eleven task-event slots, and sweeps boundary type ids.",
    "observables": [
     "the watched global windows, the task-type entry and the seeded symbol-table state byte for byte versus retail",
     "the return (eax) versus retail",
@@ -16239,12 +16301,12 @@
    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
    "reviewed_at": "2026-12-24"
   },
-  "SoundSys_Shutdown": {
-   "test_node": "tests/native/test_SoundSys_Shutdown.py::test_SoundSys_Shutdown",
+  "MenuText_Shutdown": {
+   "test_node": "tests/native/test_MenuText_Shutdown.py::test_MenuText_Shutdown",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E63E0. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.",
-   "fixture_provenance": "tests/native/test_SoundSys_Shutdown.py seeds a harness-registered one-bucket symbol table holding DefineGroup, DefineSound, DefineGraph and DefineTriggerOnce, Mem blocks behind both task lists and the sound buffer, three task-type entries and eleven task-event slots, and sweeps boundary type ids.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004213E0. The decompiled argument carried the Ghidra extraOutVar pseudo local (the high half of the register the decompiler could not name) under an enclosing (uint16_t) cast; retail loads the word directly (mov cx, word ptr ...), so the cast discards the high half and the argument is the 16-bit task-type global.",
+   "fixture_provenance": "tests/native/test_MenuText_Shutdown.py seeds a harness-registered one-bucket symbol table holding TEXT_BLACK, TEXT_WHITE, TEXT_GREEN and TEXT_ORANGE, a Mem block behind the task list global, the task-type entry and sweeps boundary type ids.",
    "observables": [
     "the watched global windows, the task-type entry and the seeded symbol-table state byte for byte versus retail",
     "the return (eax) versus retail",

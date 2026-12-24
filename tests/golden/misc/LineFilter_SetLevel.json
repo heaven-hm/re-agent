@@ -1,0 +1,324 @@
+{
+ "cases": [
+  {
+   "case_id": "test_LineFilter_SetLevel-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534380,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11534388,
+      "bytes": "88776655"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e701641b682c70c8ecdf0dbda346c8226c61425806b5b62baaa6a2926816ea80",
+   "inputs": {
+    "args": [
+     11534336,
+     1065353216
+    ],
+    "mem": [
+     {
+      "addr": 11534380,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 11534388,
+      "bytes": "88776655"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LineFilter_SetLevel:0",
+    "test_node": "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LineFilter_SetLevel-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534380,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "000000bf"
+     },
+     {
+      "addr": 11534388,
+      "bytes": "88776655"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5e0b798a5efc0a643b04899e1fa533ac60ccd349978b5ef6f8b74423a60942a4",
+   "inputs": {
+    "args": [
+     11534336,
+     3204448256
+    ],
+    "mem": [
+     {
+      "addr": 11534380,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 11534388,
+      "bytes": "88776655"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LineFilter_SetLevel:1",
+    "test_node": "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LineFilter_SetLevel-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534380,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "0000c07f"
+     },
+     {
+      "addr": 11534388,
+      "bytes": "88776655"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7d5186d33c9f4dd1acde97d249021292500c1b2e5e2002febb22e872a67b0eae",
+   "inputs": {
+    "args": [
+     11534336,
+     2143289344
+    ],
+    "mem": [
+     {
+      "addr": 11534380,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 11534388,
+      "bytes": "88776655"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LineFilter_SetLevel:2",
+    "test_node": "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LineFilter_SetLevel-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534380,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534388,
+      "bytes": "88776655"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5ad2d5fef6d3ba4344e9111b8424f7bd8742e23274aa5d4aa9432d782b79aab3",
+   "inputs": {
+    "args": [
+     11534336,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534380,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 11534388,
+      "bytes": "88776655"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LineFilter_SetLevel:3",
+    "test_node": "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LineFilter_SetLevel-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534380,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "0100807f"
+     },
+     {
+      "addr": 11534388,
+      "bytes": "88776655"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "09dc80bebfe4b6bea22d1ede73133f96816eefcb80271ec7aaeb038bac70b424",
+   "inputs": {
+    "args": [
+     11534336,
+     2139095041
+    ],
+    "mem": [
+     {
+      "addr": 11534380,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 11534388,
+      "bytes": "88776655"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LineFilter_SetLevel:4",
+    "test_node": "tests/native/test_LineFilter_SetLevel.py::test_LineFilter_SetLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ad3a0018395c2d5d33a4e7fbf4669bbe8e8cfc30baa424298878059ef63d8405",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T19:10:35Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "f74d06cb3038e6c65542d473308808bbda0a2912523cfa188925972458d16c40",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@2c75cc8d0"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4870128,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void LineFilter_SetLevel(LineFilter * lineFilter, uint32_t level_bits)",
+  "source": "src/misc/LineFilter_SetLevel.c",
+  "symbol": "LineFilter_SetLevel"
+ }
+}
