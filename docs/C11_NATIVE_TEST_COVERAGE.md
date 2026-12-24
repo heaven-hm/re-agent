@@ -99,18 +99,18 @@ every active native in scope on the owner's four measures: retail CFG block
 coverage, return-value coverage, the argument boundary matrix and fault-path
 parity. It is independent of the verification classes above and may only rise.
 
-- scope: 2304 active natives
-- aggregate mean minimum: 0.294819 (floor 0.294819)
-- natives at 1.0: 597
-- measurement commit: `1dd140dddc9be0113d6090082b52183ee7d19859`
+- scope: 2440 active natives
+- aggregate mean minimum: 0.285115 (floor 0.285115)
+- natives at 1.0: 607
+- measurement commit: `e2d1b9f45c59c54f9eae388cdf9f93e1727849f0`
 - fuzz sweep: 32 cases, seed `coverage-score/1`
 
 | measure | mean across scope |
 |---|---:|
-| argument_matrix | 0.532208 |
-| cfg_blocks | 0.825984 |
-| fault_parity | 0.372105 |
-| return_values | 0.774389 |
+| argument_matrix | 0.530357 |
+| cfg_blocks | 0.830484 |
+| fault_parity | 0.362977 |
+| return_values | 0.770881 |
 
 ## Per-module coverage
 
