@@ -15,46 +15,45 @@
  */
 #include "ai.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 ScriptValue * AIAction_KickGrenade(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)
 {
+  rt_native_method_enter(0x0044D960u, "AIAction_KickGrenade", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)));
+  /* Retail reads the current event, copies its six-word position at +0x10 into a
+   * fresh parameter node when the event's task pointer at +0x28 is set, adds the
+   * referenced task and pushes the kick-grenade action; the six-word ScriptValue
+   * is then built on the retail 0x18-byte frame and copied to the out pointer. */
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
-  uint32_t data = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t args = (uint32_t)igi_guest_addr((const void *)(dataPtr2));
-  int32_t current;
-  uint32_t argInt;
-  int32_t allocParam;
-  uint32_t uintValue4;
-  int32_t intValue5;
-  uint32_t * uintPtr6;
-  uint8_t ** uintPtrPtr7;
-  uint32_t * uintPtr8;
-  uint8_t * stackPtrArray_18 [6];
+  uint32_t args = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2)))));
+  uint32_t current_event = AIEvent_GetCurrent();
+  uint32_t target_slot = *((uint32_t *)igi_ptr((uintptr_t)(current_event + 0x28)));
+  uint32_t alloc_param;
+  uint32_t task_reference;
+  uint32_t arg_int;
+  int32_t word_index;
+  uint32_t frame = src_guest_stack_alloc(24u);
+  uint32_t * value_words = (uint32_t *)igi_ptr((uintptr_t)(frame + 0u));
 
-  current = AIEvent_GetCurrent();
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(args), (int)(0));
-  if (**(int32_t **)(current + 0x28) != 0) {
-    allocParam = HumanAI_AllocParam((HumanAI *)(uintptr_t)(globalData_005bda58));
-    uintPtr6 = (uint32_t *)(current + 0x10);
-    uintPtr8 = (uint32_t *)(allocParam + 8);
-    for (intValue5 = 6; intValue5 != 0; intValue5 = intValue5 + -1) {
-      *uintPtr8 = *uintPtr6;
-      uintPtr6 = uintPtr6 + 1;
-      uintPtr8 = uintPtr8 + 1;
+  arg_int = Script_GetArgInt(((ScriptArgs *)igi_ptr((uintptr_t)((args)))), (int)(0));
+  if (*((uint32_t *)igi_ptr((uintptr_t)(target_slot))) != 0) {
+    alloc_param = HumanAI_AllocParam(((HumanAI *)igi_ptr((uintptr_t)((globalData_005bda58)))));
+    for (word_index = 0; word_index != 6; word_index = word_index + 1) {
+      *((uint32_t *)igi_ptr((uintptr_t)((alloc_param + 8 + 4 * word_index)))) =
+        *((uint32_t *)igi_ptr((uintptr_t)((current_event + 0x10 + 4 * word_index))));
     }
-    uintValue4 = TaskRef_Add((Task *)(uintptr_t)(**(uint32_t **)(current + 0x28)));
-    *(uint32_t *)(allocParam + 0x28) = uintValue4;
-    HumanAI_PushAction(AIKickGrenade_Start,allocParam,argInt);
+    task_reference = TaskRef_Add(((Task *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(target_slot)))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((alloc_param + 0x28)))) = task_reference;
+    HumanAI_PushAction(igi_guest_function("AIKickGrenade_Start"), alloc_param, arg_int);
   }
-  stackPtrArray_18[0] = (uint8_t *)0x1;
-  stackPtrArray_18[2] = (uint8_t *)0x0;
-  stackPtrArray_18[3] = (uint8_t *)0x3ff00000;
-  stackPtrArray_18[4] = &globalData_00567c74;
-  uintPtrPtr7 = stackPtrArray_18;
-  for (current = 6; current != 0; current = current + -1) {
-    *out = *uintPtrPtr7;
-    uintPtrPtr7 = uintPtrPtr7 + 1;
-    out = out + 1;
+  value_words[0] = 0x1u;
+  value_words[2] = 0u;
+  value_words[3] = 0x3ff00000u;
+  value_words[4] = 0x00567C74u;
+  for (word_index = 0; word_index != 6; word_index = word_index + 1) {
+    out[word_index] = value_words[word_index];
   }
-  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
-
+  src_guest_stack_free(24u);
+  return scriptValue;
 }
