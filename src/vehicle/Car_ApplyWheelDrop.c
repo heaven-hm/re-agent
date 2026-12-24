@@ -17,28 +17,24 @@
 
 void Car_ApplyWheelDrop(Car * car)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(car));
-  int32_t intValue1;
-  int32_t intValue2;
-  int32_t intValue3;
-  int32_t * ptrVal4;
-
-  if (*(int32_t *)(object + 0x1b4) != 0) {
-    intValue1 = *(int32_t *)(*(int32_t *)(object + 0x1b4) + 0x2d4);
-    intValue3 = 0;
-    if (0 < *(int32_t *)(intValue1 + 0x118)) {
-      ptrVal4 = (int32_t *)(intValue1 + 0x124);
+  rt_native_method_enter(0x0042EC30u, "Car_ApplyWheelDrop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(car)));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((car)))));
+  int32_t wheel_list;
+  int32_t wheel_index;
+  int32_t wheel_count;
+  if (*((int32_t *)igi_ptr((uintptr_t)((object + 0x1b4)))) != 0) {
+    wheel_list = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((object + 0x1b4)))) + 0x2d4))));
+    wheel_count = 0;
+    if (0 < *((int32_t *)igi_ptr((uintptr_t)((wheel_list + 0x118))))) {
       do {
-        intValue2 = *ptrVal4;
-        if (-1 < intValue2) {
-          *(float *)(object + intValue2 * 0x38 + 0x1d0) =
-               *(float *)(object + 0x1d0 + intValue2 * 0x38) - *(float *)(intValue1 + 0x25c);
+        wheel_index = *((int32_t *)igi_ptr((uintptr_t)((wheel_list + 0x124 + wheel_count * 0x14))));
+        if (-1 < wheel_index) {
+          uint32_t drop = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + wheel_index * 0x38 + 0x1d0))))) - igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((wheel_list + 0x25c))))));
+          *((uint32_t *)igi_ptr((uintptr_t)((object + wheel_index * 0x38 + 0x1d0)))) = drop;
         }
-        intValue3 = intValue3 + 1;
-        ptrVal4 = ptrVal4 + 5;
-      } while (intValue3 < *(int32_t *)(intValue1 + 0x118));
+        wheel_count = wheel_count + 1;
+      } while (wheel_count < *((int32_t *)igi_ptr((uintptr_t)((wheel_list + 0x118)))));
     }
   }
   return;
-
 }

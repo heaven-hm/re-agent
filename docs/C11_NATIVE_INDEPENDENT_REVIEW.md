@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 661 |
-| - oracle bucket | 661 |
+| VERIFIED (total) | 664 |
+| - oracle bucket | 664 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 661 |
+| VERIFIED | 664 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8008,6 +8008,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `AIStationaryGun_Clamp` @ `0x0046F9D0`
+
+- Source: `src/ai/AIStationaryGun_Clamp.c`
+- Test: `tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_pitch_to_upper_limit`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.
+- Fixture provenance: Pitch 10.0 above the 5.0 upper limit with yaw 0 inside the hinge range; retail clamps pitch to 5.0 and leaves yaw.
+- Observables compared: group+0x1bc, group+0x1c0
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `PhysicsObjType_GetSize` @ `0x004EE1B0`
+
+- Source: `src/physics/PhysicsObjType_GetSize.c`
+- Test: `tests/native/test_PhysicsObjType_GetSize.py::test_PhysicsObjType_GetSize_returns_size_pointer_when_initialised`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EE1B0, executed in the Unicorn oracle.
+- Fixture provenance: All three size floats are non-zero so the calc path is skipped; retail returns the address of the size vector.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Car_ApplyWheelDrop` @ `0x0042EC30`
+
+- Source: `src/vehicle/Car_ApplyWheelDrop.c`
+- Test: `tests/native/test_Car_ApplyWheelDrop.py::test_Car_ApplyWheelDrop_subtracts_car_drop_from_indexed_wheel`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0042EC30, executed in the Unicorn oracle.
+- Fixture provenance: Two wheel indices including a non-zero stride; retail subtracts the 0.5 drop from both indexed wheel heights.
+- Observables compared: car+0x1d0, car+0x208
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8110,7 +8146,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2064 retail-evidenced functions; only the entries
+1. Manually inspect the 2067 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

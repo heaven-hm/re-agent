@@ -594,3 +594,6 @@ HumanPlayer_FadeFlash	0x00411350	cdecl	c3 at 0x004113B1 -- `ret` with no immedia
 CarAI_GetPedals	0x00426260	cdecl	c3 at 0x004262DF -- `ret` with no immediate, cdecl
 BoneObj_FadeSelectCB	0x004D63B0	cdecl	c3 at 0x004D63D4 -- `ret` with no immediate, cdecl
 HumanView_WeaponAtTarget	0x004647D0	cdecl	c3 at 0x004647FC -- `ret` with no immediate, cdecl
+AIStationaryGun_Clamp	0x0046F9D0	cdecl	c3 at 0x0046FA4D -- `ret` with no immediate, cdecl
+PhysicsObjType_GetSize	0x004EE1B0	cdecl	c3 at 0x004EE1F4 -- `ret` with no immediate, cdecl
+Car_ApplyWheelDrop	0x0042EC30	cdecl	c3 at 0x0042EC90 -- `ret` with no immediate, cdecl

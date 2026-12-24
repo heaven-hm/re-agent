@@ -65,3 +65,7 @@
 0x00518AB0 Water_PostDraw src/fx/Water_PostDraw.c  # x87: fld m32, fstp m64 (exact widening store)
 0x00518B00 Water_PushLevel src/fx/Water_PushLevel.c  # x87: fld m32, fstp m64 (exact widening store)
 0x00518B40 Water_PopLevel src/fx/Water_PopLevel.c  # x87: fld m32, fstp m64 (exact widening store)
+# --- x87 batch 5 (2026-12-24) ---
+0x0046F9D0 AIStationaryGun_Clamp src/ai/AIStationaryGun_Clamp.c  # x87: fld m32, fcompp, fnstsw, fchs, fcomp st, fcomp m64
+0x004EE1B0 PhysicsObjType_GetSize src/physics/PhysicsObjType_GetSize.c  # x87: fld m32, fcomp m32, fnstsw
+0x0042EC30 Car_ApplyWheelDrop src/vehicle/Car_ApplyWheelDrop.c  # x87: fld m32, fsub m32, fstp m32
