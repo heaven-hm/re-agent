@@ -1,0 +1,405 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Missile_CollFilter-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5487500,
+      "bytes": "34129999"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000214378560000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "21437856"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "01"
+     },
+     {
+      "addr": 33554532,
+      "bytes": "000011000400110008001100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4a5f3c95d3731b10bdcf1cd13bd92d4b3c6a3712227e528b8b663c442b096595",
+   "inputs": {
+    "args": [
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 5487500,
+      "bytes": "34129999"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "21437856"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "aa"
+     },
+     {
+      "addr": 33554532,
+      "bytes": "000011000400110008001100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Missile_CollFilter:0",
+    "test_node": "tests/native/test_Missile_CollFilter.py::test_Missile_CollFilter"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Missile_CollFilter-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5487500,
+      "bytes": "34129999"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000214378560000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "21437856"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "00"
+     },
+     {
+      "addr": 33554532,
+      "bytes": "100000020400110008001100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "14c5e2de858b02560147f2f9491235ed00a9c2629adf8c58de183842b49db156",
+   "inputs": {
+    "args": [
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 5487500,
+      "bytes": "34129999"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "21437856"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "aa"
+     },
+     {
+      "addr": 33554532,
+      "bytes": "100000020400110008001100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Missile_CollFilter:1",
+    "test_node": "tests/native/test_Missile_CollFilter.py::test_Missile_CollFilter"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Missile_CollFilter-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5487500,
+      "bytes": "34129999"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000214378560000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "21437856"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "00"
+     },
+     {
+      "addr": 33554532,
+      "bytes": "000011001000000208001100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5f7cb54d563d56be02ef1437efa787234db9543d70fa824ba8422ee305cb3526",
+   "inputs": {
+    "args": [
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 5487500,
+      "bytes": "34129999"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "21437856"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "aa"
+     },
+     {
+      "addr": 33554532,
+      "bytes": "000011001000000208001100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Missile_CollFilter:2",
+    "test_node": "tests/native/test_Missile_CollFilter.py::test_Missile_CollFilter"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Missile_CollFilter-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5487500,
+      "bytes": "34129999"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000214378560000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "21437856"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "00"
+     },
+     {
+      "addr": 33554532,
+      "bytes": "000011000400110010000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "eb2d28295d2c1132e1d7c160f53fda97435f6acf3fd4eecdf46649c94c0022a8",
+   "inputs": {
+    "args": [
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 5487500,
+      "bytes": "34129999"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "21437856"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "aa"
+     },
+     {
+      "addr": 33554532,
+      "bytes": "000011000400110010000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Missile_CollFilter:3",
+    "test_node": "tests/native/test_Missile_CollFilter.py::test_Missile_CollFilter"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Missile_CollFilter-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5487500,
+      "bytes": "34129999"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000341278560000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "34127856"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "00"
+     },
+     {
+      "addr": 33554532,
+      "bytes": "000011000400110008001100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a694f2027accc930c231197e47b758bda6cbaf64b4ef4dfa654f82375fc7a6b5",
+   "inputs": {
+    "args": [
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 5487500,
+      "bytes": "34129999"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "34127856"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "aa"
+     },
+     {
+      "addr": 33554532,
+      "bytes": "000011000400110008001100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Missile_CollFilter:4",
+    "test_node": "tests/native/test_Missile_CollFilter.py::test_Missile_CollFilter"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "227a3b6d0501434f36a0f3551096850b71a70e9be8b70b97dae9d7c63816ef54",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T10:54:18Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "089e6848b46803b52d9ce6945195acf87a64f905aa74094d046344ae944f0933",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@29aff28e5"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4358080,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "vehicle",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Missile_CollFilter(Task * task, char * msg)",
+  "source": "src/vehicle/Missile_CollFilter.c",
+  "symbol": "Missile_CollFilter"
+ }
+}

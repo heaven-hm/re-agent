@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch9` at `c24228b37` - c24228b37 Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch9
-**Integration base:** `origin/develop` at `d42d4c7cb` (merge-base `60c46a025`)
+**Branch:** branch `swarm2700/indirect-call-batch10` at `6e017cb5e` - 6e017cb5e Record golden vectors and review evidence for batch 10
+**Integration base:** `origin/develop` at `ec48f11fc` (merge-base `345a3eae6`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2352 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 2362 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 281 (281 names, 281 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2346 | tree |
+| `tests/native/test_*.py` files | 2351 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2320 of 2504 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2325 of 2509 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **246 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2350 of 2352 active hooks have no passing retail comparison** in the last recorded session: 2 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2358 of 2362 active hooks have no passing retail comparison** in the last recorded session: 4 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,22 +62,13 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-12 test files exist on the integration base and are absent from this branch: **6** per-function native tests and **6** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+3 test files exist on the integration base and are absent from this branch: **1** per-function native tests and **2** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/ai/AIStationaryGun_Clamp.json` | test module | 9849acfd0 x87 batch 7: verify StationaryGun_Clamp |
-| `tests/golden/offscreen/Offscreen_ClipWindow.json` | test module | aa0b79c31 x87 batch 7: verify Offscreen_ClipWindow |
-| `tests/golden/physics/PhysicsObjType_GetSize.json` | test module | 9849acfd0 x87 batch 7: verify StationaryGun_Clamp |
-| `tests/golden/qtask/TaskType_Find.json` | test module | 05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket |
-| `tests/golden/varstring/VarString_Free.json` | test module | 05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket |
-| `tests/golden/world/StationaryGun_Clamp.json` | test module | 9849acfd0 x87 batch 7: verify StationaryGun_Clamp |
-| `tests/native/test_AIStationaryGun_Clamp.py` | per-function test | 9849acfd0 x87 batch 7: verify StationaryGun_Clamp |
-| `tests/native/test_Offscreen_ClipWindow.py` | per-function test | aa0b79c31 x87 batch 7: verify Offscreen_ClipWindow |
-| `tests/native/test_PhysicsObjType_GetSize.py` | per-function test | 9849acfd0 x87 batch 7: verify StationaryGun_Clamp |
-| `tests/native/test_StationaryGun_Clamp.py` | per-function test | 9849acfd0 x87 batch 7: verify StationaryGun_Clamp |
-| `tests/native/test_TaskType_Find.py` | per-function test | 05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket |
-| `tests/native/test_VarString_Free.py` | per-function test | 05dc5393d Activate TaskType_Find and VarString_Free from the pointer-assign bucket |
+| `tests/golden/ai/AIGraph_Shutdown.json` | test module | 14be3990d Re-record AIGraph_Shutdown after the develop merge |
+| `tests/golden/vehicle/Missile_CollFilter.json` | test module | 89ce46628 Activate AIGraph_Shutdown and pin Missile_CollFilter's 16-bit type compare |
+| `tests/native/test_AIGraph_Shutdown.py` | per-function test | 89ce46628 Activate AIGraph_Shutdown and pin Missile_CollFilter's 16-bit type compare |
 
 ## Test modules in this tree
 
@@ -85,8 +76,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2346 | 2346 | 2218 |
-| **total** | **2504** | **2504** | **2320** |
+| `native` | 2351 | 2351 | 2223 |
+| **total** | **2509** | **2509** | **2325** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -204,6 +195,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AIGraph_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_GetViewCriteria.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_OnAlloc.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_AIIdle_Start.py` | 1 | 1 | yes |
 | `tests/native/test_AIKickGrenade_End.py` | 1 | 1 | yes |
 | `tests/native/test_AILookAtEvent_Start.py` | 1 | 1 | yes |
@@ -1233,6 +1225,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_IntroScreen_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Joystick_Acquire.py` | 3 | 3 | yes |
 | `tests/native/test_Joystick_InitInput.py` | 1 | 1 | yes |
+| `tests/native/test_Joystick_Shutdown.py` | 2 | 2 | yes |
 | `tests/native/test_Keyboard_SetBlocked.py` | 1 | 1 | yes |
 | `tests/native/test_Keyboard_SetPresent.py` | 1 | 1 | yes |
 | `tests/native/test_Keyboard_VKToDIK.py` | 1 | 1 | yes |
@@ -1881,6 +1874,9 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SectorInteriorObject_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SectorObject_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SectorObject_MatchLightmaps.py` | 1 | 1 | yes |
+| `tests/native/test_SectorObject_Slot10.py` | 2 | 2 | yes |
+| `tests/native/test_SectorObject_Slot8.py` | 2 | 2 | yes |
+| `tests/native/test_SectorObject_Slot9.py` | 2 | 2 | yes |
 | `tests/native/test_ShadowTask_Close.py` | 1 | 1 | yes |
 | `tests/native/test_ShadowTask_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Shadow_Close.py` | 1 | 1 | yes |
