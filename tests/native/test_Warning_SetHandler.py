@@ -18,7 +18,9 @@ CALLBACKS = (0x00498930, 0x11111111, 0x7FFFFFFF)
 @pytest.mark.parametrize("callback", CALLBACKS, ids=[f"{c:#010x}" for c in CALLBACKS])
 def test_Warning_SetHandler(h, callback) -> None:
     def setup(hh):
-        hh.write(HANDLER, bytes(4))
+        # The word after the handler is seeded too: retail stores 32 bits,
+        # so an 8-byte host store would overwrite the neighbour.
+        hh.write(HANDLER, b'\x00\x00\x00\x00\xaa\xaa\xaa\xaa')
         return (callback,)
 
-    h.check("Warning_SetHandler", setup=setup, watch={HANDLER: 4}, ret_mask=0xFFFFFFFF)
+    h.check("Warning_SetHandler", setup=setup, watch={HANDLER: 8}, ret_mask=0xFFFFFFFF)

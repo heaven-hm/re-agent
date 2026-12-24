@@ -586,4 +586,7 @@ Qvm_CallHandler	0x004BD3F0	cdecl	c3 (`ret`) at 004BD42C -- cdecl return with no 
 Water_PostDraw	0x00518AB0	cdecl	c3 at 0x00518AE0 and 0x00518AF0 -- `ret` with no immediate, cdecl
 Water_PushLevel	0x00518B00	cdecl	c3 at 0x00518B34 -- `ret` with no immediate, cdecl
 Water_PopLevel	0x00518B40	cdecl	c3 at 0x00518B70 and 0x00518B80 -- `ret` with no immediate, cdecl
-AIGraph_Shutdown	0x00509650	cdecl	c3 at 0x0050969A -- `ret` with no immediate, caller pops the arguments
+SplineObj_GetWaypointCount	0x00502130	cdecl	c3 at 0x00502145 -- plain ret, no immediate: the caller pops the single argument (int SplineObj_GetWaypointCount(int intValue))
+Gun_CollFilter	0x0047A8E0	cdecl	c3 at 0x0047A934 -- plain ret, caller cleans the two arguments (void Gun_CollFilter(Gun * gun, char * msg))
+Mem_PushMode	0x004B0D60	cdecl	c3 at 0x004B0D81 -- bare `ret`, the one-byte mode argument is popped by the caller (uint32_t Mem_PushMode(uint8_t mode))
+App_SetErrorHandlers	0x00498900	cdecl	c3 at 0x0049892B -- plain `ret`, caller pops (void, no arguments)
