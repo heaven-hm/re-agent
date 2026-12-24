@@ -662,6 +662,8 @@ File_CompareTime	0x005098F0	cdecl	c3 at 0x00509900 -- `ret` with no immediate, c
 StatusMessageScreen_RemoveLine	0x00485D20	cdecl	c3 at 0x00485DA5 -- bare `ret`, the two arguments are popped by the caller (void StatusMessageScreen_RemoveLine(StatusMessageScreen * statusMessageScreen, int intValue))
 SectorObject_Create	0x004DDF60	cdecl	c3 at 0x004DDFE4 -- bare `ret`, the argument is popped by the caller (void SectorObject_Create(SectorObject * sectorObject))
 TaskEvent_WarnLeaks	0x00401270	cdecl	c3 at 0x00401294 -- bare `ret`, no arguments (void TaskEvent_WarnLeaks(void))
+Sector_Close	0x004DEE40	cdecl	c3 at 0x004DEE7D -- `ret` with no immediate, cdecl (void Sector_Close(void))
+RigidDynCubeObj_Close	0x004C4820	cdecl	c3 at 0x004C48B6 -- `ret` with no immediate, cdecl (void RigidDynCubeObj_Close(void))
 SymbolTable_Find	0x004C04B0	cdecl	c3 at 0x004C0522 -- bare `ret`, the three arguments are popped by the caller (char SymbolTable_Find(SymbolTable * symbolTable, Symbol ** symbolPtr, const char * text))
 TagItem_Find	0x004FE730	cdecl	c3 at 0x004FE7B2 -- bare `ret`, the two arguments are popped by the caller (TagItem * TagItem_Find(Task * task, const char * text))
 TaskNote_Find	0x004F11A0	cdecl	c3 at 0x004F11E3 -- bare `ret`, the task argument is popped by the caller (TaskNote * TaskNote_Find(Task * task2))

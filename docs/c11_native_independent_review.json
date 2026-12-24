@@ -271677,6 +271677,255 @@
    "status": "VERIFIED"
   },
   {
+   "symbol": "RigidDynCubeObj_Close",
+   "address": "0x004C4820",
+   "module": "anim",
+   "source": "src/anim/RigidDynCubeObj_Close.c",
+   "signature": "void RigidDynCubeObj_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_RigidDynCubeObj_Close.py::test_RigidDynCubeObj_Close"
+   ],
+   "test_files": [
+    "tests/native/test_RigidDynCubeObj_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_RigidDynCubeObj_Close.py::test_RigidDynCubeObj_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_RigidDynCubeObj_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_RigidDynCubeObj_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_RigidDynCubeObj_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_RigidDynCubeObj_Close.py"
+    ],
+    "calls_assert": [
+     "tests/native/test_RigidDynCubeObj_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 3,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004C4820: RigidDynCubeObj_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/RigidDynCubeObj_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 extra-out bucket",
+    "review_commit": "60c46a025",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_RigidDynCubeObj_Close.py::test_RigidDynCubeObj_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x004C4820: push 0x8000000 / call 0x401f80 (Task_ClearGlobalFlags), mov ax,word ptr [0x547f42] / push eax / call 0x401a20 (TaskType_Free), mov word ptr [0x547f42],0x181, loop over dword [0xa4433c] entries stepping 0x28 from 0xb97e24 freeing each non-zero slot with Mem_Free, then five TaskEvent_Free calls on the bytes 0x00547f3c..0x00547f40 and ret.",
+    "fixture_provenance": "Three cases seed the slot count at 0x00A4433C (0, 1, 2) with live Mem_Alloc-shaped blocks in the first slots of the 0x28-byte table at 0x00B97E24, task-type ids 5, 7 and 0 at 0x00547F42 (pooled=0, used=1) and event bytes 3..7 at 0x00547F3C. crt_free is faked on both sides; the post-call type word, slot dwords, allocator list and event bytes are asserted.",
+    "observables": [
+     "type word at 0x00547F42 restored to 0x181",
+     "each freed slot dword zeroed in table order",
+     "crt_free argument order (Mem_Alloc bases)",
+     "allocator list and MEM_COUNT restored",
+     "event bytes left intact",
+     "eax versus retail"
+    ],
+    "side_effects": "clears global task flag 0x08000000, frees the RigidDynCubeObj task type and each live slot block, frees five task events",
+    "test_result": "3 dedicated cases passed against retail; golden vector recorded.",
+    "limitations": [
+     "The slot table is exercised at indices 0 and 1 only, with the 0x28 stride verified by the second case."
+    ],
+    "notes": "The decompiler extraOutVar was the dead high half of `mov ax,word ptr [0x547f42]`; the event ids are byte loads (igi_subpiece8 in the decompile), which the body now reads as bytes through igi_ptr, and the slot walk uses an integer address so the bridge accepts it.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Sector_Close",
+   "address": "0x004DEE40",
+   "module": "world",
+   "source": "src/world/Sector_Close.c",
+   "signature": "void Sector_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Sector_Close.py::test_Sector_Close"
+   ],
+   "test_files": [
+    "tests/native/test_Sector_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Sector_Close.py::test_Sector_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Sector_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_Sector_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Sector_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Sector_Close.py"
+    ],
+    "calls_assert": [
+     "tests/native/test_Sector_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 1,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004DEE40: Sector_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/Sector_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 extra-out bucket",
+    "review_commit": "60c46a025",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Sector_Close.py::test_Sector_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x004DEE40: push 0xa5e318 / call 0x4b0b70 (Pool_Free), push 0xa5e338 / call 0x4b0b70, mov ax,word ptr [0x548696] / push eax / call 0x401a20 (TaskType_Free), mov cx,word ptr [0x548694] / push ecx / call 0x401a20, mov dx,word ptr [0x548698] / push edx / call 0x401a20, add esp,0x14, ret.",
+    "fixture_provenance": "One case seeds two Mem_Alloc-shaped blocks (tests/fixtures/res_sprite.py mem_block + link_mem_blocks) behind the pool heads at 0x00A5E318 and 0x00A5E338, and three task-type entries with ids 1, 2 and 3 stored at 0x00548696, 0x00548694 and 0x00548698 (pooled=0, used=1). crt_free (0x004A6A50, imported HeapFree) is faked on both sides; the post-call state (pool heads, allocator list and count, used flags, crt_free arguments) is asserted.",
+    "observables": [
+     "pool heads at 0x00A5E318 and 0x00A5E338 zeroed",
+     "task-type used flags cleared through TaskType_Free",
+     "crt_free argument order (both Mem_Alloc bases)",
+     "allocator list and MEM_COUNT restored",
+     "eax versus retail"
+    ],
+    "side_effects": "frees both sector pools and the three task types",
+    "test_result": "1 dedicated case passed against retail; golden vector recorded.",
+    "limitations": [
+     "Only one pool/type configuration is exercised; the pooled branch of TaskType_Free is not taken."
+    ],
+    "notes": "The decompiler extraOutVar was the high half of each word loaded by mov r16 before TaskType_Free, so the body passes the 16-bit ids directly; the first free reads the word at 0x00548696 (the decompiled igi_subpiece16 call) and the pool arguments use igi_ptr so the bridge accepts the global address.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "SymbolTable_Find",
    "address": "0x004C04B0",
    "module": "script",
@@ -274436,8 +274685,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 733,
-  "VERIFIED_oracle_bucket": 733,
+  "VERIFIED_total": 735,
+  "VERIFIED_oracle_bucket": 735,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -274445,7 +274694,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2389
+  "total_records": 2391
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -274459,7 +274708,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 733,
+  "VERIFIED": 735,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
