@@ -17,31 +17,27 @@
 
 void AIStationaryGun_Clamp(AIStationaryGun * aiStationaryGun)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(aiStationaryGun));
-  uint32_t uintValue1;
-  float floatValue2;
-  int32_t intValue3;
+  rt_native_method_enter(0x0046F9D0u, "AIStationaryGun_Clamp", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiStationaryGun)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiStationaryGun)))));
+  int32_t limits = *((int32_t *)igi_ptr((uintptr_t)((group + 0x1b8))));
 
-  intValue3 = *(int32_t *)(group + 0x1b8);
-  if (*(float *)(intValue3 + 0x24) <= *(float *)(group + 0x1bc)) {
-    if (*(float *)(group + 0x1bc) <= *(float *)(intValue3 + 0x20)) goto label_0046fa0c;
-    uintValue1 = *(uint32_t *)(intValue3 + 0x20);
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((limits + 0x24))))) <= igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x1bc)))))) {
+    if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x1bc))))) > igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((limits + 0x20)))))) {
+      *((uint32_t *)igi_ptr((uintptr_t)((group + 0x1bc)))) = *((uint32_t *)igi_ptr((uintptr_t)((limits + 0x20))));
+    }
   }
   else {
-    uintValue1 = *(uint32_t *)(intValue3 + 0x24);
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x1bc)))) = *((uint32_t *)igi_ptr((uintptr_t)((limits + 0x24))));
   }
-  *(uint32_t *)(group + 0x1bc) = uintValue1;
-label_0046fa0c:
-  if (*(float *)(intValue3 + 0x28) < 6.2831855) {
-    floatValue2 = -*(float *)(intValue3 + 0x28);
-    if (floatValue2 <= *(float *)(group + 0x1c0)) {
-      if (*(float *)(group + 0x1c0) <= *(float *)(intValue3 + 0x28)) {
+  if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((limits + 0x28))))) < igi_bits_float(0x40c90fdbu)) {
+    uint32_t low_yaw = *((uint32_t *)igi_ptr((uintptr_t)((limits + 0x28)))) ^ 0x80000000u;
+    if (igi_bits_float(low_yaw) <= igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x1c0)))))) {
+      if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x1c0))))) <= igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((limits + 0x28)))))) {
         return;
       }
-      floatValue2 = *(float *)(intValue3 + 0x28);
+      low_yaw = *((uint32_t *)igi_ptr((uintptr_t)((limits + 0x28))));
     }
-    *(float *)(group + 0x1c0) = floatValue2;
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x1c0)))) = low_yaw;
   }
   return;
-
 }
