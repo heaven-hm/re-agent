@@ -13417,6 +13417,24 @@
    "test_node": "tests/native/test_Sprite_GetHeight.py::test_Sprite_GetHeight_returns_frame_height",
    "test_result": ""
   },
+  "StationaryGun_Clamp": {
+   "accepted": true,
+   "fixture_provenance": "Upper/lower 30 degrees and hinge 10 degrees; retail clamps pitch into the lower limit and leaves yaw at zero.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "gun+0x1f8",
+    "gun+0x1fc"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004748B0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_StationaryGun_Clamp.py::test_StationaryGun_Clamp_clamps_pitch_and_yaw",
+   "test_result": ""
+  },
   "StationaryGun_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_StationaryGun_Close.py seeds every task-list pointer global with a real Mem block behind it, each task-type global with its table entry (pooled=0, used=1) and each task-event index global with its event slot, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",

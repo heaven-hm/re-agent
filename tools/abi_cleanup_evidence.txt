@@ -633,3 +633,4 @@ Joystick_Acquire	0x00509CC0	cdecl	c3 (`ret`) at 00509CE5 -- cdecl return with no
 BoneObj_ReleaseBlendNodeData	0x004D36E0	cdecl	c3 (`ret`) at 004D370F -- cdecl return with no immediate; the callee pops no arguments
 AIStationaryGun_Clamp	0x0046F9D0	cdecl	c3 at 0x0046FA4D -- `ret` with no immediate, cdecl
 PhysicsObjType_GetSize	0x004EE1B0	cdecl	c3 at 0x004EE1F4 -- `ret` with no immediate, cdecl
+StationaryGun_Clamp	0x004748B0	cdecl	c3 at 0x0047493e -- `ret` with no immediate, cdecl

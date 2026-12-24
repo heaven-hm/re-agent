@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 700,
+  "VERIFIED": 701,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 700,
-  "VERIFIED_oracle_bucket": 700,
+  "VERIFIED_total": 701,
+  "VERIFIED_oracle_bucket": 701,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2356
+  "total_records": 2357
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -261966,7 +261966,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "adfa484be",
+    "review_commit": "24a0dd761",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_pitch_to_upper_limit",
     "source_inspected": true,
@@ -262076,7 +262076,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "adfa484be",
+    "review_commit": "24a0dd761",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_PhysicsObjType_GetSize.py::test_PhysicsObjType_GetSize_returns_size_pointer_when_initialised",
     "source_inspected": true,
@@ -262085,6 +262085,121 @@
     "fixture_provenance": "All three size floats are non-zero so the calc path is skipped; retail returns the address of the size vector.",
     "observables": [
      "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "StationaryGun_Clamp",
+   "address": "0x004748B0",
+   "module": "world",
+   "source": "src/world/StationaryGun_Clamp.c",
+   "signature": "void StationaryGun_Clamp(StatGun * statGun)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_StationaryGun_Clamp.py::test_StationaryGun_Clamp_clamps_pitch_and_yaw",
+    "tests/native/test_StationaryGun_Clamp.py::test_StationaryGun_Clamp_clamps_unsigned_limits"
+   ],
+   "test_files": [
+    "tests/native/test_StationaryGun_Clamp.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_StationaryGun_Clamp.py::test_StationaryGun_Clamp_clamps_pitch_and_yaw": "handwritten",
+    "tests/native/test_StationaryGun_Clamp.py::test_StationaryGun_Clamp_clamps_unsigned_limits": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_StationaryGun_Clamp.py"
+    ],
+    "watch": [
+     "tests/native/test_StationaryGun_Clamp.py"
+    ],
+    "direct_check": [
+     "tests/native/test_StationaryGun_Clamp.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004748B0: StationaryGun_Clamp"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/StationaryGun_Clamp.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "24a0dd761",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_StationaryGun_Clamp.py::test_StationaryGun_Clamp_clamps_pitch_and_yaw",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004748B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Upper/lower 30 degrees and hinge 10 degrees; retail clamps pitch into the lower limit and leaves yaw at zero.",
+    "observables": [
+     "gun+0x1f8",
+     "gun+0x1fc"
     ],
     "side_effects": [],
     "test_result": "",

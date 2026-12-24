@@ -79,3 +79,5 @@
 0x00498000 TransContext_ProjectView src/render/TransContext_ProjectView.c  # x87: fld m32, fdivr m64, fmul m32, fadd m32, fstp m32
 0x004ECF80 Body_GetPointVelocity src/human/Body_GetPointVelocity.c  # x87: fld m32, fmul m32, fsubp, fstp m32, fadd m32
 0x004F8EF0 TerrainLightMap_SetDrawInfo src/world/TerrainLightMap_SetDrawInfo.c  # x87: fild m32, fdivr m32, fmul m32, fstp m32, fsubr m64
+# --- x87 batch 7 (2026-12-24) ---
+0x004748B0 StationaryGun_Clamp src/world/StationaryGun_Clamp.c  # x87: fld m32, fmul m32, fcomp st, fnstsw, fchs, fcomp m64
