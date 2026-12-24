@@ -306,3 +306,19 @@ Light_Pop	0x004DAA00	cdecl	c3 at 0x004DAA1C -- plain `ret`, caller pops (void, n
 QObj_Close	0x004D9790	cdecl	c3 at 0x004D97D0 -- plain `ret`, caller pops (void, no arguments)
 Stream_Init	0x00495A60	cdecl	c3 at 0x00495A82 -- plain `ret`, caller pops (void, no arguments)
 VirModel_SaveCount	0x004CEF30	cdecl	c3 at 0x004CEF3A -- plain `ret`, caller pops (void, no arguments)
+Car_InitWheels	0x0042F7C0	cdecl	c3 at 0x0042F843 -- `ret` with no immediate, caller pops the arguments
+Direct3DRender_UnloadModel	0x0049FE60	cdecl	c3 at 0x0049FEA7 -- `ret` with no immediate, caller pops the arguments
+Grid_LoadCharMap	0x004B75C0	cdecl	c3 at 0x004B762A -- `ret` with no immediate, caller pops the arguments
+Human_ResetDamage	0x00489E30	cdecl	c3 at 0x00489E69 -- `ret` with no immediate, caller pops the arguments
+Level_Clear	0x004F0E90	cdecl	c3 at 0x004F0EC9 -- `ret` with no immediate, caller pops the arguments
+Level_ClearTaskId	0x004F10E0	cdecl	c3 at 0x004F1101 -- `ret` with no immediate, caller pops the arguments
+Level_SetTaskId	0x004F1090	cdecl	c3 at 0x004F10D3 -- `ret` with no immediate, caller pops the arguments
+Lightmaps_Free	0x005237E0	cdecl	c3 at 0x005238F4 -- `ret` with no immediate, caller pops the arguments
+Qvm_OpPushS	0x004BE9D0	cdecl	c3 at 0x004BEA2C -- `ret` with no immediate, caller pops the arguments
+Scene_QueueClipWindow	0x004977B0	cdecl	c3 at 0x004977E2 -- `ret` with no immediate, caller pops the arguments
+Sound_StopAll	0x004E7130	cdecl	c3 at 0x004E7179 -- `ret` with no immediate, caller pops the arguments
+Train_SaveState	0x0042B240	cdecl	c3 at 0x0042B27E -- `ret` with no immediate, caller pops the arguments
+TransContext_Queue	0x00497EE0	cdecl	c3 at 0x00497F16 -- `ret` with no immediate, caller pops the arguments
+VarString_AddRef	0x004F13C0	cdecl	c3 at 0x004F13FF -- `ret` with no immediate, caller pops the arguments
+VarString_CheckRefs	0x004F1740	cdecl	c3 at 0x004F17B7 -- `ret` with no immediate, caller pops the arguments
+VirModel_InitAllLods	0x004CF050	cdecl	c3 at 0x004CF072 -- `ret` with no immediate, caller pops the arguments
