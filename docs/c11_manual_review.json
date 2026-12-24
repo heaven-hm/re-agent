@@ -1818,6 +1818,28 @@
    "test_result": "tests/test_x87_pair_appmain_winmain.py: 46 passed in 0.23s in my own worktree at head 5aff88298. Activation measured by the bridge myself on two heads: at e35d093be the function is REFUSED at stage abi / uses-x87 with evidence address 0x0048F7F5, mnemonic fld, bytes d9442410, 0 dispatch rows; at 5aff88298 it is ACTIVE with 7 dispatch rows in build/gen/src_dispatch.c and 0 rejections. RECORD NOT PROMOTED: no comparison of retail x86 against this body exists, so this entry is stored with accepted=false and the function stays out of the verified count.",
    "verification_scope": "PART (a), measured: the isolated x87 pair, 46 cases, retail bytes executed in Unicorn under control words 0x0E7F (truncation, the mode in force) and 0x027F (nearest), compared against an independent model of both modes. PART (b), reviewed at instruction level: the FPU self-check (9 instructions, expects -1 not -2), the message loop at 0x0048F841 (39 instructions: PeekMessageA(PM_NOREMOVE), GetMessageA whose zero return carries msg.wParam out, TranslateMessage, DispatchMessageA, exit to teardown on the quit flag) and the teardown at 0x0048F8A7 (17 instructions ending in ret 0x10 at 0x0048F8DE). COVERED SHARE: 65 of 263 instructions = 24.7%. NOT COVERED: the 185-instruction setup path (70.3%), and the 6-instruction self-check failure path at 0x0048F8E1."
   },
+  "App_SetErrorHandlers": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_App_SetErrorHandlers.py seeds the 0x20-byte handler block at 0x0093625C with 0xAA and watches the whole block, so a wrong handler value or a wide store into a neighbouring slot fails. Its three callees were also fixed to store 32 bits: they used to write an 8-byte CodePointer, zeroing the exit handler at 0x0093626C when Error_SetHandler ran.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the analyzer entry-recovery leftovers: the bare callback names were refused at takes-func-ptr and now go through igi_guest_function(); the callees Error_SetHandler, Error_SetExitHandler and Warning_SetHandler were storing an 8-byte CodePointer into a 4-byte slot and now store 32 bits.",
+   "observables": [
+    "handler words 0x0093625C..0x0093627C versus retail",
+    "the exit/error/warning/message-box handlers after all four calls"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00498900: 68 30 89 49 00 push 0x00498930; call 0x004AF8A0 (Error_SetExitHandler); 68 D0 88 49 00 push 0x004988D0; call 0x004AF860 (Error_SetHandler); push 0x004988D0; call 0x004AF880 (Warning_SetHandler); push 0x004988D0; call 0x004AF890 (Error_SetMessageBoxHandler); add esp,0x10; ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "calls the four handler setters, which store the guest code pointers at 0x0093626C, 0x00936268, 0x00936274 and 0x0093625C",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_App_SetErrorHandlers.py::test_App_SetErrorHandlers_installs_the_four_handlers",
+   "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the second handler given the wrong callback and the Warning_SetHandler call dropped, both as DiffResult comparisons."
+  },
   "AreaActivate_Activate": {
    "accepted": true,
    "fixture_provenance": "Retail sets the activation byte at object+0xB5 when it is zero and registers the script symbols through RegisterInt at object+0xa8, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.",
@@ -1947,6 +1969,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_BackgroundFX_Run.py::test_BackgroundFX_Run_adds_one_to_timer",
    "test_result": ""
+  },
+  "BandFilter_DrawPrim": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the handler-table index global 0x00935C00 with 3, writes the active entry-point native 0x0048F530 into table 0x00A94E84+3*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A36B0: 004A36B0: mov eax, dword ptr [0x935c00]; 004A36B5: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A36BC: test eax, eax; 004A36BE: je 0x4a36cb; 004A36C0: mov ecx, dword ptr [esp + 4]; 004A36C4: mov edx, dword ptr [ecx + 0xc]; 004A36C7: push edx; 004A36C8: call eax; 004A36CA: pop ecx; 004A36CB: ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "reads index 0x00935C00, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BandFilter_DrawPrim.py::test_BandFilter_DrawPrim_calls_handler_with_primitive",
+   "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
   "BandFilter_FillSolid": {
    "accepted": true,
@@ -2225,6 +2268,24 @@
    "test_node": "tests/native/test_BoneObj_AllocOrientation.py::test_BoneObj_AllocOrientation",
    "test_result": "dedicated case green against the retail oracle at 7dbc98201; two mutation rounds reddened every case while the native stayed active"
   },
+  "BoneObj_FadeSelectCB": {
+   "accepted": true,
+   "fixture_provenance": "Fade 0.0f with limit 2.0f advances to 1.0f, computes remaining 0.5f and returns -1.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "fade[0..3]",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D63B0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_advances_fade_and_reports_remaining",
+   "test_result": ""
+  },
   "BoneObj_FindBlendParent": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_BoneObj_FindBlendParent.py builds a chain of 0x80-byte bones in guest memory (flags at +4, parent link at +0x74) and covers a null link, a two-node chain ending on the flag, and a chain that stops one node earlier.",
@@ -2486,6 +2547,24 @@
    "source_inspected": true,
    "test_node": "tests/native/test_CarAI_Close.py::test_CarAI_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "CarAI_GetPedals": {
+   "accepted": true,
+   "fixture_provenance": "Vehicle speed term and large accel produce a throttle over 1.0f; retail clamps throttle to 1.0f and brake to 0 when heading is level and error is not below -5.0.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out_throttle",
+    "out_brake"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00426260, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_clamps_throttle_above_one_and_hyperbolic_brake",
+   "test_result": ""
   },
   "CarDoor_SetOpen": {
    "accepted": true,
@@ -3008,6 +3087,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ComputerStartup_SetCallback.py::test_ComputerStartup_SetCallback_returns_the_callback_it_stores",
    "test_result": "7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=0046CA11) and eax(src=02000010,retail=0046D2B2) when the body returned param1.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code."
+  },
+  "ComputerStartup_SortDraw": {
+   "accepted": true,
+   "fixture_provenance": "Seeds sortDraw+0xC with an inner object whose byte at +0x70 is 1 (second object with the byte clear), writes index 3 into global 0x005BDC54 and the faked active entry 0x0048F530 into table slot 0x00A94E84+12. A third case leaves the table slot zero.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "the flagged case records a call with the inner object pointer; the cleared-flag and zero-handler cases record no call"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00466C60: 00466C60: mov eax, dword ptr [esp + 4]; 00466C64: mov ecx, dword ptr [eax + 0xc]; 00466C67: test byte ptr [ecx + 0x70], 1; 00466C6B: je 0x466c82; 00466C6D: mov edx, dword ptr [0x5bdc54]; 00466C73: mov eax, dword ptr [edx*4 + 0xa94e84]; 00466C7A: test eax, eax; 00466C7C: je 0x466c82; 00466C7E: push ecx; 00466C7F: call eax; 00466C81: pop ecx; 00466C82: ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "tests byte +0x70 bit 0 of sortDraw->field_0xC, checks the selected handler slot, and calls it cdecl with the inner object pointer through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_calls_handler_with_inner_object",
+   "test_result": "3 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
   "ConditionalContainer_Activate": {
    "accepted": true,
@@ -4042,6 +4142,27 @@
    "test_node": "tests/native/test_Display_SetClearColor.py::test_Display_SetClearColor_returns_the_masked_red_channel",
    "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return red unmasked, `return red;`): measured in both fixture orders \u2014 with the ORIGINAL fixture the mutant is green on the 0x7F case and red only on 0x1234 (eax(src=00001234,retail=00000034)), so the reported 'second mutation is equivalent' was input-local, not a property of the function; with the STRENGTHENED 0xFFFFFF7F case both are red (eax(src=FFFFFF7F,retail=0000007F)). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) "
   },
+  "Display_UnsetMode": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the display-enabled byte 0x005CA02D, method index 2 in 0x00542320, a fake handler 0x0048F530 at table slot 0x00A94E84+8 and mode pointer argument. A second case sets the enabled byte to zero.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "the enabled case records a call with the mode pointer, clears 0x005CA02D and writes -1 to 0x00C28B58; the disabled case makes no call and leaves state unchanged"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00491A50: 00491A50: mov al, byte ptr [0x5ca02d]; 00491A55: test al, al; 00491A57: je 0x491a83; 00491A59: call 0x491e20; 00491A5E: mov ecx, dword ptr [esp + 4]; 00491A62: push ecx; 00491A63: call dword ptr [eax*4 + 0xa94e84]; 00491A6A: add esp, 4; 00491A6D: mov dword ptr [0xc28b58], 0xffffffff; 00491A77: call 0x4b0f70; 00491A7C: mov byte ptr [0x5ca02d], 0; 00491A83: ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "checks the enabled byte, resolves the method index, calls the selected handler cdecl with the display mode pointer through igi_call_guest, then clears enabled and current-mode globals and runs RenderMode_Deselect."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Display_UnsetMode.py::test_Display_UnsetMode_calls_handler_and_clears_state",
+   "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
   "Door_AddSymbols": {
    "accepted": true,
    "fixture_provenance": "Retail sets the activation byte at object+0x19E when it is zero and registers the script symbols through RegisterBool8 at object+0x198, RegisterBool8 at object+0x199, RegisterBool8 at object+0x19a, RegisterBool8 at object+0x19c, RegisterBool8 at object+0x19b, RegisterBool8 at object+0x19d, RegisterInt2 at object+0x298, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.",
@@ -4713,6 +4834,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Flow_GetFps.py::test_Flow_GetFps",
    "test_result": "passed (ledger oracle_ok=5, diff_identical=5, diff_fault=4 from the synthetic parity sweep)"
+  },
+  "GFXCapsViewer_GetCaps": {
+   "accepted": true,
+   "fixture_provenance": "Seeds caps method index 4 in 0x00542310 and a fake handler 0x0048F530 at table slot 0x00A94E84+16, plus task and out buffers.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "the handler call argument equals 0x00A81028, and the out buffer receives 0x00A81028"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005196F0: 005196F0: call 0x491de0; 005196F5: push 0xa81028; 005196FA: call dword ptr [eax*4 + 0xa94e84]; 00519701: mov eax, dword ptr [esp + 0xc]; 00519705: add esp, 4; 00519708: mov dword ptr [eax], 0xa81028; 0051970E: ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "resolves the caps method index, calls the selected handler cdecl with the global caps structure 0x00A81028 through igi_call_guest, then stores its address through the out pointer."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_GFXCapsViewer_GetCaps.py::test_GFXCapsViewer_GetCaps_calls_handler_with_caps",
+   "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
   "GOActiveMission": {
    "accepted": true,
@@ -5841,6 +5983,30 @@
    "test_node": "tests/native/test_Gun_Close.py::test_Gun_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "Gun_CollFilter": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Gun_CollFilter.py lays out the gun, message and magic object in guest memory (message ids at +8/+0xC, the magic object pointer at gun+0x14, its int16 type at +0x1C and its id at +0x130), seeds the task-type parent chain and the MagicObj type global, and covers every branch against US retail through igi1 DIFF + Unicorn, comparing the message flag byte and the layout.",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+   "observables": [
+    "the watched/allocated windows \u2014 the seeded tables, the message flag byte and the layout \u2014 byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047A8E0: 47a8e0: push esi; 47a8e1: mov esi, dword ptr [esp + 8]; 47a8e5: push edi; 47a8e6: mov edi, dword ptr [esp + 0x10]; 47a8ea: mov eax, dword ptr [edi + 8]; 47a8ed: cmp eax, esi; 47a8ef: je 0x47a935; 47a8f1: mov ecx, dword ptr [esi + 0x14]; 47a8f4: cmp eax, ecx; 47a8f6: je 0x47a935; 47a8f8: mov eax, dword ptr [edi + 0xc]; 47a8fb: cmp eax, esi; 47a8fd: je 0x47a935; 47a8ff: cmp eax, ecx; 47a901: je 0x47a935; 47a903: test ecx, ecx; 47a905: je 0x47a92f; 47a907: call 0x4d9fa0; 47a90c: push eax; 47a90d: mov eax, dword ptr [esi + 0x14]; 47a910: mov cx, word ptr [eax + 0x1c]; 47a914: push ecx; 47a915: call 0x401cf0; 47a91a: add esp, 8; 47a91d: test al, al; 47a91f: je 0x47a92f; 47a921: mov edx, dword ptr [esi + 0x14]; 47a924: mov eax, dword ptr [edi + 8]; 47a927: cmp eax, dword ptr [edx + 0x130]; 47a92d: je 0x47a935; 47a92f: mov byte ptr [edi], 1; 47a932: pop edi; 47a933: pop esi; 47a934: ret . The decompiled argument was a union of the pseudo high half (extraOutVar) with the low word of a global, wrapped in a (uint16_t) cast; the disassembly loads the word directly (mov cx, word ptr ...) and the cast discards the high half, so the argument is the low word of the global.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+   "side_effects": [
+    "each callee updates the module state it owns; the differential compares the resulting memory"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Gun_CollFilter.py::test_Gun_CollFilter",
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
   "Gun_Delete": {
    "accepted": true,
    "fixture_provenance": "Seeds the gun type global 0x005BE3C6 = 6 and the event-2 slot 0x00A976E0 + 6*4 with AppContext_SethWnd; asserts the witness equals the gun address.",
@@ -5904,6 +6070,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Gun_GetShotSourceHandler.py::test_Gun_GetShotSourceHandler_writes_both_words",
    "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "HandiCamFilter_DrawPrim": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the handler-table index global 0x00935BFC with 2, writes the active entry-point native 0x0048F530 into table 0x00A94E84+2*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A4C90: 004A4C90: mov eax, dword ptr [0x935bfc]; 004A4C95: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A4C9C: test eax, eax; 004A4C9E: je 0x4a4cab; 004A4CA0: mov ecx, dword ptr [esp + 4]; 004A4CA4: mov edx, dword ptr [ecx + 0xc]; 004A4CA7: push edx; 004A4CA8: call eax; 004A4CAA: pop ecx; 004A4CAB: ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "reads index 0x00935BFC, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HandiCamFilter_DrawPrim.py::test_HandiCamFilter_DrawPrim_calls_handler_with_primitive",
+   "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
   "HeightMap_Delete": {
    "accepted": true,
@@ -6394,6 +6581,23 @@
    "test_node": "tests/native/test_HumanPlayer_DeactivateHandler.py::test_HumanPlayer_DeactivateHandler_deactivates_an_active_human",
    "test_result": "1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee."
   },
+  "HumanPlayer_FadeFlash": {
+   "accepted": true,
+   "fixture_provenance": "Flash timer 0.5f (<= 1.0), retail subtracts 0.016666668f and stores the result.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "human+0xddc"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411350, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_subtracts_frame_step_below_one",
+   "test_result": ""
+  },
   "HumanPlayer_FadeHitFlash": {
    "accepted": true,
    "fixture_provenance": "Four flash timer floats; retail decrements non-zero values by 0.022222223f and clamps below zero to zero.",
@@ -6836,6 +7040,27 @@
    "test_node": "tests/native/test_HumanState_Update18.py::test_HumanState_Update18_first_branch",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the table handler through igi_call_guest."
   },
+  "HumanState_Update20": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a 0x400-byte vtable with the real active recorder AppContext_SetActiveCallback (0x0048F180) at each branch offset, a state-machine object with table pointer at +4, flags at +8, previous state at +0x10 and handler sentinel at +0x14, and an actor object. Four cases select the branch (flags 0x0, 0x10004, 0x24, 0x4).",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "each case records both call arguments at 0x005C8C18/0x005C8C1C as (stateMachine, actor), rotates stateMachine+0xC from +0x10, writes the new state at +0x10 and installs the selected handler at +0x14"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0040AD20: 0040AD20: mov eax, dword ptr [esp + 4]; 0040AD24: mov ecx, dword ptr [eax + 8]; 0040AD27: test cl, 4; 0040AD2A: jne 0x40ad4e; 0040AD2C: mov ecx, dword ptr [eax + 0x10]; 0040AD2F: mov edx, dword ptr [eax + 4]; 0040AD32: mov dword ptr [eax + 0xc], ecx; 0040AD35: mov dword ptr [eax + 0x10], 0x1d; 0040AD3C: mov ecx, dword ptr [edx + 0x74]; 0040AD3F: mov edx, dword ptr [esp + 8]; 0040AD43: push edx; 0040AD44: push eax; 0040AD45: mov dword ptr [eax + 0x14], ecx; 0040AD48: call ecx; 0040AD4A: add esp, 8; 0040AD4D: ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "tests flag bits at stateMachine+8 in recovered order, sets the new state and handler slot from the vtable, and calls the handler cdecl with (stateMachine, humanPlayer) through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanState_Update20.py::test_HumanState_Update20_first_branch",
+   "test_result": "4 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
   "HumanView_GetForward": {
    "accepted": true,
    "fixture_provenance": "GuestHumanView seeded with a deterministic byte pattern; retail copies the three forward-axis matrix entries into the out vector.",
@@ -6851,6 +7076,23 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_HumanView_GetForward.py::test_HumanView_GetForward_copies_matrix_forward_vector",
+   "test_result": ""
+  },
+  "HumanView_WeaponAtTarget": {
+   "accepted": true,
+   "fixture_provenance": "Both float pairs compare equal; retail returns 1.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647D0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_both_pairs_equal_returns_one",
    "test_result": ""
   },
   "Human_ActivateHandler": {
@@ -7798,6 +8040,27 @@
    "test_node": "tests/native/test_Lightmaps_Free.py::test_Lightmaps_Free_frees_an_empty_lightmaps_object",
    "test_result": ""
   },
+  "LineFilter_DrawPrim": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the handler-table index global 0x00936010 with 4, writes the active entry-point native 0x0048F530 into table 0x00A94E84+4*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A3530: 004A3530: mov eax, dword ptr [0x936010]; 004A3535: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A353C: test eax, eax; 004A353E: je 0x4a354b; 004A3540: mov ecx, dword ptr [esp + 4]; 004A3544: mov edx, dword ptr [ecx + 0xc]; 004A3547: push edx; 004A3548: call eax; 004A354A: pop ecx; 004A354B: ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "reads index 0x00936010, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_LineFilter_DrawPrim.py::test_LineFilter_DrawPrim_calls_handler_with_primitive",
+   "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
   "LineFilter_New": {
    "accepted": true,
    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
@@ -8097,6 +8360,29 @@
    "source_inspected": true,
    "test_node": "tests/native/test_MagicObj_EnterHandler.py::test_MagicObj_EnterHandler",
    "test_result": "1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee."
+  },
+  "Mem_PushMode": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Mem_PushMode.py seeds the mode byte at 0x009422FD with 0x11 and the stack index at 0x00A960E0 with 5, passes 0x22 as the (one-byte) argument, and watches the mode byte, the index and the stack slot at 0x009422E8+4. The argument is one byte in retail: 0x004B0D6B reads it with `mov dl, byte ptr [esp + 4]`.",
+   "limitations": [
+    "One seed (index 5) is exercised; the stack-wrap and index-0 boundaries are not."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (the decremented stack index) versus retail",
+    "the mode byte at 0x009422FD, the index at 0x00A960E0 and the saved byte at 0x009422E8+4 versus retail"
+   ],
+   "oracle_provenance": "The handler reads the current mode byte at 0x009422FD, decrements the mode stack index at 0x00A960E0, stores the previous byte at 0x009422E8+index, writes the new mode byte and returns the index. 004b0d60 mov eax, dword ptr [0xa960e0]; 004b0d65 mov cl, byte ptr [0x9422fd]; 004b0d6b mov dl, byte ptr [esp + 4]; 004b0d6f dec eax; 004b0d70 mov dword ptr [0xa960e0], eax; 004b0d75 mov byte ptr [0x9422fd], dl; 004b0d7b mov byte ptr [eax + 0x9422e8], cl; 004b0d81 ret",
+   "retail_disassembly_inspected": true,
+   "review_commit": "1e2c81a2f",
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy narrow-stack-param lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "no calls; the only writes are the three globals named above"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Mem_PushMode.py::test_Mem_PushMode_saves_the_mode_byte_and_returns_the_new_index",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
   },
   "MenuButton_New": {
    "accepted": true,
@@ -9118,6 +9404,27 @@
    "test_node": "tests/native/test_Origo_Shutdown.py::test_Origo_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "ParamBool8_Format": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ParamBool8_Format.py seeds a byte value at 0x00B00000 (0x00, 0x01, 0x7F, 0x80, 0xFF), ParamText at 0x00B01000 and symbol name at 0x00B02000, including empty and short names.",
+   "limitations": [
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "The byte is sign-extended (movsx), so the body casts the signed char read to int32_t before the call.",
+   "observables": [
+    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0530: same name walk as ParamInt32_Format; movsx edx, byte ptr [ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3; ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ParamBool8_Format.py::test_ParamBool8_Format_boundary_bytes",
+   "test_result": "passed at 7bf8ede81: 7 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
   "ParamEnum_Free": {
    "accepted": true,
    "fixture_provenance": "Three Mem_Alloc-shaped blocks linked in the mem list and chained A->B->C; A and B are unlinked and freed, C (whose successor is null) is untouched; a single-node chain case checks the zero-iteration path. The body's pointer-to-pointer loop read was rewritten as a typed 32-bit read to clear guest-read-width.",
@@ -9177,6 +9484,27 @@
    "test_node": "tests/native/test_ParamEvent_Free.py::test_ParamEvent_Free_clears_the_indexed_byte",
    "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native."
   },
+  "ParamExpression_Format": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ParamExpression_Format.py seeds a dword at 0x00B00000 (0, 1, 0x7FFFFFFF, 0xFFFFFFFF), ParamText at 0x00B01000 and symbol name at 0x00B02000 including empty and long names.",
+   "limitations": [
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "The format pointer is 0x0053F730 (not 0x53FDE4), taken from the immediate in the retail push.",
+   "observables": [
+    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F04A0: same name walk; mov edx, dword ptr [ecx]; push edx; push 0x53F730; push eax; call 0x4A53B3; ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ParamExpression_Format.py::test_ParamExpression_Format_values",
+   "test_result": "passed at 7bf8ede81: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
   "ParamExpression_Parse": {
    "accepted": true,
    "fixture_provenance": "Seeds a string pointer and a parameter cursor; the body measures the string and passes the argument string to the script parser before incrementing the cursor count.",
@@ -9192,6 +9520,49 @@
    "test_node": "tests/native/test_ParamExpression_Parse.py::test_ParamExpression_Parse_passes_the_string_and_length_to_the_argument_parser",
    "test_result": ""
   },
+  "ParamInt16_Format": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ParamInt16_Format.py seeds a word value at 0x00B00000 (0x0000, 0x0001, 0x7FFF, 0x8000, 0xFFFF), ParamText at 0x00B01000 and symbol name at 0x00B02000.",
+   "limitations": [
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "The word is sign-extended (movsx word), so the body casts the signed 16-bit read to int32_t.",
+   "observables": [
+    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0140: same name walk; movsx edx, word ptr [ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3; ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ParamInt16_Format.py::test_ParamInt16_Format_boundary_words",
+   "test_result": "passed at 7bf8ede81: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "ParamInt32_Format": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ParamInt32_Format.py seeds a dword value at 0x00B00000, a 0x20-byte ParamText at 0x00B01000 whose +4 word points at a NUL-terminated symbol name at 0x00B02000; cases cover 0, 1, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF and empty/short/long names.",
+   "limitations": [
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "The body reads paramText+4 as a guest dword through igi_ptr instead of a pointer-to-pointer cast and walks the name from the guest address; the format pointer 0x0053FDE4 and the value dword match the two pushes in retail.",
+   "observables": [
+    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail",
+    "the sprintf output buffer is written identically on both sides because the C11 body calls the same guest Game_DataSymbolLoad"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F00E0: mov eax,[esp+8]; mov eax,[eax+4]; compares byte [eax] to 0 and walks the name byte by byte (mov cl,[eax+1]; inc eax; test cl,cl; jne); mov ecx,[esp+4]; mov edx,[ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3 (Game_DataSymbolLoad/crt_sprintf); ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "Game_DataSymbolLoad formats the symbol through crt_sprintf and writes to the shared script output stream"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ParamInt32_Format.py::test_ParamInt32_Format_values",
+   "test_result": "passed at 7bf8ede81: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
   "ParamQTaskNote_Copy": {
    "accepted": true,
    "fixture_provenance": "Seeds a task and destination pointer with a note string returned by the faked task-note getter; the body copies the note bytes to the destination.",
@@ -9206,6 +9577,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ParamQTaskNote_Copy.py::test_ParamQTaskNote_Copy_copies_the_task_note_text_to_the_destination",
    "test_result": ""
+  },
+  "ParamString_Format": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ParamString_Format.py seeds a NUL-terminated string at 0x00B00000 (empty, short, long), ParamText at 0x00B01000 and symbol name at 0x00B02000.",
+   "limitations": [
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "Retail passes the raw first argument (the guest address of the string), not its contents; the body keeps that and hands it to the 0x0053F730 format.",
+   "observables": [
+    "eax and the watched text, ParamText and symbol-name regions byte for byte versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0430: same name walk; mov ecx,[esp+4]; push ecx; push 0x53F730; push eax; call 0x4A53B3; ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ParamString_Format.py::test_ParamString_Format_texts",
+   "test_result": "passed at 7bf8ede81: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
   "ParamTable_New": {
    "accepted": true,
@@ -9708,6 +10100,27 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_QvmDis_RegisterOps.py::test_QvmDis_RegisterOps_fills_the_handler_table",
    "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the loop bound 0x31 -> 0x30 and QvmDis_OpPushW replaced by QvmDis_OpPushF, both as DiffResult comparisons."
+  },
+  "Qvm_CallHandler": {
+   "accepted": true,
+   "fixture_provenance": "Seeds table 0x00A96108 at slot (opcode=2, slot=1) with the active entry-point native 0x0048F530, faked as a 4-argument cdecl callee returning 0xCAFEBABE, and passes two allocated pointers. Other cases seed a zero slot, opcode 0x31 and slot 4.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "the seeded case records the four call arguments (valueA, valueB, opcode, slot) = (pointerA, pointerB, 2, 1); each guard-rejected case records no call"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BD3F0: 004BD3F0: mov eax, dword ptr [esp + 4]; 004BD3F4: test eax, eax; 004BD3F6: jl 0x4bd42c; 004BD3F8: cmp eax, 0x31; 004BD3FB: jge 0x4bd42c; 004BD3FD: mov edx, dword ptr [esp + 8]; 004BD401: test edx, edx; 004BD403: jl 0x4bd42c; 004BD405: cmp edx, 4; 004BD408: jge 0x4bd42c; 004BD40A: lea ecx, [eax + eax*2]; 004BD40D: lea ecx, [edx + ecx*2]; 004BD410: mov ecx, dword ptr [ecx*4 + 0xa96108]; 004BD417: test ecx, ecx; 004BD419: je 0x4bd42c; 004BD41B: push edx; 004BD41C: mov edx, dword ptr [esp + 0x14]; 004BD420: push eax; 004BD421: mov eax, dword ptr [esp + 0x14]; 004BD425: push edx; 004BD426: push eax; 004BD427: call ecx; 004BD429: add esp, 0x10; 004BD42C: ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "checks opcode in [0,0x30], slot in [0,3] and the non-zero table entry, then calls the handler cdecl with (valueA, valueB, opcode, slot) through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_calls_handler_with_args",
+   "test_result": "4 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
   "Qvm_OpBlk": {
    "accepted": true,
@@ -12238,6 +12651,30 @@
    "test_node": "tests/native/test_SplineObj_Close.py::test_SplineObj_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "SplineObj_GetWaypointCount": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_SplineObj_GetWaypointCount.py seeds a real task table entry and a child node chain (next pointer at node+0, int16 type at node+0x1C) and sweeps the type-id global over matching, mixed, zero and single-node chains against US retail through igi1 DIFF + Unicorn, comparing eax and the seeded tables.",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+   "observables": [
+    "the watched/allocated windows \u2014 the seeded tables, the message flag byte and the layout \u2014 byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00502130: 502130: mov eax, dword ptr [esp + 4]; 502134: push esi; 502135: push eax; 502136: call 0x4f1030; 50213b: add esp, 4; 50213e: xor esi, esi; 502140: test eax, eax; 502142: jne 0x502146; 502144: pop esi; 502145: ret . The decompiled argument was a union of the pseudo high half (extraOutVar) with the low word of a global, wrapped in a (uint16_t) cast; the disassembly loads the word directly (mov cx, word ptr ...) and the cast discards the high half, so the argument is the low word of the global.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+   "side_effects": [
+    "each callee updates the module state it owns; the differential compares the resulting memory"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SplineObj_GetWaypointCount.py::test_SplineObj_GetWaypointCount",
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
   "SplinePathGuide_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_SplinePathGuide_Close.py seeds every task-list pointer global with a real Mem block behind it, each task-type global with its table entry (pooled=0, used=1) and each task-event index global with its event slot, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -13278,6 +13715,27 @@
    "test_node": "tests/native/test_Texture_EndList.py::test_Texture_EndList",
    "test_result": "2 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee."
   },
+  "Texture_ReloadAll": {
+   "accepted": true,
+   "fixture_provenance": "Seeds reload method index 3 in 0x00546F98 and a fake handler 0x0048F530 at table slot 0x00A94E84+12. A second case leaves the slot zero.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "the seeded case records a reload handler call with argument 0; the zero-handler case makes no call"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B26C0: 004B26C0: call 0x4b26f0; 004B26C5: mov ecx, dword ptr [eax*4 + 0xa94e84]; 004B26CC: test ecx, ecx; 004B26CE: je 0x4b26df; 004B26D0: call 0x4b26f0; 004B26D5: push 0; 004B26D7: call dword ptr [eax*4 + 0xa94e84]; 004B26DE: pop ecx; 004B26DF: ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "resolves the reload method index and calls the selected handler cdecl with 0 through igi_call_guest when the slot is non-zero."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Texture_ReloadAll.py::test_Texture_ReloadAll_calls_handler_with_zero",
+   "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
   "Tga_WriteHeader": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Tga_WriteHeader.py Passes a 0x20-byte zeroed header buffer at 0x00B00000 and no file handle, with width 0x0123 and height 0x4567; the header buffer and eax are compared with the oracle.",
@@ -13724,6 +14182,69 @@
    "test_node": "tests/native/test_Water_GetInfo.py::test_Water_GetInfo_fills_object_info_and_doubled_lod_scale",
    "test_result": ""
   },
+  "Water_PopLevel": {
+   "accepted": true,
+   "fixture_provenance": "Four cases seed counter values 1, 2, 5 and 4 with water entries at table indices and distinct float levels; the whole water, renderer, counter, table and level slot memory is compared after the call.",
+   "limitations": [
+    "Counter values are sampled at 1, 2, 5 and 4 only."
+   ],
+   "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
+   "observables": [
+    "counter and stack table after the call versus retail",
+    "renderer slot and 8-byte widened level value at 0x00ba2040",
+    "eax versus retail"
+   ],
+   "oracle_provenance": "US retail 0x00518B40: decrements counter 0x00a81020 and returns zero with renderer slot [0xa44344+0xdfc] cleared when it becomes zero; otherwise reloads the top water pointer from table 0x00a80308+index*4, loads float level at +0x4c1c with fld m32 and stores the widened 64-bit value at 0x00ba2040 with fstp m64, then points the renderer slot at it.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane",
+   "side_effects": "writes the widened float or clears the renderer slot, and updates the counter",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Water_PopLevel.py::test_Water_PopLevel",
+   "test_result": "4 dedicated cases passed against retail; golden vector recorded."
+  },
+  "Water_PostDraw": {
+   "accepted": true,
+   "fixture_provenance": "Four cases seed counter values 1, 2, 5 and 4 with water entries at table indices and distinct float levels; the whole water, renderer, counter, table and level slot memory is compared after the call.",
+   "limitations": [
+    "Counter values are sampled at 1, 2, 5 and 4 only."
+   ],
+   "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
+   "observables": [
+    "counter and stack table after the call versus retail",
+    "renderer slot and 8-byte widened level value at 0x00ba2040",
+    "eax versus retail"
+   ],
+   "oracle_provenance": "US retail 0x00518AB0: same pop-level sequence as Water_PopLevel (counter 0x00a81020, table 0x00a80308, renderer slot [0xa44344+0xdfc], level slot 0x00ba2040) with fld m32/fstp m64 widening of the top water's level at +0x4c1c.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane",
+   "side_effects": "writes the widened float or clears the renderer slot, and updates the counter",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Water_PostDraw.py::test_Water_PostDraw",
+   "test_result": "4 dedicated cases passed against retail; golden vector recorded."
+  },
+  "Water_PushLevel": {
+   "accepted": true,
+   "fixture_provenance": "Four cases seed stack counter values 0, 1, 7 and 3, distinct water float fields at +0x4c1c, renderer object at a44344 and stack table entries; the whole water, renderer, counter, table and level slot memory is compared after the call.",
+   "limitations": [
+    "Counter values are sampled at 0, 1, 7 and 3 only."
+   ],
+   "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
+   "observables": [
+    "counter and stack table after the call versus retail",
+    "renderer slot and 8-byte widened level value at 0x00ba2040",
+    "eax versus retail"
+   ],
+   "oracle_provenance": "US retail 0x00518B00: reads water at [esp+4], loads its float level at +0x4c1c with fld m32, stores the 64-bit widened value at 0x00ba2040 with fstp m64, sets renderer slot [0xa44344+0xdfc] to 0x00ba2040, increments the stack counter at 0x00a81020 and stores the water pointer into table 0x00a80308.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane",
+   "side_effects": "writes the widened float, renderer slot, counter and stack table entry",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Water_PushLevel.py::test_Water_PushLevel",
+   "test_result": "4 dedicated cases passed against retail; golden vector recorded."
+  },
   "WeaponType_Close": {
    "accepted": true,
    "fixture_provenance": "Three cases count 0, 1 and 2 with zeroed slots (so the frees are skipped) and the four ParamEnum headers seeded with the empty self-linked layout; the event dwords carry 0x44332211 and 0x88776655 so all seven byte extractions differ.",
@@ -13888,457 +14409,6 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Wire_Close.py::test_Wire_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
-  },
-  "ParamInt32_Format": {
-   "test_node": "tests/native/test_ParamInt32_Format.py::test_ParamInt32_Format_values",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F00E0: mov eax,[esp+8]; mov eax,[eax+4]; compares byte [eax] to 0 and walks the name byte by byte (mov cl,[eax+1]; inc eax; test cl,cl; jne); mov ecx,[esp+4]; mov edx,[ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3 (Game_DataSymbolLoad/crt_sprintf); ret.",
-   "fixture_provenance": "tests/native/test_ParamInt32_Format.py seeds a dword value at 0x00B00000, a 0x20-byte ParamText at 0x00B01000 whose +4 word points at a NUL-terminated symbol name at 0x00B02000; cases cover 0, 1, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF and empty/short/long names.",
-   "observables": [
-    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail",
-    "the sprintf output buffer is written identically on both sides because the C11 body calls the same guest Game_DataSymbolLoad"
-   ],
-   "side_effects": [
-    "Game_DataSymbolLoad formats the symbol through crt_sprintf and writes to the shared script output stream"
-   ],
-   "test_result": "passed at 7bf8ede81: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "eflags is not compared by the differential harness"
-   ],
-   "notes": "The body reads paramText+4 as a guest dword through igi_ptr instead of a pointer-to-pointer cast and walks the name from the guest address; the format pointer 0x0053FDE4 and the value dword match the two pushes in retail.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "ParamBool8_Format": {
-   "test_node": "tests/native/test_ParamBool8_Format.py::test_ParamBool8_Format_boundary_bytes",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0530: same name walk as ParamInt32_Format; movsx edx, byte ptr [ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3; ret.",
-   "fixture_provenance": "tests/native/test_ParamBool8_Format.py seeds a byte value at 0x00B00000 (0x00, 0x01, 0x7F, 0x80, 0xFF), ParamText at 0x00B01000 and symbol name at 0x00B02000, including empty and short names.",
-   "observables": [
-    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
-   ],
-   "side_effects": [
-    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
-   ],
-   "test_result": "passed at 7bf8ede81: 7 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "eflags is not compared by the differential harness"
-   ],
-   "notes": "The byte is sign-extended (movsx), so the body casts the signed char read to int32_t before the call.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "ParamInt16_Format": {
-   "test_node": "tests/native/test_ParamInt16_Format.py::test_ParamInt16_Format_boundary_words",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0140: same name walk; movsx edx, word ptr [ecx]; push edx; push 0x53FDE4; push eax; call 0x4A53B3; ret.",
-   "fixture_provenance": "tests/native/test_ParamInt16_Format.py seeds a word value at 0x00B00000 (0x0000, 0x0001, 0x7FFF, 0x8000, 0xFFFF), ParamText at 0x00B01000 and symbol name at 0x00B02000.",
-   "observables": [
-    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
-   ],
-   "side_effects": [
-    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
-   ],
-   "test_result": "passed at 7bf8ede81: 8 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "eflags is not compared by the differential harness"
-   ],
-   "notes": "The word is sign-extended (movsx word), so the body casts the signed 16-bit read to int32_t.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "ParamExpression_Format": {
-   "test_node": "tests/native/test_ParamExpression_Format.py::test_ParamExpression_Format_values",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F04A0: same name walk; mov edx, dword ptr [ecx]; push edx; push 0x53F730; push eax; call 0x4A53B3; ret.",
-   "fixture_provenance": "tests/native/test_ParamExpression_Format.py seeds a dword at 0x00B00000 (0, 1, 0x7FFFFFFF, 0xFFFFFFFF), ParamText at 0x00B01000 and symbol name at 0x00B02000 including empty and long names.",
-   "observables": [
-    "eax and the watched value, ParamText and symbol-name regions byte for byte versus retail"
-   ],
-   "side_effects": [
-    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
-   ],
-   "test_result": "passed at 7bf8ede81: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "eflags is not compared by the differential harness"
-   ],
-   "notes": "The format pointer is 0x0053F730 (not 0x53FDE4), taken from the immediate in the retail push.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "ParamString_Format": {
-   "test_node": "tests/native/test_ParamString_Format.py::test_ParamString_Format_texts",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0430: same name walk; mov ecx,[esp+4]; push ecx; push 0x53F730; push eax; call 0x4A53B3; ret.",
-   "fixture_provenance": "tests/native/test_ParamString_Format.py seeds a NUL-terminated string at 0x00B00000 (empty, short, long), ParamText at 0x00B01000 and symbol name at 0x00B02000.",
-   "observables": [
-    "eax and the watched text, ParamText and symbol-name regions byte for byte versus retail"
-   ],
-   "side_effects": [
-    "Game_DataSymbolLoad formats the symbol through crt_sprintf"
-   ],
-   "test_result": "passed at 7bf8ede81: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
-   "limitations": [
-    "eflags is not compared by the differential harness"
-   ],
-   "notes": "Retail passes the raw first argument (the guest address of the string), not its contents; the body keeps that and hands it to the 0x0053F730 format.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "BandFilter_DrawPrim": {
-   "test_node": "tests/native/test_BandFilter_DrawPrim.py::test_BandFilter_DrawPrim_calls_handler_with_primitive",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A36B0: 004A36B0: mov eax, dword ptr [0x935c00]; 004A36B5: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A36BC: test eax, eax; 004A36BE: je 0x4a36cb; 004A36C0: mov ecx, dword ptr [esp + 4]; 004A36C4: mov edx, dword ptr [ecx + 0xc]; 004A36C7: push edx; 004A36C8: call eax; 004A36CA: pop ecx; 004A36CB: ret.",
-   "fixture_provenance": "Seeds the handler-table index global 0x00935C00 with 3, writes the active entry-point native 0x0048F530 into table 0x00A94E84+3*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.",
-   "observables": [
-    "the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call"
-   ],
-   "side_effects": [
-    "reads index 0x00935C00, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero."
-   ],
-   "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
-  },
-  "ComputerStartup_SortDraw": {
-   "test_node": "tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_calls_handler_with_inner_object",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00466C60: 00466C60: mov eax, dword ptr [esp + 4]; 00466C64: mov ecx, dword ptr [eax + 0xc]; 00466C67: test byte ptr [ecx + 0x70], 1; 00466C6B: je 0x466c82; 00466C6D: mov edx, dword ptr [0x5bdc54]; 00466C73: mov eax, dword ptr [edx*4 + 0xa94e84]; 00466C7A: test eax, eax; 00466C7C: je 0x466c82; 00466C7E: push ecx; 00466C7F: call eax; 00466C81: pop ecx; 00466C82: ret.",
-   "fixture_provenance": "Seeds sortDraw+0xC with an inner object whose byte at +0x70 is 1 (second object with the byte clear), writes index 3 into global 0x005BDC54 and the faked active entry 0x0048F530 into table slot 0x00A94E84+12. A third case leaves the table slot zero.",
-   "observables": [
-    "the flagged case records a call with the inner object pointer; the cleared-flag and zero-handler cases record no call"
-   ],
-   "side_effects": [
-    "tests byte +0x70 bit 0 of sortDraw->field_0xC, checks the selected handler slot, and calls it cdecl with the inner object pointer through igi_call_guest."
-   ],
-   "test_result": "3 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
-  },
-  "Display_UnsetMode": {
-   "test_node": "tests/native/test_Display_UnsetMode.py::test_Display_UnsetMode_calls_handler_and_clears_state",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00491A50: 00491A50: mov al, byte ptr [0x5ca02d]; 00491A55: test al, al; 00491A57: je 0x491a83; 00491A59: call 0x491e20; 00491A5E: mov ecx, dword ptr [esp + 4]; 00491A62: push ecx; 00491A63: call dword ptr [eax*4 + 0xa94e84]; 00491A6A: add esp, 4; 00491A6D: mov dword ptr [0xc28b58], 0xffffffff; 00491A77: call 0x4b0f70; 00491A7C: mov byte ptr [0x5ca02d], 0; 00491A83: ret.",
-   "fixture_provenance": "Seeds the display-enabled byte 0x005CA02D, method index 2 in 0x00542320, a fake handler 0x0048F530 at table slot 0x00A94E84+8 and mode pointer argument. A second case sets the enabled byte to zero.",
-   "observables": [
-    "the enabled case records a call with the mode pointer, clears 0x005CA02D and writes -1 to 0x00C28B58; the disabled case makes no call and leaves state unchanged"
-   ],
-   "side_effects": [
-    "checks the enabled byte, resolves the method index, calls the selected handler cdecl with the display mode pointer through igi_call_guest, then clears enabled and current-mode globals and runs RenderMode_Deselect."
-   ],
-   "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
-  },
-  "GFXCapsViewer_GetCaps": {
-   "test_node": "tests/native/test_GFXCapsViewer_GetCaps.py::test_GFXCapsViewer_GetCaps_calls_handler_with_caps",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005196F0: 005196F0: call 0x491de0; 005196F5: push 0xa81028; 005196FA: call dword ptr [eax*4 + 0xa94e84]; 00519701: mov eax, dword ptr [esp + 0xc]; 00519705: add esp, 4; 00519708: mov dword ptr [eax], 0xa81028; 0051970E: ret.",
-   "fixture_provenance": "Seeds caps method index 4 in 0x00542310 and a fake handler 0x0048F530 at table slot 0x00A94E84+16, plus task and out buffers.",
-   "observables": [
-    "the handler call argument equals 0x00A81028, and the out buffer receives 0x00A81028"
-   ],
-   "side_effects": [
-    "resolves the caps method index, calls the selected handler cdecl with the global caps structure 0x00A81028 through igi_call_guest, then stores its address through the out pointer."
-   ],
-   "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
-  },
-  "HandiCamFilter_DrawPrim": {
-   "test_node": "tests/native/test_HandiCamFilter_DrawPrim.py::test_HandiCamFilter_DrawPrim_calls_handler_with_primitive",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A4C90: 004A4C90: mov eax, dword ptr [0x935bfc]; 004A4C95: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A4C9C: test eax, eax; 004A4C9E: je 0x4a4cab; 004A4CA0: mov ecx, dword ptr [esp + 4]; 004A4CA4: mov edx, dword ptr [ecx + 0xc]; 004A4CA7: push edx; 004A4CA8: call eax; 004A4CAA: pop ecx; 004A4CAB: ret.",
-   "fixture_provenance": "Seeds the handler-table index global 0x00935BFC with 2, writes the active entry-point native 0x0048F530 into table 0x00A94E84+2*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.",
-   "observables": [
-    "the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call"
-   ],
-   "side_effects": [
-    "reads index 0x00935BFC, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero."
-   ],
-   "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
-  },
-  "LineFilter_DrawPrim": {
-   "test_node": "tests/native/test_LineFilter_DrawPrim.py::test_LineFilter_DrawPrim_calls_handler_with_primitive",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A3530: 004A3530: mov eax, dword ptr [0x936010]; 004A3535: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A353C: test eax, eax; 004A353E: je 0x4a354b; 004A3540: mov ecx, dword ptr [esp + 4]; 004A3544: mov edx, dword ptr [ecx + 0xc]; 004A3547: push edx; 004A3548: call eax; 004A354A: pop ecx; 004A354B: ret.",
-   "fixture_provenance": "Seeds the handler-table index global 0x00936010 with 4, writes the active entry-point native 0x0048F530 into table 0x00A94E84+4*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.",
-   "observables": [
-    "the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call"
-   ],
-   "side_effects": [
-    "reads index 0x00936010, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero."
-   ],
-   "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
-  },
-  "Texture_ReloadAll": {
-   "test_node": "tests/native/test_Texture_ReloadAll.py::test_Texture_ReloadAll_calls_handler_with_zero",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B26C0: 004B26C0: call 0x4b26f0; 004B26C5: mov ecx, dword ptr [eax*4 + 0xa94e84]; 004B26CC: test ecx, ecx; 004B26CE: je 0x4b26df; 004B26D0: call 0x4b26f0; 004B26D5: push 0; 004B26D7: call dword ptr [eax*4 + 0xa94e84]; 004B26DE: pop ecx; 004B26DF: ret.",
-   "fixture_provenance": "Seeds reload method index 3 in 0x00546F98 and a fake handler 0x0048F530 at table slot 0x00A94E84+12. A second case leaves the slot zero.",
-   "observables": [
-    "the seeded case records a reload handler call with argument 0; the zero-handler case makes no call"
-   ],
-   "side_effects": [
-    "resolves the reload method index and calls the selected handler cdecl with 0 through igi_call_guest when the slot is non-zero."
-   ],
-   "test_result": "2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
-  },
-  "HumanState_Update20": {
-   "test_node": "tests/native/test_HumanState_Update20.py::test_HumanState_Update20_first_branch",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0040AD20: 0040AD20: mov eax, dword ptr [esp + 4]; 0040AD24: mov ecx, dword ptr [eax + 8]; 0040AD27: test cl, 4; 0040AD2A: jne 0x40ad4e; 0040AD2C: mov ecx, dword ptr [eax + 0x10]; 0040AD2F: mov edx, dword ptr [eax + 4]; 0040AD32: mov dword ptr [eax + 0xc], ecx; 0040AD35: mov dword ptr [eax + 0x10], 0x1d; 0040AD3C: mov ecx, dword ptr [edx + 0x74]; 0040AD3F: mov edx, dword ptr [esp + 8]; 0040AD43: push edx; 0040AD44: push eax; 0040AD45: mov dword ptr [eax + 0x14], ecx; 0040AD48: call ecx; 0040AD4A: add esp, 8; 0040AD4D: ret.",
-   "fixture_provenance": "Seeds a 0x400-byte vtable with the real active recorder AppContext_SetActiveCallback (0x0048F180) at each branch offset, a state-machine object with table pointer at +4, flags at +8, previous state at +0x10 and handler sentinel at +0x14, and an actor object. Four cases select the branch (flags 0x0, 0x10004, 0x24, 0x4).",
-   "observables": [
-    "each case records both call arguments at 0x005C8C18/0x005C8C1C as (stateMachine, actor), rotates stateMachine+0xC from +0x10, writes the new state at +0x10 and installs the selected handler at +0x14"
-   ],
-   "side_effects": [
-    "tests flag bits at stateMachine+8 in recovered order, sets the new state and handler slot from the vtable, and calls the handler cdecl with (stateMachine, humanPlayer) through igi_call_guest."
-   ],
-   "test_result": "4 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
-  },
-  "Qvm_CallHandler": {
-   "test_node": "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_calls_handler_with_args",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BD3F0: 004BD3F0: mov eax, dword ptr [esp + 4]; 004BD3F4: test eax, eax; 004BD3F6: jl 0x4bd42c; 004BD3F8: cmp eax, 0x31; 004BD3FB: jge 0x4bd42c; 004BD3FD: mov edx, dword ptr [esp + 8]; 004BD401: test edx, edx; 004BD403: jl 0x4bd42c; 004BD405: cmp edx, 4; 004BD408: jge 0x4bd42c; 004BD40A: lea ecx, [eax + eax*2]; 004BD40D: lea ecx, [edx + ecx*2]; 004BD410: mov ecx, dword ptr [ecx*4 + 0xa96108]; 004BD417: test ecx, ecx; 004BD419: je 0x4bd42c; 004BD41B: push edx; 004BD41C: mov edx, dword ptr [esp + 0x14]; 004BD420: push eax; 004BD421: mov eax, dword ptr [esp + 0x14]; 004BD425: push edx; 004BD426: push eax; 004BD427: call ecx; 004BD429: add esp, 0x10; 004BD42C: ret.",
-   "fixture_provenance": "Seeds table 0x00A96108 at slot (opcode=2, slot=1) with the active entry-point native 0x0048F530, faked as a 4-argument cdecl callee returning 0xCAFEBABE, and passes two allocated pointers. Other cases seed a zero slot, opcode 0x31 and slot 4.",
-   "observables": [
-    "the seeded case records the four call arguments (valueA, valueB, opcode, slot) = (pointerA, pointerB, 2, 1); each guard-rejected case records no call"
-   ],
-   "side_effects": [
-    "checks opcode in [0,0x30], slot in [0,3] and the non-zero table entry, then calls the handler cdecl with (valueA, valueB, opcode, slot) through igi_call_guest."
-   ],
-   "test_result": "4 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler's CodePointer call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
-  },
-  "Water_PushLevel": {
-   "reviewed_at": "2026-12-24",
-   "test_node": "tests/native/test_Water_PushLevel.py::test_Water_PushLevel",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail 0x00518B00: reads water at [esp+4], loads its float level at +0x4c1c with fld m32, stores the 64-bit widened value at 0x00ba2040 with fstp m64, sets renderer slot [0xa44344+0xdfc] to 0x00ba2040, increments the stack counter at 0x00a81020 and stores the water pointer into table 0x00a80308.",
-   "fixture_provenance": "Four cases seed stack counter values 0, 1, 7 and 3, distinct water float fields at +0x4c1c, renderer object at a44344 and stack table entries; the whole water, renderer, counter, table and level slot memory is compared after the call.",
-   "observables": [
-    "counter and stack table after the call versus retail",
-    "renderer slot and 8-byte widened level value at 0x00ba2040",
-    "eax versus retail"
-   ],
-   "side_effects": "writes the widened float, renderer slot, counter and stack table entry",
-   "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
-   "limitations": [
-    "Counter values are sampled at 0, 1, 7 and 3 only."
-   ],
-   "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane"
-  },
-  "Water_PopLevel": {
-   "reviewed_at": "2026-12-24",
-   "test_node": "tests/native/test_Water_PopLevel.py::test_Water_PopLevel",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail 0x00518B40: decrements counter 0x00a81020 and returns zero with renderer slot [0xa44344+0xdfc] cleared when it becomes zero; otherwise reloads the top water pointer from table 0x00a80308+index*4, loads float level at +0x4c1c with fld m32 and stores the widened 64-bit value at 0x00ba2040 with fstp m64, then points the renderer slot at it.",
-   "fixture_provenance": "Four cases seed counter values 1, 2, 5 and 4 with water entries at table indices and distinct float levels; the whole water, renderer, counter, table and level slot memory is compared after the call.",
-   "observables": [
-    "counter and stack table after the call versus retail",
-    "renderer slot and 8-byte widened level value at 0x00ba2040",
-    "eax versus retail"
-   ],
-   "side_effects": "writes the widened float or clears the renderer slot, and updates the counter",
-   "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
-   "limitations": [
-    "Counter values are sampled at 1, 2, 5 and 4 only."
-   ],
-   "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane"
-  },
-  "Water_PostDraw": {
-   "reviewed_at": "2026-12-24",
-   "test_node": "tests/native/test_Water_PostDraw.py::test_Water_PostDraw",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail 0x00518AB0: same pop-level sequence as Water_PopLevel (counter 0x00a81020, table 0x00a80308, renderer slot [0xa44344+0xdfc], level slot 0x00ba2040) with fld m32/fstp m64 widening of the top water's level at +0x4c1c.",
-   "fixture_provenance": "Four cases seed counter values 1, 2, 5 and 4 with water entries at table indices and distinct float levels; the whole water, renderer, counter, table and level slot memory is compared after the call.",
-   "observables": [
-    "counter and stack table after the call versus retail",
-    "renderer slot and 8-byte widened level value at 0x00ba2040",
-    "eax versus retail"
-   ],
-   "side_effects": "writes the widened float or clears the renderer slot, and updates the counter",
-   "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
-   "limitations": [
-    "Counter values are sampled at 1, 2, 5 and 4 only."
-   ],
-   "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane"
-  },
-  "Gun_CollFilter": {
-   "test_node": "tests/native/test_Gun_CollFilter.py::test_Gun_CollFilter",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047A8E0: 47a8e0: push esi; 47a8e1: mov esi, dword ptr [esp + 8]; 47a8e5: push edi; 47a8e6: mov edi, dword ptr [esp + 0x10]; 47a8ea: mov eax, dword ptr [edi + 8]; 47a8ed: cmp eax, esi; 47a8ef: je 0x47a935; 47a8f1: mov ecx, dword ptr [esi + 0x14]; 47a8f4: cmp eax, ecx; 47a8f6: je 0x47a935; 47a8f8: mov eax, dword ptr [edi + 0xc]; 47a8fb: cmp eax, esi; 47a8fd: je 0x47a935; 47a8ff: cmp eax, ecx; 47a901: je 0x47a935; 47a903: test ecx, ecx; 47a905: je 0x47a92f; 47a907: call 0x4d9fa0; 47a90c: push eax; 47a90d: mov eax, dword ptr [esi + 0x14]; 47a910: mov cx, word ptr [eax + 0x1c]; 47a914: push ecx; 47a915: call 0x401cf0; 47a91a: add esp, 8; 47a91d: test al, al; 47a91f: je 0x47a92f; 47a921: mov edx, dword ptr [esi + 0x14]; 47a924: mov eax, dword ptr [edi + 8]; 47a927: cmp eax, dword ptr [edx + 0x130]; 47a92d: je 0x47a935; 47a92f: mov byte ptr [edi], 1; 47a932: pop edi; 47a933: pop esi; 47a934: ret . The decompiled argument was a union of the pseudo high half (extraOutVar) with the low word of a global, wrapped in a (uint16_t) cast; the disassembly loads the word directly (mov cx, word ptr ...) and the cast discards the high half, so the argument is the low word of the global.",
-   "fixture_provenance": "tests/native/test_Gun_CollFilter.py lays out the gun, message and magic object in guest memory (message ids at +8/+0xC, the magic object pointer at gun+0x14, its int16 type at +0x1C and its id at +0x130), seeds the task-type parent chain and the MagicObj type global, and covers every branch against US retail through igi1 DIFF + Unicorn, comparing the message flag byte and the layout.",
-   "observables": [
-    "the watched/allocated windows \u2014 the seeded tables, the message flag byte and the layout \u2014 byte for byte versus retail",
-    "the return (eax) versus retail",
-    "eflags after the call (not compared by the harness)"
-   ],
-   "side_effects": [
-    "each callee updates the module state it owns; the differential compares the resulting memory"
-   ],
-   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
-   "limitations": [
-    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
-   ],
-   "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "SplineObj_GetWaypointCount": {
-   "test_node": "tests/native/test_SplineObj_GetWaypointCount.py::test_SplineObj_GetWaypointCount",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00502130: 502130: mov eax, dword ptr [esp + 4]; 502134: push esi; 502135: push eax; 502136: call 0x4f1030; 50213b: add esp, 4; 50213e: xor esi, esi; 502140: test eax, eax; 502142: jne 0x502146; 502144: pop esi; 502145: ret . The decompiled argument was a union of the pseudo high half (extraOutVar) with the low word of a global, wrapped in a (uint16_t) cast; the disassembly loads the word directly (mov cx, word ptr ...) and the cast discards the high half, so the argument is the low word of the global.",
-   "fixture_provenance": "tests/native/test_SplineObj_GetWaypointCount.py seeds a real task table entry and a child node chain (next pointer at node+0, int16 type at node+0x1C) and sweeps the type-id global over matching, mixed, zero and single-node chains against US retail through igi1 DIFF + Unicorn, comparing eax and the seeded tables.",
-   "observables": [
-    "the watched/allocated windows \u2014 the seeded tables, the message flag byte and the layout \u2014 byte for byte versus retail",
-    "the return (eax) versus retail",
-    "eflags after the call (not compared by the harness)"
-   ],
-   "side_effects": [
-    "each callee updates the module state it owns; the differential compares the resulting memory"
-   ],
-   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
-   "limitations": [
-    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
-   ],
-   "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
-   "reviewed_at": "2026-12-24"
-  },
-  "Mem_PushMode": {
-   "reviewer": "Particle-1 (Capy narrow-stack-param lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "review_commit": "1e2c81a2f",
-   "reviewed_at": "2026-12-24",
-   "test_node": "tests/native/test_Mem_PushMode.py::test_Mem_PushMode_saves_the_mode_byte_and_returns_the_new_index",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "The handler reads the current mode byte at 0x009422FD, decrements the mode stack index at 0x00A960E0, stores the previous byte at 0x009422E8+index, writes the new mode byte and returns the index. 004b0d60 mov eax, dword ptr [0xa960e0]; 004b0d65 mov cl, byte ptr [0x9422fd]; 004b0d6b mov dl, byte ptr [esp + 4]; 004b0d6f dec eax; 004b0d70 mov dword ptr [0xa960e0], eax; 004b0d75 mov byte ptr [0x9422fd], dl; 004b0d7b mov byte ptr [eax + 0x9422e8], cl; 004b0d81 ret",
-   "fixture_provenance": "tests/native/test_Mem_PushMode.py seeds the mode byte at 0x009422FD with 0x11 and the stack index at 0x00A960E0 with 5, passes 0x22 as the (one-byte) argument, and watches the mode byte, the index and the stack slot at 0x009422E8+4. The argument is one byte in retail: 0x004B0D6B reads it with `mov dl, byte ptr [esp + 4]`.",
-   "observables": [
-    "eax (the decremented stack index) versus retail",
-    "the mode byte at 0x009422FD, the index at 0x00A960E0 and the saved byte at 0x009422E8+4 versus retail"
-   ],
-   "side_effects": [
-    "no calls; the only writes are the three globals named above"
-   ],
-   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
-   "limitations": [
-    "One seed (index 5) is exercised; the stack-wrap and index-0 boundaries are not."
-   ],
-   "notes": "",
-   "accepted": true
-  },
-  "App_SetErrorHandlers": {
-   "test_node": "tests/native/test_App_SetErrorHandlers.py::test_App_SetErrorHandlers_installs_the_four_handlers",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00498900: 68 30 89 49 00 push 0x00498930; call 0x004AF8A0 (Error_SetExitHandler); 68 D0 88 49 00 push 0x004988D0; call 0x004AF860 (Error_SetHandler); push 0x004988D0; call 0x004AF880 (Warning_SetHandler); push 0x004988D0; call 0x004AF890 (Error_SetMessageBoxHandler); add esp,0x10; ret.",
-   "fixture_provenance": "tests/native/test_App_SetErrorHandlers.py seeds the 0x20-byte handler block at 0x0093625C with 0xAA and watches the whole block, so a wrong handler value or a wide store into a neighbouring slot fails. Its three callees were also fixed to store 32 bits: they used to write an 8-byte CodePointer, zeroing the exit handler at 0x0093626C when Error_SetHandler ran.",
-   "observables": [
-    "handler words 0x0093625C..0x0093627C versus retail",
-    "the exit/error/warning/message-box handlers after all four calls"
-   ],
-   "side_effects": "calls the four handler setters, which store the guest code pointers at 0x0093626C, 0x00936268, 0x00936274 and 0x0093625C",
-   "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the second handler given the wrong callback and the Warning_SetHandler call dropped, both as DiffResult comparisons.",
-   "limitations": [
-    "The recovered signature is void, so eax is not compared.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body fix for the analyzer entry-recovery leftovers: the bare callback names were refused at takes-func-ptr and now go through igi_guest_function(); the callees Error_SetHandler, Error_SetExitHandler and Warning_SetHandler were storing an 8-byte CodePointer into a 4-byte slot and now store 32 bits.",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24",
-   "status": "VERIFIED"
   },
   "Text_GetWidth": {
    "test_node": "tests/native/test_Text_GetWidth.py::test_Text_GetWidth_widest_frame",

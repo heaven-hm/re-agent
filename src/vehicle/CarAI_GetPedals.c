@@ -17,24 +17,23 @@
 
 void CarAI_GetPedals(float * floatPtr, float * floatPtr2, CarAI * carAI)
 {
-  float * throttle = (float *)igi_ptr((uintptr_t)(floatPtr));
+  rt_native_method_enter(0x00426260u, "CarAI_GetPedals", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(carAI)));
+  uint32_t * throttle = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
   uint32_t * brake = (uint32_t *)igi_ptr((uintptr_t)(floatPtr2));
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(carAI));
-  float floatValue1;
-  float floatValue2;
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((carAI)))));
 
-  floatValue1 = *(float *)(aiState + 100) - *(float *)(*(int32_t *)(aiState + 0x4c) + 0xf8) * 0.026367188;
-  floatValue2 = floatValue1 * 0.01 + *(float *)(*(int32_t *)(aiState + 0x4c) + 0x720);
+  uint32_t floatValue1 = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((aiState + 100))))) - igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x4c)))) + 0xf8))))) * igi_bits_float(0x3cd80000u));
+  uint32_t floatValue2 = igi_float_bits(igi_bits_float(floatValue1) * igi_bits_float(0x3c23d70au) + igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x4c)))) + 0x720))))));
   *throttle = floatValue2;
-  if (0.0 <= floatValue2) {
-    if (1.0 < floatValue2) {
-      *throttle = 1.0;
+  if (igi_bits_float(floatValue2) >= 0.0) {
+    if (igi_bits_float(floatValue2) > 1.0) {
+      *throttle = 0x3f800000;
     }
   }
   else {
-    *throttle = 0.0;
+    *throttle = 0;
   }
-  if ((*(float *)(aiState + 0x70) == 0.0) && (-5.0 <= floatValue1)) {
+  if ((igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x70))))) == 0.0) && (igi_bits_float(floatValue1) >= -5.0)) {
     *brake = 0;
     return;
   }
