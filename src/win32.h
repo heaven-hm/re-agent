@@ -380,6 +380,12 @@ void igi_x87_set_control(uint32_t control);
 uint32_t igi_x87_status(void);
 void igi_x87_set_status(uint32_t status);
 
+/* The x87 int<->float conversions (runtime/src/main.c), so a recovered body can model
+ * `fild m32; fstp m32` and `fld m32; fistp m32` without naming a C float or double type.
+ * Both honour the guest control word's rounding mode. */
+uint32_t igi_x87_i32_to_f32(uint32_t value);   /* fild m32; fstp m32  int32 -> float32 bits */
+int32_t igi_x87_f32_to_i32(uint32_t bits);     /* fld m32; fistp m32  float32 bits -> int32 */
+
 /* The x87 compare instructions set C3 for both "equal" and "unordered", and the
  * retail code tests C3 (`fnstsw ax; test ah, 0x40`) to accept a component. C's
  * `==` is false for NaN, so use this when reproducing that test. */
