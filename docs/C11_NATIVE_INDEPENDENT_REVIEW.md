@@ -9300,9 +9300,9 @@ Oracle bucket (1441 retail-evidenced functions):
 - Fixture provenance: Seeds a sub-level whose +8 points to a list-head cell; the cell +0x1c carries event index 7 and its first dword points to a terminal node. A handler-table entry at 0x00A970E0+7*4 is faked, with zero-slot and no-list cases.
 - Observables compared: the list handler receives the list-head pointer, the event slot is looked up by its 16-bit index, and no handler call occurs for a zero slot or empty list.
 - Side effects: reads the sub-level+8 list head, pushes it into the 0x00AFA6E0 stack, looks up the 0x00A970E0 event table by the node +0x1C index, calls the handler through igi_guest_code_pointer/igi_call_guest, then restores the depth.
-- Test result: 3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Test result: 3 differential cases IDENTICAL against retail at this head; the body dispatches from build/gen/src_dispatch.c. Two mutations (the handler argument changed to the sub-level pointer, and the node event-index offset 0x1C changed to 0x20) each turned the dedicated test red with the native still active.
 - Limitations: Recorded from the dedicated differential fixture on this head.
-- Notes: 
+- Notes: The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest(). Guest addresses are carried as uint32_t throughout: the body no longer casts (uint32_t *)(uintptr_t), which the bridge refused as host-width-type and which left the hook present while the native stayed out of the dispatch table.
 
 ### `Level_Run` @ `0x004F0580`
 
