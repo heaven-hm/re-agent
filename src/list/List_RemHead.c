@@ -17,19 +17,16 @@
 
 Node * List_RemHead(List * list)
 {
-  int32_t * list_ptr = (int32_t *)igi_ptr((uintptr_t)(list));
-  int32_t * first_node;
-  int32_t next_node;
-
-  first_node = ((int32_t *)igi_ptr((uintptr_t)(*list_ptr)));
-  if (first_node == list_ptr + 1) {
-    return (Node *)((int32_t *)0x0);
+  rt_native_method_enter(0x004AF930u, "List_RemHead", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(list)));
+  int32_t list_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((list)))));
+  uint32_t first_node = *((uint32_t *)igi_ptr((uintptr_t)(list_address)));
+  if ((int32_t)first_node == list_address + 4) {
+    return (Node *)0;
   }
-  next_node = *first_node;
-  *list_ptr = next_node;
-  *((int32_t **)igi_ptr((uintptr_t)((next_node + 4)))) = list_ptr;
-  first_node[1] = 0;
-  *first_node = 0;
-  return (Node *)(first_node);
-
+  uint32_t next_node = *((uint32_t *)igi_ptr((uintptr_t)(first_node)));
+  *((uint32_t *)igi_ptr((uintptr_t)(list_address))) = next_node;
+  *((uint32_t *)igi_ptr((uintptr_t)((next_node + 4)))) = (uint32_t)list_address;
+  *((uint32_t *)igi_ptr((uintptr_t)((first_node + 4)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(first_node))) = 0;
+  return ((Node *)igi_ptr((uintptr_t)(igi_guest_ptr(first_node))));
 }
