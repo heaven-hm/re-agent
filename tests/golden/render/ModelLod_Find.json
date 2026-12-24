@@ -1,0 +1,371 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ModelLod_Find_first_node-0",
+   "expected": {
+    "eax": 11542528,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10808416,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0010b0000000000000000000000000000000000000000000000000000000000000000000000000000020b00000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "6c6f643000"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6c6f643100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "6c6f643200"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "6c6f643000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0d8cbc14e35e36b91c0abbaaf6ad7d7550dd3158fc0bb1d14cc706a3bf3c7b5a",
+   "inputs": {
+    "args": [
+     11558912
+    ],
+    "mem": [
+     {
+      "addr": 10808416,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0010b0000000000000000000000000000000000000000000000000000000000000000000000000000020b00000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "6c6f643000"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6c6f643100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "6c6f643200"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "6c6f643000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_Find:0",
+    "test_node": "tests/native/test_ModelLod_Find.py::test_ModelLod_Find_first_node"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelLod_Find_second_node-1",
+   "expected": {
+    "eax": 11546624,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10808416,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0010b0000000000000000000000000000000000000000000000000000000000000000000000000000020b00000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "6c6f643000"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6c6f643100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "6c6f643200"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "6c6f643100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3417835ba12be5c22c1a9c1f20f13a03bb64babebfe1a198313dfd85e1104938",
+   "inputs": {
+    "args": [
+     11558912
+    ],
+    "mem": [
+     {
+      "addr": 10808416,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0010b0000000000000000000000000000000000000000000000000000000000000000000000000000020b00000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "6c6f643000"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6c6f643100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "6c6f643200"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "6c6f643100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_Find:1",
+    "test_node": "tests/native/test_ModelLod_Find.py::test_ModelLod_Find_second_node"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelLod_Find_miss-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10808416,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0010b0000000000000000000000000000000000000000000000000000000000000000000000000000020b00000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "6c6f643000"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6c6f643100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "6c6f643200"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "616273656e7400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fec1668fb5702c2f9a7fa2c6b7eadb98da15591d0965278e38089b50267b668b",
+   "inputs": {
+    "args": [
+     11558912
+    ],
+    "mem": [
+     {
+      "addr": 10808416,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0010b0000000000000000000000000000000000000000000000000000000000000000000000000000020b00000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000000000000050b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0040b000000000000051b000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000052b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "6c6f643000"
+     },
+     {
+      "addr": 11555072,
+      "bytes": "6c6f643100"
+     },
+     {
+      "addr": 11555328,
+      "bytes": "6c6f643200"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "616273656e7400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_Find:2",
+    "test_node": "tests/native/test_ModelLod_Find.py::test_ModelLod_Find_miss"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "151e48440a4f148d270e57b977bc57d353178be96ca38fba96c2066cdcff05c5",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T11:17:26Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "8738d56b577fb6418117bf0537d6f3a16a488cfa1246bea95d23111f2e521d5d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@7cd77462a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5041712,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "render",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/render/ModelLod_Find.c",
+  "symbol": "ModelLod_Find"
+ }
+}
