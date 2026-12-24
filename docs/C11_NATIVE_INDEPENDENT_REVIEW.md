@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 756 |
-| - oracle bucket | 756 |
+| VERIFIED (total) | 758 |
+| - oracle bucket | 758 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 756 |
+| VERIFIED | 758 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9148,6 +9148,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: While building this fixture the bucket sentinel link was found wrong: a removed node's prev link must name the slot that points at it, otherwise List_Remove leaves the bucket head on the freed node and the next lookup loops. Fixed in tests/symbol_table_fixtures.py.
 
+### `Door_FindNearest` @ `0x00446470`
+
+- Source: `src/world/Door_FindNearest.c`
+- Test: `tests/native/test_Door_FindNearest.py::test_Door_FindNearest_updates_query_when_inside_radius`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00446470, executed in the Unicorn oracle.
+- Fixture provenance: A query point within the seeded radius of the door.
+- Observables compared: query distance and nearest pointer
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Text_GetRect` @ `0x004B6F90`
+
+- Source: `src/menu/Text_GetRect.c`
+- Test: `tests/native/test_Text_GetRect.py::test_Text_GetRect_returns_rounded_text_rect`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B6F90, executed in the Unicorn oracle.
+- Fixture provenance: A text item with fractional coordinates, a one-frame grid width, and a sprite height.
+- Observables compared: rect x, y, width, height
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9250,7 +9274,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2159 retail-evidenced functions; only the entries
+1. Manually inspect the 2161 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

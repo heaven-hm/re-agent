@@ -687,3 +687,5 @@ LocalDevice_Register	0x005098B0	cdecl	c3 at 0x005098C2 -- plain `ret`, caller po
 Vec3_RayPlane	0x004B2C70	cdecl	c3 at 0x004B2CF8 -- `ret` with no immediate, cdecl
 MenuText_Shutdown	0x004213E0	cdecl	c3 at 0x0042142C -- bare `ret`, the void(void) body pops nothing; MenuText_Shutdown
 SoundSys_Shutdown	0x004E63E0	cdecl	c3 at 0x004E652A -- bare `ret`, the void(void) body pops nothing; SoundSys_Shutdown
+Door_FindNearest	0x00446470	cdecl	c3 at 0x004464A9 -- `ret` with no immediate, cdecl
+Text_GetRect	0x004B6F90	cdecl	c3 at 0x004B6FF2 -- `ret` with no immediate, cdecl
