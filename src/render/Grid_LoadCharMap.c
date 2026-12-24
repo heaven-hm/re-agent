@@ -17,6 +17,7 @@
 
 Grid * Grid_LoadCharMap(const char * text2, Sprite * sprite)
 {
+  rt_native_method_enter(0x004B75C0u, "Grid_LoadCharMap", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(sprite)));
   int32_t data = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text2)))));
   uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sprite)))));
   uint8_t uintValue1;

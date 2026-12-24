@@ -17,22 +17,23 @@
 
 void Level_SetTaskId(int intValue, Task * task2)
 {
+  rt_native_method_enter(0x004F1090u, "Level_SetTaskId", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
   int32_t itemId = (int32_t)(intValue);
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(task2));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   int32_t * ptrVal1;
   uint32_t uintValue2;
 
   ptrVal1 = ((int32_t *)igi_ptr((uintptr_t)((&globalData_00a71890)[itemId])));
   if (ptrVal1 != (int32_t *)0x0) {
     if (*ptrVal1 != 0) {
-      Error_Show((const char *)(uintptr_t)(string_LevelQTaskID_d_already_defined_0054e0a0), itemId);
+      Error_Show(((const char *)igi_ptr((uintptr_t)((string_LevelQTaskID_d_already_defined_0054e0a0)))), itemId);
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    TaskRef_Remove((Task **)(uintptr_t)(ptrVal1));
+    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((ptrVal1)))));
   }
-  uintValue2 = TaskRef_Add((Task *)(uintptr_t)(task));
+  uintValue2 = TaskRef_Add(((Task *)igi_ptr((uintptr_t)((task)))));
   (&globalData_00a71890)[itemId] = uintValue2;
   return;
 

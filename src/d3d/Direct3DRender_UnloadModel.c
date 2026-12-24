@@ -17,6 +17,7 @@
 
 void Direct3DRender_UnloadModel(MeshLoadArg * meshLoadArg)
 {
+  rt_native_method_enter(0x0049FE60u, "Direct3DRender_UnloadModel", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(meshLoadArg)));
   int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(meshLoadArg));
   int32_t intValue1;
   int32_t intValue2;
