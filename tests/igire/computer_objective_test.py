@@ -51,15 +51,6 @@ OBJ_PARAMS, CUR_OBJ = 0x005BDC6C, 0x005BDC78
 # --- DefineComputerLimit ------------------------------------------------------
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="C11 body defect, measured 2026-12-23: retail 0x00466F10 is "
-    "`mov eax,[esp+4]; mov [0x5BDC68],eax; ret`, so the global must hold the argument. "
-    "src/menu/ComputerLimit_Create.c stores igi_guest_addr(igi_ptr(arg)), which round-trips "
-    "to arg+4 for a 0x40-byte heap allocation (task 0x02000010 -> 0x02000014). "
-    "The case goes green the moment the body stores the argument, and strict=True then fails "
-    "until this marker is removed.",
-)
 def test_limit_create(h) -> None:
     # IGI-RE's compare() saw every changed word in the image; this harness sees
     # the registered buffers plus the regions named here, so the global the body
