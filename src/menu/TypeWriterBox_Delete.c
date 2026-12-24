@@ -17,21 +17,22 @@
 
 void TypeWriterBox_Delete(TypeWriterBox * typeWriterBox)
 {
-  int32_t typewriter = (int32_t)igi_guest_addr((const void *)(typeWriterBox));
-  int32_t * ptrVal1;
+  rt_native_method_enter(0x0041A3C0u, "TypeWriterBox_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(typeWriterBox)));
+  int32_t typewriter = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((typeWriterBox)))));
   int32_t deactivateEvent;
+  int32_t index;
 
-  ptrVal1 = (int32_t *)(typewriter + 0x78);
-  deactivateEvent = 4;
-  do {
-    if (*ptrVal1 != 0) {
-      Text_Free((Text *)(uintptr_t)(*ptrVal1));
+  for (index = 0; index < 4; index = index + 1) {
+    int32_t text = *((int32_t *)igi_ptr((uintptr_t)((typewriter + 0x78 + index * 4))));
+    if (text != 0) {
+      Text_Free(((Text *)igi_ptr((uintptr_t)(text))));
     }
-    ptrVal1 = ptrVal1 + 1;
-    deactivateEvent = deactivateEvent + -1;
-  } while (deactivateEvent != 0);
+  }
   deactivateEvent = Level_GetDeactivateEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(typewriter + 0x1c)])(typewriter);
+  {
+    GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + ((deactivateEvent * 0x180 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((typewriter + 0x1c))))) * 4u));
+    uint32_t arguments[1] = { (uint32_t)typewriter };
+    (void)igi_call_guest(handler, 1u, arguments);
+  }
   return;
-
 }
