@@ -17,11 +17,12 @@
 
 void AmbientArea_Delete(AmbientArea * ambientArea)
 {
+  rt_native_method_enter(0x0044C700u, "AmbientArea_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ambientArea)));
   int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ambientArea)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x1b8)))) != 0) {
-    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x1b8))))));
+    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x1b8)))))))));
   }
-  VarString_Free((VarString *)(uintptr_t)(valueA + 0x1bc));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((valueA + 0x1bc)))));
   return;
 
 }
