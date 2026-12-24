@@ -1,0 +1,329 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Anim_SetSpeed-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10831448,
+      "bytes": "00009645"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11599876,
+      "bytes": "00000200"
+     },
+     {
+      "addr": 11600000,
+      "bytes": "0000b200"
+     },
+     {
+      "addr": 11665440,
+      "bytes": "0000b300"
+     },
+     {
+      "addr": 11730960,
+      "bytes": "0000b400"
+     },
+     {
+      "addr": 11796488,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11796520,
+      "bytes": "00009645"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "38f766081e4ac14668cc785db039f8760e887fa494cda0e5f33017dac510077e",
+   "inputs": {
+    "args": [
+     11534336,
+     0,
+     1065353216
+    ],
+    "mem": [
+     {
+      "addr": 10831448,
+      "bytes": "00009645"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11599876,
+      "bytes": "00000200"
+     },
+     {
+      "addr": 11600000,
+      "bytes": "0000b200"
+     },
+     {
+      "addr": 11665440,
+      "bytes": "0000b300"
+     },
+     {
+      "addr": 11730960,
+      "bytes": "0000b400"
+     },
+     {
+      "addr": 11796488,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11796520,
+      "bytes": "44332211"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Anim_SetSpeed:0",
+    "test_node": "tests/native/test_Anim_SetSpeed.py::test_Anim_SetSpeed"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Anim_SetSpeed-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10831448,
+      "bytes": "00009645"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11600008,
+      "bytes": "00000200"
+     },
+     {
+      "addr": 11600132,
+      "bytes": "0000b200"
+     },
+     {
+      "addr": 11665440,
+      "bytes": "0000b300"
+     },
+     {
+      "addr": 11730960,
+      "bytes": "0000b400"
+     },
+     {
+      "addr": 11796488,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11796520,
+      "bytes": "00001646"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "eea2aee21a58fd82f2c2c15b5153f56d753dd2c4ef6561152b6f6cd02bd5c74d",
+   "inputs": {
+    "args": [
+     11534336,
+     1,
+     1073741824
+    ],
+    "mem": [
+     {
+      "addr": 10831448,
+      "bytes": "00009645"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11600008,
+      "bytes": "00000200"
+     },
+     {
+      "addr": 11600132,
+      "bytes": "0000b200"
+     },
+     {
+      "addr": 11665440,
+      "bytes": "0000b300"
+     },
+     {
+      "addr": 11730960,
+      "bytes": "0000b400"
+     },
+     {
+      "addr": 11796488,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11796520,
+      "bytes": "44332211"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Anim_SetSpeed:1",
+    "test_node": "tests/native/test_Anim_SetSpeed.py::test_Anim_SetSpeed"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Anim_SetSpeed-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10831448,
+      "bytes": "00009645"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11600140,
+      "bytes": "00000200"
+     },
+     {
+      "addr": 11600264,
+      "bytes": "0000b200"
+     },
+     {
+      "addr": 11665440,
+      "bytes": "0000b300"
+     },
+     {
+      "addr": 11730960,
+      "bytes": "0000b400"
+     },
+     {
+      "addr": 11796488,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11796520,
+      "bytes": "000096c5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "19f9afeb031845477a3226f50a010506a83139d72bff45e33526ac22e0f8fc0a",
+   "inputs": {
+    "args": [
+     11534336,
+     2,
+     3212836864
+    ],
+    "mem": [
+     {
+      "addr": 10831448,
+      "bytes": "00009645"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11600140,
+      "bytes": "00000200"
+     },
+     {
+      "addr": 11600264,
+      "bytes": "0000b200"
+     },
+     {
+      "addr": 11665440,
+      "bytes": "0000b300"
+     },
+     {
+      "addr": 11730960,
+      "bytes": "0000b400"
+     },
+     {
+      "addr": 11796488,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11796520,
+      "bytes": "44332211"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Anim_SetSpeed:2",
+    "test_node": "tests/native/test_Anim_SetSpeed.py::test_Anim_SetSpeed"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "6d8ffc9a7d2eb006e6898c1229a3edf00a67bc48126871e58cf9529b9983d7e4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T21:17:45Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "401c9cc5e99d85e0d18f27f6395ca8f0faa3e60d51ecff5144513769f08565d5",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@542a7c0d6"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5072256,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "anim",
+  "nargs": 3,
+  "ret_mask": 0,
+  "signature": "void Anim_SetSpeed(BoneObj * boneObj, int intValue, uint32_t speed_bits)",
+  "source": "src/anim/Anim_SetSpeed.c",
+  "symbol": "Anim_SetSpeed"
+ }
+}

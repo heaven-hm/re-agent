@@ -17,17 +17,20 @@
 
 void HumanView_GetMatrix(Matrix * matrix, HumanView * humanView)
 {
+  rt_native_method_enter(0x00465880u, "HumanView_GetMatrix", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(matrix)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanView)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(matrix));
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  uint32_t view = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanView)))));
 
-  uintPtr2 = (uint32_t *)(vector + 0xf8);
-  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *out = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    out = out + 1;
-  }
+  out[0] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0xf8));
+  out[1] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0xfc));
+  out[2] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0x100));
+  out[3] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0x104));
+  out[4] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0x108));
+  out[5] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0x10c));
+  out[6] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0x110));
+  out[7] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0x114));
+  out[8] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0x118));
+  out[9] = *(uint32_t *)igi_ptr((uintptr_t)(view + 0x11c));
   return;
 
 }

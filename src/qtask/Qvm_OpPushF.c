@@ -17,9 +17,14 @@
 
 void Qvm_OpPushF(Qvm * qvm)
 {
-  int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(qvm));
-  Qvm_PushFloat((Qvm *)(uintptr_t)(virtualMachine), (float)(*((uint32_t *)igi_ptr((uintptr_t)((*virtualMachine + 1 + virtualMachine[5]))))));
-  virtualMachine[5] = virtualMachine[5] + 5;
+  rt_native_method_enter(0x004BE9A0u, "Qvm_OpPushF", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)));
+  uint32_t machine = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((qvm)))));
+  uint32_t code_base = *(uint32_t *)igi_ptr((uintptr_t)machine);
+  uint32_t code_offset = *(uint32_t *)igi_ptr((uintptr_t)(machine + 0x14u));
+  uint32_t value_bits = *(uint32_t *)igi_ptr((uintptr_t)(code_base + code_offset + 1u));
+
+  Qvm_PushFloat(((Qvm *)igi_ptr((uintptr_t)(machine))), value_bits);
+  *(uint32_t *)igi_ptr((uintptr_t)(machine + 0x14u)) = code_offset + 5u;
   return;
 
 }
