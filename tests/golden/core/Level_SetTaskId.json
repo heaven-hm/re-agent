@@ -1,0 +1,148 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Level_SetTaskId_allocates_and_stores_a_task_reference-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5667896,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 5667900,
+      "bytes": "0001b100"
+     },
+     {
+      "addr": 5667904,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "10000000"
+     },
+     {
+      "addr": 5667916,
+      "bytes": "00000200"
+     },
+     {
+      "addr": 10950812,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534360,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0000b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11730944,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "21e141bd1b0e0330994d8955f2cddd4c7429fbf62b9b787a05b004b074b93eda",
+   "inputs": {
+    "args": [
+     3,
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 5667896,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 5667900,
+      "bytes": "0001b100"
+     },
+     {
+      "addr": 5667904,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "10000000"
+     },
+     {
+      "addr": 5667916,
+      "bytes": "00000200"
+     },
+     {
+      "addr": 10950812,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000005000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11600128,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11730944,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_SetTaskId:0",
+    "test_node": "tests/native/test_Level_SetTaskId.py::test_Level_SetTaskId_allocates_and_stores_a_task_reference"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "07e93d64c7e7be2f292116ee5ed3e8f6ea3ecc22e93d8a660f05c986f256ccf8",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T04:28:03Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "ef470d7a4a0ccc25b899faa6d01a22efe6798e5847fe6041d119dffbf08595ac",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@4c252b83e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5181584,
+  "arg_is_ptr": [
+   1
+  ],
+  "module": "core",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Level_SetTaskId(int intValue, Task * task2)",
+  "source": "src/core/Level_SetTaskId.c",
+  "symbol": "Level_SetTaskId"
+ }
+}

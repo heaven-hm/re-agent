@@ -17,16 +17,17 @@
 
 void Radio_Delete(Radio * radio)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(radio));
+  rt_native_method_enter(0x0043B110u, "Radio_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(radio)));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((radio)))));
   uint32_t type;
 
   type = ExplodeObject_GetType();
-  (**(CodePointer **)(&globalData_00a976e0 + (type & 0xffff) * 4))(result);
-  if (*(int32_t *)(result + 0x238) != 0) {
-    TaskRef_Remove((Task **)(uintptr_t)(*(int32_t *)(result + 0x238)));
-    *(uint32_t *)(result + 0x238) = 0;
+  { GuestCodePointer handler = igi_guest_code_pointer(0x00a976e0u + ((type & 0xffff) * 4)); uint32_t arguments[1] = { result }; (void)igi_call_guest(handler, 1u, arguments); }
+  if (*((int32_t *)igi_ptr((uintptr_t)((result + 0x238)))) != 0) {
+    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((result + 0x238)))))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((result + 0x238)))) = 0;
   }
-  VarString_Free((VarString *)(uintptr_t)(result + 0x244));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((result + 0x244)))));
   return;
 
 }
