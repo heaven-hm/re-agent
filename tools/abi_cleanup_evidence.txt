@@ -654,5 +654,8 @@ Texture_Shutdown	0x004B2250	cdecl	c3 at 0x004B22E4 -- plain `ret`, caller pops (
 World_Shutdown	0x004C5AA0	cdecl	c3 at 0x004C5B15 -- plain `ret`, caller pops (void, no arguments)
 QCube_Shutdown	0x004D1260	cdecl	c3 at 0x004D12BA -- plain `ret`, caller pops (void, no arguments)
 Lzss_AddString	0x00530630	cdecl	ret with no immediate at the end of 0x00530649 -- caller pops the four arguments
+TransContext_Project	0x00497F20	cdecl	c3 at 0x00497FF6 -- `ret` with no immediate, cdecl
+View_Project	0x00470EC0	cdecl	c3 at 0x00470F61 -- `ret` with no immediate, cdecl
+RainObj_IsCameraOutside	0x004F6FE0	cdecl	c3 at 0x004F70A1 -- `ret` with no immediate, cdecl
 ControlsMenu_Shutdown	0x00423F90	cdecl	c3 at 0x00423FBC -- bare `ret`, the void(void) body pops nothing; ControlsMenu_Shutdown
 MenuWindow_Shutdown	0x00424790	cdecl	c3 at 0x00424848 -- bare `ret`, the void(void) body pops nothing; MenuWindow_Shutdown
