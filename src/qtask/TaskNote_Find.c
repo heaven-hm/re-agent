@@ -17,26 +17,23 @@
 
 TaskNote * TaskNote_Find(Task * task2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-  int32_t intValue3;
+  rt_native_method_enter(0x004F11A0u, "TaskNote_Find", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
+  int32_t hash = (int32_t)TaskRef_Hash((uint32_t)task);
+  uint32_t slot_address = 0x00A70CA8u + (uint32_t)(hash * 12);
+  uint32_t node_address = *((uint32_t *)igi_ptr((uintptr_t)(slot_address)));
+  uint32_t next_address = *((uint32_t *)igi_ptr((uintptr_t)(node_address)));
 
-  intValue3 = TaskRef_Hash(task);
-  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((&globalData_00a70ca8)[intValue3 * 3])));
-  uintPtr2 = *((uint32_t **)igi_ptr((uintptr_t)((&globalData_00a70ca8)[intValue3 * 3])));
-  do {
-    if (uintPtr2 == (uint32_t *)0x0) {
-      return (TaskNote *)((uint32_t *)0x0);
+  while (next_address != 0) {
+    uint32_t task_field_address = *((uint32_t *)igi_ptr((uintptr_t)(node_address + 8)));
+    uint32_t note_task = *((uint32_t *)igi_ptr((uintptr_t)(task_field_address)));
+    if (note_task == 0) {
+      TaskNote_Free((TaskNote *)igi_ptr((uintptr_t)(node_address)));
+    } else if (note_task == (uint32_t)task) {
+      return (TaskNote *)igi_ptr((uintptr_t)(node_address));
     }
-    if (*((int32_t *)igi_ptr((uintptr_t)(uintPtr1[2]))) == 0) {
-      TaskNote_Free((TaskNote *)(uintptr_t)(uintPtr1));
-    }
-    else if (*((int32_t *)igi_ptr((uintptr_t)(uintPtr1[2]))) == task) {
-      return (TaskNote *)(uintPtr1);
-    }
-    uintPtr1 = uintPtr2;
-    uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
-  } while( true );
-
+    node_address = next_address;
+    next_address = *((uint32_t *)igi_ptr((uintptr_t)(node_address)));
+  }
+  return (TaskNote *)0;
 }
