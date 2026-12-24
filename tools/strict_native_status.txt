@@ -11,23 +11,25 @@
 # Shape: `key: value`, one per line. Numbers are measured, never estimated.
 
 status: NOT ACHIEVED
-# NOT ACHIEVED means native mode does not boot the game: it is refused before the entry
-# point runs. ACHIEVED would need a measured run that reaches the game loop with zero guest
-# game-code execution; nothing here may say ACHIEVED on the strength of a build succeeding.
+# NOT ACHIEVED means native mode does not boot the game loop with zero guest game-code
+# execution. It may still execute C11 bodies on the way: since the entry-point x87 register
+# landed, AppMain_WinMain *runs* and the boot stops at the next unregistered native. ACHIEVED
+# would need a measured run that reaches the game loop with zero guest game-code execution;
+# nothing here may say ACHIEVED on the strength of a build succeeding.
 
-frontier_symbol: AppMain_WinMain
-frontier_address: 0x0048F530
+frontier_symbol: AppContext_SetCountry
+frontier_address: 0x0048F300
 frontier_caller: FDFDFD00
-refusal_text: native mode: cannot execute AppMain_WinMain @ 0048F530 (caller FDFDFD00): no registered native C11 implementation
-c11_calls_measured: 0
-active_functions_compiled: 1713
+refusal_text: native mode: cannot execute AppContext_SetCountry @ 0048F300 (caller FDFDFD00): no registered native implementation
+c11_calls_measured: 1
+active_functions_compiled: 1714
 
-blocking_stage: abi
-blocking_reason: uses-x87
-blocking_evidence: fld dword ptr [esp+0x10] (d9442410) at 0x0048F7A5 -- the FPU rounding-mode self-check retail performs, which the recovered body reproduces on purpose
-cleared_when: the bridge accepts an x87-bearing body at stage abi (an x87 ABI path that models the register stack and control word, not a mask), and AppMain_WinMain then appears in build/gen/src_dispatch.c; the same head must then show c11_calls_measured greater than zero and a frontier past this address
+blocking_stage: safety
+blocking_reason: gate-fail
+blocking_evidence: the bridge's safety stage refuses the body with evidence gate=FAIL -- the recovery-confidence gate, not a differential mismatch (its direct differential, tests/test_direct_diff_setcountry.py, passes). Frontier evidence: two identical headless native boots both print the refusal_text line at 0.021s and 0.064s and then "src C11 execution summary: 1 calls across 1714 active functions", so exactly one C11 body ran before the stop, and it is AppMain_WinMain
+cleared_when: AppContext_SetCountry passes the recovery-confidence gate so it appears in build/gen/src_dispatch.c; the boot must then advance past 0x0048F300 with c11_calls_measured greater than 1 and a frontier further into the entry chain
 
 measured_at: 2026-12-23
-measured_head: 5a7d3e40a
-measured_binary_sha256: 2cbcdea9f15b5a8fec8e574869136368ea4985c394bcadf0523154957f85595c
-measured_by: live strict gate, from-scratch build, `python3 tools/igi_verify.py --strict --scope live`
+measured_head: 94a70b848
+measured_binary_sha256: d9a236f256387fd4a48425ce2f708a347e591dfa85d2fd7ff74d749e7d8cfacf
+measured_by: from-scratch build at 4fdbac1fc (rm -rf build build/gen, cmake -G Ninja -DCMAKE_BUILD_TYPE=Release), then two `IGI_EXEC_MODE=native IGI_HEADLESS=1 ./build/igi1` runs; re-confirmed after each develop merge -- f5ef967db (develop f6ee5d716) and a4983d0de (develop 3673aa409), 7f577cd72 (develop 2ff5598fc), c321626d0 (develop 10e1ba932, v0.2.0) -- and again after AppMain_WinMain's signature gained its fourth parameter and its __stdcall marker (ret 0x10), where two more runs print the same frontier and the rebuilt igi1 is 78836398...
