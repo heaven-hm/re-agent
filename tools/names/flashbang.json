@@ -1,0 +1,203 @@
+{
+  "module": "flashbang",
+  "functions": {
+    "FlashBang_Explode": {
+      "address": "0047E9A0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "uintValue1",
+          "type": "uint16_t",
+          "name": "task_type"
+        },
+        {
+          "index": 1,
+          "original": "charPtr2",
+          "type": "CodePointer *",
+          "name": "type_handler"
+        },
+        {
+          "index": 3,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "flash_task"
+        },
+        {
+          "index": 4,
+          "original": "ptrVal5",
+          "type": "int32_t *",
+          "name": "walk_cursor"
+        },
+        {
+          "index": 5,
+          "original": "list",
+          "type": "int32_t",
+          "name": "human_list"
+        },
+        {
+          "index": 6,
+          "original": "event",
+          "type": "uint32_t",
+          "name": "event_index"
+        },
+        {
+          "index": 7,
+          "original": "intValue8",
+          "type": "int32_t",
+          "name": "scratch_int"
+        },
+        {
+          "index": 8,
+          "original": "intValue9",
+          "type": "int32_t",
+          "name": "human_slot_offset"
+        },
+        {
+          "index": 9,
+          "original": "localVar_10",
+          "type": "int32_t *",
+          "name": "hole_target"
+        },
+        {
+          "index": 10,
+          "original": "localVar_c",
+          "type": "uint32_t",
+          "name": "hole_radius"
+        },
+        {
+          "index": 11,
+          "original": "stackInt_8",
+          "type": "int32_t",
+          "name": "hole_depth"
+        },
+        {
+          "index": 12,
+          "original": "stackUint_4",
+          "type": "uint32_t",
+          "name": "hole_size"
+        }
+      ],
+      "body_digest": "83525e9c530435e4bff46ecbad6132ae9632a76dd8b104f5462f699816acc5f7"
+    },
+    "FlashBang_Run": {
+      "address": "0047E820",
+      "locals": [
+        {
+          "index": 1,
+          "original": "uintPtr1",
+          "type": "uint32_t *",
+          "name": "position_vec"
+        },
+        {
+          "index": 2,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "flash_object"
+        },
+        {
+          "index": 3,
+          "original": "random",
+          "type": "uint32_t",
+          "name": "random_state"
+        },
+        {
+          "index": 4,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "sound_task"
+        },
+        {
+          "index": 5,
+          "original": "uintPtr5",
+          "type": "uint32_t *",
+          "name": "source_word"
+        },
+        {
+          "index": 6,
+          "original": "uintPtr6",
+          "type": "uint32_t *",
+          "name": "target_word"
+        },
+        {
+          "index": 7,
+          "original": "floatValue7",
+          "type": "long double",
+          "name": "random_sweep"
+        },
+        {
+          "index": 8,
+          "original": "floatValue8",
+          "type": "long double",
+          "name": "random_spread"
+        },
+        {
+          "index": 9,
+          "original": "stackUint_40",
+          "type": "uint32_t",
+          "name": "spawn_velocity"
+        },
+        {
+          "index": 10,
+          "original": "stackUint_3c",
+          "type": "uint32_t",
+          "name": "spawn_spin"
+        },
+        {
+          "index": 11,
+          "original": "stackFloat_38",
+          "type": "float",
+          "name": "spawn_size"
+        },
+        {
+          "index": 12,
+          "original": "stackBytes_34",
+          "type": "uint32_t",
+          "name": "spawn_position"
+        },
+        {
+          "index": 13,
+          "original": "stackUint_1c",
+          "type": "uint32_t",
+          "name": "ai_message_kind"
+        },
+        {
+          "index": 14,
+          "original": "stackUint_18",
+          "type": "uint32_t",
+          "name": "ai_message_sender"
+        },
+        {
+          "index": 15,
+          "original": "stackUint_14",
+          "type": "uint32_t",
+          "name": "ai_message_team"
+        },
+        {
+          "index": 16,
+          "original": "stackUint_10",
+          "type": "uint32_t",
+          "name": "ai_message_range"
+        },
+        {
+          "index": 17,
+          "original": "stackUintPtr_c",
+          "type": "uint32_t *",
+          "name": "ai_message_position"
+        },
+        {
+          "index": 18,
+          "original": "stackInt_8",
+          "type": "int32_t",
+          "name": "ai_message_object"
+        },
+        {
+          "index": 19,
+          "original": "stackUint_4",
+          "type": "uint32_t",
+          "name": "ai_message_extra"
+        }
+      ],
+      "body_digest": "b67e95420ff3e8267eb1ab6e640461b20f7cd9963efa9495031c62589b93f5de"
+    }
+  }
+}

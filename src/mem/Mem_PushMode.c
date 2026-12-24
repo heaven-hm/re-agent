@@ -17,13 +17,13 @@
 
 uint32_t Mem_PushMode(uint32_t mode)
 {
-  int32_t intValue1;
-  uint8_t uintValue2;
+  int32_t mode_stack_index;
+  uint8_t previous_mode;
 
-  uintValue2 = globalData_009422fd;
+  previous_mode = globalData_009422fd;
   globalData_009422fd = mode;
-  intValue1 = globalData_00a960e0 + 3;
+  mode_stack_index = globalData_00a960e0 + 3;
   globalData_00a960e0 = globalData_00a960e0 + -1;
-  *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_009422e4 + intValue1)) = uintValue2;
+  *(uint8_t *)(uintptr_t)(int64_t)(((int32_t)&globalData_009422e4 + mode_stack_index)) = previous_mode;
   return 0;
 }

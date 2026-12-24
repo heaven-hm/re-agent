@@ -17,82 +17,82 @@
 
 void VirModel_InitLods(VirModel * virModel)
 {
-  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(virModel));
-  char charValue1;
-  int32_t find;
-  uint32_t uintValue3;
-  uint32_t uintValue4;
-  int32_t * ptrVal5;
-  uint16_t * uintPtr6;
-  char * charPtr7;
-  int32_t intValue8;
-  int32_t * ptrVal9;
-  char * charPtr10;
+  int32_t * model_record = (int32_t *)igi_ptr((uintptr_t)(virModel));
+  char name_char;
+  int32_t lod_handle;
+  uint32_t name_length;
+  uint32_t copy_length;
+  int32_t * record_cursor;
+  uint16_t * lod_weight;
+  char * char_source;
+  int32_t lod_index;
+  int32_t * scan_cursor;
+  char * char_target;
   char acStackY_bc [128];
-  uint32_t localVar_24;
-  char localVar_20 [32];
+  uint32_t lod_count;
+  char lod_name [32];
 
-  uintValue3 = 0xffffffff;
-  matrix[9] = 0;
-  ptrVal5 = matrix + 5;
+  name_length = 0xffffffff;
+  model_record[9] = 0;
+  record_cursor = model_record + 5;
   do {
-    ptrVal9 = ptrVal5;
-    if (uintValue3 == 0) break;
-    uintValue3 = uintValue3 - 1;
-    ptrVal9 = (int32_t *)((int32_t)ptrVal5 + 1);
-    intValue8 = *ptrVal5;
-    ptrVal5 = ptrVal9;
-  } while ((char)intValue8 != '\0');
-  uintValue3 = ~uintValue3;
-  charPtr7 = (char *)((int32_t)ptrVal9 - uintValue3);
-  charPtr10 = localVar_20;
-  for (uintValue4 = uintValue3 >> 2; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
-    *(uint32_t *)charPtr10 = *(uint32_t *)charPtr7;
-    charPtr7 = charPtr7 + 4;
-    charPtr10 = charPtr10 + 4;
+    scan_cursor = record_cursor;
+    if (name_length == 0) break;
+    name_length = name_length - 1;
+    scan_cursor = (int32_t *)((int32_t)record_cursor + 1);
+    lod_index = *record_cursor;
+    record_cursor = scan_cursor;
+  } while ((char)lod_index != '\0');
+  name_length = ~name_length;
+  char_source = (char *)((int32_t)scan_cursor - name_length);
+  char_target = lod_name;
+  for (copy_length = name_length >> 2; copy_length != 0; copy_length = copy_length - 1) {
+    *(uint32_t *)char_target = *(uint32_t *)char_source;
+    char_source = char_source + 4;
+    char_target = char_target + 4;
   }
-  for (uintValue3 = uintValue3 & 3; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *charPtr10 = *charPtr7;
-    charPtr7 = charPtr7 + 1;
-    charPtr10 = charPtr10 + 1;
+  for (name_length = name_length & 3; name_length != 0; name_length = name_length - 1) {
+    *char_target = *char_source;
+    char_source = char_source + 1;
+    char_target = char_target + 1;
   }
-  Crt_StringSearch(localVar_20,string_johan_0053c918);
-  localVar_24 = 0;
-  intValue8 = 1;
-  uintPtr6 = (uint16_t *)((int32_t)matrix + 0x3e);
-  ptrVal5 = matrix;
+  Crt_StringSearch(lod_name,string_johan_0053c918);
+  lod_count = 0;
+  lod_index = 1;
+  lod_weight = (uint16_t *)((int32_t)model_record + 0x3e);
+  record_cursor = model_record;
   do {
-    *uintPtr6 = (int16_t)(100 / (int64_t)(intValue8 * intValue8));
-    find = ModelLod_Find((const char *)(uintptr_t)(localVar_20));
-    *ptrVal5 = find;
-    if (find == 0) {
-      *(uint16_t *)(matrix + 0xf) = (uint16_t)localVar_24;
+    *lod_weight = (int16_t)(100 / (int64_t)(lod_index * lod_index));
+    lod_handle = ModelLod_Find((const char *)(uintptr_t)(lod_name));
+    *record_cursor = lod_handle;
+    if (lod_handle == 0) {
+      *(uint16_t *)(model_record + 0xf) = (uint16_t)lod_count;
       return;
     }
-    uintValue3 = 0xffffffff;
-    uintPtr6 = uintPtr6 + 1;
-    charPtr7 = localVar_20;
+    name_length = 0xffffffff;
+    lod_weight = lod_weight + 1;
+    char_source = lod_name;
     do {
-      if (uintValue3 == 0) break;
-      uintValue3 = uintValue3 - 1;
-      charValue1 = *charPtr7;
-      charPtr7 = charPtr7 + 1;
-    } while (charValue1 != '\0');
-    ptrVal5 = ptrVal5 + 1;
-    uintValue4 = 0xffffffff;
-    charPtr7 = localVar_20;
+      if (name_length == 0) break;
+      name_length = name_length - 1;
+      name_char = *char_source;
+      char_source = char_source + 1;
+    } while (name_char != '\0');
+    record_cursor = record_cursor + 1;
+    copy_length = 0xffffffff;
+    char_source = lod_name;
     do {
-      if (uintValue4 == 0) break;
-      uintValue4 = uintValue4 - 1;
-      charValue1 = *charPtr7;
-      charPtr7 = charPtr7 + 1;
-    } while (charValue1 != '\0');
-    find = localVar_24 + 1;
-    intValue8 = intValue8 + 1;
-    localVar_24 = find;
-    localVar_20[~uintValue4 - 2] = localVar_20[~uintValue3 - 2] + '\x01';
-    if (5 < intValue8) {
-      *(int16_t *)(matrix + 0xf) = (int16_t)find;
+      if (copy_length == 0) break;
+      copy_length = copy_length - 1;
+      name_char = *char_source;
+      char_source = char_source + 1;
+    } while (name_char != '\0');
+    lod_handle = lod_count + 1;
+    lod_index = lod_index + 1;
+    lod_count = lod_handle;
+    lod_name[~copy_length - 2] = lod_name[~name_length - 2] + '\x01';
+    if (5 < lod_index) {
+      *(int16_t *)(model_record + 0xf) = (int16_t)lod_handle;
       return;
     }
   } while( true );

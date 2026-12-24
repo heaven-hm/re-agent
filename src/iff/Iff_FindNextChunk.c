@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindNextChunk
  * Module    : iff
- * Signature : IffNode * Iff_FindNextChunk(IffNode * iffNode, int intValue)
+ * Signature : IffNode * Iff_FindNextChunk(IffNode * iffNode, int wanted_id)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "iff.h"
 
-IffNode * Iff_FindNextChunk(IffNode * iffNode, int intValue)
+IffNode * Iff_FindNextChunk(IffNode * iffNode, int wanted_id)
 {
-  int32_t * num = (int32_t *)igi_ptr((uintptr_t)(iffNode));
-  int32_t itemId = (int32_t)(intValue);
-  int32_t intValue1;
-  int32_t * ptrVal2;
+  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(iffNode));
+  int32_t chunk_id = (int32_t)(wanted_id);
+  int32_t parent_node;
+  int32_t * next_node;
 
-  if (num == (int32_t *)0x0) {
+  if (node == (int32_t *)0x0) {
     return (IffNode *)((int32_t *)0x0);
   }
   do {
-    ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(*num)));
-    if (ptrVal2 == (int32_t *)0x0) {
-      if (((int32_t *)igi_ptr((uintptr_t)(num[1]))) == (int32_t *)0x0) {
+    next_node = ((int32_t *)igi_ptr((uintptr_t)(*node)));
+    if (next_node == (int32_t *)0x0) {
+      if (((int32_t *)igi_ptr((uintptr_t)(node[1]))) == (int32_t *)0x0) {
         return (IffNode *)((int32_t *)0x0);
       }
-      intValue1 = *((int32_t *)igi_ptr((uintptr_t)(num[1])));
-      if (intValue1 == 0) {
+      parent_node = *((int32_t *)igi_ptr((uintptr_t)(node[1])));
+      if (parent_node == 0) {
         return (IffNode *)((int32_t *)0x0);
       }
-      ptrVal2 = *((int32_t **)igi_ptr((uintptr_t)((intValue1 + 8))));
+      next_node = *((int32_t **)igi_ptr((uintptr_t)((parent_node + 8))));
     }
-    if (ptrVal2 == (int32_t *)0x0) {
+    if (next_node == (int32_t *)0x0) {
       return (IffNode *)((int32_t *)0x0);
     }
-    num = ptrVal2;
-  } while (ptrVal2[4] != itemId);
-  return (IffNode *)(ptrVal2);
+    node = next_node;
+  } while (next_node[4] != chunk_id);
+  return (IffNode *)(next_node);
 
 }

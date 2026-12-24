@@ -3,7 +3,7 @@
  *
  * Name      : Model_GetLocalPoint
  * Module    : model
- * Signature : void Model_GetLocalPoint(int * intPtr, ModelTask * modelTask, int intValue)
+ * Signature : void Model_GetLocalPoint(int * intPtr, ModelTask * modelTask, int vertex_index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,18 +15,18 @@
  */
 #include "model.h"
 
-void Model_GetLocalPoint(int * intPtr, ModelTask * modelTask, int intValue)
+void Model_GetLocalPoint(int * intPtr, ModelTask * modelTask, int vertex_index)
 {
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   int32_t task = (int32_t)igi_guest_addr((const void *)(modelTask));
-  int32_t index = (int32_t)(intValue);
-  char charValue1;
+  int32_t index = (int32_t)(vertex_index);
+  char type_matches;
   uint32_t type;
   int32_t vertexCount;
 
   type = RigidDynCubeObj_GetType();
-  charValue1 = TaskType_IsA((uint16_t)(*(uint16_t *)(task + 0x1c)), (uint16_t)(type));
-  if ((charValue1 != '\0') && (*(uint32_t **)(task + 0x6c) != (uint32_t *)0x0)) {
+  type_matches = TaskType_IsA((uint16_t)(*(uint16_t *)(task + 0x1c)), (uint16_t)(type));
+  if ((type_matches != '\0') && (*(uint32_t **)(task + 0x6c) != (uint32_t *)0x0)) {
     vertexCount = ModelLod_GetVertexCount((ModelLod *)(uintptr_t)(**(uint32_t **)(task + 0x6c)));
     if (index < vertexCount) {
       Mesh3D_GetVertex((float *)(uintptr_t)(out), (RigidMeshObj *)(uintptr_t)(task), (int)(index));

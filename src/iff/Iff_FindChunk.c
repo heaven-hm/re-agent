@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindChunk
  * Module    : iff
- * Signature : IffNode * Iff_FindChunk(IffNode * iffNode, int intValue)
+ * Signature : IffNode * Iff_FindChunk(IffNode * iffNode, int wanted_id)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,28 @@
  */
 #include "iff.h"
 
-IffNode * Iff_FindChunk(IffNode * iffNode, int intValue)
+IffNode * Iff_FindChunk(IffNode * iffNode, int wanted_id)
 {
-  int32_t form = (int32_t)igi_guest_addr((const void *)(iffNode));
-  int32_t itemId = (int32_t)(intValue);
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
+  int32_t form_node = (int32_t)igi_guest_addr((const void *)(iffNode));
+  int32_t chunk_id = (int32_t)(wanted_id);
+  uint32_t * chunk;
+  uint32_t * found_chunk;
 
-  uintPtr1 = *((uint32_t **)igi_ptr((uintptr_t)((form + 8))));
+  chunk = *((uint32_t **)igi_ptr((uintptr_t)((form_node + 8))));
   do {
-    if (uintPtr1 == (uint32_t *)0x0) {
+    if (chunk == (uint32_t *)0x0) {
       return (IffNode *)((uint32_t *)0x0);
     }
-    if (uintPtr1[4] == 0x464f524d) {
-      uintPtr2 = (uint32_t *)((uint32_t * (*)())Iff_FindChunk)(uintPtr1,itemId);
-      if (uintPtr2 != (uint32_t *)0x0) {
-        return (IffNode *)(uintPtr2);
+    if (chunk[4] == 0x464f524d) {
+      found_chunk = (uint32_t *)((uint32_t * (*)())Iff_FindChunk)(chunk,chunk_id);
+      if (found_chunk != (uint32_t *)0x0) {
+        return (IffNode *)(found_chunk);
       }
     }
-    else if (uintPtr1[4] == itemId) {
-      return (IffNode *)(uintPtr1);
+    else if (chunk[4] == chunk_id) {
+      return (IffNode *)(chunk);
     }
-    uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
+    chunk = ((uint32_t *)igi_ptr((uintptr_t)(*chunk)));
   } while( true );
 
 }
