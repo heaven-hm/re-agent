@@ -15,21 +15,37 @@
  */
 #include "script.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 void Script_DeleteSymbol(const char * text)
 {
-  uint32_t name = (uint32_t)igi_guest_addr((const void *)(text));
+  rt_native_method_enter(0x004BAB30u, "Script_DeleteSymbol", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t name = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   uint32_t uintValue1;
   int32_t symbol;
+  uint32_t symbol_slot;
 
   uintValue1 = name;
-  symbol = Script_FindSymbol((const char *)(uintptr_t)(name), (ScriptSymbol **)(uintptr_t)(&name));
+  /* Retail passes the address of its own text argument slot as the symbol out
+     (0x004BAB35 lea eax,[esp+8]) and reads the node back from that slot
+     (0x004BAB54, 0x004BAB5E); a C local is on the host stack, so the slot is a
+     4-byte guest frame. */
+  symbol_slot = src_guest_stack_alloc(4u);
+  symbol = Script_FindSymbol(((const char *)igi_ptr((uintptr_t)((name)))), ((ScriptSymbol **)igi_ptr((uintptr_t)((symbol_slot)))));
   if (symbol != 0) {
-    SymbolTable_Remove((SymbolTable *)(uintptr_t)((SymbolTable *)(globalData_00a43e88)), (const char *)(uintptr_t)((const char *)0));
-    Script_ClearRefs((ScriptSymbol *)(uintptr_t)(name));
-    Mem_Free((void *)(uintptr_t)(name));
+    name = *(uint32_t *)igi_ptr((uintptr_t)(symbol_slot));
+  }
+  src_guest_stack_free(4u);
+  if (symbol != 0) {
+    /* Retail keeps the caller's name in esi across the lookup, pushes it at 0x004BAB45
+       and passes that name - not the slot the lookup overwrote - to SymbolTable_Remove. */
+    SymbolTable_Remove(((SymbolTable *)igi_ptr((uintptr_t)((((SymbolTable *)igi_ptr((uintptr_t)((globalData_00a43e88)))))))), ((const char *)igi_ptr((uintptr_t)((uintValue1)))));
+    Script_ClearRefs(((ScriptSymbol *)igi_ptr((uintptr_t)((name)))));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((name)))));
     return;
   }
-  Error_Show((const char *)(uintptr_t)(string_Undefined_symbol_s_005476fc), uintValue1);
+  Error_Show(((const char *)igi_ptr((uintptr_t)((string_Undefined_symbol_s_005476fc)))), uintValue1);
   do {
                     // WARNING: Do nothing block with infinite loop
   } while( true );

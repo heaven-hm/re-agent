@@ -610,3 +610,5 @@ D3DTex_EnumFormats	0x0050BBE0	cdecl	c3 (`ret`) at 0050BBFC -- cdecl return with 
 PolyList_SetStagesCB	0x0049A5E0	cdecl	c3 (`ret`) at 0049A6D0 -- cdecl return with no immediate; the callee pops no arguments
 TypeWriterBox_Delete	0x0041A3C0	cdecl	c3 (`ret`) at 0041A407 -- cdecl return with no immediate; the callee pops no arguments
 D3DQVertex_SetBlendStates	0x0050E000	cdecl	c3 (`ret`) at 0050E037 -- cdecl return with no immediate; the callee pops no arguments
+Script_DeleteSymbol	0x004BAB30	cdecl	c3 at 0x004BAB6C -- plain ret, caller cleans the one argument
+SymbolTable_Remove	0x004C0460	cdecl	c3 at 0x004C0494 -- plain ret, caller cleans the two arguments
