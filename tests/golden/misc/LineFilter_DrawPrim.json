@@ -1,0 +1,121 @@
+{
+ "cases": [
+  {
+   "case_id": "test_LineFilter_DrawPrim_calls_handler_with_primitive-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9658384,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11095700,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5ccb6138acc3790a31ebee7dab8da94a8fc9198db818792565e3027a4857c604",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 9658384,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11095700,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LineFilter_DrawPrim:0",
+    "test_node": "tests/native/test_LineFilter_DrawPrim.py::test_LineFilter_DrawPrim_calls_handler_with_primitive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_LineFilter_DrawPrim_skips_without_handler-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9658384,
+      "bytes": "04000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e487128a8d52fd10eb1c0f8db4892837f823f1e22970c66842f15d04fb08e441",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 9658384,
+      "bytes": "04000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "LineFilter_DrawPrim:1",
+    "test_node": "tests/native/test_LineFilter_DrawPrim.py::test_LineFilter_DrawPrim_skips_without_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "132410819f09d7d0d0d112db1fa711023bac6a7c1fcebf5b40a674900b5e65d1",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T06:23:52Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "7d3bb5f45c3ea0b7d76f90c38115901cfa7a838c17aba8098fab0ed2e2b9f06d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "498b3ae8f22566bfd5576a4967b651756201b5be"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4863280,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void LineFilter_DrawPrim(FilterPrim * filterPrim)",
+  "source": "src/misc/LineFilter_DrawPrim.c",
+  "symbol": "LineFilter_DrawPrim"
+ }
+}
