@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 681 |
-| - oracle bucket | 681 |
+| VERIFIED (total) | 685 |
+| - oracle bucket | 685 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 681 |
+| VERIFIED | 685 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8248,6 +8248,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Three seeds are exercised; the globals are not read back by any callee in this fixture.
 - Notes: 
 
+### `TransContext_ProjectView` @ `0x00498000`
+
+- Source: `src/render/TransContext_ProjectView.c`
+- Test: `tests/native/test_TransContext_ProjectView.py::test_TransContext_ProjectView_projects_with_reciprocal_depth`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498000, executed in the Unicorn oracle.
+- Fixture provenance: Vector (1,3,2) and nonzero projection globals; retail divides by the third component, scales and offsets both words.
+- Observables compared: out[0..1]
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Car_ApplyWheelDrop` @ `0x0042EC30`
+
+- Source: `src/vehicle/Car_ApplyWheelDrop.c`
+- Test: `tests/native/test_Car_ApplyWheelDrop.py::test_Car_ApplyWheelDrop_null_body_is_noop`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0042EC30, executed in the Unicorn oracle.
+- Fixture provenance: One wheel index 1 and drop 0.5, with wheel height 3.0; retail stores 2.5.
+- Observables compared: the wheel slot at car+1*0x38+0x1d0
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Body_GetPointVelocity` @ `0x004ECF80`
+
+- Source: `src/human/Body_GetPointVelocity.c`
+- Test: `tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_computes_point_velocity`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECF80, executed in the Unicorn oracle.
+- Fixture provenance: A body angular term and point offsets; retail computes the cross-product terms and adds the body velocity.
+- Observables compared: out[0..2]
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TerrainLightMap_SetDrawInfo` @ `0x004F8EF0`
+
+- Source: `src/world/TerrainLightMap_SetDrawInfo.c`
+- Test: `tests/native/test_TerrainLightMap_SetDrawInfo.py::test_TerrainLightMap_SetDrawInfo_writes_lightmap_entry`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F8EF0, executed in the Unicorn oracle.
+- Fixture provenance: Lightmap index 1, shift 19 and scale denominator 2; retail writes the six lightmap fields at the indexed global entry.
+- Observables compared: global entry at 0x00BA80A4+0x30
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8350,7 +8398,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2084 retail-evidenced functions; only the entries
+1. Manually inspect the 2088 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

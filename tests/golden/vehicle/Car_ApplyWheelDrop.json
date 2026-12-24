@@ -125,17 +125,17 @@
    }
   }
  ],
- "content_hash": "d6f93b5ead2c3d24c769d3e3d068c2a1e3b400bb3a300f8b8c33c8a9ef7a92b9",
+ "content_hash": "e8619faae1b5d7de0fa32ff8627d793a73df376304980195c8dbe293120e680a",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-24T15:51:46Z",
+  "at": "2026-12-24T15:57:39Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
   "igi1_sha256": "79cf1ea55296f4c7690269589ebce57ec069087b60642dbd814c374229f474e7",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@0f8c0a01d"
+  "tree": "HEAD@dac90afc7"
  },
  "schema": "igi-golden-vector/1",
  "target": {
