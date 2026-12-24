@@ -17,24 +17,19 @@
 
 ScriptValue * Config_SoundOptionsGetSpeech(ScriptValue * scriptValue)
 {
+  rt_native_method_enter(0x00404D50u, "Config_SoundOptionsGetSpeech", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)));
   int32_t * out = (int32_t *)igi_ptr((uintptr_t)(scriptValue));
-  int32_t soundOptions;
-  int32_t * ptrVal2;
-  int32_t aiStack_18 [2];
-  double stackDouble_10;
-  uint8_t * stackUintPtr_8;
+  int32_t value;
+  union ScriptNumber { __typeof__(1.0) number; uint64_t bits; } converted;
 
-  soundOptions = Config_GetSoundOptions();
-  aiStack_18[0] = (int32_t)*(char *)(soundOptions + 0xe);
-  soundOptions = Config_GetSoundOptions();
-  stackUintPtr_8 = &globalData_00567c74;
-  stackDouble_10 = (double)(int32_t)*(char *)(soundOptions + 0xe);
-  ptrVal2 = aiStack_18;
-  for (soundOptions = 6; soundOptions != 0; soundOptions = soundOptions + -1) {
-    *out = *ptrVal2;
-    ptrVal2 = ptrVal2 + 1;
-    out = out + 1;
-  }
-  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+  value = (int32_t)*(signed char *)(((char *)igi_ptr((uintptr_t)(Config_GetSoundOptions()))) + 0xe);
 
+  converted.number = (__typeof__(1.0))value;
+  out[0] = value;
+  out[1] = 0;
+  out[2] = (int32_t)converted.bits;
+  out[3] = (int32_t)(converted.bits >> 32);
+  out[4] = 0x00567C74;
+  out[5] = 0;
+  return scriptValue;
 }

@@ -17,48 +17,32 @@
 
 void HumanCamera_PrevHuman(HumanCamera * humanCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(humanCamera));
-  int32_t intValue1;
-  int32_t * ptrVal2;
-  int32_t intValue3;
-  int32_t intValue4;
-  int32_t intValue5;
-  int32_t intValue6;
-  int32_t intValue7;
-  int32_t intValue8;
-
-  intValue1 = *((int32_t *)igi_ptr((uintptr_t)((count + 0x118))));
-  intValue3 = intValue1 + -1;
-  intValue7 = 0;
-  *((int32_t *)igi_ptr((uintptr_t)((count + 0x118)))) = intValue3;
-  intValue8 = intValue1 + 0x7f;
-  intValue5 = intValue3 * 8;
-  while( true ) {
-    intValue4 = intValue5;
-    intValue6 = intValue3;
-    if (intValue3 < 0) {
-      intValue4 = intValue5 + 0x400;
-      intValue6 = intValue8;
+  rt_native_method_enter(0x004829A0u, "HumanCamera_PrevHuman", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanCamera)));
+  uint32_t camera_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanCamera)))));
+  int32_t previous_index = *((int32_t *)igi_ptr((uintptr_t)(camera_address + 0x118u)));
+  int32_t candidate = previous_index - 1;
+  *((int32_t *)igi_ptr((uintptr_t)(camera_address + 0x118u))) = candidate;
+  for (int32_t tries = 0; tries < 0x80; tries = tries + 1) {
+    int32_t wrapped_index = candidate;
+    uint32_t slot_offset = (uint32_t)candidate * 8u;
+    if (candidate < 0) {
+      wrapped_index = candidate + 0x80;
+      slot_offset = slot_offset + 0x400u;
     }
-    if ((&globalData_005c118d)[intValue4] != '\0') break;
-    intValue7 = intValue7 + 1;
-    intValue5 = intValue5 + -8;
-    intValue3 = intValue3 + -1;
-    intValue8 = intValue8 + -1;
-    if (0x7f < intValue7) {
-      *((int32_t *)igi_ptr((uintptr_t)((count + 0x118)))) = intValue1;
+    if (*((uint8_t *)igi_ptr((uintptr_t)(0x005C118Du + slot_offset))) == 0) {
+      candidate = candidate - 1;
+      continue;
+    }
+    uint32_t human_address = *((uint32_t *)igi_ptr((uintptr_t)(0x005C1188u + slot_offset)));
+    if (*((uint32_t *)igi_ptr((uintptr_t)(human_address))) != 0u) {
+      *((int32_t *)igi_ptr((uintptr_t)(camera_address + 0x118u))) = wrapped_index;
+      *((uint32_t *)igi_ptr((uintptr_t)(camera_address + 0x68u))) = human_address;
       return;
     }
+    Error_Show((const char *)igi_ptr((uintptr_t)(0x005409A0u)));
+    for (;;) {
+    }
   }
-  ptrVal2 = *(int32_t **)((int32_t)&globalData_005c1188 + intValue4);
-  if (*ptrVal2 != 0) {
-    *((int32_t *)igi_ptr((uintptr_t)((count + 0x118)))) = intValue6;
-    *((int32_t **)igi_ptr((uintptr_t)((count + 0x68)))) = ptrVal2;
-    return;
-  }
-  Error_Show((const char *)(uintptr_t)(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0));
-  do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
-
+  *((int32_t *)igi_ptr((uintptr_t)(camera_address + 0x118u))) = previous_index;
+  return;
 }

@@ -17,28 +17,29 @@
 
 void Dirlight_Create(Dirlight * dirlight)
 {
-  int32_t delta = (int32_t)igi_guest_addr((const void *)(dirlight));
-  int32_t * ptrVal1;
-
-  *(uint32_t *)(delta + 0x20) = globalData_00a44344;
-  *(uint32_t *)(delta + 0x24) = 0;
-  *(uint32_t *)(delta + 0x28) = 0;
-  *(uint32_t *)(delta + 0x30) = 0;
-  *(uint32_t *)(delta + 0x34) = 0;
-  *(uint32_t *)(delta + 0x38) = 0;
-  *(uint32_t *)(delta + 0x3c) = 0;
-  *(uint32_t *)(delta + 0x40) = 0;
-  *(uint32_t *)(delta + 0x44) = 0;
-  *(uint32_t *)(delta + 0x48) = 0;
-  *(uint32_t *)(delta + 0x2c) = 0x3f800000;
-  *(uint8_t *)(delta + 0x4c) = 1;
-  *(uint8_t *)(delta + 0x4d) = 1;
-  ptrVal1 = (int32_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_00ba1e04 + globalData_00ba1e08 * 4) * globalData_00ba1e10 + globalData_00ba1e00));
-  *(int32_t *)(uintptr_t)(int64_t)((globalData_00ba1e14 + (int32_t)ptrVal1)) = globalData_00ba1e08;
-  globalData_00ba1e08 = globalData_00ba1e08 + 1;
-  *(int32_t **)(delta + 0x60) = ptrVal1;
-  *ptrVal1 = delta;
-  LightSource_Add((void *)(uintptr_t)(delta));
+  rt_native_method_enter(0x00527160u, "Dirlight_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dirlight)));
+  uint32_t light_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dirlight)))));
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x20u))) = globalData_00a44344;
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x24u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x28u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x30u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x34u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x38u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x3cu))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x40u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x44u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x48u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x2cu))) = 0x3F800000u;
+  *((uint8_t *)igi_ptr((uintptr_t)(light_address + 0x4cu))) = 1u;
+  *((uint8_t *)igi_ptr((uintptr_t)(light_address + 0x4du))) = 1u;
+  uint32_t light_index = globalData_00ba1e08;
+  uint32_t slot_table = globalData_00ba1e04;
+  uint32_t slot_entry = *((uint32_t *)igi_ptr((uintptr_t)(slot_table + light_index * 4u)));
+  uint32_t slot_offset = slot_entry * globalData_00ba1e10 + globalData_00ba1e00;
+  *((uint32_t *)igi_ptr((uintptr_t)(globalData_00ba1e14 + slot_offset))) = light_index;
+  globalData_00ba1e08 = light_index + 1u;
+  *((uint32_t *)igi_ptr((uintptr_t)(light_address + 0x60u))) = slot_offset;
+  *((uint32_t *)igi_ptr((uintptr_t)(slot_offset))) = light_address;
+  LightSource_Add((void *)igi_ptr((uintptr_t)(light_address)));
   return;
-
 }
