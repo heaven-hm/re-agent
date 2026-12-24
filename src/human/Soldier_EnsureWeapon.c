@@ -17,6 +17,7 @@
 
 void Soldier_EnsureWeapon(Human * human2)
 {
+  rt_native_method_enter(0x0045D360u, "Soldier_EnsureWeapon", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
   int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   int32_t intValue1;
   int32_t intValue2;
@@ -26,7 +27,7 @@ void Soldier_EnsureWeapon(Human * human2)
 
   intValue2 = human;
   intValue1 = human + 0x4c4;
-  get = WeaponSlots_Get((Task **)(uintptr_t)(intValue1), (int)(0));
+  get = WeaponSlots_Get(((Task **)igi_ptr((uintptr_t)((intValue1)))), (int)(0));
   if (get == 0) {
     intValue5 = 0;
     get = WeaponType_GetMaxId();
@@ -38,9 +39,9 @@ void Soldier_EnsureWeapon(Human * human2)
         if (get <= intValue5) {
           intValue5 = 0;
         }
-        weapon = Task_FindWeapon((void *)(uintptr_t)(intValue2), (int)(intValue5));
+        weapon = Task_FindWeapon(((void *)igi_ptr((uintptr_t)((intValue2)))), (int)(intValue5));
         if (weapon != 0) {
-          WeaponSlots_Set((Task **)(uintptr_t)(intValue1), (int)(0), (Task *)(uintptr_t)(weapon));
+          WeaponSlots_Set(((Task **)igi_ptr((uintptr_t)((intValue1)))), (int)(0), ((Task *)igi_ptr((uintptr_t)((weapon)))));
         }
         human = human + -1;
       } while (human != 0);

@@ -17,6 +17,7 @@
 
 uint32_t Sprite_GetHeight(uint32_t text)
 {
-  Sprite_Height((Sprite *)(uintptr_t)(text));
-  return 0;
+  rt_native_method_enter(0x004B70F0u, "Sprite_GetHeight", 1u, (uint64_t)(uint32_t)(text));
+  /* Retail returns Sprite_Height's frame height directly (0x004B70FA). */
+  return (uint32_t)Sprite_Height(((Sprite *)igi_ptr((uintptr_t)((text)))));
 }

@@ -95,6 +95,29 @@ uint32_t igi_call_guest(uint32_t guest_address, uint32_t argument_count,
 /* How the most recent igi_call_guest resolved: NATIVE, GUEST or REFUSED. */
 uint32_t igi_call_guest_last_kind(void);
 
+/* ---- guest code pointers ----------------------------------------------------
+ *
+ * A guest code pointer is a recovered function's 32-bit retail address held in a
+ * guest slot (a callback field or a handler table). It is not a host function
+ * pointer: `CodePointer` is that host-pointer decompiler artifact and never
+ * appears in an active C11 body. A body obtains a guest code pointer in exactly
+ * two ways -- the retail address of a recovered function by name, or the 32-bit
+ * word stored at a guest address -- and calls it only through igi_call_guest()
+ * above, which reports whether a registered native or the guest ran it.
+ */
+typedef uint32_t GuestCodePointer;
+
+/* Retail address of a recovered function; the source bridge checks the literal
+ * names a symbol in symbols/symbols.tsv. Returns 0 (and logs) for an unknown name. */
+uint32_t igi_guest_function(const char *function_name);
+
+/* Read the 32-bit guest code pointer stored at guest address `slot_address`. */
+static inline GuestCodePointer igi_guest_code_pointer(uint32_t slot_address) {
+    uint32_t address;
+    memcpy(&address, g_mem + slot_address, sizeof address);
+    return address;
+}
+
 /* Per-entry logging hook called at the start of every active recovered C11 function.
  * The definition lives in runtime/src/main.c and follows [logging] native_methods. */
 void rt_native_method_enter(uint32_t addr, const char *name, unsigned arg_count, ...);

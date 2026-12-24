@@ -19,6 +19,8 @@
 
 uint32_t Sound_Find(uint32_t key1, uint32_t key2)
 {
-  SoundList_Find((SoundList *)igi_ptr((uintptr_t)US_SOUND_LIST_BASE), (int)(key1), (int)(key2));
-  return 0;
+  rt_native_method_enter(0x00496450u, "Sound_Find", 2u, (uint64_t)(uint32_t)(key1), (uint64_t)(uint32_t)(key2));
+  /* Retail returns the found Sound pointer that SoundList_Find produced (0x00496464). */
+  return (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(SoundList_Find(
+      (SoundList *)igi_ptr((uintptr_t)US_SOUND_LIST_BASE), (int)(key1), (int)(key2))))));
 }

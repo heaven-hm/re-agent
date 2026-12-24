@@ -17,10 +17,11 @@
 
 void AIStunned_Start(HumanAI * humanAI, AIAction * aiAction)
 {
-  uint32_t aiState = (uint32_t)igi_guest_addr((const void *)(humanAI));
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(aiAction));
-  *(CodePointer **)(valueA + 0x18) = AIStunned_Update;
-  *(uint32_t *)(*(int32_t *)(valueA + 0x28) + 0xc) = 0xffffffff;
+  rt_native_method_enter(0x0048E130u, "AIStunned_Start", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiAction)));
+  uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiAction)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((valueA + 0x18)))) = igi_guest_function("AIStunned_Update");
+  *((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28)))) + 0xc)))) = 0xffffffff;
   return;
 
 }

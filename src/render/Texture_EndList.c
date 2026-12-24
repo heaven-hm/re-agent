@@ -17,8 +17,12 @@
 
 void Texture_EndList(void)
 {
-  if ((CodePointer *)(&globalData_00a94e84)[globalData_00546fa4] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a94e84)[globalData_00546fa4])(0);
+  rt_native_method_enter(0x004B25F0u, "Texture_EndList", 0u);
+  /* retail indexes the handler table at 0x00A94E84 with a 4-byte stride: `mov eax,[eax*4+0xA94E84]` */
+  GuestCodePointer handler = igi_guest_code_pointer(0x00A94E84u + (uint32_t)globalData_00546fa4 * 4u);
+  if (handler != 0u) {
+    uint32_t arguments[1] = { 0u };
+    (void)igi_call_guest(handler, 1u, arguments);
   }
   return;
 

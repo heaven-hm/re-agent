@@ -17,9 +17,10 @@
 
 void SoundManager_Delete(SoundManager * soundManager)
 {
+  rt_native_method_enter(0x0051C0A0u, "SoundManager_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundManager))))));
   int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundManager)))));
   if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x40)))) != 0) {
-    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x40))))));
+    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((matrix + 0x40)))))))));
   }
   return;
 
