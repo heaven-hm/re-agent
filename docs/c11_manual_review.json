@@ -17200,6 +17200,282 @@
    ],
    "notes": "",
    "accepted": true
+  },
+  "Config_SoundOptionsGetMusic": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Config_SoundOptionsGetMusic.py seeds the sound-options byte at 0x00BC25AC+0x0d (index 0) with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404BF0: `call 0x404A70` (Config_GetSoundOptions), `movsx eax,byte ptr [eax+0xd]`, the value is written to [esp+0xc], `fild dword [esp+8]` (0x00404C13), `fstp qword [esp+0x14]` (0x00404C2A), `mov dword [esp+0x1c],0x567c74` (0x00404C22) is the ScriptValue type pointer, `rep movsd` copies six dwords from [esp+0xc] to the out pointer and `ret` at 0x00404C35 returns the out pointer. Dwords 1 and 5 are never written by retail.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_SoundOptionsGetMusic.py::test_Config_SoundOptionsGetMusic_writes_the_script_value",
+   "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Config_SoundOptionsGetMusic.py."
+  },
+  "Config_SoundOptionsGetSpeech": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Config_SoundOptionsGetSpeech.py seeds the sound-options byte at 0x00BC25AC+0x0e with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404D50: `call 0x404A70`, `movsx eax,byte ptr [eax+0xe]`, struct at [esp+0xc], `fild dword [esp+8]` (0x00404D73), `fstp qword [esp+0x14]` (0x00404D8A), type pointer 0x567c74 at [esp+0x1c] (0x00404D82), `rep movsd` six dwords, `ret` at 0x00404D95.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_SoundOptionsGetSpeech.py::test_Config_SoundOptionsGetSpeech_writes_the_script_value",
+   "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Config_SoundOptionsGetSpeech.py."
+  },
+  "Config_SoundOptionsGetSoundsEffects": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Config_SoundOptionsGetSoundsEffects.py seeds the sound-options byte at 0x00BC25AC+0x0c with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404A90: `call 0x404A70`, `movsx eax,byte ptr [eax+0xc]`, struct at [esp+0xc], `fild dword [esp+8]` (0x00404AB3), `fstp qword [esp+0x14]` (0x00404ACA), type pointer 0x567c74 at [esp+0x1c] (0x00404AC2), `rep movsd` six dwords, `ret` at 0x00404AD5.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_SoundOptionsGetSoundsEffects.py::test_Config_SoundOptionsGetSoundsEffects_writes_the_script_value",
+   "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Config_SoundOptionsGetSoundsEffects.py."
+  },
+  "Config_SoundOptionsGetReverseStereo": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Config_SoundOptionsGetReverseStereo.py seeds the sound-options byte at 0x00BC25AC+0x0f with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404EB0: `call 0x404A70`, `movsx eax,byte ptr [eax+0xf]`, struct at [esp+0xc], `fild dword [esp+8]` (0x00404ED3), `fstp qword [esp+0x14]` (0x00404EEA), type pointer 0x567c74 at [esp+0x1c] (0x00404EE2), `rep movsd` six dwords, `ret` at 0x00404EF5.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_SoundOptionsGetReverseStereo.py::test_Config_SoundOptionsGetReverseStereo_writes_the_script_value",
+   "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Config_SoundOptionsGetReverseStereo.py."
+  },
+  "Config_GameOptionsInputGetBloodEnabled": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py seeds the profile index (0 and 1) and the byte at profile+8 with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404340: `call 0x406220` (Profile_GetActive), `movsx eax,byte ptr [eax+8]`, struct at [esp+0xc], `fild dword [esp+8]` (0x00404363), `fstp qword [esp+0x14]` (0x0040437A), type pointer 0x567c74 at [esp+0x1c] (0x00404372), `rep movsd` six dwords, `ret` at 0x00404385.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value",
+   "test_result": "passes at the submitted head: 10 differential case(s) IDENTICAL against retail in tests/native/test_Config_GameOptionsInputGetBloodEnabled.py."
+  },
+  "Config_GraphicOptionsGetTransparency": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Config_GraphicOptionsGetTransparency.py seeds the profile index (0 and 1) and the graphic-options byte at +0x10 with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004049C0: `call 0x404590` (Config_GetGraphicOptions), `movsx eax,byte ptr [eax+0x10]`, struct at [esp+0xc], `fild dword [esp+8]` (0x004049E3), `fstp qword [esp+0x14]` (0x004049FA), type pointer 0x567c74 at [esp+0x1c] (0x004049F2), `rep movsd` six dwords, `ret` at 0x00404A05.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_GraphicOptionsGetTransparency.py::test_Config_GraphicOptionsGetTransparency_writes_the_script_value",
+   "test_result": "passes at the submitted head: 10 differential case(s) IDENTICAL against retail in tests/native/test_Config_GraphicOptionsGetTransparency.py."
+  },
+  "Config_GetNumberOfPlayerProfiles": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Config_GetNumberOfPlayerProfiles.py seeds the count at 0x00BC2380 with 0, 5, -1 and both int32 extremes and compares the whole 24-byte ScriptValue.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004054F0: `mov eax,[0xBC2380]`, `fild dword [0xBC2380]` (0x004054F9), the value is written to [esp+4], `fstp qword [esp+0x10]` (0x0040550D), type pointer 0x567c74 at [esp+0x18] (0x00405517), `rep movsd` six dwords from [esp+8], `ret` at 0x00405526.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_GetNumberOfPlayerProfiles.py::test_Config_GetNumberOfPlayerProfiles_writes_the_script_value",
+   "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Config_GetNumberOfPlayerProfiles.py."
+  },
+  "LevelFlow_LevelFailed": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_LevelFlow_LevelFailed.py seeds the level-flow pointer at 0x00BC2360 and the byte at +0x61 with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00488E50: `mov eax,[0xBC2360]`, `movsx eax,byte ptr [eax+0x61]`, the value at [esp+0xc], `fild dword [esp+8]` (0x00488E6B), `fstp qword [esp+0x14]` (0x00488E81), type pointer 0x567c74 at [esp+0x1c] (0x00488E79), `rep movsd` six dwords, `ret` at 0x00488E8C.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_LevelFlow_LevelFailed.py::test_LevelFlow_LevelFailed_writes_the_script_value",
+   "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_LevelFlow_LevelFailed.py."
+  },
+  "Config_IsContentControlPasswordEnabled": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Config_IsContentControlPasswordEnabled.py seeds the password string at 0x00BC79C8 with lengths 0, 1, 6 and 10 and compares the whole 24-byte ScriptValue.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00403D90: `repne scasb` over the string at 0xBC79C8 gives the length, `fild qword [esp+8]` (0x00403DC5), `fstp qword [esp+0x18]` (0x00403DD8), type pointer 0x567c74 at [esp+0x20] (0x00403DD0), `rep movsd` six dwords from [esp+0x10], `ret` at 0x00403DE3.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_IsContentControlPasswordEnabled.py::test_Config_IsContentControlPasswordEnabled_writes_the_script_value",
+   "test_result": "passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Config_IsContentControlPasswordEnabled.py."
+  },
+  "Config_PlayerGetActiveMission": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Config_PlayerGetActiveMission.py drives ScriptArgs through tests.param_fixtures for arguments 0, 1 and 3 and seeds the profile table dwords at 0x00BC28E8+index*0x564; the whole 24-byte ScriptValue is compared.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004057D0: `call 0x4B8A20` (Script_GetArgInt) with argument 0 on the ScriptArgs pointer, the profile table is indexed at 0xBC28E8 with stride 0x564, `fild dword [esp+0x2c]` (0x00405812), `fstp qword [esp+0x10]` (0x0040581C), type pointer 0x567c74 at [esp+0x18] (0x004057F0), `rep movsd` six dwords from [esp+8], `ret` at 0x00405827.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_PlayerGetActiveMission.py::test_Config_PlayerGetActiveMission_writes_the_script_value",
+   "test_result": "passes at the submitted head: 3 differential case(s) IDENTICAL against retail in tests/native/test_Config_PlayerGetActiveMission.py."
+  },
+  "AIFunction_GetScriptIntegerValue": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_AIFunction_GetScriptIntegerValue.py drives ScriptArgs through tests.param_fixtures for arguments 0, 1 and 3 and seeds the table base at 0x005BDA58 plus element base+0x3AD4+arg*4; the whole 24-byte ScriptValue is compared.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044E740: `call 0x4B8A20` (Script_GetArgInt) with argument 0, `mov ecx,[0x5BDA58]`, `mov eax,[ecx+eax*4+0x3ad4]`, `fild dword [esp+0x2c]` (0x0044E77A), `fstp qword [esp+0x10]` (0x0044E784), type pointer 0x567c74 at [esp+0x18] (0x0044E75E), `rep movsd` six dwords from [esp+0x10], `ret` at 0x0044E78F.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIFunction_GetScriptIntegerValue.py::test_AIFunction_GetScriptIntegerValue_writes_the_script_value",
+   "test_result": "passes at the submitted head: 3 differential case(s) IDENTICAL against retail in tests/native/test_AIFunction_GetScriptIntegerValue.py."
+  },
+  "Config_GraphicOptionsGetDevice": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Config_GraphicOptionsGetDevice.py seeds the device count and names (Display A/B/C) at 0x00567C90/0x00567C98 and the configured name at +0x13 of the graphic options for a match at index 0, a match at a non-zero index, a miss and an empty table.",
+   "limitations": [
+    "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+   ],
+   "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+   "observables": [
+    "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+    "eax (the returned out pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404710: the device count at 0x567C90 bounds a walk over the table at 0x567C98 (stride 0x404) comparing each listed name with the string at +0x13 of Config_GetGraphicOptions() (0x404590), the matching index is converted with `fild dword [esp+0x10]` (0x004047BB) and `fstp qword [esp+0x1c]` (0x004047CE) and copied with `rep movsd` six dwords from [esp+0x14] with the type pointer 0x567c74 at [esp+0x24] (0x004047D2); a miss leaves the value 0 (0x00404789).",
+   "retail_disassembly_inspected": true,
+   "review_commit": "2e0d64f4c",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes only the 24-byte out struct through the caller's out pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_GraphicOptionsGetDevice.py::test_Config_GraphicOptionsGetDevice_writes_the_script_value",
+   "test_result": "passes at the submitted head: 6 differential case(s) IDENTICAL against retail in tests/native/test_Config_GraphicOptionsGetDevice.py."
   }
  },
  "reviewed_at": "2026-12-25",
