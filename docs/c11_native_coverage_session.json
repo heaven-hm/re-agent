@@ -43,7 +43,7 @@
  "dispatch_current": {
   "compiled": 5724,
   "active": 2022,
-  "measured_head": "2cad2ae91",
+  "measured_head": "70ee3e2c9",
   "measured_at": "2026-12-24",
   "source": "build/gen/src_dispatch.c from a configure of proj27/analyzer-entry-recovery after merging origin/develop 4e492640d (g_src_compiled_total, g_src_active_total)"
  }

@@ -15,22 +15,27 @@
  */
 #include "world.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 void Cabinet_AddSymbols(Cabinet * cabinet)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(cabinet));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
-
-  if (*(char *)(count + 0x129) == '\0') {
-    *(uint8_t *)(count + 0x129) = 1;
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(count));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isInUse_0053c4f4,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(count + 0x11f));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isLastInUse_0053c4e4,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(count + 0x120));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isSearched_0053c6dc,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(count + 0x128));
+  rt_native_method_enter(0x004449C0u, "Cabinet_AddSymbols", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cabinet)));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cabinet)))));
+  uint32_t frame = src_guest_stack_alloc(0xc0u);
+  char * task_name = (char *)igi_ptr((uintptr_t)(frame + 0u));
+  char * symbol_name = (char *)igi_ptr((uintptr_t)(frame + 0x40u));
+  if (*((char *)igi_ptr((uintptr_t)((count + 0x129)))) == '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x129)))) = 1;
+    Task_GetName(((char *)igi_ptr((uintptr_t)((task_name)))), ((Task *)igi_ptr((uintptr_t)((count)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isInUse_0053c4f4,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((count + 0x11f)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isLastInUse_0053c4e4,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((count + 0x120)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isSearched_0053c6dc,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((count + 0x128)))));
   }
+  src_guest_stack_free(0xc0u);
   return;
 
 }

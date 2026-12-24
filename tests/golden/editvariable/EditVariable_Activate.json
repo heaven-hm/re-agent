@@ -1,0 +1,79 @@
+{
+ "cases": [
+  {
+   "case_id": "test_EditVariable_Activate-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554668,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b5f3a500aa64934daaae75803bf207a9ab6eef4f081abe180ce2eafc45501ad1",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554668,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "EditVariable_Activate:0",
+    "test_node": "tests/native/test_EditVariable_Activate.py::test_EditVariable_Activate"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5f47b79dc53fa155d3f86b6b89f2d51e34d2a1cd23777304ce2700abe014ac63",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T04:37:41Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d3ec5a455b042422c36e6075290d867184f91e53badc76a710cf57ca11e3c5d0",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@f87a41ba7"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4754128,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "editvariable",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void EditVariable_Activate(EditVariable * editVariable)",
+  "source": "src/editvariable/EditVariable_Activate.c",
+  "symbol": "EditVariable_Activate"
+ }
+}
