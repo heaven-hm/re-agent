@@ -17,11 +17,12 @@
 
 int LevelFlow_GetTicksLeft(void)
 {
+  rt_native_method_enter(0x004894B0u, "LevelFlow_GetTicksLeft", 0u);
   uint32_t uintValue1;
   int32_t localVar_8;
 
-  localVar_8 = (int32_t)(int64_t)ROUND(*(float *)(globalData_00bc2360 + 0x74) * -30.0);
-  uintValue1 = -localVar_8 - *(int32_t *)(globalData_00bc2360 + 0x68);
+  localVar_8 = (int32_t)(int64_t)ROUND(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x74))))) * -30.0);
+  uintValue1 = -localVar_8 - *((int32_t *)igi_ptr((uintptr_t)((globalData_00bc2360 + 0x68))));
   return (int)(uintValue1 & ((int32_t)uintValue1 < 1) - 1);
 
 }

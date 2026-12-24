@@ -17,11 +17,11 @@
 
 void ComputerStartup_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x00466E10u, "ComputerStartup_Close", 0u);
 
   Primitive_Unregister((int)(globalData_005bdc50));
   RenderMode_DeleteMethod((int)(globalData_005bdc54));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL)))));
+  TaskType_Free(globalData_0053f520);
   return;
 
 }

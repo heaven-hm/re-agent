@@ -1,0 +1,59 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ParamTable_New_returns_the_new_table-0",
+   "expected": {
+    "eax": 822083612,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9b22ac18326cfe88fafb46a09f02dd0e87d24b422144c17ff817f9d065835bab",
+   "inputs": {
+    "args": [
+     8
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "ParamTable_New:0",
+    "test_node": "tests/native/test_ParamTable_New.py::test_ParamTable_New_returns_the_new_table"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3bdad50484ab3ad4c4bd307c675c26ad93aacc8b5e89f0d8ebf222e6c36a3990",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T06:04:19Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c00acf632262eb44f1efb269bc661605cb0689fc89c25ce89af180ed1620e6e9",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@21098a7fa"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5183824,
+  "arg_is_ptr": [],
+  "module": "script",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/ParamTable_New.c",
+  "symbol": "ParamTable_New"
+ }
+}

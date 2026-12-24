@@ -1,0 +1,179 @@
+{
+ "cases": [
+  {
+   "case_id": "test_BoneObj_UpdateAnimDirection_negative_speed_sets_reverse_bit-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534344,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "000080bf"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3651a25e0aa141e690478f40cae5a167273e7a19cf4cdff6dacbd8a997050bcf",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534344,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "000080bf"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneObj_UpdateAnimDirection:0",
+    "test_node": "tests/native/test_BoneObj_UpdateAnimDirection.py::test_BoneObj_UpdateAnimDirection_negative_speed_sets_reverse_bit"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BoneObj_UpdateAnimDirection_positive_speed_clears_reverse_bit-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534344,
+      "bytes": "fdffffff"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "0000803f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ca85df782934aaf1b6a53cc97ddb674b22abd51ca4ce2b6ad8734ca73d818dd0",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534344,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "0000803f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneObj_UpdateAnimDirection:1",
+    "test_node": "tests/native/test_BoneObj_UpdateAnimDirection.py::test_BoneObj_UpdateAnimDirection_positive_speed_clears_reverse_bit"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BoneObj_UpdateAnimDirection_nan_speed_is_below_like_x87-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534344,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "0000c07f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "16003947273cb8acedef9b4d502e8d23cdef432163568846e31b102c04b2ebd5",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534344,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "0000c07f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneObj_UpdateAnimDirection:2",
+    "test_node": "tests/native/test_BoneObj_UpdateAnimDirection.py::test_BoneObj_UpdateAnimDirection_nan_speed_is_below_like_x87"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "04e9613b10e11e23ac0fc210011191cee759259b9ae462f92fcb6dad02e42f32",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T04:27:30Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "70f77c24c680cb8a4435ed82f93190905fd5d7124140771cd864668fa44f9da2",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@4c252b83e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5072208,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "anim",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void BoneObj_UpdateAnimDirection(AnimInst * animInst)",
+  "source": "src/anim/BoneObj_UpdateAnimDirection.c",
+  "symbol": "BoneObj_UpdateAnimDirection"
+ }
+}
