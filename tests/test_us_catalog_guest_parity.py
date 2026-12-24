@@ -108,6 +108,7 @@ SOUND_FINDS = [
 # Narrow-argument natives promoted through the manifest; each is compared with the
 # state its table scan needs seeded (a free slot, a matching type, a terminal chain).
 NARROW_PARAM_NAMES = [
+    "AITarget_Remove",
     "Graph_SetNodeSize",
     "TaskEvent_Set",
     "TaskEvent_Set2",
@@ -331,3 +332,18 @@ def test_node_grid_stamp_guest_parity(emu: Emu) -> None:
     emu.u32(grid + 0x14, 4)
     emu.u32(grid + 0x18, 4)
     _assert_guest_identical(emu, "NodeGrid_Stamp", [grid, 0, 0, 1])
+
+
+def test_ai_target_remove_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    target = emu.alloc(0x200)
+    human = emu.alloc(0x40)
+    emu.write(target, bytes(0x200))
+    emu.write(human, bytes(0x40))
+    emu.u32(target + 0x128, 2)
+    emu.u32(target + 0x10, 7)
+    emu.u32(target + 0x14, 9)
+    emu.u32(target + 0x90, 0x11)
+    emu.u32(target + 0x94, 0x22)
+    emu.u32(human + 0x14, 7)
+    _assert_guest_identical(emu, "AITarget_Remove", [target, human, 1])

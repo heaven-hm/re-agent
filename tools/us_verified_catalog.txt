@@ -74,3 +74,4 @@
 0x004F1B50 ParamEvent_Free src/script/ParamEvent_Free.c
 0x00401810 TaskEvent_Alloc2 src/qtask/TaskEvent_Alloc2.c
 0x00452B80 NodeGrid_Stamp src/nodegrid/NodeGrid_Stamp.c
+0x004512A0 AITarget_Remove src/ai/AITarget_Remove.c
