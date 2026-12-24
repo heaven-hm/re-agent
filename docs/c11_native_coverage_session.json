@@ -43,8 +43,8 @@
  "dispatch_current": {
   "compiled": 5724,
   "active": 2352,
-  "measured_head": "1bd52f524",
+  "measured_head": "60c46a025",
   "measured_at": "2026-12-24",
-  "source": "build/gen/src_dispatch.c from a configure of swarm/pointer-width-b5 after merging origin/develop 60c46a025 (g_src_compiled_total, g_src_active_total); includes the two pointer-width activations Anim_GetPosKeyCount and PatrolPath_CountCommands"
+  "source": "build/gen/src_dispatch.c from a configure of swarm2700/indirect-call-batch9 after merging origin/develop 60c46a025 (g_src_compiled_total, g_src_active_total)"
  }
 }
