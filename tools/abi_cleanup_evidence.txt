@@ -794,3 +794,4 @@ SlideBar_SetRange	0x00420240	cdecl	c3 at 0x00420284 -- `ret` with no immediate, 
 GlobalLightKeyframe_Delete	0x00528400	cdecl	c3 at 0x00528411 -- `ret` with no immediate, caller pops the arguments
 TransparencyList_Start	0x00532100	cdecl	c3 at 0x00532137 -- `ret` with no immediate, caller pops the arguments
 TextureModifier_Collect	0x00505F20	cdecl	c3 at 0x00505F58 -- `ret` with no immediate, caller pops the arguments
+
