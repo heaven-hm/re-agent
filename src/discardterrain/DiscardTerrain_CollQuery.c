@@ -19,9 +19,9 @@ void DiscardTerrain_CollQuery(DiscardTerrain * discardTerrain, CollQuery * collQ
 {
   rt_native_method_enter(0x0052BF00u, "DiscardTerrain_CollQuery", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(discardTerrain)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(collQuery)));
 
-  int32_t terrain_object = (int32_t)igi_guest_addr((const void *)discardTerrain);
+  int32_t terrain_object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(discardTerrain))));
   int32_t * coll_query = (int32_t *)igi_ptr((uintptr_t)collQuery);
-  double * query_point;
+  uint32_t query_point;
   int32_t point_offset;
   int32_t point_index;
   __typeof__(1.0) min_x = *(__typeof__(1.0) *)igi_ptr((uintptr_t)((uint32_t)terrain_object + 0x108));
@@ -34,12 +34,12 @@ void DiscardTerrain_CollQuery(DiscardTerrain * discardTerrain, CollQuery * collQ
   if (0 < coll_query[1]) {
     point_offset = 0;
     do {
-      query_point = (double *)igi_ptr((uintptr_t)((uint32_t)(*coll_query) + (uint32_t)point_offset));
+      query_point = (uint32_t)(*coll_query) + (uint32_t)point_offset;
       __typeof__(1.0) x = *(__typeof__(1.0) *)igi_ptr((uintptr_t)query_point);
-      __typeof__(1.0) y = *(__typeof__(1.0) *)igi_ptr((uintptr_t)((uint8_t *)query_point + 8));
-      __typeof__(1.0) z = *(__typeof__(1.0) *)igi_ptr((uintptr_t)((uint8_t *)query_point + 16));
+      __typeof__(1.0) y = *(__typeof__(1.0) *)igi_ptr((uintptr_t)(query_point + 8u));
+      __typeof__(1.0) z = *(__typeof__(1.0) *)igi_ptr((uintptr_t)(query_point + 16u));
       if ((min_x < x) != (max_x < x) && (min_y < y) != (max_y < y) && (min_z < z) != (max_z < z)) {
-        *(uint8_t *)igi_ptr((uintptr_t)((uint8_t *)coll_query + point_index + 0xc)) = 0;
+        *(uint8_t *)igi_ptr((uintptr_t)(((uint8_t *)igi_ptr((uintptr_t)(coll_query))) + point_index + 0xc)) = 0;
       }
       point_index += 1;
       point_offset += 24;

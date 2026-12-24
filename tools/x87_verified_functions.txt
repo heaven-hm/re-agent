@@ -112,3 +112,15 @@
 0x0047B190 GunShot_AddBullet src/weapon/GunShot_AddBullet.c  # x87: fld m32, fmul m32, fstp m32
 0x004D4F60 BoneObj_InitAnimInst src/anim/BoneObj_InitAnimInst.c  # x87: fld m32, fchs, fstp m32
 0x004BE9A0 Qvm_OpPushF src/qtask/Qvm_OpPushF.c  # x87: fld m32, fstp m32
+0x00404BF0 Config_SoundOptionsGetMusic src/config/Config_SoundOptionsGetMusic.c  # x87: fild m32, fstp m64
+0x00404EB0 Config_SoundOptionsGetReverseStereo src/config/Config_SoundOptionsGetReverseStereo.c  # x87: fild m32, fstp m64
+0x00404A90 Config_SoundOptionsGetSoundsEffects src/config/Config_SoundOptionsGetSoundsEffects.c  # x87: fild m32, fstp m64
+0x00404D50 Config_SoundOptionsGetSpeech src/config/Config_SoundOptionsGetSpeech.c  # x87: fild m32, fstp m64
+0x00404340 Config_GameOptionsInputGetBloodEnabled src/config/Config_GameOptionsInputGetBloodEnabled.c  # x87: fild m32, fstp m64
+0x004049C0 Config_GraphicOptionsGetTransparency src/config/Config_GraphicOptionsGetTransparency.c  # x87: fild m32, fstp m64
+0x004054F0 Config_GetNumberOfPlayerProfiles src/config/Config_GetNumberOfPlayerProfiles.c  # x87: fild m32, fstp m64
+0x00488E50 LevelFlow_LevelFailed src/core/LevelFlow_LevelFailed.c  # x87: fild m32, fstp m64
+0x00403D90 Config_IsContentControlPasswordEnabled src/config/Config_IsContentControlPasswordEnabled.c  # x87: fild m64, fstp m64
+0x004057D0 Config_PlayerGetActiveMission src/config/Config_PlayerGetActiveMission.c  # x87: fild m32, fstp m64
+0x0044E740 AIFunction_GetScriptIntegerValue src/ai/AIFunction_GetScriptIntegerValue.c  # x87: fild m32, fstp m64
+0x00404710 Config_GraphicOptionsGetDevice src/config/Config_GraphicOptionsGetDevice.c  # x87: fild m32, fstp m64

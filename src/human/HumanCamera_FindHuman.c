@@ -17,27 +17,22 @@
 
 void HumanCamera_FindHuman(HumanCamera * humanCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(humanCamera));
-  char * charPtr1;
-  int32_t intValue2;
-
-  intValue2 = 0;
-  charPtr1 = &globalData_005c118d;
-  do {
-    if (*charPtr1 != '\0') {
-      if (*(int32_t *)(&globalData_005c1188)[intValue2 * 2] != 0) {
-        *(int32_t **)(count + 0x68) = (int32_t *)(&globalData_005c1188)[intValue2 * 2];
-        *(int32_t *)(count + 0x118) = intValue2;
-        return;
-      }
-      Error_Show((const char *)(uintptr_t)(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0));
-      do {
-                    // WARNING: Do nothing block with infinite loop
-      } while( true );
+  rt_native_method_enter(0x00482880u, "HumanCamera_FindHuman", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanCamera)));
+  uint32_t camera_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanCamera)))));
+  uint32_t flag_address = 0x005C118Du;
+  for (int32_t index = 0; flag_address < 0x005C158Du; index = index + 1, flag_address = flag_address + 8u) {
+    if (*((uint8_t *)igi_ptr((uintptr_t)(flag_address))) == 0) {
+      continue;
     }
-    charPtr1 = charPtr1 + 8;
-    intValue2 = intValue2 + 1;
-  } while ((int32_t)charPtr1 < 0x5c158d);
+    uint32_t human_address = *((uint32_t *)igi_ptr((uintptr_t)(0x005C1188u + (uint32_t)index * 8u)));
+    if (*((uint32_t *)igi_ptr((uintptr_t)(human_address))) != 0u) {
+      *((uint32_t *)igi_ptr((uintptr_t)(camera_address + 0x68u))) = human_address;
+      *((int32_t *)igi_ptr((uintptr_t)(camera_address + 0x118u))) = index;
+      return;
+    }
+    Error_Show((const char *)igi_ptr((uintptr_t)(0x005409A0u)));
+    for (;;) {
+    }
+  }
   return;
-
 }
