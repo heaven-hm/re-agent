@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 681 |
-| - oracle bucket | 681 |
+| VERIFIED (total) | 684 |
+| - oracle bucket | 684 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 681 |
+| VERIFIED | 684 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8248,6 +8248,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Three seeds are exercised; the globals are not read back by any callee in this fixture.
 - Notes: 
 
+### `HumanAI_Send` @ `0x00450D50`
+
+- Source: `src/human/HumanAI_Send.c`
+- Test: `tests/native/test_HumanAI_Send.py::test_HumanAI_Send_dispatches_message`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450D50: 00450D50: call 0x450c80; 00450D55: and eax, 0xff; 00450D5A: xor edx, edx; 00450D5C: lea ecx, [eax + eax*2]; 00450D5F: mov eax, dword ptr [esp + 4]; 00450D63: shl ecx, 7; 00450D66: mov dx, word ptr [eax + 0x1c]; 00450D6A: add ecx, edx; 00450D6C: mov edx, dword ptr [esp + 8]; 00450D70: push edx; 00450D71: push eax; 00450D72: mov ecx, dword ptr [ecx*4 + 0xa96ae0]; 00450D79: call ecx; 00450D7B: add esp, 8; 00450D7E: ret.
+- Fixture provenance: Seeds the event-slot global 0x0053C922 with 2, a task whose type word at +0x1C is 3, and the fake active entry point 0x0048F530 (2-arg cdecl) into table slot 0x00A96AE0+(2*0x180+3)*4.
+- Observables compared: the event/type-selected handler receives (task, aiMessage)
+- Side effects: reads the event slot, selects the event/type table entry and calls it cdecl with (task, aiMessage) through igi_call_guest.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `GunCasing_DrawHandler` @ `0x00478510`
+
+- Source: `src/weapon/GunCasing_DrawHandler.c`
+- Test: `tests/native/test_GunCasing_DrawHandler.py::test_GunCasing_DrawHandler_calls_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00478510: 00478510: call 0x4e81f0; 00478515: mov ecx, dword ptr [eax + 0x5c]; 00478518: test ecx, ecx; 0047851A: je 0x478539; 0047851C: call 0x4c48c0; 00478521: mov ecx, dword ptr [esp + 4]; 00478525: and eax, 0xffff; 0047852A: push 0; 0047852C: push ecx; 0047852D: mov eax, dword ptr [eax*4 + 0xa982e0]; 00478534: call eax; 00478536: add esp, 8; 00478539: ret.
+- Fixture provenance: Seeds a viewport whose camera at +0x50 has a non-zero +0x5C, type 4 in 0x00547F42, and the fake active 0x0048F530 (2-arg cdecl) at table 0x00A982E0+4*4; a second case zeroes the camera flag.
+- Observables compared: the flagged case records a call with (gunCasing, 0); the zero-flag case records no call
+- Side effects: tests the current-camera pointer at +0x5C, resolves the type-selected table handler and calls it cdecl with (gunCasing, 0) through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `AlarmLightReflector_Draw` @ `0x00439EC0`
+
+- Source: `src/world/AlarmLightReflector_Draw.c`
+- Test: `tests/native/test_AlarmLightReflector_Draw.py::test_AlarmLightReflector_Draw_calls_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00439EC0: 00439EC0: push esi; 00439EC1: mov esi, dword ptr [esp + 8]; 00439EC5: mov eax, dword ptr [esi + 0x130]; 00439ECB: mov cl, byte ptr [eax + 0x1a1]; 00439ED1: test cl, cl; 00439ED3: jne 0x439f06; 00439ED5: mov cl, byte ptr [eax + 0x1a0]; 00439EDB: test cl, cl; 00439EDD: je 0x439eea; 00439EDF: push 0; 00439EE1: push esi; 00439EE2: call 0x439f10; 00439EE7: add esp, 8; 00439EEA: call 0x4c48c0; 00439EEF: mov ecx, dword ptr [esp + 0xc]; 00439EF3: and eax, 0xffff; 00439EF8: push ecx; 00439EF9: push esi; 00439EFA: mov eax, dword ptr [eax*4 + 0xa982e0]; 00439F01: call eax; 00439F03: add esp, 8; 00439F06: pop esi; 00439F07: ret.
+- Fixture provenance: Seeds the reflector subobject at +0x130 with bytes +0x1A0/+0x1A1 clear, type 5 in 0x00547F42, and the fake active 0x0048F530 (2-arg cdecl) at table 0x00A982E0+5*4; a second case sets the byte at +0x1A1.
+- Observables compared: the clear case records a call with (reflector, dataPtr); the blocked case records no call
+- Side effects: checks the subobject guard bytes and calls the type-selected table handler cdecl with (reflector, dataPtr) through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8350,7 +8386,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2084 retail-evidenced functions; only the entries
+1. Manually inspect the 2087 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
