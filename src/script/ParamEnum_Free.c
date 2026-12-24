@@ -17,16 +17,19 @@
 
 void ParamEnum_Free(ParamEnum * paramEnum)
 {
-  uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(paramEnum));
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x004F1D80u, "ParamEnum_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramEnum)));
+  uint32_t head = *((uint32_t *)igi_ptr((uintptr_t)(paramEnum)));
+  uint32_t current = head;
+  uint32_t next = 0;
 
-  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*entry)));
-  for (uintPtr2 = *((uint32_t **)igi_ptr((uintptr_t)(*entry))); uintPtr2 != (uint32_t *)0x0;
-      uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)))) {
-    List_Remove((Node *)(uintptr_t)(uintPtr1));
-    Mem_Free((void *)(uintptr_t)(uintPtr1));
-    uintPtr1 = uintPtr2;
+  if (current != 0) {
+    next = *((uint32_t *)igi_ptr((uintptr_t)(current)));
+  }
+  while (next != 0) {
+    List_Remove(((Node *)igi_ptr((uintptr_t)((current)))));
+    Mem_Free(((void *)igi_ptr((uintptr_t)((current)))));
+    current = next;
+    next = *((uint32_t *)igi_ptr((uintptr_t)(current)));
   }
   return;
 

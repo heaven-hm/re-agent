@@ -17,10 +17,7 @@
 
 void CameraFilter_Close(void)
 {
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
-  uint16_t extraOutVar02;
+  rt_native_method_enter(0x004A4F60u, "CameraFilter_Close", 0u);
 
   Primitive_Unregister((int)(globalData_00935c08));
   Primitive_Unregister((int)(globalData_00935c0c));
@@ -29,10 +26,10 @@ void CameraFilter_Close(void)
   RenderMode_DeleteMethod((int)(globalData_00935bfc));
   RenderMode_DeleteMethod((int)(globalData_00935c00));
   RenderMode_DeleteMethod((int)(globalData_00936010));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00543d58) & 0xFFFFULL)))));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_00543d50) & 0xFFFFULL)))));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00543d4e) & 0xFFFFULL)))));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00543d4c) & 0xFFFFULL)))));
+  TaskType_Free(globalData_00543d58);
+  TaskType_Free(globalData_00543d50);
+  TaskType_Free(globalData_00543d4e);
+  TaskType_Free(globalData_00543d4c);
   return;
 
 }

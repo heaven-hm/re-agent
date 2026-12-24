@@ -17,6 +17,7 @@
 
 void AlarmLight_Destroy(AlarmLight * alarmLight)
 {
+  rt_native_method_enter(0x0043A5F0u, "AlarmLight_Destroy", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(alarmLight)));
   int32_t alphaAngle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((alarmLight)))));
   uint32_t find;
 
@@ -24,8 +25,8 @@ void AlarmLight_Destroy(AlarmLight * alarmLight)
     Explosion_Spawn(alphaAngle + 0x20,1,0,0x3d4ccccd,0x45800000,0,0x45000000,5,2,0,string_1009_01_1_0053bc88,
                  alphaAngle + 0x180,0x15,2,0x46a00000,0);
     *((uint8_t *)igi_ptr((uintptr_t)((alphaAngle + 0x1a1)))) = 1;
-    find = VirModel_Find((const char *)(uintptr_t)(alphaAngle + 0x150));
-    RigidDynCubeObj_SetModel((RigidDynCubeObj *)(uintptr_t)(alphaAngle), (void **)(uintptr_t)(find));
+    find = VirModel_Find(((const char *)igi_ptr((uintptr_t)((alphaAngle + 0x150)))));
+    RigidDynCubeObj_SetModel(((RigidDynCubeObj *)igi_ptr((uintptr_t)((alphaAngle)))), ((void **)igi_ptr((uintptr_t)((find)))));
   }
   return;
 

@@ -15,24 +15,26 @@
  */
 #include "core.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 ScriptValue * Game_EnableMusic(ScriptValue * scriptValue)
 {
+  rt_native_method_enter(0x00415A10u, "Game_EnableMusic", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
-  int32_t intValue1;
-  uint8_t ** uintPtrPtr2;
-  uint8_t * stackPtrArray_18 [6];
+  uint32_t frame = src_guest_stack_alloc(0x18u);
+  uint32_t * slots = (uint32_t *)igi_ptr((uintptr_t)(frame));
+  int32_t slotIndex;
 
   globalData_0057bac0 = 1;
-  stackPtrArray_18[0] = ((uint8_t *)igi_ptr((uintptr_t)(0x1)));
-  stackPtrArray_18[2] = (uint8_t *)0x0;
-  stackPtrArray_18[3] = ((uint8_t *)igi_ptr((uintptr_t)(0x3ff00000)));
-  stackPtrArray_18[4] = &globalData_00567c74;
-  uintPtrPtr2 = stackPtrArray_18;
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *out = *uintPtrPtr2;
-    uintPtrPtr2 = uintPtrPtr2 + 1;
-    out = out + 1;
+  slots[0] = 1u;
+  slots[2] = 0u;
+  slots[3] = 0x3ff00000u;
+  slots[4] = 0x00567C74u;
+  for (slotIndex = 0; slotIndex != 6; slotIndex = slotIndex + 1) {
+    out[slotIndex] = slots[slotIndex];
   }
-  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+  src_guest_stack_free(0x18u);
+  return scriptValue;
 
 }
