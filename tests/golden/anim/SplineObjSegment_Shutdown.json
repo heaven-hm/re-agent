@@ -1,0 +1,277 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SplineObjSegment_Shutdown-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10871796,
+      "bytes": "0000"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "27f19045a7ac027f56d5f7c595611e0b59d9733c3e55e9100108ff25b6e5c107",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10871796,
+      "bytes": "0000"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineObjSegment_Shutdown:0",
+    "test_node": "tests/native/test_SplineObjSegment_Shutdown.py::test_SplineObjSegment_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplineObjSegment_Shutdown-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10871796,
+      "bytes": "0100"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "54cdd438e3e2694f89a1413c51df8b0ec87c3a4683912494ca2d33d62adf42a0",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10871796,
+      "bytes": "0100"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineObjSegment_Shutdown:1",
+    "test_node": "tests/native/test_SplineObjSegment_Shutdown.py::test_SplineObjSegment_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplineObjSegment_Shutdown-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10871796,
+      "bytes": "0200"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "2290241671d30c49097281a029d82bb21432475d5333dc7c5bc1a9fb861e5768",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10871796,
+      "bytes": "0200"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineObjSegment_Shutdown:2",
+    "test_node": "tests/native/test_SplineObjSegment_Shutdown.py::test_SplineObjSegment_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplineObjSegment_Shutdown-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10871796,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "7553d941210bc704358873f141d24f366382620aebf416919edee679c4f6028f",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10871796,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineObjSegment_Shutdown:3",
+    "test_node": "tests/native/test_SplineObjSegment_Shutdown.py::test_SplineObjSegment_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplineObjSegment_Shutdown-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10871796,
+      "bytes": "feff"
+     },
+     {
+      "addr": 14638720,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "4b7ec4d473557c6f79f73ebe04e1e7e2c87c3fadb9be11d88572158f74a6f4d2",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10871796,
+      "bytes": "feff"
+     },
+     {
+      "addr": 14638720,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineObjSegment_Shutdown:4",
+    "test_node": "tests/native/test_SplineObjSegment_Shutdown.py::test_SplineObjSegment_Shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "e3640d03e4e9a7024afbd8ebfbfe4feb30c9ed8c014b66e658d16066569cdfb8",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T03:44:32Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "191c65635a498fa35e178326762ef452d03ce74c410386d5219acfb4d8a6391c",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@0012c0674"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5129136,
+  "arg_is_ptr": [],
+  "module": "anim",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void SplineObjSegment_Shutdown(void)",
+  "source": "src/anim/SplineObjSegment_Shutdown.c",
+  "symbol": "SplineObjSegment_Shutdown"
+ }
+}

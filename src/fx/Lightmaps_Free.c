@@ -17,6 +17,7 @@
 
 void Lightmaps_Free(Lightmaps * lightmaps)
 {
+  rt_native_method_enter(0x005237E0u, "Lightmaps_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lightmaps)));
   int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lightmaps)))));
   int32_t intValue1;
   int32_t intValue2;

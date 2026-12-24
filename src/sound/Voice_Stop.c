@@ -17,10 +17,14 @@
 
 void Voice_Stop(Voice * voice)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(voice));
-  if (globalData_006840e9 != '\0') {
-    (**(CodePointer **)(**(int32_t **)(vector + 0x10) + 0x48))(*(int32_t **)(vector + 0x10));
+  rt_native_method_enter(0x00496E40u, "Voice_Stop", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(voice)));
+  uint32_t vector = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((voice)))));
+  if (*(uint8_t *)igi_ptr(0x006840E9u) != 0u) {
+    uint32_t object = *(uint32_t *)igi_ptr((uintptr_t)(vector + 0x10u));
+    uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)object);
+    GuestCodePointer handler = igi_guest_code_pointer(vtable + 0x48u);
+    uint32_t arguments[1] = { object };
+    (void)igi_call_guest(handler, 1u, arguments);
   }
   return;
-
 }

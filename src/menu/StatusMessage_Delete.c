@@ -17,20 +17,21 @@
 
 void StatusMessage_Delete(StatusMessage * statusMessage)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(statusMessage));
+  rt_native_method_enter(0x004856D0u, "StatusMessage_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(statusMessage)));
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statusMessage)))));
   int32_t deactivateEvent;
 
-  deactivateEvent = Task_GetId((Task *)(uintptr_t)(matrix));
+  deactivateEvent = Task_GetId(((Task *)igi_ptr((uintptr_t)((matrix)))));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(matrix + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(matrix + 0x1c)])(matrix);
+    if (igi_guest_code_pointer(0x00a96ae0u + ((deactivateEvent * 0x180 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((matrix + 0x1c))))) * 4u)) != 0u) {
+      { GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + ((deactivateEvent * 0x180 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((matrix + 0x1c))))) * 4u)); uint32_t arguments[1] = { matrix }; (void)igi_call_guest(handler, 1u, arguments); }
     }
   }
-  VarString_Free((VarString *)(uintptr_t)(matrix + 0x60));
-  if (*(int32_t *)(matrix + 0xb0) != 0) {
-    Mem_Free((void *)(uintptr_t)(*(int32_t *)(matrix + 0xb0)));
-    *(uint32_t *)(matrix + 0xb0) = 0;
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((matrix + 0x60)))));
+  if (*((int32_t *)igi_ptr((uintptr_t)((matrix + 0xb0)))) != 0) {
+    Mem_Free(((void *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((matrix + 0xb0)))))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((matrix + 0xb0)))) = 0;
   }
   return;
 

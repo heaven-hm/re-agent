@@ -442,7 +442,57 @@ AIAction_PlayAnimation	0x0044D6E0	cdecl	c3 at 0x0044D74E -- bare `ret`, the thre
 AIAction_PlaySound	0x0044D750	cdecl	c3 at 0x0044D7CC -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_PlaySound(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
 AIAction_RunToNode	0x0044D510	cdecl	c3 at 0x0044D57E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_RunToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
 AIAction_WalkToNode	0x0044D4A0	cdecl	c3 at 0x0044D50E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_WalkToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIGraph_Delete	0x00509610	cdecl	c3 (`ret`) at 0050964A -- cdecl return with no immediate; the callee pops no arguments
+AlarmControl_Create	0x00440840	cdecl	c3 (`ret`) at 0044089E -- cdecl return with no immediate; the callee pops no arguments
+AlarmControl_Delete	0x00440970	cdecl	c3 (`ret`) at 004409D6 -- cdecl return with no immediate; the callee pops no arguments
+AreaActivate_Delete	0x00504970	cdecl	c3 (`ret`) at 005049C0 -- cdecl return with no immediate; the callee pops no arguments
+ConditionalContainer_Delete	0x00487730	cdecl	c3 (`ret`) at 00487788 -- cdecl return with no immediate; the callee pops no arguments
+ConditionalSound_Delete	0x00425340	cdecl	c3 (`ret`) at 00425389 -- cdecl return with no immediate; the callee pops no arguments
+EditVariable_Delete	0x00488A30	cdecl	c3 (`ret`) at 00488A85 -- cdecl return with no immediate; the callee pops no arguments
+Generator_Create	0x0043B490	cdecl	c3 (`ret`) at 0043B4FB -- cdecl return with no immediate; the callee pops no arguments
+Generator_Delete	0x0043B650	cdecl	c3 (`ret`) at 0043B679 -- cdecl return with no immediate; the callee pops no arguments
+GuardGenerator_Delete	0x004880F0	cdecl	c3 (`ret`) at 00488139 -- cdecl return with no immediate; the callee pops no arguments
+InputBox_Delete	0x0041D330	cdecl	c3 (`ret`) at 0041D397 -- cdecl return with no immediate; the callee pops no arguments
+LevelTimer_Delete	0x0051BDB0	cdecl	c3 (`ret`) at 0051BDFF -- cdecl return with no immediate; the callee pops no arguments
+MenuScreen_Delete	0x00421A10	cdecl	c3 (`ret`) at 00421A6B -- cdecl return with no immediate; the callee pops no arguments
+NoiseQTask_Delete	0x005203A0	cdecl	c3 (`ret`) at 005203E6 -- cdecl return with no immediate; the callee pops no arguments
+Radio_Delete	0x0043B110	cdecl	c3 (`ret`) at 0043B159 -- cdecl return with no immediate; the callee pops no arguments
+SCameraControl_Create	0x00440D30	cdecl	c3 (`ret`) at 00440D6C -- cdecl return with no immediate; the callee pops no arguments
+SCameraControl_Delete	0x00440DE0	cdecl	c3 (`ret`) at 00440E3A -- cdecl return with no immediate; the callee pops no arguments
+Siren_Create	0x004492A0	cdecl	c3 (`ret`) at 00449320 -- cdecl return with no immediate; the callee pops no arguments
+Siren_Delete	0x00449330	cdecl	c3 (`ret`) at 00449359 -- cdecl return with no immediate; the callee pops no arguments
+Smoke_Delete	0x00437D50	cdecl	c3 (`ret`) at 00437D96 -- cdecl return with no immediate; the callee pops no arguments
+SmoothQTask_Delete	0x0051F2E0	cdecl	c3 (`ret`) at 0051F326 -- cdecl return with no immediate; the callee pops no arguments
+StatusMessage_Delete	0x004856D0	cdecl	c3 (`ret`) at 00485730 -- cdecl return with no immediate; the callee pops no arguments
+Voice_Stop	0x00496E40	cdecl	c3 (`ret`) at 00496E56 -- cdecl return with no immediate; the callee pops no arguments
 Glow_QueueAll	0x00512BA0	cdecl	c3 at 0x00512C15 and 0x00512C21 -- plain `ret`, caller pops (void, no arguments)
 Script_FreeSymbols	0x004BAD40	cdecl	c3 at 0x004BAD91 -- plain `ret`, caller pops (void, no arguments)
 DateTime_FormatMs	0x0052D610	cdecl	c3 at 0x0052D62A -- `ret` with no immediate, caller pops the arguments
 Script_FindSymbol	0x004BAB80	cdecl	c3 at 0x004BAB99 -- `ret` with no immediate, caller pops the arguments
+FadeOut_Shutdown	0x004E9410	cdecl	c3 at 0x004E942C -- bare `ret`, the void(void) body pops nothing; FadeOut_Shutdown
+Explosion_Close	0x00480FA0	cdecl	c3 at 0x00480FD5 -- bare `ret`, the void(void) body pops nothing; Explosion_Close
+SimpointObj_Close	0x00503BD0	cdecl	c3 at 0x00503BEC -- bare `ret`, the void(void) body pops nothing; SimpointObj_Close
+GunCA_Close	0x00472A50	cdecl	c3 at 0x00472A6C -- bare `ret`, the void(void) body pops nothing; GunCA_Close
+GunParts_Close	0x00477BC0	cdecl	c3 at 0x00477BE9 -- bare `ret`, the void(void) body pops nothing; GunParts_Close
+SplineObjSegment_Shutdown	0x004E43B0	cdecl	c3 at 0x004E43C9 -- bare `ret`, the void(void) body pops nothing; SplineObjSegment_Shutdown
+GunShot_Close	0x0047C4A0	cdecl	c3 at 0x0047C4BB -- bare `ret`, the void(void) body pops nothing; GunShot_Close
+TagItem_Shutdown	0x004FEB80	cdecl	c3 at 0x004FEC08 -- bare `ret`, the void(void) body pops nothing; TagItem_Shutdown
+QvmAsm_RegisterOps	0x004C0900	cdecl	c3 at 0x004C0A03 -- plain `ret`, caller pops (void, no arguments)
+QvmDis_RegisterOps	0x004C10E0	cdecl	c3 at 0x004C11E3 -- plain `ret`, caller pops (void, no arguments)
+TerrDraw_Init	0x00516600	cdecl	c3 at 0x0051663E -- plain `ret`, caller pops (void, no arguments)
+Car_InitWheels	0x0042F7C0	cdecl	c3 at 0x0042F843 -- `ret` with no immediate, caller pops the arguments
+Direct3DRender_UnloadModel	0x0049FE60	cdecl	c3 at 0x0049FEA7 -- `ret` with no immediate, caller pops the arguments
+Grid_LoadCharMap	0x004B75C0	cdecl	c3 at 0x004B762A -- `ret` with no immediate, caller pops the arguments
+Human_ResetDamage	0x00489E30	cdecl	c3 at 0x00489E69 -- `ret` with no immediate, caller pops the arguments
+Level_Clear	0x004F0E90	cdecl	c3 at 0x004F0EC9 -- `ret` with no immediate, caller pops the arguments
+Level_ClearTaskId	0x004F10E0	cdecl	c3 at 0x004F1101 -- `ret` with no immediate, caller pops the arguments
+Level_SetTaskId	0x004F1090	cdecl	c3 at 0x004F10D3 -- `ret` with no immediate, caller pops the arguments
+Lightmaps_Free	0x005237E0	cdecl	c3 at 0x005238F4 -- `ret` with no immediate, caller pops the arguments
+Qvm_OpPushS	0x004BE9D0	cdecl	c3 at 0x004BEA2C -- `ret` with no immediate, caller pops the arguments
+Scene_QueueClipWindow	0x004977B0	cdecl	c3 at 0x004977E2 -- `ret` with no immediate, caller pops the arguments
+Sound_StopAll	0x004E7130	cdecl	c3 at 0x004E7179 -- `ret` with no immediate, caller pops the arguments
+Train_SaveState	0x0042B240	cdecl	c3 at 0x0042B27E -- `ret` with no immediate, caller pops the arguments
+TransContext_Queue	0x00497EE0	cdecl	c3 at 0x00497F16 -- `ret` with no immediate, caller pops the arguments
+VarString_AddRef	0x004F13C0	cdecl	c3 at 0x004F13FF -- `ret` with no immediate, caller pops the arguments
+VarString_CheckRefs	0x004F1740	cdecl	c3 at 0x004F17B7 -- `ret` with no immediate, caller pops the arguments
+VirModel_InitAllLods	0x004CF050	cdecl	c3 at 0x004CF072 -- `ret` with no immediate, caller pops the arguments
