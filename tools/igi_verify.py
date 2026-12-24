@@ -3230,13 +3230,17 @@ def check_live_hybrid(root: Path, exe: str | None, igi1: str | None, exe_ok: boo
     if not harness.is_file():
         missing.append("scripts/igi_live_run_testing.py")
     if missing:
+        # BLOCKED is the gate's word for an input that is not on this machine, and it is
+        # never a pass: compute_verdict exits 2 for it. A runner without the retail
+        # executable must not turn the whole gate into a FAIL for a leg it cannot run.
         return make_check(
-            "live-hybrid", title, FAIL,
-            detail="live-hybrid leg did not run; required input unavailable: " + ", ".join(missing),
+            "live-hybrid", title, BLOCKED,
+            detail="live-hybrid leg not run; required input unavailable: " + ", ".join(missing),
             needed_input=(
                 "Run the live scope where the retail game lives: provide IGI_EXE and a built "
                 "build/igi1 (cmake -DIGI_EXE=<exe> && cmake --build), with scripts/config.ini "
-                "pointing at the game data. This leg fails closed rather than skipping."
+                "pointing at the game data. This leg is never a skip: without the input the "
+                "gate exits BLOCKED (2) and never PASS."
             ),
             evidence={"exe_ok": exe_ok, "igi1_ok": igi1_ok, "script": str(script),
                       "harness": str(harness)},
