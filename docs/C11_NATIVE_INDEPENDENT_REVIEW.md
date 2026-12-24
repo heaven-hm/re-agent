@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 658 |
-| - oracle bucket | 658 |
+| VERIFIED (total) | 667 |
+| - oracle bucket | 667 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 658 |
+| VERIFIED | 667 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7948,6 +7948,114 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One seed (index 5) is exercised; the stack-wrap and index-0 boundaries are not.
 - Notes: 
 
+### `App_SetErrorHandlers` @ `0x00498900`
+
+- Source: `src/core/App_SetErrorHandlers.c`
+- Test: `tests/native/test_App_SetErrorHandlers.py::test_App_SetErrorHandlers_installs_the_four_handlers`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00498900: 68 30 89 49 00 push 0x00498930; call 0x004AF8A0 (Error_SetExitHandler); 68 D0 88 49 00 push 0x004988D0; call 0x004AF860 (Error_SetHandler); push 0x004988D0; call 0x004AF880 (Warning_SetHandler); push 0x004988D0; call 0x004AF890 (Error_SetMessageBoxHandler); add esp,0x10; ret.
+- Fixture provenance: tests/native/test_App_SetErrorHandlers.py seeds the 0x20-byte handler block at 0x0093625C with 0xAA and watches the whole block, so a wrong handler value or a wide store into a neighbouring slot fails. Its three callees were also fixed to store 32 bits: they used to write an 8-byte CodePointer, zeroing the exit handler at 0x0093626C when Error_SetHandler ran.
+- Observables compared: handler words 0x0093625C..0x0093627C versus retail, the exit/error/warning/message-box handlers after all four calls
+- Side effects: c, a, l, l, s,  , t, h, e,  , f, o, u, r,  , h, a, n, d, l, e, r,  , s, e, t, t, e, r, s, ,,  , w, h, i, c, h,  , s, t, o, r, e,  , t, h, e,  , g, u, e, s, t,  , c, o, d, e,  , p, o, i, n, t, e, r, s,  , a, t,  , 0, x, 0, 0, 9, 3, 6, 2, 6, C, ,,  , 0, x, 0, 0, 9, 3, 6, 2, 6, 8, ,,  , 0, x, 0, 0, 9, 3, 6, 2, 7, 4,  , a, n, d,  , 0, x, 0, 0, 9, 3, 6, 2, 5, C
+- Test result: 1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the second handler given the wrong callback and the Warning_SetHandler call dropped, both as DiffResult comparisons.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the analyzer entry-recovery leftovers: the bare callback names were refused at takes-func-ptr and now go through igi_guest_function(); the callees Error_SetHandler, Error_SetExitHandler and Warning_SetHandler were storing an 8-byte CodePointer into a 4-byte slot and now store 32 bits.
+
+### `HumanPlayer_FadeFlash` @ `0x00411350`
+
+- Source: `src/human/HumanPlayer_FadeFlash.c`
+- Test: `tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_subtracts_frame_step_below_one`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411350, executed in the Unicorn oracle.
+- Fixture provenance: Flash timer 0.5f (<= 1.0), retail subtracts 0.016666668f and stores the result.
+- Observables compared: human+0xddc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `CarAI_GetPedals` @ `0x00426260`
+
+- Source: `src/vehicle/CarAI_GetPedals.c`
+- Test: `tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_clamps_throttle_above_one_and_hyperbolic_brake`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00426260, executed in the Unicorn oracle.
+- Fixture provenance: Vehicle speed term and large accel produce a throttle over 1.0f; retail clamps throttle to 1.0f and brake to 0 when heading is level and error is not below -5.0.
+- Observables compared: out_throttle, out_brake
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BoneObj_FadeSelectCB` @ `0x004D63B0`
+
+- Source: `src/anim/BoneObj_FadeSelectCB.c`
+- Test: `tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_advances_fade_and_reports_remaining`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D63B0, executed in the Unicorn oracle.
+- Fixture provenance: Fade 0.0f with limit 2.0f advances to 1.0f, computes remaining 0.5f and returns -1.
+- Observables compared: fade[0..3], eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanView_WeaponAtTarget` @ `0x004647D0`
+
+- Source: `src/human/HumanView_WeaponAtTarget.c`
+- Test: `tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_both_pairs_equal_returns_one`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647D0, executed in the Unicorn oracle.
+- Fixture provenance: Both float pairs compare equal; retail returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Text_GetWidth` @ `0x004B7DF0`
+
+- Source: `src/menu/Text_GetWidth.c`
+- Test: `tests/native/test_Text_GetWidth.py::test_Text_GetWidth_widest_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7DF0: mov eax,[esp+4]; mov ecx,[eax]; push ecx; call Grid_Width; add esp,4; ret. The text's first word is the grid pointer and the call's result is returned.
+- Fixture provenance: tests/native/test_Text_GetWidth.py seeds a text at 0x00B00000 whose grid is at 0x00B01000 with three widths (5, 9, 4) at 0x00B02000 and an empty grid.
+- Observables compared: eax (the widest width of the grid) versus retail for every case, the text, grid and width-table regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The grid's frame count is a signed 16-bit field; only non-negative counts are swept.
+- Notes: The decompiled body discarded Grid_Width's result and returned 0; the body now returns it.
+
+### `Text_GetHeight` @ `0x004B7E00`
+
+- Source: `src/menu/Text_GetHeight.c`
+- Test: `tests/native/test_Text_GetHeight.py::test_Text_GetHeight_first_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7E00: mov eax,[esp+4]; mov ecx,[eax]; push ecx; call Grid_Height; add esp,4; ret. The text's first word is the grid pointer and Grid_Height's result is returned.
+- Fixture provenance: tests/native/test_Text_GetHeight.py seeds a text whose grid names a real sprite at 0x00B02000 and frame table at 0x00B03000, covering frame indices 0 and 1 and a negative grid height.
+- Observables compared: eax (the grid height) versus retail for every case, the text, grid, sprite and frame regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: One sprite layout is exercised: frames pointer at sprite+8 and frame count at sprite+0x14.
+- Notes: The decompiled body returned 0 instead of the callee's result.
+
+### `Text_Width` @ `0x004B6E70`
+
+- Source: `src/menu/Text_Width.c`
+- Test: `tests/native/test_Text_Width.py::test_Text_Width_widest_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B6E70: mov eax,[esp+4]; push eax; call Text_GetWidth; add esp,4; ret.
+- Fixture provenance: tests/native/test_Text_Width.py seeds a text whose grid carries three widths (4, 12, 7) and an empty grid.
+- Observables compared: eax (the forwarded width) versus retail for every case, the text, grid and width-table regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Forwarding only; the callee's own limits apply.
+- Notes: The decompiled body dropped the forwarded return value.
+
+### `Text_Height` @ `0x004B6E80`
+
+- Source: `src/menu/Text_Height.c`
+- Test: `tests/native/test_Text_Height.py::test_Text_Height_first_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B6E80: mov eax,[esp+4]; push eax; call Text_GetHeight; add esp,4; ret.
+- Fixture provenance: tests/native/test_Text_Height.py seeds a text whose grid names a real sprite and frame table, covering frame index 0 and a negative grid height.
+- Observables compared: eax (the forwarded height) versus retail for every case, the text, grid, sprite and frame regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Forwarding only; the callee's own limits apply.
+- Notes: The decompiled body dropped the forwarded return value.
+
 ### `Grid_Set` @ `0x004B76F0`
 
 - Source: `src/render/Grid_Set.c`
@@ -8074,7 +8182,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2061 retail-evidenced functions; only the entries
+1. Manually inspect the 2070 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

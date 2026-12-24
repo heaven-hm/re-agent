@@ -586,8 +586,17 @@ Qvm_CallHandler	0x004BD3F0	cdecl	c3 (`ret`) at 004BD42C -- cdecl return with no 
 Water_PostDraw	0x00518AB0	cdecl	c3 at 0x00518AE0 and 0x00518AF0 -- `ret` with no immediate, cdecl
 Water_PushLevel	0x00518B00	cdecl	c3 at 0x00518B34 -- `ret` with no immediate, cdecl
 Water_PopLevel	0x00518B40	cdecl	c3 at 0x00518B70 and 0x00518B80 -- `ret` with no immediate, cdecl
+Text_GetWidth	0x004B7DF0	cdecl	c3 at 0x004B7DFF -- `ret` with no immediate
+Text_GetHeight	0x004B7E00	cdecl	c3 at 0x004B7E0F -- `ret` with no immediate
+Text_Width	0x004B6E70	cdecl	c3 at 0x004B6E7D -- `ret` with no immediate
+Text_Height	0x004B6E80	cdecl	c3 at 0x004B6E8D -- `ret` with no immediate
 SplineObj_GetWaypointCount	0x00502130	cdecl	c3 at 0x00502145 -- plain ret, no immediate: the caller pops the single argument (int SplineObj_GetWaypointCount(int intValue))
 Gun_CollFilter	0x0047A8E0	cdecl	c3 at 0x0047A934 -- plain ret, caller cleans the two arguments (void Gun_CollFilter(Gun * gun, char * msg))
 Mem_PushMode	0x004B0D60	cdecl	c3 at 0x004B0D81 -- bare `ret`, the one-byte mode argument is popped by the caller (uint32_t Mem_PushMode(uint8_t mode))
+App_SetErrorHandlers	0x00498900	cdecl	c3 at 0x0049892B -- plain `ret`, caller pops (void, no arguments)
+HumanPlayer_FadeFlash	0x00411350	cdecl	c3 at 0x004113B1 -- `ret` with no immediate, cdecl
+CarAI_GetPedals	0x00426260	cdecl	c3 at 0x004262DF -- `ret` with no immediate, cdecl
+BoneObj_FadeSelectCB	0x004D63B0	cdecl	c3 at 0x004D63D4 -- `ret` with no immediate, cdecl
+HumanView_WeaponAtTarget	0x004647D0	cdecl	c3 at 0x004647FC -- `ret` with no immediate, cdecl
 Grid_Set	0x004B76F0	cdecl	c3 at 0x004B770B -- bare `ret`, the four handler arguments are popped by the caller (void Grid_Set(Grid * grid, int intValue, int intValue2, uint8_t intValue3))
 ScriptInit	0x004F0E50	cdecl	c3 at 0x004F0E80 -- bare `ret`, the four arguments are popped by the caller (uint32_t ScriptInit(uint32_t file, uint8_t taskNewEnabled, uint32_t line, uint8_t insertHead))
