@@ -3,7 +3,7 @@
  *
  * Name      : ScriptInit
  * Module    : script
- * Signature : uint32_t ScriptInit(uint32_t file, uint32_t taskNewEnabled, uint32_t line, uint32_t insertHead)
+ * Signature : uint32_t ScriptInit(uint32_t file, uint8_t taskNewEnabled, uint32_t line, uint8_t insertHead)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,12 +15,14 @@
  */
 #include "script.h"
 
-uint32_t ScriptInit(uint32_t file, uint32_t taskNewEnabled, uint32_t line, uint32_t insertHead)
+uint32_t ScriptInit(uint32_t file, uint8_t taskNewEnabled, uint32_t line, uint8_t insertHead)
 {
+  rt_native_method_enter(0x004F0E50u, "ScriptInit", 4u, (uint64_t)(uint32_t)(file), (uint64_t)(uint32_t)(taskNewEnabled), (uint64_t)(uint32_t)(line), (uint64_t)(uint32_t)(insertHead));
   globalData_00a70c98 = file;
   globalData_0054dd16 = taskNewEnabled;
   globalData_00a70c74 = line;
   globalData_00a758bc = insertHead;
   globalData_00a758a8 = 0;
-  return 0;
+  /* retail leaves eax holding the file word with its low byte replaced by insertHead */
+  return (file & 0xFFFFFF00u) | (uint32_t)insertHead;
 }
