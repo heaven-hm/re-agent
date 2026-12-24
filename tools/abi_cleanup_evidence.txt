@@ -698,4 +698,11 @@ Vehicle_ResetControls	0x004F4600	cdecl	c3 at 0x004F463C -- bare `ret`, the one v
 WeaponConfig_Clear	0x00407BB0	cdecl	c3 at 0x00407BD3 -- bare `ret`, the one config argument is popped by the caller (void WeaponConfig_Clear(WeaponConfig * weaponConfig))
 Texture_SetColorParams	0x004B2720	cdecl	c3 at 0x004B2734 -- bare `ret`, the one pointer argument is popped by the caller (void Texture_SetColorParams(const float * floatPtr))
 PolyList_SetPos	0x0049A430	cdecl	c3 at 0x0049A446 -- bare `ret`, the two arguments are popped by the caller (void PolyList_SetPos(PolyList * polyList, const Vec3d * pos))
+Door_FindNearest	0x00446470	cdecl	c3 at 0x004464A9 -- `ret` with no immediate, cdecl
+Text_GetRect	0x004B6F90	cdecl	c3 at 0x004B6FF2 -- `ret` with no immediate, cdecl
+MagicObj_RunHandler	0x004D9970	cdecl	c3 (`ret`) at 004D99D7 -- cdecl return with no immediate; the callee pops no arguments
+SubLevel_Run	0x00488700	cdecl	c3 (`ret`) at 00488767 -- cdecl return with no immediate; the callee pops no arguments
+Level_Run	0x004F0580	cdecl	c3 (`ret`) at 004F05FF -- cdecl return with no immediate; the callee pops no arguments
+Dynamic_Run	0x004F0660	cdecl	c3 (`ret`) at 004F06D0 -- cdecl return with no immediate; the callee pops no arguments
+Controller_Update	0x00507EC0	cdecl	c3 (`ret`) at 00507F0D -- cdecl return with no immediate; the callee pops no arguments
 Config_GetActivePlayerProfileIndex	0x00405010	cdecl	c3 at 0x00405046 -- `ret` with no immediate, cdecl (ScriptValue * Config_GetActivePlayerProfileIndex(ScriptValue * scriptValue))

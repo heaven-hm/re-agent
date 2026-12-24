@@ -1,0 +1,179 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Dynamic_Run_calls_the_list_handler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a777af760dc1be64acc1a40210302969ca1ded5793592f439230284a327a692c",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Dynamic_Run:0",
+    "test_node": "tests/native/test_Dynamic_Run.py::test_Dynamic_Run_calls_the_list_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Dynamic_Run_skips_when_handler_or_list_is_absent-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dd2d010aedfb638dee07689443cb7dd9298eafbc3c6a46cb3d6d8347930af0c3",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Dynamic_Run:1",
+    "test_node": "tests/native/test_Dynamic_Run.py::test_Dynamic_Run_skips_when_handler_or_list_is_absent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Dynamic_Run_skips_when_handler_or_list_is_absent-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a777af760dc1be64acc1a40210302969ca1ded5793592f439230284a327a692c",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 11104508,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Dynamic_Run:2",
+    "test_node": "tests/native/test_Dynamic_Run.py::test_Dynamic_Run_skips_when_handler_or_list_is_absent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "18306ae2867c8cfe595d1a6f244219bc7af0ccd26ade82703ab6f5e29b70a1c9",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T20:15:14Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "4999eb81334f69d998e5a87a4f5e21eca94842142a1192edda663480be04adac",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "a892c359ed72a61708629213d871821a18fd6ae2"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5178976,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Dynamic_Run(Task * task2)",
+  "source": "src/misc/Dynamic_Run.c",
+  "symbol": "Dynamic_Run"
+ }
+}
