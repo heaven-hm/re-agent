@@ -3,7 +3,7 @@
  *
  * Name      : Grid_Set
  * Module    : render
- * Signature : void Grid_Set(Grid * grid, int intValue, int intValue2, int intValue3)
+ * Signature : void Grid_Set(Grid * grid, int intValue, int intValue2, uint8_t intValue3)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,13 +15,14 @@
  */
 #include "render.h"
 
-void Grid_Set(Grid * grid, int intValue, int intValue2, int intValue3)
+void Grid_Set(Grid * grid, int intValue, int intValue2, uint8_t intValue3)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(grid));
+  rt_native_method_enter(0x004B76F0u, "Grid_Set", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(grid)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2), (uint64_t)(uint32_t)(intValue3));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid)))));
   int32_t coordX = (int32_t)(intValue);
   int32_t coordY = (int32_t)(intValue2);
   uint32_t count = (uint32_t)(intValue3);
-  *(uint8_t *)(*(int16_t *)(group + 4) * coordY + group + 0x10 + coordX) = count;
+  *((uint8_t *)igi_ptr((uintptr_t)((*((int16_t *)igi_ptr((uintptr_t)((group + 4)))) * coordY + group + 0x10 + coordX)))) = count;
   return;
 
 }
