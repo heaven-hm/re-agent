@@ -17,17 +17,16 @@
 
 void Heli_StopSound(Heli * heli)
 {
-  int32_t handle = (int32_t)igi_guest_addr((const void *)(heli));
-  int32_t intValue1;
-
-  if (*(int32_t **)(handle + 0x74c) != (int32_t *)0x0) {
-    intValue1 = **(int32_t **)(handle + 0x74c);
-    if (intValue1 != 0) {
-      Sound_Stop(intValue1);
-    }
-    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(handle + 0x74c)));
-    *(uint32_t *)(handle + 0x74c) = 0;
+  rt_native_method_enter(0x00431A80u, "Heli_StopSound", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)));
+  uint32_t heli_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(heli)));
+  uint32_t sound_task = *(uint32_t *)igi_ptr((uintptr_t)(heli_address + 0x74cu));
+  if (sound_task == 0) {
+    return;
   }
-  return;
-
+  uint32_t sound_handle = *(uint32_t *)igi_ptr((uintptr_t)(sound_task));
+  if (sound_handle != 0) {
+    Sound_Stop(sound_handle);
+  }
+  TaskRef_Remove((Task **)igi_ptr((uintptr_t)(sound_task)));
+  *(uint32_t *)igi_ptr((uintptr_t)(heli_address + 0x74cu)) = 0;
 }
