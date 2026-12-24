@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch5` at `c4743ed77` - c4743ed77 Refresh status table and dispatch count after merging latest develop
-**Integration base:** `origin/develop` at `0528cd02c` (merge-base `f0774074e`)
+**Branch:** branch `swarm2700/indirect-call-batch5` at `e344ee681` - e344ee681 Refresh status table and dispatch count after merging latest develop
+**Integration base:** `origin/develop` at `1e2c81a2f` (merge-base `0528cd02c`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2271 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 241 (241 names, 241 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Active C11 natives | 2273 | `build/gen/active_src_files.txt` |
+| Verified manifest entries | 249 (249 names, 249 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2258 | tree |
+| `tests/native/test_*.py` files | 2266 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 97 | tree |
-| Test modules reaching the retail oracle | 2235 of 2415 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2243 of 2423 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **241 / 241**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **237 / 241**
-- Entries without any recorded passing retail comparison in the last session: **241** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **249 / 249**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **245 / 249**
+- Entries without any recorded passing retail comparison in the last session: **249** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **248 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2262 of 2271 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2264 of 2273 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,14 +62,26 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-4 test files exist on the integration base and are absent from this branch: **2** per-function native tests and **2** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+16 test files exist on the integration base and are absent from this branch: **8** per-function native tests and **8** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/ai/AIAction_KickGrenade.json` | test module | fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat |
-| `tests/golden/ai/AIAction_SetCombat.json` | test module | fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat |
-| `tests/native/test_AIAction_KickGrenade.py` | per-function test | fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat |
-| `tests/native/test_AIAction_SetCombat.py` | per-function test | fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat |
+| `tests/golden/anim/AnimScaleTask_Create.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/golden/anim/SplineObjSegment_Delete.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/golden/camera/BinocularOverlay_DrawHandler.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/golden/inputport/InputPort_Run.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/golden/misc/Hemicube_Free.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/golden/render/Grid_Print.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/golden/script/ParamExpression_Parse.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/golden/script/ParamQTaskNote_Copy.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/native/test_AnimScaleTask_Create.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/native/test_BinocularOverlay_DrawHandler.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/native/test_Grid_Print.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/native/test_Hemicube_Free.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/native/test_InputPort_Run.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/native/test_ParamExpression_Parse.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/native/test_ParamQTaskNote_Copy.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/native/test_SplineObjSegment_Delete.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
 
 ## Test modules in this tree
 
@@ -77,8 +89,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 97 | 97 | 41 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2258 | 2258 | 2134 |
-| **total** | **2415** | **2415** | **2235** |
+| `native` | 2266 | 2266 | 2142 |
+| **total** | **2423** | **2423** | **2243** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -271,6 +283,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AnimObj_GetInputInfo.py` | 1 | 1 | yes |
 | `tests/native/test_AnimObj_GetStateSize.py` | 1 | 1 | yes |
 | `tests/native/test_AnimScaleTask_Close.py` | 1 | 1 | yes |
+| `tests/native/test_AnimScaleTask_Create.py` | 1 | 1 | yes |
 | `tests/native/test_AnimSound_Close.py` | 1 | 1 | yes |
 | `tests/native/test_AnimSound_GetSize.py` | 1 | 1 | yes |
 | `tests/native/test_AnimSound_Parse.py` | 1 | 1 | yes |
@@ -364,6 +377,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_BinocularHolder_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_BinocularOverlay_Close.py` | 1 | 1 | yes |
 | `tests/native/test_BinocularOverlay_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_BinocularOverlay_DrawHandler.py` | 1 | 1 | yes |
 | `tests/native/test_BinocularOverlay_SetDir.py` | 1 | 1 | yes |
 | `tests/native/test_Binocular_Close.py` | 1 | 1 | yes |
 | `tests/native/test_BitStream_WriteBit.py` | 1 | 1 | yes |
@@ -953,6 +967,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Grid_Get.py` | 1 | 1 | yes |
 | `tests/native/test_Grid_Height.py` | 2 | 2 | yes |
 | `tests/native/test_Grid_LoadCharMap.py` | 1 | 1 | yes |
+| `tests/native/test_Grid_Print.py` | 1 | 1 | yes |
 | `tests/native/test_Grid_Width.py` | 2 | 2 | yes |
 | `tests/native/test_GuardGenerator_Activate.py` | 2 | 2 | yes |
 | `tests/native/test_GuardGenerator_Create.py` | 1 | 1 | yes |
@@ -1022,6 +1037,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Heli_LoadState.py` | 1 | 1 | yes |
 | `tests/native/test_Heli_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_Heli_SaveState.py` | 1 | 1 | yes |
+| `tests/native/test_Hemicube_Free.py` | 1 | 1 | yes |
 | `tests/native/test_HitZone_ClearHit.py` | 1 | 1 | yes |
 | `tests/native/test_HitZone_Close.py` | 1 | 1 | yes |
 | `tests/native/test_HitZone_Create.py` | 1 | 1 | yes |
@@ -1184,6 +1200,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_InputBox_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_InputPort_New.py` | 1 | 1 | yes |
 | `tests/native/test_InputPort_ResetUnused.py` | 1 | 1 | yes |
+| `tests/native/test_InputPort_Run.py` | 1 | 1 | yes |
 | `tests/native/test_InputPort_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_IntroScreen_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Joystick_InitInput.py` | 1 | 1 | yes |
@@ -1499,6 +1516,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ParamEnum_Setup.py` | 1 | 1 | yes |
 | `tests/native/test_ParamEvent_Alloc.py` | 1 | 1 | yes |
 | `tests/native/test_ParamEvent_Free.py` | 1 | 1 | yes |
+| `tests/native/test_ParamExpression_Parse.py` | 1 | 1 | yes |
 | `tests/native/test_ParamGraphEnvelope_ArgCount.py` | 1 | 1 | yes |
 | `tests/native/test_ParamGraphEnvelope_Copy.py` | 1 | 2 | yes |
 | `tests/native/test_ParamGraphEnvelope_Format.py` | 1 | 1 | no |
@@ -1515,6 +1533,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ParamOp_Parse.py` | 1 | 1 | yes |
 | `tests/native/test_ParamOp_Paste.py` | 1 | 1 | yes |
 | `tests/native/test_ParamOp_Size.py` | 1 | 1 | yes |
+| `tests/native/test_ParamQTaskNote_Copy.py` | 1 | 1 | yes |
 | `tests/native/test_ParamQTaskNote_Size.py` | 1 | 1 | yes |
 | `tests/native/test_ParamQuat32_Copy.py` | 1 | 2 | yes |
 | `tests/native/test_ParamQuat32_Paste.py` | 1 | 2 | yes |
@@ -1989,6 +2008,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Spas12_Close.py` | 1 | 1 | yes |
 | `tests/native/test_SplineCache_Remove.py` | 1 | 5 | yes |
 | `tests/native/test_SplineCache_Reset.py` | 1 | 1 | yes |
+| `tests/native/test_SplineObjSegment_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SplineObjSegment_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SplineObjSegment_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SplineObjWaypoint_Changed.py` | 1 | 1 | no |
@@ -2483,7 +2503,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/test_sweep_entry_point_lookup.py` | 2 | 2 | no |
 | `tests/test_typed_globals.py` | 4 | 4 | no |
 | `tests/test_unicorn_parity.py` | 1 | 1 | yes |
-| `tests/test_us_catalog_guest_parity.py` | 40 | 43 | no |
+| `tests/test_us_catalog_guest_parity.py` | 48 | 51 | no |
 | `tests/test_us_native_batch.py` | 2 | 2 | yes |
 | `tests/test_us_verified_igire.py` | 78 | 87 | yes |
 | `tests/test_verified_native_manifest_coverage.py` | 3 | 3 | no |

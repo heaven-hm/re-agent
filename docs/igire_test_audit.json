@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "c4743ed771663d3a33b9390e8e522d183d11adfb",
+  "head": "e344ee68154281177eae8ade0cf0f1f9656124cb",
   "branch": "swarm2700/indirect-call-batch5",
-  "describe": "c4743ed77 Refresh status table and dispatch count after merging latest develop",
-  "base": "f0774074ede22d8a0b345ff18627880738d27d56",
-  "develop": "0528cd02c6d5d63e8db42f2ef34475d9b08de0f0"
+  "describe": "e344ee681 Refresh status table and dispatch count after merging latest develop",
+  "base": "0528cd02c6d5d63e8db42f2ef34475d9b08de0f0",
+  "develop": "1e2c81a2fd7ed31a06a8f4797413fdb33908d796"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2271,
-  "manifest_entries": 241,
-  "manifest_unique_names": 241,
-  "manifest_unique_addresses": 241,
+  "active_natives": 2273,
+  "manifest_entries": 249,
+  "manifest_unique_names": 249,
+  "manifest_unique_addresses": 249,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2258,
+  "native_test_files": 2266,
   "module_test_files": 60,
   "runtime_test_files": 97,
-  "test_modules_total": 2415,
-  "test_modules_reaching_oracle": 2235
+  "test_modules_total": 2423,
+  "test_modules_reaching_oracle": 2243
  },
  "suite": null,
  "verified_manifest": {
@@ -1184,6 +1184,94 @@
     "dedicated_file": "tests/native/test_VirModel_InitAllLods.py",
     "retail_oracle_test": "tests/native/test_VirModel_InitAllLods.py",
     "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "AnimScaleTask_Create",
+    "addr": "0x0052AE50",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/anim/AnimScaleTask_Create.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_AnimScaleTask_Create.py",
+    "retail_oracle_test": "tests/native/test_AnimScaleTask_Create.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "BinocularOverlay_DrawHandler",
+    "addr": "0x00472400",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/camera/BinocularOverlay_DrawHandler.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_BinocularOverlay_DrawHandler.py",
+    "retail_oracle_test": "tests/native/test_BinocularOverlay_DrawHandler.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Grid_Print",
+    "addr": "0x004B77F0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/render/Grid_Print.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Grid_Print.py",
+    "retail_oracle_test": "tests/native/test_Grid_Print.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Hemicube_Free",
+    "addr": "0x005233A0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/misc/Hemicube_Free.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Hemicube_Free.py",
+    "retail_oracle_test": "tests/native/test_Hemicube_Free.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "InputPort_Run",
+    "addr": "0x004ED560",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/inputport/InputPort_Run.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_InputPort_Run.py",
+    "retail_oracle_test": "tests/native/test_InputPort_Run.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "ParamExpression_Parse",
+    "addr": "0x004F0460",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/script/ParamExpression_Parse.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_ParamExpression_Parse.py",
+    "retail_oracle_test": "tests/native/test_ParamExpression_Parse.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "ParamQTaskNote_Copy",
+    "addr": "0x004EF7F0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/script/ParamQTaskNote_Copy.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_ParamQTaskNote_Copy.py",
+    "retail_oracle_test": "tests/native/test_ParamQTaskNote_Copy.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "SplineObjSegment_Delete",
+    "addr": "0x004E3F80",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/anim/SplineObjSegment_Delete.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_SplineObjSegment_Delete.py",
+    "retail_oracle_test": "tests/native/test_SplineObjSegment_Delete.py",
+    "ledger_status": null,
     "oracle_ok": 0
    },
    {
@@ -2683,8 +2771,8 @@
     "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 241,
-  "with_dedicated_file": 237,
+  "with_retail_oracle_test": 249,
+  "with_dedicated_file": 245,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -2791,6 +2879,14 @@
    "VarString_AddRef",
    "VarString_CheckRefs",
    "VirModel_InitAllLods",
+   "AnimScaleTask_Create",
+   "BinocularOverlay_DrawHandler",
+   "Grid_Print",
+   "Hemicube_Free",
+   "InputPort_Run",
+   "ParamExpression_Parse",
+   "ParamQTaskNote_Copy",
+   "SplineObjSegment_Delete",
    "TaskType_GetMask",
    "TaskEvent_Free",
    "TaskType_Free",
@@ -12865,18 +12961,20 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2271,
+  "active_natives": 2273,
   "with_passing_retail_comparison": 9,
-  "without_passing_retail_comparison": 2262,
+  "without_passing_retail_comparison": 2264,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
    "AIAction_Idle",
+   "AIAction_KickGrenade",
    "AIAction_MoveToEvent",
    "AIAction_Patrol",
    "AIAction_PlayAnimation",
    "AIAction_PlaySound",
    "AIAction_RunToNode",
+   "AIAction_SetCombat",
    "AIAction_SetStep",
    "AIAction_WalkToNode",
    "AIActivate_Check",
@@ -16240,28 +16338,100 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/ai/AIAction_KickGrenade.json",
+   "path": "tests/golden/anim/AnimScaleTask_Create.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat"
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
   },
   {
-   "path": "tests/golden/ai/AIAction_SetCombat.json",
+   "path": "tests/golden/anim/SplineObjSegment_Delete.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat"
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
   },
   {
-   "path": "tests/native/test_AIAction_KickGrenade.py",
-   "kind": "per-function test",
+   "path": "tests/golden/camera/BinocularOverlay_DrawHandler.json",
+   "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat"
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
   },
   {
-   "path": "tests/native/test_AIAction_SetCombat.py",
+   "path": "tests/golden/inputport/InputPort_Run.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/golden/misc/Hemicube_Free.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/golden/render/Grid_Print.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/golden/script/ParamExpression_Parse.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/golden/script/ParamQTaskNote_Copy.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/native/test_AnimScaleTask_Create.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat"
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/native/test_BinocularOverlay_DrawHandler.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/native/test_Grid_Print.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/native/test_Hemicube_Free.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/native/test_InputPort_Run.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/native/test_ParamExpression_Parse.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/native/test_ParamQTaskNote_Copy.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
+  },
+  {
+   "path": "tests/native/test_SplineObjSegment_Delete.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "a0cb62fea Activate the second batch of evidence-only manifest natives"
   }
  ]
 }
