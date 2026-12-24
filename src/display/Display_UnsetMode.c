@@ -17,12 +17,13 @@
 
 void Display_UnsetMode(DisplayMode * displayMode)
 {
-  uint32_t next = (uint32_t)igi_guest_addr((const void *)(displayMode));
+  rt_native_method_enter(0x00491A50u, "Display_UnsetMode", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(displayMode)));
+  uint32_t next = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((displayMode)))));
   int32_t unsetModeMethod;
 
   if (globalData_005ca02d != '\0') {
     unsetModeMethod = Display_GetUnsetModeMethod();
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[unsetModeMethod]))(next);
+    { GuestCodePointer handler = igi_guest_code_pointer(0x00a94e84u + ((unsetModeMethod) * 4u)); { uint32_t arguments[1] = { next }; (void)igi_call_guest(handler, 1u, arguments); } }
     globalData_00c28b58 = 0xffffffff;
     RenderMode_Deselect();
     globalData_005ca02d = '\0';
