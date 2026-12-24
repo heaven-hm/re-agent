@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 664 |
-| - oracle bucket | 664 |
+| VERIFIED (total) | 675 |
+| - oracle bucket | 675 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 664 |
+| VERIFIED | 675 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8008,6 +8008,138 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Text_GetWidth` @ `0x004B7DF0`
+
+- Source: `src/menu/Text_GetWidth.c`
+- Test: `tests/native/test_Text_GetWidth.py::test_Text_GetWidth_widest_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7DF0: mov eax,[esp+4]; mov ecx,[eax]; push ecx; call Grid_Width; add esp,4; ret. The text's first word is the grid pointer and the call's result is returned.
+- Fixture provenance: tests/native/test_Text_GetWidth.py seeds a text at 0x00B00000 whose grid is at 0x00B01000 with three widths (5, 9, 4) at 0x00B02000 and an empty grid.
+- Observables compared: eax (the widest width of the grid) versus retail for every case, the text, grid and width-table regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The grid's frame count is a signed 16-bit field; only non-negative counts are swept.
+- Notes: The decompiled body discarded Grid_Width's result and returned 0; the body now returns it.
+
+### `Text_GetHeight` @ `0x004B7E00`
+
+- Source: `src/menu/Text_GetHeight.c`
+- Test: `tests/native/test_Text_GetHeight.py::test_Text_GetHeight_first_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7E00: mov eax,[esp+4]; mov ecx,[eax]; push ecx; call Grid_Height; add esp,4; ret. The text's first word is the grid pointer and Grid_Height's result is returned.
+- Fixture provenance: tests/native/test_Text_GetHeight.py seeds a text whose grid names a real sprite at 0x00B02000 and frame table at 0x00B03000, covering frame indices 0 and 1 and a negative grid height.
+- Observables compared: eax (the grid height) versus retail for every case, the text, grid, sprite and frame regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: One sprite layout is exercised: frames pointer at sprite+8 and frame count at sprite+0x14.
+- Notes: The decompiled body returned 0 instead of the callee's result.
+
+### `Text_Width` @ `0x004B6E70`
+
+- Source: `src/menu/Text_Width.c`
+- Test: `tests/native/test_Text_Width.py::test_Text_Width_widest_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B6E70: mov eax,[esp+4]; push eax; call Text_GetWidth; add esp,4; ret.
+- Fixture provenance: tests/native/test_Text_Width.py seeds a text whose grid carries three widths (4, 12, 7) and an empty grid.
+- Observables compared: eax (the forwarded width) versus retail for every case, the text, grid and width-table regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Forwarding only; the callee's own limits apply.
+- Notes: The decompiled body dropped the forwarded return value.
+
+### `Text_Height` @ `0x004B6E80`
+
+- Source: `src/menu/Text_Height.c`
+- Test: `tests/native/test_Text_Height.py::test_Text_Height_first_frame`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B6E80: mov eax,[esp+4]; push eax; call Text_GetHeight; add esp,4; ret.
+- Fixture provenance: tests/native/test_Text_Height.py seeds a text whose grid names a real sprite and frame table, covering frame index 0 and a negative grid height.
+- Observables compared: eax (the forwarded height) versus retail for every case, the text, grid, sprite and frame regions, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Forwarding only; the callee's own limits apply.
+- Notes: The decompiled body dropped the forwarded return value.
+
+### `HumanTaskViewReset` @ `0x004659E0`
+
+- Source: `src/human/HumanTaskViewReset.c`
+- Test: `tests/native/test_HumanTaskViewReset.py::test_HumanTaskViewReset_sets_tangent_fields`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004659E0, executed in the Unicorn oracle.
+- Fixture provenance: A zeroed HumanView; retail computes tan(pi/4) and tan(pi/6) into +0x1e4 and +0x1e8 and clears +0x1ec.
+- Observables compared: the three written fields at view+0x1e4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SlideBar_GetPos` @ `0x00420290`
+
+- Source: `src/menu/SlideBar_GetPos.c`
+- Test: `tests/native/test_SlideBar_GetPos.py::test_SlideBar_GetPos_rounds_scaled_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00420290, executed in the Unicorn oracle.
+- Fixture provenance: Count 4 and scale 0.25; retail computes round((4-1)*0.25+0.5) = 1.
+- Observables compared: eax, guest memory unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SlideBar_SetPos` @ `0x004202D0`
+
+- Source: `src/menu/SlideBar_SetPos.c`
+- Test: `tests/native/test_SlideBar_SetPos.py::test_SlideBar_SetPos_stores_scaled_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004202D0, executed in the Unicorn oracle.
+- Fixture provenance: Count 4, position 1; retail stores (1+0.5)/4 = 0.375 into the double field.
+- Observables compared: the stored scale at bar+0xa0
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Particle2D_GetCenter` @ `0x004FDCD0`
+
+- Source: `src/fx/Particle2D_GetCenter.c`
+- Test: `tests/native/test_Particle2D_GetCenter.py::test_Particle2D_GetCenter_averages_position_fields`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FDCD0, executed in the Unicorn oracle.
+- Fixture provenance: Two three-coordinate double positions; retail adds each pair and halves it into the output vector.
+- Observables compared: out[0..2]
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Particle2D_Translate` @ `0x004FE610`
+
+- Source: `src/fx/Particle2D_Translate.c`
+- Test: `tests/native/test_Particle2D_Translate.py::test_Particle2D_Translate_translates_each_particle`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FE610, executed in the Unicorn oracle.
+- Fixture provenance: Two particle records and a three-coordinate delta; retail adds the delta to every particle.
+- Observables compared: both particle positions
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `PhysicsObj_IsResting` @ `0x004FC7B0`
+
+- Source: `src/physics/PhysicsObj_IsResting.c`
+- Test: `tests/native/test_PhysicsObj_IsResting.py::test_PhysicsObj_IsResting_pending_flag_returns_zero`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC7B0, executed in the Unicorn oracle.
+- Fixture provenance: Pressure 1 below 2 and speed squared 3 below 4; retail clears the flag and returns 1.
+- Observables compared: eax, obj+0x690
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerMap_LookAt` @ `0x00469D00`
+
+- Source: `src/menu/ComputerMap_LookAt.c`
+- Test: `tests/native/test_ComputerMap_LookAt.py::test_ComputerMap_LookAt_maps_and_offsets_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00469D00, executed in the Unicorn oracle.
+- Fixture provenance: Three map floats and a three-coordinate double point; retail scales the map and writes three globals.
+- Observables compared: the three globals at 0x005BDD78
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `AIStationaryGun_Clamp` @ `0x0046F9D0`
 
 - Source: `src/ai/AIStationaryGun_Clamp.c`
@@ -8146,7 +8278,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2067 retail-evidenced functions; only the entries
+1. Manually inspect the 2078 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

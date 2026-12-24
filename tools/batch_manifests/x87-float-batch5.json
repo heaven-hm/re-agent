@@ -2,73 +2,175 @@
  "name": "x87-float-batch5",
  "rows": [
   {
-   "function": "AIStationaryGun_Clamp",
-   "va": "0x0046F9D0",
-   "module": "ai",
-   "case": "clamps_pitch_to_upper_limit",
-   "code": "import struct\ngroup, limits = 0x00B00000, 0x00B01000\nmem = {group + 0x1b8: struct.pack(\"<I\", limits), group + 0x1bc: struct.pack(\"<I\", 0x41200000), group + 0x1c0: struct.pack(\"<I\", 0),\n       limits + 0x20: struct.pack(\"<I\", 0), limits + 0x24: struct.pack(\"<I\", 0x40A00000), limits + 0x28: struct.pack(\"<I\", 0x3F800000)}\nres = h.check(\"AIStationaryGun_Clamp\", args=[group], mem=mem, watch={group + 0x1bc: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "function": "HumanTaskViewReset",
+   "va": "0x004659E0",
+   "module": "human",
+   "case": "sets_tangent_fields",
+   "code": "import struct\nview = 0x00B00000\nres = h.check(\"HumanTaskViewReset\", args=[view], mem={view: bytes(0x200)}, watch={view + 0x1e4: 12})\nassert res.status == \"IDENTICAL\"\n",
    "review": {
     "accepted": true,
     "source_inspected": true,
     "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.",
-    "fixture_provenance": "Pitch 10.0 above the 5.0 upper limit with yaw 0 inside the hinge range; retail clamps pitch to 5.0 and leaves yaw.",
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004659E0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A zeroed HumanView; retail computes tan(pi/4) and tan(pi/6) into +0x1e4 and +0x1e8 and clears +0x1ec.",
     "observables": [
-     "group+0x1bc",
-     "group+0x1c0"
+     "the three written fields at view+0x1e4"
     ]
    }
   },
   {
-   "function": "AIStationaryGun_Clamp",
-   "va": "0x0046F9D0",
-   "module": "ai",
-   "case": "clamps_yaw_to_hinge_angle",
-   "code": "import struct\ngroup, limits = 0x00B00000, 0x00B01000\nmem = {group + 0x1b8: struct.pack(\"<I\", limits), group + 0x1bc: struct.pack(\"<I\", 0x40400000), group + 0x1c0: struct.pack(\"<I\", 0x40000000),\n       limits + 0x20: struct.pack(\"<I\", 0), limits + 0x24: struct.pack(\"<I\", 0x40A00000), limits + 0x28: struct.pack(\"<I\", 0x3F800000)}\nres = h.check(\"AIStationaryGun_Clamp\", args=[group], mem=mem, watch={group + 0x1bc: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "function": "SlideBar_GetPos",
+   "va": "0x00420290",
+   "module": "menu",
+   "case": "rounds_scaled_position",
+   "code": "import struct\nbar = 0x00B00000\nmem = {bar + 0x248: struct.pack(\"<i\", 4), bar + 0xa0: struct.pack(\"<d\", 0.25)}\nres = h.check(\"SlideBar_GetPos\", args=[bar], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
    "review": {
     "accepted": true,
     "source_inspected": true,
     "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.",
-    "fixture_provenance": "Pitch 3.0 inside the limits and yaw 2.0 above the 1.0 hinge angle; retail clamps yaw to 1.0.",
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00420290, executed in the Unicorn oracle.",
+    "fixture_provenance": "Count 4 and scale 0.25; retail computes round((4-1)*0.25+0.5) = 1.",
     "observables": [
-     "group+0x1bc",
-     "group+0x1c0"
+     "eax",
+     "guest memory unchanged"
     ]
    }
   },
   {
-   "function": "PhysicsObjType_GetSize",
-   "va": "0x004EE1B0",
-   "module": "physics",
-   "case": "returns_size_pointer_when_initialised",
-   "code": "import struct\nobj = 0x00B00000\nmem = {obj + 0xc: struct.pack(\"<III\", 0x3F800000, 0x40000000, 0x40400000)}\nres = h.check(\"PhysicsObjType_GetSize\", args=[obj], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "SlideBar_GetPos",
+   "va": "0x00420290",
+   "module": "menu",
+   "case": "zero_count_returns_zero",
+   "code": "import struct\nbar = 0x00B00000\nmem = {bar + 0x248: struct.pack(\"<i\", 0), bar + 0xa0: bytes(8)}\nres = h.check(\"SlideBar_GetPos\", args=[bar], mem=mem)\nassert res.status == \"IDENTICAL\"\n",
    "review": {
     "accepted": true,
     "source_inspected": true,
     "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EE1B0, executed in the Unicorn oracle.",
-    "fixture_provenance": "All three size floats are non-zero so the calc path is skipped; retail returns the address of the size vector.",
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00420290, executed in the Unicorn oracle.",
+    "fixture_provenance": "Count 0; retail returns zero before touching the scale field.",
     "observables": [
      "eax"
     ]
    }
   },
   {
-   "function": "Car_ApplyWheelDrop",
-   "va": "0x0042EC30",
-   "module": "vehicle",
-   "case": "subtracts_car_drop_from_indexed_wheel",
-   "code": "import struct\ncar, wheel_set, physics = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {car + 0x1b4: struct.pack(\"<I\", wheel_set), wheel_set + 0x2d4: struct.pack(\"<I\", physics),\n       physics + 0x118: struct.pack(\"<i\", 2), physics + 0x25c: struct.pack(\"<I\", 0x3F000000),\n       physics + 0x124: struct.pack(\"<i\", 0), physics + 0x138: struct.pack(\"<i\", 1),\n       car + 0x1d0: struct.pack(\"<I\", 0x40400000), car + 0x208: struct.pack(\"<I\", 0x40A00000)}\nres = h.check(\"Car_ApplyWheelDrop\", args=[car], mem=mem, watch={car + 0x1d0: 4, car + 0x208: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "function": "SlideBar_SetPos",
+   "va": "0x004202D0",
+   "module": "menu",
+   "case": "stores_scaled_position",
+   "code": "import struct\nbar = 0x00B00000\nmem = {bar + 0x248: struct.pack(\"<i\", 4)}\nres = h.check(\"SlideBar_SetPos\", args=[bar, 1], mem=mem, watch={bar + 0xa0: 8})\nassert res.status == \"IDENTICAL\"\n",
    "review": {
     "accepted": true,
     "source_inspected": true,
     "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0042EC30, executed in the Unicorn oracle.",
-    "fixture_provenance": "Two wheel indices including a non-zero stride; retail subtracts the 0.5 drop from both indexed wheel heights.",
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004202D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Count 4, position 1; retail stores (1+0.5)/4 = 0.375 into the double field.",
     "observables": [
-     "car+0x1d0",
-     "car+0x208"
+     "the stored scale at bar+0xa0"
+    ]
+   }
+  },
+  {
+   "function": "SlideBar_SetPos",
+   "va": "0x004202D0",
+   "module": "menu",
+   "case": "zero_count_leaves_scale",
+   "code": "import struct\nbar = 0x00B00000\nmem = {bar + 0x248: struct.pack(\"<i\", 0), bar + 0xa0: struct.pack(\"<d\", 1.25)}\nres = h.check(\"SlideBar_SetPos\", args=[bar, 3], mem=mem, watch={bar + 0xa0: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004202D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Count 0; retail leaves the double scale untouched.",
+    "observables": [
+     "the watched scale at bar+0xa0"
+    ]
+   }
+  },
+  {
+   "function": "Particle2D_GetCenter",
+   "va": "0x004FDCD0",
+   "module": "fx",
+   "case": "averages_position_fields",
+   "code": "import struct\nout, task = 0x00B00000, 0x00B01000\nmem = {task + 0x88: struct.pack(\"<ddd\", 2.0, 4.0, 6.0),\n       task + 0xa0: struct.pack(\"<ddd\", 6.0, 8.0, 10.0)}\nres = h.check(\"Particle2D_GetCenter\", args=[out, task], mem=mem, watch={out: 24})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FDCD0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Two three-coordinate double positions; retail adds each pair and halves it into the output vector.",
+    "observables": [
+     "out[0..2]"
+    ]
+   }
+  },
+  {
+   "function": "Particle2D_Translate",
+   "va": "0x004FE610",
+   "module": "fx",
+   "case": "translates_each_particle",
+   "code": "import struct\ntask, array, item1, item2, delta = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000\nmem = {task + 0x6c: struct.pack(\"<I\", array), task + 0xf0: struct.pack(\"<i\", 2),\n       array: struct.pack(\"<II\", item1, item2),\n       item1: struct.pack(\"<ddd\", 1.0, 2.0, 3.0), item2: struct.pack(\"<ddd\", 4.0, 5.0, 6.0),\n       delta: struct.pack(\"<ddd\", 0.5, 0.25, 0.125)}\nres = h.check(\"Particle2D_Translate\", args=[task, delta], mem=mem, watch={item1: 24, item2: 24})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FE610, executed in the Unicorn oracle.",
+    "fixture_provenance": "Two particle records and a three-coordinate delta; retail adds the delta to every particle.",
+    "observables": [
+     "both particle positions"
+    ]
+   }
+  },
+  {
+   "function": "PhysicsObj_IsResting",
+   "va": "0x004FC7B0",
+   "module": "physics",
+   "case": "resting_clears_flag_and_returns_one",
+   "code": "import struct\nobj, body = 0x00B00000, 0x00B01000\nmem = {obj + 0x690: bytes(1), obj + 0x1b8: struct.pack(\"<i\", 1), obj + 0x14c: struct.pack(\"<i\", 0),\n       obj + 0x1b4: struct.pack(\"<I\", body), obj + 0xf8: struct.pack(\"<I\", 0x3F800000),\n       obj + 0x138: struct.pack(\"<II\", 0x3F800000, 0x3F800000), obj + 0x140: struct.pack(\"<I\", 0x3F800000),\n       body + 0x2cc: struct.pack(\"<I\", 0x40000000), body + 0x2d0: struct.pack(\"<I\", 0x40800000)}\nres = h.check(\"PhysicsObj_IsResting\", args=[obj], mem=mem, watch={obj + 0x690: 1})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC7B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Pressure 1 below 2 and speed squared 3 below 4; retail clears the flag and returns 1.",
+    "observables": [
+     "eax",
+     "obj+0x690"
+    ]
+   }
+  },
+  {
+   "function": "PhysicsObj_IsResting",
+   "va": "0x004FC7B0",
+   "module": "physics",
+   "case": "pending_flag_returns_zero",
+   "code": "import struct\nobj, body = 0x00B00000, 0x00B01000\nmem = {obj + 0x690: bytes([1]), obj + 0x1b8: struct.pack(\"<i\", 1), obj + 0x14c: struct.pack(\"<i\", 0),\n       obj + 0x1b4: struct.pack(\"<I\", body), obj + 0xf8: struct.pack(\"<I\", 0x3F800000),\n       body + 0x2cc: struct.pack(\"<I\", 0x40000000), body + 0x2d0: struct.pack(\"<I\", 0x40800000)}\nres = h.check(\"PhysicsObj_IsResting\", args=[obj], mem=mem, watch={obj + 0x690: 1})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC7B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Saved flag byte is 1; retail clears it and returns zero before the float tests.",
+    "observables": [
+     "eax",
+     "obj+0x690"
+    ]
+   }
+  },
+  {
+   "function": "ComputerMap_LookAt",
+   "va": "0x00469D00",
+   "module": "menu",
+   "case": "maps_and_offsets_position",
+   "code": "import struct\nmap_, point = 0x00B00000, 0x00B01000\nmem = {map_ + 0x4c: struct.pack(\"<I\", 0x3F800000), map_ + 0x58: struct.pack(\"<I\", 0x40000000),\n       map_ + 0x64: struct.pack(\"<I\", 0x40400000),\n       point: struct.pack(\"<ddd\", 100.0, 200.0, 300.0)}\nres = h.check(\"ComputerMap_LookAt\", args=[map_, point], mem=mem, watch={0x005BDD78: 24})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00469D00, executed in the Unicorn oracle.",
+    "fixture_provenance": "Three map floats and a three-coordinate double point; retail scales the map and writes three globals.",
+    "observables": [
+     "the three globals at 0x005BDD78"
     ]
    }
   }
