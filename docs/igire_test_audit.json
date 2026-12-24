@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "6f3cd60cc1003bab5cfd90376c37fa6f86f9f2d7",
+  "head": "ffa6d5b986eb90b04ef8eb9d4ee61471afebeb84",
   "branch": "swarm2700/indirect-call-batch12",
-  "describe": "6f3cd60cc Record golden vector and review evidence for batch 12",
-  "base": "909eb031693c824882618d8bfe493a900bdfa72e",
-  "develop": "ccb9df2480a31a0bb9693455854efbc92734c50e"
+  "describe": "ffa6d5b98 Activate SoundDefGroup_Run (batch 12)",
+  "base": "ccb9df2480a31a0bb9693455854efbc92734c50e",
+  "develop": "217f59722ac8ba49adf17cdf7c7fb430111c45db"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -17,16 +17,16 @@
  },
  "scope": {
   "active_natives": 2419,
-  "manifest_entries": 303,
-  "manifest_unique_names": 303,
-  "manifest_unique_addresses": 303,
+  "manifest_entries": 304,
+  "manifest_unique_names": 304,
+  "manifest_unique_addresses": 304,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2420,
+  "native_test_files": 2421,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2578,
-  "test_modules_reaching_oracle": 2395
+  "test_modules_total": 2579,
+  "test_modules_reaching_oracle": 2396
  },
  "suite": null,
  "verified_manifest": {
@@ -3363,10 +3363,21 @@
     "retail_oracle_test": "tests/native/test_Qvm_PushFloat.py",
     "ledger_status": null,
     "oracle_ok": 0
+   },
+   {
+    "name": "Config_GetActivePlayerProfileIndex",
+    "addr": "0x00405010",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/config/Config_GetActivePlayerProfileIndex.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Config_GetActivePlayerProfileIndex.py",
+    "retail_oracle_test": "tests/native/test_Config_GetActivePlayerProfileIndex.py",
+    "ledger_status": null,
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 303,
-  "with_dedicated_file": 299,
+  "with_retail_oracle_test": 304,
+  "with_dedicated_file": 300,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -3670,7 +3681,8 @@
    "Mesh3D_GetWorldVertex",
    "Line2_Intersect",
    "Matrix_SetScale",
-   "Qvm_PushFloat"
+   "Qvm_PushFloat",
+   "Config_GetActivePlayerProfileIndex"
   ]
  },
  "targets": {
@@ -17140,76 +17152,16 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/ai/AIDetection_Init.json",
+   "path": "tests/golden/config/Config_GetActivePlayerProfileIndex.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "4177c23c8 Activate AIDetection_Init through guest-indexed table writes"
+   "introduced_on_base": "785a8ef93 x87 int-conversion: rewrite Config_GetActivePlayerProfileIndex onto the ScriptValue layout"
   },
   {
-   "path": "tests/golden/core/Matrix_SetScale.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat)"
-  },
-  {
-   "path": "tests/golden/misc/Line2_Intersect.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "20d3d2c09 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-11"
-  },
-  {
-   "path": "tests/golden/qtask/Qvm_PushFloat.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat)"
-  },
-  {
-   "path": "tests/golden/render/Mesh3D_GetVertex.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "20d3d2c09 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-11"
-  },
-  {
-   "path": "tests/golden/render/Mesh3D_GetWorldVertex.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "20d3d2c09 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-11"
-  },
-  {
-   "path": "tests/native/test_AIDetection_Init.py",
+   "path": "tests/native/test_Config_GetActivePlayerProfileIndex.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "4177c23c8 Activate AIDetection_Init through guest-indexed table writes"
-  },
-  {
-   "path": "tests/native/test_Line2_Intersect.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "e87134061 x87 batch 11: activate three geometry natives"
-  },
-  {
-   "path": "tests/native/test_Matrix_SetScale.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat)"
-  },
-  {
-   "path": "tests/native/test_Mesh3D_GetVertex.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "e87134061 x87 batch 11: activate three geometry natives"
-  },
-  {
-   "path": "tests/native/test_Mesh3D_GetWorldVertex.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "e87134061 x87 batch 11: activate three geometry natives"
-  },
-  {
-   "path": "tests/native/test_Qvm_PushFloat.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat)"
+   "introduced_on_base": "785a8ef93 x87 int-conversion: rewrite Config_GetActivePlayerProfileIndex onto the ScriptValue layout"
   }
  ]
 }

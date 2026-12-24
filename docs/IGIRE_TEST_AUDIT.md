@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch12` at `6f3cd60cc` - 6f3cd60cc Record golden vector and review evidence for batch 12
-**Integration base:** `origin/develop` at `ccb9df248` (merge-base `909eb0316`)
+**Branch:** branch `swarm2700/indirect-call-batch12` at `ffa6d5b98` - ffa6d5b98 Activate SoundDefGroup_Run (batch 12)
+**Integration base:** `origin/develop` at `217f59722` (merge-base `ccb9df248`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -12,12 +12,12 @@
 | Quantity | Value | Source |
 |---|---:|---|
 | Active C11 natives | 2419 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 303 (303 names, 303 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Verified manifest entries | 304 (304 names, 304 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2420 | tree |
+| `tests/native/test_*.py` files | 2421 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2395 of 2578 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2396 of 2579 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **303 / 303**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **299 / 303**
-- Entries without any recorded passing retail comparison in the last session: **303** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **304 / 304**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **300 / 304**
+- Entries without any recorded passing retail comparison in the last session: **304** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -62,22 +62,12 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-12 test files exist on the integration base and are absent from this branch: **6** per-function native tests and **6** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+2 test files exist on the integration base and are absent from this branch: **1** per-function native tests and **1** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/ai/AIDetection_Init.json` | test module | 4177c23c8 Activate AIDetection_Init through guest-indexed table writes |
-| `tests/golden/core/Matrix_SetScale.json` | test module | 3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat) |
-| `tests/golden/misc/Line2_Intersect.json` | test module | 20d3d2c09 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-11 |
-| `tests/golden/qtask/Qvm_PushFloat.json` | test module | 3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat) |
-| `tests/golden/render/Mesh3D_GetVertex.json` | test module | 20d3d2c09 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-11 |
-| `tests/golden/render/Mesh3D_GetWorldVertex.json` | test module | 20d3d2c09 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-11 |
-| `tests/native/test_AIDetection_Init.py` | per-function test | 4177c23c8 Activate AIDetection_Init through guest-indexed table writes |
-| `tests/native/test_Line2_Intersect.py` | per-function test | e87134061 x87 batch 11: activate three geometry natives |
-| `tests/native/test_Matrix_SetScale.py` | per-function test | 3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat) |
-| `tests/native/test_Mesh3D_GetVertex.py` | per-function test | e87134061 x87 batch 11: activate three geometry natives |
-| `tests/native/test_Mesh3D_GetWorldVertex.py` | per-function test | e87134061 x87 batch 11: activate three geometry natives |
-| `tests/native/test_Qvm_PushFloat.py` | per-function test | 3e337b4cd Activate two writable x87 natives (Matrix_SetScale, Qvm_PushFloat) |
+| `tests/golden/config/Config_GetActivePlayerProfileIndex.json` | test module | 785a8ef93 x87 int-conversion: rewrite Config_GetActivePlayerProfileIndex onto the ScriptValue layout |
+| `tests/native/test_Config_GetActivePlayerProfileIndex.py` | per-function test | 785a8ef93 x87 int-conversion: rewrite Config_GetActivePlayerProfileIndex onto the ScriptValue layout |
 
 ## Test modules in this tree
 
@@ -85,8 +75,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2420 | 2420 | 2293 |
-| **total** | **2578** | **2578** | **2395** |
+| `native` | 2421 | 2421 | 2294 |
+| **total** | **2579** | **2579** | **2396** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -569,6 +559,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Config_FixDisplayModes.py` | 1 | 1 | no |
 | `tests/native/test_Config_GetAction.py` | 1 | 16 | yes |
 | `tests/native/test_Config_GetActionCount.py` | 1 | 1 | yes |
+| `tests/native/test_Config_GetActivePlayerProfileIndex.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetDefaultKeys.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetDifficultyName.py` | 1 | 1 | yes |
 | `tests/native/test_Config_GetGraphicOptions.py` | 1 | 1 | yes |

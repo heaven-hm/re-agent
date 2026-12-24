@@ -277482,6 +277482,127 @@
    "status": "VERIFIED"
   },
   {
+   "symbol": "Config_GetActivePlayerProfileIndex",
+   "address": "0x00405010",
+   "module": "config",
+   "source": "src/config/Config_GetActivePlayerProfileIndex.c",
+   "signature": "ScriptValue * Config_GetActivePlayerProfileIndex(ScriptValue * scriptValue)",
+   "return_type": "ScriptValue *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Config_GetActivePlayerProfileIndex.py::test_Config_GetActivePlayerProfileIndex_writes_the_script_value"
+   ],
+   "test_files": [
+    "tests/native/test_Config_GetActivePlayerProfileIndex.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Config_GetActivePlayerProfileIndex.py::test_Config_GetActivePlayerProfileIndex_writes_the_script_value": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Config_GetActivePlayerProfileIndex.py"
+    ],
+    "watch": [
+     "tests/native/test_Config_GetActivePlayerProfileIndex.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Config_GetActivePlayerProfileIndex.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Config_GetActivePlayerProfileIndex.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 6,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 6,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 6
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 6"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 6"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "785a8ef93",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Config_GetActivePlayerProfileIndex.py::test_Config_GetActivePlayerProfileIndex_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00405010: `mov eax,[0xBC2384]` and `fild dword [0xBC2384]` (0x00405019), the integer is written at esp+0, `fstp qword [esp+0x10]` (0x0040502d) writes the double at esp+8, `mov dword [esp+0x18], 0x567C74` (0x00405037) is the ScriptValue type pointer, then `rep movsd` copies six dwords from esp+0 to the out pointer loaded from [esp+0x20], and `ret` at 0x00405046 returns with eax = that out pointer. Dwords 1 and 5 of the struct are never written by retail.",
+    "fixture_provenance": "tests/native/test_Config_GetActivePlayerProfileIndex.py::test_Config_GetActivePlayerProfileIndex_writes_the_script_value seeds the active-profile-index global 0x00BC2384 and a 24-byte out buffer filled with 0xA5 sentinels, then calls with the buffer address for six values (0, 5, -1, 123456789, 0x7FFFFFFF, -0x80000000) and watches the whole struct. Both implementations run over the same guest memory and nothing is faked.",
+    "observables": [
+     "the 24-byte ScriptValue returned through the out pointer versus retail (index, the two untouched dwords as the oracle leaves them, the double bit pattern, the type pointer 0x00567C74)",
+     "eax (the returned out pointer) versus retail",
+     "the six values cover zero, both signs and both int32 extremes so the int-to-double conversion is compared bit for bit"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct; no callee is invoked"
+    ],
+    "test_result": "passes at the submitted head: six values green in tests/native/test_Config_GetActivePlayerProfileIndex.py; the symbol passes in tests/test_x87_native_batch.py through its tools/x87_verified_functions.txt row. Mutating the high double dword to 0 turned the test red while the native stayed active (present in build/gen/src_dispatch.c), then the restored body passed again.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the struct untouched; the oracle's stack is zero there, so the body writes 0 and the comparison pins that. A caller that expects different garbage in those dwords is not modelled."
+    ],
+    "notes": "First member of the ScriptValue getter family: the rewritten body drops the local array (blocked as local-stack-array) and the raw uintptr_t/global-address forms (host-width-type, untyped-global-arith), produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, and returns the out pointer retail returns instead of the NULL the decompiler emitted (unrecorded-ret-mask-shrink).",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "SoundDefGroup_Run",
    "address": "0x004EB3D0",
    "module": "sound",
@@ -279878,8 +279999,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 779,
-  "VERIFIED_oracle_bucket": 779,
+  "VERIFIED_total": 780,
+  "VERIFIED_oracle_bucket": 780,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -279887,7 +280008,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2435
+  "total_records": 2436
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -279901,7 +280022,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 779,
+  "VERIFIED": 780,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
