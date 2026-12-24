@@ -2129,7 +2129,7 @@
   },
   "Body_GetPointVelocity": {
    "accepted": true,
-   "fixture_provenance": "A body angular term and point offsets; retail computes the cross-product terms and adds the body velocity.",
+   "fixture_provenance": "Point (1,2,3), angular velocity (0,1,0), linear velocity (10,20,30); retail writes the cross-product point velocity plus linear velocity.",
    "limitations": [],
    "notes": "",
    "observables": [
@@ -2141,7 +2141,7 @@
    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
    "side_effects": [],
    "source_inspected": true,
-   "test_node": "tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_computes_point_velocity",
+   "test_node": "tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_cross_product_plus_linear_velocity",
    "test_result": ""
   },
   "BoneDynCubeObj_Close": {

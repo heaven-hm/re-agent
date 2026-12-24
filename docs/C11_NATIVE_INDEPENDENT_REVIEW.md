@@ -8308,18 +8308,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
-### `Body_GetPointVelocity` @ `0x004ECF80`
-
-- Source: `src/human/Body_GetPointVelocity.c`
-- Test: `tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_computes_point_velocity`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECF80, executed in the Unicorn oracle.
-- Fixture provenance: A body angular term and point offsets; retail computes the cross-product terms and adds the body velocity.
-- Observables compared: out[0..2]
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
 ### `TerrainLightMap_SetDrawInfo` @ `0x004F8EF0`
 
 - Source: `src/world/TerrainLightMap_SetDrawInfo.c`
@@ -8495,6 +8483,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498140, executed in the Unicorn oracle.
 - Fixture provenance: Scaled window (10,20) within limit (50,100) and integer backing size (100,200); retail writes min/scaled width and height into the four clip globals.
 - Observables compared: globals 0xBCAAC0..0xBCAACC
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Body_GetPointVelocity` @ `0x004ECF80`
+
+- Source: `src/human/Body_GetPointVelocity.c`
+- Test: `tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_cross_product_plus_linear_velocity`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECF80, executed in the Unicorn oracle.
+- Fixture provenance: Point (1,2,3), angular velocity (0,1,0), linear velocity (10,20,30); retail writes the cross-product point velocity plus linear velocity.
+- Observables compared: out[0..2]
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded

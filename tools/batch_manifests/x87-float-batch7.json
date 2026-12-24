@@ -106,6 +106,23 @@
      "globals 0xBCAAC0..0xBCAACC"
     ]
    }
+  },
+  {
+   "function": "Body_GetPointVelocity",
+   "va": "0x004ECF80",
+   "module": "human",
+   "case": "cross_product_plus_linear_velocity",
+   "code": "import struct\nout, body, param = 0x00B00800, 0x00B00000, 0x00B00400\nmem = {body + 0x48: struct.pack(\"<III\", 0, 0x3F800000, 0), body + 0x18: struct.pack(\"<III\", 0x41200000, 0x41A00000, 0x41F00000),\n       param: struct.pack(\"<III\", 0x3F800000, 0x40000000, 0x40400000)}\nres = h.check(\"Body_GetPointVelocity\", args=[out, body, param], mem=mem, watch={out: 12})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECF80, executed in the Unicorn oracle.",
+    "fixture_provenance": "Point (1,2,3), angular velocity (0,1,0), linear velocity (10,20,30); retail writes the cross-product point velocity plus linear velocity.",
+    "observables": [
+     "out[0..2]"
+    ]
+   }
   }
  ]
 }
