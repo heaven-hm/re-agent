@@ -678,6 +678,8 @@ Vec2_Normalize	0x004B2900	cdecl	c3 at 0x004B2925 -- `ret` with no immediate, cde
 Vec2d_Normalize	0x004B29A0	cdecl	c3 at 0x004B29C1 -- `ret` with no immediate, cdecl
 Vec3d_Normalize	0x004B3100	cdecl	c3 at 0x004B3129 -- `ret` with no immediate, cdecl
 TerrainMesh_Init	0x0050FAC0	cdecl	call 0x004B0E70 at 0x0050FAC5 then jmp 0x00516600 at 0x0050FAD2 -- registers the render method and tail-jumps into TerrDraw_Init (void TerrainMesh_Init(void))
+Anim_GetPosKeyCount	0x004D7020	cdecl	c3 at 0x004D703A -- `ret` with no immediate, cdecl
+PatrolPath_CountCommands	0x004536E0	cdecl	c3 at 0x00453705 -- `ret` with no immediate, cdecl
 SkyDome_Init	0x0052D360	cdecl	c3 at 0x0052D36B -- plain `ret`, caller pops
 ParamEnum_Init	0x004F1CD0	cdecl	c3 at 0x004F1CE2 -- plain `ret`, caller pops
 LocalDevice_Register	0x005098B0	cdecl	c3 at 0x005098C2 -- plain `ret`, caller pops
