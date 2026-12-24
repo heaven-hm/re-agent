@@ -15,23 +15,25 @@
  */
 #include "qtask.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 ScriptValue * Task_DeclareParameters(ScriptValue * scriptValue)
 {
+  rt_native_method_enter(0x004F0740u, "Task_DeclareParameters", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
-  int32_t intValue1;
-  uint8_t ** uintPtrPtr2;
-  uint8_t * stackPtrArray_18 [6];
+  int32_t word_index;
+  uint32_t frame = src_guest_stack_alloc(24u);
+  uint32_t * value_words = (uint32_t *)igi_ptr((uintptr_t)(frame + 0u));
 
-  stackPtrArray_18[0] = (uint8_t *)0x0;
-  stackPtrArray_18[2] = (uint8_t *)0x0;
-  stackPtrArray_18[3] = (uint8_t *)0x0;
-  stackPtrArray_18[4] = &globalData_00567c74;
-  uintPtrPtr2 = stackPtrArray_18;
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *out = *uintPtrPtr2;
-    uintPtrPtr2 = uintPtrPtr2 + 1;
-    out = out + 1;
+  value_words[0] = 0u;
+  value_words[2] = 0u;
+  value_words[3] = 0u;
+  value_words[4] = 0x00567C74u;
+  for (word_index = 0; word_index != 6; word_index = word_index + 1) {
+    out[word_index] = value_words[word_index];
   }
-  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+  src_guest_stack_free(24u);
+  return scriptValue;
 
 }
