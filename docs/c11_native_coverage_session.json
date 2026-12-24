@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 1766,
-  "measured_head": "eb17c9c21",
+  "active": 1781,
+  "measured_head": "swarm/pointer-width-b3 after merging origin/develop e47f01d1c",
   "measured_at": "2026-12-24",
-  "source": "build/gen/src_dispatch.c after merging origin/develop b6e6bc6ad into the batch branch (g_src_compiled_total, g_src_active_total); 1740 on develop + the 25 batch activations"
+  "source": "build/gen/src_dispatch.c from a from-scratch configure+build on swarm/pointer-width-b3 after merging origin/develop e47f01d1c (g_src_compiled_total, g_src_active_total); 1766 on develop + the 14 pointer-width batch 3 activations + PatrolPath_CountCommands, which the current bridge accepts"
  }
 }

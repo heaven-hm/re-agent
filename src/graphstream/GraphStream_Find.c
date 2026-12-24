@@ -17,7 +17,7 @@
 
 GraphStreamHandler * GraphStream_Find(int intValue)
 {
-  rt_native_method_enter(0x004FA140u, "GraphStream_Find", 1u, (uint64_t)(uint32_t)intValue);
+  rt_native_method_enter(0x004FA140u, "GraphStream_Find", 1u, (uint64_t)(uint32_t)(intValue));
   int32_t head_slot_address = (int32_t)0x00A774A0;
   uint32_t stream_id = (uint32_t)intValue;
   uint32_t node = *((uint32_t *)igi_ptr((uintptr_t)(head_slot_address)));

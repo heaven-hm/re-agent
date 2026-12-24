@@ -21,11 +21,11 @@ FORM_TYPE = 0x464F524D
 
 def test_Iff_FindChunk_direct_hit_and_miss(h) -> None:
     mem = {
-        FORM: struct.pack("<IIII", 0, 0, FIRST, 0),
-        FIRST: struct.pack("<IIII", SECOND, 0, 0, 0x10),
-        SECOND: struct.pack("<IIII", 0, 0, 0, 0x20),
+        FORM: struct.pack("<IIIII", 0, 0, FIRST, 0, 0),
+        FIRST: struct.pack("<IIIII", SECOND, 0, 0, 0, 0x10),
+        SECOND: struct.pack("<IIIII", 0, 0, 0, 0, 0x20),
     }
-    watch = {FORM: 0x10, FIRST: 0x10, SECOND: 0x10}
+    watch = {FORM: 0x14, FIRST: 0x14, SECOND: 0x14}
     hit = h.check("Iff_FindChunk", [FORM, 0x20], mem=mem, watch=watch)
     assert hit.eax == SECOND, f"eax={hit.eax:#x}, expected {SECOND:#x}"
     miss = h.check("Iff_FindChunk", [FORM, 0x30], mem=mem, watch=watch)
@@ -34,14 +34,14 @@ def test_Iff_FindChunk_direct_hit_and_miss(h) -> None:
 
 def test_Iff_FindChunk_nested_form(h) -> None:
     mem = {
-        FORM: struct.pack("<IIII", 0, 0, NESTED_FORM, 0),
-        NESTED_FORM: struct.pack("<IIII", 0, 0, NESTED, FORM_TYPE),
-        NESTED: struct.pack("<IIII", 0, 0, 0, 0x77),
+        FORM: struct.pack("<IIIII", 0, 0, NESTED_FORM, 0, 0),
+        NESTED_FORM: struct.pack("<IIIII", 0, 0, NESTED, 0, FORM_TYPE),
+        NESTED: struct.pack("<IIIII", 0, 0, 0, 0, 0x77),
     }
     result = h.check(
         "Iff_FindChunk",
         [FORM, 0x77],
         mem=mem,
-        watch={FORM: 0x10, NESTED_FORM: 0x10, NESTED: 0x10},
+        watch={FORM: 0x14, NESTED_FORM: 0x14, NESTED: 0x14},
     )
     assert result.eax == NESTED, f"eax={result.eax:#x}, expected {NESTED:#x}"

@@ -17,7 +17,7 @@
 
 NodeGrid * NodeGrid_Find(int intValue, int intValue2)
 {
-  rt_native_method_enter(0x00452BE0u, "NodeGrid_Find", 2u, (uint64_t)(uint32_t)intValue, (uint64_t)(uint32_t)intValue2);
+  rt_native_method_enter(0x00452BE0u, "NodeGrid_Find", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   int32_t head_slot_address = (int32_t)0x0057D768;
   uint32_t graph = (uint32_t)intValue;
   uint32_t node_id = (uint32_t)intValue2;

@@ -23,9 +23,11 @@ int Sound_HashBucket(char * text)
   uint32_t factor = 1;
   int8_t character = *((int8_t *)igi_ptr((uintptr_t)(text_address)));
   while (character != 0) {
-    if (character >= 'a' && character <= 'z') {
-      character = (int8_t)(character - 0x20);
-      *((int8_t *)igi_ptr((uintptr_t)(text_address))) = character;
+    if (character >= 'a') {
+      if (character <= 'z') {
+        character = (int8_t)(character - 0x20);
+        *((int8_t *)igi_ptr((uintptr_t)(text_address))) = character;
+      }
     }
     hash = (hash + (uint32_t)((int32_t)character * (int32_t)factor)) % 0x65u;
     factor = (factor + 0x13eu) & 0xffffu;

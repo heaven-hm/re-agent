@@ -17,7 +17,7 @@
 
 Node * List_GetNth(List * list, int index)
 {
-  rt_native_method_enter(0x004CF300u, "List_GetNth", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(list)), (uint64_t)(uint32_t)index);
+  rt_native_method_enter(0x004CF300u, "List_GetNth", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(list)), (uint64_t)(uint32_t)(index));
   int32_t list_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((list)))));
   int32_t wanted_index = (int32_t)index;
   uint32_t current_node = *((uint32_t *)igi_ptr((uintptr_t)(list_address)));

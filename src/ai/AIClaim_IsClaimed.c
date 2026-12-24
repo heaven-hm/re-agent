@@ -18,7 +18,7 @@
 char AIClaim_IsClaimed(void * dataPtr)
 {
   rt_native_method_enter(0x004532D0u, "AIClaim_IsClaimed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
-  uint32_t claim_address = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t claim_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t node = globalData_005bda28;
   uint32_t next_node = *((uint32_t *)igi_ptr((uintptr_t)(node)));
   while (next_node != 0) {
