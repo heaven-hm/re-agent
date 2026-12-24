@@ -1,0 +1,81 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AICombat_EnterFollow-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a560c84800a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8d9ff44cf7dfdc19eb2daf756df1e60ebe0b2daf5d577eb1629d9759cc563f51",
+   "inputs": {
+    "args": [
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AICombat_EnterFollow:0",
+    "test_node": "tests/native/test_AICombat_EnterFollow.py::test_AICombat_EnterFollow"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "21fb83aedf172b6fdfee42681f64c63b13f70e11491679571b0f1fe1300c5af0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:05:08Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "1f755e15a22e56786f3114a337f5f6a93a2cd501424994e0970fa4ebbfaa866e",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "6fc8efe21c8ccb12c728bf592274a061246848e5"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4769872,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "ai",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void AICombat_EnterFollow(HumanAI * humanAI, AIAction * aiAction)",
+  "source": "src/ai/AICombat_EnterFollow.c",
+  "symbol": "AICombat_EnterFollow"
+ }
+}

@@ -2769,7 +2769,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 0048F480	AppMain_SetRunning	void AppMain_SetRunning(char character)	core	PASS	5/6	callgraph	1.0	FX_SmokeEmit_27	AppMain_SetRunning	reference-placeholder-resolution
 0048F490	AppMain_AddWinProcCallback	uint32_t AppMain_AddWinProcCallback(uint32_t callback)	core	PASS	5/6	callgraph	1.0	FX_FailedToRegisterWinp	AppMain_AddWinProcCallback	reference-verified-callgraph
 0048F4F0	AppMain_RemoveWinProcCallback	uint32_t AppMain_RemoveWinProcCallback(int32_t callback)	core	PASS	5/6	callgraph	1.0	FX_UnableToRemoveWinpro	AppMain_RemoveWinProcCallback	reference-verified-callgraph
-0048F530	AppMain_WinMain	uint32_t AppMain_WinMain(HINSTANCE param1, uint32_t param2, uint32_t param3)	core	PASS	5/6	callgraph	0.800	FX_Igimutex	AppMain_WinMain	us-multisignal-verified
+0048F530	AppMain_WinMain	uint32_t __stdcall AppMain_WinMain(HINSTANCE instance, uint32_t previous_instance, uint32_t command_line, int32_t show_command)	core	PASS	5/6	callgraph	0.800	FX_Igimutex	AppMain_WinMain	us-multisignal-verified
 0048F920	Main_ParseWinInputCB	uint32_t Main_ParseWinInputCB(void)	core	PASS	5/6	callgraph	1.0	CombatState_ProcessGermany	Main_ParseWinInputCB	reference-verified-callgraph
 0048F930	Main_ParseGermanyCB	uint32_t Main_ParseGermanyCB(void)	core	PASS	5/6	callgraph	1.0	CombatState_ProcessGermany_48F930	Main_ParseGermanyCB	reference-placeholder-resolution
 0048F950	Main_ParseUSACB	uint32_t Main_ParseUSACB(void)	core	PASS	5/6	callgraph	1.0	Input_CheckDIErrCode	Main_ParseUSACB	reference-verified-callgraph
