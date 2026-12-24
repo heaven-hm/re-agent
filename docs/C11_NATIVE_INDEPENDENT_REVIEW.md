@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 120 |
-| - oracle bucket | 120 |
+| VERIFIED (total) | 128 |
+| - oracle bucket | 128 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 120 |
+| VERIFIED | 128 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -1504,6 +1504,102 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The null-handler early exit is the complementary input.
 - Notes: 
 
+### `Game_EnableMusic` @ `0x00415A10`
+
+- Source: `src/core/Game_EnableMusic.c`
+- Test: `tests/native/test_Game_EnableMusic.py::test_Game_EnableMusic`
+- Oracle provenance: 0x00415A10: sub esp,0x18; mov eax,1; push esi; mov byte [0x57bac0],al; mov [esp+4],eax (frame+0=1); mov eax,[esp+0x20] (out pointer); push edi; mov ecx,6; lea esi,[esp+8] (frame base); mov edi,eax; mov [esp+0x10],0; mov [esp+0x14],0x3ff00000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret. The frame words are 1, <stack>, 0, 0x3ff00000, 0x00567C74, <stack>; eax at return is the out pointer.
+- Fixture provenance: tests/native/test_Game_EnableMusic.py::test_Game_EnableMusic allocates a 0x20-byte out buffer filled with 0xA5, seeds the music flag 0x0057BAC0 to 0, and compares the whole buffer and the flag against the retail oracle. The out pointer is non-zero and differs from the global.
+- Observables compared: t, h, e,  , s, i, x,  , d, w, o, r, d, s,  , c, o, p, i, e, d,  , t, o,  , o, u, t, ,,  , i, n, c, l, u, d, i, n, g,  , t, h, e,  , t, w, o,  , u, n, w, r, i, t, t, e, n,  , f, r, a, m, e,  , w, o, r, d, s,  , (, g, u, e, s, t,  , s, t, a, c, k,  , z, e, r, o, s, ), ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x,  , (, r, e, t, a, i, l,  , r, e, t, u, r, n, s,  , t, h, e,  , o, u, t,  , p, o, i, n, t, e, r, ), ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , 0, x, 0, 0, 5, 7, B, A, C, 0,  , w, o, r, d,  , a, n, d,  , t, h, e,  , p, a, g, e,  , e, f, f, e, c, t, s,  , a, r, o, u, n, d,  , t, h, e, m
+- Test result: tests/native/test_Game_EnableMusic.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 1 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `Game_DisableMusic` @ `0x00415A60`
+
+- Source: `src/core/Game_DisableMusic.c`
+- Test: `tests/native/test_Game_DisableMusic.py::test_Game_DisableMusic`
+- Oracle provenance: 0x00415A60: sub esp,0x18; mov eax,[esp+0x1c] (out pointer); push esi; push edi; mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov byte [0x57bac0],0; mov [esp+8],1; mov [esp+0x10],0; mov [esp+0x14],0x3ff00000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret. Same six-word frame as Game_EnableMusic, with the flag cleared.
+- Fixture provenance: tests/native/test_Game_DisableMusic.py::test_Game_DisableMusic seeds the flag 0x0057BAC0 to 1 so the clearing store is observable, and compares the copied frame and the flag against retail.
+- Observables compared: t, h, e,  , s, i, x,  , d, w, o, r, d, s,  , c, o, p, i, e, d,  , t, o,  , o, u, t, ,,  , i, n, c, l, u, d, i, n, g,  , t, h, e,  , t, w, o,  , u, n, w, r, i, t, t, e, n,  , f, r, a, m, e,  , w, o, r, d, s, ,,  , a, n, d,  , t, h, e,  , c, l, e, a, r, e, d,  , f, l, a, g, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x,  , (, t, h, e,  , o, u, t,  , p, o, i, n, t, e, r, ), ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , 0, x, 0, 0, 5, 7, B, A, C, 0,  , w, o, r, d,  , a, n, d,  , p, a, g, e,  , e, f, f, e, c, t, s
+- Test result: tests/native/test_Game_DisableMusic.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 1 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `Config_GraphicOptionsNumPerfLevels` @ `0x00405620`
+
+- Source: `src/config/Config_GraphicOptionsNumPerfLevels.c`
+- Test: `tests/native/test_Config_GraphicOptionsNumPerfLevels.py::test_Config_GraphicOptionsNumPerfLevels`
+- Oracle provenance: 0x00405620: sub esp,0x18; mov eax,[esp+0x1c]; push esi; push edi; mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov [esp+8],7; mov [esp+0x10],0; mov [esp+0x14],0x401c0000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret. Frame words 7, <stack>, 0, 0x401C0000, 0x00567C74, <stack>.
+- Fixture provenance: tests/native/test_Config_GraphicOptionsNumPerfLevels.py::test_Config_GraphicOptionsNumPerfLevels allocates a 0x20-byte poisoned out buffer and compares the copied frame and eax against retail.
+- Observables compared: t, h, e,  , s, i, x,  , d, w, o, r, d, s,  , c, o, p, i, e, d,  , t, o,  , o, u, t,  , (, i, n, c, l, u, d, i, n, g,  , t, h, e,  , u, n, w, r, i, t, t, e, n,  , w, o, r, d, s, ),  , a, n, d,  , e, a, x, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , e, a, x,  , a, n, d,  , t, h, e,  , p, a, g, e,  , e, f, f, e, c, t, s,  , a, r, o, u, n, d,  , t, h, e,  , b, u, f, f, e, r
+- Test result: tests/native/test_Config_GraphicOptionsNumPerfLevels.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 1 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `Task_DeclareParameters` @ `0x004F0740`
+
+- Source: `src/qtask/Task_DeclareParameters.c`
+- Test: `tests/native/test_Task_DeclareParameters.py::test_Task_DeclareParameters`
+- Oracle provenance: 0x004F0740: sub esp,0x18; mov eax,[esp+0x1c]; push esi; push edi; mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov [esp+8],0; mov [esp+0x10],0; mov [esp+0x14],0; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret.
+- Fixture provenance: tests/native/test_Task_DeclareParameters.py::test_Task_DeclareParameters allocates a poisoned 0x20-byte out buffer and compares the copied frame and eax against retail.
+- Observables compared: t, h, e,  , s, i, x,  , d, w, o, r, d, s,  , c, o, p, i, e, d,  , t, o,  , o, u, t,  , (, 0, ,,  , 0, ,,  , 0, ,,  , 0, ,,  , 0, x, 0, 0, 5, 6, 7, C, 7, 4, ,,  , 0, ),  , a, n, d,  , e, a, x, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , e, a, x,  , a, n, d,  , t, h, e,  , p, a, g, e,  , e, f, f, e, c, t, s,  , a, r, o, u, n, d,  , t, h, e,  , b, u, f, f, e, r
+- Test result: tests/native/test_Task_DeclareParameters.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 1 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `BreakScript` @ `0x004B8C10`
+
+- Source: `src/misc/BreakScript.c`
+- Test: `tests/native/test_BreakScript.py::test_BreakScript`
+- Oracle provenance: 0x004B8C10: sub esp,0x18; mov eax,[esp+0x1c]; push esi; push edi; mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov dword [0xa965a4],1; mov [esp+8],0; mov [esp+0x10],0; mov [esp+0x14],0; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret.
+- Fixture provenance: tests/native/test_BreakScript.py::test_BreakScript runs two cases, seeding the break flag 0x00A965A4 to 0 and to 1, so the store is observed on either prior value, and compares the out frame and the flag against retail.
+- Observables compared: t, h, e,  , s, i, x,  , d, w, o, r, d, s,  , c, o, p, i, e, d,  , t, o,  , o, u, t, ,,  , t, h, e,  , 0, x, 0, 0, A, 9, 6, 5, A, 4,  , w, o, r, d,  , a, f, t, e, r,  , t, h, e,  , s, t, o, r, e, ,,  , a, n, d,  , e, a, x, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x, ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , 0, x, 0, 0, A, 9, 6, 5, A, 4,  , w, o, r, d,  , a, n, d,  , p, a, g, e,  , e, f, f, e, c, t, s
+- Test result: tests/native/test_BreakScript.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 2 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `MenuManager_DeactivatePopuScreen` @ `0x00417960`
+
+- Source: `src/menu/MenuManager_DeactivatePopuScreen.c`
+- Test: `tests/native/test_MenuManager_DeactivatePopuScreen.py::test_MenuManager_DeactivatePopuScreen`
+- Oracle provenance: 0x00417960: sub esp,0x18; mov eax,[esp+0x20] (out pointer); push esi; push edi; mov ecx,6; mov dword [eax+0x28],8; mov dword [eax+0x2c],0xf; mov eax,[esp+0x24] (out pointer again); lea esi,[esp+8]; mov edi,eax; mov [esp+8],1; mov [esp+0x10],0; mov [esp+0x14],0x3ff00000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret. eax at return is the first argument (the out pointer), not the menu manager.
+- Fixture provenance: tests/native/test_MenuManager_DeactivatePopuScreen.py::test_MenuManager_DeactivatePopuScreen runs three cases whose menu manager word is 0xFFFFFFFF, 0 and 0x12345678 and checks the two stores at +0x28/+0x2C and the copied frame against retail.
+- Observables compared: t, h, e,  , w, o, r, d, s,  , a, t,  , m, e, n, u, +, 0, x, 2, 8,  , a, n, d,  , m, e, n, u, +, 0, x, 2, C, ,,  , t, h, e,  , s, i, x,  , c, o, p, i, e, d,  , f, r, a, m, e,  , w, o, r, d, s,  , (, i, n, c, l, u, d, i, n, g,  , t, h, e,  , u, n, w, r, i, t, t, e, n,  , o, n, e, s, ), ,,  , a, n, d,  , e, a, x, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x, ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , 0, x, 4, 0, -, b, y, t, e,  , m, e, n, u,  , b, u, f, f, e, r,  , a, n, d,  , p, a, g, e,  , e, f, f, e, c, t, s
+- Test result: tests/native/test_MenuManager_DeactivatePopuScreen.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 3 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `Game_EnablePlayerInput` @ `0x00415830`
+
+- Source: `src/core/Game_EnablePlayerInput.c`
+- Test: `tests/native/test_Game_EnablePlayerInput.py::test_Game_EnablePlayerInput_empty_table`
+- Oracle provenance: 0x00415830: sub esp,0x18; push esi; push edi; xor esi,esi; loop: push esi; call Game_GetPlayer (0x00416a70); add esp,4; test eax,eax; je skip; push eax; call Human_UnlockInput (0x004635e0); add esp,4; skip: inc esi; cmp esi,4; jl loop; mov eax,[esp+0x24] (out pointer); mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov [esp+8],1; mov [esp+0x10],0; mov [esp+0x14],0x3ff00000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret.
+- Fixture provenance: tests/native/test_Game_EnablePlayerInput.py runs the empty-table path (all four slots null, so no callee call) and the seated path, where globalData_0057babc points at a table whose slots 1 and 3 hold pointers to words holding two real 0x260-byte human buffers; Game_GetPlayer and Human_UnlockInput both run natively on our side and in retail, and the human buffers are compared against retail.
+- Observables compared: t, h, e,  , S, c, r, i, p, t, V, a, l, u, e,  , f, r, a, m, e,  , c, o, p, i, e, d,  , t, o,  , o, u, t, ,,  , e, a, x, ,,  , a, n, d,  , t, h, e,  , h, u, m, a, n,  , b, u, f, f, e, r, s,  , a, f, t, e, r,  , H, u, m, a, n, _, U, n, l, o, c, k, I, n, p, u, t, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x, ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , p, l, a, y, e, r,  , t, a, b, l, e, ,,  , t, h, e,  , t, w, o,  , h, u, m, a, n,  , b, u, f, f, e, r, s,  , a, n, d,  , p, a, g, e,  , e, f, f, e, c, t, s
+- Test result: tests/native/test_Game_EnablePlayerInput.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 2 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
+### `Game_DisablePlayerInput` @ `0x004157D0`
+
+- Source: `src/core/Game_DisablePlayerInput.c`
+- Test: `tests/native/test_Game_DisablePlayerInput.py::test_Game_DisablePlayerInput_empty_table`
+- Oracle provenance: 0x004157D0: sub esp,0x18; push esi; push edi; xor esi,esi; loop: push esi; call Game_GetPlayer (0x00416a70); add esp,4; test eax,eax; je skip; push eax; call Human_LockInput (0x004635b0); add esp,4; skip: inc esi; cmp esi,4; jl loop; mov eax,[esp+0x24] (out pointer); mov ecx,6; lea esi,[esp+8]; mov edi,eax; mov [esp+8],1; mov [esp+0x10],0; mov [esp+0x14],0x3ff00000; mov [esp+0x18],0x567c74; rep movsd; pop edi; pop esi; add esp,0x18; ret.
+- Fixture provenance: tests/native/test_Game_DisablePlayerInput.py runs the empty-table path and the seated path, where globalData_0057babc points at a table whose slots 0 and 2 hold pointers to words holding two real 0x260-byte human buffers; Game_GetPlayer runs natively and Human_LockInput runs our compiled body against retail's x86.
+- Observables compared: t, h, e,  , S, c, r, i, p, t, V, a, l, u, e,  , f, r, a, m, e,  , c, o, p, i, e, d,  , t, o,  , o, u, t, ,,  , e, a, x, ,,  , a, n, d,  , t, h, e,  , h, u, m, a, n,  , b, u, f, f, e, r, s,  , a, f, t, e, r,  , H, u, m, a, n, _, L, o, c, k, I, n, p, u, t, ,,  , v, e, r, s, u, s,  , r, e, t, a, i, l
+- Side effects: e, a, x, ,,  , t, h, e,  , o, u, t,  , b, u, f, f, e, r,  , b, y, t, e, s, ,,  , t, h, e,  , p, l, a, y, e, r,  , t, a, b, l, e, ,,  , t, h, e,  , t, w, o,  , h, u, m, a, n,  , b, u, f, f, e, r, s,  , a, n, d,  , p, a, g, e,  , e, f, f, e, c, t, s
+- Test result: tests/native/test_Game_DisablePlayerInput.py passed against the Unicorn retail oracle on the from-scratch build at this branch head; build/reports/diff_function_coverage.json records oracle_verified with 2 verified case(s).
+- Limitations: A null out pointer is not compared: retail writes to address 0 and the oracle refuses the access, so the fault path is unmodelled rather than compared.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.; The two words retail leaves unwritten in the frame are compared as what the guest stack holds (zeros), which is what both engines seed for the call.
+- Notes: Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.
+
 ### `ParamEnum_Free` @ `0x004F1D80`
 
 - Source: `src/script/ParamEnum_Free.c`
@@ -1618,7 +1714,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1523 retail-evidenced functions; only the entries
+1. Manually inspect the 1531 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
