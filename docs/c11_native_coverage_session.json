@@ -43,7 +43,7 @@
  "dispatch_current": {
   "compiled": 5724,
   "active": 2352,
-  "measured_head": "PENDING",
+  "measured_head": "c97313bbe",
   "measured_at": "2026-12-24",
   "source": "build/gen/src_dispatch.c from a configure of proj27/tail-call-activation merged with origin/develop 2940b4473 (g_src_compiled_total, g_src_active_total)"
  }
