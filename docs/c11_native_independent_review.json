@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 423,
+  "VERIFIED": 432,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 423,
-  "VERIFIED_oracle_bucket": 423,
+  "VERIFIED_total": 432,
+  "VERIFIED_oracle_bucket": 432,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2079
+  "total_records": 2088
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -228410,6 +228410,1068 @@
     }
    ],
    "reasons": []
+  },
+  {
+   "symbol": "HumanAI_GetEventSlot",
+   "address": "0x00450C80",
+   "module": "human",
+   "source": "src/human/HumanAI_GetEventSlot.c",
+   "signature": "uint8_t HumanAI_GetEventSlot(void)",
+   "return_type": "uint8_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanAI_GetEventSlot.py::test_HumanAI_GetEventSlot_returns_the_stored_slot"
+   ],
+   "test_files": [
+    "tests/native/test_HumanAI_GetEventSlot.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanAI_GetEventSlot.py::test_HumanAI_GetEventSlot_returns_the_stored_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanAI_GetEventSlot.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanAI_GetEventSlot.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanAI_GetEventSlot.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_HumanAI_GetEventSlot.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00450C80: HumanAI_GetEventSlot"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanAI_GetEventSlot.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "6db990ec1",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_HumanAI_GetEventSlot.py::test_HumanAI_GetEventSlot_returns_the_stored_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450C80: `mov al, byte [0x0053C922]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C922], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+    "fixture_provenance": "tests/native/test_HumanAI_GetEventSlot.py seeds the byte at 0x0053C922 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+    "observables": [
+     "eax (the stored slot) against retail",
+     "the byte at 0x0053C922 after the call against retail"
+    ],
+    "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+    "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+    "limitations": [
+     "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanAI_GetDoorSlot",
+   "address": "0x00450CA0",
+   "module": "human",
+   "source": "src/human/HumanAI_GetDoorSlot.c",
+   "signature": "uint8_t HumanAI_GetDoorSlot(void)",
+   "return_type": "uint8_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanAI_GetDoorSlot.py::test_HumanAI_GetDoorSlot_returns_the_stored_slot"
+   ],
+   "test_files": [
+    "tests/native/test_HumanAI_GetDoorSlot.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanAI_GetDoorSlot.py::test_HumanAI_GetDoorSlot_returns_the_stored_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanAI_GetDoorSlot.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanAI_GetDoorSlot.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanAI_GetDoorSlot.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_HumanAI_GetDoorSlot.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00450CA0: HumanAI_GetDoorSlot"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanAI_GetDoorSlot.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "6db990ec1",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_HumanAI_GetDoorSlot.py::test_HumanAI_GetDoorSlot_returns_the_stored_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450CA0: `mov al, byte [0x0053C923]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C923], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+    "fixture_provenance": "tests/native/test_HumanAI_GetDoorSlot.py seeds the byte at 0x0053C923 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+    "observables": [
+     "eax (the stored slot) against retail",
+     "the byte at 0x0053C923 after the call against retail"
+    ],
+    "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+    "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+    "limitations": [
+     "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanAI_GetEvent3Slot",
+   "address": "0x00450CC0",
+   "module": "human",
+   "source": "src/human/HumanAI_GetEvent3Slot.c",
+   "signature": "uint8_t HumanAI_GetEvent3Slot(void)",
+   "return_type": "uint8_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanAI_GetEvent3Slot.py::test_HumanAI_GetEvent3Slot_returns_the_stored_slot"
+   ],
+   "test_files": [
+    "tests/native/test_HumanAI_GetEvent3Slot.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanAI_GetEvent3Slot.py::test_HumanAI_GetEvent3Slot_returns_the_stored_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanAI_GetEvent3Slot.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanAI_GetEvent3Slot.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanAI_GetEvent3Slot.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_HumanAI_GetEvent3Slot.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00450CC0: HumanAI_GetEvent3Slot"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanAI_GetEvent3Slot.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "6db990ec1",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_HumanAI_GetEvent3Slot.py::test_HumanAI_GetEvent3Slot_returns_the_stored_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450CC0: `mov al, byte [0x0053C924]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C924], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+    "fixture_provenance": "tests/native/test_HumanAI_GetEvent3Slot.py seeds the byte at 0x0053C924 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+    "observables": [
+     "eax (the stored slot) against retail",
+     "the byte at 0x0053C924 after the call against retail"
+    ],
+    "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+    "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+    "limitations": [
+     "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Human_GetEvent0",
+   "address": "0x00460BF0",
+   "module": "human",
+   "source": "src/human/Human_GetEvent0.c",
+   "signature": "uint8_t Human_GetEvent0(void)",
+   "return_type": "uint8_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Human_GetEvent0.py::test_Human_GetEvent0_returns_the_stored_slot"
+   ],
+   "test_files": [
+    "tests/native/test_Human_GetEvent0.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Human_GetEvent0.py::test_Human_GetEvent0_returns_the_stored_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Human_GetEvent0.py"
+    ],
+    "watch": [
+     "tests/native/test_Human_GetEvent0.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Human_GetEvent0.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Human_GetEvent0.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00460BF0: Human_GetEvent0"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/Human_GetEvent0.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "6db990ec1",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Human_GetEvent0.py::test_Human_GetEvent0_returns_the_stored_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00460BF0: `mov al, byte [0x0053F314]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F314], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+    "fixture_provenance": "tests/native/test_Human_GetEvent0.py seeds the byte at 0x0053F314 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+    "observables": [
+     "eax (the stored slot) against retail",
+     "the byte at 0x0053F314 after the call against retail"
+    ],
+    "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+    "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+    "limitations": [
+     "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Human_GetEvent1",
+   "address": "0x00460C10",
+   "module": "human",
+   "source": "src/human/Human_GetEvent1.c",
+   "signature": "uint8_t Human_GetEvent1(void)",
+   "return_type": "uint8_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Human_GetEvent1.py::test_Human_GetEvent1_returns_the_stored_slot"
+   ],
+   "test_files": [
+    "tests/native/test_Human_GetEvent1.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Human_GetEvent1.py::test_Human_GetEvent1_returns_the_stored_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Human_GetEvent1.py"
+    ],
+    "watch": [
+     "tests/native/test_Human_GetEvent1.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Human_GetEvent1.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Human_GetEvent1.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00460C10: Human_GetEvent1"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/Human_GetEvent1.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "6db990ec1",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Human_GetEvent1.py::test_Human_GetEvent1_returns_the_stored_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00460C10: `mov al, byte [0x0053F315]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F315], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+    "fixture_provenance": "tests/native/test_Human_GetEvent1.py seeds the byte at 0x0053F315 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+    "observables": [
+     "eax (the stored slot) against retail",
+     "the byte at 0x0053F315 after the call against retail"
+    ],
+    "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+    "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+    "limitations": [
+     "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerObject_GetEvent0",
+   "address": "0x00467D90",
+   "module": "menu",
+   "source": "src/menu/ComputerObject_GetEvent0.c",
+   "signature": "uint8_t ComputerObject_GetEvent0(void)",
+   "return_type": "uint8_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ComputerObject_GetEvent0.py::test_ComputerObject_GetEvent0_returns_the_stored_slot"
+   ],
+   "test_files": [
+    "tests/native/test_ComputerObject_GetEvent0.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ComputerObject_GetEvent0.py::test_ComputerObject_GetEvent0_returns_the_stored_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ComputerObject_GetEvent0.py"
+    ],
+    "watch": [
+     "tests/native/test_ComputerObject_GetEvent0.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ComputerObject_GetEvent0.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ComputerObject_GetEvent0.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00467D90: ComputerObject_GetEvent0"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerObject_GetEvent0.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "6db990ec1",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ComputerObject_GetEvent0.py::test_ComputerObject_GetEvent0_returns_the_stored_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467D90: `mov al, byte [0x0053F582]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F582], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+    "fixture_provenance": "tests/native/test_ComputerObject_GetEvent0.py seeds the byte at 0x0053F582 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+    "observables": [
+     "eax (the stored slot) against retail",
+     "the byte at 0x0053F582 after the call against retail"
+    ],
+    "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+    "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+    "limitations": [
+     "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerObject_GetEvent1",
+   "address": "0x00467DB0",
+   "module": "menu",
+   "source": "src/menu/ComputerObject_GetEvent1.c",
+   "signature": "uint8_t ComputerObject_GetEvent1(void)",
+   "return_type": "uint8_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ComputerObject_GetEvent1.py::test_ComputerObject_GetEvent1_returns_the_stored_slot"
+   ],
+   "test_files": [
+    "tests/native/test_ComputerObject_GetEvent1.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ComputerObject_GetEvent1.py::test_ComputerObject_GetEvent1_returns_the_stored_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ComputerObject_GetEvent1.py"
+    ],
+    "watch": [
+     "tests/native/test_ComputerObject_GetEvent1.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ComputerObject_GetEvent1.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ComputerObject_GetEvent1.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00467DB0: ComputerObject_GetEvent1"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerObject_GetEvent1.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "6db990ec1",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ComputerObject_GetEvent1.py::test_ComputerObject_GetEvent1_returns_the_stored_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467DB0: `mov al, byte [0x0053F583]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F583], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+    "fixture_provenance": "tests/native/test_ComputerObject_GetEvent1.py seeds the byte at 0x0053F583 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+    "observables": [
+     "eax (the stored slot) against retail",
+     "the byte at 0x0053F583 after the call against retail"
+    ],
+    "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+    "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+    "limitations": [
+     "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerObject_GetEvent2",
+   "address": "0x00467DD0",
+   "module": "menu",
+   "source": "src/menu/ComputerObject_GetEvent2.c",
+   "signature": "uint8_t ComputerObject_GetEvent2(void)",
+   "return_type": "uint8_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ComputerObject_GetEvent2.py::test_ComputerObject_GetEvent2_returns_the_stored_slot"
+   ],
+   "test_files": [
+    "tests/native/test_ComputerObject_GetEvent2.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ComputerObject_GetEvent2.py::test_ComputerObject_GetEvent2_returns_the_stored_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ComputerObject_GetEvent2.py"
+    ],
+    "watch": [
+     "tests/native/test_ComputerObject_GetEvent2.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ComputerObject_GetEvent2.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ComputerObject_GetEvent2.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00467DD0: ComputerObject_GetEvent2"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerObject_GetEvent2.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "6db990ec1",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ComputerObject_GetEvent2.py::test_ComputerObject_GetEvent2_returns_the_stored_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467DD0: `mov al, byte [0x0053F584]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F584], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+    "fixture_provenance": "tests/native/test_ComputerObject_GetEvent2.py seeds the byte at 0x0053F584 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+    "observables": [
+     "eax (the stored slot) against retail",
+     "the byte at 0x0053F584 after the call against retail"
+    ],
+    "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+    "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+    "limitations": [
+     "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIGraph_GetEvent",
+   "address": "0x005096A0",
+   "module": "ai",
+   "source": "src/ai/AIGraph_GetEvent.c",
+   "signature": "uint8_t AIGraph_GetEvent(void)",
+   "return_type": "uint8_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIGraph_GetEvent.py::test_AIGraph_GetEvent_returns_the_stored_slot"
+   ],
+   "test_files": [
+    "tests/native/test_AIGraph_GetEvent.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIGraph_GetEvent.py::test_AIGraph_GetEvent_returns_the_stored_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIGraph_GetEvent.py"
+    ],
+    "watch": [
+     "tests/native/test_AIGraph_GetEvent.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIGraph_GetEvent.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIGraph_GetEvent.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 005096A0: AIGraph_GetEvent"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIGraph_GetEvent.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "6db990ec1",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AIGraph_GetEvent.py::test_AIGraph_GetEvent_returns_the_stored_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005096A0: `mov al, byte [0x0054E83E]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0054E83E], al; ret` \u2014 the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.",
+    "fixture_provenance": "tests/native/test_AIGraph_GetEvent.py seeds the byte at 0x0054E83E with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
+    "observables": [
+     "eax (the stored slot) against retail",
+     "the byte at 0x0054E83E after the call against retail"
+    ],
+    "side_effects": "None on the swept path: the slot is non-0xFF, so TaskEvent_Alloc is not called.",
+    "test_result": "Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.",
+    "limitations": [
+     "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "symbol": "FadeOut_Shutdown",
