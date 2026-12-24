@@ -24,7 +24,10 @@ uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t poo
   uint32_t * uintPtr4;
   int32_t intValue5;
   int32_t entryOffset;
+  uint16_t parent_index;
 
+  /* Retail masks the parent to 16 bits before comparing and indexing (0x0040195F and eax,0xffff). */
+  parent_index = (uint16_t)parent;
   intValue5 = 0;
   charPtr2 = &globalData_00af5f05;
   while (*charPtr2 != '\0') {
@@ -42,11 +45,11 @@ uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t poo
   *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5ee4 + entryOffset)))) = size;
   (&globalData_00af5ee0)[intValue5 * 0xc] = name;
   (&globalData_00af5ee8)[intValue5 * 0x18] = parent;
-  if (parent == 0x181) {
+  if (parent_index == 0x181) {
     *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5f0c + entryOffset)))) = 0x20000000;
   }
   else {
-    *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5f0c + entryOffset)))) = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5f0c + (uint32_t)parent * 0x30))));
+    *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5f0c + entryOffset)))) = *((uint32_t *)igi_ptr((uintptr_t)((&globalData_00af5f0c + (uint32_t)parent_index * 0x30))));
   }
   if (pool_count == 0) {
     (&globalData_00af5f04)[entryOffset] = 0;
@@ -55,7 +58,7 @@ uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t poo
     Pool_Init(&globalData_00af5eec + entryOffset,size,pool_count,0);
     (&globalData_00af5f04)[entryOffset] = 1;
   }
-  if (parent == 0x181) {
+  if (parent_index == 0x181) {
     uintPtr4 = &globalData_00a96ae0 + intValue5;
     entryOffset = 0xfe;
     do {
@@ -69,7 +72,7 @@ uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t poo
   }
   uintPtr4 = &globalData_00a96ae0 + intValue5;
   entryOffset = 0xfe;
-  uintPtr3 = &globalData_00a96ae0 + parent;
+  uintPtr3 = &globalData_00a96ae0 + parent_index;
   do {
     uintValue1 = *uintPtr3;
     uintPtr3 = uintPtr3 + 0x180;
