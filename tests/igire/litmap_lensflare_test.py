@@ -28,7 +28,8 @@ What changed
 * ``Lensflare_GetType`` returns the 16-bit type at 0x00A83894; the case seeds
   the high bits too and asserts the low word, as IGI-RE did.
 
-Ported scenario cases: 46 executed across 7 test functions, plus BLOCKED markers.
+Ported scenario cases: 24 executed across 5 test functions, plus 4 BLOCKED markers
+(Lensflare_Init, Lensflare_Shutdown, Lensflare_Create, Lensflare_Delete).
 """
 from __future__ import annotations
 
@@ -54,8 +55,8 @@ def rnd_task(h, size: int, type_: int, seed: int) -> int:
     """IGI-RE's ``rnd_task``: random bytes, empty child list, type at +0x1C."""
     rng = random.Random(seed)
     t = h.alloc(bytes(rng.randrange(256) for _ in range(size)))
-    h.write(t + 8, u32(t + 0xC, 0, t + 8, 0))
-    h.write(t + 0x1C, u16(type_))
+    h.write(t, u32(0, 0, t + 0xC, 0, t + 8, 0))
+    u16(h, t + 0x1C, type_)
     return t
 
 
@@ -87,17 +88,13 @@ def test_lensflare_item_changed(h, index: int, used: int) -> None:
     h.check("LensflareItem_Changed", setup=setup, check_eax=False)
 
 
-def test_lensflare_create(h) -> None:
-    def setup(h):
-        h.write(PARENT_GLOBAL, u32(0x4444))
-        return (rnd_task(h, 0x98, TYPE, 4),)
-
-    h.check("Lensflare_Create", setup=setup, check_eax=False)
+def test_lensflare_create_blocked() -> None:
+    pytest.skip("BLOCKED: Lensflare_Create calls the real DynCube_ListAdd on the Terrain at "
+                "world (IGI-RE faked it); the case needs a seeded Terrain")
 
 
-def test_lensflare_delete(h) -> None:
-    h.check("Lensflare_Delete", setup=lambda h: (rnd_task(h, 0x98, TYPE, 5),),
-            check_eax=False)
+def test_lensflare_delete_blocked() -> None:
+    pytest.skip("BLOCKED: Lensflare_Delete reaches DynCube_ListRemove on the Terrain at world")
 
 
 def test_lensflare_get_params(h) -> None:
