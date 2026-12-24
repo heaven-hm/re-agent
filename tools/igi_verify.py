@@ -3236,6 +3236,11 @@ def check_live_hybrid(root: Path, exe: str | None, igi1: str | None, exe_ok: boo
     for the requested levels and passes only when every level reached gameplay in
     hybrid mode. A missing executable, binary, game data or report is FAIL, never a
     skip: the leg exists to be run where IGI.EXE lives.
+
+    What it covers: the levels named by --live-levels (level 1 by default), each booted
+    in hybrid mode for scripts/config.ini's input settle plus 20 s (38 s today) so the
+    whole scripted input plan is delivered. It proves the boot path can reach gameplay
+    in hybrid on those levels; it is not a pass over all fourteen missions.
     """
     if seconds is None:
         seconds = default_live_seconds(root)
