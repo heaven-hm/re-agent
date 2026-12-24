@@ -6,24 +6,48 @@
       "locals": [
         {
           "index": 0,
-          "original": "uintValue1",
+          "original": "row_address",
+          "type": "int32_t",
+          "name": "row_address"
+        },
+        {
+          "index": 1,
+          "original": "column_address",
+          "type": "int32_t",
+          "name": "column_address"
+        },
+        {
+          "index": 2,
+          "original": "buffer_address",
+          "type": "int32_t",
+          "name": "buffer_address"
+        },
+        {
+          "index": 3,
+          "original": "row_count",
+          "type": "uint32_t",
+          "name": "row_count"
+        },
+        {
+          "index": 4,
+          "original": "column_count",
+          "type": "uint32_t",
+          "name": "column_count"
+        },
+        {
+          "index": 5,
+          "original": "dword_count",
           "type": "uint32_t",
           "name": "dword_count"
         },
         {
-          "index": 1,
-          "original": "index",
-          "type": "int32_t",
-          "name": "residual_bytes"
-        },
-        {
-          "index": 2,
-          "original": "uintPtr3",
-          "type": "uint32_t *",
-          "name": "write_cursor"
+          "index": 6,
+          "original": "write_address",
+          "type": "uint32_t",
+          "name": "write_address"
         }
       ],
-      "body_digest": "4be1e7f4c73e729749d24987734ff8174f2486201fd27b3650c739288652485c"
+      "body_digest": "b84d50f5f47b07f2febf2a661ade0a0bee34012f5fa77e2d788a3a9a2e223e6f"
     },
     "Offscreen_Blit": {
       "address": "00498290",

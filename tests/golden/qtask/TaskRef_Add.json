@@ -1,0 +1,135 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TaskRef_Add_allocates_and_counts-0",
+   "expected": {
+    "eax": 1048608,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 1048608,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 3145760,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 5667896,
+      "bytes": "00001000"
+     },
+     {
+      "addr": 5667900,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 5667904,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "10000000"
+     },
+     {
+      "addr": 5667916,
+      "bytes": "00002000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0000000002000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0000000000000000000000000000000000000000000000000600000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2416ba80a27e4666a8297b6bd406d2e9b103f748cc37b313bebeff61b5ac845e",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 1048608,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 3145760,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667896,
+      "bytes": "00001000"
+     },
+     {
+      "addr": 5667900,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 5667904,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "10000000"
+     },
+     {
+      "addr": 5667916,
+      "bytes": "00002000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0000000002000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0000000000000000000000000000000000000000000000000500000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskRef_Add:0",
+    "test_node": "tests/native/test_TaskRef_Add.py::test_TaskRef_Add_allocates_and_counts"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "6e18f3d3c8fcd1f5d30099820021a02954e807e62188cb661b054c1c5b900b5b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:19:46Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "55a560f914477d7e3372a3a1481eded08527310bc7cf9377de9311b0247973b9",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@254e1522c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4201184,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "qtask",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/qtask/TaskRef_Add.c",
+  "symbol": "TaskRef_Add"
+ }
+}

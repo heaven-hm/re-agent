@@ -17,8 +17,8 @@
 
 void Human_ShowShadow(Human * human2)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
-  *(uint32_t *)(uintptr_t)(int64_t)((human + 0x7e8)) = 1;
+  rt_native_method_enter(0x00464240u, "Human_ShowShadow", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7e8)))) = 1;
   return;
-
 }

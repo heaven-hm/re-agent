@@ -17,18 +17,15 @@
 
 int D3DTex_MipLevels(int intValue, int intValue2)
 {
-  uint32_t width = (uint32_t)(intValue);
-  uint32_t height = (uint32_t)(intValue2);
-  uint32_t uintValue1;
-
-  if ((int32_t)height <= (int32_t)width) {
-    width = height;
+  rt_native_method_enter(0x0050B4C0u, "D3DTex_MipLevels", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
+  int32_t smallest = intValue < intValue2 ? intValue : intValue2;
+  if (smallest == 0) {
+    return 1;
   }
-  uintValue1 = 0x1f;
-  if (width != 0) {
-    for (; width >> uintValue1 == 0; uintValue1 = uintValue1 - 1) {
-    }
+  uint32_t value = (uint32_t)smallest;
+  int32_t highest_bit = 0;
+  while (highest_bit < 31 && (value >> (highest_bit + 1)) != 0) {
+    highest_bit += 1;
   }
-  return (int)((((int32_t)uintValue1 < 1) - 1 & uintValue1) + 1);
-
+  return highest_bit + 1;
 }

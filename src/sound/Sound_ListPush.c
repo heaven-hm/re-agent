@@ -17,17 +17,16 @@
 
 void Sound_ListPush(SoundNode * soundNode, SoundNode ** soundNodePtr)
 {
-  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(soundNode));
-  int32_t * head = (int32_t *)igi_ptr((uintptr_t)(soundNodePtr));
-  int32_t intValue1;
-
-  intValue1 = *head;
-  node[1] = 0;
-  *node = intValue1;
-  if (*head != 0) {
-    *((int32_t **)igi_ptr((uintptr_t)((*head + 4)))) = node;
+  rt_native_method_enter(0x00495620u, "Sound_ListPush", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundNode)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundNodePtr)));
+  int32_t node_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundNode)))));
+  int32_t head_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundNodePtr)))));
+  uint32_t head = *((uint32_t *)igi_ptr((uintptr_t)(head_address)));
+  *((uint32_t *)igi_ptr((uintptr_t)((node_address + 4)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(node_address))) = head;
+  head = *((uint32_t *)igi_ptr((uintptr_t)(head_address)));
+  if (head != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)((head + 4)))) = (uint32_t)node_address;
   }
-  *head = (int32_t)node;
+  *((uint32_t *)igi_ptr((uintptr_t)(head_address))) = (uint32_t)node_address;
   return;
-
 }

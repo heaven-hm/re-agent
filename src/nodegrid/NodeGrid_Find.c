@@ -17,23 +17,19 @@
 
 NodeGrid * NodeGrid_Find(int intValue, int intValue2)
 {
-  int32_t graph = (int32_t)(intValue);
-  int32_t nodeId = (int32_t)(intValue2);
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
-
-  uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_0057d768));
-  uintPtr2 = globalData_0057d768;
-  while( true ) {
-    uintPtr1 = uintPtr3;
-    if (uintPtr1 == (uint32_t *)0x0) {
-      return (NodeGrid *)((uint32_t *)0x0);
+  rt_native_method_enter(0x00452BE0u, "NodeGrid_Find", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
+  int32_t head_slot_address = (int32_t)0x0057D768;
+  uint32_t graph = (uint32_t)intValue;
+  uint32_t node_id = (uint32_t)intValue2;
+  uint32_t node = *((uint32_t *)igi_ptr((uintptr_t)(head_slot_address)));
+  uint32_t next_node = *((uint32_t *)igi_ptr((uintptr_t)(node)));
+  while (next_node != 0) {
+    if (*((uint32_t *)igi_ptr((uintptr_t)((node + 8)))) == graph
+        && *((uint32_t *)igi_ptr((uintptr_t)((node + 0xc)))) == node_id) {
+      return (NodeGrid *)igi_ptr((uintptr_t)(igi_guest_ptr(node)));
     }
-    if ((uintPtr2[2] == graph) && (uintPtr2[3] == nodeId)) break;
-    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
-    uintPtr2 = uintPtr1;
+    node = next_node;
+    next_node = *((uint32_t *)igi_ptr((uintptr_t)(node)));
   }
-  return (NodeGrid *)(uintPtr2);
-
+  return (NodeGrid *)0;
 }

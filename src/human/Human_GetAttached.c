@@ -17,11 +17,10 @@
 
 uint32_t Human_GetAttached(int32_t human)
 {
-  uint32_t uintValue1;
-
-  uintValue1 = 0;
-  if (*(uint32_t **)(human + 0x7b0) != (uint32_t *)0x0) {
-    uintValue1 = **(uint32_t **)(human + 0x7b0);
+  rt_native_method_enter(0x00463740u, "Human_GetAttached", 1u, (uint64_t)(uint32_t)(human));
+  uint32_t attached = *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b0))));
+  if (attached == 0) {
+    return 0;
   }
-  return uintValue1;
+  return *((uint32_t *)igi_ptr((uintptr_t)(attached)));
 }
