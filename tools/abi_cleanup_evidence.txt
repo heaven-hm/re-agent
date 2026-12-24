@@ -547,3 +547,5 @@ SoldierRPG_UpdateInput	0x00456CF0	cdecl	c3 at 0x00456E32 -- `ret` with no immedi
 Viewport_GetRect	0x004E8200	cdecl	c3 at 0x004E8207 -- `ret` with no immediate, cdecl
 AIAction_MoveToEvent	0x0044D7D0	cdecl	c3 at 0x0044D85E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_MoveToEvent(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
 AIEvent_GetPos	0x0044D850	cdecl	c3 at 0x0044D86E -- bare `ret`, the one Vec3d* argument is popped by the caller (void AIEvent_GetPos(Vec3d * vec3D))
+AIAction_KickGrenade	0x0044D960	cdecl	c3 at 0x0044D9FD -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_KickGrenade(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_SetCombat	0x0044DAE0	cdecl	c3 at 0x0044DBB0 -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_SetCombat(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
