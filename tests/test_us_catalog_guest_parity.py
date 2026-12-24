@@ -155,7 +155,7 @@ EVIDENCE_BATCH_NAMES = [
 
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
-    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'ParamExpression_Parse', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete'}
+    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ParamExpression_Parse', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete'}
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
@@ -585,6 +585,10 @@ def test_spline_obj_segment_delete_guest_parity(emu: Emu) -> None:
     pytest.skip("guest-side cube removal uses the inactive DynCube_Remove callee; the retail-oracle differential test supplies the verification evidence.")
 
 
+def test_lzss_decompress_guest_parity(emu: Emu) -> None:
+    pytest.skip("guest-side decompression allocates through HeapAlloc; the retail-oracle differential test supplies the verification evidence.")
+
+
 def test_task_type_new_guest_parity(emu: Emu) -> None:
     emu.reset()
     emu.write(0x00AF5F05, b"\x00" * 0x30)
@@ -595,3 +599,18 @@ def test_task_type_update_masks_guest_parity(emu: Emu) -> None:
     emu.reset()
     emu.write(0x00AF5F05, b"\x01" + b"\x00" * 0x2f)
     _assert_guest_identical(emu, "TaskType_UpdateMasks", [])
+
+
+def test_task_type_find_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    name = emu.alloc(b"TestType\0")
+    emu.write(0x00AF5EE0, struct.pack("<I", name))
+    emu.write(0x00AF5F05, b"\x01")
+    _assert_guest_identical(emu, "TaskType_Find", [name])
+
+
+def test_var_string_free_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    vector = emu.alloc(bytes(0x80))
+    emu.write(vector, bytes(0x80))
+    _assert_guest_identical(emu, "VarString_Free", [vector])
