@@ -1,0 +1,173 @@
+{
+  "module": "tagitem",
+  "functions": {
+    "TagItem_AddReal32": {
+      "address": "004FE650",
+      "locals": [
+        {
+          "index": 0,
+          "original": "charValue1",
+          "type": "char",
+          "name": "name_char"
+        },
+        {
+          "index": 1,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "tag_task"
+        },
+        {
+          "index": 2,
+          "original": "uintValue3",
+          "type": "uint32_t",
+          "name": "name_length"
+        },
+        {
+          "index": 3,
+          "original": "uintValue4",
+          "type": "uint32_t",
+          "name": "dword_count"
+        },
+        {
+          "index": 4,
+          "original": "charPtr5",
+          "type": "char *",
+          "name": "name_source"
+        },
+        {
+          "index": 5,
+          "original": "charPtr6",
+          "type": "char *",
+          "name": "name_target"
+        }
+      ],
+      "body_digest": "3945a8e4cb5d83479139d1fe4f41f15b8634fea0a7c241fa9295878217636768"
+    },
+    "TagItem_AddString16": {
+      "address": "004FE6B0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "parent",
+          "type": "uint32_t",
+          "name": "parent_task"
+        },
+        {
+          "index": 3,
+          "original": "charValue1",
+          "type": "char",
+          "name": "string_char"
+        },
+        {
+          "index": 4,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "tag_task"
+        },
+        {
+          "index": 5,
+          "original": "uintValue3",
+          "type": "uint32_t",
+          "name": "string_length"
+        },
+        {
+          "index": 6,
+          "original": "uintValue4",
+          "type": "uint32_t",
+          "name": "dword_count"
+        },
+        {
+          "index": 7,
+          "original": "charPtr5",
+          "type": "char *",
+          "name": "string_source"
+        },
+        {
+          "index": 8,
+          "original": "charPtr6",
+          "type": "char *",
+          "name": "string_target"
+        }
+      ],
+      "body_digest": "4093548aad46587f04edc101d6fe83dc29edbcc7337927a46d2fbaa4a68334c5"
+    },
+    "TagItem_Find": {
+      "address": "004FE730",
+      "locals": [
+        {
+          "index": 0,
+          "original": "parent",
+          "type": "int32_t",
+          "name": "tag_object"
+        },
+        {
+          "index": 1,
+          "original": "name",
+          "type": "uint8_t *",
+          "name": "wanted_name"
+        },
+        {
+          "index": 2,
+          "original": "byteValue1",
+          "type": "uint8_t",
+          "name": "name_byte"
+        },
+        {
+          "index": 3,
+          "original": "ptrVal2",
+          "type": "int32_t *",
+          "name": "child"
+        },
+        {
+          "index": 4,
+          "original": "charValue3",
+          "type": "char",
+          "name": "is_tag_item"
+        },
+        {
+          "index": 5,
+          "original": "bytePtr4",
+          "type": "uint8_t *",
+          "name": "child_name"
+        },
+        {
+          "index": 6,
+          "original": "intValue5",
+          "type": "int32_t",
+          "name": "compare_result"
+        },
+        {
+          "index": 7,
+          "original": "bytePtr6",
+          "type": "uint8_t *",
+          "name": "name_cursor"
+        },
+        {
+          "index": 8,
+          "original": "byteValue7",
+          "type": "bool",
+          "name": "byte_less"
+        }
+      ],
+      "body_digest": "9fd4266415b09fa04005a3602abc85bc8eb6ef80d4e5cba97aeabf84039c5c0a"
+    },
+    "TagItem_OnChanged": {
+      "address": "004FEA60",
+      "locals": [
+        {
+          "index": 0,
+          "original": "task",
+          "type": "int32_t",
+          "name": "tag_object"
+        },
+        {
+          "index": 1,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "changed_object"
+        }
+      ],
+      "body_digest": "f97fe420214225b2d1a6e7dc50edb658df684b4d877829f9356168df48d39e52"
+    }
+  }
+}

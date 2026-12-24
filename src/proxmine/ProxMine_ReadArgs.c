@@ -18,22 +18,22 @@
 void ProxMine_ReadArgs(void * dataPtr, WeaponInitArgs * weaponInitArgs)
 {
   uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(weaponInitArgs));
-  int32_t intValue1;
-  float * floatPtr2;
+  uint32_t * init_args = (uint32_t *)igi_ptr((uintptr_t)(weaponInitArgs));
+  int32_t arg_index;
+  float * dest_floats;
   long double argReal;
 
-  intValue1 = valueA[2];
-  floatPtr2 = (float *)*valueA;
-  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1));
-  *floatPtr2 = (float)argReal;
-  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1 + 1));
-  floatPtr2[1] = (float)argReal;
-  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1 + 2));
-  floatPtr2[2] = (float)argReal;
-  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1 + 3));
-  floatPtr2[3] = (float)argReal;
-  valueA[2] = intValue1 + 4;
+  arg_index = init_args[2];
+  dest_floats = (float *)*init_args;
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(init_args[1]), (int)(arg_index));
+  *dest_floats = (float)argReal;
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(init_args[1]), (int)(arg_index + 1));
+  dest_floats[1] = (float)argReal;
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(init_args[1]), (int)(arg_index + 2));
+  dest_floats[2] = (float)argReal;
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(init_args[1]), (int)(arg_index + 3));
+  dest_floats[3] = (float)argReal;
+  init_args[2] = arg_index + 4;
   return;
 
 }

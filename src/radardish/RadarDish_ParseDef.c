@@ -19,17 +19,17 @@ void RadarDish_ParseDef(Task * task2, DefArg * defArg)
 {
   uint32_t task = (uint32_t)igi_guest_addr((const void *)(task2));
   int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(defArg));
-  int32_t intValue1;
-  int32_t intValue2;
+  int32_t arg_index;
+  int32_t dish_target;
   long double argReal;
 
-  intValue1 = arg[2];
-  intValue2 = *arg;
-  Script_GetArgString(arg[1],intValue1,intValue2,0x20);
-  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(arg[1]), (int)(intValue1 + 1));
-  *(float *)(intValue2 + 0x20) = (float)argReal;
-  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(arg[1]), (int)(intValue1 + 2));
-  *(float *)(intValue2 + 0x24) = (float)argReal;
+  arg_index = arg[2];
+  dish_target = *arg;
+  Script_GetArgString(arg[1],arg_index,dish_target,0x20);
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(arg[1]), (int)(arg_index + 1));
+  *(float *)(dish_target + 0x20) = (float)argReal;
+  argReal = (long double)Script_GetArgReal((ScriptArgs *)(uintptr_t)(arg[1]), (int)(arg_index + 2));
+  *(float *)(dish_target + 0x24) = (float)argReal;
   return;
 
 }

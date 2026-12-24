@@ -3,7 +3,7 @@
  *
  * Name      : Iff_FindNextForm
  * Module    : iff
- * Signature : IffNode * Iff_FindNextForm(IffNode * iffNode, int intValue)
+ * Signature : IffNode * Iff_FindNextForm(IffNode * iffNode, int wanted_type)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,33 +15,33 @@
  */
 #include "iff.h"
 
-IffNode * Iff_FindNextForm(IffNode * iffNode, int intValue)
+IffNode * Iff_FindNextForm(IffNode * iffNode, int wanted_type)
 {
-  rt_native_method_enter(0x005178E0u, "Iff_FindNextForm", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(iffNode)), (uint64_t)(uint32_t)(intValue));
-  uint32_t * num = (uint32_t *)igi_ptr((uintptr_t)(iffNode));
-  int32_t type = (int32_t)(intValue);
-  uint32_t * uintPtr1;
+  rt_native_method_enter(0x005178E0u, "Iff_FindNextForm", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(iffNode)), (uint64_t)(uint32_t)(wanted_type));
+  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(iffNode));
+  int32_t form_type = (int32_t)(wanted_type);
+  uint32_t * found_form;
 
-  if (num[5] == type) {
-    num = ((uint32_t *)igi_ptr((uintptr_t)(*num)));
+  if (node[5] == form_type) {
+    node = ((uint32_t *)igi_ptr((uintptr_t)(*node)));
   }
   do {
-    if (num == (uint32_t *)0x0) {
+    if (node == (uint32_t *)0x0) {
       return (IffNode *)((uint32_t *)0x0);
     }
-    if (num[4] == 0x464f524d) {
-      if (num[5] == type) {
-        return ((IffNode *)igi_ptr((uintptr_t)((num))));
+    if (node[4] == 0x464f524d) {
+      if (node[5] == form_type) {
+        return ((IffNode *)igi_ptr((uintptr_t)((node))));
       }
-      if ((num[2] != 0) &&
-         (uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(Iff_FindForm(((IffNode *)igi_ptr((uintptr_t)((num[2])))), (int)(type))))), uintPtr1 != (uint32_t *)0x0)) {
-        return ((IffNode *)igi_ptr((uintptr_t)((uintPtr1))));
+      if ((node[2] != 0) &&
+         (found_form = ((uint32_t *)igi_ptr((uintptr_t)(Iff_FindForm(((IffNode *)igi_ptr((uintptr_t)((node[2])))), (int)(form_type))))), found_form != (uint32_t *)0x0)) {
+        return ((IffNode *)igi_ptr((uintptr_t)((found_form))));
       }
     }
-    else if (num[5] == type) {
-      return ((IffNode *)igi_ptr((uintptr_t)((num))));
+    else if (node[5] == form_type) {
+      return ((IffNode *)igi_ptr((uintptr_t)((node))));
     }
-    num = ((uint32_t *)igi_ptr((uintptr_t)(*num)));
+    node = ((uint32_t *)igi_ptr((uintptr_t)(*node)));
   } while( true );
 
 }

@@ -3,7 +3,7 @@
  *
  * Name      : Device_SetName
  * Module    : device
- * Signature : void Device_SetName(int intValue, const char * text)
+ * Signature : void Device_SetName(int device_index, const char * text)
  * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,37 +15,37 @@
  */
 #include "device.h"
 
-void Device_SetName(int intValue, const char * text)
+void Device_SetName(int device_index, const char * text)
 {
-  int32_t device = (int32_t)(intValue);
-  char * name = (char *)igi_ptr((uintptr_t)(text));
-  char charValue1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-  char * charPtr4;
-  char * entryOffset;
+  int32_t device = (int32_t)(device_index);
+  char * name_source = (char *)igi_ptr((uintptr_t)(text));
+  char name_char;
+  uint32_t name_length;
+  uint32_t dword_count;
+  char * name_cursor;
+  char * entry_name;
 
-  uintValue2 = 0xffffffff;
+  name_length = 0xffffffff;
   do {
-    charPtr4 = name;
-    if (uintValue2 == 0) break;
-    uintValue2 = uintValue2 - 1;
-    charPtr4 = name + 1;
-    charValue1 = *name;
-    name = charPtr4;
-  } while (charValue1 != '\0');
-  uintValue2 = ~uintValue2;
-  charPtr4 = charPtr4 - uintValue2;
-  entryOffset = &globalData_0094372c + device * 0x8c;
-  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *(uint32_t *)entryOffset = *(uint32_t *)charPtr4;
-    charPtr4 = charPtr4 + 4;
-    entryOffset = entryOffset + 4;
+    name_cursor = name_source;
+    if (name_length == 0) break;
+    name_length = name_length - 1;
+    name_cursor = name_source + 1;
+    name_char = *name_source;
+    name_source = name_cursor;
+  } while (name_char != '\0');
+  name_length = ~name_length;
+  name_cursor = name_cursor - name_length;
+  entry_name = &globalData_0094372c + device * 0x8c;
+  for (dword_count = name_length >> 2; dword_count != 0; dword_count = dword_count - 1) {
+    *(uint32_t *)entry_name = *(uint32_t *)name_cursor;
+    name_cursor = name_cursor + 4;
+    entry_name = entry_name + 4;
   }
-  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
-    *entryOffset = *charPtr4;
-    charPtr4 = charPtr4 + 1;
-    entryOffset = entryOffset + 1;
+  for (name_length = name_length & 3; name_length != 0; name_length = name_length - 1) {
+    *entry_name = *name_cursor;
+    name_cursor = name_cursor + 1;
+    entry_name = entry_name + 1;
   }
   return;
 

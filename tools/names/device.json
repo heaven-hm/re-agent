@@ -1,0 +1,339 @@
+{
+  "module": "device",
+  "functions": {
+    "Device_Find": {
+      "address": "004B11A0",
+      "locals": [
+        {
+          "index": 0,
+          "original": "charValue1",
+          "type": "char",
+          "name": "name_char"
+        },
+        {
+          "index": 1,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "compare_result"
+        },
+        {
+          "index": 2,
+          "original": "uintValue3",
+          "type": "uint32_t",
+          "name": "name_length"
+        },
+        {
+          "index": 3,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "device_index"
+        },
+        {
+          "index": 4,
+          "original": "_Str1",
+          "type": "char *",
+          "name": "device_name"
+        },
+        {
+          "index": 5,
+          "original": "charPtr5",
+          "type": "char *",
+          "name": "name_cursor"
+        }
+      ],
+      "body_digest": "c6fea3c67226b4787d71bd784bc1b3740bf7883378188620ae57ce13c6f8a44c"
+    },
+    "Device_GetName": {
+      "address": "004B1DE0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "b95e661d6259b89a10635d0926eee068314c26730fa8dac22272962c270225e6"
+    },
+    "Device_Register": {
+      "address": "004B1B90",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "param1",
+          "type": "uint32_t",
+          "name": "device_type"
+        },
+        {
+          "index": 1,
+          "original": "param2",
+          "type": "CodePointer *",
+          "name": "register_callback"
+        }
+      ],
+      "locals": [
+        {
+          "index": 0,
+          "original": "intValue1",
+          "type": "int32_t",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "773ab13134f64c24006632f4a600d112cea3f48ef1b0987db775c0fd21019165"
+    },
+    "Device_SetClose": {
+      "address": "004B1C40",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "f63a92787dab7229635add3b5ad322d6d4c01555e4ba812da3ccc4b5bf97bc04"
+    },
+    "Device_SetControl": {
+      "address": "004B1D60",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "db7277458e2725da70f04f5414a2b6ef22fe6090533b595149136daa7fe0f9cb"
+    },
+    "Device_SetDelete": {
+      "address": "004B1D80",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "1343a838435c5e9860339a95da707d23485a016ff3a04d2132ae5f332f7744fa"
+    },
+    "Device_SetEnumDir": {
+      "address": "004B1DA0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "edf7aa9fd8b2df2e8cf97bc2b4ad4cda70c33ef7235a0051a9e6539e74fd237f"
+    },
+    "Device_SetEof": {
+      "address": "004B1D40",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "41c756ef2bba0ea3c14e38f7a1118915d7549f4b2fdd0722489064d9329c9209"
+    },
+    "Device_SetError": {
+      "address": "004B1D00",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "e8c8b667149f87997d23da9c4e17365dcc4322912a505dca6c4d3a30ee765e79"
+    },
+    "Device_SetGetTime": {
+      "address": "004B1DC0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "1d3ff337be4e064ce0de52895a70861e19f0287abb89e09f45dca1a9d339d5ed"
+    },
+    "Device_SetInit": {
+      "address": "004B1BE0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "ad1fcec6912ddabbc840537e1f58be9befe9537611c1761f4f64abd8fe44b904"
+    },
+    "Device_SetName": {
+      "address": "004B1290",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "locals": [
+        {
+          "index": 1,
+          "original": "name",
+          "type": "char *",
+          "name": "name_source"
+        },
+        {
+          "index": 2,
+          "original": "charValue1",
+          "type": "char",
+          "name": "name_char"
+        },
+        {
+          "index": 3,
+          "original": "uintValue2",
+          "type": "uint32_t",
+          "name": "name_length"
+        },
+        {
+          "index": 4,
+          "original": "uintValue3",
+          "type": "uint32_t",
+          "name": "dword_count"
+        },
+        {
+          "index": 5,
+          "original": "charPtr4",
+          "type": "char *",
+          "name": "name_cursor"
+        },
+        {
+          "index": 6,
+          "original": "entryOffset",
+          "type": "char *",
+          "name": "entry_name"
+        }
+      ],
+      "body_digest": "5837dad4d2ad90e2eed4afcb40e6967fbabedea5b4fb26eee8c6ae4463fe9a96"
+    },
+    "Device_SetOpen": {
+      "address": "004B1C20",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "2de4693b7167b329ee94c4186b2b4033e8f5e5401b9d2011d2bbbb24903410d2"
+    },
+    "Device_SetRead": {
+      "address": "004B1C60",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "e734cf6a2aade8448e41c45bd75e9369601435834e82b79bc7ec84d69d255f5c"
+    },
+    "Device_SetSeek": {
+      "address": "004B1CA0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "0056b78765d5b4daf3adc964cb9e332540008c35ae369078c777df1873fb69ce"
+    },
+    "Device_SetShutdown": {
+      "address": "004B1C00",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "c9d6baff6206e01b290886695d3ae7f99751c82f71e6e11baf642be10615ce6d"
+    },
+    "Device_SetSize": {
+      "address": "004B1CE0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "58ee2114924b54cc59f6aa670213cda8349d59a07604c14e2e78e2a7b18c91ce"
+    },
+    "Device_SetTell": {
+      "address": "004B1CC0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "b46c6fe0a0a122de2520d20e8aaf7da4fe96a41b9420e861d371b6eb91ca9866"
+    },
+    "Device_SetUnused": {
+      "address": "004B1D20",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "8598c9b566dd006a6f9081d7fa285884756d128d9bd5737913da22381add3853"
+    },
+    "Device_SetWrite": {
+      "address": "004B1C80",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "a6daa78164cb81e9bc78d3ad8506abfde8eef33a16efd530646e803faff05da2"
+    },
+    "Device_Shutdown": {
+      "address": "004B1BC0",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "intValue",
+          "type": "int",
+          "name": "device_index"
+        }
+      ],
+      "body_digest": "b2408344b5fdb4ca33fae5a4fdbb16802884adcc2ac7a54619e2561a20524fa8"
+    }
+  }
+}

@@ -17,64 +17,64 @@
 
 void DeathZone_Create(DeathZone * deathZone, DeathZoneArg * deathZoneArg)
 {
-  int32_t coordZ = (int32_t)igi_guest_addr((const void *)(deathZone));
-  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(deathZoneArg));
-  float floatValue1;
-  int32_t find;
-  int32_t intValue3;
-  uint32_t * uintPtr4;
-  uint32_t * uintPtr5;
-  long double radius;
+  int32_t zone_object = (int32_t)igi_guest_addr((const void *)(deathZone));
+  uint32_t * create_arg = (uint32_t *)igi_ptr((uintptr_t)(deathZoneArg));
+  float max_extent;
+  int32_t model_handle;
+  int32_t word_count;
+  uint32_t * source_word;
+  uint32_t * target_word;
+  long double model_radius;
 
-  find = VirModel_Find((const char *)(uintptr_t)(*valueA));
-  if (find == 0) {
-    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *valueA);
+  model_handle = VirModel_Find((const char *)(uintptr_t)(*create_arg));
+  if (model_handle == 0) {
+    Error_Show((const char *)(uintptr_t)(string_VirModel_s_not_available_0053badc), *create_arg);
     do {
                     // WARNING: Do nothing block with infinite loop
     } while( true );
   }
-  uintPtr4 = valueA + 8;
-  uintPtr5 = (uint32_t *)(coordZ + 0xf0);
-  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *uintPtr5 = *uintPtr4;
-    uintPtr4 = uintPtr4 + 1;
-    uintPtr5 = uintPtr5 + 1;
+  source_word = create_arg + 8;
+  target_word = (uint32_t *)(zone_object + 0xf0);
+  for (word_count = 6; word_count != 0; word_count = word_count + -1) {
+    *target_word = *source_word;
+    source_word = source_word + 1;
+    target_word = target_word + 1;
   }
-  uintPtr4 = valueA + 0x18;
-  uintPtr5 = (uint32_t *)(coordZ + 0x108);
-  for (intValue3 = 10; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *uintPtr5 = *uintPtr4;
-    uintPtr4 = uintPtr4 + 1;
-    uintPtr5 = uintPtr5 + 1;
+  source_word = create_arg + 0x18;
+  target_word = (uint32_t *)(zone_object + 0x108);
+  for (word_count = 10; word_count != 0; word_count = word_count + -1) {
+    *target_word = *source_word;
+    source_word = source_word + 1;
+    target_word = target_word + 1;
   }
-  RigidDynCubeObj_Init(valueA[1],coordZ,find);
-  if (*(float *)(coordZ + 0x9c) <= *(float *)(coordZ + 0xa0)) {
-    floatValue1 = *(float *)(coordZ + 0xa0);
+  RigidDynCubeObj_Init(create_arg[1],zone_object,model_handle);
+  if (*(float *)(zone_object + 0x9c) <= *(float *)(zone_object + 0xa0)) {
+    max_extent = *(float *)(zone_object + 0xa0);
   }
   else {
-    floatValue1 = *(float *)(coordZ + 0x9c);
+    max_extent = *(float *)(zone_object + 0x9c);
   }
-  if (*(float *)(coordZ + 0x98) <= floatValue1) {
-    if (*(float *)(coordZ + 0x9c) <= *(float *)(coordZ + 0xa0)) {
-      floatValue1 = *(float *)(coordZ + 0xa0);
+  if (*(float *)(zone_object + 0x98) <= max_extent) {
+    if (*(float *)(zone_object + 0x9c) <= *(float *)(zone_object + 0xa0)) {
+      max_extent = *(float *)(zone_object + 0xa0);
     }
     else {
-      floatValue1 = *(float *)(coordZ + 0x9c);
+      max_extent = *(float *)(zone_object + 0x9c);
     }
   }
   else {
-    floatValue1 = *(float *)(coordZ + 0x98);
+    max_extent = *(float *)(zone_object + 0x98);
   }
-  radius = (long double)VirModel_GetRadius(*(uint32_t *)(coordZ + 0x6c),2);
-  DynCube_Add(valueA[1],coordZ,valueA + 2,(float)(radius * (long double)floatValue1));
-  uintPtr4 = valueA + 0xe;
-  uintPtr5 = (uint32_t *)(coordZ + 0x70);
-  for (find = 10; find != 0; find = find + -1) {
-    *uintPtr5 = *uintPtr4;
-    uintPtr4 = uintPtr4 + 1;
-    uintPtr5 = uintPtr5 + 1;
+  model_radius = (long double)VirModel_GetRadius(*(uint32_t *)(zone_object + 0x6c),2);
+  DynCube_Add(create_arg[1],zone_object,create_arg + 2,(float)(model_radius * (long double)max_extent));
+  source_word = create_arg + 0xe;
+  target_word = (uint32_t *)(zone_object + 0x70);
+  for (model_handle = 10; model_handle != 0; model_handle = model_handle + -1) {
+    *target_word = *source_word;
+    source_word = source_word + 1;
+    target_word = target_word + 1;
   }
-  *(uint32_t *)(coordZ + 0x130) = valueA[0x22];
+  *(uint32_t *)(zone_object + 0x130) = create_arg[0x22];
   return;
 
 }

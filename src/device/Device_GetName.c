@@ -3,7 +3,7 @@
  *
  * Name      : Device_GetName
  * Module    : device
- * Signature : const char * Device_GetName(int intValue)
+ * Signature : const char * Device_GetName(int device_index)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -20,9 +20,9 @@
 
 #include "device.h"
 
-const char * Device_GetName(int intValue)
+const char * Device_GetName(int device_index)
 {
-  rt_native_method_enter(0x004B1DE0u, "Device_GetName", 1u, (uint64_t)(uint32_t)(intValue));
-  uint32_t dev = (uint32_t)intValue;
+  rt_native_method_enter(0x004B1DE0u, "Device_GetName", 1u, (uint64_t)(uint32_t)(device_index));
+  uint32_t dev = (uint32_t)device_index;
   return (const char *)igi_ptr(US_DEVICE_TABLE_BASE + dev * US_DEVICE_SIZE);
 }
