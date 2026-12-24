@@ -1,265 +1,265 @@
 {
+  "module": "discardterrain",
   "functions": {
     "DiscardTerrain_Changed": {
       "address": "0052C290",
-      "body_digest": "164c678e8ab0b093f8e9a5a3b4a899bce1b93fb3f6c3c43ae19cbda983e49ecf",
       "locals": [
         {
           "index": 0,
-          "name": "terrain_object",
           "original": "deltaTime",
-          "type": "int32_t"
+          "type": "int32_t",
+          "name": "terrain_object"
         },
         {
           "index": 1,
-          "name": "field_name",
           "original": "arg",
-          "type": "char *"
+          "type": "char *",
+          "name": "field_name"
         },
         {
           "index": 2,
-          "name": "position",
           "original": "doublePtr1",
-          "type": "double *"
+          "type": "double *",
+          "name": "position"
         },
         {
           "index": 3,
-          "name": "position_x",
           "original": "doubleValue2",
-          "type": "double"
+          "type": "double",
+          "name": "position_x"
         },
         {
           "index": 4,
-          "name": "cube_object",
           "original": "intValue3",
-          "type": "int32_t"
+          "type": "int32_t",
+          "name": "cube_object"
         },
         {
           "index": 5,
-          "name": "child_task",
           "original": "ptrVal4",
-          "type": "int32_t *"
+          "type": "int32_t *",
+          "name": "child_task"
         },
         {
           "index": 6,
-          "name": "cell_size",
           "original": "doubleValue5",
-          "type": "double"
+          "type": "double",
+          "name": "cell_size"
         },
         {
           "index": 7,
-          "name": "position_z",
           "original": "doubleValue6",
-          "type": "double"
+          "type": "double",
+          "name": "position_z"
         },
         {
           "index": 8,
-          "name": "position_y",
           "original": "doubleValue7",
-          "type": "double"
+          "type": "double",
+          "name": "position_y"
         },
         {
           "index": 9,
-          "name": "lod_scale",
           "original": "floatValue8",
-          "type": "float"
+          "type": "float",
+          "name": "lod_scale"
         },
         {
           "index": 10,
-          "name": "word_count",
           "original": "intValue9",
-          "type": "int32_t"
+          "type": "int32_t",
+          "name": "word_count"
         },
         {
           "index": 11,
-          "name": "scratch_value",
           "original": "changedEvent",
-          "type": "uint32_t"
+          "type": "uint32_t",
+          "name": "scratch_value"
         },
         {
           "index": 12,
-          "name": "cells_per_axis",
           "original": "intValue11",
-          "type": "int32_t"
+          "type": "int32_t",
+          "name": "cells_per_axis"
         },
         {
           "index": 13,
-          "name": "cell_span",
           "original": "intValue12",
-          "type": "int32_t"
+          "type": "int32_t",
+          "name": "cell_span"
         },
         {
           "index": 14,
-          "name": "source_word",
           "original": "uintPtr13",
-          "type": "uint32_t *"
+          "type": "uint32_t *",
+          "name": "source_word"
         },
         {
           "index": 15,
-          "name": "min_corner_x",
           "original": "uintValue14",
-          "type": "uint32_t"
+          "type": "uint32_t",
+          "name": "min_corner_x"
         },
         {
           "index": 16,
-          "name": "min_corner_y",
           "original": "uintValue15",
-          "type": "uint32_t"
+          "type": "uint32_t",
+          "name": "min_corner_y"
         },
         {
           "index": 17,
-          "name": "max_corner",
           "original": "doublePtr16",
-          "type": "double *"
+          "type": "double *",
+          "name": "max_corner"
         },
         {
           "index": 18,
-          "name": "next_task",
           "original": "uintPtr17",
-          "type": "uint32_t *"
+          "type": "uint32_t *",
+          "name": "next_task"
         },
         {
           "index": 19,
-          "name": "min_corner",
           "original": "doublePtr18",
-          "type": "double *"
+          "type": "double *",
+          "name": "min_corner"
         },
         {
           "index": 20,
-          "name": "position_target",
           "original": "doublePtr19",
-          "type": "double *"
+          "type": "double *",
+          "name": "position_target"
         },
         {
           "index": 21,
-          "name": "rounded_coord",
           "original": "stackUint_10",
-          "type": "uint32_t"
+          "type": "uint32_t",
+          "name": "rounded_coord"
         }
-      ]
+      ],
+      "body_digest": "164c678e8ab0b093f8e9a5a3b4a899bce1b93fb3f6c3c43ae19cbda983e49ecf"
     },
     "DiscardTerrain_CollQuery": {
       "address": "0052BF00",
-      "body_digest": "6971a52887be4c9901c8f5c5331320a2e34b7f1442693f15a124d95b0db146be",
       "locals": [
         {
           "index": 0,
-          "name": "terrain_object",
           "original": "deltaTime",
-          "type": "int32_t"
+          "type": "int32_t",
+          "name": "terrain_object"
         },
         {
           "index": 1,
-          "name": "coll_query",
           "original": "quat",
-          "type": "int32_t *"
+          "type": "int32_t *",
+          "name": "coll_query"
         },
         {
           "index": 2,
-          "name": "query_point",
           "original": "doublePtr1",
-          "type": "double *"
+          "type": "double *",
+          "name": "query_point"
         },
         {
           "index": 3,
-          "name": "point_offset",
           "original": "intValue2",
-          "type": "int32_t"
+          "type": "int32_t",
+          "name": "point_offset"
         },
         {
           "index": 4,
-          "name": "point_index",
           "original": "intValue3",
-          "type": "int32_t"
+          "type": "int32_t",
+          "name": "point_index"
         }
-      ]
+      ],
+      "body_digest": "6971a52887be4c9901c8f5c5331320a2e34b7f1442693f15a124d95b0db146be"
     },
     "DiscardTerrain_GetInfo": {
       "address": "0052C510",
-      "body_digest": "1ed8a9156881e01c9cd412e7c56b79be2ed5c66db8f9103a8b294ce5c6d40242",
       "locals": [
         {
           "index": 0,
-          "name": "terrain_object",
           "original": "deltaTime",
-          "type": "int32_t"
+          "type": "uint32_t *",
+          "name": "terrain"
         },
         {
           "index": 1,
-          "name": "obj_info",
           "original": "info",
-          "type": "uint32_t *"
+          "type": "uint32_t *",
+          "name": "info"
         },
         {
           "index": 2,
-          "name": "lod_index",
           "original": "uintValue1",
-          "type": "uint32_t"
+          "type": "uint32_t",
+          "name": "lod_index"
         },
         {
           "index": 3,
-          "name": "word_count",
           "original": "intValue2",
-          "type": "int32_t"
+          "type": "uint32_t",
+          "name": "slot"
         }
-      ]
+      ],
+      "body_digest": "6046d1b47223a5be75431ab13b47bf61ee690703518ae088c0907426f6679074"
     },
     "DiscardTerrain_Init": {
       "address": "0052C0C0",
-      "body_digest": "836adfbb5b7dc5aeace18394ac1a1fee1df847b1101f7a1621f52f06d8577152",
       "locals": [
         {
           "index": 13,
-          "name": "param_name_buffer",
           "original": "localVar_158",
-          "type": "uint8_t"
+          "type": "uint8_t",
+          "name": "param_name_buffer"
         },
         {
           "index": 14,
-          "name": "default_object_pos",
           "original": "localVar_68",
-          "type": "uint8_t"
+          "type": "uint8_t",
+          "name": "default_object_pos"
         },
         {
           "index": 15,
-          "name": "default_lod_shift",
           "original": "localVar_8",
-          "type": "uint8_t"
+          "type": "uint8_t",
+          "name": "default_lod_shift"
         }
-      ]
+      ],
+      "body_digest": "836adfbb5b7dc5aeace18394ac1a1fee1df847b1101f7a1621f52f06d8577152"
     },
     "DiscardTerrain_New": {
       "address": "0052C610",
-      "body_digest": "f1703174aa1d3de6d2aade45e7376d5b4d782c98ae2c634347ede2f85f12bfde",
-      "locals": [
-        {
-          "index": 5,
-          "name": "terrain_task",
-          "original": "intValue2",
-          "type": "int32_t"
-        },
-        {
-          "index": 7,
-          "name": "word_count",
-          "original": "intValue4",
-          "type": "int32_t"
-        },
-        {
-          "index": 9,
-          "name": "target_word",
-          "original": "uintPtr5",
-          "type": "uint32_t *"
-        }
-      ],
       "parameters": [
         {
           "index": 2,
-          "name": "lod_shift",
           "original": "intValue",
-          "type": "int"
+          "type": "int",
+          "name": "lod_shift"
         }
-      ]
+      ],
+      "locals": [
+        {
+          "index": 5,
+          "original": "intValue2",
+          "type": "int32_t",
+          "name": "terrain_task"
+        },
+        {
+          "index": 7,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "word_count"
+        },
+        {
+          "index": 9,
+          "original": "uintPtr5",
+          "type": "uint32_t *",
+          "name": "target_word"
+        }
+      ],
+      "body_digest": "f1703174aa1d3de6d2aade45e7376d5b4d782c98ae2c634347ede2f85f12bfde"
     }
-  },
-  "module": "discardterrain"
+  }
 }
