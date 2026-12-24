@@ -17,6 +17,7 @@
 
 void TransContext_Queue(const TransContext * ctx)
 {
+  rt_native_method_enter(0x00497EE0u, "TransContext_Queue", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ctx)));
   uint32_t * context = (uint32_t *)igi_ptr((uintptr_t)(ctx));
   int32_t alloc;
   int32_t intValue2;

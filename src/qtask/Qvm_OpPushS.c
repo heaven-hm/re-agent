@@ -17,6 +17,7 @@
 
 void Qvm_OpPushS(Qvm * qvm)
 {
+  rt_native_method_enter(0x004BE9D0u, "Qvm_OpPushS", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(qvm)));
   int32_t * virtualMachine = (int32_t *)igi_ptr((uintptr_t)(qvm));
   char charValue1;
   uint32_t uintValue2;

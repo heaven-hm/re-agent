@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 571 |
-| - oracle bucket | 571 |
+| VERIFIED (total) | 587 |
+| - oracle bucket | 587 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 571 |
+| VERIFIED | 587 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -6640,6 +6640,198 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Car_InitWheels` @ `0x0042F7C0`
+
+- Source: `src/vehicle/Car_InitWheels.c`
+- Test: `tests/native/test_Car_InitWheels.py::test_Car_InitWheels_initialises_wheel_flags_from_the_model`
+- Oracle provenance: 0042f7c0 push ebp; 0042f7c1 mov ebp, dword ptr [esp + 8]; 0042f7c5 xor edx, edx; 0042f7c7 push edi; 0042f7c8 mov eax, dword ptr [ebp + 0x1b4]; 0042f7ce mov eax, dword ptr [eax + 0x2d4]; 0042f7d4 mov dword ptr [ebp + 0x758], edx; 0042f7da mov dword ptr [ebp + 0x754], edx; 0042f7e0 cmp byte ptr [eax + 0x260], dl; 0042f7e6 jne 0x42f7f4; 0042f7e8 mov ecx, dword ptr [eax + 0x118]; 0042f7ee mov dword ptr [ebp + 0x750], ecx; 0042f7f4 mov ecx, dword ptr [eax + 0x118]; 0042f7fa xor edi, edi; 0042f7fc cmp ecx, edx; 0042f7fe jle 0x42f841; 0042f800 push ebx; 0042f801 push esi; 0042f802 lea ecx, [ebp + 0x75c]; 0042f808 lea esi, [eax + 0x11c]; 0042f80e cmp byte ptr [esi + 1], dl; 0042f811 je 0x42f819; 0042f813 inc dword ptr [ebp + 0x758]; 0042f819 cmp byte ptr [esi], dl; 0042f81b je 0x42f823; 0042f81d inc dword ptr [ebp + 0x754]; 0042f823 cmp byte ptr [eax + 0x260], dl; 0042f829 sete bl; 0042f82c mov byte ptr [ecx], bl; 0042f82e mov ebx, dword ptr [eax + 0x118]; 0042f834 inc edi; 0042f835 add esi, 0x14; 0042f838 add ecx, 0x1c; 0042f83b cmp edi, ebx; 0042f83d jl 0x42f80e; 0042f83f pop esi; 0042f840 pop ebx; 0042f841 pop edi; 0042f842 pop ebp; 0042f843 ret
+- Fixture provenance: Seeds a car linked to a model and model data with a two-entry wheel table (distinct front/rear flags); the loop counts both flags and writes the per-wheel fixed bit.
+- Observables compared: the two wheel counters at car+0x754 and car+0x758, the wheel fixed-bit array at car+0x75c, watched car and model-data regions versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the two-wheel path is swept; the zero-wheel path is not exercised.
+- Notes: 
+
+### `Direct3DRender_UnloadModel` @ `0x0049FE60`
+
+- Source: `src/d3d/Direct3DRender_UnloadModel.c`
+- Test: `tests/native/test_Direct3DRender_UnloadModel.py::test_Direct3DRender_UnloadModel_clears_the_model_buffer_for_format_zero`
+- Oracle provenance: 0049fe60 mov eax, dword ptr [esp + 4]; 0049fe64 push edi; 0049fe65 mov edx, dword ptr [eax]; 0049fe67 mov eax, dword ptr [edx + 0x20]; 0049fe6a sub eax, 0; 0049fe6d je 0x49fe97; 0049fe6f dec eax; 0049fe70 je 0x49fea6; 0049fe72 sub eax, 2; 0049fe75 je 0x49fe86; 0049fe77 push 0x543ce8; 0049fe7c call 0x4af7b0; 0049fe81 add esp, 4; 0049fe84 jmp 0x49fe84; 0049fe86 mov edi, dword ptr [edx + 0x24]; 0049fe89 xor eax, eax; 0049fe8b mov ecx, 6; 0049fe90 add edi, 0x20; 0049fe93 rep stosd dword ptr es:[edi], eax; 0049fe95 pop edi; 0049fe96 ret
+- Fixture provenance: Seeds a mesh-load record pointing at a mesh whose format field is 0 and whose buffer pointer at +0x24 names a watched scratch region; the body clears six dwords at buffer+0x18.
+- Observables compared: the six cleared dwords at DATA+0x18, the watched mesh and argument records versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the format-0 branch is exercised; format 1 leaves the buffer alone and format 3 is the alternate clear path.
+- Notes: 
+
+### `Grid_LoadCharMap` @ `0x004B75C0`
+
+- Source: `src/render/Grid_LoadCharMap.c`
+- Test: `tests/native/test_Grid_LoadCharMap.py::test_Grid_LoadCharMap_loads_a_four_byte_char_map_into_a_new_grid`
+- Oracle provenance: 004b75c0 push ebp; 004b75c1 push esi; 004b75c2 push edi; 004b75c3 mov edi, dword ptr [esp + 0x14]; 004b75c7 push 1; 004b75c9 push edi; 004b75ca call 0x4b6d60; 004b75cf mov esi, dword ptr [esp + 0x18]; 004b75d3 push edi; 004b75d4 mov eax, dword ptr [esi + 0x14]; 004b75d7 mov ecx, dword ptr [esi + 0x10]; 004b75da push eax; 004b75db push ecx; 004b75dc call 0x4b7630; 004b75e1 mov edx, dword ptr [esi + 0x14]; 004b75e4 mov ebp, eax; 004b75e6 add esp, 0x14; 004b75e9 xor eax, eax; 004b75eb xor ecx, ecx; 004b75ed test edx, edx; 004b75ef jle 0x4b7625; 004b75f1 push ebx; 004b75f2 mov edx, dword ptr [esi + 0x10]; 004b75f5 xor edi, edi; 004b75f7 test edx, edx; 004b75f9 jle 0x4b7616; 004b75fb mov edx, ecx; 004b75fd shl edx, 4; 004b7600 lea edx, [edx + esi + 0x24]; 004b7604 mov bl, byte ptr [edx]; 004b7606 add edx, 0x10; 004b7609 mov byte ptr [ecx + ebp + 0x10], bl; 004b760d mov ebx, dword ptr [esi + 0x10]; 004b7610 inc ecx; 004b7611 inc edi; 004b7612 cmp edi, ebx; 004b7614 jl 0x4b7604; 004b7616 mov edx, dword ptr [esi + 0x14]; 004b7619 inc eax; 004b761a cmp eax, edx; 004b761c jl 0x4b75f2; 004b761e pop ebx; 004b761f pop edi; 004b7620 mov eax, ebp; 004b7622 pop esi; 004b7623 pop ebp; 004b7624 ret
+- Fixture provenance: Builds the real font sprite through the project fixture, seeds a 4x1 char-map record at cols/rows 4/1, and fakes the non-active Grid_New to return a fixed watched grid block so the driver exercises the copy loop and Sprite_SetFixed.
+- Observables compared: the returned grid pointer, the destination grid bytes written by the copy loop, the watched sprite and grid memory versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: Grid_New is faked to a fixed block because its allocator path is not the body under test.
+- Notes: 
+
+### `Human_ResetDamage` @ `0x00489E30`
+
+- Source: `src/human/Human_ResetDamage.c`
+- Test: `tests/native/test_Human_ResetDamage.py::test_Human_ResetDamage_resets_the_seventeen_damage_zones`
+- Oracle provenance: 00489e30 mov eax, dword ptr [esp + 4]; 00489e34 push ebx; 00489e35 push esi; 00489e36 push edi; 00489e37 lea ebx, [eax + 0x254]; 00489e3d xor esi, esi; 00489e3f mov dword ptr [ebx], 0; 00489e45 lea edi, [ebx + 0xc]; 00489e48 push esi; 00489e49 push ebx; 00489e4a call 0x489e10; 00489e4f mov dword ptr [edi], 0; 00489e55 mov ecx, dword ptr [eax]; 00489e57 add esp, 8; 00489e5a mov dword ptr [edi + 4], ecx; 00489e5d inc esi; 00489e5e add edi, 8; 00489e61 cmp esi, 0x11; 00489e64 jl 0x489e48; 00489e66 pop edi; 00489e67 pop esi; 00489e68 pop ebx; 00489e69 ret
+- Fixture provenance: Seeds a human object whose damage-zone table pointer at +0x25c points at 17 zone records with distinct zone values, so HumanDamage_GetZone returns a non-zero per-zone address and the reset loop copies each record.
+- Observables compared: the zone-count field at +0x254, the copied zone values at +0x260 through +0x288, the watched human and zone-table regions versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the 17-zone reset loop is exercised; no damaged state is kept afterwards.
+- Notes: 
+
+### `Level_Clear` @ `0x004F0E90`
+
+- Source: `src/core/Level_Clear.c`
+- Test: `tests/native/test_Level_Clear.py::test_Level_Clear_clears_every_level_task_slot`
+- Oracle provenance: 004f0e90 mov eax, dword ptr [0xa758a4]; 004f0e95 test eax, eax; 004f0e97 je 0x4f0ea2; 004f0e99 push eax; 004f0e9a call 0x401780; 004f0e9f add esp, 4; 004f0ea2 push esi; 004f0ea3 mov esi, 0xa71890; 004f0ea8 mov eax, dword ptr [esi]; 004f0eaa test eax, eax; 004f0eac je 0x4f0ebd; 004f0eae push eax; 004f0eaf call 0x401b20; 004f0eb4 add esp, 4; 004f0eb7 mov dword ptr [esi], 0; 004f0ebd add esi, 4; 004f0ec0 cmp esi, 0xa75890; 004f0ec6 jl 0x4f0ea8; 004f0ec8 pop esi; 004f0ec9 ret
+- Fixture provenance: Seeds the level root pointer to zero and watches the complete 0x4000-byte level task-id table, so the loop scans every slot and leaves the table clear.
+- Observables compared: the level root pointer 0x00A758A4, the whole level task-id table 0x00A71890..0x00A75890 versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: All task slots are empty in this seed, so the Task_DeleteChildren and TaskRef_Remove branches are not exercised.
+- Notes: 
+
+### `Level_ClearTaskId` @ `0x004F10E0`
+
+- Source: `src/core/Level_ClearTaskId.c`
+- Test: `tests/native/test_Level_ClearTaskId.py::test_Level_ClearTaskId_clears_a_live_slot_and_releases_its_reference`
+- Oracle provenance: 004f10e0 push esi; 004f10e1 mov esi, dword ptr [esp + 8]; 004f10e5 mov eax, dword ptr [esi*4 + 0xa71890]; 004f10ec push eax; 004f10ed call 0x401b20; 004f10f2 add esp, 4; 004f10f5 mov dword ptr [esi*4 + 0xa71890], 0; 004f1100 pop esi; 004f1101 ret
+- Fixture provenance: Seeds the task-reference registry with one live entry whose data slot is the level table's index-3 cell, and seeds the task refcount at +0x18; TaskRef_Remove decrements the count and the body zeroes the cell.
+- Observables compared: the cleared level task slot, the task reference count at TASK+0x18, the registry count versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: The map has one entry, so the swap-with-last branch of TaskRef_Remove is not exercised.
+- Notes: 
+
+### `Level_SetTaskId` @ `0x004F1090`
+
+- Source: `src/core/Level_SetTaskId.c`
+- Test: `tests/native/test_Level_SetTaskId.py::test_Level_SetTaskId_allocates_and_stores_a_task_reference`
+- Oracle provenance: 004f1090 push esi; 004f1091 mov esi, dword ptr [esp + 8]; 004f1095 mov eax, dword ptr [esi*4 + 0xa71890]; 004f109c test eax, eax; 004f109e je 0x4f10be; 004f10a0 cmp dword ptr [eax], 0; 004f10a3 je 0x4f10b5; 004f10a5 push esi; 004f10a6 push 0x54e0a0; 004f10ab call 0x4af7b0; 004f10b0 add esp, 8; 004f10b3 jmp 0x4f10b3; 004f10b5 push eax; 004f10b6 call 0x401b20; 004f10bb add esp, 4; 004f10be mov eax, dword ptr [esp + 0xc]; 004f10c2 push eax; 004f10c3 call 0x401ae0; 004f10c8 add esp, 4; 004f10cb mov dword ptr [esi*4 + 0xa71890], eax; 004f10d2 pop esi; 004f10d3 ret
+- Fixture provenance: Seeds an empty task-reference registry and a null level table cell at index 3; the body adds the task, stores the new reference in the table, and increments the task refcount.
+- Observables compared: the level task slot after the add, the task reference count, the registry data, map and task bytes versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: The registry is empty, so only the unsorted append branch of TaskRef_Add is exercised.
+- Notes: 
+
+### `Lightmaps_Free` @ `0x005237E0`
+
+- Source: `src/fx/Lightmaps_Free.c`
+- Test: `tests/native/test_Lightmaps_Free.py::test_Lightmaps_Free_frees_an_empty_lightmaps_object`
+- Oracle provenance: 005237e0 push ebx; 005237e1 push ebp; 005237e2 push esi; 005237e3 push edi; 005237e4 mov edi, dword ptr [esp + 0x14]; 005237e8 xor ebx, ebx; 005237ea cmp dword ptr [edi + 0x38], ebx; 005237ed je 0x523890; 005237f3 mov eax, dword ptr [edi + 0x2c]; 005237f6 xor ebp, ebp; 005237f8 cmp eax, ebx; 005237fa jle 0x523881; 00523800 mov dword ptr [esp + 0x14], ebx; 00523804 mov esi, dword ptr [esp + 0x14]; 00523808 mov edx, dword ptr [edi + 0x38]; 0052380b add esi, edx; 0052380d mov eax, dword ptr [esi + 0x18]; 00523810 push eax; 00523811 call 0x4b0d10; 00523816 mov ecx, dword ptr [esi + 0x14]; 00523819 mov dword ptr [esi + 0x18], ebx; 0052381c push ecx; 0052381d call 0x4b0d10; 00523822 mov edx, dword ptr [esi + 4]; 00523825 mov dword ptr [esi + 0x14], ebx; 00523828 push edx; 00523829 call 0x4b0d10; 0052382e mov eax, dword ptr [esi]; 00523830 mov dword ptr [esi + 4], ebx; 00523833 push eax; 00523834 call 0x4b0d10; 00523839 mov ecx, dword ptr [esi + 0x24]; 0052383c mov dword ptr [esi], ebx; 0052383e push ecx; 0052383f call 0x4b0d10; 00523844 mov edx, dword ptr [esi + 0x10]; 00523847 mov dword ptr [esi + 0x24], ebx; 0052384a push edx; 0052384b call 0x4b0d10; 00523850 mov eax, dword ptr [esi + 0xc]; 00523853 mov dword ptr [esi + 0x10], ebx; 00523856 push eax; 00523857 call 0x4b0d10; 0052385c mov ecx, dword ptr [esi + 8]; 0052385f mov dword ptr [esi + 0xc], ebx; 00523862 push ecx; 00523863 call 0x4b0d10; 00523868 mov ecx, dword ptr [esp + 0x34]; 0052386c add esp, 0x20; 0052386f mov dword ptr [esi + 8], ebx; 00523872 mov eax, dword ptr [edi + 0x2c]; 00523875 inc ebp; 00523876 add ecx, 0x28; 00523879 cmp ebp, eax; 0052387b mov dword ptr [esp + 0x14], ecx; 0052387f jl 0x523804; 00523881 mov edx, dword ptr [edi + 0x38]; 00523884 push edx; 00523885 call 0x4b0d10; 0052388a add esp, 4; 0052388d mov dword ptr [edi + 0x38], ebx; 00523890 mov eax, dword ptr [edi + 0x2c]; 00523893 xor esi, esi; 00523895 cmp eax, ebx; 00523897 jle 0x5238b0; 00523899 lea ebp, [edi + 0x3c]; 0052389c push ebp; 0052389d call 0x523900; 005238a2 mov eax, dword ptr [edi + 0x2c]; 005238a5 add esp, 4; 005238a8 inc esi; 005238a9 add ebp, 0x2c; 005238ac cmp esi, eax; 005238ae jl 0x52389c; 005238b0 cmp dword ptr [edi + 0x24], ebx; 005238b3 je 0x5238c3; 005238b5 push edi; 005238b6 call 0x4b63d0; 005238bb add esp, 4; 005238be pop edi
+- Fixture provenance: Allocates a real Mem_Alloc-shaped object block and links it in the allocator list; the zero count and zero buffer path runs the final Mem_Free of the object.
+- Observables compared: the allocator count and list after the free, the freed block header versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: The per-element lightmap and texture frees need populated tables and are not reached by this zero-count fixture.
+- Notes: 
+
+### `Qvm_OpPushS` @ `0x004BE9D0`
+
+- Source: `src/qtask/Qvm_OpPushS.c`
+- Test: `tests/native/test_Qvm_OpPushS.py::test_Qvm_OpPushS_pushes_a_short_string_and_advances_the_program_counter`
+- Oracle provenance: 004be9d0 push esi; 004be9d1 mov esi, dword ptr [esp + 8]; 004be9d5 mov eax, dword ptr [esi]; 004be9d7 mov ecx, dword ptr [esi + 0x14]; 004be9da add eax, ecx; 004be9dc mov cl, byte ptr [eax]; 004be9de cmp cl, 7; 004be9e1 je 0x4be9fe; 004be9e3 cmp cl, 0xb; 004be9e6 je 0x4be9f7; 004be9e8 push 0x547c30; 004be9ed call 0x4af7b0; 004be9f2 add esp, 4; 004be9f5 jmp 0x4be9f5; 004be9f7 mov ecx, 4; 004be9fc jmp 0x4bea03; 004be9fe mov ecx, 3; 004bea03 push edi; 004bea04 inc eax; 004bea05 push ecx; 004bea06 push eax; 004bea07 push esi; 004bea08 call 0x4bce40; 004bea0d mov edx, dword ptr [esi + 0x14]; 004bea10 mov eax, dword ptr [esi]; 004bea12 or ecx, 0xffffffff; 004bea15 add esp, 0xc; 004bea18 lea edi, [eax + edx + 1]; 004bea1c xor eax, eax; 004bea1e repne scasb al, byte ptr es:[edi]; 004bea20 not ecx; 004bea22 dec ecx; 004bea23 pop edi; 004bea24 lea ecx, [ecx + edx + 2]; 004bea28 mov dword ptr [esi + 0x14], ecx; 004bea2b pop esi; 004bea2c ret
+- Fixture provenance: Builds a GuestQvm with real value and type stacks, places opcode 7 followed by a NUL-terminated string at the current PC, and compares the stack push and PC advance with retail.
+- Observables compared: the stack and type stack slots written by Qvm_PushString, the program counter after the two-byte opcode and string, the watched Qvm region versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: Only opcode 7 (short string) is exercised; the opcode 11 (long string) path is not swept.
+- Notes: 
+
+### `Scene_QueueClipWindow` @ `0x004977B0`
+
+- Source: `src/render/Scene_QueueClipWindow.c`
+- Test: `tests/native/test_Scene_QueueClipWindow.py::test_Scene_QueueClipWindow_copies_the_primitive_and_queues_it`
+- Oracle provenance: 004977b0 push ebx; 004977b1 push esi; 004977b2 push edi; 004977b3 push 0x24; 004977b5 call 0x497800; 004977ba mov esi, dword ptr [esp + 0x14]; 004977be mov ebx, eax; 004977c0 mov ecx, 9; 004977c5 mov edi, ebx; 004977c7 rep movsd dword ptr es:[edi], dword ptr [esi]; 004977c9 call 0x491db0; 004977ce mov dword ptr [ebx + 4], eax; 004977d1 mov eax, dword ptr [esp + 0x18]; 004977d5 push ebx; 004977d6 push eax; 004977d7 call 0x4978b0; 004977dc add esp, 0xc; 004977df pop edi; 004977e0 pop esi; 004977e1 pop ebx; 004977e2 ret
+- Fixture provenance: Seeds a source primitive record, a frame arena cursor, and a render-queue head; the body allocates a 0x24-byte frame block, copies nine dwords, sets the clip-window primitive, and links it into the queue.
+- Observables compared: the frame arena cursor advance, the queued node contents and queue link, the source primitive block versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: The frame allocator is real; no caller consumes the queued node in this fixture.
+- Notes: 
+
+### `Sound_StopAll` @ `0x004E7130`
+
+- Source: `src/sound/Sound_StopAll.c`
+- Test: `tests/native/test_Sound_StopAll.py::test_Sound_StopAll_stops_an_empty_sound_instruction_list`
+- Oracle provenance: 004e7130 push esi; 004e7131 mov esi, dword ptr [0xa5e5f4]; 004e7137 test esi, esi; 004e7139 je 0x4e7178; 004e713b push edi; 004e713c mov eax, dword ptr [esi + 0x1c]; 004e713f mov edi, dword ptr [esi + 4]; 004e7142 test eax, eax; 004e7144 je 0x4e7158; 004e7146 push eax; 004e7147 call 0x496e40; 004e714c mov eax, dword ptr [esi + 0x1c]; 004e714f push eax; 004e7150 call 0x496650; 004e7155 add esp, 8; 004e7158 push 0xa5e5f4; 004e715d push esi; 004e715e call 0x4e63b0; 004e7163 push 0xa5e5ec; 004e7168 push esi; 004e7169 call 0x4e6290; 004e716e add esp, 0x10; 004e7171 mov esi, edi; 004e7173 test edi, edi; 004e7175 jne 0x4e713c; 004e7177 pop edi; 004e7178 pop esi; 004e7179 ret
+- Fixture provenance: Seeds the global sound-instruction list head to null so the while-loop body is skipped and the function returns with no state change.
+- Observables compared: the null list head remains zero, the whole image data region around the global versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: No sound instruction is queued, so SoundInst_Unlink/Push and Voice_Stop/Frees are not exercised.
+- Notes: 
+
+### `Train_SaveState` @ `0x0042B240`
+
+- Source: `src/vehicle/Train_SaveState.c`
+- Test: `tests/native/test_Train_SaveState.py::test_Train_SaveState_copies_the_train_state_into_the_message_buffers`
+- Oracle provenance: 0042b240 mov edx, dword ptr [esp + 4]; 0042b244 push esi; 0042b245 push edi; 0042b246 mov edi, dword ptr [esp + 0x10]; 0042b24a lea esi, [edx + 0x20]; 0042b24d mov ecx, 6; 0042b252 mov eax, dword ptr [edi]; 0042b254 mov edi, dword ptr [edi + 8]; 0042b257 rep movsd dword ptr es:[edi], dword ptr [esi]; 0042b259 mov ecx, dword ptr [edx + 0x764]; 0042b25f pop edi; 0042b260 mov dword ptr [eax], ecx; 0042b262 mov ecx, dword ptr [edx + 0x768]; 0042b268 mov dword ptr [eax + 4], ecx; 0042b26b mov ecx, dword ptr [edx + 0x720]; 0042b271 mov dword ptr [eax + 8], ecx; 0042b274 mov edx, dword ptr [edx + 0x730]; 0042b27a mov dword ptr [eax + 0xc], edx; 0042b27d pop esi; 0042b27e ret
+- Fixture provenance: Seeds a train object with distinct values in the four saved transformation fields and two distinct message scratch buffers, so the body copies six transform dwords to the second buffer and four scalars to the first.
+- Observables compared: the four scalars written into OUT1, the six copied transform words in OUT2, the watched train and message regions versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: The message header fields other than the three pointers are zero and not part of the comparison.
+- Notes: 
+
+### `TransContext_Queue` @ `0x00497EE0`
+
+- Source: `src/render/TransContext_Queue.c`
+- Test: `tests/native/test_TransContext_Queue.py::test_TransContext_Queue_queues_a_transformed_context_packet`
+- Oracle provenance: 00497ee0 push esi; 00497ee1 push edi; 00497ee2 push 0xb8; 00497ee7 call 0x497800; 00497eec mov ecx, dword ptr [0x543a68]; 00497ef2 mov esi, dword ptr [esp + 0x10]; 00497ef6 mov dword ptr [eax + 4], ecx; 00497ef9 lea edi, [eax + 0x10]; 00497efc mov ecx, 0x2a; 00497f01 push eax; 00497f02 rep movsd dword ptr es:[edi], dword ptr [esi]; 00497f04 mov edx, dword ptr [0xbcabe0]; 00497f0a dec edx; 00497f0b push edx; 00497f0c call 0x4978b0; 00497f11 add esp, 0xc; 00497f14 pop edi; 00497f15 pop esi; 00497f16 ret
+- Fixture provenance: Seeds a transformed-context source record, the frame arena cursor, and a render-queue slot; the body allocates a 0xb8-byte frame packet, stamps the global type, copies 0x2a dwords, and appends it to queue 0.
+- Observables compared: the frame arena advance, the queued packet header and copied context words, the source context block versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: The packet is produced but not consumed by a renderer in this fixture.
+- Notes: 
+
+### `VarString_AddRef` @ `0x004F13C0`
+
+- Source: `src/varstring/VarString_AddRef.c`
+- Test: `tests/native/test_VarString_AddRef.py::test_VarString_AddRef_adds_an_owned_task_reference_and_stores_its_slot`
+- Oracle provenance: 004f13c0 push ebx; 004f13c1 push esi; 004f13c2 mov esi, dword ptr [esp + 0xc]; 004f13c6 xor eax, eax; 004f13c8 push edi; 004f13c9 mov ecx, dword ptr [esi + 0x4c]; 004f13cc mov edi, dword ptr [esp + 0x14]; 004f13d0 test ecx, ecx; 004f13d2 jle 0x4f13e5; 004f13d4 lea edx, [esi + 0xc]; 004f13d7 mov ebx, dword ptr [edx]; 004f13d9 cmp dword ptr [ebx], edi; 004f13db je 0x4f13fc; 004f13dd inc eax; 004f13de add edx, 4; 004f13e1 cmp eax, ecx; 004f13e3 jl 0x4f13d7; 004f13e5 push edi; 004f13e6 call 0x401ae0; 004f13eb mov ecx, dword ptr [esi + 0x4c]; 004f13ee add esp, 4; 004f13f1 mov dword ptr [esi + ecx*4 + 0xc], eax; 004f13f5 mov eax, dword ptr [esi + 0x4c]; 004f13f8 inc eax; 004f13f9 mov dword ptr [esi + 0x4c], eax; 004f13fc pop edi; 004f13fd pop esi; 004f13fe pop ebx; 004f13ff ret
+- Fixture provenance: Seeds an empty VarString reference array and an empty task-reference registry; the body calls TaskRef_Add, stores the returned slot at +0xc, and increments the reference count at +0x4c.
+- Observables compared: the reference slot pointer written at VEC+0xc, the reference count at VEC+0x4c, the task refcount and registry map versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: The duplicate-reference early return is not swept because the input list is empty.
+- Notes: 
+
+### `VarString_CheckRefs` @ `0x004F1740`
+
+- Source: `src/varstring/VarString_CheckRefs.c`
+- Test: `tests/native/test_VarString_CheckRefs.py::test_VarString_CheckRefs_keeps_the_object_when_every_reference_is_live`
+- Oracle provenance: 004f1740 push ebx; 004f1741 push esi; 004f1742 mov esi, dword ptr [esp + 0xc]; 004f1746 push edi; 004f1747 mov edx, 1; 004f174c mov eax, dword ptr [esi + 0x4c]; 004f174f test eax, eax; 004f1751 jle 0x4f17b4; 004f1753 lea ebx, [esi + 0xc]; 004f1756 mov ecx, ebx; 004f1758 mov edi, dword ptr [ecx]; 004f175a cmp dword ptr [edi], 0; 004f175d jne 0x4f1761; 004f175f xor edx, edx; 004f1761 add ecx, 4; 004f1764 dec eax; 004f1765 jne 0x4f1758; 004f1767 test edx, edx; 004f1769 jne 0x4f17b4; 004f176b xor edi, edi; 004f176d mov eax, dword ptr [ebx]; 004f176f push eax; 004f1770 call 0x401b20; 004f1775 mov eax, dword ptr [esi + 0x4c]; 004f1778 add esp, 4; 004f177b inc edi; 004f177c add ebx, 4; 004f177f cmp edi, eax; 004f1781 jl 0x4f176d; 004f1783 mov ecx, dword ptr [esi + 4]; 004f1786 mov dword ptr [esi + 0x4c], 0; 004f178d push ecx; 004f178e call 0x4b0d10; 004f1793 mov eax, dword ptr [esi + 8]; 004f1796 add esp, 4; 004f1799 test eax, eax; 004f179b mov dword ptr [esi + 4], 0; 004f17a2 je 0x4f17b4; 004f17a4 push eax; 004f17a5 call 0x4b9be0; 004f17aa add esp, 4; 004f17ad mov dword ptr [esi + 8], 0; 004f17b4 pop edi; 004f17b5 pop esi; 004f17b6 pop ebx; 004f17b7 ret
+- Fixture provenance: Seeds one VarString reference slot that points at a live task pointer, so the all-live check succeeds and the body returns without touching the list.
+- Observables compared: the unchanged reference count and slot, the watched VarString object bytes versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: The cleanup branch (all references must be released when any task pointer is null) is not reached.
+- Notes: 
+
+### `VirModel_InitAllLods` @ `0x004CF050`
+
+- Source: `src/virmodel/VirModel_InitAllLods.c`
+- Test: `tests/native/test_VirModel_InitAllLods.py::test_VirModel_InitAllLods_returns_early_when_the_model_lod_list_is_empty`
+- Oracle provenance: 004cf050 push esi; 004cf051 mov esi, 0xa443a0; 004cf056 lea eax, [esi + 0x14]; 004cf059 test eax, eax; 004cf05b je 0x4cf066; 004cf05d push esi; 004cf05e call 0x4ced50; 004cf063 add esp, 4; 004cf066 add esi, 0x48; 004cf069 cmp esi, 0xa4ec60; 004cf06f jl 0x4cf056; 004cf071 pop esi; 004cf072 ret
+- Fixture provenance: Seeds the model-LOD list head pointer at 0x00A4EC60 to an empty list so VirModel_InitLods resolves each model record to no LOD and returns early; the whole model-record table is compared.
+- Observables compared: the 600 model-record writes across 0x00A443A0..0x00A4EC60, the LOD list head pointer versus retail
+- Side effects: none observed
+- Test result: 
+- Limitations: The table is empty, so the path that attaches found LODs is not exercised.
+- Notes: 
+
 ### `Human_GetMatrix` @ `0x00463140`
 
 - Source: `src/human/Human_GetMatrix.c`
@@ -7030,7 +7222,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1974 retail-evidenced functions; only the entries
+1. Manually inspect the 1990 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

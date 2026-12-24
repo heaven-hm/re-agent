@@ -17,15 +17,16 @@
 
 void Level_Clear(void)
 {
+  rt_native_method_enter(0x004F0E90u, "Level_Clear", 0u);
   int32_t * ptrVal1;
 
   if (globalData_00a758a4 != 0) {
-    Task_DeleteChildren((Task *)(uintptr_t)(globalData_00a758a4));
+    Task_DeleteChildren(((Task *)igi_ptr((uintptr_t)((globalData_00a758a4)))));
   }
   ptrVal1 = &globalData_00a71890;
   do {
     if (*ptrVal1 != 0) {
-      TaskRef_Remove((Task **)(uintptr_t)(*ptrVal1));
+      TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*ptrVal1)))));
       *ptrVal1 = 0;
     }
     ptrVal1 = ptrVal1 + 1;
