@@ -98,7 +98,7 @@ uint32_t Anim_Play();
 uint32_t Anim_PlayNow();
 uint32_t Anim_PlayOriented();
 void Anim_PrepareSlerps(int intValue);
-void Anim_SetSpeed(BoneObj * boneObj, int intValue, float floatValue);
+void Anim_SetSpeed(BoneObj * boneObj, int intValue, uint32_t speed_bits);
 void Anim_SetTime(BoneObj * boneObj, int intValue, float floatValue);
 int BoneBlend_GetMotion(float * pos, float * rot, BoneBlend * boneBlend);
 void BoneDynCubeObj_ActivateHandler(BoneDynCubeObj * boneDynCubeObj, int * intPtr);

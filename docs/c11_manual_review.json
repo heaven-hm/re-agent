@@ -16844,6 +16844,27 @@
       "notes": "The decompiled body converted the float numerically; retail keeps it on ST(0) and stores the pattern with fstp.",
       "accepted": true,
       "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice"
+    },
+    "Anim_SetSpeed": {
+      "reviewed_at": "2026-12-25",
+      "accepted": true,
+      "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+      "test_node": "tests/native/test_Anim_SetSpeed.py::test_Anim_SetSpeed",
+      "source_inspected": true,
+      "retail_disassembly_inspected": true,
+      "oracle_provenance": "US retail 0x004D6580: `mov eax,[esp+8]` / `mov ecx,[esp+4]` / push both / call 0x4d6460 (Anim_GetInst) / `fld dword ptr [0xa54658]` / `fmul dword ptr [esp+0x14]` / push eax / `fstp dword ptr [eax+0x28]` / call 0x4d6550 (BoneObj_UpdateAnimDirection) / add esp,0xc / ret.",
+      "fixture_provenance": "Three cases over tracks 0, 1 and 2 seed the bone object at 0x00B00000 with its track table at 0x00B10000 (flags 0x00020000, node pointer at +0x80), the node/holder/inst chain, the 4800.0 frame-rate scale at 0x00A54658 and speeds 1.0, 2.0 and -1.0; inst+8 and inst+0x28 are watched.",
+      "observables": [
+        "inst+0x28 = 4800.0 * speed as 32-bit float",
+        "inst+8 bit 2 toggled by BoneObj_UpdateAnimDirection",
+        "eax/esp/x87 top and control word versus retail"
+      ],
+      "side_effects": "writes the scaled speed into the animation instance and refreshes its direction flag",
+      "test_result": "3 dedicated cases passed against the retail oracle; golden vector recorded.",
+      "limitations": [
+        "The track table and instance chain are synthetic; Anim_GetInst is exercised on the seeded path only."
+      ],
+      "notes": "The decompiled body multiplied a double by the float argument; retail multiplies the 32-bit globals through the x87 stack, so the parameter is uint32_t speed_bits and the body uses igi_bits_float/igi_float_bits."
     }
   },
   "reviewed_at": "2026-12-25",

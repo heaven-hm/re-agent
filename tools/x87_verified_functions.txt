@@ -103,3 +103,5 @@
 # --- x87 batch 10 (2026-12-25) ---
 0x004B3C20 Matrix_SetScale src/core/Matrix_SetScale.c  # x87: fld m32, fstp m32
 0x004BDA30 Qvm_PushFloat src/qtask/Qvm_PushFloat.c  # x87: fld m32, fstp m32
+# --- x87 batch 11 (2026-12-25) ---
+0x004D6580 Anim_SetSpeed src/anim/Anim_SetSpeed.c  # x87: fld m32, fmul m32, fstp m32
