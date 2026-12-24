@@ -17,13 +17,12 @@
 
 void FlatSky_Close(void)
 {
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
+  rt_native_method_enter(0x0051EC70u, "FlatSky_Close", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00ba1fe0));
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00ba1fe4));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00ba1fdc) & 0xFFFFULL)))));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00ba1fde) & 0xFFFFULL)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00ba1fe0)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00ba1fe4)))));
+  TaskType_Free(globalData_00ba1fdc);
+  TaskType_Free(globalData_00ba1fde);
   return;
 
 }

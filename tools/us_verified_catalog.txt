@@ -75,3 +75,4 @@
 0x00401810 TaskEvent_Alloc2 src/qtask/TaskEvent_Alloc2.c
 0x00452B80 NodeGrid_Stamp src/nodegrid/NodeGrid_Stamp.c
 0x004512A0 AITarget_Remove src/ai/AITarget_Remove.c
+0x004871B0 StatusScreen_GetActionSprites src/menu/StatusScreen_GetActionSprites.c

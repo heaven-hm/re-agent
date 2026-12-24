@@ -17,6 +17,7 @@
 
 const char ** StatusScreen_GetActionSprites(void)
 {
-  return (const char **)(&globalData_005c8a4c);
+  rt_native_method_enter(0x004871B0u, "StatusScreen_GetActionSprites", 0u);
+  return ((const char **)igi_ptr((uintptr_t)((&globalData_005c8a4c))));
 
 }
