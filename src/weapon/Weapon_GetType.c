@@ -23,9 +23,9 @@ WeaponType * Weapon_GetType(void * dataPtr)
 
   localVar_4 = 0;
   uintValue1 = 0;
-  if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)*((uint8_t *)(g_mem + 0x005391B1u)) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)]
+  if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)igi_subpiece8((const void *)&(globalData_005391b0), 1) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)]
       != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)*((uint8_t *)(g_mem + 0x005391B1u)) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])
+    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)igi_subpiece8((const void *)&(globalData_005391b0), 1) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])
               (task,&localVar_4);
     uintValue1 = localVar_4;
   }

@@ -21,7 +21,7 @@ void Display_Open(void)
   uint32_t localVar_4;
 
   if (globalData_005ca02c == '\0') {
-    *((uint8_t *)(g_mem + 0x005C9FA8u)) = (0);
+    igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005c9fa8))){(const void *)&(globalData_005c9fa8)}), 0, 0);
     globalData_00542314 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DisplayOpen_00542430));
     globalData_00542318 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DisplayClose_00542420));
     globalData_0054231c = RenderMode_CreateMethod((const char *)(uintptr_t)(string_DisplaySetMode_00542410));

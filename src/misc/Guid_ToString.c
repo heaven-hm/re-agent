@@ -17,8 +17,9 @@
 
 uint32_t Guid_ToString(uint32_t param1, uint32_t param2, uint32_t param3, uint32_t param4, uint32_t param5)
 {
-  return Game_DataSymbolLoad(param1,string_08X_04X_04X_02X_02X_02X_02_005424ec,param2,
-                             (uint16_t)param3,(uint16_t)(param3 >> 16),
-                             (uint8_t)param4,(uint8_t)(param4 >> 8),(uint8_t)(param4 >> 16),(uint8_t)(param4 >> 24),
-                             (uint8_t)param5,(uint8_t)(param5 >> 8),(uint8_t)(param5 >> 16),(uint8_t)(param5 >> 24));
+  Game_DataSymbolLoad(param1,string_08X_04X_04X_02X_02X_02X_02_005424ec,param2,
+                      (uint16_t)param3,igi_subpiece16((const void *)&(param3), 2),(uint8_t)param4,igi_subpiece8((const void *)&(param4), 1),
+                      igi_subpiece8((const void *)&(param4), 2),igi_subpiece8((const void *)&(param4), 3),(uint8_t)param5,igi_subpiece8((const void *)&(param5), 1),igi_subpiece8((const void *)&(param5), 2),
+                      igi_subpiece8((const void *)&(param5), 3));
+  return 0;
 }

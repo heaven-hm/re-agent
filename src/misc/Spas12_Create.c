@@ -22,10 +22,10 @@ void Spas12_Create(Gun * gun)
 
   type = Gun_GetType();
   (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(group,0);
-  *(uint32_t *)(group + 0x104) = *((uint32_t *)(g_mem + 0x00540394u));
-  *(uint32_t *)(group + 0x108) = *((uint32_t *)(g_mem + 0x00540398u));
-  *(uint32_t *)(group + 0x10c) = *((uint32_t *)(g_mem + 0x0054039Cu));
-  *(uint32_t *)(group + 0x110) = *((uint32_t *)(g_mem + 0x005403A0u));
+  *(uint32_t *)(group + 0x104) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 0);
+  *(uint32_t *)(group + 0x108) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 4);
+  *(uint32_t *)(group + 0x10c) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 8);
+  *(uint32_t *)(group + 0x110) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 12);
   *(char *)(group + 0x114) = string_WEAPON_ID_SPAS12_00540394[0x10];
   return;
 

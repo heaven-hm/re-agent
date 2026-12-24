@@ -17,13 +17,13 @@
 
 void WeaponType_Init(void)
 {
-  *((uint8_t *)(g_mem + 0x005391ACu)) = (TaskEvent_Alloc(0));
-  *((uint8_t *)(g_mem + 0x005391ADu)) = (TaskEvent_Alloc(0));
-  *((uint8_t *)(g_mem + 0x005391AEu)) = (TaskEvent_Alloc(0));
-  *((uint8_t *)(g_mem + 0x005391AFu)) = (TaskEvent_Alloc(0));
-  *((uint8_t *)(g_mem + 0x005391B0u)) = (TaskEvent_Alloc(0));
-  *((uint8_t *)(g_mem + 0x005391B1u)) = (TaskEvent_Alloc(0));
-  *((uint8_t *)(g_mem + 0x005391B2u)) = (TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 0, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 1, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 2, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391ac))){(const void *)&(globalData_005391ac)}), 3, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 0, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 1, TaskEvent_Alloc(0));
+  igi_store_subpiece8((void *)&((__typeof__((const void *)&(globalData_005391b0))){(const void *)&(globalData_005391b0)}), 2, TaskEvent_Alloc(0));
   Script_RegisterFunction(string_DefineWeaponType_005393bc,DefineWeaponType,0,0xffffffff);
   Script_RegisterConstant((const char *)(uintptr_t)(string_WEAPONTYPE_GUN_005393ac), (int)(0));
   Script_RegisterConstant((const char *)(uintptr_t)(string_WEAPONTYPE_PISTOL_00539398), (int)(1));
@@ -41,14 +41,14 @@ void WeaponType_Init(void)
   Script_RegisterConstant((const char *)(uintptr_t)(string_AMMODISPLAYTYPE_BARREL_00539280), (int)(3));
   Script_RegisterConstant((const char *)(uintptr_t)(string_AMMODISPLAYTYPE_SHELL_00539268), (int)(4));
   Script_RegisterConstant((const char *)(uintptr_t)(string_AMMODISPLAYTYPE_GRENADE_00539250), (int)(5));
-  ParamEnum_Init((ParamEnum *)(g_mem + 0x0056E248u));
-  ParamEnum_AddConstants((ParamEnum *)(g_mem + 0x0056E248u), (const char *)(uintptr_t)(string_WEAPONTYPE_00539240));
-  ParamEnum_Init((ParamEnum *)(g_mem + 0x0056E238u));
-  ParamEnum_AddConstants((ParamEnum *)(g_mem + 0x0056E238u), (const char *)(uintptr_t)(string_SIGHTDISPLAYTYPE_0053922c));
-  ParamEnum_Init((ParamEnum *)(g_mem + 0x0056E218u));
-  ParamEnum_AddConstants((ParamEnum *)(g_mem + 0x0056E218u), (const char *)(uintptr_t)(string_AMMODISPLAYTYPE_00539218));
-  ParamEnum_Init((ParamEnum *)(g_mem + 0x0056E228u));
-  ParamEnum_AddConstants((ParamEnum *)(g_mem + 0x0056E228u), (const char *)(uintptr_t)(string_WEAPON_ID_00539208));
+  ParamEnum_Init((ParamEnum *)(uintptr_t)(&globalData_0056e248));
+  ParamEnum_AddConstants((ParamEnum *)(uintptr_t)(&globalData_0056e248), (const char *)(uintptr_t)(string_WEAPONTYPE_00539240));
+  ParamEnum_Init((ParamEnum *)(uintptr_t)(&globalData_0056e238));
+  ParamEnum_AddConstants((ParamEnum *)(uintptr_t)(&globalData_0056e238), (const char *)(uintptr_t)(string_SIGHTDISPLAYTYPE_0053922c));
+  ParamEnum_Init((ParamEnum *)(uintptr_t)(&globalData_0056e218));
+  ParamEnum_AddConstants((ParamEnum *)(uintptr_t)(&globalData_0056e218), (const char *)(uintptr_t)(string_AMMODISPLAYTYPE_00539218));
+  ParamEnum_Init((ParamEnum *)(uintptr_t)(&globalData_0056e228));
+  ParamEnum_AddConstants((ParamEnum *)(uintptr_t)(&globalData_0056e228), (const char *)(uintptr_t)(string_WEAPON_ID_00539208));
   return;
 
 }
