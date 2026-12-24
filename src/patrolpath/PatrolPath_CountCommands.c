@@ -18,19 +18,23 @@
 int PatrolPath_CountCommands(PatrolPath * patrol_path)
 {
   rt_native_method_enter(0x004536E0u, "PatrolPath_CountCommands", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(patrol_path)));
-  uint32_t path_address = (uint32_t)igi_guest_addr((const void *)igi_ptr((uintptr_t)(patrol_path)));
-  uint32_t command = *((uint32_t *)igi_ptr((uintptr_t)(path_address + 8u)));
-  if (*((uint32_t *)igi_ptr((uintptr_t)(command))) == 0) {
+  int32_t path_address = (int32_t)igi_guest_addr((const void *)igi_ptr((uintptr_t)(patrol_path)));
+  int32_t command_count = 0;
+  int32_t * command_node = (int32_t *)igi_ptr((uintptr_t)((uint32_t)path_address + 8u));
+  command_node = (int32_t *)igi_ptr((uintptr_t)((uint32_t)*command_node));
+  if (command_node == NULL) {
     return 0;
   }
-  int32_t command_count = 0;
+  if (*command_node == 0) {
+    return 0;
+  }
   for (;;) {
-    command = *((uint32_t *)igi_ptr((uintptr_t)(command)));
+    command_node = (int32_t *)igi_ptr((uintptr_t)((uint32_t)*command_node));
     command_count += 1;
-    if (command == 0) {
+    if (command_node == NULL) {
       return command_count;
     }
-    if (*((uint32_t *)igi_ptr((uintptr_t)(command))) == 0) {
+    if (*command_node == 0) {
       return command_count;
     }
   }
