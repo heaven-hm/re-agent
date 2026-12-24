@@ -100,3 +100,6 @@
 0x004D0970 Mesh3D_GetVertex src/render/Mesh3D_GetVertex.c  # x87: fld m32, fmul, fstp m32
 0x004D0A50 Mesh3D_GetWorldVertex src/render/Mesh3D_GetWorldVertex.c  # x87: fld m32, fmul, faddp, fstp m64
 0x005251D0 Line2_Intersect src/misc/Line2_Intersect.c  # x87: fld m32, fmul, fadd, fstp m32
+# --- x87 batch 10 (2026-12-25) ---
+0x004B3C20 Matrix_SetScale src/core/Matrix_SetScale.c  # x87: fld m32, fstp m32
+0x004BDA30 Qvm_PushFloat src/qtask/Qvm_PushFloat.c  # x87: fld m32, fstp m32
