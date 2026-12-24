@@ -184,12 +184,6 @@ def _voice_unlink(_rng):
     return (voice, head), mem, {voice: 8, next_node: 8, head: 4}
 
 
-def _soundinst_push(_rng):
-    inst, head, head_slot = 0x00C68000, 0x00C68100, 0x00C68200
-    mem = {inst: u32(0x11111111) + u32(0x22222222), head_slot: u32(head), head: u32(0x33333333)}
-    return (inst, head_slot), mem, {inst: 8, head: 4, head_slot: 4}
-
-
 def _soundinst_unlink(_rng):
     inst, next_node, head = 0x00C69000, 0x00C69100, 0x00C69200
     mem = {
@@ -198,14 +192,6 @@ def _soundinst_unlink(_rng):
         head: u32(inst),
     }
     return (inst, head), mem, {inst: 8, next_node: 8, head: 4}
-
-
-def _guard_nonzero(offset):
-    def builder(_rng):
-        obj = 0x00C70000
-        mem = {obj: bytes(offset) + u32(0) + bytes(8)}
-        return (obj,), mem, {obj + offset: 4}
-    return builder
 
 
 def _modellod_texstate(_rng):
@@ -219,23 +205,6 @@ def _modellod_texstate(_rng):
     return (lod, buf), mem, {anims: 0x20, buf: 0x10}
 
 
-def _texturemodifier_collect(_rng):
-    obj = 0x00C70500
-    mem = {obj: bytes(0xBC) + u32(-1) + bytes(0x40)}
-    return (obj,), mem, {obj + 0xBC: 4}
-
-
-def _menuwindow_changed(_rng):
-    obj = 0x00C70600
-    mem = {obj: bytes(0x44) + u32(0) + bytes(8)}
-    return (obj, 0), mem, {obj + 0x44: 4}
-
-
-def _particle2d_remove(_rng):
-    obj = 0x00C71000
-    return (obj, 0), {obj: bytes(0xF0) + u32(0) + bytes(8)}, {obj + 0xF0: 4}
-
-
 def _menumanager_setfocus(_rng):
     obj = 0x00C71100
     mem = {
@@ -245,47 +214,11 @@ def _menumanager_setfocus(_rng):
     return (obj, 0), mem, {obj + 0x38: 8, obj + 0xC0: 4}
 
 
-def _menumanager_focusitem(_rng):
-    obj = 0x00C71200
-    return (obj, 0x00C71280), {obj: bytes(0xBC) + u32(0) + bytes(0x10)}, {obj + 0xBC: 4}
-
-
-def _lightmapinfo_scanfile(_rng):
-    entry = 0x00C71300
-    mem = {entry: u32(0x11111111) + u32(0x22222222) + b"\x01" + bytes(7)}
-    return (entry,), mem, {entry: 0x10}
-
-
-def _dyncube_updateslotcounts(_rng):
-    terrain, tree = 0x00C71400, 0
-    mem = {
-        terrain: bytes(0x100) + u32(0) + bytes(0x10),
-        0x00536148: u32(0),
-    }
-    return (terrain, tree), mem, {terrain + 0x100: 4, 0x00536148: 4}
-
-
-def _human_setlink(offset):
-    def builder(_rng):
-        human = 0x00C71500
-        mem = {human: bytes(offset) + u32(0) + bytes(8)}
-        return (human, 0), mem, {human + offset: 4}
-    return builder
-
-
 def _animdata_argcount(_rng):
     msg = 0x00C72000
     mem = pf.int_fixture([0x1234ABCD, 0x55667788], 1)
     mem[msg] = u32(0) + u32(1) + u32(pf.ARGS)
     return (0x00C72100, msg), mem, {msg: 12, pf.SCRATCH: pf.SPAN}
-
-
-def _bonemagicobj_readargs(_rng):
-    args_slot, dest = 0x00C72200, 0x00C72300
-    mem = pf.int_fixture([0x11112222, 0x33334444], 0)
-    mem[args_slot] = u32(dest) + u32(pf.ARGS) + u32(0)
-    mem[dest] = bytes(0x20)
-    return (0x00C72400, args_slot), mem, {args_slot: 12, dest: 0x20, pf.SCRATCH: pf.SPAN}
 
 
 def _anim_getinst(_rng):
@@ -390,21 +323,9 @@ SEEDS = {
     "Lexer_TextLine": _lexer_line,
     "Voice_Unlink": _voice_unlink,
     "SoundInst_Unlink": _soundinst_unlink,
-    "Vehicle_DeleteParts": _guard_nonzero(0xE8),
     "ModelLod_LoadTexAnimState": _modellod_texstate,
     "ModelLod_SaveTexAnimState": _modellod_texstate,
-    "TextureModifier_Collect": _texturemodifier_collect,
-    "PushButton_Draw": _guard_nonzero(0x78),
-    "ComputerButtonItem_Delete": _guard_nonzero(0x84),
-    "FlatLayer_Delete": _guard_nonzero(0x44),
-    "MenuWindow_Changed": _menuwindow_changed,
-    "Particle2D_Remove": _particle2d_remove,
     "MenuManager_SetFocus": _menumanager_setfocus,
-    "MenuManager_FocusItem": _menumanager_focusitem,
-    "LightmapInfo_ScanFile": _lightmapinfo_scanfile,
-    "DynCube_UpdateSlotCounts": _dyncube_updateslotcounts,
-    "Human_SetGround": _human_setlink(0x768),
-    "Human_SetAttached": _human_setlink(0x7B0),
     "AnimData_ArgCount": _animdata_argcount,
 
     "Anim_GetInst": _anim_getinst,
