@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 417 |
-| - oracle bucket | 417 |
+| VERIFIED (total) | 426 |
+| - oracle bucket | 426 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 417 |
+| VERIFIED | 426 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -5056,6 +5056,114 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The pool_count path calls Pool_Init and HeapAlloc, which the oracle does not stub; it is not swept here.; The error path (table full) calls Error_Show and hangs in retail and is not seeded.
 - Notes: Callee-chain activation: TaskType_New has 240 inactive dependents and TaskType_UpdateMasks is its callee.
 
+### `HumanAI_GetEventSlot` @ `0x00450C80`
+
+- Source: `src/human/HumanAI_GetEventSlot.c`
+- Test: `tests/native/test_HumanAI_GetEventSlot.py::test_HumanAI_GetEventSlot_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450C80: `mov al, byte [0x0053C922]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C922], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_HumanAI_GetEventSlot.py seeds the byte at 0x0053C922 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053C922 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `HumanAI_GetDoorSlot` @ `0x00450CA0`
+
+- Source: `src/human/HumanAI_GetDoorSlot.c`
+- Test: `tests/native/test_HumanAI_GetDoorSlot.py::test_HumanAI_GetDoorSlot_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450CA0: `mov al, byte [0x0053C923]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C923], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_HumanAI_GetDoorSlot.py seeds the byte at 0x0053C923 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053C923 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `HumanAI_GetEvent3Slot` @ `0x00450CC0`
+
+- Source: `src/human/HumanAI_GetEvent3Slot.c`
+- Test: `tests/native/test_HumanAI_GetEvent3Slot.py::test_HumanAI_GetEvent3Slot_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450CC0: `mov al, byte [0x0053C924]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C924], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_HumanAI_GetEvent3Slot.py seeds the byte at 0x0053C924 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053C924 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `Human_GetEvent0` @ `0x00460BF0`
+
+- Source: `src/human/Human_GetEvent0.c`
+- Test: `tests/native/test_Human_GetEvent0.py::test_Human_GetEvent0_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00460BF0: `mov al, byte [0x0053F314]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F314], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_Human_GetEvent0.py seeds the byte at 0x0053F314 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053F314 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `Human_GetEvent1` @ `0x00460C10`
+
+- Source: `src/human/Human_GetEvent1.c`
+- Test: `tests/native/test_Human_GetEvent1.py::test_Human_GetEvent1_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00460C10: `mov al, byte [0x0053F315]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F315], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_Human_GetEvent1.py seeds the byte at 0x0053F315 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053F315 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `ComputerObject_GetEvent0` @ `0x00467D90`
+
+- Source: `src/menu/ComputerObject_GetEvent0.c`
+- Test: `tests/native/test_ComputerObject_GetEvent0.py::test_ComputerObject_GetEvent0_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00467D90: `mov al, byte [0x0053F582]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F582], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_ComputerObject_GetEvent0.py seeds the byte at 0x0053F582 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053F582 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `ComputerObject_GetEvent1` @ `0x00467DB0`
+
+- Source: `src/menu/ComputerObject_GetEvent1.c`
+- Test: `tests/native/test_ComputerObject_GetEvent1.py::test_ComputerObject_GetEvent1_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00467DB0: `mov al, byte [0x0053F583]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F583], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_ComputerObject_GetEvent1.py seeds the byte at 0x0053F583 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053F583 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `ComputerObject_GetEvent2` @ `0x00467DD0`
+
+- Source: `src/menu/ComputerObject_GetEvent2.c`
+- Test: `tests/native/test_ComputerObject_GetEvent2.py::test_ComputerObject_GetEvent2_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00467DD0: `mov al, byte [0x0053F584]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F584], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_ComputerObject_GetEvent2.py seeds the byte at 0x0053F584 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053F584 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `AIGraph_GetEvent` @ `0x005096A0`
+
+- Source: `src/ai/AIGraph_GetEvent.c`
+- Test: `tests/native/test_AIGraph_GetEvent.py::test_AIGraph_GetEvent_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005096A0: `mov al, byte [0x0054E83E]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0054E83E], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_AIGraph_GetEvent.py seeds the byte at 0x0054E83E with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0054E83E after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
 ### `Light_Open` @ `0x004DA880`
 
 - Source: `src/light/Light_Open.c`
@@ -5182,7 +5290,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1820 retail-evidenced functions; only the entries
+1. Manually inspect the 1829 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
