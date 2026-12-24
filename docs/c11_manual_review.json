@@ -16422,6 +16422,102 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
+  },
+  "Light_Remove": {
+   "test_node": "tests/native/test_Light_Remove.py::test_Light_Remove_swaps_last_light",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DAAF0: read the light's index from the map at 0xB041F4 keyed by the light address, decrement the count at 0xB041E8, and when the removed light is not the last one swap the last entry into the freed slot through the slot table at 0xB041E4, the stride at 0xB041F0 and the base at 0xB041E0.",
+   "fixture_provenance": "tests/native/test_Light_Remove.py seeds the light map, slot table and entry data for a two-light table where light index 0 is removed (swap path) and a one-light table where it is already the last entry.",
+   "observables": [
+    "eax versus retail for the swap and last-entry cases",
+    "the count global, the slot table, the index map entries and the swapped index map entry, byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
+   ],
+   "side_effects": [
+    "decrements the light count global at 0xB041E8",
+    "rewrites the slot table and index map entries for the swapped light"
+   ],
+   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "Only two lights are seeded; a table of three or more is not swept."
+   ],
+   "notes": "The body replaces the decompiler's host-width casts with explicit igi_ptr translation at every level.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "Binocular_StopSound": {
+   "test_node": "tests/native/test_Binocular_StopSound.py::test_Binocular_StopSound_clears_task_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00470800: take the sound task pointer at binocular+0x1C4; when present, stop its sound if the task's first word is non-zero, call TaskRef_Remove on the task pointer, and clear the slot.",
+   "fixture_provenance": "tests/native/test_Binocular_StopSound.py seeds a binocular with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded so the reference swap runs on both sides.",
+   "observables": [
+    "eax versus retail for the no-task and task-present cases",
+    "the binocular object, the task node and the TaskRef registry count, byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
+   ],
+   "side_effects": [
+    "clears the sound task slot at binocular+0x1C4",
+    "decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove"
+   ],
+   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher, whose table is not part of this fixture."
+   ],
+   "notes": "TaskRef_Remove is an active native and runs on our side from the fixture's seeded registry.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "Heli_StopSound": {
+   "test_node": "tests/native/test_Heli_StopSound.py::test_Heli_StopSound_clears_sound_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00431A80: take the sound task pointer at heli+0x74C; when present, stop its sound if the task's first word is non-zero, call TaskRef_Remove and clear the slot.",
+   "fixture_provenance": "tests/native/test_Heli_StopSound.py seeds a heli with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded.",
+   "observables": [
+    "eax versus retail for the no-task and task-present cases",
+    "the heli object, the task node and the TaskRef registry count, byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
+   ],
+   "side_effects": [
+    "clears the sound task slot at heli+0x74C",
+    "decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove"
+   ],
+   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher."
+   ],
+   "notes": "The body translates heli+0x74C and the task pointer explicitly through igi_ptr.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
+  },
+  "Plane_StopSound": {
+   "test_node": "tests/native/test_Plane_StopSound.py::test_Plane_StopSound_keeps_slot",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00433760: take the sound task pointer at plane+0x834; when present, stop its sound if the task's first word is non-zero and call TaskRef_Remove, leaving the slot populated.",
+   "fixture_provenance": "tests/native/test_Plane_StopSound.py seeds a plane with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded.",
+   "observables": [
+    "eax versus retail for the no-task and task-present cases",
+    "the plane object, the task node and the TaskRef registry count, byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
+   ],
+   "side_effects": [
+    "decrements the TaskRef registry count and rewrites its index map through TaskRef_Remove",
+    "leaves the sound task slot at plane+0x834 unchanged, unlike the binocular and heli bodies"
+   ],
+   "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher."
+   ],
+   "notes": "The body translates plane+0x834 and the task pointer explicitly through igi_ptr.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "reviewed_at": "2026-12-24"
   }
  },
  "reviewed_at": "2026-12-25",

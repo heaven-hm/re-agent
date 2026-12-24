@@ -690,3 +690,7 @@ SoundSys_Shutdown	0x004E63E0	cdecl	c3 at 0x004E652A -- bare `ret`, the void(void
 Anim_GetPosKeyCount	0x004D7020	cdecl	c3 at 0x004D703A -- `ret` with no immediate, cdecl
 PatrolPath_CountCommands	0x004536E0	cdecl	c3 at 0x00453705 -- `ret` with no immediate, cdecl
 RainObj_MoveDrops	0x004F70B0	cdecl	c3 at 0x004F7116 -- `ret` with no immediate, cdecl
+Light_Remove	0x004DAAF0	cdecl	c3 at 0x004DAB48 -- `ret` with no immediate, cdecl
+Binocular_StopSound	0x00470800	cdecl	c3 at 0x00470838 -- `ret` with no immediate, cdecl
+Heli_StopSound	0x00431A80	cdecl	c3 at 0x00431AB8 -- `ret` with no immediate, cdecl
+Plane_StopSound	0x00433760	cdecl	c3 at 0x0043378E -- `ret` with no immediate, cdecl
