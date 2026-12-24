@@ -17,42 +17,50 @@
 
 void Offscreen_ClipWindow(ClipWindowPrim * clipWindowPrim)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(clipWindowPrim));
-  if (0.0 <= *(float *)(param + 0xc)) {
-    globalData_00bcaac0 = (float)globalData_00bcaaa0;
-    if (*(float *)(param + 0xc) <= globalData_00bcaac0) {
-      globalData_00bcaac0 = *(float *)(param + 0xc);
-    }
-  }
-  else {
-    globalData_00bcaac0 = 0.0;
-  }
-  if (0.0 <= *(float *)(param + 0x10)) {
-    globalData_00bcaac4 = (float)globalData_00bcaaa4;
-    if (*(float *)(param + 0x10) <= globalData_00bcaac4) {
-      globalData_00bcaac4 = *(float *)(param + 0x10);
-    }
-  }
-  else {
-    globalData_00bcaac4 = 0.0;
-  }
-  if (*(float *)(param + 0xc) <= *(float *)(param + 0x14)) {
-    _globalData_00bcaac8 = (float)globalData_00bcaaa0 - *(float *)(param + 0xc);
-    if (*(float *)(param + 0x14) <= _globalData_00bcaac8) {
-      _globalData_00bcaac8 = *(float *)(param + 0x14);
-    }
-  }
-  else {
-    _globalData_00bcaac8 = *(float *)(param + 0xc);
-  }
-  if (*(float *)(param + 0x10) <= *(float *)(param + 0x18)) {
-    _globalData_00bcaacc = (float)globalData_00bcaaa4 - *(float *)(param + 0x10);
-    if (*(float *)(param + 0x18) <= _globalData_00bcaacc) {
-      _globalData_00bcaacc = *(float *)(param + 0x18);
-    }
-    return;
-  }
-  _globalData_00bcaacc = (float)*(uint32_t *)(param + 0x10);
-  return;
+  rt_native_method_enter(0x00498140u, "Offscreen_ClipWindow", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(clipWindowPrim)));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((clipWindowPrim)))));
+  uint32_t scaled = *((uint32_t *)igi_ptr((uintptr_t)((param + 0xc))));
+  uint32_t scaled_y = *((uint32_t *)igi_ptr((uintptr_t)((param + 0x10))));
+  uint32_t limit_x = igi_float_bits((__typeof__(1.0f))globalData_00bcaaa0);
+  uint32_t limit_y = igi_float_bits((__typeof__(1.0f))globalData_00bcaaa4);
 
+  if (igi_bits_float(scaled) < 0.0) {
+    globalData_00bcaac0 = 0;
+  }
+  else {
+    globalData_00bcaac0 = limit_x;
+    if (igi_bits_float(scaled) <= igi_bits_float(globalData_00bcaac0)) {
+      globalData_00bcaac0 = scaled;
+    }
+  }
+  if (igi_bits_float(scaled_y) < 0.0) {
+    globalData_00bcaac4 = 0;
+  }
+  else {
+    globalData_00bcaac4 = limit_y;
+    if (igi_bits_float(scaled_y) <= igi_bits_float(globalData_00bcaac4)) {
+      globalData_00bcaac4 = scaled_y;
+    }
+  }
+  if (igi_bits_float(scaled) > igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x14)))))) {
+    _globalData_00bcaac8 = scaled;
+  }
+  else {
+    uint32_t width = igi_float_bits(igi_bits_float(limit_x) - igi_bits_float(scaled));
+    if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x14))))) <= igi_bits_float(width)) {
+      width = *((uint32_t *)igi_ptr((uintptr_t)((param + 0x14))));
+    }
+    _globalData_00bcaac8 = width;
+  }
+  if (igi_bits_float(scaled_y) > igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x18)))))) {
+    _globalData_00bcaacc = scaled_y;
+  }
+  else {
+    uint32_t height = igi_float_bits(igi_bits_float(limit_y) - igi_bits_float(scaled_y));
+    if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((param + 0x18))))) <= igi_bits_float(height)) {
+      height = *((uint32_t *)igi_ptr((uintptr_t)((param + 0x18))));
+    }
+    _globalData_00bcaacc = height;
+  }
+  return;
 }

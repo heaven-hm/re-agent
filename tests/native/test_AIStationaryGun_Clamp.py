@@ -28,3 +28,21 @@ def test_AIStationaryGun_Clamp_clamps_angle_to_lower_bound(h) -> None:
            limits + 0x28: struct.pack("<I", 0x3DCCCCCD)}
     res = h.check("AIStationaryGun_Clamp", args=[group], mem=mem, watch={group + 0x1bc: 8})
     assert res.status == "IDENTICAL"
+
+
+def test_AIStationaryGun_Clamp_clamps_pitch_to_upper_limit(h) -> None:
+    import struct
+    group, limits = 0x00B00000, 0x00B01000
+    mem = {group + 0x1b8: struct.pack("<I", limits), group + 0x1bc: struct.pack("<I", 0x41200000), group + 0x1c0: struct.pack("<I", 0),
+           limits + 0x20: struct.pack("<I", 0), limits + 0x24: struct.pack("<I", 0x40A00000), limits + 0x28: struct.pack("<I", 0x3F800000)}
+    res = h.check("AIStationaryGun_Clamp", args=[group], mem=mem, watch={group + 0x1bc: 8})
+    assert res.status == "IDENTICAL"
+
+
+def test_AIStationaryGun_Clamp_clamps_yaw_to_hinge_angle(h) -> None:
+    import struct
+    group, limits = 0x00B00000, 0x00B01000
+    mem = {group + 0x1b8: struct.pack("<I", limits), group + 0x1bc: struct.pack("<I", 0x40400000), group + 0x1c0: struct.pack("<I", 0x40000000),
+           limits + 0x20: struct.pack("<I", 0), limits + 0x24: struct.pack("<I", 0x40A00000), limits + 0x28: struct.pack("<I", 0x3F800000)}
+    res = h.check("AIStationaryGun_Clamp", args=[group], mem=mem, watch={group + 0x1bc: 8})
+    assert res.status == "IDENTICAL"

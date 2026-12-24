@@ -636,6 +636,9 @@ HumanCamera_Close	0x00484CF0	cdecl	c3 at 0x00484D1F -- `ret` with no immediate, 
 Adpcm_Init	0x00496420	cdecl	c3 at 0x00496441 -- bare `ret`, the two arguments are popped by the caller (uint32_t Adpcm_Init(uint16_t * state, uint16_t channels))
 Lzss_Decompress	0x00530740	cdecl	c3 at 0x005307FA -- `ret` with no immediate, caller pops the arguments
 AIStationaryGun_Clamp	0x0046F9D0	cdecl	c3 at 0x0046FA4D -- `ret` with no immediate, cdecl
+PhysicsObjType_GetSize	0x004EE1B0	cdecl	c3 at 0x004EE1F4 -- `ret` with no immediate, cdecl
+StationaryGun_Clamp	0x004748B0	cdecl	c3 at 0x0047493e -- `ret` with no immediate, cdecl
+Offscreen_ClipWindow	0x00498140	cdecl	c3 at 0x0049822B -- `ret` with no immediate, cdecl
 TransContext_Project	0x00497F20	cdecl	c3 at 0x00497FF6 -- `ret` with no immediate, cdecl
 View_Project	0x00470EC0	cdecl	c3 at 0x00470F61 -- `ret` with no immediate, cdecl
 RainObj_IsCameraOutside	0x004F6FE0	cdecl	c3 at 0x004F70A1 -- `ret` with no immediate, cdecl
