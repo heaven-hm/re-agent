@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "c648450703b4f3dfff0cce5c8e6674fc1c25031a",
+  "head": "65d9fb99bcc42aa936934a081782ea496c4245f3",
   "branch": "swarm2700/indirect-call-batch11",
-  "describe": "c64845070 Restore native entry markers for list-loop bodies",
-  "base": "92f2ab3519d61695f6998b117904abe914b26a8c",
-  "develop": "8a001eed7174d7dfd267c53bd4c98cb6603a1cb0"
+  "describe": "65d9fb99b Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch11",
+  "base": "8a001eed7174d7dfd267c53bd4c98cb6603a1cb0",
+  "develop": "87de5c60ae7d0e23c6dc05f092277d9006ae9ccf"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2399,
-  "manifest_entries": 295,
-  "manifest_unique_names": 295,
-  "manifest_unique_addresses": 295,
+  "active_natives": 2408,
+  "manifest_entries": 296,
+  "manifest_unique_names": 296,
+  "manifest_unique_addresses": 296,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2402,
+  "native_test_files": 2403,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2560,
-  "test_modules_reaching_oracle": 2377
+  "test_modules_total": 2561,
+  "test_modules_reaching_oracle": 2378
  },
  "suite": null,
  "verified_manifest": {
@@ -3233,6 +3233,17 @@
     "oracle_ok": 0
    },
    {
+    "name": "RainObj_MoveDrops",
+    "addr": "0x004F70B0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/fx/RainObj_MoveDrops.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_RainObj_MoveDrops.py",
+    "retail_oracle_test": "tests/native/test_RainObj_MoveDrops.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
     "name": "TransContext_SetUnk5C",
     "addr": "0x00497E60",
     "manifest": "x87_verified_functions.txt",
@@ -3277,8 +3288,8 @@
     "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 295,
-  "with_dedicated_file": 291,
+  "with_retail_oracle_test": 296,
+  "with_dedicated_file": 292,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -3571,6 +3582,7 @@
    "Vec2_Normalize",
    "Vec2d_Normalize",
    "Vec3d_Normalize",
+   "RainObj_MoveDrops",
    "TransContext_SetUnk5C",
    "LineFilter_SetLevel",
    "BoneObj_SetFrameRate",
@@ -13513,9 +13525,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2399,
+  "active_natives": 2408,
   "with_passing_retail_comparison": 5,
-  "without_passing_retail_comparison": 2394,
+  "without_passing_retail_comparison": 2403,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13797,6 +13809,7 @@
    "BoneObj_PruneBone",
    "BoneObj_ReleaseBlendNodeData",
    "BoneObj_SetBlendSource",
+   "BoneObj_SetFrameRate",
    "BoneObj_SetRoot",
    "BoneObj_Shutdown",
    "BoneObj_UpdateAnimDirection",
@@ -14748,6 +14761,7 @@
    "Lightmaps_Free",
    "LineFilter_DrawPrim",
    "LineFilter_New",
+   "LineFilter_SetLevel",
    "ListBox_Activate",
    "ListBox_Clear",
    "ListBox_GetParams",
@@ -14766,6 +14780,7 @@
    "LocalDevice_GetError",
    "LocalDevice_GetUnused",
    "LocalDevice_Read",
+   "LocalDevice_Register",
    "LocalDevice_Size",
    "LocalDevice_Tell",
    "LocalDevice_Unregister",
@@ -14863,6 +14878,7 @@
    "MenuTextConditional_Shutdown",
    "MenuText_Delete",
    "MenuText_GetParams",
+   "MenuText_Shutdown",
    "MenuWindow_Changed",
    "MenuWindow_Create",
    "MenuWindow_FindMenu",
@@ -14988,6 +15004,7 @@
    "ParamEnum_AddConstants",
    "ParamEnum_Free",
    "ParamEnum_FreeTypes",
+   "ParamEnum_Init",
    "ParamEnum_InitTypes",
    "ParamEnum_Setup",
    "ParamEvent_Alloc",
@@ -15374,6 +15391,7 @@
    "Siren_Delete",
    "Siren_GetParamsHandler",
    "Siren_GetSoundSource",
+   "SkyDome_Init",
    "SkyDome_InitIndices",
    "SkyDome_SetColors",
    "SkyTask_Create",
@@ -15501,6 +15519,7 @@
    "SoundSysMicrophone_Shutdown",
    "SoundSys_NewController",
    "SoundSys_NewDef",
+   "SoundSys_Shutdown",
    "Sound_AddTask",
    "Sound_Find",
    "Sound_GetDurationEvent",
@@ -15778,6 +15797,7 @@
    "TransContext_ProjectView",
    "TransContext_Queue",
    "TransContext_SetAutoNear",
+   "TransContext_SetUnk5C",
    "TransparencyList_Compare",
    "TransparencyList_Delete",
    "TransparencyList_Render",
@@ -15797,6 +15817,7 @@
    "VarString_ParseId",
    "Vec2_Normalize",
    "Vec2d_Normalize",
+   "Vec3_RayPlane",
    "Vec3d_Equal",
    "Vec3d_IsZero",
    "Vec3d_Normalize",
@@ -17020,34 +17041,16 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/menu/MenuText_Shutdown.json",
+   "path": "tests/golden/fx/RainObj_MoveDrops.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10)"
+   "introduced_on_base": "214869e41 x87 batch 10: verify RainObj_MoveDrops"
   },
   {
-   "path": "tests/golden/sound/SoundSys_Shutdown.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10)"
-  },
-  {
-   "path": "tests/native/test_BoneObj_DeleteBlendNode.py",
+   "path": "tests/native/test_RainObj_MoveDrops.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "54e8725e3 tests: anim family batch 5 \u2014 BoneObj_DeleteBlendNode blend-node pool fixture"
-  },
-  {
-   "path": "tests/native/test_MenuText_Shutdown.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10)"
-  },
-  {
-   "path": "tests/native/test_SoundSys_Shutdown.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "e23c0bffe Activate two more extra-out script-symbol shutdown natives (batch 10)"
+   "introduced_on_base": "214869e41 x87 batch 10: verify RainObj_MoveDrops"
   }
  ]
 }
