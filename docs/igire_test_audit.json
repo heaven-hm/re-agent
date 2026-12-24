@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "65d9fb99bcc42aa936934a081782ea496c4245f3",
+  "head": "e65210e398e9bfa5834533900480ec1f7e316d63",
   "branch": "swarm2700/indirect-call-batch11",
-  "describe": "65d9fb99b Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch11",
-  "base": "8a001eed7174d7dfd267c53bd4c98cb6603a1cb0",
-  "develop": "87de5c60ae7d0e23c6dc05f092277d9006ae9ccf"
+  "describe": "e65210e39 Keep SubLevel_Run locals aligned with its declared name override",
+  "base": "87de5c60ae7d0e23c6dc05f092277d9006ae9ccf",
+  "develop": "7130edda051937e5c7d8171fc319d3597a267af4"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -22,11 +22,11 @@
   "manifest_unique_addresses": 296,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2403,
+  "native_test_files": 2407,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2561,
-  "test_modules_reaching_oracle": 2378
+  "test_modules_total": 2565,
+  "test_modules_reaching_oracle": 2382
  },
  "suite": null,
  "verified_manifest": {
@@ -17041,16 +17041,52 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/fx/RainObj_MoveDrops.json",
+   "path": "tests/golden/camera/Binocular_StopSound.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "214869e41 x87 batch 10: verify RainObj_MoveDrops"
+   "introduced_on_base": "e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies"
   },
   {
-   "path": "tests/native/test_RainObj_MoveDrops.py",
+   "path": "tests/golden/light/Light_Remove.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies"
+  },
+  {
+   "path": "tests/golden/vehicle/Heli_StopSound.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies"
+  },
+  {
+   "path": "tests/golden/vehicle/Plane_StopSound.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies"
+  },
+  {
+   "path": "tests/native/test_Binocular_StopSound.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "214869e41 x87 batch 10: verify RainObj_MoveDrops"
+   "introduced_on_base": "e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies"
+  },
+  {
+   "path": "tests/native/test_Heli_StopSound.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies"
+  },
+  {
+   "path": "tests/native/test_Light_Remove.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies"
+  },
+  {
+   "path": "tests/native/test_Plane_StopSound.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies"
   }
  ]
 }

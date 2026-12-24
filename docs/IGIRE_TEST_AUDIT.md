@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch11` at `65d9fb99b` - 65d9fb99b Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch11
-**Integration base:** `origin/develop` at `87de5c60a` (merge-base `8a001eed7`)
+**Branch:** branch `swarm2700/indirect-call-batch11` at `e65210e39` - e65210e39 Keep SubLevel_Run locals aligned with its declared name override
+**Integration base:** `origin/develop` at `7130edda0` (merge-base `87de5c60a`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -14,10 +14,10 @@
 | Active C11 natives | 2408 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 296 (296 names, 296 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2403 | tree |
+| `tests/native/test_*.py` files | 2407 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 98 | tree |
-| Test modules reaching the retail oracle | 2378 of 2561 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2382 of 2565 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -62,12 +62,18 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-2 test files exist on the integration base and are absent from this branch: **1** per-function native tests and **1** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+8 test files exist on the integration base and are absent from this branch: **4** per-function native tests and **4** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/fx/RainObj_MoveDrops.json` | test module | 214869e41 x87 batch 10: verify RainObj_MoveDrops |
-| `tests/native/test_RainObj_MoveDrops.py` | per-function test | 214869e41 x87 batch 10: verify RainObj_MoveDrops |
+| `tests/golden/camera/Binocular_StopSound.json` | test module | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
+| `tests/golden/light/Light_Remove.json` | test module | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
+| `tests/golden/vehicle/Heli_StopSound.json` | test module | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
+| `tests/golden/vehicle/Plane_StopSound.json` | test module | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
+| `tests/native/test_Binocular_StopSound.py` | per-function test | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
+| `tests/native/test_Heli_StopSound.py` | per-function test | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
+| `tests/native/test_Light_Remove.py` | per-function test | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
+| `tests/native/test_Plane_StopSound.py` | per-function test | e10b4a55f Pointer-width batch 6: Light_Remove and the three stop-sound bodies |
 
 ## Test modules in this tree
 
@@ -75,8 +81,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2403 | 2403 | 2276 |
-| **total** | **2561** | **2561** | **2378** |
+| `native` | 2407 | 2407 | 2280 |
+| **total** | **2565** | **2565** | **2382** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -374,6 +380,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_BinocularOverlay_DrawHandler.py` | 1 | 1 | yes |
 | `tests/native/test_BinocularOverlay_SetDir.py` | 1 | 1 | yes |
 | `tests/native/test_Binocular_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Binocular_StopSound.py` | 2 | 2 | yes |
 | `tests/native/test_BitStream_WriteBit.py` | 1 | 1 | yes |
 | `tests/native/test_Body_AllocForces.py` | 1 | 1 | yes |
 | `tests/native/test_Body_GetPointVelocity.py` | 1 | 1 | yes |
@@ -1062,6 +1069,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Heli_LoadState.py` | 1 | 1 | yes |
 | `tests/native/test_Heli_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_Heli_SaveState.py` | 1 | 1 | yes |
+| `tests/native/test_Heli_StopSound.py` | 2 | 2 | yes |
 | `tests/native/test_Hemicube_Free.py` | 1 | 1 | yes |
 | `tests/native/test_HitZone_ClearHit.py` | 1 | 1 | yes |
 | `tests/native/test_HitZone_Close.py` | 1 | 1 | yes |
@@ -1309,6 +1317,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Light_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Light_Open.py` | 1 | 1 | yes |
 | `tests/native/test_Light_Pop.py` | 4 | 4 | yes |
+| `tests/native/test_Light_Remove.py` | 2 | 2 | yes |
 | `tests/native/test_Light_ResetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_LightmapInfo_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_LightmapInfo_ScanFile.py` | 1 | 1 | yes |
@@ -1710,6 +1719,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Plane_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_Plane_ResetControls.py` | 1 | 1 | yes |
 | `tests/native/test_Plane_SaveState.py` | 1 | 1 | yes |
+| `tests/native/test_Plane_StopSound.py` | 2 | 2 | yes |
 | `tests/native/test_PlayerXPHit.py` | 1 | 1 | yes |
 | `tests/native/test_PointLightObj_GetInfo.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_Close.py` | 1 | 1 | yes |
