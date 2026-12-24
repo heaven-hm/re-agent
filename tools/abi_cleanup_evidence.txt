@@ -691,6 +691,12 @@ MenuText_Shutdown	0x004213E0	cdecl	c3 at 0x0042142C -- bare `ret`, the void(void
 SoundSys_Shutdown	0x004E63E0	cdecl	c3 at 0x004E652A -- bare `ret`, the void(void) body pops nothing; SoundSys_Shutdown
 Anim_GetPosKeyCount	0x004D7020	cdecl	c3 at 0x004D703A -- `ret` with no immediate, cdecl
 PatrolPath_CountCommands	0x004536E0	cdecl	c3 at 0x00453705 -- `ret` with no immediate, cdecl
+SplinePath_CollectNodes	0x0051A110	cdecl	c3 at 0x0051A15A -- `ret` with no immediate, cdecl
+HumanCamera_FindHuman	0x00482880	cdecl	c3 at 0x004828B1 -- `ret` with no immediate, cdecl
+HumanCamera_NextHuman	0x00482930	cdecl	c3 at 0x00482990 -- `ret` with no immediate, cdecl
+HumanCamera_PrevHuman	0x004829A0	cdecl	c3 at 0x00482A1B -- `ret` with no immediate, cdecl
+Dirlight_Create	0x00527160	cdecl	c3 at 0x005271DD -- `ret` with no immediate, cdecl
+Parse_Keyword	0x004BF3A0	cdecl	c3 at 0x004BF57B -- `ret` with no immediate, cdecl
 RainObj_MoveDrops	0x004F70B0	cdecl	c3 at 0x004F7116 -- `ret` with no immediate, cdecl
 Light_Remove	0x004DAAF0	cdecl	c3 at 0x004DAB48 -- `ret` with no immediate, cdecl
 Binocular_StopSound	0x00470800	cdecl	c3 at 0x00470838 -- `ret` with no immediate, cdecl

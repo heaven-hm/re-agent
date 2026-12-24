@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 806 |
-| - oracle bucket | 806 |
+| VERIFIED (total) | 812 |
+| - oracle bucket | 812 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 806 |
+| VERIFIED | 812 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9748,6 +9748,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that.
 - Notes: Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.
 
+### `SplinePath_CollectNodes` @ `0x0051A110`
+
+- Source: `src/anim/SplinePath_CollectNodes.c`
+- Test: `tests/native/test_SplinePath_CollectNodes.py::test_SplinePath_CollectNodes_filters_by_type`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051A110: mov eax,[esp+4]; mov ecx,[eax+8]; mov dword [eax+0x1f8],0; mov edx,[ecx]; if edx is zero return; loop: mov si,word [ecx+0x1c]; cmp si,word [0x54ed4c]; jne skip; mov esi,[eax+0x1f8]; cmp esi,0x64; jge skip; mov [eax+esi*4+0x68],ecx; inc esi; mov [eax+0x1f8],esi; skip: mov ecx,edx; mov edx,[edx]; test edx,edx; jne loop; ret. Each node of the chain whose type word at node+0x1c matches the global 0x54ED4C is appended to the path's node table at +0x68 while the count stays below 100.
+- Fixture provenance: tests/native/test_SplinePath_CollectNodes.py seeds a path at 0x00B00000 whose +8 points at a chain of 0x20-byte nodes at 0x00B01000, node types at node+0x1c, and the type word at 0x0054ED4C; the cases cover a filtered chain, no match, an empty chain and 101 matching nodes for the 100-entry cap.
+- Observables compared: the collected count at path+0x1f8 and the node table at path+0x68 versus retail, byte for byte, the path, chain and type-word regions versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the path's collected count and node table only; no external calls
+- Test result: passed at 9dabedfcb: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Chains longer than 101 nodes and node types other than the matched/unmatched pair are not enumerated.
+- Notes: Every guest pointer level is translated through igi_ptr and the chain walk keeps 32-bit address locals, so the nested [node] read never widens to host pointer width.
+
+### `HumanCamera_FindHuman` @ `0x00482880`
+
+- Source: `src/human/HumanCamera_FindHuman.c`
+- Test: `tests/native/test_HumanCamera_FindHuman.py::test_HumanCamera_FindHuman_first_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00482880: xor ecx,ecx; mov eax,0x5c118d; loop: cmp byte [eax],0; jne found; add eax,8; inc ecx; cmp eax,0x5c158d; jl loop; ret; found: mov eax,[ecx*8+0x5c1188]; cmp dword [eax],0; je error-loop; mov edx,[esp+4]; mov [edx+0x68],eax; mov [edx+0x118],ecx; ret. The 128-entry table at 0x005C1188 has 8-byte slots with the dword pointer at +0 and the flag byte at +5.
+- Fixture provenance: tests/native/test_HumanCamera_FindHuman.py seeds the 128-slot table at 0x005C1188, a human at 0x00B00000 whose first dword is non-zero, and a 0x200-byte camera at 0x00C00000 pre-filled with sentinels; the cases cover a flagged slot 0, a flagged slot 3 behind unflagged slots, and no flagged slot.
+- Observables compared: the human pointer at camera+0x68 and the slot index at camera+0x118 versus retail, the 128-slot table and camera regions versus retail, byte for byte, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the two camera fields; the error path calls Error_Show and never returns
+- Test result: passed at 9dabedfcb: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The Error_Show infinite-loop path (a flagged slot whose object's first dword is zero) is not exercised because retail never returns from it.
+- Notes: The table slot is read as a 32-bit guest address and translated through igi_ptr, so the dword pointer read stays four bytes wide.
+
+### `HumanCamera_NextHuman` @ `0x00482930`
+
+- Source: `src/human/HumanCamera_NextHuman.c`
+- Test: `tests/native/test_HumanCamera_NextHuman.py::test_HumanCamera_NextHuman_next_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00482930: mov edx,[esp+4]; eax=[edx+0x118]; inc eax; [edx+0x118]=eax; ecx=eax; loop: eax=ecx & 0x8000007f with the negative-sign adjust (signed modulo 128); bl=[eax*8+0x5c118d]; if bl non-zero goto found; inc esi; inc ecx; cmp esi,0x80; jl loop; restore [edx+0x118] to the original; ret; found: ecx=[eax*8+0x5c1188]; if [ecx] is zero error-loop; [edx+0x68]=ecx; [edx+0x118]=eax; ret.
+- Fixture provenance: tests/native/test_HumanCamera_NextHuman.py seeds the 128-slot table at 0x005C1188 with two humans at 0x00B00000 and 0x00B01000 and a camera at 0x00C00000 carrying a previous index; the five cases cover the next slot, wrap from 127 to 0, no match restoring the index, skipping unflagged slots and picking the nearest of two flagged slots.
+- Observables compared: the human pointer at camera+0x68 and the masked slot index at camera+0x118 versus retail for all five cases, the table and camera regions versus retail, byte for byte, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the camera index on every path and the human pointer on a match; the error path calls Error_Show and never returns
+- Test result: passed at 9dabedfcb: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The Error_Show infinite-loop path is not exercised because retail never returns from it.
+- Notes: The masked slot index and the table base are 32-bit guest arithmetic; every read is translated through igi_ptr at the access width it uses (byte flag, dword pointer).
+
+### `HumanCamera_PrevHuman` @ `0x004829A0`
+
+- Source: `src/human/HumanCamera_PrevHuman.c`
+- Test: `tests/native/test_HumanCamera_PrevHuman.py::test_HumanCamera_PrevHuman_previous_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004829A0: eax=[esp+4]; ecx=[eax+0x118]; dec ecx; [eax+0x118]=ecx; eax=ecx; edi=ecx+0x80; edx=ecx*8; loop: ebx=eax; ecx=edx; if eax<0 { ebx=edi; ecx=edx+0x400 }; if byte [ecx+0x5c118d] non-zero goto found; inc esi; sub edx,8; dec eax; dec edi; cmp esi,0x80; jl loop; [eax+0x118]=original; ret; found: ecx=[ecx+0x5c1188]; if [ecx] is zero error-loop; [eax+0x118]=ebx; [eax+0x68]=ecx; ret.
+- Fixture provenance: tests/native/test_HumanCamera_PrevHuman.py seeds the 128-slot table at 0x005C1188 with two humans and a camera carrying a previous index; the five cases cover the previous slot, wrap from 0 to 127, no match restoring the index, skipping unflagged slots and picking the nearest of two flagged slots.
+- Observables compared: the wrapped slot index at camera+0x118 and the human pointer at camera+0x68 versus retail for all five cases, the table and camera regions versus retail, byte for byte, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the camera index and human pointer; the error path calls Error_Show and never returns
+- Test result: passed at 9dabedfcb: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The Error_Show infinite-loop path is not exercised because retail never returns from it.
+- Notes: The wrapped candidate index and the 0x400-byte table offset are 32-bit guest arithmetic; the pointer read uses a dword access through igi_ptr.
+
+### `Dirlight_Create` @ `0x00527160`
+
+- Source: `src/render/Dirlight_Create.c`
+- Test: `tests/native/test_Dirlight_Create.py::test_Dirlight_Create_non_zero_indices`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00527160: stores the terrain handle 0x00A44344 at dirlight+0x20, clears dirlight+0x24..+0x48, writes 0x3F800000 at +0x2C and 1 at +0x4C/+0x4D, computes slot = table[*(0x00BA1E08)] * *(0x00BA1E10) + *(0x00BA1E00) with table = *(0x00BA1E04), writes the index at 0x00BA1E14 + slot, bumps the index, writes slot at dirlight+0x60 and the dirlight at slot, then calls LightSource_Add (0x005268E0), which allocates its own slot from the 0x00A83CF8 globals.
+- Fixture provenance: tests/native/test_Dirlight_Create.py seeds both arena global sets (bases 0x00100000 and 0x00140000, address tables 0x00B01000 and 0x00B02000, index tables 0x00200000 and 0x00240000, stride 0x10) plus the computed slot and index cells; one case uses indices 1/3 and 2/4, the other the zero pair.
+- Observables compared: the dirlight object block, both arena slot cells, both index cells and both arena global blocks versus retail, byte for byte, the LightSource_Add call's placement against retail's 0x005268E0 effects, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the dirlight block, two arena slots and index cells, and bumps both arena counters
+- Test result: passed at 9dabedfcb: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Zero-indices and one non-zero pair are seeded; the 0x3F800000 float parameter is observed as bytes only.
+- Notes: The slot offset is a 32-bit guest address and the store-through-pointer at dirlight+0x60 and slot is expressed as a 32-bit store through igi_ptr, so no guest address is dereferenced at host pointer width.
+
+### `Parse_Keyword` @ `0x004BF3A0`
+
+- Source: `src/script/Parse_Keyword.c`
+- Test: `tests/native/test_Parse_Keyword.py::test_Parse_Keyword`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BF3A0: loads edi = [lexer+0x1c] (the text pointer), compares the text byte by byte against the guest strings at 0x00547DF0 "{", 0x00547DEC "}", 0x00547DE8 "if", 0x00547DE0 "else", 0x00547DDC "do", 0x00547DD4 "while" and 0x00547DD0 "for", returning 1..7 for the first exact match and 0 otherwise.
+- Fixture provenance: tests/native/test_Parse_Keyword.py seeds a 0x20-byte lexer at 0x00C00000 whose +0x1c holds the text pointer, a text buffer at 0x00B00000 and the seven keyword strings at 0x00547DD0; 11 cases cover each keyword, the near misses whilex, iff, if-space and the empty string, expecting 1..7 or 0.
+- Observables compared: eax versus retail for all 11 cases, the text, lexer and keyword-table regions versus retail, byte for byte, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 9dabedfcb: 11 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The comparison is exact-match only; the sign of the retail byte-wise compare is not observable through this function's return.
+- Notes: The decompiled pair-wise byte comparison is expressed with strcmp over guest-resolved string pointers; the text pointer is read as a 32-bit slot through igi_ptr.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9850,7 +9922,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2209 retail-evidenced functions; only the entries
+1. Manually inspect the 2215 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
