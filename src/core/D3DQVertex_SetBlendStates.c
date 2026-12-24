@@ -17,31 +17,68 @@
 
 void D3DQVertex_SetBlendStates(StripState * stripState)
 {
-  uint32_t * state = (uint32_t *)igi_ptr((uintptr_t)(stripState));
-  uint32_t uintValue1;
-
-  uintValue1 = *state;
+  rt_native_method_enter(0x0050E000u, "D3DQVertex_SetBlendStates", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(stripState)));
+  uint32_t *state = (uint32_t *)igi_ptr((uintptr_t)stripState);
+  uint32_t object = globalData_005ca114;
+  uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)object);
+  GuestCodePointer handler = igi_guest_code_pointer(vtable + 0x50u);
+  uint32_t uintValue1 = *state;
   if ((uintValue1 & 8) != 0) {
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1b,1);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x13,5);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x14,2);
+  {
+    uint32_t arguments[3] = { object, 0x1b, 0x1 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
+  {
+    uint32_t arguments[3] = { object, 0x13, 0x5 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
+  {
+    uint32_t arguments[3] = { object, 0x14, 0x2 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
     return;
   }
   if ((uintValue1 & 0x10) != 0) {
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1b,1);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x13,1);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x14,4);
+  {
+    uint32_t arguments[3] = { object, 0x1b, 0x1 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
+  {
+    uint32_t arguments[3] = { object, 0x13, 0x1 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
+  {
+    uint32_t arguments[3] = { object, 0x14, 0x4 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
     return;
   }
   if ((uintValue1 & 0x80000000) == 0) {
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1b,1);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x13,5);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x14,6);
+  {
+    uint32_t arguments[3] = { object, 0x1b, 0x1 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
+  {
+    uint32_t arguments[3] = { object, 0x13, 0x5 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
+  {
+    uint32_t arguments[3] = { object, 0x14, 0x6 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
     return;
   }
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x1b,1);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x13,1);
-  (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca114)) + 0x50))(globalData_005ca114,0x14,3);
+  {
+    uint32_t arguments[3] = { object, 0x1b, 0x1 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
+  {
+    uint32_t arguments[3] = { object, 0x13, 0x1 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
+  {
+    uint32_t arguments[3] = { object, 0x14, 0x3 };
+    (void)igi_call_guest(handler, 3u, arguments);
+  }
   return;
-
 }
