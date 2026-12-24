@@ -15,28 +15,33 @@
  */
 #include "world.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 void Switch_AddSymbols(Switch * switch2)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(switch2));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
-
-  if (*(char *)(text + 0x1cc) == '\0') {
-    *(uint8_t *)(text + 0x1cc) = 1;
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(text));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(text + 0x1c0));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isLastOn_0053c734,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(text + 0x1c1));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isPressed_0053c724,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(text + 0x1c4));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isLastPressed_0053c710,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(text + 0x1c5));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isDestroyed_0053c2c0,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(text + 0x1c2));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isLastDestroyed_0053c6fc,stackBytes_c0);
-    Script_RegisterBool8((const char *)(uintptr_t)(stackBytes_80), (char *)(uintptr_t)(text + 0x1c3));
+  rt_native_method_enter(0x00445860u, "Switch_AddSymbols", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(switch2)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((switch2)))));
+  uint32_t frame = src_guest_stack_alloc(0xc0u);
+  char * task_name = (char *)igi_ptr((uintptr_t)(frame + 0u));
+  char * symbol_name = (char *)igi_ptr((uintptr_t)(frame + 0x40u));
+  if (*((char *)igi_ptr((uintptr_t)((text + 0x1cc)))) == '\0') {
+    *((uint8_t *)igi_ptr((uintptr_t)((text + 0x1cc)))) = 1;
+    Task_GetName(((char *)igi_ptr((uintptr_t)((task_name)))), ((Task *)igi_ptr((uintptr_t)((text)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isOn_0053b68c,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((text + 0x1c0)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isLastOn_0053c734,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((text + 0x1c1)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isPressed_0053c724,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((text + 0x1c4)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isLastPressed_0053c710,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((text + 0x1c5)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isDestroyed_0053c2c0,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((text + 0x1c2)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isLastDestroyed_0053c6fc,task_name);
+    Script_RegisterBool8(((const char *)igi_ptr((uintptr_t)((symbol_name)))), ((char *)igi_ptr((uintptr_t)((text + 0x1c3)))));
   }
+  src_guest_stack_free(0xc0u);
   return;
 
 }

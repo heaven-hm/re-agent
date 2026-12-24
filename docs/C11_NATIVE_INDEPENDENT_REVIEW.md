@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 439 |
-| - oracle bucket | 439 |
+| VERIFIED (total) | 494 |
+| - oracle bucket | 494 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 439 |
+| VERIFIED | 494 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -4792,6 +4792,666 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `AnimCam_Create` @ `0x00528760`
+
+- Source: `src/anim/AnimCam_Create.c`
+- Test: `tests/native/test_AnimCam_Create.py::test_AnimCam_Create`
+- Oracle provenance: US retail 0x00528760: rep stosd 10 dwords of 0xFFFFFFFF at [arg+0xd8]; word/byte clears through +0x216; mov ecx,[0x0054F418]/[0x0054F41C] and mov cx,[0x0054F420] copied to +0x1a8/+0x1ac/+0x1b0; call AnimCam_Reset.
+- Fixture provenance: Two cases seed a 0x220-byte AnimCam filled with 0x00 or 0xAA and a distinctive ten-byte string at 0x0054F418; the buffer is read back after the call and the watched region covers it.
+- Observables compared: the whole 0x220-byte AnimCam after the call versus retail, eax versus retail
+- Side effects: c, l, e, a, r, s,  , t, h, e,  , f, i, e, l, d,  , a, r, e, a, ,,  , c, o, p, i, e, s,  , t, h, e,  , t, e, n, -, b, y, t, e,  , n, a, m, e, ,,  , c, a, l, l, s,  , A, n, i, m, C, a, m, _, R, e, s, e, t,  , (, n, a, t, i, v, e,  , o, n,  , o, u, r,  , s, i, d, e, )
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only two initial fill patterns are exercised; the loop runs over one fixed count.
+- Notes: string copy rewritten onto guest reads; the pointer loop was rewritten to an indexed clear.
+
+### `AnimCam_ReadSelectKeys` @ `0x00529AE0`
+
+- Source: `src/anim/AnimCam_ReadSelectKeys.c`
+- Test: `tests/native/test_AnimCam_ReadSelectKeys.py::test_AnimCam_ReadSelectKeys`
+- Oracle provenance: US retail 0x00529AE0: byte [arg2+0xd4]=1; keys at 0x00C28C7F/0x00C28CFF gate the block; modifier 0x00C28C8C/0x00C28C98 selects +0x1bc vs +0x1b8; key bytes 0x00C28C6D,0x00C28C64..6C copy the +0xd8..+0xfc slots; 0x00C28C6C clears +0x1f0; 0x00C28C91..93 with 0x00C28D91..93 clear toggle +0x214..+0x216.
+- Fixture provenance: Five cases seed the 0x200-byte key block at 0x00C28C62 with selected held keys and a 0x220-byte AnimCam whose +0xd8.. slots are distinct; cases cover no keys, direct +0xdc copy, modifier +0xd8 copy, +0x1f0 clear and the three toggles.
+- Observables compared: eax versus retail, the whole key block and AnimCam buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , o, n, l, y,  , t, h, e,  , A, n, i, m, C, a, m,  , s, t, r, u, c, t,  , a, n, d,  , t, h, e,  , k, e, y,  , b, l, o, c, k
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The key block is a synthetic pattern, not a live DirectInput snapshot.
+- Notes: the byte subpiece reads (+2/+3) rewritten to guest reads; the rest was already in the accepted form.
+
+### `D3DTex_GetTMUs` @ `0x0050BB80`
+
+- Source: `src/core/D3DTex_GetTMUs.c`
+- Test: `tests/native/test_D3DTex_GetTMUs.py::test_D3DTex_GetTMUs`
+- Oracle provenance: US retail 0x0050BB80: mov cx, word ptr [0x00BCACBA]; mov eax, dword ptr [0x00BCACB8]; cmp cx, ax; jae 0x0050BB9D; xor eax,eax; mov ax,cx; mov ecx,[esp+4]; mov [ecx],eax; ret (else stores the low word eax & 0xffff).
+- Fixture provenance: Six cases write the low/high words of 0x00BCACB8 from two lists: (4,2), (4,4), (4,6), (0,1), (0xFFFF,0), (0,0xFFFF), and pass a freshly allocated out buffer that is read back.
+- Observables compared: the stored out dword versus retail, the watched global words after the call
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , 4, -, b, y, t, e,  , c, a, l, l, e, r,  , o, u, t,  , s, l, o, t
+- Test result: 6 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two branches (high<low and high>=low) and the 16-bit extremes were exercised.
+- Notes: igi_subpiece16 +2 and the low-word extraction rewritten to guest reads.
+
+### `File_Init` @ `0x004B1200`
+
+- Source: `src/core/File_Init.c`
+- Test: `tests/native/test_File_Init.py::test_File_Init`
+- Oracle provenance: US retail 0x004B1200: call 0x004B12D0; rep stosd 0xAF dwords of 0 at 0x009436B0; mov byte [0x00943A18],0; call 0x005098B0; then relink 0x00943970/74/78/88.
+- Fixture provenance: One case fills 0x009436B0..+0x2BC and the global block at 0x0094396C.. with 0xFF and passes no arguments; the watched windows capture the clear and the four relinked globals.
+- Observables compared: the cleared span and global block after the call versus retail
+- Side effects: c, l, e, a, r, s,  , 0, x, A, F,  , d, w, o, r, d, s, ,,  , r, e, l, i, n, k, s,  , t, h, e,  , l, i, s, t,  , g, l, o, b, a, l, s, ,,  , c, a, l, l, s,  , A, l, i, a, s, _, C, l, e, a, r,  , a, n, d,  , L, o, c, a, l, D, e, v, i, c, e, _, R, e, g, i, s, t, e, r,  , (, b, o, t, h,  , n, a, t, i, v, e, )
+- Test result: 1 dedicated case passed against retail; golden vector recorded.
+- Limitations: The two callees run their native bodies and are observed only through the watched effect windows.
+- Notes: the store_subpiece8 to the 0x00943A18 byte was rewritten to the guest byte store; the pointer-walk clear was rewritten to an indexed clear.
+
+### `Model_Init` @ `0x004CEEB0`
+
+- Source: `src/model/Model_Init.c`
+- Test: `tests/native/test_Model_Init.py::test_Model_Init`
+- Oracle provenance: US retail 0x004CEEB0: rep stosd 0x2A30 dwords of 0 at 0x00A443A0; relinks 0x00A4EC60..; calls RenderMode_CreateMethod four times with 0x00548258..230 and stores the results at 0x00548200..0x0054820C.
+- Fixture provenance: One case seeds 0xFF in the first and last 0x40 bytes of the cleared span plus the global blocks, so a wrong clear length is visible at both boundaries, and passes no arguments.
+- Observables compared: the boundary windows and global blocks after the call versus retail
+- Side effects: c, l, e, a, r, s,  , t, h, e,  , s, p, a, n, ,,  , r, e, l, i, n, k, s,  , g, l, o, b, a, l, s, ,,  , c, a, l, l, s,  , R, e, n, d, e, r, M, o, d, e, _, C, r, e, a, t, e, M, e, t, h, o, d,  , f, o, u, r,  , t, i, m, e, s,  , (, n, a, t, i, v, e, )
+- Test result: 1 dedicated case passed against retail; golden vector recorded.
+- Limitations: Only the boundary windows are watched rather than the whole 43 KiB cleared span; the start and end windows pin the length.
+- Notes: the pointer-walk clear was rewritten to an indexed guest clear and the store_subpiece8 to a guest byte store.
+
+### `PointLightObj_GetInfo` @ `0x005313F0`
+
+- Source: `src/misc/PointLightObj_GetInfo.c`
+- Test: `tests/native/test_PointLightObj_GetInfo.py::test_PointLightObj_GetInfo`
+- Oracle provenance: US retail 0x005313F0: rep movsd 6 words from [arg1+0x20] to arg2; stores zero/1.0 fixed lights at +0x18..+0x48; copies [arg1+0x74] to +0x4c; if [arg2+0x50] is non-null copies the ten bytes at 0x0054F830.
+- Fixture provenance: Two cases seed a source object with distinct words at +0x20..+0x37 and +0x74, an info buffer with the name pointer null or set, and the ten-byte name string.
+- Observables compared: the info buffer and name buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , i, n, f, o,  , b, u, f, f, e, r,  , a, n, d,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two pointer states are exercised.
+- Notes: igi_subpiece32/16 string reads rewritten to guest reads.
+
+### `RigidDynCubeObj_GetEvent1` @ `0x004C56E0`
+
+- Source: `src/anim/RigidDynCubeObj_GetEvent1.c`
+- Test: `tests/native/test_RigidDynCubeObj_GetEvent1.py::test_RigidDynCubeObj_GetEvent1`
+- Oracle provenance: US retail 0x004C56E0: mov al, byte ptr [0x00547F3C+1]; ret.
+- Fixture provenance: Five cases place the value in byte +1 of the dword at 0x00547F3C with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the low byte of eax is defined by retail; the harness compares the full masked return with the event table mask.
+- Notes: igi_subpiece8 +1 rewritten to the guest byte read.
+
+### `RigidDynCubeObj_GetEvent2` @ `0x004C56F0`
+
+- Source: `src/anim/RigidDynCubeObj_GetEvent2.c`
+- Test: `tests/native/test_RigidDynCubeObj_GetEvent2.py::test_RigidDynCubeObj_GetEvent2`
+- Oracle provenance: US retail 0x004C56F0: mov al, byte ptr [0x00547F3C+2]; ret.
+- Fixture provenance: Five cases place the value in byte +2 of the dword at 0x00547F3C with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the low byte of eax is defined by retail; the harness compares the full masked return with the event table mask.
+- Notes: igi_subpiece8 +2 rewritten to the guest byte read.
+
+### `RigidDynCubeObj_GetEvent3` @ `0x004C5700`
+
+- Source: `src/anim/RigidDynCubeObj_GetEvent3.c`
+- Test: `tests/native/test_RigidDynCubeObj_GetEvent3.py::test_RigidDynCubeObj_GetEvent3`
+- Oracle provenance: US retail 0x004C5700: mov al, byte ptr [0x00547F3C+3]; ret.
+- Fixture provenance: Five cases place the value in byte +3 of the dword at 0x00547F3C with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the low byte of eax is defined by retail; the harness compares the full masked return with the event table mask.
+- Notes: igi_subpiece8 +3 rewritten to the guest byte read.
+
+### `ScreenGrab_ParamsChanged` @ `0x004EE600`
+
+- Source: `src/render/ScreenGrab_ParamsChanged.c`
+- Test: `tests/native/test_ScreenGrab_ParamsChanged.py::test_ScreenGrab_ParamsChanged`
+- Oracle provenance: US retail 0x004EE600: if [arg+0x20] is null allocates 0xB bytes and copies the eleven-byte name table 0x0054DCCC..; branch on +0x24 sets 0x0054DCBC=100000 and 0x00A70C5B=1 on the rising edge, else clears 0x00A70C5B and copies +0x24 to +0x25.
+- Fixture provenance: Three cases pass the already-allocated pointer so the name-allocation branch is not entered (the heap address differs between the src allocator and the oracle HeapAlloc stub), and cover the idle, rising-edge and steady states through the +0x24/+0x25 flags.
+- Observables compared: the group bytes and the two watched globals after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r,  , w, h, e, n,  , a, l, l, o, c, a, t, e, d,  , (, s, k, i, p, p, e, d,  , i, n,  , t, h, e, s, e,  , c, a, s, e, s, ),  , a, n, d,  , u, p, d, a, t, e, s,  , t, h, e,  , l, a, t, c, h,  , g, l, o, b, a, l, s
+- Test result: 3 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The allocation branch is not in the case set because the native allocator and the oracle HeapAlloc stub return different guest addresses, so the stored pointer cannot match byte for byte.
+- Notes: the name copy was rewritten to guest reads; the pointer store is a 32-bit guest word.
+
+### `SectorObject_GetType` @ `0x004DEE80`
+
+- Source: `src/object/SectorObject_GetType.c`
+- Test: `tests/native/test_SectorObject_GetType.py::test_SectorObject_GetType`
+- Oracle provenance: US retail 0x004DEE80: mov ax, word ptr [0x00548696]; ret. The high word at 0x00548694+2.
+- Fixture provenance: Five cases pack the low word as 0xDEAD and sweep the high word 0x0000, 0x0001, 0x7FFF, 0x8000, 0xFFFF.
+- Observables compared: eax (16-bit) versus retail, the watched 4-byte global after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece16 +2 rewritten to the guest word read.
+
+### `SplinePathNode_GetInfo` @ `0x005199D0`
+
+- Source: `src/anim/SplinePathNode_GetInfo.c`
+- Test: `tests/native/test_SplinePathNode_GetInfo.py::test_SplinePathNode_GetInfo`
+- Oracle provenance: US retail 0x005199D0: rep movsd 6 words from [arg1+0x20] to arg2; rep movsd 10 words from [arg1+0x38] to arg2+0x24; stores 0x46A00000 at +0x4c; non-null [arg2+0x50] copies the fourteen bytes at 0x0054ED68.
+- Fixture provenance: Two cases seed a source object with distinct words at +0x20..+0x37 and +0x38..+0x5f, an info buffer with the name pointer null or set, and the fourteen-byte name string.
+- Observables compared: the info buffer and name buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , i, n, f, o,  , b, u, f, f, e, r,  , a, n, d,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two pointer states are exercised.
+- Notes: the two pointer-walk copy loops were rewritten to indexed guest copies.
+
+### `SpotLightObj_GetInfo` @ `0x00531480`
+
+- Source: `src/misc/SpotLightObj_GetInfo.c`
+- Test: `tests/native/test_SpotLightObj_GetInfo.py::test_SpotLightObj_GetInfo`
+- Oracle provenance: US retail 0x00531480: same six-word copy from [arg1+0x20], fixed 1.0 light fields at +0x18..+0x48, [arg1+0x74] to +0x4c; non-null [arg2+0x50] copies the ten bytes at 0x0054F83C.
+- Fixture provenance: Two cases seed a source object with distinct words, an info buffer with the name pointer null or set, and the ten-byte name string at 0x0054F83C.
+- Observables compared: the info buffer and name buffer after the call versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , i, n, f, o,  , b, u, f, f, e, r,  , a, n, d,  , t, h, e,  , n, a, m, e,  , b, u, f, f, e, r
+- Test result: 2 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Only the two pointer states are exercised.
+- Notes: igi_subpiece32/16 string reads rewritten to guest reads.
+
+### `Train_ReadInputHandler` @ `0x0042B2F0`
+
+- Source: `src/vehicle/Train_ReadInputHandler.c`
+- Test: `tests/native/test_Train_ReadInputHandler.py::test_Train_ReadInputHandler`
+- Oracle provenance: US retail 0x0042B2F0: writes 0xBF800000 to the first word of *msg, then per-key throttle values from 0x00C28C62.. to the second word when the 0x00C28C7F/0x00C28CFF activation keys are held; spans the whole 0x3DCCCCCD..0x3F800000 table.
+- Fixture provenance: Three cases seed the 0x200-byte key block and pass a real message-pointer pair pointing at two sentinel words; cases cover no keys, the forward key 0x00C28C64 and the active branch with its negative counterpart clear.
+- Observables compared: both message words after the call versus retail, the key block after the call, eax versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , t, w, o,  , m, e, s, s, a, g, e,  , w, o, r, d, s
+- Test result: 3 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Not every key of the eleven-entry table is pressed in the fixture; the 0x00C28C64 case and the idle case pin the offsets.
+- Notes: the byte subpiece reads (+2/+3) rewritten to guest reads.
+
+### `WeaponType_Close` @ `0x00414810`
+
+- Source: `src/weapon/WeaponType_Close.c`
+- Test: `tests/native/test_WeaponType_Close.py::test_WeaponType_Close`
+- Oracle provenance: US retail 0x00414810: four ParamEnum_Free calls; loop over the 0x0057B18C count with stride 0x6E8 bytes freeing two pointers at each slot; seven TaskEvent_Free calls on the bytes of the two event dwords at 0x005391AC/0x005391B0; clears the count.
+- Fixture provenance: Three cases count 0, 1 and 2 with zeroed slots (so the frees are skipped) and the four ParamEnum headers seeded with the empty self-linked layout; the event dwords carry 0x44332211 and 0x88776655 so all seven byte extractions differ.
+- Observables compared: the table slots, event dword bytes and count after the call versus retail, eax versus retail
+- Side effects: f, r, e, e, s,  , t, a, b, l, e,  , p, o, i, n, t, e, r, s,  , w, h, e, n,  , n, o, n, -, z, e, r, o, ,,  , c, l, e, a, r, s,  , t, h, e,  , P, a, r, a, m, E, n, u, m,  , l, i, s, t,  , h, e, a, d, s,  , (, e, m, p, t, y,  , h, e, r, e, ), ,,  , u, p, d, a, t, e, s,  , t, h, e,  , e, v, e, n, t,  , t, a, b, l, e,  , b, y, t, e, s,  , a, n, d,  , z, e, r, o, s,  , t, h, e,  , c, o, u, n, t
+- Test result: 3 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The Mem_Free path for a non-zero slot is not exercised because the fixture cannot seed a real Mem_Alloc block from the test; the loop body runs with zero slots.
+- Notes: the eight byte subpiece reads and the pointer-walk loop were rewritten onto guest memory; the table loop indexes 0x0056E938 + index*0x6E8.
+
+### `WeaponType_GetInitEvent` @ `0x00413B10`
+
+- Source: `src/weapon/WeaponType_GetInitEvent.c`
+- Test: `tests/native/test_WeaponType_GetInitEvent.py::test_WeaponType_GetInitEvent`
+- Oracle provenance: US retail 0x00413B10: movzx eax, byte ptr [0x005391AD]; ret. Byte +1 of the 0x005391AC dword.
+- Fixture provenance: Five cases place the value in byte +1 with 0xAA/0x55/0xCC sentinels in the other bytes; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: As Weapon_GetFireEvent: the neighbours are sentinels.
+- Notes: igi_subpiece8 +1 rewritten to the guest byte read.
+
+### `WeaponType_GetSizeEvent2` @ `0x00413B30`
+
+- Source: `src/weapon/WeaponType_GetSizeEvent2.c`
+- Test: `tests/native/test_WeaponType_GetSizeEvent2.py::test_WeaponType_GetSizeEvent2`
+- Oracle provenance: US retail 0x00413B30: movzx eax, byte ptr [0x005391AF]; ret. Byte +3 of the 0x005391AC dword.
+- Fixture provenance: Five cases place the value in byte +3 with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece8 +3 rewritten to the guest byte read.
+
+### `Weapon_GetFireEvent` @ `0x00413B20`
+
+- Source: `src/weapon/Weapon_GetFireEvent.c`
+- Test: `tests/native/test_Weapon_GetFireEvent.py::test_Weapon_GetFireEvent`
+- Oracle provenance: US retail 0x00413B20: 0F B6 05 AE 91 53 00 movzx eax, byte ptr [0x005391AE]; C3 ret. The body reads byte +2 of the 0x005391AC event dword.
+- Fixture provenance: Five cases seed the dword at 0x005391AC with 0xAA/0x55/value/0xCC so only the third byte varies; the value sweeps 0x00, 0x01, 0x7F, 0x80, 0xFF. The watched window is the dword itself.
+- Observables compared: eax (zero-extended byte) versus retail, the 0x005391AC dword after the call versus retail
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded (tests/golden/weapon/Weapon_GetFireEvent.json).
+- Limitations: Neighbour bytes are sentinels rather than flushed memory values; the offset, not the neighbours, is what the case proves.
+- Notes: The helper token igi_subpiece8(&globalData_005391ac, 2) was rewritten to the guest-memory byte read.
+
+### `Weapon_GetTypeEvent` @ `0x00413B50`
+
+- Source: `src/weapon/Weapon_GetTypeEvent.c`
+- Test: `tests/native/test_Weapon_GetTypeEvent.py::test_Weapon_GetTypeEvent`
+- Oracle provenance: US retail 0x00413B50: movzx eax, byte ptr [0x005391B1]; ret. Byte +1 of the 0x005391B0 dword.
+- Fixture provenance: Five cases place the value in byte +1 with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece8 +1 rewritten to the guest byte read.
+
+### `Weapon_GetUnusedPointsEvent` @ `0x00413B60`
+
+- Source: `src/weapon/Weapon_GetUnusedPointsEvent.c`
+- Test: `tests/native/test_Weapon_GetUnusedPointsEvent.py::test_Weapon_GetUnusedPointsEvent`
+- Oracle provenance: US retail 0x00413B60: movzx eax, byte ptr [0x005391B2]; ret. Byte +2 of the 0x005391B0 dword.
+- Fixture provenance: Five cases place the value in byte +2 with distinct neighbours; boundary values 0x00, 0x01, 0x7F, 0x80, 0xFF.
+- Observables compared: eax versus retail, the watched dword after the call
+- Side effects: n, o, n, e, :,  , r, e, a, d, -, o, n, l, y
+- Test result: 5 dedicated cases passed against retail; golden vector recorded.
+- Limitations: Neighbours are sentinels.
+- Notes: igi_subpiece8 +2 rewritten to the guest byte read.
+
+### `TaskType_UpdateMasks` @ `0x004014B0`
+
+- Source: `src/qtask/TaskType_UpdateMasks.c`
+- Test: `tests/native/test_TaskType_UpdateMasks.py::test_TaskType_UpdateMasks`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004014B0: 0x004014B0: push esi; push edi; xor edi,edi; mov esi,0x00AF5F08; loop: mov al,[esi-3]; test al,al; je skip; push edi; call 0x004014E0 (TaskType_GetMask); add esp,4; mov [esi],ax; skip: add esi,0x30; inc edi; cmp esi,0x00AFA708; jl loop; pop edi; pop esi; ret -- walks the 768 type entries in 0x30-byte steps and rewrites the handler mask of every used entry
+- Fixture provenance: tests/native/test_TaskType_UpdateMasks.py seeds the walk region with used bytes at entries 0 and 1, a 16-slot handler table (two live slots), and the handler rows TaskType_GetMask reads; it compares the whole 0x4800-byte walk window and every other touched byte against US retail.
+- Observables compared: the 0x4800-byte walk window at 0x00AF5F08 byte for byte versus retail, the masks TaskType_GetMask produces, written through the entry pointer
+- Side effects: R, e, w, r, i, t, e, s,  , t, h, e,  , 1, 6, -, b, i, t,  , h, a, n, d, l, e, r,  , m, a, s, k,  , a, t,  , [, 0, x, 0, 0, A, F, 5, F, 0, 8,  , +,  , e, n, t, r, y, *, 0, x, 3, 0, ],  , f, o, r,  , e, v, e, r, y,  , u, s, e, d,  , t, y, p, e,  , e, n, t, r, y, .
+- Test result: dedicated case green against the retail oracle in this worktree; mutation round reddened the case while the native stayed active; the golden vector was recorded at this head
+- Limitations: The fixture seeds used entries at indices 0 and 1 in 0x30-byte steps; entries beyond that are unused in the sweep.
+- Notes: Callee-chain activation: TaskType_New has 240 inactive dependents and TaskType_UpdateMasks is its callee.
+
+### `TaskType_New` @ `0x00401900`
+
+- Source: `src/qtask/TaskType_New.c`
+- Test: `tests/native/test_TaskType_New.py::test_TaskType_New`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00401900: 0x00401900: push ebp; xor ebp,ebp; mov eax,0xAF5F05; loop over the 0x30-byte type table for the first unused entry; fill size at 0xAF5EE4+entry, name at 0xAF5EE0+entry, parent word at 0xAF5EE8+entry, mask at 0xAF5F0C+entry (0x20000000 for the builtin parent 0x181, else copied from the parent row), optionally Pool_Init; for a non-builtin parent copy 0xFE handler rows at 0x600 bytes each; call TaskType_UpdateMasks (0x004014B0); 0x004019E5: mov ax,bp; pop ...; ret -- the return value is the 16-bit entry index in ax
+- Fixture provenance: tests/native/test_TaskType_New.py seeds the type table at 0x00AF5EE0 with N used entries and calls TaskType_New(name, size, parent, pool_count) for a free first entry, a free second entry and an inherited parent; it compares eax and the whole 8-entry table window against US retail.
+- Observables compared: eax (the 16-bit entry index) versus retail, the type table window 0x00AF5EE0..+0x180 byte for byte versus retail, the handler rows copied for an inherited parent
+- Side effects: F, i, l, l, s,  , t, h, e,  , f, i, r, s, t,  , f, r, e, e,  , t, y, p, e,  , e, n, t, r, y, ,,  , m, a, y,  , P, o, o, l, _, I, n, i, t,  , i, t, s,  , p, o, o, l, ,,  , c, o, p, i, e, s,  , h, a, n, d, l, e, r,  , r, o, w, s,  , f, o, r,  , a,  , n, o, n, -, b, u, i, l, t, i, n,  , p, a, r, e, n, t, ,,  , r, e, w, r, i, t, e, s,  , m, a, s, k, s,  , t, h, r, o, u, g, h,  , T, a, s, k, T, y, p, e, _, U, p, d, a, t, e, M, a, s, k, s,  , a, n, d,  , r, e, t, u, r, n, s,  , t, h, e,  , e, n, t, r, y,  , i, n, d, e, x, .
+- Test result: dedicated case green against the retail oracle in this worktree; mutation round reddened the case while the native stayed active; the golden vector was recorded at this head
+- Limitations: The pool_count path calls Pool_Init and HeapAlloc, which the oracle does not stub; it is not swept here.; The error path (table full) calls Error_Show and hangs in retail and is not seeded.
+- Notes: Callee-chain activation: TaskType_New has 240 inactive dependents and TaskType_UpdateMasks is its callee.
+
+### `HumanAI_GetEventSlot` @ `0x00450C80`
+
+- Source: `src/human/HumanAI_GetEventSlot.c`
+- Test: `tests/native/test_HumanAI_GetEventSlot.py::test_HumanAI_GetEventSlot_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450C80: `mov al, byte [0x0053C922]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C922], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_HumanAI_GetEventSlot.py seeds the byte at 0x0053C922 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053C922 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `HumanAI_GetDoorSlot` @ `0x00450CA0`
+
+- Source: `src/human/HumanAI_GetDoorSlot.c`
+- Test: `tests/native/test_HumanAI_GetDoorSlot.py::test_HumanAI_GetDoorSlot_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450CA0: `mov al, byte [0x0053C923]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C923], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_HumanAI_GetDoorSlot.py seeds the byte at 0x0053C923 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053C923 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `HumanAI_GetEvent3Slot` @ `0x00450CC0`
+
+- Source: `src/human/HumanAI_GetEvent3Slot.c`
+- Test: `tests/native/test_HumanAI_GetEvent3Slot.py::test_HumanAI_GetEvent3Slot_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450CC0: `mov al, byte [0x0053C924]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053C924], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_HumanAI_GetEvent3Slot.py seeds the byte at 0x0053C924 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053C924 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `Human_GetEvent0` @ `0x00460BF0`
+
+- Source: `src/human/Human_GetEvent0.c`
+- Test: `tests/native/test_Human_GetEvent0.py::test_Human_GetEvent0_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00460BF0: `mov al, byte [0x0053F314]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F314], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_Human_GetEvent0.py seeds the byte at 0x0053F314 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053F314 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `Human_GetEvent1` @ `0x00460C10`
+
+- Source: `src/human/Human_GetEvent1.c`
+- Test: `tests/native/test_Human_GetEvent1.py::test_Human_GetEvent1_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00460C10: `mov al, byte [0x0053F315]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F315], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_Human_GetEvent1.py seeds the byte at 0x0053F315 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053F315 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `ComputerObject_GetEvent0` @ `0x00467D90`
+
+- Source: `src/menu/ComputerObject_GetEvent0.c`
+- Test: `tests/native/test_ComputerObject_GetEvent0.py::test_ComputerObject_GetEvent0_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00467D90: `mov al, byte [0x0053F582]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F582], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_ComputerObject_GetEvent0.py seeds the byte at 0x0053F582 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053F582 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `ComputerObject_GetEvent1` @ `0x00467DB0`
+
+- Source: `src/menu/ComputerObject_GetEvent1.c`
+- Test: `tests/native/test_ComputerObject_GetEvent1.py::test_ComputerObject_GetEvent1_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00467DB0: `mov al, byte [0x0053F583]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F583], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_ComputerObject_GetEvent1.py seeds the byte at 0x0053F583 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053F583 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `ComputerObject_GetEvent2` @ `0x00467DD0`
+
+- Source: `src/menu/ComputerObject_GetEvent2.c`
+- Test: `tests/native/test_ComputerObject_GetEvent2.py::test_ComputerObject_GetEvent2_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00467DD0: `mov al, byte [0x0053F584]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0053F584], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_ComputerObject_GetEvent2.py seeds the byte at 0x0053F584 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0053F584 after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `AIGraph_GetEvent` @ `0x005096A0`
+
+- Source: `src/ai/AIGraph_GetEvent.c`
+- Test: `tests/native/test_AIGraph_GetEvent.py::test_AIGraph_GetEvent_returns_the_stored_slot`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005096A0: `mov al, byte [0x0054E83E]; cmp al, 0xff; jne ret; push 0; call TaskEvent_Alloc; add esp, 4; mov [0x0054E83E], al; ret` — the function returns the event slot stored in its byte global, allocating it only when it is 0xFF.
+- Fixture provenance: tests/native/test_AIGraph_GetEvent.py seeds the byte at 0x0054E83E with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.
+- Observables compared: eax (the stored slot) against retail, the byte at 0x0054E83E after the call against retail
+- Side effects: N, o, n, e,  , o, n,  , t, h, e,  , s, w, e, p, t,  , p, a, t, h, :,  , t, h, e,  , s, l, o, t,  , i, s,  , n, o, n, -, 0, x, F, F, ,,  , s, o,  , T, a, s, k, E, v, e, n, t, _, A, l, l, o, c,  , i, s,  , n, o, t,  , c, a, l, l, e, d, .
+- Test result: Three dedicated differential cases pass against the retail oracle (h.check IDENTICAL); golden vector recorded for the same cases.
+- Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
+
+### `AlarmLight_Activate` @ `0x0043A710`
+
+- Source: `src/world/AlarmLight_Activate.c`
+- Test: `tests/native/test_AlarmLight_Activate.py::test_AlarmLight_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0043A710: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x1a2]; test al, al; jne 0x43a787; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x1a2], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b68c; push edx; call 0x4a53b3; lea eax, [esi + 0x1a0]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x53c2c0; push eax; call 0x4a53b3; add esi, 0x1a1; lea ecx, [esp + 0x6c]; push esi; push ecx; call 0x4b7ee0; add esp, 0x30; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x1A2 when it is zero and registers the script symbols through RegisterBool8 at object+0x1a0, RegisterBool8 at object+0x1a1, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `AnimTask_RegisterSymbols` @ `0x004F3BA0`
+
+- Source: `src/anim/AnimTask_RegisterSymbols.c`
+- Test: `tests/native/test_AnimTask_RegisterSymbols.py::test_AnimTask_RegisterSymbols`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3BA0: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x200f5]; test al, al; jne 0x4f3c17; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x200f5], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53ba44; push edx; call 0x4a53b3; lea eax, [esi + 0x200f4]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x541254; push eax; call 0x4a53b3; add esi, 0x20154; lea ecx, [esp + 0x6c]; push esi; push ecx; call 0x4b7fa0; add esp, 0x30; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x200F5 when it is zero and registers the script symbols through RegisterBool8 at object+0x200f4, RegisterInt2 at object+0x20154, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `AreaActivate_Activate` @ `0x00504530`
+
+- Source: `src/world/AreaActivate_Activate.c`
+- Test: `tests/native/test_AreaActivate_Activate.py::test_AreaActivate_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00504530: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0xb5]; test al, al; jne 0x504582; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0xb5], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x54e6b0; push edx; call 0x4a53b3; add esi, 0xa8; lea eax, [esp + 0x58]; push esi; push eax; call 0x4b7e80; add esp, 0x1c; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0xB5 when it is zero and registers the script symbols through RegisterInt at object+0xa8, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `Cabinet_AddSymbols` @ `0x004449C0`
+
+- Source: `src/world/Cabinet_AddSymbols.c`
+- Test: `tests/native/test_Cabinet_AddSymbols.py::test_Cabinet_AddSymbols`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004449C0: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x129]; test al, al; jne 0x444a63; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x129], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53c4f4; push edx; call 0x4a53b3; lea eax, [esi + 0x11f]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x53c4e4; push eax; call 0x4a53b3; lea ecx, [esi + 0x120]; lea edx, [esp + 0x6c]; push ecx; push edx; call 0x4b7ee0; lea eax, [esp + 0x34]; lea ecx, [esp + 0x74]; push eax; push 0x53c6dc; push ecx; call 0x4a53b3; add esi, 0x128; lea edx, [esp + 0x80]; push esi; push edx; call 0x4b7ee0; add esp, 0x44; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x129 when it is zero and registers the script symbols through RegisterBool8 at object+0x11f, RegisterBool8 at object+0x120, RegisterBool8 at object+0x128, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `Car_RegisterSymbols` @ `0x0042FCE0`
+
+- Source: `src/vehicle/Car_RegisterSymbols.c`
+- Test: `tests/native/test_Car_RegisterSymbols.py::test_Car_RegisterSymbols`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0042FCE0: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x2ed4]; test al, al; jne 0x42fd32; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x2ed4], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53be2c; push edx; call 0x4a53b3; add esi, 0x2ed5; lea eax, [esp + 0x58]; push esi; push eax; call 0x4b7ee0; add esp, 0x1c; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x2ED4 when it is zero and registers the script symbols through RegisterBool8 at object+0x2ed5, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `ConditionalContainer_Activate` @ `0x00487920`
+
+- Source: `src/sound/ConditionalContainer_Activate.c`
+- Test: `tests/native/test_ConditionalContainer_Activate.py::test_ConditionalContainer_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00487920: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x111]; test al, al; jne 0x487972; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x111], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53ba44; push edx; call 0x4a53b3; add esi, 0x110; lea eax, [esp + 0x58]; push esi; push eax; call 0x4b7ee0; add esp, 0x1c; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x111 when it is zero and registers the script symbols through RegisterBool8 at object+0x110, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `ConditionalSound_Activate` @ `0x004253C0`
+
+- Source: `src/sound/ConditionalSound_Activate.c`
+- Test: `tests/native/test_ConditionalSound_Activate.py::test_ConditionalSound_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004253C0: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0xb4]; test al, al; jne 0x42548b; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0xb4], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53ba44; push edx; call 0x4a53b3; lea eax, [esi + 0xb0]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x53ba34; push eax; call 0x4a53b3; lea ecx, [esi + 0xb1]; lea edx, [esp + 0x6c]; push ecx; push edx; call 0x4b7ee0; lea eax, [esp + 0x34]; lea ecx, [esp + 0x74]; push eax; push 0x53ba24; push ecx; call 0x4a53b3; lea edx, [esi + 0xb2]; lea eax, [esp + 0x80]; push edx; push eax; call 0x4b7ee0; add esp, 0x44; lea ecx, [esp + 4]; lea edx, [esp + 0x44]; push ecx; push 0x53ba14; push edx; call 0x4a53b3; add esi, 0xac; lea eax, [esp + 0x50]; push esi; push eax; call 0x4b7fa0; add esp, 0x14; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0xB4 when it is zero and registers the script symbols through RegisterBool8 at object+0xb0, RegisterBool8 at object+0xb1, RegisterBool8 at object+0xb2, RegisterInt2 at object+0xac, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `ControlsMenu_Activate` @ `0x00423CB0`
+
+- Source: `src/menu/ControlsMenu_Activate.c`
+- Test: `tests/native/test_ControlsMenu_Activate.py::test_ControlsMenu_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00423CB0: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x358]; test al, al; jne 0x423d27; lea eax, [esp + 4]; push esi; push eax; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b900; push edx; call 0x4a53b3; lea eax, [esi + 0x354]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7fa0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x53b8f4; push eax; call 0x4a53b3; lea ecx, [esi + 0x35a]; lea edx, [esp + 0x6c]; push ecx; push edx; call 0x4b7ee0; add esp, 0x30; mov byte ptr [esi + 0x358], 1; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x358 when it is zero and registers the script symbols through RegisterInt2 at object+0x354, RegisterBool8 at object+0x35a, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `CutScene_RegisterVarsHandler` @ `0x004F4FB0`
+
+- Source: `src/cutscene/CutScene_RegisterVarsHandler.c`
+- Test: `tests/native/test_CutScene_RegisterVarsHandler.py::test_CutScene_RegisterVarsHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F4FB0: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x62]; test al, al; jne 0x4f5040; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x62], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53ba44; push edx; call 0x4a53b3; lea eax, [esi + 0x60]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x53c804; push eax; call 0x4a53b3; lea ecx, [esi + 0x61]; lea edx, [esp + 0x6c]; push ecx; push edx; call 0x4b7ee0; lea eax, [esp + 0x34]; lea ecx, [esp + 0x74]; push eax; push 0x541254; push ecx; call 0x4a53b3; add esi, 0x64; lea edx, [esp + 0x80]; push esi; push edx; call 0x4b7e80; add esp, 0x44; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x62 when it is zero and registers the script symbols through RegisterBool8 at object+0x60, RegisterBool8 at object+0x61, RegisterInt, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `Door_AddSymbols` @ `0x00447A90`
+
+- Source: `src/world/Door_AddSymbols.c`
+- Test: `tests/native/test_Door_AddSymbols.py::test_Door_AddSymbols`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00447A90: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x19e]; test al, al; jne 0x447bd0; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x19e], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53c7d0; push edx; call 0x4a53b3; lea eax, [esi + 0x198]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x53c7c4; push eax; call 0x4a53b3; lea ecx, [esi + 0x199]; lea edx, [esp + 0x6c]; push ecx; push edx; call 0x4b7ee0; lea eax, [esp + 0x34]; lea ecx, [esp + 0x74]; push eax; push 0x53c7b8; push ecx; call 0x4a53b3; lea edx, [esi + 0x19a]; lea eax, [esp + 0x80]; push edx; push eax; call 0x4b7ee0; add esp, 0x44; lea ecx, [esp + 4]; lea edx, [esp + 0x44]; push ecx; push 0x53c7a8; push edx; call 0x4a53b3; lea eax, [esi + 0x19c]; lea ecx, [esp + 0x50]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x18]; lea eax, [esp + 0x58]; push edx; push 0x53c798; push eax; call 0x4a53b3; lea ecx, [esi + 0x19b]; lea edx, [esp + 0x64]; push ecx; push edx; call 0x4b7ee0; lea eax, [esp + 0x2c]; lea ecx, [esp + 0x6c]; push eax; push 0x53c78c; push ecx; call 0x4a53b3; lea edx, [esi + 0x19d]; lea eax, [esp + 0x78]; push edx; push eax; call 0x4b7ee0; lea ecx, [esp + 0x40]; lea edx, [esp + 0x80]; push ecx; push 0x53c778; push edx; call 0x4a53b3; add esp, 0x48; add esi, 0x298; push esi; lea eax, [esp + 0x48]; push eax; call 0x4b7fa0; add esp, 8; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x19E when it is zero and registers the script symbols through RegisterBool8 at object+0x198, RegisterBool8 at object+0x199, RegisterBool8 at object+0x19a, RegisterBool8 at object+0x19c, RegisterBool8 at object+0x19b, RegisterBool8 at object+0x19d, RegisterInt2 at object+0x298, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `EditVariable_Activate` @ `0x00488AD0`
+
+- Source: `src/editvariable/EditVariable_Activate.c`
+- Test: `tests/native/test_EditVariable_Activate.py::test_EditVariable_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00488AD0: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0xdc]; test al, al; jne 0x488b22; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0xdc], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b6d8; push edx; call 0x4a53b3; add esi, 0xd8; lea eax, [esp + 0x58]; push esi; push eax; call 0x4b7fa0; add esp, 0x1c; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0xDC when it is zero and registers the script symbols through RegisterInt2 at object+0xd8, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `ExplodeObject_RegisterVarsHandler` @ `0x00481F90`
+
+- Source: `src/fx/ExplodeObject_RegisterVarsHandler.c`
+- Test: `tests/native/test_ExplodeObject_RegisterVarsHandler.py::test_ExplodeObject_RegisterVarsHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00481F90: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x191]; test al, al; jne 0x481fe2; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x191], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53be2c; push edx; call 0x4a53b3; add esi, 0x190; lea eax, [esp + 0x58]; push esi; push eax; call 0x4b7ee0; add esp, 0x1c; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x191 when it is zero and registers the script symbols through RegisterBool8, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `GuardGenerator_Activate` @ `0x00488430`
+
+- Source: `src/ai/GuardGenerator_Activate.c`
+- Test: `tests/native/test_GuardGenerator_Activate.py::test_GuardGenerator_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00488430: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x71]; test al, al; jne 0x4884c0; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x71], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b68c; push edx; call 0x4a53b3; lea eax, [esi + 0x70]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x5410b4; push eax; call 0x4a53b3; lea ecx, [esi + 0x72]; lea edx, [esp + 0x6c]; push ecx; push edx; call 0x4b7ee0; lea eax, [esp + 0x34]; lea ecx, [esp + 0x74]; push eax; push 0x5410a8; push ecx; call 0x4a53b3; add esi, 0x74; lea edx, [esp + 0x80]; push esi; push edx; call 0x4b7fa0; add esp, 0x44; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x71 when it is zero and registers the script symbols through RegisterBool8 at object+0x70, RegisterBool8 at object+0x72, RegisterInt2 at object+0x74, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `HumanAI_AddSymbols` @ `0x00450770`
+
+- Source: `src/human/HumanAI_AddSymbols.c`
+- Test: `tests/native/test_HumanAI_AddSymbols.py::test_HumanAI_AddSymbols`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450770: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x3ab8]; test al, al; jne 0x4507c2; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x3ab8], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53c590; push edx; call 0x4a53b3; add esi, 0x3ab9; lea eax, [esp + 0x58]; push esi; push eax; call 0x4b7ee0; add esp, 0x1c; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x3AB8 when it is zero and registers the script symbols through RegisterBool8 at object+0x3ab9, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `Human_RegisterVarsHandler` @ `0x00460850`
+
+- Source: `src/human/Human_RegisterVarsHandler.c`
+- Test: `tests/native/test_Human_RegisterVarsHandler.py::test_Human_RegisterVarsHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00460850: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0xcf4]; test al, al; jne 0x4608c7; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0xcf4], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53f438; push edx; call 0x4a53b3; lea eax, [esi + 0xcf5]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x53f42c; push eax; call 0x4a53b3; add esi, 0xfc; lea ecx, [esp + 0x6c]; push esi; push ecx; call 0x4b7fa0; add esp, 0x30; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0xCF4 when it is zero and registers the script symbols through RegisterBool8 at object+0xcf5, RegisterInt2 at object+0xfc, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `InputBox_Activate` @ `0x0041DB30`
+
+- Source: `src/menu/InputBox_Activate.c`
+- Test: `tests/native/test_InputBox_Activate.py::test_InputBox_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041DB30: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x194]; test al, al; jne 0x41db81; lea eax, [esp + 4]; push esi; push eax; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b668; push edx; call 0x4a53b3; lea eax, [esi + 0x54]; push 0x28; lea ecx, [esp + 0x5c]; push eax; push ecx; call 0x4b8030; add esp, 0x20; mov byte ptr [esi + 0x194], 1; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x194 when it is zero and registers the script symbols through RegisterString at object+0x54, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `LevelTimer_Register` @ `0x0051BCC0`
+
+- Source: `src/core/LevelTimer_Register.c`
+- Test: `tests/native/test_LevelTimer_Register.py::test_LevelTimer_Register`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051BCC0: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x68]; test al, al; jne 0x51bd2b; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x68], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53ba44; push edx; call 0x4a53b3; lea eax, [esi + 0x60]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x541254; push eax; call 0x4a53b3; add esi, 0x64; lea ecx, [esp + 0x6c]; push esi; push ecx; call 0x4b7e80; add esp, 0x30; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x68 when it is zero and registers the script symbols through RegisterBool8 at object+0x60, RegisterInt, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `ListBox_Activate` @ `0x0041F1E0`
+
+- Source: `src/menu/ListBox_Activate.c`
+- Test: `tests/native/test_ListBox_Activate.py::test_ListBox_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041F1E0: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0xbf0]; test al, al; jne 0x41f232; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0xbf0], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b5e4; push edx; call 0x4a53b3; add esi, 0xbe8; lea eax, [esp + 0x58]; push esi; push eax; call 0x4b7fa0; add esp, 0x1c; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0xBF0 when it is zero and registers the script symbols through RegisterInt2 at object+0xbe8, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `SCamera_AddSymbols` @ `0x00442890`
+
+- Source: `src/scamera/SCamera_AddSymbols.c`
+- Test: `tests/native/test_SCamera_AddSymbols.py::test_SCamera_AddSymbols`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00442890: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x171]; test al, al; jne 0x44295b; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x171], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53c590; push edx; call 0x4a53b3; lea eax, [esi + 0x169]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x53c66c; push eax; call 0x4a53b3; lea ecx, [esi + 0x16a]; lea edx, [esp + 0x6c]; push ecx; push edx; call 0x4b7ee0; lea eax, [esp + 0x34]; lea ecx, [esp + 0x74]; push eax; push 0x53c658; push ecx; call 0x4a53b3; lea edx, [esi + 0x16c]; lea eax, [esp + 0x80]; push edx; push eax; call 0x4b7fa0; add esp, 0x44; lea ecx, [esp + 4]; lea edx, [esp + 0x44]; push ecx; push 0x53be2c; push edx; call 0x4a53b3; add esi, 0x170; lea eax, [esp + 0x50]; push esi; push eax; call 0x4b7ee0; add esp, 0x14; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x171 when it is zero and registers the script symbols through RegisterBool8 at object+0x169, RegisterBool8 at object+0x16a, RegisterInt2 at object+0x16c, RegisterBool8 at object+0x170, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `ScrollListBox_Activate` @ `0x0041C5A0`
+
+- Source: `src/menu/ScrollListBox_Activate.c`
+- Test: `tests/native/test_ScrollListBox_Activate.py::test_ScrollListBox_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041C5A0: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x12a8]; test al, al; jne 0x41c5f2; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x12a8], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b5e4; push edx; call 0x4a53b3; add esi, 0x12a0; lea eax, [esp + 0x58]; push esi; push eax; call 0x4b7fa0; add esp, 0x1c; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x12A8 when it is zero and registers the script symbols through RegisterInt2 at object+0x12a0, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `StatusMessage_Activate` @ `0x00485770`
+
+- Source: `src/menu/StatusMessage_Activate.c`
+- Test: `tests/native/test_StatusMessage_Activate.py::test_StatusMessage_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00485770: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x1d5]; test al, al; jne 0x485860; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x1d5], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x540afc; push edx; call 0x4a53b3; lea eax, [esi + 0x1d4]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x540aec; push eax; call 0x4a53b3; lea ecx, [esi + 0x1c8]; lea edx, [esp + 0x6c]; push ecx; push edx; call 0x4b7e80; lea eax, [esp + 0x34]; lea ecx, [esp + 0x74]; push eax; push 0x540ad4; push ecx; call 0x4a53b3; lea edx, [esi + 0x1d6]; lea eax, [esp + 0x80]; push edx; push eax; call 0x4b7ee0; add esp, 0x44; lea ecx, [esp + 4]; lea edx, [esp + 0x44]; push ecx; push 0x540ac0; push edx; call 0x4a53b3; lea eax, [esi + 0x1cc]; lea ecx, [esp + 0x50]; push eax; push ecx; call 0x4b7e80; lea edx, [esp + 0x18]; lea eax, [esp + 0x58]; push edx; push 0x540aa0; push eax; call 0x4a53b3; add esi, 0x1d0; lea ecx, [esp + 0x64]; push esi; push ecx; call 0x4b7e80; add esp, 0x28; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x1D5 when it is zero and registers the script symbols through RegisterBool8 at object+0x1d4, RegisterInt at object+0x1c8, RegisterBool8 at object+0x1d6, RegisterInt at object+0x1cc, RegisterInt at object+0x1d0, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `Switch_AddSymbols` @ `0x00445860`
+
+- Source: `src/world/Switch_AddSymbols.c`
+- Test: `tests/native/test_Switch_AddSymbols.py::test_Switch_AddSymbols`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00445860: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x1cc]; test al, al; jne 0x445975; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x1cc], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b68c; push edx; call 0x4a53b3; lea eax, [esi + 0x1c0]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x53c734; push eax; call 0x4a53b3; lea ecx, [esi + 0x1c1]; lea edx, [esp + 0x6c]; push ecx; push edx; call 0x4b7ee0; lea eax, [esp + 0x34]; lea ecx, [esp + 0x74]; push eax; push 0x53c724; push ecx; call 0x4a53b3; lea edx, [esi + 0x1c4]; lea eax, [esp + 0x80]; push edx; push eax; call 0x4b7ee0; add esp, 0x44; lea ecx, [esp + 4]; lea edx, [esp + 0x44]; push ecx; push 0x53c710; push edx; call 0x4a53b3; lea eax, [esi + 0x1c5]; lea ecx, [esp + 0x50]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x18]; lea eax, [esp + 0x58]; push edx; push 0x53c2c0; push eax; call 0x4a53b3; lea ecx, [esi + 0x1c2]; lea edx, [esp + 0x64]; push ecx; push edx; call 0x4b7ee0; lea eax, [esp + 0x2c]; lea ecx, [esp + 0x6c]; push eax; push 0x53c6fc; push ecx; call 0x4a53b3; add esi, 0x1c3; lea edx, [esp + 0x78]; push esi; push edx; call 0x4b7ee0; add esp, 0x3c; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x1CC when it is zero and registers the script symbols through RegisterBool8 at object+0x1c0, RegisterBool8 at object+0x1c1, RegisterBool8 at object+0x1c4, RegisterBool8 at object+0x1c5, RegisterBool8 at object+0x1c2, RegisterBool8 at object+0x1c3, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `ToggleBox_Activate` @ `0x0041E5A0`
+
+- Source: `src/menu/ToggleBox_Activate.c`
+- Test: `tests/native/test_ToggleBox_Activate.py::test_ToggleBox_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041E5A0: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0xa8]; test al, al; jne 0x41e5f2; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0xa8], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b68c; push edx; call 0x4a53b3; add esi, 0xa4; lea eax, [esp + 0x58]; push esi; push eax; call 0x4b7e80; add esp, 0x1c; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0xA8 when it is zero and registers the script symbols through RegisterInt at object+0xa4, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
+### `Wire_Activate` @ `0x0043F700`
+
+- Source: `src/render/Wire_Activate.c`
+- Test: `tests/native/test_Wire_Activate.py::test_Wire_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0043F700: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x132]; test al, al; jne 0x43f777; lea eax, [esp + 4]; push esi; push eax; mov byte ptr [esi + 0x132], 1; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53c4f4; push edx; call 0x4a53b3; lea eax, [esi + 0x130]; lea ecx, [esp + 0x58]; push eax; push ecx; call 0x4b7ee0; lea edx, [esp + 0x20]; lea eax, [esp + 0x60]; push edx; push 0x53c4e4; push eax; call 0x4a53b3; add esi, 0x131; lea ecx, [esp + 0x6c]; push esi; push ecx; call 0x4b7ee0; add esp, 0x30; pop esi; add esp, 0xc0; ret.
+- Fixture provenance: Retail sets the activation byte at object+0x132 when it is zero and registers the script symbols through RegisterBool8 at object+0x130, RegisterBool8 at object+0x131, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.
+- Observables compared: the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , n, o, d, e, s,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared).
+- Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
+- Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
+
 ### `HumanState_Update17` @ `0x0040AA30`
 
 - Source: `src/human/HumanState_Update17.c`
@@ -5446,7 +6106,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1842 retail-evidenced functions; only the entries
+1. Manually inspect the 1897 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

@@ -1,18 +1,3 @@
-# ABI callee-cleanup evidence -- the retail return form of every native a diff activates.
-#
-# An activation is where a wrong declaration stops being academic: the body becomes reachable, and if
-# retail pops four argument dwords while our signature says three parameters, the guest stack is wrong
-# on the first call. The bridge validates `ret imm16 == 4 x params` only for a declaration that already
-# carries the marker, and `stdcall_validation` iterates functions the bridge *rejected* at
-# `stdcall-ret-imm` -- so a function refused earlier (at `abi` or `safety`) never reached either check.
-# This file is that hole's guard: the lane that activates a native records its retail return form in the
-# same PR, and `check_callee_cleanup` refuses the activation when the declaration does not describe it.
-# A native this diff activates with no row here is reported UNSUPPORTED, never passed: not knowing the
-# retail return form is not evidence that the declaration is right.
-# Row shape: `Symbol<TAB>address<TAB>cleanup<TAB>evidence`
-#   cleanup   `cdecl` (ret with no immediate) or `stdcall:0xNN` (the `ret imm16` immediate, in hex)
-#   evidence  the retail bytes and where they are, so a reader can re-check the row
-# US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
 AppMain_WinMain	0x0048F530	stdcall:0x10	c2 10 00 at 0x0048F8DE -- `ret 0x10`, the callee pops four argument dwords; the declaration now says four parameters with the __stdcall marker (this branch), so it describes this cleanup
 AIDetector_RemoveSlot	0x004894E0	cdecl	c3 at 0x004894FC -- `ret` with no immediate, cdecl (void AIDetector_RemoveSlot(AIDetectSlot * aiDetectSlot))
 AIKickGrenade_End	0x0048E230	cdecl	c3 at 0x0048E248 -- `ret` with no immediate, cdecl (void AIKickGrenade_End(HumanAI * humanAI, AIAction * aiAction))
@@ -306,65 +291,6 @@ Light_Pop	0x004DAA00	cdecl	c3 at 0x004DAA1C -- plain `ret`, caller pops (void, n
 QObj_Close	0x004D9790	cdecl	c3 at 0x004D97D0 -- plain `ret`, caller pops (void, no arguments)
 Stream_Init	0x00495A60	cdecl	c3 at 0x00495A82 -- plain `ret`, caller pops (void, no arguments)
 VirModel_SaveCount	0x004CEF30	cdecl	c3 at 0x004CEF3A -- plain `ret`, caller pops (void, no arguments)
-# ABI callee-cleanup evidence -- the retail return form of every native a diff activates.
-#
-# An activation is where a wrong declaration stops being academic: the body becomes reachable, and if
-# retail pops four argument dwords while our signature says three parameters, the guest stack is wrong
-# on the first call. The bridge validates `ret imm16 == 4 x params` only for a declaration that already
-# carries the marker, and `stdcall_validation` iterates functions the bridge *rejected* at
-# `stdcall-ret-imm` -- so a function refused earlier (at `abi` or `safety`) never reached either check.
-# This file is that hole's guard: the lane that activates a native records its retail return form in the
-# same PR, and `check_callee_cleanup` refuses the activation when the declaration does not describe it.
-# A native this diff activates with no row here is reported UNSUPPORTED, never passed: not knowing the
-# retail return form is not evidence that the declaration is right.
-# Row shape: `Symbol<TAB>address<TAB>cleanup<TAB>evidence`
-#   cleanup   `cdecl` (ret with no immediate) or `stdcall:0xNN` (the `ret imm16` immediate, in hex)
-#   evidence  the retail bytes and where they are, so a reader can re-check the row
-# US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
-
-
-
-
-
-
-# ABI callee-cleanup evidence -- the retail return form of every native a diff activates.
-#
-# An activation is where a wrong declaration stops being academic: the body becomes reachable, and if
-# retail pops four argument dwords while our signature says three parameters, the guest stack is wrong
-# on the first call. The bridge validates `ret imm16 == 4 x params` only for a declaration that already
-# carries the marker, and `stdcall_validation` iterates functions the bridge *rejected* at
-# `stdcall-ret-imm` -- so a function refused earlier (at `abi` or `safety`) never reached either check.
-# This file is that hole's guard: the lane that activates a native records its retail return form in the
-# same PR, and `check_callee_cleanup` refuses the activation when the declaration does not describe it.
-#
-# A native this diff activates with no row here is reported UNSUPPORTED, never passed: not knowing the
-# retail return form is not evidence that the declaration is right.
-#
-# Row shape: `Symbol<TAB>address<TAB>cleanup<TAB>evidence`
-#   cleanup   `cdecl` (ret with no immediate) or `stdcall:0xNN` (the `ret imm16` immediate, in hex)
-#   evidence  the retail bytes and where they are, so a reader can re-check the row
-#
-# US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
-
-# ABI callee-cleanup evidence -- the retail return form of every native a diff activates.
-#
-# An activation is where a wrong declaration stops being academic: the body becomes reachable, and if
-# retail pops four argument dwords while our signature says three parameters, the guest stack is wrong
-# on the first call. The bridge validates `ret imm16 == 4 x params` only for a declaration that already
-# carries the marker, and `stdcall_validation` iterates functions the bridge *rejected* at
-# `stdcall-ret-imm` -- so a function refused earlier (at `abi` or `safety`) never reached either check.
-# This file is that hole's guard: the lane that activates a native records its retail return form in the
-# same PR, and `check_callee_cleanup` refuses the activation when the declaration does not describe it.
-#
-# A native this diff activates with no row here is reported UNSUPPORTED, never passed: not knowing the
-# retail return form is not evidence that the declaration is right.
-#
-# Row shape: `Symbol<TAB>address<TAB>cleanup<TAB>evidence`
-#   cleanup   `cdecl` (ret with no immediate) or `stdcall:0xNN` (the `ret imm16` immediate, in hex)
-#   evidence  the retail bytes and where they are, so a reader can re-check the row
-#
-# US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
-
 DialogWindow_Delete	0x00419C20	cdecl	c3 (`ret`) at 00419C42 -- cdecl return with no immediate; the callee pops no arguments
 DialogWindow_Run	0x00419C90	cdecl	c3 (`ret`) at 00419CA9 -- cdecl return with no immediate; the callee pops no arguments
 MagicObj_EnterHandler	0x004D99E0	cdecl	c3 (`ret`) at 004D99FD -- cdecl return with no immediate; the callee pops no arguments
@@ -446,3 +372,58 @@ SoldierRPG_StandUpdate	0x00455A40	cdecl	c3 (`ret`) at 00455A6D -- cdecl return w
 SoldierRPG_WalkUpdate	0x00455BE0	cdecl	c3 (`ret`) at 00455C0D -- cdecl return with no immediate; the callee pops no arguments
 Soldier_State2Update	0x0045AD10	cdecl	c3 (`ret`) at 0045AD3D -- cdecl return with no immediate; the callee pops no arguments
 SoldierPistol_StandUpdate	0x00457A00	cdecl	c3 (`ret`) at 00457A2D -- cdecl return with no immediate; the callee pops no arguments
+AnimCam_Create	0x00528760	cdecl	c3 at 0x00528849 -- `ret` with no immediate, cdecl; the body pops no argument
+AnimCam_ReadSelectKeys	0x00529AE0	cdecl	c3 at 0x00529C1C -- `ret` with no immediate, cdecl; the body pops no argument
+D3DTex_GetTMUs	0x0050BB80	cdecl	c3 at 0x0050BB9C -- `ret` with no immediate, cdecl; the body pops no argument
+File_Init	0x004B1200	cdecl	c3 at 0x004B1251 -- `ret` with no immediate, cdecl; the body pops no argument
+Model_Init	0x004CEEB0	cdecl	c3 at 0x004CEF27 -- `ret` with no immediate, cdecl; the body pops no argument
+PointLightObj_GetInfo	0x005313F0	cdecl	c3 at 0x00531468 -- `ret` with no immediate, cdecl; the body pops no argument
+RigidDynCubeObj_GetEvent1	0x004C56E0	cdecl	c3 at 0x004C56E5 -- `ret` with no immediate, cdecl; the body pops no argument
+RigidDynCubeObj_GetEvent2	0x004C56F0	cdecl	c3 at 0x004C56F5 -- `ret` with no immediate, cdecl; the body pops no argument
+RigidDynCubeObj_GetEvent3	0x004C5700	cdecl	c3 at 0x004C5705 -- `ret` with no immediate, cdecl; the body pops no argument
+ScreenGrab_ParamsChanged	0x004EE600	cdecl	c3 at 0x004EE674 -- `ret` with no immediate, cdecl; the body pops no argument
+SectorObject_GetType	0x004DEE80	cdecl	c3 at 0x004DEE86 -- `ret` with no immediate, cdecl; the body pops no argument
+SplinePathNode_GetInfo	0x005199D0	cdecl	c3 at 0x00519A46 -- `ret` with no immediate, cdecl; the body pops no argument
+SpotLightObj_GetInfo	0x00531480	cdecl	c3 at 0x005314EF -- `ret` with no immediate, cdecl; the body pops no argument
+Train_ReadInputHandler	0x0042B2F0	cdecl	c3 at 0x0042B4FA -- `ret` with no immediate, cdecl; the body pops no argument
+WeaponType_Close	0x00414810	cdecl	c3 at 0x004148E9 -- `ret` with no immediate, cdecl; the body pops no argument
+WeaponType_GetInitEvent	0x00413B10	cdecl	c3 at 0x00413B15 -- `ret` with no immediate, cdecl; the body pops no argument
+WeaponType_GetSizeEvent2	0x00413B30	cdecl	c3 at 0x00413B35 -- `ret` with no immediate, cdecl; the body pops no argument
+Weapon_GetFireEvent	0x00413B20	cdecl	c3 at 0x00413B25 -- `ret` with no immediate, cdecl; the body pops no argument
+Weapon_GetTypeEvent	0x00413B50	cdecl	c3 at 0x00413B55 -- `ret` with no immediate, cdecl; the body pops no argument
+Weapon_GetUnusedPointsEvent	0x00413B60	cdecl	c3 at 0x00413B65 -- `ret` with no immediate, cdecl; the body pops no argument
+TaskType_New	0x00401900	cdecl	c3 at 0x004019EA -- plain ret, no immediate: the caller pops the four argument dwords (uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t pool_count))
+TaskType_UpdateMasks	0x004014B0	cdecl	c3 at 0x004014DA -- plain ret, no immediate: the void body pops nothing (void TaskType_UpdateMasks(void))
+AIGraph_GetEvent	0x005096A0	cdecl	c3 at 0x005096B8 -- `ret` with no immediate, caller pops the arguments
+ComputerObject_GetEvent0	0x00467D90	cdecl	c3 at 0x00467DB0 -- `ret` with no immediate, caller pops the arguments
+ComputerObject_GetEvent1	0x00467DB0	cdecl	c3 at 0x00467DD0 -- `ret` with no immediate, caller pops the arguments
+ComputerObject_GetEvent2	0x00467DD0	cdecl	c3 at 0x00467DF0 -- `ret` with no immediate, caller pops the arguments
+HumanAI_GetDoorSlot	0x00450CA0	cdecl	c3 at 0x00450CB8 -- `ret` with no immediate, caller pops the arguments
+HumanAI_GetEvent3Slot	0x00450CC0	cdecl	c3 at 0x00450CD8 -- `ret` with no immediate, caller pops the arguments
+HumanAI_GetEventSlot	0x00450C80	cdecl	c3 at 0x00450C98 -- `ret` with no immediate, caller pops the arguments
+Human_GetEvent0	0x00460BF0	cdecl	c3 at 0x00460C08 -- `ret` with no immediate, caller pops the arguments
+Human_GetEvent1	0x00460C10	cdecl	c3 at 0x00460C28 -- `ret` with no immediate, caller pops the arguments
+AlarmLight_Activate	0x0043A710	cdecl	c3 at 0x0043A78E -- plain ret, caller cleans the 1 argument(s)
+AnimTask_RegisterSymbols	0x004F3BA0	cdecl	c3 at 0x004F3C1E -- plain ret, caller cleans the 1 argument(s)
+AreaActivate_Activate	0x00504530	cdecl	c3 at 0x00504589 -- plain ret, caller cleans the 1 argument(s)
+Cabinet_AddSymbols	0x004449C0	cdecl	c3 at 0x00444A6A -- plain ret, caller cleans the 1 argument(s)
+Car_RegisterSymbols	0x0042FCE0	cdecl	c3 at 0x0042FD39 -- plain ret, caller cleans the 1 argument(s)
+ConditionalContainer_Activate	0x00487920	cdecl	c3 at 0x00487979 -- plain ret, caller cleans the 1 argument(s)
+ConditionalSound_Activate	0x004253C0	cdecl	c3 at 0x00425492 -- plain ret, caller cleans the 1 argument(s)
+ControlsMenu_Activate	0x00423CB0	cdecl	c3 at 0x00423D2E -- plain ret, caller cleans the 1 argument(s)
+CutScene_RegisterVarsHandler	0x004F4FB0	cdecl	c3 at 0x004F5047 -- plain ret, caller cleans the 1 argument(s)
+Door_AddSymbols	0x00447A90	cdecl	c3 at 0x00447BD7 -- plain ret, caller cleans the 1 argument(s)
+EditVariable_Activate	0x00488AD0	cdecl	c3 at 0x00488B29 -- plain ret, caller cleans the 1 argument(s)
+ExplodeObject_RegisterVarsHandler	0x00481F90	cdecl	c3 at 0x00481FE9 -- plain ret, caller cleans the 1 argument(s)
+GuardGenerator_Activate	0x00488430	cdecl	c3 at 0x004884C7 -- plain ret, caller cleans the 1 argument(s)
+HumanAI_AddSymbols	0x00450770	cdecl	c3 at 0x004507C9 -- plain ret, caller cleans the 1 argument(s)
+Human_RegisterVarsHandler	0x00460850	cdecl	c3 at 0x004608CE -- plain ret, caller cleans the 1 argument(s)
+InputBox_Activate	0x0041DB30	cdecl	c3 at 0x0041DB88 -- plain ret, caller cleans the 1 argument(s)
+LevelTimer_Register	0x0051BCC0	cdecl	c3 at 0x0051BD32 -- plain ret, caller cleans the 1 argument(s)
+ListBox_Activate	0x0041F1E0	cdecl	c3 at 0x0041F239 -- plain ret, caller cleans the 1 argument(s)
+SCamera_AddSymbols	0x00442890	cdecl	c3 at 0x00442962 -- plain ret, caller cleans the 1 argument(s)
+ScrollListBox_Activate	0x0041C5A0	cdecl	c3 at 0x0041C5F9 -- plain ret, caller cleans the 1 argument(s)
+StatusMessage_Activate	0x00485770	cdecl	c3 at 0x00485867 -- plain ret, caller cleans the 1 argument(s)
+Switch_AddSymbols	0x00445860	cdecl	c3 at 0x0044597C -- plain ret, caller cleans the 1 argument(s)
+ToggleBox_Activate	0x0041E5A0	cdecl	c3 at 0x0041E5F9 -- plain ret, caller cleans the 1 argument(s)
+Wire_Activate	0x0043F700	cdecl	c3 at 0x0043F77E -- plain ret, caller cleans the 1 argument(s)

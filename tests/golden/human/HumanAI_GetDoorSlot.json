@@ -1,0 +1,147 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanAI_GetDoorSlot_returns_the_stored_slot-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5490979,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9a3efb498fbbfed8f5f0abf48a033021774e8f512ae986de4a5147274c00453d",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5490979,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanAI_GetDoorSlot:0",
+    "test_node": "tests/native/test_HumanAI_GetDoorSlot.py::test_HumanAI_GetDoorSlot_returns_the_stored_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanAI_GetDoorSlot_returns_the_stored_slot-1",
+   "expected": {
+    "eax": 5,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5490979,
+      "bytes": "05"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3b4dac5a5709fb97051a8a8d970f24e61d81f4516a0ccbff0bb4eeaacc1cacd9",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5490979,
+      "bytes": "05"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanAI_GetDoorSlot:1",
+    "test_node": "tests/native/test_HumanAI_GetDoorSlot.py::test_HumanAI_GetDoorSlot_returns_the_stored_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanAI_GetDoorSlot_returns_the_stored_slot-2",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5490979,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "114267426d324d1d3c42261fa26f22a14afecf63247cf39bbfeff86d3d008d54",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5490979,
+      "bytes": "7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanAI_GetDoorSlot:2",
+    "test_node": "tests/native/test_HumanAI_GetDoorSlot.py::test_HumanAI_GetDoorSlot_returns_the_stored_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5c1726e626573322223678749126cd3057a2b3ec1dc742ff8655012be7ca9d71",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T03:28:21Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b48d3d512956da9a4c86db8aada09e1dc12e2ac704df795004ec3af30c807179",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@6db990ec1"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4525216,
+  "arg_is_ptr": [],
+  "module": "human",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/human/HumanAI_GetDoorSlot.c",
+  "symbol": "HumanAI_GetDoorSlot"
+ }
+}
