@@ -1,0 +1,21 @@
+# Tail-call exits the ABI model accepts as a clean call-plus-return.
+#
+# A retail function that ends in `jmp target` after its other work has no `ret` of
+# its own: control leaves for another recovered function, which returns to our
+# caller. `tools/abi_analysis.py` refuses that shape (`tail-call`) by default, and
+# this register is the evidence that one body's exit is that shape and nothing
+# else: the jump is the function's last instruction, it is a direct `jmp` to a
+# recovered function entry, and the target reads no register argument.
+#
+# A row clears the tail-call refusal for the address it names and nothing else; the
+# symbol must be the function at that address in `symbols/symbols.tsv`, the body
+# must have a dedicated differential test, and the row goes stale (the bridge fails
+# the build) the moment no body is decided at a tail-call exit for that address.
+#
+# Shape, tab-separated, all four columns mandatory:
+#
+#   <address> <Symbol> <retail form> <differential test>
+#
+# US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
+0x00509920	D3DTex_Unregister	0x00509920 call 0x50BD70 (D3DTex_Shutdown); 0x00509925 jmp 0x4C1780 (Debug_Log) -- the last instruction, one tail exit, target is a recovered entry	tests/native/test_Texture_Shutdown.py -- compiled C11 body against the retail bytes over the same seeded image, 1 case (twelve method slots and the D3DTex pool block)
+0x00401D50	TaskEvent_UnmapSlot	0x00401D50 mov eax,[esp+4]; and eax,0xff; movsx ecx,byte [eax+0xA969E0]; lea eax,[eax+0xA969E0]; mov byte [ecx+0x54FF24],0xff; mov byte [eax],0xff; 0x00401D70 jmp 0x4014B0 (TaskType_UpdateMasks) -- the last instruction, one tail exit, target is a recovered entry	tests/native/test_World_Shutdown.py -- compiled C11 body against the retail bytes over the same seeded image, 1 case (the seven unmapped slots, the six fixed frees and the two slot globals)

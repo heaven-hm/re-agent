@@ -1,0 +1,91 @@
+{
+ "cases": [
+  {
+   "case_id": "test_World_Shutdown_unmaps_and_frees_the_world_slots-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538166,
+      "bytes": "2021"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010001010101010001010101010001010101010001010101010001010101010001010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010001010101010001010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+     },
+     {
+      "addr": 5570340,
+      "bytes": "ff000000000000000000000000000000"
+     },
+     {
+      "addr": 11102688,
+      "bytes": "00000000ffff0000ffffffff00ff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "de4a6be255a7349ad2bde9a1fa2531c953ec70ec88749d74a7647a344278513d",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5538166,
+      "bytes": "2021"
+     },
+     {
+      "addr": 5568816,
+      "bytes": "01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101"
+     },
+     {
+      "addr": 5570340,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11102688,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "World_Shutdown:0",
+    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "6b5f6d805ea43abd14bacaf50633004d8f6ccf098202d32ae29c6c05b1cda701",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T15:41:40Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "1a340b4e2f27aee9d28a3a1ec67e8509e2fe758b3ab3048c1c5e28737abbaa5d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@adfa484be"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5003936,
+  "arg_is_ptr": [],
+  "module": "world",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void World_Shutdown(void)",
+  "source": "src/world/World_Shutdown.c",
+  "symbol": "World_Shutdown"
+ }
+}
