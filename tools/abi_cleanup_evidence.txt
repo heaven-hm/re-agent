@@ -674,3 +674,5 @@ DiscardTerrain_Draw	0x0052BFF0	cdecl	jmp 0x004F1160 at 0x0052BFF0 -- a tail jump
 GlowTask_Draw	0x004E94D0	cdecl	jmp 0x00512BA0 at 0x004E94D0 -- a tail jump, so the callee returns directly to the caller (void GlowTask_Draw(void))
 LightObj_Pop	0x00531470	cdecl	jmp 0x004DAA00 at 0x00531470 -- a tail jump, so the callee returns directly to the caller (void LightObj_Pop(void))
 App_ResetErrorHandlers	0x00498950	cdecl	call 0x004AF8C0 at 0x00498950 then jmp 0x00498900 -- calls Error_ResetHandlers and tail-jumps into App_SetErrorHandlers (void App_ResetErrorHandlers(void))
+MenuText_Shutdown	0x004213E0	cdecl	c3 at 0x0042142C -- bare `ret`, the void(void) body pops nothing; MenuText_Shutdown
+SoundSys_Shutdown	0x004E63E0	cdecl	c3 at 0x004E652A -- bare `ret`, the void(void) body pops nothing; SoundSys_Shutdown
