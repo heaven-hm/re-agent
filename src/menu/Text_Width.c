@@ -17,8 +17,6 @@
 
 int Text_Width(Text * text)
 {
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
-  Text_GetWidth(((Text *)igi_ptr((uintptr_t)((task)))));
-  return (int)(0);
-
+  rt_native_method_enter(0x004B6E70u, "Text_Width", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  return Text_GetWidth(text);
 }
