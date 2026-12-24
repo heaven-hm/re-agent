@@ -199,11 +199,11 @@
         {
           "index": 3,
           "original": "intValue2",
-          "type": "int32_t",
+          "type": "uint32_t",
           "name": "slot"
         }
       ],
-      "body_digest": "a945994b56dbb89a4d802a0bdf91fc93f77fcb4342993a2e257f177fdf7bd184"
+      "body_digest": "6046d1b47223a5be75431ab13b47bf61ee690703518ae088c0907426f6679074"
     },
     "DiscardTerrain_Init": {
       "address": "0052C0C0",
