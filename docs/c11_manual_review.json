@@ -2783,6 +2783,23 @@
    ],
    "notes": "Retail frame recovered from the prologue `sub esp,0x18` and the rep movsd source [esp+8] at the listed address; body reserves the same 0x18 bytes with src_guest_stack_alloc and returns the out pointer retail leaves in eax.",
    "accepted": true
+  },
+  "ParamEnum_Free": {
+   "test_node": "tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_unlinks_and_frees_all_but_the_tail and ::test_ParamEnum_Free_head_only_chain_is_left_alone",
+   "oracle_provenance": "US retail 0x004F1D80: edi=[paramEnum]; esi=[edi]; while(esi!=0){ call 0x004AF960 (List_Remove) on edi; call 0x004B0D10 (Mem_Free) on edi; edi=esi; esi=[esi]; } ret. The loop stops when the successor is null, so the tail node is never freed.",
+   "fixture_provenance": "Three Mem_Alloc-shaped blocks linked in the mem list and chained A->B->C; A and B are unlinked and freed, C (whose successor is null) is untouched; a single-node chain case checks the zero-iteration path. The body's pointer-to-pointer loop read was rewritten as a typed 32-bit read to clear guest-read-width.",
+   "observables": [
+    "eax versus retail",
+    "unlinked and zeroed A/B headers, freed mem-list headers, C left in place",
+    "the mem-list count"
+   ],
+   "side_effects": "List_Remove and Mem_Free on every node with a non-null successor; crt_free is faked on the guest side only.",
+   "test_result": "Passes in the held-session differential run after the body rewrite.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
   }
  }
 }
