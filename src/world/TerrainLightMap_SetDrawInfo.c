@@ -17,24 +17,28 @@
 
 void TerrainLightMap_SetDrawInfo(TerrainLightMap * terrainLightMap)
 {
-  int32_t lightmap = (int32_t)igi_guest_addr((const void *)(terrainLightMap));
-  int32_t entryOffset;
-  int32_t intValue2;
+  rt_native_method_enter(0x004F8EF0u, "TerrainLightMap_SetDrawInfo", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrainLightMap)));
+  uint8_t * lightmap = (uint8_t *)igi_ptr((uintptr_t)terrainLightMap);
+  int32_t entryOffset = *((int32_t *)igi_ptr((uintptr_t)((lightmap + 0xd8)))) * 0x30;
+  uint32_t shifted;
 
-  entryOffset = *(int32_t *)(lightmap + 0xd8) * 0x30;
-  *(uint32_t *)(&globalData_00ba80c8 + entryOffset) = *(uint32_t *)(lightmap + 0x108);
-  *(uint32_t *)(&globalData_00ba80b0 + entryOffset) = 0x3f800000;
-  intValue2 = 0x17 - *(int32_t *)(lightmap + 0xb8);
-  *(int32_t *)(&globalData_00ba80a4 + entryOffset) = intValue2;
-  *(float *)(&globalData_00ba80b0 + entryOffset) =
-       (1.0 / (float)(1 << ((uint8_t)intValue2 & 0x1f))) * *(float *)(&globalData_00ba80b0 + entryOffset);
-  *(float *)(&globalData_00ba80b4 + entryOffset) = (256.0 / (float)*(int32_t *)(lightmap + 0xd4)) * 0.5;
-  *(double *)(&globalData_00ba80b8 + entryOffset) =
-       *(double *)(lightmap + 0x20) -
-       (double)(0x40000000 >> ((uint8_t)*(uint32_t *)(lightmap + 0xb8) & 0x1f));
-  *(double *)(&globalData_00ba80c0 + entryOffset) =
-       *(double *)(lightmap + 0x28) -
-       (double)(0x40000000 >> ((uint8_t)*(uint32_t *)(lightmap + 0xb8) & 0x1f));
+  *(uint32_t *)igi_ptr((uintptr_t)(0x00BA80C8u + entryOffset)) = *((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0x108))));
+  *(uint32_t *)igi_ptr((uintptr_t)(0x00BA80B0u + entryOffset)) = 0x3f800000;
+  int32_t shift = 0x17 - *((int32_t *)igi_ptr((uintptr_t)((lightmap + 0xb8))));
+  *(int32_t *)igi_ptr((uintptr_t)(0x00BA80A4u + entryOffset)) = shift;
+  shifted = 1u << (shift & 0x1f);
+  *(uint32_t *)igi_ptr((uintptr_t)(0x00BA80B0u + entryOffset)) =
+      igi_float_bits((__typeof__(1.0))1.0 / (__typeof__(1.0))(int32_t)shifted *
+                     (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(0x00BA80B0u + entryOffset))));
+  *(uint32_t *)igi_ptr((uintptr_t)(0x00BA80B4u + entryOffset)) =
+      igi_float_bits((__typeof__(1.0))256.0 / (__typeof__(1.0))*((int32_t *)igi_ptr((uintptr_t)((lightmap + 0xd4)))) * 0.5);
+  union { uint64_t bits; __typeof__(1.0) value; } source, result;
+  source.bits = *((uint64_t *)igi_ptr((uintptr_t)((lightmap + 0x20))));
+  result.value = source.value - (__typeof__(1.0))(int32_t)(0x40000000 >> ((uint8_t)*((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xb8)))) & 0x1f));
+  *(uint64_t *)igi_ptr((uintptr_t)(0x00BA80B8u + entryOffset)) = result.bits;
+  source.bits = *((uint64_t *)igi_ptr((uintptr_t)((lightmap + 0x28))));
+  result.value = source.value - (__typeof__(1.0))(int32_t)(0x40000000 >> ((uint8_t)*((uint32_t *)igi_ptr((uintptr_t)((lightmap + 0xb8)))) & 0x1f));
+  *(uint64_t *)igi_ptr((uintptr_t)(0x00BA80C0u + entryOffset)) = result.bits;
   return;
 
 }

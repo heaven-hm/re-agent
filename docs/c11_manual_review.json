@@ -2109,6 +2109,23 @@
    "test_node": "tests/native/test_BinocularOverlay_DrawHandler.py::test_BinocularOverlay_DrawHandler_copies_global_overlay_state_then_draws",
    "test_result": ""
   },
+  "Body_GetPointVelocity": {
+   "accepted": true,
+   "fixture_provenance": "A body angular term and point offsets; retail computes the cross-product terms and adds the body velocity.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out[0..2]"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECF80, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_computes_point_velocity",
+   "test_result": ""
+  },
   "BoneDynCubeObj_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_BoneDynCubeObj_Close.py sweeps task type / event id pairs (0,0), (5,2), (1,0x7F) and (0xFFFF,0xFF). For each it seeds the task-type table entry at 0x00AF5EE0+type*0x30 with pooled=0, used=1 and the task-event slot at 0x0054F930+(event&0xFF)*6 with used=1, seeds the two globals, and watches both globals plus both table slots. TaskType_Free and TaskEvent_Free are active natives and run for real on both sides.",
@@ -2610,6 +2627,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_CarDoor_SetOpen.py::test_CarDoor_SetOpen_writes_the_flag_byte_of_the_object",
    "test_result": "passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE."
+  },
+  "Car_ApplyWheelDrop": {
+   "accepted": true,
+   "fixture_provenance": "One wheel index 1 and drop 0.5, with wheel height 3.0; retail stores 2.5.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the wheel slot at car+1*0x38+0x1d0"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0042EC30, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Car_ApplyWheelDrop.py::test_Car_ApplyWheelDrop_null_body_is_noop",
+   "test_result": ""
   },
   "Car_Close": {
    "accepted": true,
@@ -13978,6 +14012,23 @@
    "test_node": "tests/native/test_TerrDraw_Init.py::test_TerrDraw_Init_registers_callbacks_and_fills_the_table",
    "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: table end cut by one record and the entry stride 0xc -> 0x10, both as DiffResult comparisons."
   },
+  "TerrainLightMap_SetDrawInfo": {
+   "accepted": true,
+   "fixture_provenance": "Lightmap index 1, shift 19 and scale denominator 2; retail writes the six lightmap fields at the indexed global entry.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "global entry at 0x00BA80A4+0x30"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F8EF0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_TerrainLightMap_SetDrawInfo.py::test_TerrainLightMap_SetDrawInfo_writes_lightmap_entry",
+   "test_result": ""
+  },
   "TerrainLightMap_Shutdown": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_TerrainLightMap_Shutdown.py seeds every task-list pointer global with a real Mem block behind it, each task-type global with its table entry (pooled=0, used=1) and each task-event index global with its event slot, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -14353,6 +14404,23 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_Train_SaveState.py::test_Train_SaveState_copies_the_train_state_into_the_message_buffers",
+   "test_result": ""
+  },
+  "TransContext_ProjectView": {
+   "accepted": true,
+   "fixture_provenance": "Vector (1,3,2) and nonzero projection globals; retail divides by the third component, scales and offsets both words.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out[0..1]"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498000, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_TransContext_ProjectView.py::test_TransContext_ProjectView_projects_with_reciprocal_depth",
    "test_result": ""
   },
   "TransContext_Queue": {
