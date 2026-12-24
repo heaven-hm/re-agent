@@ -24,7 +24,8 @@ AIAction * HumanAI_FindFreeAction(HumanAI * humanAI)
   aiState = aiState + 0x908;
   do {
     if (*((char *)igi_ptr((uintptr_t)((aiState + 0x2c)))) == '\0') {
-      return ((AIAction *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+      /* Retail returns the address of the free 0x30-byte slot it found (0x00450DEB). */
+      return ((AIAction *)igi_ptr((uintptr_t)(aiState)));
     }
     intValue1 = intValue1 + 1;
     aiState = aiState + 0x30;

@@ -17,7 +17,11 @@
 
 int Game_CountHuman(void)
 {
-  *((int32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe4)))) = *((int32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe4)))) + 1;
-  return (int)(0);
+  int32_t previous_count;
+
+  previous_count = *((int32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe4))));
+  *((int32_t *)igi_ptr((uintptr_t)((globalData_0057babc + 0xe4)))) = previous_count + 1;
+  /* Retail loads the old count into eax and returns that, not the incremented value (0x00416FC6). */
+  return previous_count;
 
 }

@@ -17,9 +17,14 @@
 
 Fade * BoneObj_AllocFade(void)
 {
-  *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54654 + *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54644 + globalData_00a54648 * 4)))) * globalData_00a54650 + globalData_00a54640)))) =
-       globalData_00a54648;
-  globalData_00a54648 = globalData_00a54648 + 1;
-  return ((Fade *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  int32_t entry_index;
+  int32_t slot_address;
+
+  entry_index = globalData_00a54648;
+  slot_address = *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54644 + entry_index * 4)))) * globalData_00a54650 + globalData_00a54640;
+  *((int32_t *)igi_ptr((uintptr_t)((globalData_00a54654 + slot_address)))) = entry_index;
+  globalData_00a54648 = entry_index + 1;
+  /* Retail returns the slot address eax holds after the table add (0x004D5FA1). */
+  return ((Fade *)igi_ptr((uintptr_t)(slot_address)));
 
 }
