@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 666 |
-| - oracle bucket | 666 |
+| VERIFIED (total) | 657 |
+| - oracle bucket | 657 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 666 |
+| VERIFIED | 657 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7948,125 +7948,17 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One seed (index 5) is exercised; the stack-wrap and index-0 boundaries are not.
 - Notes: 
 
-### `HumanTaskViewReset` @ `0x004659E0`
+### `App_SetErrorHandlers` @ `0x00498900`
 
-- Source: `src/human/HumanTaskViewReset.c`
-- Test: `tests/native/test_HumanTaskViewReset.py::test_HumanTaskViewReset_sets_tangent_fields`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004659E0, executed in the Unicorn oracle.
-- Fixture provenance: A zeroed HumanView; retail computes tan(pi/4) and tan(pi/6) into +0x1e4 and +0x1e8 and clears +0x1ec.
-- Observables compared: the three written fields at view+0x1e4
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `SlideBar_GetPos` @ `0x00420290`
-
-- Source: `src/menu/SlideBar_GetPos.c`
-- Test: `tests/native/test_SlideBar_GetPos.py::test_SlideBar_GetPos_rounds_scaled_position`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00420290, executed in the Unicorn oracle.
-- Fixture provenance: Count 4 and scale 0.25; retail computes round((4-1)*0.25+0.5) = 1.
-- Observables compared: eax, guest memory unchanged
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `SlideBar_SetPos` @ `0x004202D0`
-
-- Source: `src/menu/SlideBar_SetPos.c`
-- Test: `tests/native/test_SlideBar_SetPos.py::test_SlideBar_SetPos_stores_scaled_position`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004202D0, executed in the Unicorn oracle.
-- Fixture provenance: Count 4, position 1; retail stores (1+0.5)/4 = 0.375 into the double field.
-- Observables compared: the stored scale at bar+0xa0
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `HumanView_WeaponAtTarget` @ `0x004647D0`
-
-- Source: `src/human/HumanView_WeaponAtTarget.c`
-- Test: `tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_both_pairs_equal_returns_one`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647D0, executed in the Unicorn oracle.
-- Fixture provenance: Two equal float pairs; both fcomp comparisons set C3, so retail returns 1.
-- Observables compared: eax
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `Particle2D_GetCenter` @ `0x004FDCD0`
-
-- Source: `src/fx/Particle2D_GetCenter.c`
-- Test: `tests/native/test_Particle2D_GetCenter.py::test_Particle2D_GetCenter_averages_position_fields`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FDCD0, executed in the Unicorn oracle.
-- Fixture provenance: Two three-coordinate double positions; retail adds each pair and halves it into the output vector.
-- Observables compared: out[0..2]
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `Particle2D_Translate` @ `0x004FE610`
-
-- Source: `src/fx/Particle2D_Translate.c`
-- Test: `tests/native/test_Particle2D_Translate.py::test_Particle2D_Translate_translates_each_particle`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FE610, executed in the Unicorn oracle.
-- Fixture provenance: Two particle records and a three-coordinate delta; retail adds the delta to every particle.
-- Observables compared: both particle positions
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `PhysicsObj_IsResting` @ `0x004FC7B0`
-
-- Source: `src/physics/PhysicsObj_IsResting.c`
-- Test: `tests/native/test_PhysicsObj_IsResting.py::test_PhysicsObj_IsResting_pending_flag_returns_zero`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC7B0, executed in the Unicorn oracle.
-- Fixture provenance: Pressure 1 below 2 and speed squared 3 below 4; retail clears the flag and returns 1.
-- Observables compared: eax, obj+0x690
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `BoneObj_FadeSelectCB` @ `0x004D63B0`
-
-- Source: `src/anim/BoneObj_FadeSelectCB.c`
-- Test: `tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_fades_until_limit`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D63B0, executed in the Unicorn oracle.
-- Fixture provenance: Clock 1, limit 3 and payload 0x12345678; the new clock 2 is below the limit, so the fade fraction is stored and eax is -1.
-- Observables compared: eax, fade+0..11
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `ComputerMap_LookAt` @ `0x00469D00`
-
-- Source: `src/menu/ComputerMap_LookAt.c`
-- Test: `tests/native/test_ComputerMap_LookAt.py::test_ComputerMap_LookAt_maps_and_offsets_position`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00469D00, executed in the Unicorn oracle.
-- Fixture provenance: Three map floats and a three-coordinate double point; retail scales the map and writes three globals.
-- Observables compared: the three globals at 0x005BDD78
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `HumanPlayer_FadeFlash` @ `0x00411350`
-
-- Source: `src/human/HumanPlayer_FadeFlash.c`
-- Test: `tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_clamps_negative_flash_to_zero`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411350, executed in the Unicorn oracle.
-- Fixture provenance: Flash value 0.5; retail subtracts the small step and stores the reduced value.
-- Observables compared: the flash field at human+0xddc
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
+- Source: `src/core/App_SetErrorHandlers.c`
+- Test: `tests/native/test_App_SetErrorHandlers.py::test_App_SetErrorHandlers_installs_the_four_handlers`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00498900: 68 30 89 49 00 push 0x00498930; call 0x004AF8A0 (Error_SetExitHandler); 68 D0 88 49 00 push 0x004988D0; call 0x004AF860 (Error_SetHandler); push 0x004988D0; call 0x004AF880 (Warning_SetHandler); push 0x004988D0; call 0x004AF890 (Error_SetMessageBoxHandler); add esp,0x10; ret.
+- Fixture provenance: tests/native/test_App_SetErrorHandlers.py seeds the 0x20-byte handler block at 0x0093625C with 0xAA and watches the whole block, so a wrong handler value or a wide store into a neighbouring slot fails. Its three callees were also fixed to store 32 bits: they used to write an 8-byte CodePointer, zeroing the exit handler at 0x0093626C when Error_SetHandler ran.
+- Observables compared: handler words 0x0093625C..0x0093627C versus retail, the exit/error/warning/message-box handlers after all four calls
+- Side effects: c, a, l, l, s,  , t, h, e,  , f, o, u, r,  , h, a, n, d, l, e, r,  , s, e, t, t, e, r, s, ,,  , w, h, i, c, h,  , s, t, o, r, e,  , t, h, e,  , g, u, e, s, t,  , c, o, d, e,  , p, o, i, n, t, e, r, s,  , a, t,  , 0, x, 0, 0, 9, 3, 6, 2, 6, C, ,,  , 0, x, 0, 0, 9, 3, 6, 2, 6, 8, ,,  , 0, x, 0, 0, 9, 3, 6, 2, 7, 4,  , a, n, d,  , 0, x, 0, 0, 9, 3, 6, 2, 5, C
+- Test result: 1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the second handler given the wrong callback and the Warning_SetHandler call dropped, both as DiffResult comparisons.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the analyzer entry-recovery leftovers: the bare callback names were refused at takes-func-ptr and now go through igi_guest_function(); the callees Error_SetHandler, Error_SetExitHandler and Warning_SetHandler were storing an 8-byte CodePointer into a 4-byte slot and now store 32 bits.
 
 ## Faulted functions
 
@@ -8170,7 +8062,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2069 retail-evidenced functions; only the entries
+1. Manually inspect the 2060 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
