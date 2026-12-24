@@ -745,3 +745,4 @@ Config_IsContentControlPasswordEnabled	0x00403D90	cdecl	c3 at 0x00403DE3 -- `ret
 Config_PlayerGetActiveMission	0x004057D0	cdecl	c3 at 0x00405827 -- `ret` with no immediate, cdecl (Config_PlayerGetActiveMission)
 AIFunction_GetScriptIntegerValue	0x0044E740	cdecl	c3 at 0x0044E78F -- `ret` with no immediate, cdecl (AIFunction_GetScriptIntegerValue)
 Config_GraphicOptionsGetDevice	0x00404710	cdecl	c3 at 0x004047E3 -- `ret` with no immediate, cdecl (Config_GraphicOptionsGetDevice)
+SoundSysMicrophone_Run	0x004EBCD0	cdecl	c3 (`ret`) at 004EBDA1 -- cdecl return with no immediate; the callee pops no arguments
