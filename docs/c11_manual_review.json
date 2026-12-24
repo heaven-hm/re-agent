@@ -969,6 +969,24 @@
    "test_node": "tests/native/test_AISetCombat_Start.py::test_AISetCombat_Start",
    "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv."
   },
+  "AIStationaryGun_Clamp": {
+   "accepted": true,
+   "fixture_provenance": "Pitch 10.0 above the 5.0 upper limit with yaw 0 inside the hinge range; retail clamps pitch to 5.0 and leaves yaw.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "group+0x1bc",
+    "group+0x1c0"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_pitch_to_upper_limit",
+   "test_result": ""
+  },
   "AIStunned_Start": {
    "accepted": true,
    "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIStunned_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E150, pool+0xC = 0xFFFFFFFF.",
@@ -9822,6 +9840,23 @@
    "test_node": "tests/native/test_Offscreen_Clear.py::test_Offscreen_Clear_zeroes_rectangle",
    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
+  "Offscreen_ClipWindow": {
+   "accepted": true,
+   "fixture_provenance": "Scaled window (10,20) within limit (50,100) and integer backing size (100,200); retail writes min/scaled width and height into the four clip globals.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "globals 0xBCAAC0..0xBCAACC"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498140, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Offscreen_ClipWindow.py::test_Offscreen_ClipWindow_clips_to_integer_window_limits",
+   "test_result": ""
+  },
   "Origo_Shutdown": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Origo_Shutdown.py seeds every task-list pointer global with a real Mem block behind it, each task-type global with its table entry (pooled=0, used=1) and each task-event index global with its event slot, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -10208,6 +10243,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_PatrolRoute_Next.py::test_PatrolRoute_Next_active_command",
    "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "PhysicsObjType_GetSize": {
+   "accepted": true,
+   "fixture_provenance": "All three size floats are non-zero so the calc path is skipped; retail returns the address of the size vector.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EE1B0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_PhysicsObjType_GetSize.py::test_PhysicsObjType_GetSize_returns_size_pointer_when_initialised",
+   "test_result": ""
   },
   "PhysicsObj_Close": {
    "accepted": true,
@@ -13467,6 +13519,24 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_Sprite_GetHeight.py::test_Sprite_GetHeight_returns_frame_height",
+   "test_result": ""
+  },
+  "StationaryGun_Clamp": {
+   "accepted": true,
+   "fixture_provenance": "Upper/lower 30 degrees and hinge 10 degrees; retail clamps pitch into the lower limit and leaves yaw at zero.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "gun+0x1f8",
+    "gun+0x1fc"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004748B0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_StationaryGun_Clamp.py::test_StationaryGun_Clamp_clamps_pitch_and_yaw",
    "test_result": ""
   },
   "StationaryGun_Close": {
