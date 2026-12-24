@@ -16146,6 +16146,29 @@
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
   },
+  "TerrainMesh_Init": {
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "6f735bd08",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_TerrainMesh_Init.py::test_TerrainMesh_Init_registers_the_render_method",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The handler pushes the TerrainMesh_RenderAll string (0x0054EBA8), calls RenderMode_CreateMethod, stores the returned method word at 0x00A7DA10 and tail-jumps into TerrDraw_Init. 0050fac0 push 0x54eba8; 0050fac5 call 0x4b0e70; 0050faca add esp, 4; 0050facd mov dword ptr [0xa7da10], eax; 0050fad2 jmp 0x516600",
+   "fixture_provenance": "tests/native/test_TerrainMesh_Init.py seeds the method slot 0x00A7DA10 with 0xFFFFFFFF, calls with no arguments and watches the slot; the row in tools/gate_fail_differential_evidence.txt carries the retail bytes.",
+   "observables": [
+    "the method word stored at 0x00A7DA10 versus retail",
+    "every page the two callees touch, compared by the harness's effect check"
+   ],
+   "side_effects": [
+    "RenderMode_CreateMethod registers the method and TerrDraw_Init initialises the terrain draw state; both run on the same guest memory as retail"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "One call is swept with default (zeroed) surrounding state."
+   ],
+   "notes": "",
+   "accepted": true
+  },
   "Anim_GetPosKeyCount": {
    "test_node": "tests/native/test_Anim_GetPosKeyCount.py::test_Anim_GetPosKeyCount_non_zero_indices",
    "source_inspected": true,

@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 746 |
-| - oracle bucket | 746 |
+| VERIFIED (total) | 747 |
+| - oracle bucket | 747 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 746 |
+| VERIFIED | 747 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9004,6 +9004,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `TerrainMesh_Init` @ `0x0050FAC0`
+
+- Source: `src/render/TerrainMesh_Init.c`
+- Test: `tests/native/test_TerrainMesh_Init.py::test_TerrainMesh_Init_registers_the_render_method`
+- Oracle provenance: The handler pushes the TerrainMesh_RenderAll string (0x0054EBA8), calls RenderMode_CreateMethod, stores the returned method word at 0x00A7DA10 and tail-jumps into TerrDraw_Init. 0050fac0 push 0x54eba8; 0050fac5 call 0x4b0e70; 0050faca add esp, 4; 0050facd mov dword ptr [0xa7da10], eax; 0050fad2 jmp 0x516600
+- Fixture provenance: tests/native/test_TerrainMesh_Init.py seeds the method slot 0x00A7DA10 with 0xFFFFFFFF, calls with no arguments and watches the slot; the row in tools/gate_fail_differential_evidence.txt carries the retail bytes.
+- Observables compared: the method word stored at 0x00A7DA10 versus retail, every page the two callees touch, compared by the harness's effect check
+- Side effects: RenderMode_CreateMethod registers the method and TerrDraw_Init initialises the terrain draw state; both run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One call is swept with default (zeroed) surrounding state.
+- Notes: 
+
 ### `Anim_GetPosKeyCount` @ `0x004D7020`
 
 - Source: `src/anim/Anim_GetPosKeyCount.c`
@@ -9130,7 +9142,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2149 retail-evidenced functions; only the entries
+1. Manually inspect the 2150 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
