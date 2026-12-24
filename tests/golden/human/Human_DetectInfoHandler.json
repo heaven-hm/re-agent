@@ -1,0 +1,125 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Human_DetectInfoHandler_fills_detection_info_message-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020156,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "01000000020000000300000004000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "0000000000001440"
+     },
+     {
+      "addr": 11534588,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11535165,
+      "bytes": "00"
+     },
+     {
+      "addr": 11537653,
+      "bytes": "00"
+     },
+     {
+      "addr": 11537654,
+      "bytes": "07"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "07000000000000000100000002000000030000000400000014ae47e17a1ea64044332211010700000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8a293ad107d081bebc3d25e0429fe0e7deb608ef99a9eba142e26059bb30a4a3",
+   "inputs": {
+    "args": [
+     11534336,
+     11542528
+    ],
+    "mem": [
+     {
+      "addr": 6020156,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "01000000020000000300000004000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "0000000000001440"
+     },
+     {
+      "addr": 11534588,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 11535165,
+      "bytes": "00"
+     },
+     {
+      "addr": 11537653,
+      "bytes": "00"
+     },
+     {
+      "addr": 11537654,
+      "bytes": "07"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_DetectInfoHandler:0",
+    "test_node": "tests/native/test_Human_DetectInfoHandler.py::test_Human_DetectInfoHandler_fills_detection_info_message"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c898380dd1f5828bd7599d9f890c140c1855d2ff1b27a1504a5b40e940bc225f",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T23:08:21Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "0a0c2146f60213415b1705ac3eba9d19a6847584eddf69df2a03668f0fd46ec9",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@8470fc264"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4587056,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Human_DetectInfoHandler(Human * human2, int * msg)",
+  "source": "src/human/Human_DetectInfoHandler.c",
+  "symbol": "Human_DetectInfoHandler"
+ }
+}

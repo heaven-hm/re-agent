@@ -1,0 +1,23 @@
+{
+ "name": "x87-float-batch15",
+ "rows": [
+  {
+   "function": "Human_DetectInfoHandler",
+   "va": "0x0045FE30",
+   "module": "human",
+   "case": "fills_detection_info_message",
+   "code": "import struct\nhuman, msg = 0x00B00000, 0x00B02000\nmem = {0x005bdc3c: struct.pack('<I',7), human+0x20: struct.pack('<4I',1,2,3,4), human+0x30: struct.pack('<d',5.0), human+0xfc: struct.pack('<I',0x11223344), human+0xcf5: b'\\x00', human+0xcf6: b'\\x07', human+0x33d: b'\\x00'}\nres = h.check('Human_DetectInfoHandler', args=[human,msg], mem=mem, watch={msg: 0x30})\nassert res.status == 'IDENTICAL'\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01) at 0x0045FE30, executed in the Unicorn oracle.",
+    "fixture_provenance": "A human with seeded mask, eye height, state flags and origin, and a zeroed message destination.",
+    "observables": [
+     "message header fields",
+     "eye position doubles"
+    ]
+   }
+  }
+ ]
+}
