@@ -17,7 +17,7 @@
 
 int Anim_GetPosKeyCount(int intValue, int intValue2)
 {
-  rt_native_method_enter(0x004D7020u, "Anim_GetPosKeyCount", 2u, (uint64_t)(uint32_t)intValue, (uint64_t)(uint32_t)intValue2);
+  rt_native_method_enter(0x004D7020u, "Anim_GetPosKeyCount", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   int32_t skeleton_index = (int32_t)intValue;
   int32_t track_index = (int32_t)intValue2;
   uint32_t skeleton_table_address = 0x00A538F4u;
