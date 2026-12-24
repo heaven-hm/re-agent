@@ -610,3 +610,6 @@ D3DTex_EnumFormats	0x0050BBE0	cdecl	c3 (`ret`) at 0050BBFC -- cdecl return with 
 PolyList_SetStagesCB	0x0049A5E0	cdecl	c3 (`ret`) at 0049A6D0 -- cdecl return with no immediate; the callee pops no arguments
 TypeWriterBox_Delete	0x0041A3C0	cdecl	c3 (`ret`) at 0041A407 -- cdecl return with no immediate; the callee pops no arguments
 D3DQVertex_SetBlendStates	0x0050E000	cdecl	c3 (`ret`) at 0050E037 -- cdecl return with no immediate; the callee pops no arguments
+HumanAI_Send	0x00450D50	cdecl	c3 (`ret`) at 00450D7E -- cdecl return with no immediate; the callee pops no arguments
+GunCasing_DrawHandler	0x00478510	cdecl	c3 (`ret`) at 00478539 -- cdecl return with no immediate; the callee pops no arguments
+AlarmLightReflector_Draw	0x00439EC0	cdecl	c3 (`ret`) at 00439F07 -- cdecl return with no immediate; the callee pops no arguments
