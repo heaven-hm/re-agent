@@ -18,12 +18,13 @@
 uint32_t Mem_PushMode(uint8_t mode)
 {
   rt_native_method_enter(0x004B0D60u, "Mem_PushMode", 1u, (uint64_t)(uint32_t)(mode));
+  int32_t mode_stack_index;
+  uint8_t previous_mode;
+
   /* Retail saves the current mode byte at 0x009422FD, decrements the mode stack
    * index at 0x00A960E0 and stores the saved byte at index+0x009422E8; eax at
    * return is the decremented index. */
-  uint8_t previous_mode = globalData_009422fd;
-  int32_t mode_stack_index;
-
+  previous_mode = globalData_009422fd;
   globalData_009422fd = mode;
   mode_stack_index = globalData_00a960e0 - 1;
   globalData_00a960e0 = mode_stack_index;
