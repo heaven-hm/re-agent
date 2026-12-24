@@ -233129,7 +233129,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "67638637b",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_DiscardTerrainArea_GetInfo.py::test_DiscardTerrainArea_GetInfo",
     "source_inspected": true,
@@ -233241,7 +233241,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane",
-    "review_commit": "8eefb3c0c55191bf06bfde30fc8aee93737aadd2",
+    "review_commit": "67638637b",
     "reviewed_at": "2026-12-24",
     "test_node": "tests/native/test_DiscardTerrain_GetInfo.py::test_DiscardTerrain_GetInfo",
     "source_inspected": true,
