@@ -158,6 +158,7 @@ GUEST_COMPARED_NAMES = (
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
+    | {"DateTime_FormatMs"}
     | {name for name, _ in COPY_PASTE}
     | {
         "ParamString_Paste",
@@ -529,3 +530,12 @@ def test_VirModel_InitAllLods_guest_parity(emu: Emu) -> None:
     emu.reset()
     ptr = emu.alloc(0x10); emu.u32(ptr, 0); emu.u32(0x00A4EC60, ptr)
     _assert_guest_identical(emu, "VirModel_InitAllLods", [])
+
+
+def test_date_time_format_ms_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    date_time = emu.alloc(0x40)
+    text = emu.alloc(0x80)
+    emu.write(date_time, struct.pack("<8I", 2024, 12, 24, 9, 30, 15, 250, 0))
+    emu.write(text, bytes(0x80))
+    _assert_guest_identical(emu, "DateTime_FormatMs", [date_time, text])
