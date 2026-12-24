@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 424 |
-| - oracle bucket | 424 |
+| VERIFIED (total) | 432 |
+| - oracle bucket | 432 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 424 |
+| VERIFIED | 432 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -5164,6 +5164,102 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test.
 - Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.
 
+### `AIAction_Activate` @ `0x0044D420`
+
+- Source: `src/ai/AIAction_Activate.c`
+- Test: `tests/native/test_AIAction_Activate.py::test_AIAction_Activate_pushes_action_and_returns_script_value`
+- Oracle provenance: The handler stores script argument 0 at node+8, argument 1 at node+0x14 and pushes the activate action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d420 sub esp, 0x18; 0044d423 mov eax, dword ptr [0x5bda58]; 0044d428 push esi; 0044d429 push edi; 0044d42a push eax; 0044d42b call 0x451030; 0044d430 mov edi, dword ptr [esp + 0x30]; 0044d434 push 0; 0044d436 push edi; 0044d437 mov esi, eax; 0044d439 call 0x4b8a20; 0044d43e push 1; 0044d440 push edi; 0044d441 mov dword ptr [esi + 8], eax; 0044d444 call 0x4b8a20; 0044d449 push 2; 0044d44b push edi; 0044d44c mov byte ptr [esi + 0x14], al; 0044d44f call 0x4b8a20; 0044d454 push eax; 0044d455 push esi; 0044d456 push 0x48e620; 0044d45b call 0x450e10; 0044d460 mov eax, dword ptr [esp + 0x4c]; 0044d464 mov ecx, 6; 0044d469 lea esi, [esp + 0x30]; 0044d46d mov edi, eax; 0044d46f add esp, 0x28; 0044d472 mov dword ptr [esp + 8], 3; 0044d47a mov dword ptr [esp + 0x10], 0; 0044d482 mov dword ptr [esp + 0x14], 0x40080000; 0044d48a mov dword ptr [esp + 0x18], 0x567c74; 0044d492 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d494 pop edi; 0044d495 pop esi; 0044d496 add esp, 0x18; 0044d499 ret
+- Fixture provenance: tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.
+- Observables compared: eax (the out pointer) versus retail, the six-word ScriptValue written to the out buffer, the pushed action slot, the list block and the parameter node versus retail
+- Side effects: HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
+- Notes: 
+
+### `AIAction_Dead` @ `0x0044D260`
+
+- Source: `src/ai/AIAction_Dead.c`
+- Test: `tests/native/test_AIAction_Dead.py::test_AIAction_Dead_pushes_action_and_returns_script_value`
+- Oracle provenance: The handler pushes the death action with a zero parameter node, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d260 sub esp, 0x18; 0044d263 mov eax, dword ptr [esp + 0x24]; 0044d267 push esi; 0044d268 push edi; 0044d269 push 0; 0044d26b push eax; 0044d26c call 0x4b8a20; 0044d271 push eax; 0044d272 push 0; 0044d274 push 0x48ab70; 0044d279 call 0x450e10; 0044d27e mov eax, dword ptr [esp + 0x38]; 0044d282 mov ecx, 6; 0044d287 lea esi, [esp + 0x1c]; 0044d28b mov edi, eax; 0044d28d add esp, 0x14; 0044d290 mov dword ptr [esp + 8], 1; 0044d298 mov dword ptr [esp + 0x10], 0; 0044d2a0 mov dword ptr [esp + 0x14], 0x3ff00000; 0044d2a8 mov dword ptr [esp + 0x18], 0x567c74; 0044d2b0 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d2b2 pop edi; 0044d2b3 pop esi; 0044d2b4 add esp, 0x18; 0044d2b7 ret
+- Fixture provenance: tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.
+- Observables compared: eax (the out pointer) versus retail, the six-word ScriptValue written to the out buffer, the pushed action slot, the list block and the parameter node versus retail
+- Side effects: HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
+- Notes: 
+
+### `AIAction_Idle` @ `0x0044DA80`
+
+- Source: `src/ai/AIAction_Idle.c`
+- Test: `tests/native/test_AIAction_Idle.py::test_AIAction_Idle_pushes_action_and_returns_script_value`
+- Oracle provenance: The handler pushes the idle action with a zero parameter node, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044da80 sub esp, 0x18; 0044da83 mov eax, dword ptr [esp + 0x24]; 0044da87 push esi; 0044da88 push edi; 0044da89 push 0; 0044da8b push eax; 0044da8c call 0x4b8a20; 0044da91 push eax; 0044da92 push 0; 0044da94 push 0x48e510; 0044da99 call 0x450e10; 0044da9e mov eax, dword ptr [esp + 0x38]; 0044daa2 mov ecx, 6; 0044daa7 lea esi, [esp + 0x1c]; 0044daab mov edi, eax; 0044daad add esp, 0x14; 0044dab0 mov dword ptr [esp + 8], 1; 0044dab8 mov dword ptr [esp + 0x10], 0; 0044dac0 mov dword ptr [esp + 0x14], 0x3ff00000; 0044dac8 mov dword ptr [esp + 0x18], 0x567c74; 0044dad0 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044dad2 pop edi; 0044dad3 pop esi; 0044dad4 add esp, 0x18; 0044dad7 ret
+- Fixture provenance: tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.
+- Observables compared: eax (the out pointer) versus retail, the six-word ScriptValue written to the out buffer, the pushed action slot, the list block and the parameter node versus retail
+- Side effects: HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
+- Notes: 
+
+### `AIAction_Patrol` @ `0x0044D0E0`
+
+- Source: `src/ai/AIAction_Patrol.c`
+- Test: `tests/native/test_AIAction_Patrol.py::test_AIAction_Patrol_pushes_action_and_returns_script_value`
+- Oracle provenance: The handler stores script arguments 0 and 1 at node+8 and node+0xc and pushes the patrol action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d0e0 sub esp, 0x18; 0044d0e3 mov eax, dword ptr [0x5bda58]; 0044d0e8 push esi; 0044d0e9 push edi; 0044d0ea push eax; 0044d0eb call 0x451030; 0044d0f0 mov edi, dword ptr [esp + 0x30]; 0044d0f4 push 0; 0044d0f6 push edi; 0044d0f7 mov esi, eax; 0044d0f9 call 0x4b8a20; 0044d0fe push 1; 0044d100 push edi; 0044d101 mov dword ptr [esi + 8], eax; 0044d104 call 0x4b8a20; 0044d109 push 2; 0044d10b push edi; 0044d10c mov dword ptr [esi + 0xc], eax; 0044d10f call 0x4b8a20; 0044d114 push eax; 0044d115 push esi; 0044d116 push 0x48e8c0; 0044d11b call 0x450e10; 0044d120 mov eax, dword ptr [esp + 0x4c]; 0044d124 mov ecx, 6; 0044d129 lea esi, [esp + 0x30]; 0044d12d mov edi, eax; 0044d12f add esp, 0x28; 0044d132 mov dword ptr [esp + 8], 3; 0044d13a mov dword ptr [esp + 0x10], 0; 0044d142 mov dword ptr [esp + 0x14], 0x40080000; 0044d14a mov dword ptr [esp + 0x18], 0x567c74; 0044d152 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d154 pop edi; 0044d155 pop esi; 0044d156 add esp, 0x18; 0044d159 ret
+- Fixture provenance: tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.
+- Observables compared: eax (the out pointer) versus retail, the six-word ScriptValue written to the out buffer, the pushed action slot, the list block and the parameter node versus retail
+- Side effects: HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
+- Notes: 
+
+### `AIAction_PlayAnimation` @ `0x0044D6E0`
+
+- Source: `src/ai/AIAction_PlayAnimation.c`
+- Test: `tests/native/test_AIAction_PlayAnimation.py::test_AIAction_PlayAnimation_pushes_action_and_returns_script_value`
+- Oracle provenance: The handler stores script argument 0 at node+8 and pushes the play-animation action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d6e0 sub esp, 0x18; 0044d6e3 mov eax, dword ptr [0x5bda58]; 0044d6e8 push esi; 0044d6e9 push edi; 0044d6ea push eax; 0044d6eb call 0x451030; 0044d6f0 mov edi, dword ptr [esp + 0x30]; 0044d6f4 push 0; 0044d6f6 push edi; 0044d6f7 mov esi, eax; 0044d6f9 call 0x4b8a20; 0044d6fe push 1; 0044d700 push edi; 0044d701 mov dword ptr [esi + 8], eax; 0044d704 call 0x4b8a20; 0044d709 push eax; 0044d70a push esi; 0044d70b push 0x48dea0; 0044d710 call 0x450e10; 0044d715 mov eax, dword ptr [esp + 0x44]; 0044d719 mov ecx, 6; 0044d71e lea esi, [esp + 0x28]; 0044d722 mov edi, eax; 0044d724 add esp, 0x20; 0044d727 mov dword ptr [esp + 8], 2; 0044d72f mov dword ptr [esp + 0x10], 0; 0044d737 mov dword ptr [esp + 0x14], 0x40000000; 0044d73f mov dword ptr [esp + 0x18], 0x567c74; 0044d747 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d749 pop edi; 0044d74a pop esi; 0044d74b add esp, 0x18; 0044d74e ret
+- Fixture provenance: tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.
+- Observables compared: eax (the out pointer) versus retail, the six-word ScriptValue written to the out buffer, the pushed action slot, the list block and the parameter node versus retail
+- Side effects: HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
+- Notes: 
+
+### `AIAction_PlaySound` @ `0x0044D750`
+
+- Source: `src/ai/AIAction_PlaySound.c`
+- Test: `tests/native/test_AIAction_PlaySound.py::test_AIAction_PlaySound_pushes_action_and_returns_script_value`
+- Oracle provenance: The handler copies the string argument into node+8, stores argument 1 at node+0x28 and pushes the play-sound action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d750 sub esp, 0x18; 0044d753 mov eax, dword ptr [0x5bda58]; 0044d758 push esi; 0044d759 push edi; 0044d75a push eax; 0044d75b call 0x451030; 0044d760 mov edi, dword ptr [esp + 0x30]; 0044d764 mov esi, eax; 0044d766 push 0x20; 0044d768 lea ecx, [esi + 8]; 0044d76b push ecx; 0044d76c push 0; 0044d76e push edi; 0044d76f call 0x4b8a80; 0044d774 push 1; 0044d776 push edi; 0044d777 call 0x4b8a20; 0044d77c push 2; 0044d77e push edi; 0044d77f mov byte ptr [esi + 0x28], al; 0044d782 call 0x4b8a20; 0044d787 push eax; 0044d788 push esi; 0044d789 push 0x48df70; 0044d78e call 0x450e10; 0044d793 mov eax, dword ptr [esp + 0x54]; 0044d797 mov ecx, 6; 0044d79c lea esi, [esp + 0x38]; 0044d7a0 mov edi, eax; 0044d7a2 add esp, 0x30; 0044d7a5 mov dword ptr [esp + 8], 3; 0044d7ad mov dword ptr [esp + 0x10], 0; 0044d7b5 mov dword ptr [esp + 0x14], 0x40080000; 0044d7bd mov dword ptr [esp + 0x18], 0x567c74; 0044d7c5 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d7c7 pop edi; 0044d7c8 pop esi; 0044d7c9 add esp, 0x18; 0044d7cc ret
+- Fixture provenance: tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.
+- Observables compared: eax (the out pointer) versus retail, the six-word ScriptValue written to the out buffer, the pushed action slot, the list block and the parameter node versus retail
+- Side effects: HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
+- Notes: 
+
+### `AIAction_RunToNode` @ `0x0044D510`
+
+- Source: `src/ai/AIAction_RunToNode.c`
+- Test: `tests/native/test_AIAction_RunToNode.py::test_AIAction_RunToNode_pushes_action_and_returns_script_value`
+- Oracle provenance: The handler stores script argument 0 at node+8 and pushes the run-to-node action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d510 sub esp, 0x18; 0044d513 mov eax, dword ptr [0x5bda58]; 0044d518 push esi; 0044d519 push edi; 0044d51a push eax; 0044d51b call 0x451030; 0044d520 mov edi, dword ptr [esp + 0x30]; 0044d524 push 0; 0044d526 push edi; 0044d527 mov esi, eax; 0044d529 call 0x4b8a20; 0044d52e push 1; 0044d530 push edi; 0044d531 mov dword ptr [esi + 8], eax; 0044d534 call 0x4b8a20; 0044d539 push eax; 0044d53a push esi; 0044d53b push 0x48ec40; 0044d540 call 0x450e10; 0044d545 mov eax, dword ptr [esp + 0x44]; 0044d549 mov ecx, 6; 0044d54e lea esi, [esp + 0x28]; 0044d552 mov edi, eax; 0044d554 add esp, 0x20; 0044d557 mov dword ptr [esp + 8], 2; 0044d55f mov dword ptr [esp + 0x10], 0; 0044d567 mov dword ptr [esp + 0x14], 0x40000000; 0044d56f mov dword ptr [esp + 0x18], 0x567c74; 0044d577 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d579 pop edi; 0044d57a pop esi; 0044d57b add esp, 0x18; 0044d57e ret
+- Fixture provenance: tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.
+- Observables compared: eax (the out pointer) versus retail, the six-word ScriptValue written to the out buffer, the pushed action slot, the list block and the parameter node versus retail
+- Side effects: HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
+- Notes: 
+
+### `AIAction_WalkToNode` @ `0x0044D4A0`
+
+- Source: `src/ai/AIAction_WalkToNode.c`
+- Test: `tests/native/test_AIAction_WalkToNode.py::test_AIAction_WalkToNode_pushes_action_and_returns_script_value`
+- Oracle provenance: The handler stores script argument 0 at node+8 and pushes the walk-to-node action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d4a0 sub esp, 0x18; 0044d4a3 mov eax, dword ptr [0x5bda58]; 0044d4a8 push esi; 0044d4a9 push edi; 0044d4aa push eax; 0044d4ab call 0x451030; 0044d4b0 mov edi, dword ptr [esp + 0x30]; 0044d4b4 push 0; 0044d4b6 push edi; 0044d4b7 mov esi, eax; 0044d4b9 call 0x4b8a20; 0044d4be push 1; 0044d4c0 push edi; 0044d4c1 mov dword ptr [esi + 8], eax; 0044d4c4 call 0x4b8a20; 0044d4c9 push eax; 0044d4ca push esi; 0044d4cb push 0x48ebe0; 0044d4d0 call 0x450e10; 0044d4d5 mov eax, dword ptr [esp + 0x44]; 0044d4d9 mov ecx, 6; 0044d4de lea esi, [esp + 0x28]; 0044d4e2 mov edi, eax; 0044d4e4 add esp, 0x20; 0044d4e7 mov dword ptr [esp + 8], 2; 0044d4ef mov dword ptr [esp + 0x10], 0; 0044d4f7 mov dword ptr [esp + 0x14], 0x40000000; 0044d4ff mov dword ptr [esp + 0x18], 0x567c74; 0044d507 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d509 pop edi; 0044d50a pop esi; 0044d50b add esp, 0x18; 0044d50e ret
+- Fixture provenance: tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.
+- Observables compared: eax (the out pointer) versus retail, the six-word ScriptValue written to the out buffer, the pushed action slot, the list block and the parameter node versus retail
+- Side effects: HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -5266,7 +5362,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1827 retail-evidenced functions; only the entries
+1. Manually inspect the 1835 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

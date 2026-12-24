@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 424,
+  "VERIFIED": 432,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 424,
-  "VERIFIED_oracle_bucket": 424,
+  "VERIFIED_total": 432,
+  "VERIFIED_oracle_bucket": 432,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2080
+  "total_records": 2088
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -229469,6 +229469,974 @@
      "The 0xFF allocation path calls TaskEvent_Alloc and is not swept; it is exercised by TaskEvent_Alloc's own test."
     ],
     "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body returned 0 on every path; it now returns the byte global, which is what retail leaves in AL.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIAction_Activate",
+   "address": "0x0044D420",
+   "module": "ai",
+   "source": "src/ai/AIAction_Activate.c",
+   "signature": "ScriptValue * AIAction_Activate(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)",
+   "return_type": "ScriptValue",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIAction_Activate.py::test_AIAction_Activate_pushes_action_and_returns_script_value"
+   ],
+   "test_files": [
+    "tests/native/test_AIAction_Activate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIAction_Activate.py::test_AIAction_Activate_pushes_action_and_returns_script_value": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIAction_Activate.py"
+    ],
+    "watch": [
+     "tests/native/test_AIAction_Activate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIAction_Activate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIAction_Activate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0044D420: AIAction_Activate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIAction_Activate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy AIAction copy-6 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "4d6408a4b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AIAction_Activate.py::test_AIAction_Activate_pushes_action_and_returns_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The handler stores script argument 0 at node+8, argument 1 at node+0x14 and pushes the activate action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d420 sub esp, 0x18; 0044d423 mov eax, dword ptr [0x5bda58]; 0044d428 push esi; 0044d429 push edi; 0044d42a push eax; 0044d42b call 0x451030; 0044d430 mov edi, dword ptr [esp + 0x30]; 0044d434 push 0; 0044d436 push edi; 0044d437 mov esi, eax; 0044d439 call 0x4b8a20; 0044d43e push 1; 0044d440 push edi; 0044d441 mov dword ptr [esi + 8], eax; 0044d444 call 0x4b8a20; 0044d449 push 2; 0044d44b push edi; 0044d44c mov byte ptr [esi + 0x14], al; 0044d44f call 0x4b8a20; 0044d454 push eax; 0044d455 push esi; 0044d456 push 0x48e620; 0044d45b call 0x450e10; 0044d460 mov eax, dword ptr [esp + 0x4c]; 0044d464 mov ecx, 6; 0044d469 lea esi, [esp + 0x30]; 0044d46d mov edi, eax; 0044d46f add esp, 0x28; 0044d472 mov dword ptr [esp + 8], 3; 0044d47a mov dword ptr [esp + 0x10], 0; 0044d482 mov dword ptr [esp + 0x14], 0x40080000; 0044d48a mov dword ptr [esp + 0x18], 0x567c74; 0044d492 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d494 pop edi; 0044d495 pop esi; 0044d496 add esp, 0x18; 0044d499 ret",
+    "fixture_provenance": "tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.",
+    "observables": [
+     "eax (the out pointer) versus retail",
+     "the six-word ScriptValue written to the out buffer",
+     "the pushed action slot, the list block and the parameter node versus retail"
+    ],
+    "side_effects": [
+     "HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The fixture exercises the first free action slot only; the full action stack path is not covered."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIAction_Dead",
+   "address": "0x0044D260",
+   "module": "ai",
+   "source": "src/ai/AIAction_Dead.c",
+   "signature": "ScriptValue * AIAction_Dead(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)",
+   "return_type": "ScriptValue",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIAction_Dead.py::test_AIAction_Dead_pushes_action_and_returns_script_value"
+   ],
+   "test_files": [
+    "tests/native/test_AIAction_Dead.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIAction_Dead.py::test_AIAction_Dead_pushes_action_and_returns_script_value": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIAction_Dead.py"
+    ],
+    "watch": [
+     "tests/native/test_AIAction_Dead.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIAction_Dead.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIAction_Dead.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0044D260: AIAction_Dead"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIAction_Dead.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy AIAction copy-6 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "4d6408a4b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AIAction_Dead.py::test_AIAction_Dead_pushes_action_and_returns_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The handler pushes the death action with a zero parameter node, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d260 sub esp, 0x18; 0044d263 mov eax, dword ptr [esp + 0x24]; 0044d267 push esi; 0044d268 push edi; 0044d269 push 0; 0044d26b push eax; 0044d26c call 0x4b8a20; 0044d271 push eax; 0044d272 push 0; 0044d274 push 0x48ab70; 0044d279 call 0x450e10; 0044d27e mov eax, dword ptr [esp + 0x38]; 0044d282 mov ecx, 6; 0044d287 lea esi, [esp + 0x1c]; 0044d28b mov edi, eax; 0044d28d add esp, 0x14; 0044d290 mov dword ptr [esp + 8], 1; 0044d298 mov dword ptr [esp + 0x10], 0; 0044d2a0 mov dword ptr [esp + 0x14], 0x3ff00000; 0044d2a8 mov dword ptr [esp + 0x18], 0x567c74; 0044d2b0 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d2b2 pop edi; 0044d2b3 pop esi; 0044d2b4 add esp, 0x18; 0044d2b7 ret",
+    "fixture_provenance": "tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.",
+    "observables": [
+     "eax (the out pointer) versus retail",
+     "the six-word ScriptValue written to the out buffer",
+     "the pushed action slot, the list block and the parameter node versus retail"
+    ],
+    "side_effects": [
+     "HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The fixture exercises the first free action slot only; the full action stack path is not covered."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIAction_Idle",
+   "address": "0x0044DA80",
+   "module": "ai",
+   "source": "src/ai/AIAction_Idle.c",
+   "signature": "ScriptValue * AIAction_Idle(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)",
+   "return_type": "ScriptValue",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIAction_Idle.py::test_AIAction_Idle_pushes_action_and_returns_script_value"
+   ],
+   "test_files": [
+    "tests/native/test_AIAction_Idle.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIAction_Idle.py::test_AIAction_Idle_pushes_action_and_returns_script_value": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIAction_Idle.py"
+    ],
+    "watch": [
+     "tests/native/test_AIAction_Idle.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIAction_Idle.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIAction_Idle.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0044DA80: AIAction_Idle"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIAction_Idle.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy AIAction copy-6 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "4d6408a4b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AIAction_Idle.py::test_AIAction_Idle_pushes_action_and_returns_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The handler pushes the idle action with a zero parameter node, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044da80 sub esp, 0x18; 0044da83 mov eax, dword ptr [esp + 0x24]; 0044da87 push esi; 0044da88 push edi; 0044da89 push 0; 0044da8b push eax; 0044da8c call 0x4b8a20; 0044da91 push eax; 0044da92 push 0; 0044da94 push 0x48e510; 0044da99 call 0x450e10; 0044da9e mov eax, dword ptr [esp + 0x38]; 0044daa2 mov ecx, 6; 0044daa7 lea esi, [esp + 0x1c]; 0044daab mov edi, eax; 0044daad add esp, 0x14; 0044dab0 mov dword ptr [esp + 8], 1; 0044dab8 mov dword ptr [esp + 0x10], 0; 0044dac0 mov dword ptr [esp + 0x14], 0x3ff00000; 0044dac8 mov dword ptr [esp + 0x18], 0x567c74; 0044dad0 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044dad2 pop edi; 0044dad3 pop esi; 0044dad4 add esp, 0x18; 0044dad7 ret",
+    "fixture_provenance": "tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.",
+    "observables": [
+     "eax (the out pointer) versus retail",
+     "the six-word ScriptValue written to the out buffer",
+     "the pushed action slot, the list block and the parameter node versus retail"
+    ],
+    "side_effects": [
+     "HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The fixture exercises the first free action slot only; the full action stack path is not covered."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIAction_Patrol",
+   "address": "0x0044D0E0",
+   "module": "ai",
+   "source": "src/ai/AIAction_Patrol.c",
+   "signature": "ScriptValue * AIAction_Patrol(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)",
+   "return_type": "ScriptValue",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIAction_Patrol.py::test_AIAction_Patrol_pushes_action_and_returns_script_value"
+   ],
+   "test_files": [
+    "tests/native/test_AIAction_Patrol.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIAction_Patrol.py::test_AIAction_Patrol_pushes_action_and_returns_script_value": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIAction_Patrol.py"
+    ],
+    "watch": [
+     "tests/native/test_AIAction_Patrol.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIAction_Patrol.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIAction_Patrol.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0044D0E0: AIAction_Patrol"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIAction_Patrol.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy AIAction copy-6 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "4d6408a4b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AIAction_Patrol.py::test_AIAction_Patrol_pushes_action_and_returns_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The handler stores script arguments 0 and 1 at node+8 and node+0xc and pushes the patrol action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d0e0 sub esp, 0x18; 0044d0e3 mov eax, dword ptr [0x5bda58]; 0044d0e8 push esi; 0044d0e9 push edi; 0044d0ea push eax; 0044d0eb call 0x451030; 0044d0f0 mov edi, dword ptr [esp + 0x30]; 0044d0f4 push 0; 0044d0f6 push edi; 0044d0f7 mov esi, eax; 0044d0f9 call 0x4b8a20; 0044d0fe push 1; 0044d100 push edi; 0044d101 mov dword ptr [esi + 8], eax; 0044d104 call 0x4b8a20; 0044d109 push 2; 0044d10b push edi; 0044d10c mov dword ptr [esi + 0xc], eax; 0044d10f call 0x4b8a20; 0044d114 push eax; 0044d115 push esi; 0044d116 push 0x48e8c0; 0044d11b call 0x450e10; 0044d120 mov eax, dword ptr [esp + 0x4c]; 0044d124 mov ecx, 6; 0044d129 lea esi, [esp + 0x30]; 0044d12d mov edi, eax; 0044d12f add esp, 0x28; 0044d132 mov dword ptr [esp + 8], 3; 0044d13a mov dword ptr [esp + 0x10], 0; 0044d142 mov dword ptr [esp + 0x14], 0x40080000; 0044d14a mov dword ptr [esp + 0x18], 0x567c74; 0044d152 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d154 pop edi; 0044d155 pop esi; 0044d156 add esp, 0x18; 0044d159 ret",
+    "fixture_provenance": "tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.",
+    "observables": [
+     "eax (the out pointer) versus retail",
+     "the six-word ScriptValue written to the out buffer",
+     "the pushed action slot, the list block and the parameter node versus retail"
+    ],
+    "side_effects": [
+     "HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The fixture exercises the first free action slot only; the full action stack path is not covered."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIAction_PlayAnimation",
+   "address": "0x0044D6E0",
+   "module": "ai",
+   "source": "src/ai/AIAction_PlayAnimation.c",
+   "signature": "ScriptValue * AIAction_PlayAnimation(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)",
+   "return_type": "ScriptValue",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIAction_PlayAnimation.py::test_AIAction_PlayAnimation_pushes_action_and_returns_script_value"
+   ],
+   "test_files": [
+    "tests/native/test_AIAction_PlayAnimation.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIAction_PlayAnimation.py::test_AIAction_PlayAnimation_pushes_action_and_returns_script_value": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIAction_PlayAnimation.py"
+    ],
+    "watch": [
+     "tests/native/test_AIAction_PlayAnimation.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIAction_PlayAnimation.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIAction_PlayAnimation.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0044D6E0: AIAction_PlayAnimation"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIAction_PlayAnimation.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy AIAction copy-6 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "4d6408a4b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AIAction_PlayAnimation.py::test_AIAction_PlayAnimation_pushes_action_and_returns_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The handler stores script argument 0 at node+8 and pushes the play-animation action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d6e0 sub esp, 0x18; 0044d6e3 mov eax, dword ptr [0x5bda58]; 0044d6e8 push esi; 0044d6e9 push edi; 0044d6ea push eax; 0044d6eb call 0x451030; 0044d6f0 mov edi, dword ptr [esp + 0x30]; 0044d6f4 push 0; 0044d6f6 push edi; 0044d6f7 mov esi, eax; 0044d6f9 call 0x4b8a20; 0044d6fe push 1; 0044d700 push edi; 0044d701 mov dword ptr [esi + 8], eax; 0044d704 call 0x4b8a20; 0044d709 push eax; 0044d70a push esi; 0044d70b push 0x48dea0; 0044d710 call 0x450e10; 0044d715 mov eax, dword ptr [esp + 0x44]; 0044d719 mov ecx, 6; 0044d71e lea esi, [esp + 0x28]; 0044d722 mov edi, eax; 0044d724 add esp, 0x20; 0044d727 mov dword ptr [esp + 8], 2; 0044d72f mov dword ptr [esp + 0x10], 0; 0044d737 mov dword ptr [esp + 0x14], 0x40000000; 0044d73f mov dword ptr [esp + 0x18], 0x567c74; 0044d747 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d749 pop edi; 0044d74a pop esi; 0044d74b add esp, 0x18; 0044d74e ret",
+    "fixture_provenance": "tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.",
+    "observables": [
+     "eax (the out pointer) versus retail",
+     "the six-word ScriptValue written to the out buffer",
+     "the pushed action slot, the list block and the parameter node versus retail"
+    ],
+    "side_effects": [
+     "HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The fixture exercises the first free action slot only; the full action stack path is not covered."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIAction_PlaySound",
+   "address": "0x0044D750",
+   "module": "ai",
+   "source": "src/ai/AIAction_PlaySound.c",
+   "signature": "ScriptValue * AIAction_PlaySound(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)",
+   "return_type": "ScriptValue",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIAction_PlaySound.py::test_AIAction_PlaySound_pushes_action_and_returns_script_value"
+   ],
+   "test_files": [
+    "tests/native/test_AIAction_PlaySound.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIAction_PlaySound.py::test_AIAction_PlaySound_pushes_action_and_returns_script_value": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIAction_PlaySound.py"
+    ],
+    "watch": [
+     "tests/native/test_AIAction_PlaySound.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIAction_PlaySound.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIAction_PlaySound.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0044D750: AIAction_PlaySound"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIAction_PlaySound.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy AIAction copy-6 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "4d6408a4b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AIAction_PlaySound.py::test_AIAction_PlaySound_pushes_action_and_returns_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The handler copies the string argument into node+8, stores argument 1 at node+0x28 and pushes the play-sound action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d750 sub esp, 0x18; 0044d753 mov eax, dword ptr [0x5bda58]; 0044d758 push esi; 0044d759 push edi; 0044d75a push eax; 0044d75b call 0x451030; 0044d760 mov edi, dword ptr [esp + 0x30]; 0044d764 mov esi, eax; 0044d766 push 0x20; 0044d768 lea ecx, [esi + 8]; 0044d76b push ecx; 0044d76c push 0; 0044d76e push edi; 0044d76f call 0x4b8a80; 0044d774 push 1; 0044d776 push edi; 0044d777 call 0x4b8a20; 0044d77c push 2; 0044d77e push edi; 0044d77f mov byte ptr [esi + 0x28], al; 0044d782 call 0x4b8a20; 0044d787 push eax; 0044d788 push esi; 0044d789 push 0x48df70; 0044d78e call 0x450e10; 0044d793 mov eax, dword ptr [esp + 0x54]; 0044d797 mov ecx, 6; 0044d79c lea esi, [esp + 0x38]; 0044d7a0 mov edi, eax; 0044d7a2 add esp, 0x30; 0044d7a5 mov dword ptr [esp + 8], 3; 0044d7ad mov dword ptr [esp + 0x10], 0; 0044d7b5 mov dword ptr [esp + 0x14], 0x40080000; 0044d7bd mov dword ptr [esp + 0x18], 0x567c74; 0044d7c5 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d7c7 pop edi; 0044d7c8 pop esi; 0044d7c9 add esp, 0x18; 0044d7cc ret",
+    "fixture_provenance": "tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.",
+    "observables": [
+     "eax (the out pointer) versus retail",
+     "the six-word ScriptValue written to the out buffer",
+     "the pushed action slot, the list block and the parameter node versus retail"
+    ],
+    "side_effects": [
+     "HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The fixture exercises the first free action slot only; the full action stack path is not covered."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIAction_RunToNode",
+   "address": "0x0044D510",
+   "module": "ai",
+   "source": "src/ai/AIAction_RunToNode.c",
+   "signature": "ScriptValue * AIAction_RunToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)",
+   "return_type": "ScriptValue",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIAction_RunToNode.py::test_AIAction_RunToNode_pushes_action_and_returns_script_value"
+   ],
+   "test_files": [
+    "tests/native/test_AIAction_RunToNode.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIAction_RunToNode.py::test_AIAction_RunToNode_pushes_action_and_returns_script_value": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIAction_RunToNode.py"
+    ],
+    "watch": [
+     "tests/native/test_AIAction_RunToNode.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIAction_RunToNode.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIAction_RunToNode.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0044D510: AIAction_RunToNode"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIAction_RunToNode.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy AIAction copy-6 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "4d6408a4b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AIAction_RunToNode.py::test_AIAction_RunToNode_pushes_action_and_returns_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The handler stores script argument 0 at node+8 and pushes the run-to-node action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d510 sub esp, 0x18; 0044d513 mov eax, dword ptr [0x5bda58]; 0044d518 push esi; 0044d519 push edi; 0044d51a push eax; 0044d51b call 0x451030; 0044d520 mov edi, dword ptr [esp + 0x30]; 0044d524 push 0; 0044d526 push edi; 0044d527 mov esi, eax; 0044d529 call 0x4b8a20; 0044d52e push 1; 0044d530 push edi; 0044d531 mov dword ptr [esi + 8], eax; 0044d534 call 0x4b8a20; 0044d539 push eax; 0044d53a push esi; 0044d53b push 0x48ec40; 0044d540 call 0x450e10; 0044d545 mov eax, dword ptr [esp + 0x44]; 0044d549 mov ecx, 6; 0044d54e lea esi, [esp + 0x28]; 0044d552 mov edi, eax; 0044d554 add esp, 0x20; 0044d557 mov dword ptr [esp + 8], 2; 0044d55f mov dword ptr [esp + 0x10], 0; 0044d567 mov dword ptr [esp + 0x14], 0x40000000; 0044d56f mov dword ptr [esp + 0x18], 0x567c74; 0044d577 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d579 pop edi; 0044d57a pop esi; 0044d57b add esp, 0x18; 0044d57e ret",
+    "fixture_provenance": "tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.",
+    "observables": [
+     "eax (the out pointer) versus retail",
+     "the six-word ScriptValue written to the out buffer",
+     "the pushed action slot, the list block and the parameter node versus retail"
+    ],
+    "side_effects": [
+     "HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The fixture exercises the first free action slot only; the full action stack path is not covered."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIAction_WalkToNode",
+   "address": "0x0044D4A0",
+   "module": "ai",
+   "source": "src/ai/AIAction_WalkToNode.c",
+   "signature": "ScriptValue * AIAction_WalkToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)",
+   "return_type": "ScriptValue",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIAction_WalkToNode.py::test_AIAction_WalkToNode_pushes_action_and_returns_script_value"
+   ],
+   "test_files": [
+    "tests/native/test_AIAction_WalkToNode.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIAction_WalkToNode.py::test_AIAction_WalkToNode_pushes_action_and_returns_script_value": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIAction_WalkToNode.py"
+    ],
+    "watch": [
+     "tests/native/test_AIAction_WalkToNode.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIAction_WalkToNode.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIAction_WalkToNode.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0044D4A0: AIAction_WalkToNode"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIAction_WalkToNode.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy AIAction copy-6 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "4d6408a4b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AIAction_WalkToNode.py::test_AIAction_WalkToNode_pushes_action_and_returns_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The handler stores script argument 0 at node+8 and pushes the walk-to-node action, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d4a0 sub esp, 0x18; 0044d4a3 mov eax, dword ptr [0x5bda58]; 0044d4a8 push esi; 0044d4a9 push edi; 0044d4aa push eax; 0044d4ab call 0x451030; 0044d4b0 mov edi, dword ptr [esp + 0x30]; 0044d4b4 push 0; 0044d4b6 push edi; 0044d4b7 mov esi, eax; 0044d4b9 call 0x4b8a20; 0044d4be push 1; 0044d4c0 push edi; 0044d4c1 mov dword ptr [esi + 8], eax; 0044d4c4 call 0x4b8a20; 0044d4c9 push eax; 0044d4ca push esi; 0044d4cb push 0x48ebe0; 0044d4d0 call 0x450e10; 0044d4d5 mov eax, dword ptr [esp + 0x44]; 0044d4d9 mov ecx, 6; 0044d4de lea esi, [esp + 0x28]; 0044d4e2 mov edi, eax; 0044d4e4 add esp, 0x20; 0044d4e7 mov dword ptr [esp + 8], 2; 0044d4ef mov dword ptr [esp + 0x10], 0; 0044d4f7 mov dword ptr [esp + 0x14], 0x40000000; 0044d4ff mov dword ptr [esp + 0x18], 0x567c74; 0044d507 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d509 pop edi; 0044d50a pop esi; 0044d50b add esp, 0x18; 0044d50e ret",
+    "fixture_provenance": "tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.",
+    "observables": [
+     "eax (the out pointer) versus retail",
+     "the six-word ScriptValue written to the out buffer",
+     "the pushed action slot, the list block and the parameter node versus retail"
+    ],
+    "side_effects": [
+     "HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The fixture exercises the first free action slot only; the full action stack path is not covered."
+    ],
+    "notes": "",
     "accepted": true
    },
    "status": "VERIFIED"

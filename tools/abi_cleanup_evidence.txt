@@ -357,3 +357,11 @@ HumanAI_GetEvent3Slot	0x00450CC0	cdecl	c3 at 0x00450CD8 -- `ret` with no immedia
 HumanAI_GetEventSlot	0x00450C80	cdecl	c3 at 0x00450C98 -- `ret` with no immediate, caller pops the arguments
 Human_GetEvent0	0x00460BF0	cdecl	c3 at 0x00460C08 -- `ret` with no immediate, caller pops the arguments
 Human_GetEvent1	0x00460C10	cdecl	c3 at 0x00460C28 -- `ret` with no immediate, caller pops the arguments
+AIAction_Activate	0x0044D420	cdecl	c3 at 0x0044D499 -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_Activate(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_Dead	0x0044D260	cdecl	c3 at 0x0044D2B7 -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_Dead(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_Idle	0x0044DA80	cdecl	c3 at 0x0044DAD7 -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_Idle(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_Patrol	0x0044D0E0	cdecl	c3 at 0x0044D159 -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_Patrol(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_PlayAnimation	0x0044D6E0	cdecl	c3 at 0x0044D74E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_PlayAnimation(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_PlaySound	0x0044D750	cdecl	c3 at 0x0044D7CC -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_PlaySound(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_RunToNode	0x0044D510	cdecl	c3 at 0x0044D57E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_RunToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIAction_WalkToNode	0x0044D4A0	cdecl	c3 at 0x0044D50E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_WalkToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
