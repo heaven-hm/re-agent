@@ -17,9 +17,9 @@
 
 int SplineObj_GetWaypointCount(int intValue)
 {
+  rt_native_method_enter(0x00502130u, "SplineObj_GetWaypointCount", 1u, (uint64_t)(uint32_t)(intValue));
   uint32_t itemId = (uint32_t)(intValue);
   int32_t byId;
-  uint16_t extraOutVar;
   int32_t intValue2;
 
   byId = Task_FindById((int)(itemId));
@@ -27,8 +27,8 @@ int SplineObj_GetWaypointCount(int intValue)
   if (byId == 0) {
     return (int)(0);
   }
-  for (byId = Task_FindChild((Task *)(uintptr_t)(byId), (uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a7a620) & 0xFFFFULL))))); byId != 0;
-      byId = Task_FindNext((Task *)(uintptr_t)(byId), (uint16_t)(globalData_00a7a620))) {
+  for (byId = Task_FindChild(((Task *)igi_ptr((uintptr_t)((byId)))), globalData_00a7a620); byId != 0;
+      byId = Task_FindNext(((Task *)igi_ptr((uintptr_t)((byId)))), (uint16_t)(globalData_00a7a620))) {
     intValue2 = intValue2 + 1;
   }
   return (int)(intValue2);
