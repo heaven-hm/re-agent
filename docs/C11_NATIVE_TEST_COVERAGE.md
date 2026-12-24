@@ -63,40 +63,6 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | this page | 10 |
 | review ledger records (`functions[]`, 2019 entries) | 616 |
 | review ledger `summary` block | 616 |
-=======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
-=======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
-=======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
-=======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
-=======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
-=======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
-=======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
->>>>>>> origin/develop
-=======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
->>>>>>> origin/develop
-=======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
->>>>>>> origin/develop
-=======
-| review ledger records (`functions[]`, 2019 entries) | 616 |
-| review ledger `summary` block | 616 |
->>>>>>> origin/develop
 | this page, as last committed | 10 |
 | the page published on `origin/develop` | 15 |
 

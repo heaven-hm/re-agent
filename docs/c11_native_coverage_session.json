@@ -43,8 +43,8 @@
  "dispatch_current": {
   "compiled": 5724,
   "active": 2238,
-  "measured_head": "23d7ae959",
+  "measured_head": "b61cf5216",
   "measured_at": "2026-12-24",
-  "source": "build/gen/src_dispatch.c from a configure of this branch after merging develop 955d96137 (the 6 natives of batch 5 included)"
+  "source": "build/gen/src_dispatch.c from a clean configure of develop b61cf5216 (after #232, before merge freeze released)"
  }
 }
