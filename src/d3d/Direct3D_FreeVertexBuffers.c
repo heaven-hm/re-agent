@@ -17,18 +17,30 @@
 
 void Direct3D_FreeVertexBuffers(void)
 {
-  if (globalData_00bcad00 != (int32_t *)0x0) {
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad00)) + 8))(globalData_00bcad00);
-    globalData_00bcad00 = (int32_t *)0x0;
+  rt_native_method_enter(0x00493A10u, "Direct3D_FreeVertexBuffers", 0u);
+  if (globalData_00bcad00 != 0) {
+    uint32_t object = globalData_00bcad00;
+    uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)object);
+    GuestCodePointer handler = igi_guest_code_pointer(vtable + 8u);
+    uint32_t arguments[1] = { object };
+    (void)igi_call_guest(handler, 1u, arguments);
+    globalData_00bcad00 = 0;
   }
-  if (globalData_00bcad80 != (int32_t *)0x0) {
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad80)) + 8))(globalData_00bcad80);
-    globalData_00bcad80 = (int32_t *)0x0;
+  if (globalData_00bcad80 != 0) {
+    uint32_t object = globalData_00bcad80;
+    uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)object);
+    GuestCodePointer handler = igi_guest_code_pointer(vtable + 8u);
+    uint32_t arguments[1] = { object };
+    (void)igi_call_guest(handler, 1u, arguments);
+    globalData_00bcad80 = 0;
   }
-  if (globalData_00bcad90 != (int32_t *)0x0) {
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00bcad90)) + 8))(globalData_00bcad90);
-    globalData_00bcad90 = (int32_t *)0x0;
+  if (globalData_00bcad90 != 0) {
+    uint32_t object = globalData_00bcad90;
+    uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)object);
+    GuestCodePointer handler = igi_guest_code_pointer(vtable + 8u);
+    uint32_t arguments[1] = { object };
+    (void)igi_call_guest(handler, 1u, arguments);
+    globalData_00bcad90 = 0;
   }
   return;
-
 }

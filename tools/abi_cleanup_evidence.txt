@@ -605,5 +605,10 @@ Particle2D_GetCenter	0x004FDCD0	cdecl	c3 at 0x004FDD26 -- `ret` with no immediat
 Particle2D_Translate	0x004FE610	cdecl	c3 at 0x004FE64E -- `ret` with no immediate, cdecl
 PhysicsObj_IsResting	0x004FC7B0	cdecl	c3 at 0x004FC830 -- `ret` with no immediate, cdecl
 ComputerMap_LookAt	0x00469D00	cdecl	c3 at 0x00469D63 -- `ret` with no immediate, cdecl
+Direct3D_FreeVertexBuffers	0x00493A10	cdecl	c3 (`ret`) at 00493A5B -- cdecl return with no immediate; the callee pops no arguments
+D3DTex_EnumFormats	0x0050BBE0	cdecl	c3 (`ret`) at 0050BBFC -- cdecl return with no immediate; the callee pops no arguments
+PolyList_SetStagesCB	0x0049A5E0	cdecl	c3 (`ret`) at 0049A6D0 -- cdecl return with no immediate; the callee pops no arguments
+TypeWriterBox_Delete	0x0041A3C0	cdecl	c3 (`ret`) at 0041A407 -- cdecl return with no immediate; the callee pops no arguments
+D3DQVertex_SetBlendStates	0x0050E000	cdecl	c3 (`ret`) at 0050E037 -- cdecl return with no immediate; the callee pops no arguments
 Grid_Set	0x004B76F0	cdecl	c3 at 0x004B770B -- bare `ret`, the four handler arguments are popped by the caller (void Grid_Set(Grid * grid, int intValue, int intValue2, uint8_t intValue3))
 ScriptInit	0x004F0E50	cdecl	c3 at 0x004F0E80 -- bare `ret`, the four arguments are popped by the caller (uint32_t ScriptInit(uint32_t file, uint8_t taskNewEnabled, uint32_t line, uint8_t insertHead))
