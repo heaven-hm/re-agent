@@ -155,7 +155,7 @@ EVIDENCE_BATCH_NAMES = [
 
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
-    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free'}
+    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval'}
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
@@ -703,3 +703,67 @@ def test_model_lod_set_tex_anim_frame_guest_parity(emu: Emu) -> None:
     lod = emu.alloc(0x20); mesh = emu.alloc(0x20); anims = emu.alloc(0x40)
     emu.u32(lod + 0xC, mesh); emu.u32(mesh + 0x14, anims)
     _assert_guest_identical(emu, "ModelLod_SetTexAnimFrame", [lod, 2, 0x12345678])
+
+
+def test_list_remove_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    node = emu.alloc(8); nxt = emu.alloc(8); prev = emu.alloc(8)
+    emu.u32(node, nxt); emu.u32(node + 4, prev)
+    _assert_guest_identical(emu, "List_Remove", [node])
+
+
+def test_model_lod_save_tex_anim_state_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lod = emu.alloc(0x20); mesh = emu.alloc(0x20); anims = emu.alloc(0x40); out = emu.alloc(8)
+    emu.u32(lod + 0xC, mesh); emu.u32(mesh + 0x10, 2); emu.u32(mesh + 0x14, anims)
+    emu.u32(anims + 4, 0x11111111); emu.u32(anims + 0x18, 0x22222222)
+    _assert_guest_identical(emu, "ModelLod_SaveTexAnimState", [lod, out])
+
+
+def test_model_lod_load_tex_anim_state_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lod = emu.alloc(0x20); mesh = emu.alloc(0x20); anims = emu.alloc(0x40); inp = emu.alloc(8)
+    emu.u32(lod + 0xC, mesh); emu.u32(mesh + 0x10, 2); emu.u32(mesh + 0x14, anims)
+    emu.u32(inp, 0x33333333); emu.u32(inp + 4, 0x44444444)
+    _assert_guest_identical(emu, "ModelLod_LoadTexAnimState", [lod, inp])
+
+
+def test_sound_inst_push_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    node = emu.alloc(8); slot = emu.alloc(4); old = emu.alloc(8)
+    emu.u32(slot, old)
+    _assert_guest_identical(emu, "SoundInst_Push", [node, slot])
+
+
+def test_sound_inst_unlink_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    node = emu.alloc(8); nxt = emu.alloc(8); prev = emu.alloc(8); slot = emu.alloc(4)
+    emu.u32(node, nxt); emu.u32(node + 4, prev); emu.u32(slot, node)
+    _assert_guest_identical(emu, "SoundInst_Unlink", [node, slot])
+
+
+def test_voice_unlink_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    node = emu.alloc(8); nxt = emu.alloc(8); prev = emu.alloc(8); head = emu.alloc(4)
+    emu.u32(node, nxt); emu.u32(node + 4, prev); emu.u32(head, node)
+    _assert_guest_identical(emu, "Voice_Unlink", [node, head])
+
+
+def test_menu_item_task_add_to_list_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    slot = emu.alloc(4); lst = emu.alloc(0x10); node = emu.alloc(8)
+    emu.u32(slot, lst); emu.u32(lst + 8, lst + 4)
+    _assert_guest_identical(emu, "MenuItemTask_AddToList", [slot, node])
+
+
+def test_sound_list_add_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    base = emu.alloc(0x20); node = emu.alloc(0x10)
+    emu.u32(base + 0xC + 8, base + 0xC + 4)
+    _assert_guest_identical(emu, "SoundList_Add", [base, 1, 0x4242, node])
+
+
+def test_menu_expr_eval_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    entry = emu.alloc(0x10)
+    _assert_guest_identical(emu, "MenuExpr_Eval", [entry])
