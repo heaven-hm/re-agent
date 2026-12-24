@@ -17,12 +17,13 @@
 
 HumanCamera * HumanCamera_New(void * dataPtr, void * dataPtr2)
 {
+  rt_native_method_enter(0x00484D40u, "HumanCamera_New", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)));
   uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t camera = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2)))));
   int32_t intValue1;
 
   intValue1 = Task_New(parent,globalData_00540990,0);
   *((uint32_t *)igi_ptr((uintptr_t)((intValue1 + 100)))) = camera;
-  return ((HumanCamera *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  return ((HumanCamera *)igi_ptr((uintptr_t)(intValue1)));
 
 }

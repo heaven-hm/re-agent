@@ -17,8 +17,8 @@
 
 Task * Cursor_New(void * dataPtr)
 {
+  rt_native_method_enter(0x00424E20u, "Cursor_New", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
   uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
-  Task_New(0,globalData_0057bc60,arg);
-  return ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  return ((Task *)igi_ptr((uintptr_t)(Task_New(0, globalData_0057bc60, arg))));
 
 }
