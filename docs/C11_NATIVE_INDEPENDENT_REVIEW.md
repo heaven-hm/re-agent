@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 352 |
-| - oracle bucket | 352 |
+| VERIFIED (total) | 358 |
+| - oracle bucket | 358 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 352 |
+| VERIFIED | 358 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -4300,6 +4300,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Three indices are swept; the arithmetic has no branches.
 - Notes: The body was decompiled as `return 0` although retail returns a value in eax that a caller reads; the fix returns what retail returns and adds no other change.
 
+### `Light_Pop` @ `0x004DAA00`
+
+- Source: `src/light/Light_Pop.c`
+- Test: `tests/native/test_Light_Pop.py::test_Light_Pop_equal_pops_the_stack_pointer; tests/native/test_Light_Pop.py::test_Light_Pop_unequal_leaves_the_stack_pointer; tests/native/test_Light_Pop.py::test_Light_Pop_zero_wraps_32_bits; tests/native/test_Light_Pop.py::test_Light_Pop_high_bit`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DAA00: 8b 05 90 3f b0 00 mov eax,[0x00B03F90]; 8b 0d f0 3d b0 00 mov ecx,[0x00B03DF0]; 3b c1 cmp eax,ecx; 75 07 jne 0x004DAA16; 49 dec ecx; 89 0d f0 3d b0 00 mov [0x00B03DF0],ecx; ff 0d 90 3f b0 00 dec dword ptr [0x00B03F90]; c3 ret. Both globals are full 32-bit values; the equal branch decrements the stack pointer and the head decrements on both paths.
+- Fixture provenance: tests/native/test_Light_Pop.py::_check seeds both 32-bit globals 0x00B03F90 and 0x00B03DF0 and watches both words: (5,5) equal branch, (3,7) unequal branch, (0,0) 32-bit wraparound, (0x80000000,0x80000001) high-bit compare. The C11 body, the recompiled guest and the retail x86 all run over the same seeded memory; no callee is faked.
+- Observables compared: watched dword 0x00B03F90 versus retail, watched dword 0x00B03DF0 versus retail, both post-call dwords asserted in the test
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , t, w, o,  , d, w, o, r, d, s,  , a, t,  , 0, x, 0, 0, B, 0, 3, F, 9, 0,  , a, n, d,  , 0, x, 0, 0, B, 0, 3, D, F, 0, ;,  , n, o,  , c, a, l, l, e, e, s
+- Test result: 4 cases pass; oracle_verified (diff_identical=4, oracle_ok=4) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the compare inverted (mem@00B03F90 src=00000003 retail=00000004) and the head decrement changed to -2.
+- Limitations: The recovered signature is void, so the active table's return mask is 0 and eax is not compared.; EFLAGS are not compared by the harness.; The body has no fault path: it only reads and writes two fixed guest globals.
+- Notes: Activated by the analyzer entry recovery (the function had no entry in the bridge's function map; its address was swallowed by tail-jump decoding).
+
+### `Stream_Init` @ `0x00495A60`
+
+- Source: `src/misc/Stream_Init.c`
+- Test: `tests/native/test_Stream_Init.py::test_Stream_Init_zero_flag; tests/native/test_Stream_Init.py::test_Stream_Init_one_flag; tests/native/test_Stream_Init.py::test_Stream_Init_high_byte_flag`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00495A60: 8a 0d e9 40 68 00 mov cl,[0x006840E9]; 33 c0 xor eax,eax; 3a c8 cmp cl,al; a2 b4 a1 5c 00 mov [0x005CA1B4],al; 74 11 je 0x00495A82; a3 94 a1 5c 00 mov [0x005CA194],eax; a3 90 a1 5c 00 mov [0x005CA190],eax; c6 05 b4 a1 5c 00 01 mov byte ptr [0x005CA1B4],1; c3 ret. The branch is on the flag byte being non-zero; the zero path stores 0 into 0x005CA1B4 only and the non-zero path clears both dwords first.
+- Fixture provenance: tests/native/test_Stream_Init.py::_check seeds the flag byte 0x006840E9 with 0, 1 and 0xFF, seeds non-zero sentinels 0x11111111 and 0x22222222 in 0x005CA194 and 0x005CA190 and 0x7F in 0x005CA1B4, and watches all four bytes/dwords. The same seeded memory reaches C11, the recompiled guest and retail x86.
+- Observables compared: flag byte 0x006840E9 versus retail, watched dwords 0x005CA194 and 0x005CA190 versus retail, watched byte 0x005CA1B4 versus retail, the post-call values asserted in the test
+- Side effects: s, t, o, r, e, s,  , 0, x, 0, 0, 5, C, A, 1, B, 4,  , o, n,  , b, o, t, h,  , p, a, t, h, s, ,,  , a, n, d,  , c, l, e, a, r, s,  , 0, x, 0, 0, 5, C, A, 1, 9, 4,  , a, n, d,  , 0, x, 0, 0, 5, C, A, 1, 9, 0,  , t, o,  , z, e, r, o,  , o, n,  , t, h, e,  , n, o, n, -, z, e, r, o,  , p, a, t, h, ;,  , n, o,  , c, a, l, l, e, e, s
+- Test result: 3 cases pass; oracle_verified (diff_identical=3, oracle_ok=3) on the from-scratch build of this branch. Four mutants killed across the two paths: branch inverted (mem@005CA190 src=00000000 retail=22222222) and the stored dword changed to 1 (mem@005CA194 src=00000001 retail=00000000), with the mutated body re-read on disk and the native still active.
+- Limitations: The recovered signature is void, so the active table's return mask is 0 and eax is not compared; retail zeroes eax with xor before both paths.; EFLAGS are not compared by the harness.; The body has no fault path: it touches four fixed guest globals only.
+- Notes: Activated by the analyzer entry recovery (the function had no entry in the bridge's function map).
+
+### `VirModel_SaveCount` @ `0x004CEF30`
+
+- Source: `src/virmodel/VirModel_SaveCount.c`
+- Test: `tests/native/test_VirModel_SaveCount.py::test_VirModel_SaveCount`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004CEF30: a1 ec ed a4 00 mov eax,[0x00A4EDEC]; a3 f0 ed a4 00 mov [0x00A4EDF0],eax; c3 ret. A straight-line 32-bit copy from 0x00A4EDEC to 0x00A4EDF0.
+- Fixture provenance: tests/native/test_VirModel_SaveCount.py loops 0, 0x12345678, 0x80000000 and 0xFFFFFFFF into 0x00A4EDEC, seeds 0xA5A5A5A5 into 0x00A4EDF0 and watches both dwords, asserting the full 32-bit copy and the untouched source.
+- Observables compared: watched dword 0x00A4EDEC versus retail, watched dword 0x00A4EDF0 versus retail, post-call copy asserted for all four values
+- Side effects: w, r, i, t, e, s,  , a,  , 3, 2, -, b, i, t,  , c, o, p, y,  , t, o,  , 0, x, 0, 0, A, 4, E, D, F, 0, ;,  , n, o,  , c, a, l, l, e, e, s
+- Test result: 4 cases pass; oracle_verified (diff_identical=4, oracle_ok=4) on the from-scratch build of this branch. Two mutants killed: replacing the copy with a self-assignment (mem@00A4EDF0 src=A5A5A5A5 retail=<value>) and redirecting the store to 0x00A4EE80; both bodies re-read on disk and the native still active.
+- Limitations: The recovered signature is void, so the active table's return mask is 0 and eax is not compared; retail leaves the loaded value in eax.; EFLAGS are not compared by the harness.; No fault path: one fixed source and one fixed destination.
+- Notes: Activated by the analyzer entry recovery (the address was swallowed inside Modules_Open's tail-jump decode).
+
+### `InputPort_ResetUnused` @ `0x004ED000`
+
+- Source: `src/inputport/InputPort_ResetUnused.c`
+- Test: `tests/native/test_InputPort_ResetUnused.py::test_InputPort_ResetUnused`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004ED000: c7 05 98 ef a5 00 00 00 00 00 mov dword ptr [0x00A5EF98],0; c3 ret. One full-width zero store to a fixed global.
+- Fixture provenance: tests/native/test_InputPort_ResetUnused.py seeds 0xDEADBEEF into 0x00A5EF98, watches the 4-byte word and asserts it reads zero after the comparison.
+- Observables compared: watched dword 0x00A5EF98 versus retail, post-call zero asserted in the test
+- Side effects: s, t, o, r, e, s,  , 0,  , i, n, t, o,  , 0, x, 0, 0, A, 5, E, F, 9, 8, ;,  , n, o,  , c, a, l, l, e, e, s
+- Test result: 1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed: storing 1 instead of 0 (mem@00A5EF98 src=00000001 retail=00000000) and writing 0 to 0x00A5EF90 instead of 0x00A5EF98; indication the watched address and the value are both pinned.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; One seed value only; the body has no branch or fault path, and the address mutation proves the watched slot is the store target.
+- Notes: Activated by the analyzer entry recovery (the function had no entry in the bridge's function map).
+
+### `BoneDynCubeObj_Close` @ `0x004D95E0`
+
+- Source: `src/anim/BoneDynCubeObj_Close.c`
+- Test: `tests/native/test_BoneDynCubeObj_Close.py::test_BoneDynCubeObj_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D95E0: 66 a1 18 86 54 00 mov ax,[0x00548618]; 50 push eax; e8 34 84 f2 ff call 0x00401A20 (TaskType_Free); 8a 0d 1a 86 54 00 mov cl,[0x0054861A]; 66 c7 05 18 86 54 00 81 01 mov word ptr [0x00548618],0x0181; 51 push ecx; e8 bf 82 cb ff call 0x004018C0 (TaskEvent_Free); 83 c4 08 add esp,8; c6 05 1a 86 54 00 ff mov byte ptr [0x0054861A],0xFF; c3 ret.
+- Fixture provenance: tests/native/test_BoneDynCubeObj_Close.py sweeps task type / event id pairs (0,0), (5,2), (1,0x7F) and (0xFFFF,0xFF). For each it seeds the task-type table entry at 0x00AF5EE0+type*0x30 with pooled=0, used=1 and the task-event slot at 0x0054F930+(event&0xFF)*6 with used=1, seeds the two globals, and watches both globals plus both table slots. TaskType_Free and TaskEvent_Free are active natives and run for real on both sides.
+- Observables compared: word global 0x00548618 versus retail, byte global 0x0054861A versus retail, watched task-type entry 0x30 bytes versus retail, watched task-event slot 6 bytes versus retail, post-call globals and used flags asserted in the test
+- Side effects: c, a, l, l, s,  , T, a, s, k, T, y, p, e, _, F, r, e, e, (, t, y, p, e, ),  , a, n, d,  , T, a, s, k, E, v, e, n, t, _, F, r, e, e, (, i, n, d, e, x, ),  , o, v, e, r,  , t, h, e,  , s, e, e, d, e, d,  , t, a, b, l, e, s, ,,  , a, n, d,  , w, r, i, t, e, s,  , 0, x, 0, 1, 8, 1,  , t, o,  , 0, x, 0, 0, 5, 4, 8, 6, 1, 8,  , a, n, d,  , 0, x, F, F,  , t, o,  , 0, x, 0, 0, 5, 4, 8, 6, 1, A
+- Test result: 4 cases pass; oracle_verified (diff_identical=4, oracle_ok=4) on the from-scratch build of this branch. Two mutants killed: closing the type global to 0x0180 instead of 0x0181 (mem@00548618 src=000000180 retail=000000181) and passing the wrong word to TaskEvent_Free (event slot used flag mismatch at 0x0054F930); both re-read on disk with the native still active.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The callees' pooled path is not exercised: every case sets pooled=0 so Pool_Free is not entered.
+- Notes: Activated by the analyzer entry recovery (the address was decoded inside 0x005127D0's tail-jump chain).
+
+### `QObj_Close` @ `0x004D9790`
+
+- Source: `src/misc/QObj_Close.c`
+- Test: `tests/native/test_QObj_Close.py::test_QObj_Close`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D9790: 66 a1 38 86 54 00 mov ax,[0x00548638]; 50 push eax; e8 84 82 f2 ff call 0x00401A20 (TaskType_Free); 68 07 00 00 00 push 7; 66 c7 05 38 86 54 00 81 01 mov word ptr [0x00548638],0x0181; e8 19 81 cb ff call 0x004018C0 (TaskEvent_Free); repeated for 4, 5 and 6; 8a 0d 3a 86 54 00 mov cl,[0x0054863A]; 51 push ecx; e8 f9 80 cb ff call 0x004018C0; 83 c4 18 add esp,0x18; c3 ret. Only the type global is rewritten (0x0181); the byte global is read and not stored.
+- Fixture provenance: tests/native/test_QObj_Close.py sweeps (type,event) pairs (0,0), (3,9) and (0xFFFF,0xFF). Each case seeds the task-type entry (pooled=0, used=1) and task-event slots for 4,5,6,7 and the byte global (used=1), watches the globals, the type entry and every freed event slot, and asserts the freed flags are cleared and the byte global reads back unchanged.
+- Observables compared: word global 0x00548638 versus retail, byte global 0x0054863A versus retail, watched task-type entry 0x30 bytes versus retail, watched task-event slots for 4,5,6,7 and the byte index versus retail
+- Side effects: c, a, l, l, s,  , T, a, s, k, T, y, p, e, _, F, r, e, e, (, t, y, p, e, ),  , t, h, e, n,  , T, a, s, k, E, v, e, n, t, _, F, r, e, e,  , o, n,  , 7, ,,  , 4, ,,  , 5, ,,  , 6,  , a, n, d,  , t, h, e,  , b, y, t, e,  , g, l, o, b, a, l, ,,  , w, r, i, t, e, s,  , 0, x, 0, 1, 8, 1,  , t, o,  , 0, x, 0, 0, 5, 4, 8, 6, 3, 8, ,,  , a, n, d,  , l, e, a, v, e, s,  , 0, x, 0, 0, 5, 4, 8, 6, 3, A,  , u, n, c, h, a, n, g, e, d
+- Test result: 3 cases pass; oracle_verified (diff_identical=3, oracle_ok=3) on the from-scratch build of this branch. Two mutants killed: freeing index 8 instead of 7 (event slot 7 used flag stays 1 at 0x0054F95C) and writing 0x0180 instead of 0x0181 to 0x00548638; both re-read on disk with the native still active.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The callees' pooled path is not exercised: every case sets pooled=0 so Pool_Free is not entered.
+- Notes: Activated by the analyzer entry recovery (the address was swallowed inside 0x005315B0's tail-jump chain).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -4402,7 +4474,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1755 retail-evidenced functions; only the entries
+1. Manually inspect the 1761 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
