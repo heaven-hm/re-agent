@@ -605,5 +605,10 @@ Particle2D_GetCenter	0x004FDCD0	cdecl	c3 at 0x004FDD26 -- `ret` with no immediat
 Particle2D_Translate	0x004FE610	cdecl	c3 at 0x004FE64E -- `ret` with no immediate, cdecl
 PhysicsObj_IsResting	0x004FC7B0	cdecl	c3 at 0x004FC830 -- `ret` with no immediate, cdecl
 ComputerMap_LookAt	0x00469D00	cdecl	c3 at 0x00469D63 -- `ret` with no immediate, cdecl
-Script_DeleteSymbol	0x004BAB30	cdecl	c3 at 0x0x004BAB6C -- plain ret, caller cleans the one argument
-SymbolTable_Remove	0x004C0460	cdecl	c3 at 0x0x004C0494 -- plain ret, caller cleans the two arguments
+Direct3D_FreeVertexBuffers	0x00493A10	cdecl	c3 (`ret`) at 00493A5B -- cdecl return with no immediate; the callee pops no arguments
+D3DTex_EnumFormats	0x0050BBE0	cdecl	c3 (`ret`) at 0050BBFC -- cdecl return with no immediate; the callee pops no arguments
+PolyList_SetStagesCB	0x0049A5E0	cdecl	c3 (`ret`) at 0049A6D0 -- cdecl return with no immediate; the callee pops no arguments
+TypeWriterBox_Delete	0x0041A3C0	cdecl	c3 (`ret`) at 0041A407 -- cdecl return with no immediate; the callee pops no arguments
+D3DQVertex_SetBlendStates	0x0050E000	cdecl	c3 (`ret`) at 0050E037 -- cdecl return with no immediate; the callee pops no arguments
+Script_DeleteSymbol	0x004BAB30	cdecl	c3 at 0x004BAB6C -- plain ret, caller cleans the one argument
+SymbolTable_Remove	0x004C0460	cdecl	c3 at 0x004C0494 -- plain ret, caller cleans the two arguments
