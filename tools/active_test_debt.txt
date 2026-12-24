@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	243
+ceiling_active_untested	240
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -36,7 +36,7 @@ GuardGenerator_Changed	no tests/native/test_GuardGenerator_Changed.py and no evi
 GuardGenerator_Close	no tests/native/test_GuardGenerator_Close.py and no evidence record; nothing compares this body against retail
 GuardTemplate_New	no tests/native/test_GuardTemplate_New.py and no evidence record; nothing compares this body against retail
 
-# anim: 13
+# anim: 12
 AnimCam_Run	no tests/native/test_AnimCam_Run.py and no evidence record; nothing compares this body against retail
 AnimSound_Fire	no tests/native/test_AnimSound_Fire.py and no evidence record; nothing compares this body against retail
 AnimTask_Close	no tests/native/test_AnimTask_Close.py and no evidence record; nothing compares this body against retail
@@ -47,7 +47,6 @@ BoneMagicObj_ReadArgs	no tests/native/test_BoneMagicObj_ReadArgs.py and no evide
 BoneObj_AnimFreeCB	no tests/native/test_BoneObj_AnimFreeCB.py and no evidence record; nothing compares this body against retail
 BoneObj_DeleteBlendNode	no tests/native/test_BoneObj_DeleteBlendNode.py and no evidence record; nothing compares this body against retail
 BoneObj_DeleteBlendNodeBranch	no tests/native/test_BoneObj_DeleteBlendNodeBranch.py and no evidence record; nothing compares this body against retail
-BoneObj_FadeFreeCB	no tests/native/test_BoneObj_FadeFreeCB.py and no evidence record; nothing compares this body against retail
 BoneObj_ParentOrientationCB	no tests/native/test_BoneObj_ParentOrientationCB.py and no evidence record; nothing compares this body against retail
 RigidDynCubeObj_ParseConfigFile	no tests/native/test_RigidDynCubeObj_ParseConfigFile.py and no evidence record; nothing compares this body against retail
 
@@ -259,12 +258,10 @@ Task_RunScript	no tests/native/test_Task_RunScript.py and no evidence record; no
 Timer_GetMs	no tests/native/test_Timer_GetMs.py and no evidence record; nothing compares this body against retail
 Timer_Open	no tests/native/test_Timer_Open.py and no evidence record; nothing compares this body against retail
 
-# render: 12
+# render: 10
 Grid_Free	no tests/native/test_Grid_Free.py and no evidence record; nothing compares this body against retail
 ModelLODSettingsContainer_Create	no tests/native/test_ModelLODSettingsContainer_Create.py and no evidence record; nothing compares this body against retail
 ModelLODSettings_Delete	no tests/native/test_ModelLODSettings_Delete.py and no evidence record; nothing compares this body against retail
-ModelLod_LoadTexAnimState	no tests/native/test_ModelLod_LoadTexAnimState.py and no evidence record; nothing compares this body against retail
-ModelLod_SaveTexAnimState	no tests/native/test_ModelLod_SaveTexAnimState.py and no evidence record; nothing compares this body against retail
 OffscreenBuffer_DeAllocTexture	no tests/native/test_OffscreenBuffer_DeAllocTexture.py and no evidence record; nothing compares this body against retail
 Sprite_Delete	no tests/native/test_Sprite_Delete.py and no evidence record; nothing compares this body against retail
 Sprite_Free	no tests/native/test_Sprite_Free.py and no evidence record; nothing compares this body against retail
