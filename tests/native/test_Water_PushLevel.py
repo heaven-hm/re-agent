@@ -18,9 +18,9 @@ LEVEL_OFFSET = 0x4C1C
 def test_Water_PushLevel(h) -> None:
     for count, value in ((0, 1.5), (1, -2.25), (7, 0.0), (3, float("inf"))):
         def setup(harness, count=count, value=value):
-            water = harness.alloc(bytes(0x5000))
+            level_slot = harness.alloc(struct.pack("<f", value) + bytes(60))
+            water = level_slot - LEVEL_OFFSET
             renderer = harness.alloc(bytes(0x1000))
-            harness.write(water + LEVEL_OFFSET, struct.pack("<f", value))
             harness.write(RENDERER, struct.pack("<I", renderer))
             harness.write(COUNTER, struct.pack("<i", count))
             for slot in range(count):

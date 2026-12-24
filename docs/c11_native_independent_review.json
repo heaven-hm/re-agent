@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 614,
+  "VERIFIED": 617,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 614,
-  "VERIFIED_oracle_bucket": 614,
+  "VERIFIED_total": 617,
+  "VERIFIED_oracle_bucket": 617,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2270
+  "total_records": 2273
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -252126,6 +252126,345 @@
      "The fixture exercises the first free action slot only; the full action stack path is not covered."
     ],
     "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Water_PostDraw",
+   "address": "0x00518AB0",
+   "module": "fx",
+   "source": "src/fx/Water_PostDraw.c",
+   "signature": "uint32_t Water_PostDraw(void)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Water_PostDraw.py::test_Water_PostDraw"
+   ],
+   "test_files": [
+    "tests/native/test_Water_PostDraw.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Water_PostDraw.py::test_Water_PostDraw": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Water_PostDraw.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Water_PostDraw.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00518AB0: Water_PostDraw"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/Water_PostDraw.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane",
+    "review_commit": "6036d44f5",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Water_PostDraw.py::test_Water_PostDraw",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x00518AB0: same pop-level sequence as Water_PopLevel (counter 0x00a81020, table 0x00a80308, renderer slot [0xa44344+0xdfc], level slot 0x00ba2040) with fld m32/fstp m64 widening of the top water's level at +0x4c1c.",
+    "fixture_provenance": "Four cases seed counter values 1, 2, 5 and 4 with water entries at table indices and distinct float levels; the whole water, renderer, counter, table and level slot memory is compared after the call.",
+    "observables": [
+     "counter and stack table after the call versus retail",
+     "renderer slot and 8-byte widened level value at 0x00ba2040",
+     "eax versus retail"
+    ],
+    "side_effects": "writes the widened float or clears the renderer slot, and updates the counter",
+    "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
+    "limitations": [
+     "Counter values are sampled at 1, 2, 5 and 4 only."
+    ],
+    "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Water_PushLevel",
+   "address": "0x00518B00",
+   "module": "fx",
+   "source": "src/fx/Water_PushLevel.c",
+   "signature": "void Water_PushLevel(Water * water)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Water_PushLevel.py::test_Water_PushLevel"
+   ],
+   "test_files": [
+    "tests/native/test_Water_PushLevel.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Water_PushLevel.py::test_Water_PushLevel": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Water_PushLevel.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Water_PushLevel.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00518B00: Water_PushLevel"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/Water_PushLevel.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane",
+    "review_commit": "6036d44f5",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Water_PushLevel.py::test_Water_PushLevel",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x00518B00: reads water at [esp+4], loads its float level at +0x4c1c with fld m32, stores the 64-bit widened value at 0x00ba2040 with fstp m64, sets renderer slot [0xa44344+0xdfc] to 0x00ba2040, increments the stack counter at 0x00a81020 and stores the water pointer into table 0x00a80308.",
+    "fixture_provenance": "Four cases seed stack counter values 0, 1, 7 and 3, distinct water float fields at +0x4c1c, renderer object at a44344 and stack table entries; the whole water, renderer, counter, table and level slot memory is compared after the call.",
+    "observables": [
+     "counter and stack table after the call versus retail",
+     "renderer slot and 8-byte widened level value at 0x00ba2040",
+     "eax versus retail"
+    ],
+    "side_effects": "writes the widened float, renderer slot, counter and stack table entry",
+    "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
+    "limitations": [
+     "Counter values are sampled at 0, 1, 7 and 3 only."
+    ],
+    "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Water_PopLevel",
+   "address": "0x00518B40",
+   "module": "fx",
+   "source": "src/fx/Water_PopLevel.c",
+   "signature": "uint32_t Water_PopLevel(void)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Water_PopLevel.py::test_Water_PopLevel"
+   ],
+   "test_files": [
+    "tests/native/test_Water_PopLevel.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Water_PopLevel.py::test_Water_PopLevel": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Water_PopLevel.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Water_PopLevel.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00518B40: Water_PopLevel"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/Water_PopLevel.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane",
+    "review_commit": "6036d44f5",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Water_PopLevel.py::test_Water_PopLevel",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x00518B40: decrements counter 0x00a81020 and returns zero with renderer slot [0xa44344+0xdfc] cleared when it becomes zero; otherwise reloads the top water pointer from table 0x00a80308+index*4, loads float level at +0x4c1c with fld m32 and stores the widened 64-bit value at 0x00ba2040 with fstp m64, then points the renderer slot at it.",
+    "fixture_provenance": "Four cases seed counter values 1, 2, 5 and 4 with water entries at table indices and distinct float levels; the whole water, renderer, counter, table and level slot memory is compared after the call.",
+    "observables": [
+     "counter and stack table after the call versus retail",
+     "renderer slot and 8-byte widened level value at 0x00ba2040",
+     "eax versus retail"
+    ],
+    "side_effects": "writes the widened float or clears the renderer slot, and updates the counter",
+    "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
+    "limitations": [
+     "Counter values are sampled at 1, 2, 5 and 4 only."
+    ],
+    "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
     "accepted": true
    },
    "status": "VERIFIED"

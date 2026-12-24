@@ -19,9 +19,9 @@ LEVEL_OFFSET = 0x4C1C
 def test_Water_PostDraw(h) -> None:
     for initial_count, value in ((1, 1.5), (2, -2.25), (5, 0.0), (4, float("nan"))):
         def setup(harness, initial_count=initial_count, value=value):
-            levels = [harness.alloc(bytes(0x5000)) for _ in range(initial_count)]
-            for index, water in enumerate(levels):
-                harness.write(water + LEVEL_OFFSET, struct.pack("<f", value + index))
+            for index in range(initial_count):
+                level_slot = harness.alloc(struct.pack("<f", value + index) + bytes(60))
+                water = level_slot - LEVEL_OFFSET
                 harness.write(TABLE + index * 4, struct.pack("<I", water))
             renderer = harness.alloc(bytes(0x1000))
             harness.write(RENDERER, struct.pack("<I", renderer))
