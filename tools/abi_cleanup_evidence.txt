@@ -681,4 +681,7 @@ TerrainMesh_Init	0x0050FAC0	cdecl	call 0x004B0E70 at 0x0050FAC5 then jmp 0x00516
 TransContext_SetUnk5C	0x00497E60	cdecl	c3 at 0x00497E6B -- `ret` with no immediate, cdecl (void TransContext_SetUnk5C(TransContext * ctx, uint32_t value_bits))
 LineFilter_SetLevel	0x004A4FF0	cdecl	c3 at 0x004A4FFB -- `ret` with no immediate, cdecl (void LineFilter_SetLevel(LineFilter * lineFilter, uint32_t level_bits))
 BoneObj_SetFrameRate	0x004D2D30	cdecl	c3 at 0x004D2D40 -- `ret` with no immediate, cdecl (void BoneObj_SetFrameRate(uint32_t rate_bits))
+SkyDome_Init	0x0052D360	cdecl	c3 at 0x0052D36B -- plain `ret`, caller pops
+ParamEnum_Init	0x004F1CD0	cdecl	c3 at 0x004F1CE2 -- plain `ret`, caller pops
+LocalDevice_Register	0x005098B0	cdecl	c3 at 0x005098C2 -- plain `ret`, caller pops
 Vec3_RayPlane	0x004B2C70	cdecl	c3 at 0x004B2CF8 -- `ret` with no immediate, cdecl

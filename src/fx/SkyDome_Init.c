@@ -17,7 +17,8 @@
 
 void SkyDome_Init(void)
 {
-  Direct3D_AddRestoreCallback(SkyDome_Restore);
+  rt_native_method_enter(0x0052D360u, "SkyDome_Init", 0u);
+  Direct3D_AddRestoreCallback((int)igi_guest_function("SkyDome_Restore"));
   return;
 
 }

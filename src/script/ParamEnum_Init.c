@@ -17,8 +17,9 @@
 
 void ParamEnum_Init(ParamEnum * paramEnum)
 {
+  rt_native_method_enter(0x004F1CD0u, "ParamEnum_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(paramEnum)));
   uint32_t entry = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paramEnum)))));
-  ParamEnum_Setup(((void *)igi_ptr((uintptr_t)(entry))),ParamEnum_ForEachConstant);
+  ParamEnum_Setup(((void *)igi_ptr((uintptr_t)(entry))), (uint32_t)igi_guest_function("ParamEnum_ForEachConstant"));
   return;
 
 }
