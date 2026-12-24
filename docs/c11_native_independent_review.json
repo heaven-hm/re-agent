@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 700,
+  "VERIFIED": 703,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 700,
-  "VERIFIED_oracle_bucket": 700,
+  "VERIFIED_total": 703,
+  "VERIFIED_oracle_bucket": 703,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2356
+  "total_records": 2359
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -262091,6 +262091,369 @@
      "Task-type ids are sampled at 0, 1, 9 and 16 only; the pooled branch of TaskType_Free is not taken."
     ],
     "notes": "The decompiler extraOutVar was the high half of the word read from 0x54d98c; retail emits mov ax (16-bit) and TaskType_Free takes a uint16_t, so the body passes the global word directly.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "StatusMessageScreen_RemoveLine",
+   "address": "0x00485D20",
+   "module": "menu",
+   "source": "src/menu/StatusMessageScreen_RemoveLine.c",
+   "signature": "void StatusMessageScreen_RemoveLine(StatusMessageScreen * statusMessageScreen, int intValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_StatusMessageScreen_RemoveLine.py::test_StatusMessageScreen_RemoveLine_clears_slot_and_frees_texts"
+   ],
+   "test_files": [
+    "tests/native/test_StatusMessageScreen_RemoveLine.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_StatusMessageScreen_RemoveLine.py::test_StatusMessageScreen_RemoveLine_clears_slot_and_frees_texts": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_StatusMessageScreen_RemoveLine.py"
+    ],
+    "fakes": [
+     "tests/native/test_StatusMessageScreen_RemoveLine.py"
+    ],
+    "direct_check": [
+     "tests/native/test_StatusMessageScreen_RemoveLine.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_StatusMessageScreen_RemoveLine.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 1,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00485D20: StatusMessageScreen_RemoveLine"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/StatusMessageScreen_RemoveLine.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "0dd2a6813",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_StatusMessageScreen_RemoveLine.py::test_StatusMessageScreen_RemoveLine_clears_slot_and_frees_texts",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00485D20: calls StatusMessageScreen_GetMessage(text, index) (slot = *(text+0x20+index*0x102c), message = *slot); when the message is non-zero it writes 0 to message+0x1cc when globalData_00bc2360 is zero (otherwise the dword at globalData_00bc2360+0x68), sets the removed byte at message+0x1d6 to 1 and clears message+0x1d0; then calls TaskRef_Remove(slot), clears text+0x20+index*0x102c and the byte at text+0x40, and calls Text_Free on the three text handles at text+0x30..0x38, zeroing each handle.",
+    "fixture_provenance": "tests/native/test_StatusMessageScreen_RemoveLine.py builds three real Text/Grid objects with tests/fixtures/res_sprite.build_text and links their Mem blocks so the active Text_Free -> Grid_Free -> Mem_Free chain runs for real; it seeds the screen object, the slot pointer, the message block (+0x18 refcount 5, +0x1cc 0xAAAAAAAA, +0x1d0 0xBBBBBBBB), the TaskRef registry count (1) and its map pointer so the balance check takes the equal path, and the current-screen global as 0; the non-active crt_free is faked on both sides.",
+    "observables": [
+     "the watched screen, slot and message windows byte for byte versus retail",
+     "eax is not compared: the recovered signature is void (ret_mask 0)"
+    ],
+    "side_effects": [
+     "the three Text objects are freed through Text_Free -> Grid_Free -> Mem_Free, emptying the Mem allocator count",
+     "the slot's TaskRef count is released and the slot and message cleared"
+    ],
+    "test_result": "passed at 0dd2a6813: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "eflags is not compared by the differential harness",
+     "only slot index 0 is exercised"
+    ],
+    "notes": "The body reads the slot pointer and message through the guest memory adapter; the TaskRef registry count and map are seeded so TaskRef_Remove takes its equal-count path.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SectorObject_Create",
+   "address": "0x004DDF60",
+   "module": "object",
+   "source": "src/object/SectorObject_Create.c",
+   "signature": "void SectorObject_Create(SectorObject * sectorObject)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SectorObject_Create.py::test_SectorObject_Create_initialises_the_object"
+   ],
+   "test_files": [
+    "tests/native/test_SectorObject_Create.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SectorObject_Create.py::test_SectorObject_Create_initialises_the_object": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SectorObject_Create.py"
+    ],
+    "watch": [
+     "tests/native/test_SectorObject_Create.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SectorObject_Create.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_SectorObject_Create.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004DDF60: SectorObject_Create"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/object/SectorObject_Create.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "0dd2a6813",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_SectorObject_Create.py::test_SectorObject_Create_initialises_the_object",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DDF60: calls RigidDynCubeObj_Init(globalData_00a44344, sectorObj, 0), writes 1.0f at sectorObj+0x70/+0x80/+0x90, zeroes +0x74..+0x94, clears +0x148, fills the sixteen dwords at +0x14c with 0x01010101, sets +0x18c to 1 and calls Pool_Init(sectorObj+0x130, 4, 100, 0).",
+    "fixture_provenance": "tests/native/test_SectorObject_Create.py seeds a 0x200-byte object at 0x00B00000 with a recognisable byte pattern (the bytes (i*7+3)&0xFF); the two heap-pointer words Pool_Init writes at +0x130 are excluded from the compared windows because each side allocates them from its own heap; the retail path's HeapAlloc is stubbed through HEAP_IMPORT_STUBS.",
+    "observables": [
+     "the object windows (+0x68..+0xa8, +0x138..+0x150, +0x148..+0x190) byte for byte versus retail",
+     "eax is not compared: the recovered signature is void (ret_mask 0)"
+    ],
+    "side_effects": [
+     "the object's rotation block, state words, pool header and the sixteen 0x01010101 words"
+    ],
+    "test_result": "passed at 0dd2a6813: 1 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "the two pool heap pointers at +0x130..+0x137 come from each side's allocator and are not compared",
+     "eflags is not compared by the differential harness"
+    ],
+    "notes": "The pool's heap pointers come from each side's own allocator; the deterministic pool header words (used, capacity, stride, element size) are compared.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "TaskEvent_WarnLeaks",
+   "address": "0x00401270",
+   "module": "qtask",
+   "source": "src/qtask/TaskEvent_WarnLeaks.c",
+   "signature": "void TaskEvent_WarnLeaks(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TaskEvent_WarnLeaks.py::test_TaskEvent_WarnLeaks_quiet_table",
+    "tests/native/test_TaskEvent_WarnLeaks.py::test_TaskEvent_WarnLeaks_reports_a_live_record"
+   ],
+   "test_files": [
+    "tests/native/test_TaskEvent_WarnLeaks.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TaskEvent_WarnLeaks.py::test_TaskEvent_WarnLeaks_quiet_table": "handwritten",
+    "tests/native/test_TaskEvent_WarnLeaks.py::test_TaskEvent_WarnLeaks_reports_a_live_record": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TaskEvent_WarnLeaks.py"
+    ],
+    "watch": [
+     "tests/native/test_TaskEvent_WarnLeaks.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TaskEvent_WarnLeaks.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00401270: TaskEvent_WarnLeaks"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/TaskEvent_WarnLeaks.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "0dd2a6813",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_TaskEvent_WarnLeaks.py::test_TaskEvent_WarnLeaks_reports_a_live_record",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00401270: walks charPtr from 0x0054F932 in steps of 6 while the pointer is below 0x0054FF26, and calls Warning_Show(0x0053618C) for every record whose first byte is non-zero; nothing is written.",
+    "fixture_provenance": "tests/native/test_TaskEvent_WarnLeaks.py seeds the whole 6-byte-stride record table (0x0054F932..0x0054FF26) zeroed for the quiet case and with one live record (byte at table+6*7) for the leak case, with the warning handler global at 0x00936274 zeroed on both sides.",
+    "observables": [
+     "the whole record table byte for byte versus retail in both cases",
+     "eax is not compared: the recovered signature is void (ret_mask 0)"
+    ],
+    "side_effects": [
+     "none: the body reads guest memory only, and the warning handler is zeroed so Warning_Show writes nothing"
+    ],
+    "test_result": "passed at 0dd2a6813: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "eflags is not compared by the differential harness",
+     "the warning handler pointer is zero, so the call is not observed by a faked callee"
+    ],
+    "notes": "The loop bound is the record table end 0x0054FF26 in steps of 6; the fixture drives both the quiet and the live-record path.",
     "accepted": true
    },
    "status": "VERIFIED"
