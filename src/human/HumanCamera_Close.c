@@ -17,21 +17,20 @@
 
 void HumanCamera_Close(void)
 {
-  char * charPtr1;
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x00484CF0u, "HumanCamera_Close", 0u);
+  uint32_t walker;
 
   TaskEvent_Free(globalData_00540992);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540990) & 0xFFFFULL)))));
-  charPtr1 = &globalData_005c118d;
-  do {
-    if (*charPtr1 != '\0') {
-      Error_Show((const char *)(uintptr_t)(string_HumanCamera_humanlist_not_empty_005409c0));
+  /* Retail reads only `mov cx, word ptr [0x540990]`, so TaskType_Free takes that word. */
+  TaskType_Free(globalData_00540990);
+  /* The list walk reads one byte every 8 bytes from 0x5c118d up to 0x5c158d. */
+  for (walker = 0x005c118du; walker < 0x005c158du; walker = walker + 8u) {
+    if (*(uint8_t *)igi_ptr((uintptr_t)walker) != 0) {
+      Error_Show(((const char *)igi_ptr((uintptr_t)((string_HumanCamera_humanlist_not_empty_005409c0)))));
       do {
                     // WARNING: Do nothing block with infinite loop
       } while( true );
     }
-    charPtr1 = charPtr1 + 8;
-  } while ((int32_t)charPtr1 < 0x5c158d);
+  }
   return;
-
 }
