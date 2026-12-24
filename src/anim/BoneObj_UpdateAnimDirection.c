@@ -17,12 +17,14 @@
 
 void BoneObj_UpdateAnimDirection(AnimInst * animInst)
 {
-  int32_t inst = (int32_t)igi_guest_addr((const void *)(animInst));
-  if (*(float *)(inst + 0x28) < 0.0) {
-    *(uint32_t *)(inst + 8) = *(uint32_t *)(inst + 8) | 2;
+  rt_native_method_enter(0x004D6550u, "BoneObj_UpdateAnimDirection", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(animInst)));
+  int32_t inst = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((animInst)))));
+  uint32_t directionBits = *((uint32_t *)igi_ptr((uintptr_t)((inst + 0x28))));
+  if (igi_bits_float(directionBits) < igi_bits_float(0u) || igi_nan_cmp(igi_bits_float(directionBits))) {
+    *((uint32_t *)igi_ptr((uintptr_t)((inst + 8)))) = *((uint32_t *)igi_ptr((uintptr_t)((inst + 8)))) | 2;
     return;
   }
-  *(uint32_t *)(inst + 8) = *(uint32_t *)(inst + 8) & 0xfffffffd;
+  *((uint32_t *)igi_ptr((uintptr_t)((inst + 8)))) = *((uint32_t *)igi_ptr((uintptr_t)((inst + 8)))) & 0xfffffffd;
   return;
 
 }
