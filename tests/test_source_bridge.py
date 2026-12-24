@@ -197,7 +197,7 @@ class TestSourceBodySafetyRules(unittest.TestCase):
         bodies. The positive side of the rule stays covered by the synthetic cases
         above (`guest-store-width`).
         """
-        for rel in ("src/list/List_AddHead.c", "src/list/List_RemHead.c"):
+        for rel in ("src/list/List_AddHead.c", "src/list/List_AddTail.c", "src/list/List_InsertBefore.c"):
             text = (ROOT / rel).read_text()
             hit = bridge.body_stores_through_pointer_cast(text)
             self.assertIsNone(hit, rel)
