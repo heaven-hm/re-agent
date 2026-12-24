@@ -61,8 +61,42 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 2082 entries) | 679 |
-| review ledger `summary` block | 679 |
+| review ledger records (`functions[]`, 2098 entries) | 695 |
+| review ledger `summary` block | 695 |
+=======
+| review ledger records (`functions[]`, 2098 entries) | 695 |
+| review ledger `summary` block | 695 |
+=======
+| review ledger records (`functions[]`, 2098 entries) | 695 |
+| review ledger `summary` block | 695 |
+=======
+| review ledger records (`functions[]`, 2098 entries) | 695 |
+| review ledger `summary` block | 695 |
+=======
+| review ledger records (`functions[]`, 2098 entries) | 695 |
+| review ledger `summary` block | 695 |
+=======
+| review ledger records (`functions[]`, 2098 entries) | 695 |
+| review ledger `summary` block | 695 |
+=======
+| review ledger records (`functions[]`, 2098 entries) | 695 |
+| review ledger `summary` block | 695 |
+=======
+| review ledger records (`functions[]`, 2098 entries) | 695 |
+| review ledger `summary` block | 695 |
+>>>>>>> origin/develop
+=======
+| review ledger records (`functions[]`, 2098 entries) | 695 |
+| review ledger `summary` block | 695 |
+>>>>>>> origin/develop
+=======
+| review ledger records (`functions[]`, 2098 entries) | 695 |
+| review ledger `summary` block | 695 |
+>>>>>>> origin/develop
+=======
+| review ledger records (`functions[]`, 2098 entries) | 695 |
+| review ledger `summary` block | 695 |
+>>>>>>> origin/develop
 | this page, as last committed | 10 |
 | the page published on `origin/develop` | 15 |
 
