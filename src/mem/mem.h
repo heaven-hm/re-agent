@@ -19,7 +19,7 @@ void Mem_Free(void * dataPtr);
 char Mem_GetMode(void);
 void Mem_Init(void);
 void Mem_PopMode(void);
-uint32_t Mem_PushMode();
+uint32_t Mem_PushMode(uint8_t mode);
 void Mem_SetDefaultMode(void);
 void Mem_Shutdown(void);
 #ifdef __cplusplus

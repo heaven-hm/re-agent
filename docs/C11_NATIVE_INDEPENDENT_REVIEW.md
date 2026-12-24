@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 659 |
-| - oracle bucket | 659 |
+| VERIFIED (total) | 660 |
+| - oracle bucket | 660 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 659 |
+| VERIFIED | 660 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7936,6 +7936,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
 
+### `Mem_PushMode` @ `0x004B0D60`
+
+- Source: `src/mem/Mem_PushMode.c`
+- Test: `tests/native/test_Mem_PushMode.py::test_Mem_PushMode_saves_the_mode_byte_and_returns_the_new_index`
+- Oracle provenance: The handler reads the current mode byte at 0x009422FD, decrements the mode stack index at 0x00A960E0, stores the previous byte at 0x009422E8+index, writes the new mode byte and returns the index. 004b0d60 mov eax, dword ptr [0xa960e0]; 004b0d65 mov cl, byte ptr [0x9422fd]; 004b0d6b mov dl, byte ptr [esp + 4]; 004b0d6f dec eax; 004b0d70 mov dword ptr [0xa960e0], eax; 004b0d75 mov byte ptr [0x9422fd], dl; 004b0d7b mov byte ptr [eax + 0x9422e8], cl; 004b0d81 ret
+- Fixture provenance: tests/native/test_Mem_PushMode.py seeds the mode byte at 0x009422FD with 0x11 and the stack index at 0x00A960E0 with 5, passes 0x22 as the (one-byte) argument, and watches the mode byte, the index and the stack slot at 0x009422E8+4. The argument is one byte in retail: 0x004B0D6B reads it with `mov dl, byte ptr [esp + 4]`.
+- Observables compared: eax (the decremented stack index) versus retail, the mode byte at 0x009422FD, the index at 0x00A960E0 and the saved byte at 0x009422E8+4 versus retail
+- Side effects: no calls; the only writes are the three globals named above
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seed (index 5) is exercised; the stack-wrap and index-0 boundaries are not.
+- Notes: 
+
 ### `HumanPlayer_FadeFlash` @ `0x00411350`
 
 - Source: `src/human/HumanPlayer_FadeFlash.c`
@@ -8086,7 +8098,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2062 retail-evidenced functions; only the entries
+1. Manually inspect the 2063 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
