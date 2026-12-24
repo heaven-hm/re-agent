@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	238
+ceiling_active_untested	237
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -36,7 +36,7 @@ GuardGenerator_Changed	no tests/native/test_GuardGenerator_Changed.py and no evi
 GuardGenerator_Close	no tests/native/test_GuardGenerator_Close.py and no evidence record; nothing compares this body against retail
 GuardTemplate_New	no tests/native/test_GuardTemplate_New.py and no evidence record; nothing compares this body against retail
 
-# anim: 11
+# anim: 10
 AnimCam_Run	no tests/native/test_AnimCam_Run.py and no evidence record; nothing compares this body against retail
 AnimSound_Fire	no tests/native/test_AnimSound_Fire.py and no evidence record; nothing compares this body against retail
 AnimTask_Close	no tests/native/test_AnimTask_Close.py and no evidence record; nothing compares this body against retail
@@ -45,7 +45,6 @@ AnimTrigger_ParseConfigFile	no tests/native/test_AnimTrigger_ParseConfigFile.py 
 BoneMagicObj_Delete	no tests/native/test_BoneMagicObj_Delete.py and no evidence record; nothing compares this body against retail
 BoneMagicObj_ReadArgs	no tests/native/test_BoneMagicObj_ReadArgs.py and no evidence record; nothing compares this body against retail
 BoneObj_AnimFreeCB	no tests/native/test_BoneObj_AnimFreeCB.py and no evidence record; nothing compares this body against retail
-BoneObj_DeleteBlendNodeBranch	no tests/native/test_BoneObj_DeleteBlendNodeBranch.py and no evidence record; nothing compares this body against retail
 BoneObj_ParentOrientationCB	no tests/native/test_BoneObj_ParentOrientationCB.py and no evidence record; nothing compares this body against retail
 RigidDynCubeObj_ParseConfigFile	no tests/native/test_RigidDynCubeObj_ParseConfigFile.py and no evidence record; nothing compares this body against retail
 
