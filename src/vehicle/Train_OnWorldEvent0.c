@@ -17,14 +17,15 @@
 
 void Train_OnWorldEvent0(Train * train, void * dataPtr)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(train));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t event0;
-  uint32_t type;
-
-  event0 = World_GetEvent0();
-  type = Vehicle_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(event0 & 0xff) * 0x180 + (type & 0xffff)])(task,arg);
+  rt_native_method_enter(0x0042BB60u, "Train_OnWorldEvent0", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(train)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((train)))));
+  uint32_t argument = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t event0 = (uint32_t)World_GetEvent0();
+  uint32_t type = (uint32_t)Vehicle_GetType();
+  uint32_t slotAddress = 0x00A96AE0u +
+      ((event0 & 0xFFu) * 0x180u + (type & 0xFFFFu)) * 4u;
+  GuestCodePointer handler = igi_guest_code_pointer(slotAddress);
+  uint32_t arguments[2] = { task, argument };
+  (void)igi_call_guest(handler, 2u, arguments);
   return;
-
 }

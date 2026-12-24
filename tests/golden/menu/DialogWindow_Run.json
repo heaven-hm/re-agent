@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "case_id": "test_DialogWindow_Run-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5486860,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 11104496,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d574cfbad9fd6b86b50124defe308023057272722d33c5035ed2e368b2b12a39",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5486860,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11104496,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "DialogWindow_Run:0",
+    "test_node": "tests/native/test_DialogWindow_Run.py::test_DialogWindow_Run"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5621b8c878106fb437031ef5c8635954fdd1891e881d58a212eed22da3f9259b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:18:58Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4299920,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "menu",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void DialogWindow_Run(DialogWindow * dialogWindow)",
+  "source": "src/menu/DialogWindow_Run.c",
+  "symbol": "DialogWindow_Run"
+ }
+}

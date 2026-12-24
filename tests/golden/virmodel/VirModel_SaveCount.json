@@ -1,0 +1,219 @@
+{
+ "cases": [
+  {
+   "case_id": "test_VirModel_SaveCount-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10808812,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10808816,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f348e7b29f6fd9aebb665e40596ba5a36b67ca7195dd82b95cde154ae83b8c9b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10808812,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10808816,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "VirModel_SaveCount:0",
+    "test_node": "tests/native/test_VirModel_SaveCount.py::test_VirModel_SaveCount"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_VirModel_SaveCount-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10808812,
+      "bytes": "78563412"
+     },
+     {
+      "addr": 10808816,
+      "bytes": "78563412"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d75fd13f04e8e1c60a63ce4467fb09fbe4011bd09b2b31cf94c191880c957a3b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10808812,
+      "bytes": "78563412"
+     },
+     {
+      "addr": 10808816,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "VirModel_SaveCount:1",
+    "test_node": "tests/native/test_VirModel_SaveCount.py::test_VirModel_SaveCount"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_VirModel_SaveCount-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10808812,
+      "bytes": "00000080"
+     },
+     {
+      "addr": 10808816,
+      "bytes": "00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "919a7993ccf80d6ca5c59c7f5695032f55d8954bfe7241c3f151d0a4e17bcb02",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10808812,
+      "bytes": "00000080"
+     },
+     {
+      "addr": 10808816,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "VirModel_SaveCount:2",
+    "test_node": "tests/native/test_VirModel_SaveCount.py::test_VirModel_SaveCount"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_VirModel_SaveCount-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10808812,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 10808816,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "34d7110e8f298013b9bf2d3783a621a7e97b93b856174467aa50c08c757abc27",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10808812,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 10808816,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "VirModel_SaveCount:3",
+    "test_node": "tests/native/test_VirModel_SaveCount.py::test_VirModel_SaveCount"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0803bb89b9146ea90c71d4871fda658f3f841ee8db17d067e7ed82a4299da7b7",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:23:22Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "baff8d3f83e6a0f21eeec15c68f5ece90bfab350fb028946b25e0b34a9ee689a",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@6fc8efe21"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5041968,
+  "arg_is_ptr": [],
+  "module": "virmodel",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void VirModel_SaveCount(void)",
+  "source": "src/virmodel/VirModel_SaveCount.c",
+  "symbol": "VirModel_SaveCount"
+ }
+}

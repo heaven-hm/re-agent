@@ -1,0 +1,28 @@
+# gate=FAIL rows whose retail differential substitutes for the label.
+#
+# `symbols/symbols.tsv` column 5 is a build-time artifact of four inputs that are not in
+# this repository (docs/STRICT_VERIFY_GATE.md section 3a), so a `FAIL` row is UNPROVABLE in
+# both directions: it is not evidence the body is wrong, and not evidence it is right. The
+# bridge refuses any body whose row is not `PASS` (`safety`/`gate-fail`), which is the right
+# default -- but it also denies activation to functions whose *own* retail code cannot have
+# produced that label, and which a differential has already compared against the retail
+# bytes.
+#
+# This register is where that evidence is recorded, one row per address, and nothing else:
+#
+#   * it clears the gate refusal for that address only -- every other safety rule in
+#     src_body_is_safe still applies to the body;
+#   * the row is evidence about one body, so the symbol has to match what the source
+#     defines, and a row naming a symbol other than the one parsed is refused;
+#   * the verdict is `DIFFERENTIAL_VERIFIED`, never `VERIFIED`: this register does not
+#     promote a recovery label nobody can recompute. What it records is a differential
+#     comparison of the compiled C11 body against the retail bytes;
+#   * the row goes stale the moment the function stops being decided at `gate-fail` -- the
+#     bridge fails the build rather than leaving a standing pass behind.
+#
+# Shape, tab-separated, all five columns mandatory:
+#
+#   <address> <Symbol> <retail form> <differential test> <verdict>
+#
+# US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
+0x0048F300	AppContext_SetCountry	19 instructions, no branch, call, jump or loop: 0x0048F300 push esi; push edi (56 57); 0x0048F302 mov edi,[esp+0xc] (8b 7c 24 0c); 0x0048F306 or ecx,-1 (83 c9 ff); 0x0048F309 xor eax,eax (33 c0); 0x0048F30B repne scasb al,es:[edi] (f2 ae); 0x0048F30D not ecx (f7 d1); 0x0048F30F sub edi,ecx (2b f9); 0x0048F311 mov eax,ecx (8b c1); 0x0048F313 mov esi,edi (8b f7); 0x0048F315 mov edi,0x5c8c20 (bf 20 8c 5c 00); 0x0048F31A shr ecx,2 (c1 e9 02); 0x0048F31D rep movsd es:[edi],[esi] (f3 a5); 0x0048F31F mov ecx,eax; 0x0048F321 and ecx,3; 0x0048F324 rep movsb es:[edi],[esi] (f3 a4); 0x0048F326 pop edi; pop esi; 0x0048F328 ret (c3) -- an inline strlen followed by a dword and a byte copy into 0x005C8C20; a CFG gate cannot derive FAIL from a body with no control flow	tests/test_direct_diff_setcountry.py::test_AppContext_SetCountry_matches_retail -- the compiled C11 body and the retail bytes at 0x0048F300 in the Unicorn oracle over the same guest image and arguments, 8 cases (usa, germany, empty, one-byte, remainder-1, remainder-3, long, utf8)	DIFFERENTIAL_VERIFIED

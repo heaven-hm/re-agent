@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TagItem_OnChanged_calls_the_object_handler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 10986740,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11109152,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f5596e9bd5e4e06573e187e2106f2d91abedf9556eafcb425620096795cd928a",
+   "inputs": {
+    "args": [
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 10986740,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11109152,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TagItem_OnChanged:0",
+    "test_node": "tests/native/test_TagItem_OnChanged.py::test_TagItem_OnChanged_calls_the_object_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TagItem_OnChanged_skips_a_null_object-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 10986740,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11109152,
+      "bytes": "80f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "271127f82a7770b6418750c22b99dba76ac3063ad952d83bac9e1173bd812b14",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 10986740,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11109152,
+      "bytes": "80f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TagItem_OnChanged:1",
+    "test_node": "tests/native/test_TagItem_OnChanged.py::test_TagItem_OnChanged_skips_a_null_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TagItem_OnChanged_skips_an_empty_slot-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 10986740,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11109152,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2fb4b51b7a0d36ed5378a8adfb41d0750963d2b803b17a88b8f02ab5904ba8f6",
+   "inputs": {
+    "args": [
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 6065180,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 10986740,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11109152,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TagItem_OnChanged:2",
+    "test_node": "tests/native/test_TagItem_OnChanged.py::test_TagItem_OnChanged_skips_an_empty_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "33e5cfd5abe6420cc72f94ee86e1b83fa5fc3f329146f3d5531731c7fb08b4f2",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T02:19:04Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d168b52d47ab62367661a52326c464616214ae558749c65a9e17a8af5838fc6d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "05cdb90204a8bba335faf610ce9f1f7ffdefcb00"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5237344,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "tagitem",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void TagItem_OnChanged(TagItem * tagItem)",
+  "source": "src/tagitem/TagItem_OnChanged.c",
+  "symbol": "TagItem_OnChanged"
+ }
+}

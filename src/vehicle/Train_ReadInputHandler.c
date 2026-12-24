@@ -17,78 +17,79 @@
 
 void Train_ReadInputHandler(Task * task2, float ** msg)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(task2));
+  rt_native_method_enter(0x0042B2F0u, "Train_ReadInputHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
-  *(uint32_t *)*message = 0xbf800000;
+  *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0xbf800000;
   if (((globalData_00c28c7f & 0x80) == 0) && ((globalData_00c28cff & 0x80) == 0)) {
     if ((globalData_00c28c8b & 0x80) != 0) {
-      *(uint32_t *)*message = 0;
+      *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0;
     }
-    if ((igi_subpiece8((const void *)&(globalData_00c28c62), 2) & 0x80) != 0) {
-      *(uint32_t *)*message = 0x3dcccccd;
+    if ((*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x00C28C64u))))) & 0x80) != 0) {
+      *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0x3dcccccd;
     }
-    if ((igi_subpiece8((const void *)&(globalData_00c28c62), 3) & 0x80) != 0) {
-      *(uint32_t *)*message = 0x3e4ccccd;
+    if ((*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x00C28C65u))))) & 0x80) != 0) {
+      *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0x3e4ccccd;
     }
     if ((globalData_00c28c66 & 0x80) != 0) {
-      *(uint32_t *)*message = 0x3e99999a;
+      *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0x3e99999a;
     }
     if ((globalData_00c28c67 & 0x80) != 0) {
-      *(uint32_t *)*message = 0x3ecccccd;
+      *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0x3ecccccd;
     }
     if ((globalData_00c28c68 & 0x80) != 0) {
-      *(uint32_t *)*message = 0x3f000000;
+      *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0x3f000000;
     }
     if ((globalData_00c28c69 & 0x80) != 0) {
-      *(uint32_t *)*message = 0x3f19999a;
+      *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0x3f19999a;
     }
     if ((globalData_00c28c6a & 0x80) != 0) {
-      *(uint32_t *)*message = 0x3f333333;
+      *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0x3f333333;
     }
     if ((globalData_00c28c6b & 0x80) != 0) {
-      *(uint32_t *)*message = 0x3f4ccccd;
+      *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0x3f4ccccd;
     }
     if ((globalData_00c28c6c & 0x80) != 0) {
-      *(uint32_t *)*message = 0x3f666666;
+      *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0x3f666666;
     }
     if ((globalData_00c28c6d & 0x80) != 0) {
-      *(uint32_t *)*message = 0x3f800000;
+      *((uint32_t *)igi_ptr((uintptr_t)(*message))) = 0x3f800000;
     }
   }
-  *(uint32_t *)(*message + 4) = 0xc0000000;
+  *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0xc0000000;
   if (((globalData_00c28c7f & 0x80) != 0) || ((globalData_00c28cff & 0x80) != 0)) {
     if (((globalData_00c28c8b & 0x80) != 0) && ((globalData_00c28d8b & 0x80) == 0)) {
-      *(uint32_t *)(*message + 4) = 0xbf800000;
+      *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0xbf800000;
     }
-    if (((igi_subpiece8((const void *)&(globalData_00c28c62), 2) & 0x80) != 0) && ((igi_subpiece8((const void *)&(globalData_00c28d62), 2) & 0x80) == 0)) {
-      *(uint32_t *)(*message + 4) = 0x3f800000;
+    if (((*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x00C28C64u))))) & 0x80) != 0) && ((*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x00C28D64u))))) & 0x80) == 0)) {
+      *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0x3f800000;
     }
-    if (((igi_subpiece8((const void *)&(globalData_00c28c62), 3) & 0x80) != 0) && ((igi_subpiece8((const void *)&(globalData_00c28d62), 3) & 0x80) == 0)) {
-      *(uint32_t *)(*message + 4) = 0x40000000;
+    if (((*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x00C28C65u))))) & 0x80) != 0) && ((*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x00C28D65u))))) & 0x80) == 0)) {
+      *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0x40000000;
     }
     if (((globalData_00c28c66 & 0x80) != 0) && (((uint8_t)globalData_00c28d66 & 0x80) == 0)) {
-      *(uint32_t *)(*message + 4) = 0x40400000;
+      *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0x40400000;
     }
-    if (((globalData_00c28c67 & 0x80) != 0) && ((igi_subpiece8((const void *)&(globalData_00c28d66), 1) & 0x80) == 0)) {
-      *(uint32_t *)(*message + 4) = 0x40800000;
+    if (((globalData_00c28c67 & 0x80) != 0) && ((*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x00C28D67u))))) & 0x80) == 0)) {
+      *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0x40800000;
     }
-    if (((globalData_00c28c68 & 0x80) != 0) && ((igi_subpiece8((const void *)&(globalData_00c28d66), 2) & 0x80) == 0)) {
-      *(uint32_t *)(*message + 4) = 0x40a00000;
+    if (((globalData_00c28c68 & 0x80) != 0) && ((*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x00C28D68u))))) & 0x80) == 0)) {
+      *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0x40a00000;
     }
-    if (((globalData_00c28c69 & 0x80) != 0) && ((igi_subpiece8((const void *)&(globalData_00c28d66), 3) & 0x80) == 0)) {
-      *(uint32_t *)(*message + 4) = 0x40c00000;
+    if (((globalData_00c28c69 & 0x80) != 0) && ((*(((uint8_t *)igi_ptr((uintptr_t)((g_mem + 0x00C28D69u))))) & 0x80) == 0)) {
+      *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0x40c00000;
     }
     if (((globalData_00c28c6a & 0x80) != 0) && ((globalData_00c28d6a & 0x80) == 0)) {
-      *(uint32_t *)(*message + 4) = 0x40e00000;
+      *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0x40e00000;
     }
     if (((globalData_00c28c6b & 0x80) != 0) && ((globalData_00c28d6b & 0x80) == 0)) {
-      *(uint32_t *)(*message + 4) = 0x41000000;
+      *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0x41000000;
     }
     if (((globalData_00c28c6c & 0x80) != 0) && ((globalData_00c28d6c & 0x80) == 0)) {
-      *(uint32_t *)(*message + 4) = 0x41100000;
+      *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0x41100000;
     }
     if (((globalData_00c28c6d & 0x80) != 0) && ((globalData_00c28d6d & 0x80) == 0)) {
-      *(uint32_t *)(*message + 4) = 0;
+      *((uint32_t *)igi_ptr((uintptr_t)((*message + 4)))) = 0;
     }
   }
   return;

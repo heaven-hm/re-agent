@@ -1,0 +1,357 @@
+{
+ "cases": [
+  {
+   "case_id": "test_D3DTex_MipLevels-0",
+   "expected": {
+    "eax": 3,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f5b8b6392bd31ae99baf8772ae805da1d1c47b6e1811493e09da580c1913b2bc",
+   "inputs": {
+    "args": [
+     8,
+     4
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "D3DTex_MipLevels:0",
+    "test_node": "tests/native/test_D3DTex_MipLevels.py::test_D3DTex_MipLevels"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DTex_MipLevels-1",
+   "expected": {
+    "eax": 3,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2267d97ec1f7b4dcfe7b93c8273b9cb2b9b1d8cfa659d1696a5e4d63f81dcbef",
+   "inputs": {
+    "args": [
+     4,
+     8
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "D3DTex_MipLevels:1",
+    "test_node": "tests/native/test_D3DTex_MipLevels.py::test_D3DTex_MipLevels"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DTex_MipLevels-2",
+   "expected": {
+    "eax": 5,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "06f2d8a7236c39f16ca8393ef9d9385f612b10126d04c4b58b0d9f45b0ca20b5",
+   "inputs": {
+    "args": [
+     16,
+     16
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "D3DTex_MipLevels:2",
+    "test_node": "tests/native/test_D3DTex_MipLevels.py::test_D3DTex_MipLevels"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DTex_MipLevels-3",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0544529844c57c90f7da44147abf1edce51a70ba03d2ebd2f4c3dd4e97b0edf5",
+   "inputs": {
+    "args": [
+     1,
+     1
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "D3DTex_MipLevels:3",
+    "test_node": "tests/native/test_D3DTex_MipLevels.py::test_D3DTex_MipLevels"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DTex_MipLevels-4",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fa51ad5d12103237927136e52356efc31e88cb84f8dee050a51e4f36828980c5",
+   "inputs": {
+    "args": [
+     0,
+     5
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "D3DTex_MipLevels:4",
+    "test_node": "tests/native/test_D3DTex_MipLevels.py::test_D3DTex_MipLevels"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DTex_MipLevels-5",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e74b7cb340a4eba03d2e6bb76ba0af278773289330b2c251aea89e436010fe98",
+   "inputs": {
+    "args": [
+     5,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "D3DTex_MipLevels:5",
+    "test_node": "tests/native/test_D3DTex_MipLevels.py::test_D3DTex_MipLevels"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DTex_MipLevels-6",
+   "expected": {
+    "eax": 2,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "34c7b402ef168f1572c21c5e0e060ceddd04f18a11cbb000088a1d1263131c20",
+   "inputs": {
+    "args": [
+     7,
+     3
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "D3DTex_MipLevels:6",
+    "test_node": "tests/native/test_D3DTex_MipLevels.py::test_D3DTex_MipLevels"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DTex_MipLevels-7",
+   "expected": {
+    "eax": 32,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e3752ffbd590a4c7af82c098f86c0bb41a55b137a772c3f2845d804bcab9ed39",
+   "inputs": {
+    "args": [
+     2147483648,
+     1
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "D3DTex_MipLevels:7",
+    "test_node": "tests/native/test_D3DTex_MipLevels.py::test_D3DTex_MipLevels"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DTex_MipLevels-8",
+   "expected": {
+    "eax": 31,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "adbfff11fc4c7be9234521b38c54669756f25c3993b2f7069dd9a5fc245c8cad",
+   "inputs": {
+    "args": [
+     2147483647,
+     2147483647
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "D3DTex_MipLevels:8",
+    "test_node": "tests/native/test_D3DTex_MipLevels.py::test_D3DTex_MipLevels"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_D3DTex_MipLevels-9",
+   "expected": {
+    "eax": 32,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a26b9b5f9cf9c01c5d5d259a6e6fd09a72241f45324e5dd19eaf44c7c7e29208",
+   "inputs": {
+    "args": [
+     4294967295,
+     4
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "D3DTex_MipLevels:9",
+    "test_node": "tests/native/test_D3DTex_MipLevels.py::test_D3DTex_MipLevels"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4361f025e181faa7439846345e1b951c85d1e105dc045afba63f956ecd0ac6ac",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:19:45Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "55a560f914477d7e3372a3a1481eded08527310bc7cf9377de9311b0247973b9",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@254e1522c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5289152,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/D3DTex_MipLevels.c",
+  "symbol": "D3DTex_MipLevels"
+ }
+}

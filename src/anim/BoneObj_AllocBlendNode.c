@@ -17,14 +17,18 @@
 
 BlendNode * BoneObj_AllocBlendNode(void)
 {
-  uint32_t * uintPtr1;
-
-  uintPtr1 = (uint32_t *)(*(int32_t *)(globalData_00a54664 + globalData_00a54668 * 4) * globalData_00a54670 + globalData_00a54660);
-  *(int32_t *)igi_ptr((uintptr_t)(globalData_00a54674 + (intptr_t)uintPtr1)) = globalData_00a54668;
-  globalData_00a54668 = globalData_00a54668 + 1;
-  *uintPtr1 = 0;
-  uintPtr1[7] = 0xffffffff;
-  uintPtr1[9] = 0xffffffff;
-  return (BlendNode *)igi_guest_ptr((uint32_t)(0));
-
+  rt_native_method_enter(0x004D35B0u, "BoneObj_AllocBlendNode", 0u);
+  uint32_t block_index = globalData_00a54668;
+  uint32_t slot_table_address = globalData_00a54664;
+  uint32_t block_base_address = globalData_00a54660;
+  uint32_t block_stride = globalData_00a54670;
+  uint32_t owner_table_address = globalData_00a54674;
+  uint32_t slot = *((uint32_t *)igi_ptr((uintptr_t)((slot_table_address + block_index * 4))));
+  int32_t node_address = (int32_t)(block_base_address + slot * block_stride);
+  *((uint32_t *)igi_ptr((uintptr_t)((owner_table_address + (uint32_t)node_address)))) = block_index;
+  globalData_00a54668 = block_index + 1;
+  *((uint32_t *)igi_ptr((uintptr_t)(node_address))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((node_address + 0x1c)))) = 0xFFFFFFFFu;
+  *((uint32_t *)igi_ptr((uintptr_t)((node_address + 0x24)))) = 0xFFFFFFFFu;
+  return (BlendNode *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)node_address)));
 }
