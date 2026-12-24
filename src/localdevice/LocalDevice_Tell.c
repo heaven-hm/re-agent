@@ -17,9 +17,9 @@
 
 int LocalDevice_Tell(int intValue, LocalFile * localFile)
 {
+  rt_native_method_enter(0x0050A550u, "LocalDevice_Tell", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(localFile)));
   uint32_t dev = (uint32_t)(intValue);
   int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((localFile)))));
-  Crt_FileTell(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))));
-  return (int)(0);
+  return Crt_FileTell(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))));
 
 }
