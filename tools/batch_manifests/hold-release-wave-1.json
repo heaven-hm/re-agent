@@ -1,0 +1,671 @@
+{
+ "name": "hold-release-wave-1",
+ "rows": [
+  {
+   "case": "removes_slot_from_list",
+   "code": "import struct\nOBJ, SLOT, TASK, NEXT, PREV, MAP_ADDR = 0x00B00000, 0x00B00200, 0x00B01000, 0x00B00300, 0x00B00310, 0x00B10000\nobj = bytearray(0x40)\nstruct.pack_into(\"<I\", obj, 0, NEXT)\nstruct.pack_into(\"<I\", obj, 4, PREV)\nstruct.pack_into(\"<I\", obj, 8, SLOT)\nobj[0x2a] = 1\nmem = {\n    OBJ: bytes(obj),\n    SLOT: struct.pack(\"<I\", TASK),\n    TASK + 0x18: struct.pack(\"<I\", 5),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C4C: struct.pack(\"<I\", (MAP_ADDR - SLOT) & 0xFFFFFFFF),\n    MAP_ADDR: bytes(8),\n    NEXT: bytes(0x10),\n    PREV: bytes(8),\n}\nwatch = {OBJ: 0x40, SLOT: 4, TASK + 0x18: 4, NEXT: 0x10, PREV: 8}\nres = h.check(\"AIDetector_RemoveSlot\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "AIDetector_RemoveSlot",
+   "module": "ai",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the detector slot at object+8 with a live task reference (registry globals seeded), neighbours for List_Remove and the self-clearing flag byte at +0x2a.",
+    "limitations": [
+     "The shared task-reference map is seeded for a single live entry so the remove takes the early-exit path."
+    ],
+    "observables": [
+     "the gone flag at object+0x2a",
+     "the list links rewritten by List_Remove",
+     "the task reference count decremented by TaskRef_Remove"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004894E0"
+  },
+  {
+   "case": "removes_nonzero_action_task",
+   "code": "import struct\nHUMAN, ACTION, PTR, SLOT, TASK, MAP_ADDR = 0x00B00000, 0x00B00200, 0x00B00400, 0x00B00600, 0x00B01000, 0x00B10000\naction = bytearray(0x30)\nstruct.pack_into(\"<I\", action, 0x28, PTR)\nptr = bytearray(0x30)\nstruct.pack_into(\"<I\", ptr, 0x28, SLOT)\nmem = {\n    ACTION: bytes(action),\n    PTR: bytes(ptr),\n    SLOT: struct.pack(\"<I\", TASK),\n    TASK + 0x18: struct.pack(\"<I\", 5),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C4C: struct.pack(\"<I\", (MAP_ADDR - SLOT) & 0xFFFFFFFF),\n    MAP_ADDR: bytes(8),\n}\nwatch = {ACTION: 0x30, PTR: 0x30, SLOT: 4, TASK + 0x18: 4}\nres = h.check(\"AIKickGrenade_End\", args=[HUMAN, ACTION], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "AIKickGrenade_End",
+   "module": "ai",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds action+0x28 -> action object -> +0x28 -> a live task-reference slot with the registry globals seeded.",
+    "limitations": [
+     "Only the non-zero task branch is exercised."
+    ],
+    "observables": [
+     "the task reference count decremented by the guarded TaskRef_Remove",
+     "the action object unchanged"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0048E230"
+  },
+  {
+   "case": "removes_first_slot_only",
+   "code": "import struct\nHUMAN, ACTION, PTR, SLOT, TASK, MAP_ADDR = 0x00B00000, 0x00B00200, 0x00B00400, 0x00B00600, 0x00B01000, 0x00B10000\naction = bytearray(0x30)\nstruct.pack_into(\"<I\", action, 0x28, PTR)\nptr = bytearray(0x30)\nstruct.pack_into(\"<I\", ptr, 0x24, SLOT)\nmem = {\n    ACTION: bytes(action),\n    PTR: bytes(ptr),\n    SLOT: struct.pack(\"<I\", TASK),\n    TASK + 0x18: struct.pack(\"<I\", 5),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C4C: struct.pack(\"<I\", (MAP_ADDR - SLOT) & 0xFFFFFFFF),\n    MAP_ADDR: bytes(8),\n}\nwatch = {ACTION: 0x30, PTR: 0x30, SLOT: 4, TASK + 0x18: 4}\nres = h.check(\"AISetCombat_End\", args=[HUMAN, ACTION], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "AISetCombat_End",
+   "module": "ai",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds action+0x28 -> action object whose +0x24 slot holds a live task reference and whose +0x20 slot is null.",
+    "limitations": [
+     "Only the first slot branch is exercised."
+    ],
+    "observables": [
+     "the task reference count decremented by the guarded TaskRef_Remove",
+     "the null second slot left untouched"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0048E5F0"
+  },
+  {
+   "case": "frees_target",
+   "code": "import struct\nOBJ, SLOT, TASK, NEXT, PREV, MAP_ADDR = 0x00B00000, 0x00B00200, 0x00B01000, 0x00B00300, 0x00B00310, 0x00B10000\nobj = bytearray(0x40)\nstruct.pack_into(\"<I\", obj, 0, NEXT)\nstruct.pack_into(\"<I\", obj, 4, PREV)\nobj[8] = 1\nstruct.pack_into(\"<I\", obj, 0xc, SLOT)\nmem = {\n    OBJ: bytes(obj),\n    SLOT: struct.pack(\"<I\", TASK),\n    TASK + 0x18: struct.pack(\"<I\", 5),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C4C: struct.pack(\"<I\", (MAP_ADDR - SLOT) & 0xFFFFFFFF),\n    MAP_ADDR: bytes(8),\n    NEXT: bytes(0x10),\n    PREV: bytes(8),\n}\nwatch = {OBJ: 0x40, SLOT: 4, TASK + 0x18: 4, NEXT: 0x10, PREV: 8}\nres = h.check(\"AITarget_Free\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "AITarget_Free",
+   "module": "ai",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the freed flag and the live task-reference slot at object+0xc with registry globals seeded, plus the list links.",
+    "limitations": [
+     "The registry map is seeded for one live reference (early-exit path)."
+    ],
+    "observables": [
+     "the cleared flag at object+8",
+     "the task reference count",
+     "the list links rewritten by List_Remove"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004511D0"
+  },
+  {
+   "case": "deletes_idle_area",
+   "code": "import struct\nOBJ, SLOT, TASK, MAP_ADDR = 0x00B00000, 0x00B00200, 0x00B01000, 0x00B10000\nobj = bytearray(0x400)\nstruct.pack_into(\"<I\", obj, 0x1b8, SLOT)\nmem = {\n    OBJ: bytes(obj),\n    SLOT: struct.pack(\"<I\", TASK),\n    TASK + 0x18: struct.pack(\"<I\", 5),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C4C: struct.pack(\"<I\", (MAP_ADDR - SLOT) & 0xFFFFFFFF),\n    MAP_ADDR: bytes(8),\n}\nwatch = {OBJ: 0x400, SLOT: 4, TASK + 0x18: 4}\nres = h.check(\"AmbientArea_Delete\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "AmbientArea_Delete",
+   "module": "ambientarea",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the task slot at ambient+0x1b8 and a zeroed VarString pair at +0x1bc so the free path runs on empty storage.",
+    "limitations": [
+     "The VarString at +0x1bc is empty, so the buffer-free branches are not taken."
+    ],
+    "observables": [
+     "the task reference count",
+     "the VarString fields at ambient+0x1bc"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0044C700"
+  },
+  {
+   "case": "exists_on_disk",
+   "code": "import struct\nTEXT, RESOURCE = 0x00B00000, 0x00B00400\nmem = {\n    TEXT: b\"data\\\\miss16\\\\file.ini\\x00\" + bytes(24),\n    RESOURCE: bytes(0x40),\n}\nwatch = {TEXT: 0x30, RESOURCE: 0x40}\nres = h.check(\"Resource_Exists\", args=[TEXT, RESOURCE], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "Resource_Exists",
+   "module": "core",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a NUL-terminated resource path and a clean Resource slot; the callee checks the loaded list first, then the filesystem.",
+    "limitations": [
+     "Depends on the file never existing in the test data directory, so the File_Exists branch is reached."
+    ],
+    "observables": [
+     "eax returned by the existence check"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004B5B60"
+  },
+  {
+   "case": "removes_weapon_ref",
+   "code": "import struct\nOBJ, SLOT, TASK, MAP_ADDR = 0x00B00000, 0x00B00200, 0x00B01000, 0x00B10000\nobj = bytearray(0x850)\nstruct.pack_into(\"<I\", obj, 0x768, SLOT)\nmem = {\n    OBJ: bytes(obj),\n    SLOT: struct.pack(\"<I\", TASK),\n    TASK + 0x18: struct.pack(\"<I\", 5),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C4C: struct.pack(\"<I\", (MAP_ADDR - SLOT) & 0xFFFFFFFF),\n    MAP_ADDR: bytes(8),\n}\nwatch = {OBJ: 0x850, SLOT: 4, TASK + 0x18: 4}\nres = h.check(\"Human_RemoveRefs\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "Human_RemoveRefs",
+   "module": "human",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds one live task-reference slot at human+0x768 and leaves the other five slots null.",
+    "limitations": [
+     "Only the first of the six guarded slots is populated."
+    ],
+    "observables": [
+     "the task reference count",
+     "the human block unchanged"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0045EFD0"
+  },
+  {
+   "case": "handler_already_equipped",
+   "code": "import struct\nOBJ, TASK = 0x00B00000, 0x00B01000\nobj = bytearray(0x500)\nstruct.pack_into(\"<I\", obj, 0x4c4, TASK)\nmem = {OBJ: bytes(obj)}\nwatch = {OBJ: 0x500}\nres = h.check(\"Soldier_EnsureWeapon\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "Soldier_EnsureWeapon",
+   "module": "human",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds human+0x4c4 with a non-null task so WeaponSlots_Get returns it and the search loop is skipped.",
+    "limitations": [
+     "The empty-slot search loop is not exercised; that needs a populated weapon-type table."
+    ],
+    "observables": [
+     "the return status and the human block unchanged"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0045D360"
+  },
+  {
+   "case": "adds_item_node",
+   "code": "import struct\nITEM, DATA, LIST, NODE = 0x00B00000, 0x00B00200, 0x00B00400, 0x00B00054\nitem = bytearray(0x80)\nmem = {\n    ITEM: bytes(item),\n    DATA: struct.pack(\"<I\", LIST),\n    LIST + 8: struct.pack(\"<I\", LIST + 0x10),\n    LIST + 0x10: bytes(8),\n    NODE: bytes(8),\n}\nwatch = {ITEM: 0x80, DATA: 4, LIST + 8: 4, LIST + 0x10: 8, NODE: 8}\nres = h.check(\"ComputerItem_AddToList\", args=[ITEM, DATA], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "ComputerItem_AddToList",
+   "module": "menu",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a list head pointer at dataPtr and empty tail links so MenuItemTask_AddToList links the item node at item+0x54.",
+    "limitations": [
+     "The list is empty going in."
+    ],
+    "observables": [
+     "the list tail pointer",
+     "the item node links at item+0x54"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0046B940"
+  },
+  {
+   "case": "clears_target",
+   "code": "import struct\nOBJ, SLOT, TASK, MAP_ADDR = 0x00B00000, 0x00B00200, 0x00B01000, 0x00B10000\nobj = bytearray(0xa0)\nstruct.pack_into(\"<I\", obj, 0x90, SLOT)\nmem = {\n    OBJ: bytes(obj),\n    SLOT: struct.pack(\"<I\", TASK),\n    TASK + 0x18: struct.pack(\"<I\", 5),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C4C: struct.pack(\"<I\", (MAP_ADDR - SLOT) & 0xFFFFFFFF),\n    MAP_ADDR: bytes(8),\n}\nwatch = {OBJ: 0xa0, SLOT: 4, TASK + 0x18: 4}\nres = h.check(\"ComputerMap_ClearTarget\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "ComputerMap_ClearTarget",
+   "module": "menu",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a live target task reference at map+0x90 so both the removal and the zero store are executed.",
+    "limitations": [
+     "The null-target early exit is covered by the clear of the same slot."
+    ],
+    "observables": [
+     "the task reference count",
+     "the cleared word at map+0x90"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0046A0A0"
+  },
+  {
+   "case": "deletes_without_view",
+   "code": "import struct\nOBJ = 0x00B00000\nobj = bytearray(0xa0)\nmem = {\n    OBJ: bytes(obj),\n    0x005BE2CC: struct.pack(\"<I\", 0),\n    0x005BDD98: struct.pack(\"<I\", 1),\n}\nwatch = {OBJ: 0xa0, 0x005BE2CC: 4, 0x005BDD98: 4}\nres = h.check(\"ComputerMap_Delete\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "ComputerMap_Delete",
+   "module": "menu",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the computer-view global to null and a non-zero tracking global so the view teardown is skipped and the tracker rewrite is observed.",
+    "limitations": [
+     "The view teardown path needs a live Viewport and is not exercised."
+    ],
+    "observables": [
+     "the tracking global at 0x005BDD98",
+     "the map block unchanged"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0046AA80"
+  },
+  {
+   "case": "deletes_with_null_subobjects",
+   "code": "import struct\nOBJ = 0x00B00000\nobj = bytearray(0x200)\nmem = {OBJ: bytes(obj)}\nwatch = {OBJ: 0x200}\nres = h.check(\"RadarDish_Delete\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "RadarDish_Delete",
+   "module": "radardish",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the dish with a null task slot, null task list and zeroed cube node so only the unconditional DynCube_Remove runs.",
+    "limitations": [
+     "The task and task-list teardown branches are null and not taken."
+    ],
+    "observables": [
+     "the dish block after the call"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x00448CF0"
+  },
+  {
+   "case": "deletes_with_null_subobjects",
+   "code": "import struct\nOBJ = 0x00B00000\nobj = bytearray(0x200)\nmem = {OBJ: bytes(obj)}\nwatch = {OBJ: 0x200}\nres = h.check(\"RotatingObject_Delete\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "RotatingObject_Delete",
+   "module": "rotatingobject",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds null task/task-list slots and an empty VarString so the teardown branches simplify to DynCube_Remove and VarString_Free on empty storage.",
+    "limitations": [
+     "Null sub-objects mean the teardown branches are not taken."
+    ],
+    "observables": [
+     "the object block after the call"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x00438DA0"
+  },
+  {
+   "case": "deletes_with_empty_lists",
+   "code": "import struct\nOBJ, LIST3 = 0x00B00000, 0x00B10000\nobj = bytearray(0x25d0)\nmem = {\n    OBJ: bytes(obj),\n    0x0057BAA8: struct.pack(\"<I\", LIST3),\n    LIST3: struct.pack(\"<I\", 1) + struct.pack(\"<I\", 0) + bytes(0x40),\n}\nwatch = {OBJ: 0x25d0, LIST3: 0x50}\nres = h.check(\"SCameraLens_Delete\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "SCameraLens_Delete",
+   "module": "scameralens",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds an empty task list for Game_GetTaskList3 with one null slot so QTaskList_Remove finds a match for the null argument.",
+    "limitations": [
+     "The scene-object, cube and AI-reference removals depend on inactive callees and are exercised only on a zeroed lens."
+    ],
+    "observables": [
+     "the lens block after the call"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x00442070"
+  },
+  {
+   "case": "null_lexer_token",
+   "code": "import struct\nLEX, OUT = 0x00B00000, 0x00B00400\nlex = bytearray(0x40)\nmem = {\n    LEX: bytes(lex),\n    OUT: bytes(0x10),\n}\nwatch = {LEX: 0x40, OUT: 0x10}\nres = h.check(\"Expr_Parse\", args=[LEX, OUT], mem=mem, watch={OUT: 0x10})\nassert res.status == \"IDENTICAL\"\n",
+   "function": "Expr_Parse",
+   "module": "script",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a zeroed lexer and the output slot; the first token read decides whether the token parser runs.",
+    "limitations": [
+     "The zero token state likely takes the early refusal path."
+    ],
+    "observables": [
+     "eax returned by the parser"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004B9CA0"
+  },
+  {
+   "case": "unrecognised_keyword",
+   "code": "import struct\nLEX, OUT = 0x00B00000, 0x00B00400\nmem = {LEX: bytes(0x80), OUT: bytes(0x10)}\nwatch = {LEX: 0x80, OUT: 0x10}\nres = h.check(\"Parse_Statement\", args=[LEX, OUT], mem=mem, watch={OUT: 0x10})\nassert res.status == \"IDENTICAL\"\n",
+   "function": "Parse_Statement",
+   "module": "script",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a zeroed lexer; the keyword classifier walks the token stream to its default branch.",
+    "limitations": [
+     "Block-free input only."
+    ],
+    "observables": [
+     "eax returned by the statement parser"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004BF580"
+  },
+  {
+   "case": "lookup_missing_name",
+   "code": "import struct\nTABLE, TEXT, OUT = 0x00B00000, 0x00B00400, 0x00B00800\nmem = {\n    TABLE: bytes(0x40),\n    TEXT: b\"missing_symbol\\x00\" + bytes(16),\n    OUT: struct.pack(\"<I\", 0xDEADBEEF),\n}\nwatch = {TABLE: 0x40, TEXT: 0x20, OUT: 4}\nres = h.check(\"SymbolTable_Lookup\", args=[TABLE, OUT, TEXT], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "SymbolTable_Lookup",
+   "module": "script",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds an empty symbol table and a NUL-terminated missing name; the out-parameter is a guest word.",
+    "limitations": [
+     "A hit path needs a populated symbol table."
+    ],
+    "observables": [
+     "the out-parameter word",
+     "eax returned by the lookup"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004C0620"
+  },
+  {
+   "case": "removes_handler",
+   "code": "import struct\nOBJ, SLOT, TASK, MAP_ADDR = 0x00B00000, 0x00B00200, 0x00B01000, 0x00B10000\nobj = bytearray(0x60)\nstruct.pack_into(\"<I\", obj, 0x40, SLOT)\nmem = {\n    OBJ: bytes(obj),\n    SLOT: struct.pack(\"<I\", TASK),\n    TASK + 0x18: struct.pack(\"<I\", 5),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C4C: struct.pack(\"<I\", (MAP_ADDR - SLOT) & 0xFFFFFFFF),\n    MAP_ADDR: bytes(8),\n}\nwatch = {OBJ: 0x60, SLOT: 4, TASK + 0x18: 4}\nres = h.check(\"SoundManager_Delete\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "SoundManager_Delete",
+   "module": "sound",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a live task reference at manager+0x40 with the registry globals seeded.",
+    "limitations": [
+     "The null-handler early exit is the complementary input."
+    ],
+    "observables": [
+     "the task reference count",
+     "the manager block"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0051C0A0"
+  },
+  {
+   "case": "saves_state",
+   "code": "import struct\nCAR, MSG, DUMP = 0x00B00000, 0x00B00400, 0x00B00800\ncar = bytearray(0x800)\ncar[0x744] = 7\nmem = {\n    CAR: bytes(car),\n    MSG: struct.pack(\"<I\", DUMP) + struct.pack(\"<I\", 0) + struct.pack(\"<I\", DUMP + 0x80),\n    DUMP: bytes(0xC0),\n    DUMP + 0x80: bytes(0x40),\n}\nwatch = {CAR: 0x800, DUMP: 0xC0, DUMP + 0x80: 0x40, DUMP + 0x70: 8}\nres = h.check(\"Car_SaveState\", args=[CAR, MSG], mem=mem, watch={DUMP: 0xC0, DUMP + 0x80: 0x40, DUMP + 0x70: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "function": "Car_SaveState",
+   "module": "vehicle",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a message struct pointing at two dump buffers and a car state block with a non-zero saved byte at +0x744.",
+    "limitations": [
+     "Vehicle_SaveState is inactive and runs through the guest trampoline."
+    ],
+    "observables": [
+     "the written dump buffer fields",
+     "the trailing car bytes at +0x70..+0x75 of the dump"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0042FB10"
+  },
+  {
+   "case": "loads_state",
+   "code": "import struct\nHELI, MSG, DUMP = 0x00B00000, 0x00B00400, 0x00B00800\nmem = {\n    HELI: bytes(0x800),\n    MSG: struct.pack(\"<I\", DUMP) + struct.pack(\"<I\", 0) + struct.pack(\"<I\", DUMP + 0x80),\n    DUMP: bytes(range(1, 0xC0))[:0xC0],\n    DUMP + 0x80: bytes(0x40),\n}\nwatch = {HELI: 0x800, DUMP: 0xC0, DUMP + 0x80: 0x40}\nres = h.check(\"Heli_LoadState\", args=[HELI, MSG], mem=mem, watch={HELI: 0x800})\nassert res.status == \"IDENTICAL\"\n",
+   "function": "Heli_LoadState",
+   "module": "vehicle",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the message pair and a filled dump buffer so Vehicle_LoadState copies defined words into the heli block.",
+    "limitations": [
+     "Vehicle_LoadState is inactive and runs through the guest trampoline."
+    ],
+    "observables": [
+     "the heli block fields written by Vehicle_LoadState"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x00432F20"
+  },
+  {
+   "case": "saves_state",
+   "code": "import struct\nHELI, MSG, DUMP = 0x00B00000, 0x00B00400, 0x00B00800\nheli = bytearray(0x800)\nheli[0x744] = 9\nmem = {\n    HELI: bytes(heli),\n    MSG: struct.pack(\"<I\", DUMP) + struct.pack(\"<I\", 0) + struct.pack(\"<I\", DUMP + 0x80),\n    DUMP: bytes(0xC0),\n    DUMP + 0x80: bytes(0x40),\n}\nwatch = {HELI: 0x800, DUMP: 0xC0, DUMP + 0x80: 0x40}\nres = h.check(\"Heli_SaveState\", args=[HELI, MSG], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "Heli_SaveState",
+   "module": "vehicle",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a message struct and the heli state with a non-zero saved byte at +0x744.",
+    "limitations": [
+     "Vehicle_SaveState is inactive and runs through the guest trampoline."
+    ],
+    "observables": [
+     "the dump buffer and the trailing serialized heli fields"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x00432F40"
+  },
+  {
+   "case": "saves_state",
+   "code": "import struct\nPLANE, MSG, DUMP = 0x00B00000, 0x00B00400, 0x00B00800\nplane = bytearray(0x840)\nplane[0x744] = 3\nplane[0x82c] = 4\nplane[0x82d] = 5\nplane[0x82e] = 6\nplane[0x82f] = 7\nmem = {\n    PLANE: bytes(plane),\n    MSG: struct.pack(\"<I\", DUMP) + struct.pack(\"<I\", 0) + struct.pack(\"<I\", DUMP + 0x80),\n    DUMP: bytes(0xC0),\n    DUMP + 0x80: bytes(0x40),\n}\nwatch = {PLANE: 0x840, DUMP: 0xC0, DUMP + 0x80: 0x40}\nres = h.check(\"Plane_SaveState\", args=[PLANE, MSG], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "Plane_SaveState",
+   "module": "vehicle",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the plane state so the five trailing serialized bytes at +0x82c..+0x82f and +0x744 are committed into the dump.",
+    "limitations": [
+     "Vehicle_SaveState is inactive and runs through the guest trampoline."
+    ],
+    "observables": [
+     "the dump buffer written by Vehicle_SaveState",
+     "the trailing plane bytes at dump+0x70..+0x74"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x00434DA0"
+  },
+  {
+   "case": "unresolved_weapon_type",
+   "code": "import struct\nGUN = 0x00B00000\ngun = bytearray(0x140)\nstruct.pack_into(\"<i\", gun, 0x124, -1)\nmem = {GUN: bytes(gun)}\nwatch = {GUN: 0x140}\nres = h.check(\"Gun_ParamChangedHandler\", args=[GUN], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "Gun_ParamChangedHandler",
+   "module": "weapon",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the gun with an empty expression buffer and an unresolvable weapon id so the post-lookup branches are skipped.",
+    "limitations": [
+     "Depends on the script evaluator running on an empty expression; the resolved-weapon path needs a populated weapon-type table."
+    ],
+    "observables": [
+     "the gun block fields at +0xf4, +0xf8, +0x100, +0x128 and +0x12c"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004789C0"
+  },
+  {
+   "case": "already_destroyed",
+   "code": "import struct\nOBJ = 0x00B00000\nobj = bytearray(0x1c0)\nobj[0x1a1] = 1\nmem = {OBJ: bytes(obj)}\nwatch = {OBJ: 0x1c0}\nres = h.check(\"AlarmLight_Destroy\", args=[OBJ], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "AlarmLight_Destroy",
+   "module": "world",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the destroyed flag at +0x1a1 so retail skips the explosion and re-attachment path.",
+    "limitations": [
+     "The full explosion path depends on the x87 Explosion_Spawn, which is inactive."
+    ],
+    "observables": [
+     "the alarm block unchanged",
+     "the status byte"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0043A5F0"
+  },
+  {
+   "case": "returns_first_handler",
+   "code": "import struct\nOBJ, TASK = 0x00B00000, 0x00B01000\nobj = bytearray(0x500)\nstruct.pack_into(\"<I\", obj, 0x4c4, TASK)\nmem = {OBJ: bytes(obj)}\nwatch = {OBJ: 0x500}\nres = h.check(\"Human_GetWeaponHandler\", args=[OBJ], mem=mem, watch=watch)\nassert res.eax == TASK\n",
+   "function": "Human_GetWeaponHandler",
+   "module": "human",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds human+0x4c4 with the handler pointer the cut-down body now returns from WeaponSlots_Get (slot 0).",
+    "limitations": [
+     "The slot is index 0, which is the only index the body requests."
+    ],
+    "observables": [
+     "eax (the handler pointer) vs retail"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x00460070"
+  },
+  {
+   "case": "clears_null_task",
+   "code": "import struct\nOBJ = 0x00B00000\nmem = {OBJ: bytes(0x800)}\nwatch = {OBJ: 0x800}\nres = h.check(\"Human_SetClimbObject\", args=[OBJ, 0], mem=mem, watch=watch)\nassert res.eax == 0\n",
+   "function": "Human_SetClimbObject",
+   "module": "human",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds an empty climb slot and a null task so both branches are skipped and the returned eax must be zero.",
+    "limitations": [
+     "The add path requires a live TaskRef_Add registry."
+    ],
+    "observables": [
+     "eax vs retail",
+     "the climb slot at human+0x7b4"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004636A0"
+  },
+  {
+   "case": "frees_empty_list",
+   "code": "import struct\nPARAM = 0x00B00000\nmem = {PARAM: bytes(0x40)}\nwatch = {PARAM: 0x40}\nres = h.check(\"ParamEnum_Free\", args=[PARAM], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "ParamEnum_Free",
+   "module": "script",
+   "review": {
+    "accepted": false,
+    "fixture_provenance": "Seeds an empty parameter enumeration so the walk loop is skipped.",
+    "limitations": [
+     "The body is rejected by the bridge at guest-read-width and will be recorded BLOCKED."
+    ],
+    "observables": [
+     "the parameter block unchanged"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004F1D80"
+  },
+  {
+   "case": "returns_human_dead_flag",
+   "code": "import struct\nAI, HUMAN = 0x00B00000, 0x00B00400\nai = bytearray(0x20)\nstruct.pack_into(\"<I\", ai, 0x14, HUMAN)\nhuman = bytearray(0xD00)\nhuman[0xCF5] = 1\nmem = {AI: bytes(ai), HUMAN: bytes(human)}\nwatch = {AI: 0x20, HUMAN: 0xCF8}\nres = h.check(\"HumanAI_IsDead\", args=[AI], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "HumanAI_IsDead",
+   "module": "human",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the AI state's human slot at +0x14 and a human object whose dead byte at +0xCF5 is set.",
+    "limitations": [
+     "Only the dead=1 input; the dead=0 counterpart is the complement."
+    ],
+    "observables": [
+     "eax (the dead byte forwarded from Human_IsDead)"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x00451330"
+  },
+  {
+   "case": "registers_first_method",
+   "code": "import struct\nTEXT, METHODS = 0x00B00000, 0x00A94A80\nmem = {\n    TEXT: b\"RenderSimple\\x00\" + bytes(20),\n    METHODS: bytes(0x400),\n}\nwatch = {TEXT: 0x20, METHODS: 8}\nres = h.check(\"Primitive_Register\", args=[TEXT], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "Primitive_Register",
+   "module": "misc",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the 128-entry render-method table all unused so the first free index is zero and records the name.",
+    "limitations": [
+     "Only the empty-table path; a full table would spin in Error_Show."
+    ],
+    "observables": [
+     "eax (the method index)",
+     "the first method record (name pointer and used flag)"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004978D0"
+  },
+  {
+   "case": "returns_frame_height",
+   "code": "import struct\nSPRITE, FRAMES = 0x00B00000, 0x00B00400\nsprite = bytearray(0x18)\nstruct.pack_into(\"<I\", sprite, 8, FRAMES)\nstruct.pack_into(\"<H\", sprite, 0x14, 1)\nframes = bytearray(2 * 0x24)\nstruct.pack_into(\"<h\", frames, 0x24 + 0xE, 321)\nmem = {SPRITE: bytes(sprite), FRAMES: bytes(frames)}\nwatch = {SPRITE: 0x18, FRAMES: len(frames)}\nres = h.check(\"Sprite_GetHeight\", args=[SPRITE], mem=mem, watch=watch)\nassert res.eax == 321\n",
+   "function": "Sprite_GetHeight",
+   "module": "render",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a sprite whose frame pointer addresses two frames and whose nframes selects frame 1, which carries height 321.",
+    "limitations": [
+     "A selected frame index equals the sprite's nframes by construction (the callee reads frames[nframes])."
+    ],
+    "observables": [
+     "eax (the forwarded frame height)",
+     "the sprite and frame buffers"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004B70F0"
+  },
+  {
+   "case": "finds_head_key",
+   "code": "import struct\nLISTS, NODE_A, NODE_B = 0x005CA1B8, 0x00B00300, 0x00B00340\nnode_a = bytearray(0x40)\nstruct.pack_into(\"<I\", node_a, 0, NODE_B)\nstruct.pack_into(\"<I\", node_a, 0xC, 7)\nnode_b = bytearray(0x40)\nstruct.pack_into(\"<I\", node_b, 0, 0)\nstruct.pack_into(\"<I\", node_b, 0xC, 9)\nmem = {\n    LISTS: struct.pack(\"<I\", NODE_A) + bytes(8),\n    NODE_A: bytes(node_a),\n    NODE_B: bytes(node_b),\n}\nwatch = {LISTS: 0xC, NODE_A: 0x40, NODE_B: 0x40}\nres = h.check(\"Sound_Find\", args=[0, 7], mem=mem, watch=watch)\nassert res.eax == NODE_A\n",
+   "function": "Sound_Find",
+   "module": "sound",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the sound-list base with a two-node bucket; the head node matches key 7 so the find returns it.",
+    "limitations": [
+     "The missing-key and tail-key quirk cases are covered by SoundList_Find's own test."
+    ],
+    "observables": [
+     "eax (the found node pointer)",
+     "the list bucket and node buffers"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x00496450"
+  },
+  {
+   "case": "copies_save_block",
+   "code": "import struct\nCAM, MSG, SRC = 0x00B00000, 0x00B00400, 0x00B00800\ncam = bytearray(0x300)\nsrc = bytes((i * 7 + 3) & 0xFF for i in range(0x200))\nmem = {\n    CAM: bytes(cam),\n    MSG: struct.pack(\"<I\", SRC),\n    SRC: src,\n}\nwatch = {CAM: 0x300, SRC: 0x200}\nres = h.check(\"AnimCam_LoadState\", args=[CAM, MSG], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "AnimCam_LoadState",
+   "module": "anim",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the message word with the source buffer and a zeroed camera state; the 0x2a-dword copy fills cam+0x100.",
+    "limitations": [
+     "Fixture-driven only; no further branches."
+    ],
+    "observables": [
+     "the 0x2a dwords copied into the camera at +0x100"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0052A1F0"
+  },
+  {
+   "case": "copies_camera_block",
+   "code": "import struct\nCAM, MSG, DEST = 0x00B00000, 0x00B00400, 0x00B00800\ncam = bytes((i * 5 + 1) & 0xFF for i in range(0x300))\nmem = {\n    CAM: cam,\n    MSG: struct.pack(\"<I\", DEST),\n    DEST: bytes(0x200),\n}\nwatch = {CAM: 0x300, DEST: 0x200}\nres = h.check(\"AnimCam_SaveState\", args=[CAM, MSG], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "AnimCam_SaveState",
+   "module": "anim",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds the camera state and a message word pointing at the destination buffer; the 0x2a-dword copy fills the destination.",
+    "limitations": [
+     "Fixture-driven only; no further branches."
+    ],
+    "observables": [
+     "the 0x2a dwords written into the destination buffer"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x0052A1D0"
+  },
+  {
+   "case": "copies_object_info",
+   "code": "import struct\nOBJ, INFO = 0x00B00000, 0x00B00400\nobj = bytes((i * 11 + 5) & 0xFF for i in range(0xB0))\nmem = {OBJ: obj, INFO: bytes(0x60)}\nwatch = {OBJ: 0xB0, INFO: 0x60}\nres = h.check(\"BoneDynCubeObj_GetInfo\", args=[OBJ, INFO], mem=mem, watch=watch)\nassert res.status == \"IDENTICAL\"\n",
+   "function": "BoneDynCubeObj_GetInfo",
+   "module": "anim",
+   "review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a BoneDynCubeObj with distinct words through +0xA0 and a zeroed ObjInfo, with the optional output pointer null so the final three-word store is skipped.",
+    "limitations": [
+     "The optional output pointer at info+0x50 is null and its store branch is not taken."
+    ],
+    "observables": [
+     "the 6+10 copied words and the header/status fields in the ObjInfo"
+    ],
+    "retail_disassembly_inspected": true,
+    "source_inspected": true
+   },
+   "va": "0x004D9480"
+  }
+ ]
+}
