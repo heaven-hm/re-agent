@@ -17,11 +17,11 @@
 
 void ControlsMenu_Shutdown(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x00423F90u, "ControlsMenu_Shutdown", 0u);
 
-  Script_UnregisterSymbol((const char *)(uintptr_t)(string_ControlsMenu_ConvertFloatFromOff_0053b89c));
-  Script_UnregisterSymbol((const char *)(uintptr_t)(string_ControlsMenu_ConvertOffsetFromFl_0053b878));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053b874) & 0xFFFFULL)))));
+  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_ControlsMenu_ConvertFloatFromOff_0053b89c)))));
+  Script_UnregisterSymbol(((const char *)igi_ptr((uintptr_t)((string_ControlsMenu_ConvertOffsetFromFl_0053b878)))));
+  TaskType_Free(globalData_0053b874);
   globalData_0053b874 = 0x181;
   return;
 
