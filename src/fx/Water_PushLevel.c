@@ -17,11 +17,16 @@
 
 void Water_PushLevel(Water * water)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(water));
-  _globalData_00ba2040 = (double)*(float *)(weight + 0x4c1c);
-  *(uint8_t **)(globalData_00a44344 + 0xdfc) = &globalData_00ba2040;
-  globalData_00a81020 = globalData_00a81020 + 1;
-  *(int32_t *)(&globalData_00a80308 + globalData_00a81020 * 4) = weight;
-  return;
+  rt_native_method_enter(0x00518B00u, "Water_PushLevel", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(water)));
+  uint32_t water_address = igi_guest_addr(((const void *)igi_ptr((uintptr_t)((water)))));
+  union { __typeof__(1.0) value; uint64_t bits; } level;
+  uint32_t weight;
 
+  level.value = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(water_address + 0x4c1c)));
+  *(uint64_t *)igi_ptr((uintptr_t)(&_globalData_00ba2040)) = level.bits;
+  *(uint32_t *)igi_ptr((uintptr_t)((uint32_t)globalData_00a44344 + 0xdfc)) = 0x00ba2040u;
+  weight = (uint32_t)globalData_00a81020 + 1u;
+  globalData_00a81020 = (int32_t)weight;
+  *(uint32_t *)igi_ptr((uintptr_t)(0x00a80308u + weight * 4u)) = water_address;
+  return;
 }

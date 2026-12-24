@@ -14183,6 +14183,69 @@
    "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
+  },
+  "Water_PushLevel": {
+   "reviewed_at": "2026-12-24",
+   "test_node": "tests/native/test_Water_PushLevel.py::test_Water_PushLevel",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x00518B00: reads water at [esp+4], loads its float level at +0x4c1c with fld m32, stores the 64-bit widened value at 0x00ba2040 with fstp m64, sets renderer slot [0xa44344+0xdfc] to 0x00ba2040, increments the stack counter at 0x00a81020 and stores the water pointer into table 0x00a80308.",
+   "fixture_provenance": "Four cases seed stack counter values 0, 1, 7 and 3, distinct water float fields at +0x4c1c, renderer object at a44344 and stack table entries; the whole water, renderer, counter, table and level slot memory is compared after the call.",
+   "observables": [
+    "counter and stack table after the call versus retail",
+    "renderer slot and 8-byte widened level value at 0x00ba2040",
+    "eax versus retail"
+   ],
+   "side_effects": "writes the widened float, renderer slot, counter and stack table entry",
+   "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
+   "limitations": [
+    "Counter values are sampled at 0, 1, 7 and 3 only."
+   ],
+   "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane"
+  },
+  "Water_PopLevel": {
+   "reviewed_at": "2026-12-24",
+   "test_node": "tests/native/test_Water_PopLevel.py::test_Water_PopLevel",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x00518B40: decrements counter 0x00a81020 and returns zero with renderer slot [0xa44344+0xdfc] cleared when it becomes zero; otherwise reloads the top water pointer from table 0x00a80308+index*4, loads float level at +0x4c1c with fld m32 and stores the widened 64-bit value at 0x00ba2040 with fstp m64, then points the renderer slot at it.",
+   "fixture_provenance": "Four cases seed counter values 1, 2, 5 and 4 with water entries at table indices and distinct float levels; the whole water, renderer, counter, table and level slot memory is compared after the call.",
+   "observables": [
+    "counter and stack table after the call versus retail",
+    "renderer slot and 8-byte widened level value at 0x00ba2040",
+    "eax versus retail"
+   ],
+   "side_effects": "writes the widened float or clears the renderer slot, and updates the counter",
+   "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
+   "limitations": [
+    "Counter values are sampled at 1, 2, 5 and 4 only."
+   ],
+   "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane"
+  },
+  "Water_PostDraw": {
+   "reviewed_at": "2026-12-24",
+   "test_node": "tests/native/test_Water_PostDraw.py::test_Water_PostDraw",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x00518AB0: same pop-level sequence as Water_PopLevel (counter 0x00a81020, table 0x00a80308, renderer slot [0xa44344+0xdfc], level slot 0x00ba2040) with fld m32/fstp m64 widening of the top water's level at +0x4c1c.",
+   "fixture_provenance": "Four cases seed counter values 1, 2, 5 and 4 with water entries at table indices and distinct float levels; the whole water, renderer, counter, table and level slot memory is compared after the call.",
+   "observables": [
+    "counter and stack table after the call versus retail",
+    "renderer slot and 8-byte widened level value at 0x00ba2040",
+    "eax versus retail"
+   ],
+   "side_effects": "writes the widened float or clears the renderer slot, and updates the counter",
+   "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
+   "limitations": [
+    "Counter values are sampled at 1, 2, 5 and 4 only."
+   ],
+   "notes": "x87 use is fld m32/fstp m64 widening only; C float-to-double conversion is exact with no intermediate rounding.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane"
   }
  },
  "reviewed_at": "2026-12-23",
