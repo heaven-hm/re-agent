@@ -1,0 +1,218 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Qvm_CallHandler_calls_handler_with_args-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11100476,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "55cd32396f1ba2786d0d49283a7443232759d228a30ae439e6fc26e155faf41b",
+   "inputs": {
+    "args": [
+     2,
+     1,
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 11100476,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Qvm_CallHandler:0",
+    "test_node": "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_calls_handler_with_args"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Qvm_CallHandler_skips_without_handler-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a553919dd9d81f849f72a42a64f67a077688db256c20aa676cfbdf6d3c6d5fa1",
+   "inputs": {
+    "args": [
+     2,
+     1,
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Qvm_CallHandler:1",
+    "test_node": "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_skips_without_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Qvm_CallHandler_skips_opcode_out_of_range-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11101600,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "aec7e5e3e2195ac3180b74b777eaad96bf2ad4eca76b6583496081bf42f7aa28",
+   "inputs": {
+    "args": [
+     49,
+     0,
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 11101600,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Qvm_CallHandler:2",
+    "test_node": "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_skips_opcode_out_of_range"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Qvm_CallHandler_skips_slot_out_of_range-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11100440,
+      "bytes": "30f54800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4db3d4a7cf28105394a39612c953c51d38320d7dfa33bfbb111b19372c19488c",
+   "inputs": {
+    "args": [
+     0,
+     4,
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 11100440,
+      "bytes": "30f54800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Qvm_CallHandler:3",
+    "test_node": "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_skips_slot_out_of_range"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "1f14cfade6196ddb3c8e4775bab4c4134cb4bcf9497001f009208eb2cdb76455",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T06:23:53Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "7d3bb5f45c3ea0b7d76f90c38115901cfa7a838c17aba8098fab0ed2e2b9f06d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "498b3ae8f22566bfd5576a4967b651756201b5be"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4969456,
+  "arg_is_ptr": [
+   2,
+   3
+  ],
+  "module": "qtask",
+  "nargs": 4,
+  "ret_mask": 0,
+  "signature": "void Qvm_CallHandler(int intValue, int intValue2, void * dataPtr, void * dataPtr2)",
+  "source": "src/qtask/Qvm_CallHandler.c",
+  "symbol": "Qvm_CallHandler"
+ }
+}

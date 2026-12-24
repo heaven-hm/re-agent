@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 641 |
-| - oracle bucket | 641 |
+| VERIFIED (total) | 650 |
+| - oracle bucket | 650 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 641 |
+| VERIFIED | 650 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7768,6 +7768,114 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: eflags is not compared by the differential harness
 - Notes: Retail passes the raw first argument (the guest address of the string), not its contents; the body keeps that and hands it to the 0x0053F730 format.
 
+### `BandFilter_DrawPrim` @ `0x004A36B0`
+
+- Source: `src/fx/BandFilter_DrawPrim.c`
+- Test: `tests/native/test_BandFilter_DrawPrim.py::test_BandFilter_DrawPrim_calls_handler_with_primitive`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004A36B0: 004A36B0: mov eax, dword ptr [0x935c00]; 004A36B5: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A36BC: test eax, eax; 004A36BE: je 0x4a36cb; 004A36C0: mov ecx, dword ptr [esp + 4]; 004A36C4: mov edx, dword ptr [ecx + 0xc]; 004A36C7: push edx; 004A36C8: call eax; 004A36CA: pop ecx; 004A36CB: ret.
+- Fixture provenance: Seeds the handler-table index global 0x00935C00 with 3, writes the active entry-point native 0x0048F530 into table 0x00A94E84+3*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.
+- Observables compared: the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call
+- Side effects: reads index 0x00935C00, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero.
+- Test result: 2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `ComputerStartup_SortDraw` @ `0x00466C60`
+
+- Source: `src/menu/ComputerStartup_SortDraw.c`
+- Test: `tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_calls_handler_with_inner_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00466C60: 00466C60: mov eax, dword ptr [esp + 4]; 00466C64: mov ecx, dword ptr [eax + 0xc]; 00466C67: test byte ptr [ecx + 0x70], 1; 00466C6B: je 0x466c82; 00466C6D: mov edx, dword ptr [0x5bdc54]; 00466C73: mov eax, dword ptr [edx*4 + 0xa94e84]; 00466C7A: test eax, eax; 00466C7C: je 0x466c82; 00466C7E: push ecx; 00466C7F: call eax; 00466C81: pop ecx; 00466C82: ret.
+- Fixture provenance: Seeds sortDraw+0xC with an inner object whose byte at +0x70 is 1 (second object with the byte clear), writes index 3 into global 0x005BDC54 and the faked active entry 0x0048F530 into table slot 0x00A94E84+12. A third case leaves the table slot zero.
+- Observables compared: the flagged case records a call with the inner object pointer; the cleared-flag and zero-handler cases record no call
+- Side effects: tests byte +0x70 bit 0 of sortDraw->field_0xC, checks the selected handler slot, and calls it cdecl with the inner object pointer through igi_call_guest.
+- Test result: 3 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Display_UnsetMode` @ `0x00491A50`
+
+- Source: `src/display/Display_UnsetMode.c`
+- Test: `tests/native/test_Display_UnsetMode.py::test_Display_UnsetMode_calls_handler_and_clears_state`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00491A50: 00491A50: mov al, byte ptr [0x5ca02d]; 00491A55: test al, al; 00491A57: je 0x491a83; 00491A59: call 0x491e20; 00491A5E: mov ecx, dword ptr [esp + 4]; 00491A62: push ecx; 00491A63: call dword ptr [eax*4 + 0xa94e84]; 00491A6A: add esp, 4; 00491A6D: mov dword ptr [0xc28b58], 0xffffffff; 00491A77: call 0x4b0f70; 00491A7C: mov byte ptr [0x5ca02d], 0; 00491A83: ret.
+- Fixture provenance: Seeds the display-enabled byte 0x005CA02D, method index 2 in 0x00542320, a fake handler 0x0048F530 at table slot 0x00A94E84+8 and mode pointer argument. A second case sets the enabled byte to zero.
+- Observables compared: the enabled case records a call with the mode pointer, clears 0x005CA02D and writes -1 to 0x00C28B58; the disabled case makes no call and leaves state unchanged
+- Side effects: checks the enabled byte, resolves the method index, calls the selected handler cdecl with the display mode pointer through igi_call_guest, then clears enabled and current-mode globals and runs RenderMode_Deselect.
+- Test result: 2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `GFXCapsViewer_GetCaps` @ `0x005196F0`
+
+- Source: `src/misc/GFXCapsViewer_GetCaps.c`
+- Test: `tests/native/test_GFXCapsViewer_GetCaps.py::test_GFXCapsViewer_GetCaps_calls_handler_with_caps`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005196F0: 005196F0: call 0x491de0; 005196F5: push 0xa81028; 005196FA: call dword ptr [eax*4 + 0xa94e84]; 00519701: mov eax, dword ptr [esp + 0xc]; 00519705: add esp, 4; 00519708: mov dword ptr [eax], 0xa81028; 0051970E: ret.
+- Fixture provenance: Seeds caps method index 4 in 0x00542310 and a fake handler 0x0048F530 at table slot 0x00A94E84+16, plus task and out buffers.
+- Observables compared: the handler call argument equals 0x00A81028, and the out buffer receives 0x00A81028
+- Side effects: resolves the caps method index, calls the selected handler cdecl with the global caps structure 0x00A81028 through igi_call_guest, then stores its address through the out pointer.
+- Test result: 1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HandiCamFilter_DrawPrim` @ `0x004A4C90`
+
+- Source: `src/handicamfilter/HandiCamFilter_DrawPrim.c`
+- Test: `tests/native/test_HandiCamFilter_DrawPrim.py::test_HandiCamFilter_DrawPrim_calls_handler_with_primitive`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004A4C90: 004A4C90: mov eax, dword ptr [0x935bfc]; 004A4C95: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A4C9C: test eax, eax; 004A4C9E: je 0x4a4cab; 004A4CA0: mov ecx, dword ptr [esp + 4]; 004A4CA4: mov edx, dword ptr [ecx + 0xc]; 004A4CA7: push edx; 004A4CA8: call eax; 004A4CAA: pop ecx; 004A4CAB: ret.
+- Fixture provenance: Seeds the handler-table index global 0x00935BFC with 2, writes the active entry-point native 0x0048F530 into table 0x00A94E84+2*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.
+- Observables compared: the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call
+- Side effects: reads index 0x00935BFC, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero.
+- Test result: 2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `LineFilter_DrawPrim` @ `0x004A3530`
+
+- Source: `src/misc/LineFilter_DrawPrim.c`
+- Test: `tests/native/test_LineFilter_DrawPrim.py::test_LineFilter_DrawPrim_calls_handler_with_primitive`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004A3530: 004A3530: mov eax, dword ptr [0x936010]; 004A3535: mov eax, dword ptr [eax*4 + 0xa94e84]; 004A353C: test eax, eax; 004A353E: je 0x4a354b; 004A3540: mov ecx, dword ptr [esp + 4]; 004A3544: mov edx, dword ptr [ecx + 0xc]; 004A3547: push edx; 004A3548: call eax; 004A354A: pop ecx; 004A354B: ret.
+- Fixture provenance: Seeds the handler-table index global 0x00936010 with 4, writes the active entry-point native 0x0048F530 into table 0x00A94E84+4*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.
+- Observables compared: the handler call argument equals filterPrim+0xC (0xDEADBEEF); the zero-slot case makes no call
+- Side effects: reads index 0x00936010, selects table slot 0x00A94E84[index], and calls the selected handler cdecl with (filterPrim+0xC) through igi_call_guest only when the slot is non-zero.
+- Test result: 2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Texture_ReloadAll` @ `0x004B26C0`
+
+- Source: `src/render/Texture_ReloadAll.c`
+- Test: `tests/native/test_Texture_ReloadAll.py::test_Texture_ReloadAll_calls_handler_with_zero`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B26C0: 004B26C0: call 0x4b26f0; 004B26C5: mov ecx, dword ptr [eax*4 + 0xa94e84]; 004B26CC: test ecx, ecx; 004B26CE: je 0x4b26df; 004B26D0: call 0x4b26f0; 004B26D5: push 0; 004B26D7: call dword ptr [eax*4 + 0xa94e84]; 004B26DE: pop ecx; 004B26DF: ret.
+- Fixture provenance: Seeds reload method index 3 in 0x00546F98 and a fake handler 0x0048F530 at table slot 0x00A94E84+12. A second case leaves the slot zero.
+- Observables compared: the seeded case records a reload handler call with argument 0; the zero-handler case makes no call
+- Side effects: resolves the reload method index and calls the selected handler cdecl with 0 through igi_call_guest when the slot is non-zero.
+- Test result: 2 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanState_Update20` @ `0x0040AD20`
+
+- Source: `src/human/HumanState_Update20.c`
+- Test: `tests/native/test_HumanState_Update20.py::test_HumanState_Update20_first_branch`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0040AD20: 0040AD20: mov eax, dword ptr [esp + 4]; 0040AD24: mov ecx, dword ptr [eax + 8]; 0040AD27: test cl, 4; 0040AD2A: jne 0x40ad4e; 0040AD2C: mov ecx, dword ptr [eax + 0x10]; 0040AD2F: mov edx, dword ptr [eax + 4]; 0040AD32: mov dword ptr [eax + 0xc], ecx; 0040AD35: mov dword ptr [eax + 0x10], 0x1d; 0040AD3C: mov ecx, dword ptr [edx + 0x74]; 0040AD3F: mov edx, dword ptr [esp + 8]; 0040AD43: push edx; 0040AD44: push eax; 0040AD45: mov dword ptr [eax + 0x14], ecx; 0040AD48: call ecx; 0040AD4A: add esp, 8; 0040AD4D: ret.
+- Fixture provenance: Seeds a 0x400-byte vtable with the real active recorder AppContext_SetActiveCallback (0x0048F180) at each branch offset, a state-machine object with table pointer at +4, flags at +8, previous state at +0x10 and handler sentinel at +0x14, and an actor object. Four cases select the branch (flags 0x0, 0x10004, 0x24, 0x4).
+- Observables compared: each case records both call arguments at 0x005C8C18/0x005C8C1C as (stateMachine, actor), rotates stateMachine+0xC from +0x10, writes the new state at +0x10 and installs the selected handler at +0x14
+- Side effects: tests flag bits at stateMachine+8 in recovered order, sets the new state and handler slot from the vtable, and calls the handler cdecl with (stateMachine, humanPlayer) through igi_call_guest.
+- Test result: 4 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Qvm_CallHandler` @ `0x004BD3F0`
+
+- Source: `src/qtask/Qvm_CallHandler.c`
+- Test: `tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_calls_handler_with_args`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BD3F0: 004BD3F0: mov eax, dword ptr [esp + 4]; 004BD3F4: test eax, eax; 004BD3F6: jl 0x4bd42c; 004BD3F8: cmp eax, 0x31; 004BD3FB: jge 0x4bd42c; 004BD3FD: mov edx, dword ptr [esp + 8]; 004BD401: test edx, edx; 004BD403: jl 0x4bd42c; 004BD405: cmp edx, 4; 004BD408: jge 0x4bd42c; 004BD40A: lea ecx, [eax + eax*2]; 004BD40D: lea ecx, [edx + ecx*2]; 004BD410: mov ecx, dword ptr [ecx*4 + 0xa96108]; 004BD417: test ecx, ecx; 004BD419: je 0x4bd42c; 004BD41B: push edx; 004BD41C: mov edx, dword ptr [esp + 0x14]; 004BD420: push eax; 004BD421: mov eax, dword ptr [esp + 0x14]; 004BD425: push edx; 004BD426: push eax; 004BD427: call ecx; 004BD429: add esp, 0x10; 004BD42C: ret.
+- Fixture provenance: Seeds table 0x00A96108 at slot (opcode=2, slot=1) with the active entry-point native 0x0048F530, faked as a 4-argument cdecl callee returning 0xCAFEBABE, and passes two allocated pointers. Other cases seed a zero slot, opcode 0x31 and slot 4.
+- Observables compared: the seeded case records the four call arguments (valueA, valueB, opcode, slot) = (pointerA, pointerB, 2, 1); each guard-rejected case records no call
+- Side effects: checks opcode in [0,0x30], slot in [0,3] and the non-zero table entry, then calls the handler cdecl with (valueA, valueB, opcode, slot) through igi_call_guest.
+- Test result: 4 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -7870,7 +7978,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2044 retail-evidenced functions; only the entries
+1. Manually inspect the 2053 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
