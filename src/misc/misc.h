@@ -325,7 +325,7 @@ void TexSet_Free(TexSet * texSet);
 TexSet * TexSet_Load(const char * text);
 uint32_t UseQuery_Consider();
 void VUMeter_Draw(VUMeter * vuMeter, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue, int intValue2);
-void VUMeter_Init(VUMeter * vuMeter, int intValue, float floatValue);
+void VUMeter_Init(VUMeter * vuMeter, int intValue, uint32_t decay_bits);
 void VUMeter_Update(VUMeter * vuMeter, void * dataPtr);
 void ViewModules_Init(void);
 void ViewModules_Shutdown(void);

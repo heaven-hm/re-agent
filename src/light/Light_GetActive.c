@@ -17,12 +17,19 @@
 
 uint32_t Light_GetActive(int32_t * count)
 {
+  rt_native_method_enter(0x004DAA20u, "Light_GetActive", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(count)));
+  rt_native_method_enter(0x004DAA20u, "Light_GetActive", 1u,
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((count))))));
   int32_t pending_count;
   uint32_t * pending_entry;
   uint32_t * active_entry;
+  uint32_t active_base;
 
+  /* Retail copies the pending lights onto the end of the active array and leaves eax holding
+     the first slot it wrote (`lea eax,[eax*4+0xb01a00]`), which is the return value. */
   pending_entry = &globalData_00b04200;
-  active_entry = (uint32_t *)(&globalData_00b01a00 + globalData_00b041d0 * 4);
+  active_base = 0x00B01A00u + (uint32_t)globalData_00b041d0 * 4u;
+  active_entry = (uint32_t *)igi_ptr((uintptr_t)active_base);
   for (pending_count = globalData_00b03df0; pending_count != 0; pending_count = pending_count + -1) {
     *active_entry = *pending_entry;
     pending_entry = pending_entry + 1;
@@ -30,5 +37,5 @@ uint32_t Light_GetActive(int32_t * count)
   }
   globalData_00b041d0 = globalData_00b041d0 + globalData_00b03df0;
   *count = globalData_00b03df0;
-  return 0;
+  return active_base;
 }

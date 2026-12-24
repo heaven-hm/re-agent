@@ -5473,7 +5473,7 @@ uint32_t Unresolved_004B0B90();
 uint32_t Unresolved_004BEC08();
 uint32_t UseQuery_Consider();
 void VUMeter_Draw(VUMeter * vuMeter, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue, int intValue2);
-void VUMeter_Init(VUMeter * vuMeter, int intValue, float floatValue);
+void VUMeter_Init(VUMeter * vuMeter, int intValue, uint32_t decay_bits);
 void VUMeter_Update(VUMeter * vuMeter, void * dataPtr);
 void VarString_AddRef(VarString * varString, Task * task2);
 void VarString_Bind(VarString * varString, Task * task2);

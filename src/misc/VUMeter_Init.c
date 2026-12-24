@@ -15,18 +15,24 @@
  */
 #include "misc.h"
 
-void VUMeter_Init(VUMeter * vuMeter, int intValue, float floatValue)
+void VUMeter_Init(VUMeter * vuMeter, int intValue, uint32_t decay_bits)
 {
+  rt_native_method_enter(0x004712E0u, "VUMeter_Init", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vuMeter)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(decay_bits));
+  rt_native_method_enter(0x004712E0u, "VUMeter_Init", 3u,
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vuMeter))))),
+                         (uint64_t)(uint32_t)(intValue),
+                         (uint64_t)(uint32_t)(decay_bits));
   uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(vuMeter));
   uint32_t period = (uint32_t)(intValue);
-  uint32_t decay = (uint32_t)(floatValue);
-  *matrix = 0;
+
+  /* Retail zeroes the five leading dwords, writes the period at +0x10 and the decay float
+     bits at +8. */
+  matrix[0] = 0;
   matrix[1] = 0;
   matrix[2] = 0;
   matrix[3] = 0;
   matrix[4] = 0;
   matrix[4] = period;
-  matrix[2] = decay;
+  matrix[2] = decay_bits;
   return;
-
 }
