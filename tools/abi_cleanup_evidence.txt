@@ -1,5 +1,3 @@
-
-
 AppMain_WinMain	0x0048F530	stdcall:0x10	c2 10 00 at 0x0048F8DE -- `ret 0x10`, the callee pops four argument dwords; the declaration now says four parameters with the __stdcall marker (this branch), so it describes this cleanup
 AIDetector_RemoveSlot	0x004894E0	cdecl	c3 at 0x004894FC -- `ret` with no immediate, cdecl (void AIDetector_RemoveSlot(AIDetectSlot * aiDetectSlot))
 AIKickGrenade_End	0x0048E230	cdecl	c3 at 0x0048E248 -- `ret` with no immediate, cdecl (void AIKickGrenade_End(HumanAI * humanAI, AIAction * aiAction))
@@ -148,6 +146,9 @@ StatusMessage_Close	0x00485950	cdecl	c3 at 0x0048596B -- bare `ret`, the void(vo
 TextBox_Shutdown	0x0041B260	cdecl	c3 at 0x0041B284 -- bare `ret`, the void(void) body pops nothing; TextBox_Shutdown
 ToggleBox_Shutdown	0x0041E660	cdecl	c3 at 0x0041E684 -- bare `ret`, the void(void) body pops nothing; ToggleBox_Shutdown
 AppContext_SetCountry	0x0048F300	cdecl	c3 at 0x0048F328 -- plain ret, no immediate: the caller pops the single argument
+StatusScreen_GetActionSprites	0x004871B0	cdecl	c3 at 0x004871B5 -- `ret` with no immediate, caller pops the arguments
+
+
 
 
 # ABI callee-cleanup evidence -- the retail return form of every native a diff activates.
