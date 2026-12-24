@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 755 |
-| - oracle bucket | 755 |
+| VERIFIED (total) | 756 |
+| - oracle bucket | 756 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 755 |
+| VERIFIED | 756 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9112,6 +9112,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void, so eax is not compared where retail returns no value.; EFLAGS are not compared by the harness.
 - Notes: Body fix for the takes-func-ptr bucket: the bare handler name LocalDevice_Init was replaced by igi_guest_function("LocalDevice_Init") as the 32-bit guest address retail pushes to Device_Register.
 
+### `Vec3_RayPlane` @ `0x004B2C70`
+
+- Source: `src/core/Vec3_RayPlane.c`
+- Test: `tests/native/test_Vec3_RayPlane.py::test_Vec3_RayPlane_intersects_ray_with_plane`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2C70, executed in the Unicorn oracle.
+- Fixture provenance: A ray from z=3 travelling down hits the z=0 plane.
+- Observables compared: out x, y, z and eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `MenuText_Shutdown` @ `0x004213E0`
 
 - Source: `src/menu/MenuText_Shutdown.c`
@@ -9238,7 +9250,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2158 retail-evidenced functions; only the entries
+1. Manually inspect the 2159 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
