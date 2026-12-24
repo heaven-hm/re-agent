@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 717 |
-| - oracle bucket | 717 |
+| VERIFIED (total) | 720 |
+| - oracle bucket | 720 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 717 |
+| VERIFIED | 720 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8680,6 +8680,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: No caller reads the globals back in this fixture.
 - Notes: 
 
+### `Texture_Shutdown` @ `0x004B2250`
+
+- Source: `src/render/Texture_Shutdown.c`
+- Test: `tests/native/test_Texture_Shutdown.py::test_Texture_Shutdown_frees_the_twelve_method_slots`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B2250 over the same seeded image; retail calls D3DTex_Unregister and then RenderMode_DeleteMethod for each of the twelve globals 0x00546F98..0x00546FBC, 0x00546FA8..0x00546FB0, 0x00546F90..0x00546F9C.
+- Fixture provenance: tests/native/test_Texture_Shutdown.py seeds the twelve method-index globals at 0x00546F90..0x00546FBC with 1..12, a 0x208-byte method table at 0x00A94A80 with 0xFF, and a fabricated D3DTex pool block at 0x00A7C1A0 whose Mem_Free header and list neighbours live in the same global page, so a skipped free, a wrong slot or a missing unlink is visible.
+- Observables compared: the used byte of each of the twelve 8-byte method slots at 0x00A94A80, the D3DTex pool word 0x00A7C128 and the unlinked list neighbours
+- Side effects: u, n, r, e, g, i, s, t, e, r, s,  , t, h, e,  , D, 3, D, T, e, x,  , p, o, o, l,  , t, h, r, o, u, g, h,  , D, 3, D, T, e, x, _, U, n, r, e, g, i, s, t, e, r,  , (, D, 3, D, T, e, x, _, S, h, u, t, d, o, w, n,  , -, >,  , P, o, o, l, _, F, r, e, e,  , -, >,  , M, e, m, _, F, r, e, e, ,,  , D, e, b, u, g, _, L, o, g, ),  , a, n, d,  , m, a, r, k, s,  , t, w, e, l, v, e,  , r, e, n, d, e, r, -, m, o, d, e,  , m, e, t, h, o, d,  , s, l, o, t, s,  , f, r, e, e
+- Test result: 1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the last free dropped and one slot read twice.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Activated by the tail-call-exit register: D3DTex_Unregister ends in `jmp 0x4C1780` and was refused at abi tail-call; its exit is now an accepted call-plus-return, which unblocks this caller too.
+
+### `World_Shutdown` @ `0x004C5AA0`
+
+- Source: `src/world/World_Shutdown.c`
+- Test: `tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004C5AA0 over the same seeded image; retail unmaps slots 4, 5, 8, 9, 10, 0xB, 0xD and frees 8..0xD plus the two byte globals 0x00548176/0x00548177.
+- Fixture provenance: tests/native/test_World_Shutdown.py seeds the task-type table at 0x00A969E0 with zeros (so an unmap writes 0xFF into the mask byte at 0x0054FF24 and the slot byte), the 0x54F930 event table with 0x01 used bytes, and the two slot globals at 0x00548176 with 0x20/0x21.
+- Observables compared: the mask bytes at 0x0054FF24 and the slot bytes of 0x00A969E0 unmapped by the seven TaskEvent_UnmapSlot calls, the used byte of every freed event in the 0x0054F930 table
+- Side effects: u, n, m, a, p, s,  , s, e, v, e, n,  , t, a, s, k, -, e, v, e, n, t,  , s, l, o, t, s,  , d, i, r, e, c, t, l, y,  , a, n, d,  , f, o, u, r, t, e, e, n,  , t, h, r, o, u, g, h,  , T, a, s, k, E, v, e, n, t, _, F, r, e, e,  , (, w, h, i, c, h,  , a, l, s, o,  , r, e, t, u, r, n, s,  , 3, *, i, n, d, e, x, )
+- Test result: 1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` (TaskType_UpdateMasks) and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.
+
+### `QCube_Shutdown` @ `0x004D1260`
+
+- Source: `src/object/QCube_Shutdown.c`
+- Test: `tests/native/test_QCube_Shutdown.py::test_QCube_Shutdown_unmaps_frees_and_releases_the_qcube_buffer`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D1260 over the same seeded image; retail unmaps 0xF and 0x10, frees 0xF..0x12 and the two byte globals, calls Mem_Free on the pointer at 0x00B16C98 (HeapFree stubbed, 1 = success) and clears that global.
+- Fixture provenance: tests/native/test_QCube_Shutdown.py seeds the task-type table at 0x00A969E0, the 0x54F930 event table with 0x01 used bytes, the two byte globals at 0x00548440 with 0x22/0x23 and fabricates a Mem_Free block for the pointer global 0x00B16C98 (block word at 0x00B16C9C, two-node list at 0x00B16CB0) in the same global page; HeapFree is stubbed for both sides.
+- Observables compared: the mask and slot bytes for slots 0xF and 0x10, the freed events 0xF..0x12 and the two slot globals, the cleared pointer global 0x00B16C98 and the unlinked Mem_Free list neighbours
+- Side effects: u, n, m, a, p, s,  , t, w, o,  , t, a, s, k, -, e, v, e, n, t,  , s, l, o, t, s, ,,  , f, r, e, e, s,  , s, i, x, ,,  , r, e, l, e, a, s, e, s,  , t, h, e,  , Q, C, u, b, e,  , b, u, f, f, e, r,  , t, h, r, o, u, g, h,  , M, e, m, _, F, r, e, e,  , (, c, r, t, _, f, r, e, e,  , -, >,  , H, e, a, p, F, r, e, e, ),  , a, n, d,  , z, e, r, o, e, s,  , t, h, e,  , b, u, f, f, e, r,  , g, l, o, b, a, l
+- Test result: 1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the buffer global not cleared and one free index changed.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Activated by the tail-call-exit register: TaskEvent_UnmapSlot ends in `jmp 0x4014B0` and was refused at abi tail-call; the caller was then refused as unsafe-callee-abi.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8782,7 +8818,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2120 retail-evidenced functions; only the entries
+1. Manually inspect the 2123 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
