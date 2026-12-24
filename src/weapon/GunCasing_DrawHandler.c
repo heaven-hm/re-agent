@@ -14,18 +14,16 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "weapon.h"
-
 void GunCasing_DrawHandler(GunCasing * gunCasing)
 {
-  uint32_t count = (uint32_t)igi_guest_addr((const void *)(gunCasing));
-  int32_t currentCamera;
-  uint32_t type;
-
-  currentCamera = Viewport_GetCurrentCamera();
-  if (*(int32_t *)(currentCamera + 0x5c) != 0) {
-    type = RigidDynCubeObj_GetType();
-    (**(CodePointer **)(&globalData_00a982e0 + (type & 0xffff) * 4))(count,0);
+  rt_native_method_enter(0x00478510u, "GunCasing_DrawHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gunCasing)));
+  uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunCasing)))));
+  int32_t currentCamera = Viewport_GetCurrentCamera();
+  if (*((int32_t *)igi_ptr((uintptr_t)((currentCamera + 0x5c)))) != 0) {
+    uint32_t type = RigidDynCubeObj_GetType();
+    GuestCodePointer handler = igi_guest_code_pointer(0x00a982e0u + (type & 0xffff) * 4u);
+    uint32_t arguments[2] = { count, 0 };
+    (void)igi_call_guest(handler, 2u, arguments);
   }
   return;
-
 }
