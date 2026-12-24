@@ -125,9 +125,9 @@ def test_register_full() -> None:
 def test_unregister(h, mask: int) -> None:
     used = tuple(range(0, 32, 2)) + (5, 31)
 
-    def setup(harness, taken=used):
+    def setup(harness, taken=used, argument=mask):
         seed_criteria(harness, taken)
-        return ()
+        return (argument,)
 
     h.check(
         "NodeCriteria_Unregister",
