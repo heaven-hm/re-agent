@@ -9354,6 +9354,28 @@
    "test_node": "tests/native/test_MagicObj_RunHandler.py::test_MagicObj_RunHandler_calls_the_list_handler",
    "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
+  "Matrix_SetScale": {
+   "accepted": true,
+   "fixture_provenance": "Three cases seed a 40-byte matrix with 0xA5A5A5A5 dwords and pass scale patterns 0x3F800000/0x40000000/0x40400000, 0x00000000/0xBF800000/0x45960000 and 0x7FC00000/0x7F800001/0xFF800000; the whole 40-byte matrix is watched and asserted.",
+   "limitations": [
+    "The matrix is a synthetic 40-byte block; no caller-side use of the matrix is exercised."
+   ],
+   "notes": "The decompiled body converted the float arguments numerically; retail copies the X scale through ST(0) and moves the Y/Z scales as dwords, so the parameters are uint32_t bit patterns.",
+   "observables": [
+    "matrix[0] = X scale bit pattern through the x87 stack",
+    "matrix[4] = Y scale, matrix[8] = Z scale",
+    "the seven off-diagonal dwords zeroed",
+    "eax/esp/x87 top and control word versus retail"
+   ],
+   "oracle_provenance": "US retail 0x004B3C20: `mov eax,[esp+4]` / `mov ecx,[esp+0xc]` / `fld dword ptr [esp+8]` / `mov edx,[esp+0x10]` / `mov [eax+0x10],ecx` / `fstp dword ptr [eax]` / `xor ecx,ecx` / `mov [eax+0x20],edx` / eight `mov [eax+off],ecx` stores / `ret`. Only the X scale goes through the x87 stack.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+   "side_effects": "fills a 4x4 scale matrix at the given pointer",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Matrix_SetScale.py::test_Matrix_SetScale",
+   "test_result": "3 dedicated cases passed against the retail oracle; golden vector recorded."
+  },
   "Mem_PushMode": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Mem_PushMode.py seeds the mode byte at 0x009422FD with 0x11 and the stack index at 0x00A960E0 with 5, passes 0x22 as the (one-byte) argument, and watches the mode byte, the index and the stack slot at 0x009422E8+4. The argument is one byte in retail: 0x004B0D6B reads it with `mov dl, byte ptr [esp + 4]`.",
@@ -11546,6 +11568,28 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Qvm_OpPushS.py::test_Qvm_OpPushS_pushes_a_short_string_and_advances_the_program_counter",
    "test_result": ""
+  },
+  "Qvm_PushFloat": {
+   "accepted": true,
+   "fixture_provenance": "Three cases seed a Qvm block at 0x00B00000 with value-index/type-index 5/4, 1/1 and 8/7, type stack 0x00B10000 and value stack 0x00B20000 filled with 0x11111111 / 0x22222222, and pass the float patterns 0x3F800000, 0x00000000 and 0x7FC00000. Counters, tag dword and value dword are asserted.",
+   "limitations": [
+    "Synthetic stacks; the qvm interpreter that consumes the pushed value is not exercised."
+   ],
+   "notes": "The decompiled body converted the float numerically; retail keeps it on ST(0) and stores the pattern with fstp.",
+   "observables": [
+    "both qvm counters decremented by one",
+    "type tag 2 written at the new type-stack index",
+    "float bit pattern written at the new value-stack index",
+    "eax/esp/x87 top and control word versus retail"
+   ],
+   "oracle_provenance": "US retail 0x004BDA30: `mov eax,[esp+4]` / `fld dword ptr [esp+8]` / `mov edx,[eax+0x18]` / `mov ecx,[eax+0x1c]` / `dec edx` / `dec ecx` / store both / `mov edx,[eax+0x28]` / `mov [edx+ecx*4],2` / `mov ecx,[eax+0x18]` / `mov edx,[eax+0x24]` / `fstp dword ptr [edx+ecx*4]` / `ret`.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 x87 slice",
+   "side_effects": "pushes a float constant onto the qvm value stack and its type tag onto the type stack",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Qvm_PushFloat.py::test_Qvm_PushFloat",
+   "test_result": "3 dedicated cases passed against the retail oracle; golden vector recorded."
   },
   "Radio_Close": {
    "accepted": true,
