@@ -1,0 +1,258 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ScriptInit_stores_the_four_globals_and_returns_the_file_word-0",
+   "expected": {
+    "eax": 85,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561622,
+      "bytes": "9a"
+     },
+     {
+      "addr": 10947700,
+      "bytes": "efcdab00"
+     },
+     {
+      "addr": 10947736,
+      "bytes": "78563412"
+     },
+     {
+      "addr": 10967208,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10967228,
+      "bytes": "55"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "221ae1fde9292623fed848b19d5e092a524098cbe135a1b3280d7a851813ed9c",
+   "inputs": {
+    "args": [
+     305419896,
+     154,
+     11259375,
+     85
+    ],
+    "mem": [
+     {
+      "addr": 5561622,
+      "bytes": "ff"
+     },
+     {
+      "addr": 10947700,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 10947736,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 10967208,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 10967228,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ScriptInit:0",
+    "test_node": "tests/native/test_ScriptInit.py::test_ScriptInit_stores_the_four_globals_and_returns_the_file_word"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ScriptInit_stores_the_four_globals_and_returns_the_file_word-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561622,
+      "bytes": "00"
+     },
+     {
+      "addr": 10947700,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10947736,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10967208,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10967228,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "34a13552f2d8e89d2c270e64fe4b7117606861d20669497ce9296af8c63a378b",
+   "inputs": {
+    "args": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5561622,
+      "bytes": "ff"
+     },
+     {
+      "addr": 10947700,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 10947736,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 10967208,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 10967228,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ScriptInit:1",
+    "test_node": "tests/native/test_ScriptInit.py::test_ScriptInit_stores_the_four_globals_and_returns_the_file_word"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ScriptInit_stores_the_four_globals_and_returns_the_file_word-2",
+   "expected": {
+    "eax": 5,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561622,
+      "bytes": "3c"
+     },
+     {
+      "addr": 10947700,
+      "bytes": "df9b5713"
+     },
+     {
+      "addr": 10947736,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 10967208,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10967228,
+      "bytes": "05"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fc90b3de84d46570b2375342f46e12fc00b3401b6b6acfe51cf349e3f276e1f7",
+   "inputs": {
+    "args": [
+     3735928559,
+     5948,
+     324508639,
+     4613
+    ],
+    "mem": [
+     {
+      "addr": 5561622,
+      "bytes": "ff"
+     },
+     {
+      "addr": 10947700,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 10947736,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 10967208,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 10967228,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ScriptInit:2",
+    "test_node": "tests/native/test_ScriptInit.py::test_ScriptInit_stores_the_four_globals_and_returns_the_file_word"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "455ef1e9e21f97871be1ea5eb527985b78fb87532874d2bd76082094faaf508c",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T15:20:52Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "f62389639469b7c3fb939357cac7aaedf308517a95ec9c7113a507dfa9103667",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@b0dca22fa"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5181008,
+  "arg_is_ptr": [],
+  "module": "script",
+  "nargs": 4,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/script/ScriptInit.c",
+  "symbol": "ScriptInit"
+ }
+}
