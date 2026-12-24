@@ -835,7 +835,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 00426D30	VehiclePart_CollFilter	void VehiclePart_CollFilter(Task * task, SightFilter * filterMessage)	vehicle	PASS	5/6	callgraph	1.0	VehiclePhysics_ProcessHeliWheel	VehiclePart_CollFilter	reference-verified-callgraph
 00426D60	CarDoor_Close	void CarDoor_Close(void)	vehicle	PASS	5/6	callgraph	1.0	Menu_PlayMusic_17	CarDoor_Close	reference-placeholder-resolution
 00426D70	CarDoor_GetType	uint16_t CarDoor_GetType(void)	vehicle	PASS	5/6	callgraph	1.0	Menu_DrawWidget_17	CarDoor_GetType	reference-placeholder-resolution
-00426D80	CarDoor_SetOpen	uint32_t CarDoor_SetOpen(int32_t param, uint32_t open)	vehicle	PASS	5/6	callgraph	1.0	Menu_HandleInput_17	CarDoor_SetOpen	reference-placeholder-resolution
+00426D80	CarDoor_SetOpen	void CarDoor_SetOpen(int32_t car_door, uint8_t open)	vehicle	PASS	5/6	callgraph	1.0	Menu_HandleInput_17	CarDoor_SetOpen	reference-placeholder-resolution
 00426D90	HeliWheel_Init	void HeliWheel_Init(void)	vehicle	PASS	5/6	name-agrees	1.0	HeliWheel_Init	HeliWheel_Init	catalog
 00426E90	HeliWheel_Create	void HeliWheel_Create(VehiclePart * vehiclePart, MagicCreateArg * magicCreateArg)	vehicle	PASS	5/6	callgraph	0.8	HeliWheel_LoadParameters	HeliWheel_Create	reference-verified-callgraph
 00426FA0	HeliWheel_Process	uint32_t HeliWheel_Process(int32_t param1, uint32_t * param2)	vehicle	PASS	5/6	catalog-only	0.667	HeliWheel_Process	HeliWheel_Move	catalog
@@ -1343,7 +1343,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 00447D30	Door_GetPickTime	long double Door_GetPickTime(int32_t data)	world	PASS	5/6	callgraph	1.0	Env_ActivateEntity_8	Door_GetPickTime	reference-placeholder-resolution
 00447D40	Door_IsLocked	char Door_IsLocked(Door * door)	world	PASS	5/6	callgraph	1.0	Env_InitLadder_9	Door_IsLocked	reference-placeholder-resolution
 00447D50	Door_IsPickable	char Door_IsPickable(Door * door)	world	PASS	5/6	callgraph	1.0	Env_TriggerAlarm_9	Door_IsPickable	reference-placeholder-resolution
-00447D60	Door_SetPicked	uint32_t Door_SetPicked(int32_t data, uint32_t picked)	world	PASS	5/6	callgraph	1.0	Env_UpdateCameraLens_9	Door_SetPicked	reference-placeholder-resolution
+00447D60	Door_SetPicked	void Door_SetPicked(int32_t door, uint8_t picked)	world	PASS	5/6	callgraph	1.0	Env_UpdateCameraLens_9	Door_SetPicked	reference-placeholder-resolution
 00447D70	Door_GetState	int Door_GetState(Door * door)	world	PASS	5/6	callgraph	1.0	Env_CheckAmbientArea_9	Door_GetState	reference-placeholder-resolution
 00447DA0	Door_Toggle	void Door_Toggle(char * doorBytes)	world	PASS	5/6	callgraph	1.0	Env_ScanViewCone_9	Door_Toggle	reference-placeholder-resolution
 00447DB0	GenericTBA_Open	void GenericTBA_Open(void)	object	PASS	5/6	callgraph	1.0	GenericTBA_Init	GenericTBA_Open	reference-verified-callgraph
@@ -2995,7 +2995,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 00499910	Rain_ClipCells	void Rain_ClipCells(Rain * rain, double doubleValue)	fx	PASS	5/6	callgraph	1.0	Display_SyncVSync_17	Rain_ClipCells	reference-placeholder-resolution
 00499CE0	Rain_Close	void Rain_Close(void)	fx	PASS	5/6	callgraph	1.0	Display_SwapBuffers_17	Rain_Close	reference-placeholder-resolution
 00499CF0	Rain_Update_00499CF0	uint32_t Rain_Update_00499CF0(double result)	fx	PASS	5/6	callgraph	1.0	Display_ClearSurfaces_17	Rain_Update	reference-placeholder-resolution+disambiguated
-00499F90	Rain_SetFalling	uint32_t Rain_SetFalling(int32_t result, uint32_t enabled)	fx	PASS	5/6	callgraph	1.0	Display_RestoreDevice_17	Rain_SetFalling	reference-placeholder-resolution
+00499F90	Rain_SetFalling	void Rain_SetFalling(int32_t result, uint8_t enabled)	fx	PASS	5/6	callgraph	1.0	Display_RestoreDevice_17	Rain_SetFalling	reference-placeholder-resolution
 00499FA0	Rain_SetAlpha	void Rain_SetAlpha(Rain * rain, float floatValue)	fx	PASS	5/6	callgraph	1.0	Display_CheckCapabilities_17	Rain_SetAlpha	reference-placeholder-resolution
 00499FD0	Rain_Enable	void Rain_Enable(int intValue)	fx	PASS	5/6	callgraph	1.0	Display_SetGammaRamp_17	Rain_Enable	reference-placeholder-resolution
 00499FE0	Rain_IsEnabled	int Rain_IsEnabled(void)	fx	PASS	5/6	callgraph	1.0	Display_CreateSurface_17	Rain_IsEnabled	reference-placeholder-resolution
@@ -4299,7 +4299,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004E6000	SoundSysDefParent_Create	void SoundSysDefParent_Create(SoundSysDef * soundSysDef, const char * text)	sound	PASS	5/6	callgraph	1.0	SoundSysController_SetParent	SoundSysDefParent_Create	reference-verified-callgraph
 004E6030	Sound_SetRate	void Sound_SetRate(int intValue)	sound	PASS	5/6	callgraph	1.0	Timer_SetLimit	Sound_SetRate	reference-verified-callgraph
 004E6050	Sound_GetRate	int Sound_GetRate(void)	sound	PASS	5/6	callgraph	1.0	SoundSys_SetFrequency_4	Sound_GetRate	reference-placeholder-resolution
-004E6060	Sound_SetUnusedByte	uint32_t Sound_SetUnusedByte(uint32_t value)	sound	PASS	5/6	callgraph	1.0	SoundSys_StopSoundSample_4	Sound_SetUnusedByte	reference-placeholder-resolution
+004E6060	Sound_SetUnusedByte	void Sound_SetUnusedByte(uint8_t value)	sound	PASS	5/6	callgraph	1.0	SoundSys_StopSoundSample_4	Sound_SetUnusedByte	reference-placeholder-resolution
 004E6070	SoundSys_Init	void SoundSys_Init(void)	sound	PASS	5/6	callgraph	1.0	SoundSysController_Init	SoundSys_Init	reference-verified-callgraph
 004E6290	SoundInst_Push	void SoundInst_Push(SoundInst * soundInst, SoundInst ** soundInstPtr)	sound	PASS	5/6	callgraph	1.0	SoundSys_LoadSoundDef_4	SoundInst_Push	reference-placeholder-resolution
 004E62B0	SoundSysController_Run	void SoundSysController_Run(void)	sound	FAIL	4/6	callgraph	1.0	Sound_Invoke4	SoundSysController_Run	reference-verified-callgraph
@@ -4346,7 +4346,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004E7180	Sound_PlayName	uint32_t Sound_PlayName(uint32_t name, uint32_t flags, uint32_t * params)	sound	PASS	5/6	callgraph	1.0	SoundSys_AttachLipsync_8	Sound_PlayName	reference-placeholder-resolution
 004E7200	Sound_PlayDefined	uint32_t Sound_PlayDefined(char * name, uint32_t flags, uint32_t * params)	sound	PASS	5/6	callgraph	1.0	Sound_EventTrigger	Sound_PlayDefined	reference-verified-callgraph
 004E7330	Sound_GetTasks	QTaskList * Sound_GetTasks(void)	sound	PASS	5/6	callgraph	1.0	SoundSys_InitSoundSys_9	Sound_GetTasks	reference-placeholder-resolution
-004E7340	Sound_SetSilent	uint32_t Sound_SetSilent(uint32_t enabled)	sound	PASS	5/6	callgraph	1.0	SoundSys_PlaySoundSample_9	Sound_SetSilent	reference-placeholder-resolution
+004E7340	Sound_SetSilent	void Sound_SetSilent(uint8_t enabled)	sound	PASS	5/6	callgraph	1.0	SoundSys_PlaySoundSample_9	Sound_SetSilent	reference-placeholder-resolution
 004E7350	Sound_SetUnusedOff	void Sound_SetUnusedOff(int intValue)	sound	PASS	5/6	callgraph	1.0	SoundSys_Update3DPosition_9	Sound_SetUnusedOff	reference-placeholder-resolution
 004E7370	Screen_Init	void Screen_Init(void)	screen	PASS	5/6	name-agrees	1.0	Screen_Init	Screen_Init	catalog
 004E7400	Screen_Draw	void Screen_Draw(Task * task2)	screen	PASS	5/6	callgraph	1.000	Sound_InvokeSetMode	Screen_Draw	us-multisignal-verified
@@ -4997,7 +4997,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004FDF00	Particle2D_New	int32_t Particle2D_New(uint32_t param1, uint32_t param2, int32_t param3, uint32_t * param4, uint32_t * param5, uint32_t * param6, uint32_t param7, uint32_t param8, uint32_t param9, uint32_t param10, uint32_t param11, uint32_t param12, uint32_t param13)	fx	PASS	5/6	callgraph	1.0	Script_FormatString_30	Particle2D_New	reference-placeholder-resolution
 004FE120	Particle2D_Add	void Particle2D_Add(Particle2DTask * particle2DTask, const Vec3d * pos, const float * vel, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue, int intValue3)	fx	FAIL	4/6	callgraph	1.0	Script_SpawnNewTask_31	Particle2D_Add	reference-placeholder-resolution
 004FE210	Particle2D_Emit	uint32_t Particle2D_Emit(uint32_t task, uint32_t position, float * direction, double spread, double speedMin, double speedMax, uint32_t level, uint32_t spin, uint32_t angle, uint32_t scale, uint32_t delay, uint32_t frames)	fx	PASS	5/6	callgraph	1.0	Script_ParseEnumInt32_31	Particle2D_Emit	reference-placeholder-resolution
-004FE5D0	Particle2D_SetAutoDelete	uint32_t Particle2D_SetAutoDelete(int32_t particleSystem, uint32_t enabled)	fx	PASS	5/6	callgraph	1.0	Script_ParseEnumReal32_31	Particle2D_SetAutoDelete	reference-placeholder-resolution
+004FE5D0	Particle2D_SetAutoDelete	void Particle2D_SetAutoDelete(int32_t particleSystem, uint8_t enabled)	fx	PASS	5/6	callgraph	1.0	Script_ParseEnumReal32_31	Particle2D_SetAutoDelete	reference-placeholder-resolution
 004FE5E0	Particle2D_SetLevel	uint32_t Particle2D_SetLevel(int32_t particleSystem, uint32_t level)	fx	PASS	5/6	callgraph	1.0	Script_ParseEnumString_31	Particle2D_SetLevel	reference-placeholder-resolution
 004FE610	Particle2D_Translate	void Particle2D_Translate(Particle2DTask * particle2DTask, const double * doublePtr)	fx	PASS	5/6	callgraph	1.0	Script_ExecuteLevelScript_31	Particle2D_Translate	reference-placeholder-resolution
 004FE650	TagItem_AddReal32	int32_t TagItem_AddReal32(uint32_t parent, char * name, uint32_t value)	tagitem	FAIL	4/6	callgraph	1.0	Script_CallNativeHandler_31	TagItem_AddReal32	reference-placeholder-resolution
@@ -5050,7 +5050,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 00503BF0	SimpointObj_GetType	uint16_t SimpointObj_GetType(void)	simpointobj	PASS	5/6	callgraph	1.0	Physics_SimulateRigidBody_2	SimpointObj_GetType	reference-placeholder-resolution
 00503C00	SimpointObjContainer_New	int32_t SimpointObjContainer_New(uint32_t frames, char * model, char * name2, uint32_t damping, uint32_t unk48, uint32_t unk4C, uint32_t gravity, uint32_t * spin, uint32_t autoDelete)	misc	FAIL	4/6	callgraph	1.0	Physics_CheckHullCollision_2	SimpointObjContainer_New	reference-placeholder-resolution
 00503CC0	SimpointObjContainer_Add	SimpointObj * SimpointObjContainer_Add(SimpointObjContainer * simpointObjContainer, uint16_t uint16Value, Vec3d * pos, Matrix * matrix2, Vec3f * vel)	misc	PASS	5/6	callgraph	1.0	Physics_VirmodelIsNull	SimpointObjContainer_Add	reference-verified-callgraph
-00503D50	SimpointObjContainer_SetAutoDelete	uint32_t SimpointObjContainer_SetAutoDelete(int32_t count, uint32_t enabled)	misc	PASS	5/6	callgraph	1.0	Physics_ApplyImpulse_2	SimpointObjContainer_SetAutoDelete	reference-placeholder-resolution
+00503D50	SimpointObjContainer_SetAutoDelete	void SimpointObjContainer_SetAutoDelete(int32_t container, uint8_t enabled)	misc	PASS	5/6	callgraph	1.0	Physics_ApplyImpulse_2	SimpointObjContainer_SetAutoDelete	reference-placeholder-resolution
 00503D60	PhysicsMagicObj_Open	void PhysicsMagicObj_Open(void)	physics	PASS	5/6	callgraph	1.0	PhysicsMagicObj_Init	PhysicsMagicObj_Open	reference-verified-callgraph
 00503DF0	PhysicsMagicObj_Create	void PhysicsMagicObj_Create(PhysicsMagicObj * physicsMagicObj, MagicCreateArg * magicCreateArg)	physics	PASS	5/6	callgraph	0.889	PhysicsMagicObj_LoadParameters	PhysicsMagicObj_Create	reference-verified-callgraph
 00503F20	PhysicsMagicObj_Move	void PhysicsMagicObj_Move(PhysicsMagicObj * physicsMagicObj, MoveArg * moveArg)	physics	PASS	5/6	callgraph	1.0	PhysicsMagicObj_Setup	PhysicsMagicObj_Move	reference-verified-callgraph

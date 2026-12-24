@@ -3,7 +3,7 @@
  *
  * Name      : CarDoor_SetOpen
  * Module    : vehicle
- * Signature : uint32_t CarDoor_SetOpen(int32_t param, uint32_t open)
+ * Signature : void CarDoor_SetOpen(int32_t car_door, uint8_t open)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,9 @@
  */
 #include "vehicle.h"
 
-uint32_t CarDoor_SetOpen(int32_t param, uint32_t open)
+void CarDoor_SetOpen(int32_t car_door, uint8_t open)
 {
-  *((uint8_t *)igi_ptr((uintptr_t)((param + 0x140)))) = open;
-  return 0;
+  rt_native_method_enter(0x00426D80u, "CarDoor_SetOpen", 2u, (uint64_t)(uint32_t)(car_door), (uint64_t)(uint32_t)(open));
+  *((uint8_t *)igi_ptr((uintptr_t)((car_door + 0x140)))) = open;
+  return;
 }

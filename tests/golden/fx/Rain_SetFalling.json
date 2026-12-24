@@ -1,0 +1,760 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "91c7d8a8867908c0fee9d9405d93a3525fc3be5a6c7aea61b3a7095413d1e242",
+   "inputs": {
+    "args": [
+     10485760,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:0",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "deb69b72afe54dc867dcf6441c43f3e81bd49619c3716f5e7e793faac357ac97",
+   "inputs": {
+    "args": [
+     10485760,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:1",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4afedcf4edbe1397a8c6a15b01949bd22819b49b407b6283c5550083e6214149",
+   "inputs": {
+    "args": [
+     10485760,
+     127
+    ],
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:2",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e8895ca87ad89365e9d827219fab799a64993e35faf7095b4286c78e522f26b8",
+   "inputs": {
+    "args": [
+     10485760,
+     128
+    ],
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:3",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7b73f550cc72f3f83d59248360f18ee37a576118b0abfab41343941fd020ec82",
+   "inputs": {
+    "args": [
+     10485760,
+     255
+    ],
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:4",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "35b4327e8f98cf61805b315e4d1d8f728a2533126847c7741abc248ee1e95627",
+   "inputs": {
+    "args": [
+     10485760,
+     256
+    ],
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:5",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "78"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cdf09b967e5e93f903378be5be9abf26249483b7f8a93684280a9ea873181012",
+   "inputs": {
+    "args": [
+     10485760,
+     305419896
+    ],
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:6",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-7",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4dc526195e3ad0146a46d70415488704e9e6d349c338bda880c7fa3fb145a878",
+   "inputs": {
+    "args": [
+     10485760,
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:7",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-8",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "682b5e53e87eb574497060bd09c078f249a3ef5e2d4624464e60129b37d37a3b",
+   "inputs": {
+    "args": [
+     11534336,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:8",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-9",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4052178ca69c599642225fcd5d228bb7ab1c0d3298d38022e5f51d632dddef7f",
+   "inputs": {
+    "args": [
+     11534336,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:9",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-10",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "57871b85a4d5333fdec4077e8cc1b55c3dbc52285b5747e312df80cf2a51a37f",
+   "inputs": {
+    "args": [
+     11534336,
+     127
+    ],
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:10",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-11",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "817d517e8df5b1fb8e93f253ecf26b23037b0d91320f31ed5d6f8153b993c3b8",
+   "inputs": {
+    "args": [
+     11534336,
+     128
+    ],
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:11",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-12",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d602fbe5487b802c0fe5fc4bd54088cff820e53c37d8989afb07c11d191f2417",
+   "inputs": {
+    "args": [
+     11534336,
+     255
+    ],
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:12",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-13",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "59822c6fc6fdd2566ecb8faa6e637e9caf147dbdba1fc35a04459568af86290a",
+   "inputs": {
+    "args": [
+     11534336,
+     256
+    ],
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:13",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-14",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "78"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e8669ec87ecdd7db7accea2ef90831fd63c8e69a5a7409c11ee9db69ddf2903b",
+   "inputs": {
+    "args": [
+     11534336,
+     305419896
+    ],
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:14",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_writes_the_flag_byte_of_the_object-15",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a8a80a422d48f41bdc9282dedea3b66fe6a6f2f9723bd6fe31d4014e24c951c7",
+   "inputs": {
+    "args": [
+     11534336,
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 11556524,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:15",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Rain_SetFalling_leaves_the_neighbouring_bytes_alone-16",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "34bbccdd"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9b843d0430540cc370e65c53c087caf5699697c30025df3158e026d9238c21fe",
+   "inputs": {
+    "args": [
+     10485760,
+     4660
+    ],
+    "mem": [
+     {
+      "addr": 10507948,
+      "bytes": "aabbccdd"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Rain_SetFalling:16",
+    "test_node": "tests/native/test_Rain_SetFalling.py::test_Rain_SetFalling_leaves_the_neighbouring_bytes_alone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "161c072dc5a0e5cbf214b6373c0c8a47a13982dabcb770bc5087534632914adf",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:25:33Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "af7b292925f1fef2434fb462f3f38ef2e9fe214a1652bde22b7a759219267de7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@aab573625"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4824976,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "fx",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Rain_SetFalling(int32_t result, uint8_t enabled)",
+  "source": "src/fx/Rain_SetFalling.c",
+  "symbol": "Rain_SetFalling"
+ }
+}

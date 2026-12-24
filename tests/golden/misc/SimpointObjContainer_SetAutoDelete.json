@@ -1,0 +1,760 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b838679239d0dd03193545a07c066653004ee71ef8e9db8df092a8179ff73591",
+   "inputs": {
+    "args": [
+     10485760,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:0",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1a9f450eb3b298b0cc4ab23114a0f0b81cfa38460541f692f0cc8990bdfa475d",
+   "inputs": {
+    "args": [
+     10485760,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:1",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "261d17c500106680a970a65bc685a9a352bdbf7f47363c2c329c8ec4a82d0f52",
+   "inputs": {
+    "args": [
+     10485760,
+     127
+    ],
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:2",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2182722718a129fd90b4d20cee425c6fa5ece49df012b1fbfb0127c88a57ff52",
+   "inputs": {
+    "args": [
+     10485760,
+     128
+    ],
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:3",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4523ee2f77840c322c76bcd5e64c124cc1961b4ad31eeed5f9ae01f4eddf20aa",
+   "inputs": {
+    "args": [
+     10485760,
+     255
+    ],
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:4",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "59f17e0caf38567d6218f414c1516464a3331637374ba6d6f6979a21ec2eb353",
+   "inputs": {
+    "args": [
+     10485760,
+     256
+    ],
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:5",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "78"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "00e91946b63e1aca7eb6c44c6fe6edc231b68af5c3e8251dc7aed31c9b8946fc",
+   "inputs": {
+    "args": [
+     10485760,
+     305419896
+    ],
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:6",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-7",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f2cd565c1641a0d5fb456baef7d2a8536f9d88dc429ff986444d2c9ed752d222",
+   "inputs": {
+    "args": [
+     10485760,
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:7",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-8",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b8db142ef2d79f5c134f34ecc92114b3a645189c927f158c985dc594cbf9480b",
+   "inputs": {
+    "args": [
+     11534336,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:8",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-9",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "48347ae3f51e66ee0473ec14f31208e76edccd9ff0099eb5a196f96dbaf4e449",
+   "inputs": {
+    "args": [
+     11534336,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:9",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-10",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9c7edce3ae1a3dcd8ec8145c71712675a2f9d45385f5318942b57b5461efaafa",
+   "inputs": {
+    "args": [
+     11534336,
+     127
+    ],
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:10",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-11",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0f085211671cfc6dd13938dbf8b28b3d5aef5e0635950cbc403191ad5a224e72",
+   "inputs": {
+    "args": [
+     11534336,
+     128
+    ],
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:11",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-12",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "639a224e1eb9f687fb1f8c1aa3080b05166825e762a033d2ff08c0c2aa2be99d",
+   "inputs": {
+    "args": [
+     11534336,
+     255
+    ],
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:12",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-13",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8f0ccbe0828ad09e841d71d2f9022f49f89b97de2ca50e09d4e18fe7a29cb2bd",
+   "inputs": {
+    "args": [
+     11534336,
+     256
+    ],
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:13",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-14",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "78"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f52f7961b938d027661ec3b56f966e23354ebfc69667f1fc0c0e5c2b1d33b7ad",
+   "inputs": {
+    "args": [
+     11534336,
+     305419896
+    ],
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:14",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object-15",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fe08fbc25311648abc9af2aedb9d17139612e21f55eb40344dcf291dc3a22457",
+   "inputs": {
+    "args": [
+     11534336,
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 11534432,
+      "bytes": "aa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:15",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_writes_the_flag_byte_of_the_object"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SimpointObjContainer_SetAutoDelete_leaves_the_neighbouring_bytes_alone-16",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "34bbccdd"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "aee7e65b9cb708f86ddea7db053d0683e913729a7a8fb66e952cc805b51aa51a",
+   "inputs": {
+    "args": [
+     10485760,
+     4660
+    ],
+    "mem": [
+     {
+      "addr": 10485856,
+      "bytes": "aabbccdd"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SimpointObjContainer_SetAutoDelete:16",
+    "test_node": "tests/native/test_SimpointObjContainer_SetAutoDelete.py::test_SimpointObjContainer_SetAutoDelete_leaves_the_neighbouring_bytes_alone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fb8204184960302ee5dd684769791565cac5e01b235e3c00e677e45c832b29c4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T01:26:04Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "af7b292925f1fef2434fb462f3f38ef2e9fe214a1652bde22b7a759219267de7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@aab573625"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5258576,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void SimpointObjContainer_SetAutoDelete(int32_t container, uint8_t enabled)",
+  "source": "src/misc/SimpointObjContainer_SetAutoDelete.c",
+  "symbol": "SimpointObjContainer_SetAutoDelete"
+ }
+}
