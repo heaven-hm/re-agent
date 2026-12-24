@@ -17,35 +17,36 @@
 
 void BoneDynCubeObj_GetInfo(BoneDynCubeObj * boneDynCubeObj, ObjInfo * objInfo)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(boneDynCubeObj));
-  uint32_t * info = (uint32_t *)igi_ptr((uintptr_t)(objInfo));
+  rt_native_method_enter(0x004D9480u, "BoneDynCubeObj_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(boneDynCubeObj)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(objInfo)));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((boneDynCubeObj)))));
+  uint32_t info = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((objInfo)))));
   int32_t intValue1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
+  uint32_t source;
+  uint32_t destination;
 
-  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((object + 0x20))));
-  uintPtr3 = info;
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr3 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr3 = uintPtr3 + 1;
+  source = (uint32_t)(object + 0x20);
+  destination = info;
+  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 - 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)destination)) = *((uint32_t *)igi_ptr((uintptr_t)source));
+    source = source + 4;
+    destination = destination + 4;
   }
-  info[6] = 0;
-  info[7] = 0;
-  info[8] = 0;
-  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)((object + 0x78))));
-  uintPtr3 = info + 9;
-  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr3 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr3 = uintPtr3 + 1;
+  *((uint32_t *)igi_ptr((uintptr_t)(info + 0x18))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(info + 0x1c))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(info + 0x20))) = 0;
+  source = (uint32_t)(object + 0x78);
+  destination = (uint32_t)(info + 0x24);
+  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 - 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)destination)) = *((uint32_t *)igi_ptr((uintptr_t)source));
+    source = source + 4;
+    destination = destination + 4;
   }
-  info[0x13] = *((uint32_t *)igi_ptr((uintptr_t)((object + 0xa0))));
-  uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(info[0x14])));
-  if (uintPtr2 != (uint32_t *)0x0) {
-    *uintPtr2 = globalData_0054862c;
-    uintPtr2[1] = globalData_00548630;
-    uintPtr2[2] = globalPointer_globalData_00548634;
+  *((uint32_t *)igi_ptr((uintptr_t)(info + 0x4c))) = *((uint32_t *)igi_ptr((uintptr_t)(object + 0xa0)));
+  source = *((uint32_t *)igi_ptr((uintptr_t)(info + 0x50)));
+  if (source != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)source)) = globalData_0054862c;
+    *((uint32_t *)igi_ptr((uintptr_t)(source + 4))) = globalData_00548630;
+    *((uint32_t *)igi_ptr((uintptr_t)(source + 8))) = globalPointer_globalData_00548634;
   }
   return;
 
