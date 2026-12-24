@@ -723,3 +723,4 @@ Particle2D_GetLight	0x004FD4E0	cdecl	c3 at 0x004FD5CC -- `ret` with no immediate
 Water_TestPoints	0x00518E50	cdecl	c3 at 0x00518EE1 -- `ret` with no immediate, cdecl
 DiscardTerrain_CollQuery	0x0052BF00	cdecl	c3 at 0x0052BFD9 -- `ret` with no immediate, cdecl
 Asm_FindLabel	0x004BAFA0	cdecl	c3 at 0x004BAFC7 -- bare `ret`, the two arguments are popped by the caller (AsmLabel * Asm_FindLabel(QvmAsm * qvmAsm, const char * text))
+Anim_SetSpeed	0x004D6580	cdecl	c3 at 0x004D65A5 -- `ret` with no immediate, cdecl (void Anim_SetSpeed(BoneObj * boneObj, int intValue, uint32_t speed_bits))
