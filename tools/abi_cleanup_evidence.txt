@@ -557,3 +557,4 @@ InputPort_Run	0x004ED560	cdecl	c3 at 0x004ED5A6 -- `ret` with no immediate, call
 ParamExpression_Parse	0x004F0460	cdecl	c3 at 0x004F0498 -- `ret` with no immediate, caller pops the arguments
 ParamQTaskNote_Copy	0x004EF7F0	cdecl	c3 at 0x004EF824 -- `ret` with no immediate, caller pops the arguments
 SplineObjSegment_Delete	0x004E3F80	cdecl	c3 at 0x004E3FBE -- `ret` with no immediate, caller pops the arguments
+Mem_PushMode	0x004B0D60	cdecl	c3 at 0x004B0D81 -- bare `ret`, the one-byte mode argument is popped by the caller (uint32_t Mem_PushMode(uint8_t mode))
