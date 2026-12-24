@@ -1,0 +1,127 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Qvm_OpPushF_pushes_float_from_instruction_stream-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11534356,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 11534360,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 11534364,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 11534372,
+      "bytes": "0050b000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "0060b000"
+     },
+     {
+      "addr": 11550725,
+      "bytes": "0000c03f"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000c03f0000000000000000"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "52ec23b781d1706dbd10b0361a1093a0732448d598a13c66afa1416df7b44ca1",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11534356,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 11534360,
+      "bytes": "0a000000"
+     },
+     {
+      "addr": 11534364,
+      "bytes": "0a000000"
+     },
+     {
+      "addr": 11534372,
+      "bytes": "0050b000"
+     },
+     {
+      "addr": 11534376,
+      "bytes": "0060b000"
+     },
+     {
+      "addr": 11550725,
+      "bytes": "0000c03f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Qvm_OpPushF:0",
+    "test_node": "tests/native/test_Qvm_OpPushF.py::test_Qvm_OpPushF_pushes_float_from_instruction_stream"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "9492c64f5c755316ec2dab336f475ce5a8dd7ca7f5b8ffa5f5c1d11a7a25b730",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T21:46:45Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "aa82f542fe89242cb27c42ca416265fea17fc179d99c47a0c5c705adafeaac85",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@2ea8e9f78"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4975008,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "qtask",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Qvm_OpPushF(Qvm * qvm)",
+  "source": "src/qtask/Qvm_OpPushF.c",
+  "symbol": "Qvm_OpPushF"
+ }
+}

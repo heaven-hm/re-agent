@@ -1,0 +1,105 @@
+{
+ "cases": [
+  {
+   "case_id": "test_BoneObj_InitAnimInst_initialises_an_anim_instance_with_negated_global-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10831448,
+      "bytes": "0000c03f"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "4433221188776655020000000010b0000000000000000000000000000000000000000000000000000000c0bf0000000000000000"
+     },
+     {
+      "addr": 11538440,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11542532,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0000c03f0000204000006040"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f1c79b2102a51947dfc08489c2732cd7aef5aa0728685070f42b5ca0fdf523fd",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432,
+     2,
+     0,
+     287454020,
+     1432778632
+    ],
+    "mem": [
+     {
+      "addr": 10831448,
+      "bytes": "0000c03f"
+     },
+     {
+      "addr": 11538440,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11542532,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0000c03f0000204000006040"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneObj_InitAnimInst:0",
+    "test_node": "tests/native/test_BoneObj_InitAnimInst.py::test_BoneObj_InitAnimInst_initialises_an_anim_instance_with_negated_global"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ee1ba6afc889520ce4c12f21ffd787cf5d7593d822f064a42625109ca93167e7",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T21:46:45Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "aa82f542fe89242cb27c42ca416265fea17fc179d99c47a0c5c705adafeaac85",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@2ea8e9f78"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5066592,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "anim",
+  "nargs": 6,
+  "ret_mask": 0,
+  "signature": "void BoneObj_InitAnimInst(AnimInst * animInst, AnimDesc * animDesc, unsigned int uintValue, int intValue, int intValue2, int intValue3)",
+  "source": "src/anim/BoneObj_InitAnimInst.c",
+  "symbol": "BoneObj_InitAnimInst"
+ }
+}
