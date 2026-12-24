@@ -1,0 +1,143 @@
+{
+  "module": "radio",
+  "functions": {
+    "Radio_Create": {
+      "address": "0043AF20",
+      "locals": [
+        {
+          "index": 0,
+          "original": "result",
+          "type": "int32_t",
+          "name": "radio_object"
+        },
+        {
+          "index": 1,
+          "original": "arg",
+          "type": "uint32_t",
+          "name": "task_data"
+        },
+        {
+          "index": 3,
+          "original": "uintPtr2",
+          "type": "uint8_t *",
+          "name": "sound_slot"
+        },
+        {
+          "index": 4,
+          "original": "intValue3",
+          "type": "int32_t",
+          "name": "sound_slot_count"
+        }
+      ],
+      "body_digest": "7aa1a84e8a1534949b3647651cf10fa3fb6c2d7654d29636215346bc1d72fb97"
+    },
+    "Radio_Init": {
+      "address": "0043AD80",
+      "locals": [
+        {
+          "index": 6,
+          "original": "uintPtr2",
+          "type": "uint8_t *",
+          "name": "default_sound_value"
+        },
+        {
+          "index": 7,
+          "original": "uintPtr3",
+          "type": "uint8_t *",
+          "name": "sound_binding"
+        },
+        {
+          "index": 8,
+          "original": "intValue4",
+          "type": "int32_t",
+          "name": "sound_index"
+        },
+        {
+          "index": 9,
+          "original": "localVar_2e8",
+          "type": "uint8_t",
+          "name": "param_name_buffer"
+        },
+        {
+          "index": 10,
+          "original": "localVar_a4",
+          "type": "uint8_t",
+          "name": "default_var_string"
+        },
+        {
+          "index": 11,
+          "original": "localVar_54",
+          "type": "uint8_t",
+          "name": "default_sound_values"
+        },
+        {
+          "index": 12,
+          "original": "localVar_14",
+          "type": "uint8_t",
+          "name": "default_spare_sound"
+        }
+      ],
+      "body_digest": "c026c8746f138c9b060f8ca749a1e296fee8001da6bcf16426855c92750fbebe"
+    },
+    "Radio_Run": {
+      "address": "0043AF90",
+      "locals": [
+        {
+          "index": 0,
+          "original": "result",
+          "type": "int32_t",
+          "name": "radio_object"
+        },
+        {
+          "index": 1,
+          "original": "charValue1",
+          "type": "char",
+          "name": "was_playing"
+        },
+        {
+          "index": 2,
+          "original": "ptrVal2",
+          "type": "int32_t *",
+          "name": "sound_ref"
+        },
+        {
+          "index": 3,
+          "original": "expr",
+          "type": "char",
+          "name": "has_expression"
+        },
+        {
+          "index": 5,
+          "original": "random",
+          "type": "uint32_t",
+          "name": "random_seed"
+        },
+        {
+          "index": 6,
+          "original": "intValue6",
+          "type": "int32_t",
+          "name": "sound_selection"
+        },
+        {
+          "index": 7,
+          "original": "intValue7",
+          "type": "int32_t",
+          "name": "replay_frames"
+        },
+        {
+          "index": 8,
+          "original": "floatValue8",
+          "type": "long double",
+          "name": "expression_value"
+        },
+        {
+          "index": 9,
+          "original": "stackUint_8",
+          "type": "uint8_t",
+          "name": "rounded_volume"
+        }
+      ],
+      "body_digest": "3e77f5f865273b8029623db7f7c11ded3443d0f46e811d2b49e81dc92c6400eb"
+    }
+  }
+}
