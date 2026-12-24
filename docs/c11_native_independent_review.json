@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 688,
+  "VERIFIED": 692,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 688,
-  "VERIFIED_oracle_bucket": 688,
+  "VERIFIED_total": 692,
+  "VERIFIED_oracle_bucket": 692,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2344
+  "total_records": 2348
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -260635,6 +260635,455 @@
     "fixture_provenance": "Lightmap index 1, shift 19 and scale denominator 2; retail writes the six lightmap fields at the indexed global entry.",
     "observables": [
      "global entry at 0x00BA80A4+0x30"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIStationaryGun_Clamp",
+   "address": "0x0046F9D0",
+   "module": "ai",
+   "source": "src/ai/AIStationaryGun_Clamp.c",
+   "signature": "void AIStationaryGun_Clamp(AIStationaryGun * aiStationaryGun)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_angle_to_lower_bound",
+    "tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_value_to_low_limit"
+   ],
+   "test_files": [
+    "tests/native/test_AIStationaryGun_Clamp.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_angle_to_lower_bound": "handwritten",
+    "tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_value_to_low_limit": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIStationaryGun_Clamp.py"
+    ],
+    "watch": [
+     "tests/native/test_AIStationaryGun_Clamp.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIStationaryGun_Clamp.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0046F9D0: AIStationaryGun_Clamp"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIStationaryGun_Clamp.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "7890abf39",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_angle_to_lower_bound",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Value 2 above high limit 1 and low limit 0.1; the angle is 1 and current slope 0.5.",
+    "observables": [
+     "group+0x1bc and group+0x1c0"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "TransContext_Project",
+   "address": "0x00497F20",
+   "module": "render",
+   "source": "src/render/TransContext_Project.c",
+   "signature": "void TransContext_Project(float * floatPtr, float * floatPtr2, const double * doublePtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TransContext_Project.py::test_TransContext_Project_projects_point_through_context"
+   ],
+   "test_files": [
+    "tests/native/test_TransContext_Project.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TransContext_Project.py::test_TransContext_Project_projects_point_through_context": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TransContext_Project.py"
+    ],
+    "watch": [
+     "tests/native/test_TransContext_Project.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TransContext_Project.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00497F20: TransContext_Project"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/render/TransContext_Project.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "7890abf39",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_TransContext_Project.py::test_TransContext_Project_projects_point_through_context",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00497F20, executed in the Unicorn oracle.",
+    "fixture_provenance": "A point and seeded context basis; retail subtracts the translation, writes depth, and projects x/y.",
+    "observables": [
+     "depth and the two out coordinates"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "View_Project",
+   "address": "0x00470EC0",
+   "module": "misc",
+   "source": "src/misc/View_Project.c",
+   "signature": "void View_Project(TransContext * transContext, float * floatPtr, float * floatPtr2, const Vec3d * vec3D)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_View_Project.py::test_View_Project_projects_point_through_view"
+   ],
+   "test_files": [
+    "tests/native/test_View_Project.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_View_Project.py::test_View_Project_projects_point_through_view": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_View_Project.py"
+    ],
+    "watch": [
+     "tests/native/test_View_Project.py"
+    ],
+    "direct_check": [
+     "tests/native/test_View_Project.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00470EC0: View_Project"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/View_Project.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "7890abf39",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_View_Project.py::test_View_Project_projects_point_through_view",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470EC0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A seeded view matrix and camera point; retail writes depth and the two projected coordinates.",
+    "observables": [
+     "depth and the two out coordinates"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "RainObj_IsCameraOutside",
+   "address": "0x004F6FE0",
+   "module": "fx",
+   "source": "src/fx/RainObj_IsCameraOutside.c",
+   "signature": "int RainObj_IsCameraOutside(RainObj * rainObj)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_RainObj_IsCameraOutside.py::test_RainObj_IsCameraOutside_camera_beyond_bound_returns_one",
+    "tests/native/test_RainObj_IsCameraOutside.py::test_RainObj_IsCameraOutside_camera_inside_bounds_returns_zero"
+   ],
+   "test_files": [
+    "tests/native/test_RainObj_IsCameraOutside.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_RainObj_IsCameraOutside.py::test_RainObj_IsCameraOutside_camera_beyond_bound_returns_one": "handwritten",
+    "tests/native/test_RainObj_IsCameraOutside.py::test_RainObj_IsCameraOutside_camera_inside_bounds_returns_zero": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_RainObj_IsCameraOutside.py"
+    ],
+    "direct_check": [
+     "tests/native/test_RainObj_IsCameraOutside.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F6FE0: RainObj_IsCameraOutside"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/RainObj_IsCameraOutside.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "7890abf39",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_RainObj_IsCameraOutside.py::test_RainObj_IsCameraOutside_camera_beyond_bound_returns_one",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F6FE0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A camera between the seeded rain bounds; retail returns zero.",
+    "observables": [
+     "eax"
     ],
     "side_effects": [],
     "test_result": "",

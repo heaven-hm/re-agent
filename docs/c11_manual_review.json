@@ -969,6 +969,23 @@
    "test_node": "tests/native/test_AISetCombat_Start.py::test_AISetCombat_Start",
    "test_result": "1 differential case(s) passing at the build of this head; the handler addresses are the 32-bit retail VAs resolved from symbols/symbols.tsv."
   },
+  "AIStationaryGun_Clamp": {
+   "accepted": true,
+   "fixture_provenance": "Value 2 above high limit 1 and low limit 0.1; the angle is 1 and current slope 0.5.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "group+0x1bc and group+0x1c0"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046F9D0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIStationaryGun_Clamp.py::test_AIStationaryGun_Clamp_clamps_angle_to_lower_bound",
+   "test_result": ""
+  },
   "AIStunned_Start": {
    "accepted": true,
    "fixture_provenance": "Allocates sentinel-filled object buffers, seeds any pool pointer the body dereferences, and calls AIStunned_Start through the harness; the differential compares the buffer bytes byte for byte against the retail oracle, and the test additionally asserts action+0x18 = 0x0048E150, pool+0xC = 0xFFFFFFFF.",
@@ -10574,6 +10591,23 @@
    "test_node": "tests/native/test_RainEffect_Close.py::test_RainEffect_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "RainObj_IsCameraOutside": {
+   "accepted": true,
+   "fixture_provenance": "A camera between the seeded rain bounds; retail returns zero.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F6FE0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_RainObj_IsCameraOutside.py::test_RainObj_IsCameraOutside_camera_beyond_bound_returns_one",
+   "test_result": ""
+  },
   "Rain_SetFalling": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Rain_SetFalling.py places the rain object at two bases (0x00A00000 and 0x00B00000), calls with 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches the flag byte at base+0x56AC; a third case seeds four bytes there and asserts the neighbours are untouched.",
@@ -14361,6 +14395,23 @@
    "test_node": "tests/native/test_Train_SaveState.py::test_Train_SaveState_copies_the_train_state_into_the_message_buffers",
    "test_result": ""
   },
+  "TransContext_Project": {
+   "accepted": true,
+   "fixture_provenance": "A point and seeded context basis; retail subtracts the translation, writes depth, and projects x/y.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "depth and the two out coordinates"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00497F20, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_TransContext_Project.py::test_TransContext_Project_projects_point_through_context",
+   "test_result": ""
+  },
   "TransContext_ProjectView": {
    "accepted": true,
    "fixture_provenance": "Vector (1,3,2) and nonzero projection globals; retail divides by the third component, scales and offsets both words.",
@@ -14544,6 +14595,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal",
    "test_result": "passed (ledger oracle_ok=22, diff_identical=20, src_identical=3)"
+  },
+  "View_Project": {
+   "accepted": true,
+   "fixture_provenance": "A seeded view matrix and camera point; retail writes depth and the two projected coordinates.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "depth and the two out coordinates"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470EC0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_View_Project.py::test_View_Project_projects_point_through_view",
+   "test_result": ""
   },
   "Viewport_AddCallback": {
    "accepted": true,

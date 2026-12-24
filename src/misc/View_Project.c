@@ -17,42 +17,40 @@
 
 void View_Project(TransContext * transContext, float * floatPtr, float * floatPtr2, const Vec3d * vec3D)
 {
-  float * vector = (float *)igi_ptr((uintptr_t)(transContext));
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  float * depth = (float *)igi_ptr((uintptr_t)(floatPtr2));
-  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  long double floatValue7;
-  long double floatValue8;
-  long double floatValue9;
-  long double floatValue10;
+  rt_native_method_enter(0x00470EC0u, "View_Project", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(transContext)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)));
+  uint8_t * context = (uint8_t *)igi_ptr((uintptr_t)transContext);
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)floatPtr);
+  uint32_t * depth = (uint32_t *)igi_ptr((uintptr_t)floatPtr2);
+  uint8_t * point = (uint8_t *)igi_ptr((uintptr_t)vec3D);
+  union { uint64_t bits; __typeof__(1.0) value; } px, py, pz, bx, by, bz;
 
-  floatValue7 = (long double)*param - (long double)*(double *)(vector + 10);
-  floatValue8 = (long double)param[1] - (long double)*(double *)(vector + 0xc);
-  floatValue9 = (long double)param[2] - (long double)*(double *)(vector + 0xe);
-  floatValue1 = vector[2];
-  floatValue2 = vector[1];
-  floatValue3 = *vector;
-  floatValue4 = vector[5];
-  floatValue5 = vector[4];
-  floatValue6 = vector[3];
-  floatValue10 = floatValue7 * (long double)vector[6] + floatValue8 * (long double)vector[7] + floatValue9 * (long double)vector[8];
-  *depth = (float)floatValue10;
-  if ((long double)0.0 < floatValue10) {
-    *out = (float)((long double)vector[0x12] *
-                       (long double)(float)(floatValue7 * (long double)floatValue3 +
-                                       floatValue8 * (long double)floatValue2 + floatValue9 * (long double)floatValue1) *
-                       ((long double)1.0 / floatValue10) + (long double)vector[0x14]);
-    out[1] = (float)((long double)vector[0x13] *
-                         (long double)(float)(floatValue7 * (long double)floatValue6 +
-                                         floatValue8 * (long double)floatValue5 + floatValue9 * (long double)floatValue4) *
-                         ((long double)1.0 / floatValue10) + (long double)vector[0x15]);
-    return;
+  px.bits = *((uint64_t *)igi_ptr((uintptr_t)((point))));
+  py.bits = *((uint64_t *)igi_ptr((uintptr_t)((point + 8))));
+  pz.bits = *((uint64_t *)igi_ptr((uintptr_t)((point + 0x10))));
+  bx.bits = *((uint64_t *)igi_ptr((uintptr_t)((context + 0x28))));
+  by.bits = *((uint64_t *)igi_ptr((uintptr_t)((context + 0x30))));
+  bz.bits = *((uint64_t *)igi_ptr((uintptr_t)((context + 0x38))));
+  __typeof__(1.0) x = px.value - bx.value;
+  __typeof__(1.0) y = py.value - by.value;
+  __typeof__(1.0) z = pz.value - bz.value;
+  __typeof__(1.0) view_depth = x * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x18))))) +
+      y * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x1c))))) +
+      z * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x20)))));
+
+  *depth = igi_float_bits(view_depth);
+  if (view_depth > 0.0) {
+    __typeof__(1.0) horizontal = x * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context))))) +
+        y * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 4))))) +
+        z * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 8)))));
+    __typeof__(1.0) vertical = x * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0xc))))) +
+        y * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x10))))) +
+        z * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x14)))));
+    out[0] = igi_float_bits((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x48))))) *
+        (__typeof__(1.0))(float)horizontal / view_depth +
+        (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x50))))));
+    out[1] = igi_float_bits((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x4c))))) *
+        (__typeof__(1.0))(float)vertical / view_depth +
+        (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((context + 0x54))))));
   }
   return;
 

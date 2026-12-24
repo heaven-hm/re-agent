@@ -17,30 +17,33 @@
 
 void AIStationaryGun_Clamp(AIStationaryGun * aiStationaryGun)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(aiStationaryGun));
-  uint32_t uintValue1;
-  float floatValue2;
-  int32_t intValue3;
+  rt_native_method_enter(0x0046F9D0u, "AIStationaryGun_Clamp", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiStationaryGun)));
+  uint8_t * group = (uint8_t *)igi_ptr((uintptr_t)aiStationaryGun);
+  uint8_t * limits = (uint8_t *)igi_ptr((uintptr_t)*((uint32_t *)igi_ptr((uintptr_t)((group + 0x1b8)))));
+  __typeof__(1.0) value = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x1bc)))));
+  __typeof__(1.0) low = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((limits + 0x20)))));
+  __typeof__(1.0) high = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((limits + 0x24)))));
+  int unordered = igi_nan_cmp(value) || igi_nan_cmp(low) || igi_nan_cmp(high);
 
-  intValue3 = *(int32_t *)(group + 0x1b8);
-  if (*(float *)(intValue3 + 0x24) <= *(float *)(group + 0x1bc)) {
-    if (*(float *)(group + 0x1bc) <= *(float *)(intValue3 + 0x20)) goto label_0046fa0c;
-    uintValue1 = *(uint32_t *)(intValue3 + 0x20);
+  if (high <= value || unordered) {
+    if (low < value || unordered) {
+      *((uint32_t *)igi_ptr((uintptr_t)((group + 0x1bc)))) = igi_float_bits(low);
+    }
   }
   else {
-    uintValue1 = *(uint32_t *)(intValue3 + 0x24);
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x1bc)))) = igi_float_bits(high);
   }
-  *(uint32_t *)(group + 0x1bc) = uintValue1;
-label_0046fa0c:
-  if (*(float *)(intValue3 + 0x28) < 6.2831855) {
-    floatValue2 = -*(float *)(intValue3 + 0x28);
-    if (floatValue2 <= *(float *)(group + 0x1c0)) {
-      if (*(float *)(group + 0x1c0) <= *(float *)(intValue3 + 0x28)) {
-        return;
-      }
-      floatValue2 = *(float *)(intValue3 + 0x28);
-    }
-    *(float *)(group + 0x1c0) = floatValue2;
+  __typeof__(1.0) angle = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((limits + 0x28)))));
+  __typeof__(1.0) current = igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((group + 0x1c0)))));
+  if (!((angle < 6.283185307179586) || igi_nan_cmp(angle))) {
+    return;
+  }
+  if (current < -angle || igi_nan_cmp(current) || igi_nan_cmp(angle)) {
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x1c0)))) = igi_float_bits(-angle);
+    return;
+  }
+  if (angle < current || igi_nan_cmp(current) || igi_nan_cmp(angle)) {
+    *((uint32_t *)igi_ptr((uintptr_t)((group + 0x1c0)))) = igi_float_bits(angle);
   }
   return;
 

@@ -1,0 +1,209 @@
+{
+ "cases": [
+  {
+   "case_id": "test_RainObj_IsCameraOutside_camera_inside_bounds_returns_zero-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11545608,
+      "bytes": "0000000000002440"
+     },
+     {
+      "addr": 11545616,
+      "bytes": "0000000000003440"
+     },
+     {
+      "addr": 11545624,
+      "bytes": "000000000000f03f"
+     },
+     {
+      "addr": 11545632,
+      "bytes": "000000000014a040"
+     },
+     {
+      "addr": 11545640,
+      "bytes": "000000000028a040"
+     },
+     {
+      "addr": 11545656,
+      "bytes": "000000000000f03f"
+     },
+     {
+      "addr": 11545664,
+      "bytes": "000000000000f03f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "399247fb9584c7a028efe262d75108495892d463951a7a8c70040bf5413cdd31",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11545608,
+      "bytes": "0000000000002440"
+     },
+     {
+      "addr": 11545616,
+      "bytes": "0000000000003440"
+     },
+     {
+      "addr": 11545624,
+      "bytes": "000000000000f03f"
+     },
+     {
+      "addr": 11545632,
+      "bytes": "000000000014a040"
+     },
+     {
+      "addr": 11545640,
+      "bytes": "000000000028a040"
+     },
+     {
+      "addr": 11545656,
+      "bytes": "000000000000f03f"
+     },
+     {
+      "addr": 11545664,
+      "bytes": "000000000000f03f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainObj_IsCameraOutside:0",
+    "test_node": "tests/native/test_RainObj_IsCameraOutside.py::test_RainObj_IsCameraOutside_camera_inside_bounds_returns_zero"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RainObj_IsCameraOutside_camera_beyond_bound_returns_one-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11545608,
+      "bytes": "0000000000002440"
+     },
+     {
+      "addr": 11545616,
+      "bytes": "0000000000003440"
+     },
+     {
+      "addr": 11545624,
+      "bytes": "000000000000f03f"
+     },
+     {
+      "addr": 11545632,
+      "bytes": "0000000000003440"
+     },
+     {
+      "addr": 11545640,
+      "bytes": "000000000028a040"
+     },
+     {
+      "addr": 11545656,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11545664,
+      "bytes": "0000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2594fc7cc70f7e51515a1769b30c60fc88ea5bf45c91a80d00cd9f209a80139e",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11545608,
+      "bytes": "0000000000002440"
+     },
+     {
+      "addr": 11545616,
+      "bytes": "0000000000003440"
+     },
+     {
+      "addr": 11545624,
+      "bytes": "000000000000f03f"
+     },
+     {
+      "addr": 11545632,
+      "bytes": "0000000000003440"
+     },
+     {
+      "addr": 11545640,
+      "bytes": "000000000028a040"
+     },
+     {
+      "addr": 11545656,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11545664,
+      "bytes": "0000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainObj_IsCameraOutside:1",
+    "test_node": "tests/native/test_RainObj_IsCameraOutside.py::test_RainObj_IsCameraOutside_camera_beyond_bound_returns_one"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "cd8c73b6d0a240b7ab3d3aa227fb07ec2f139c3402035942f9aee221f7afd942",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T16:22:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "5ee8a3037f16257a967aad96165f53fc95999c7317a6c3ad8c2de037046ecd84",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@7890abf39"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5205984,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "fx",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/fx/RainObj_IsCameraOutside.c",
+  "symbol": "RainObj_IsCameraOutside"
+ }
+}

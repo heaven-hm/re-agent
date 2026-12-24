@@ -17,40 +17,39 @@
 
 void TransContext_Project(float * floatPtr, float * floatPtr2, const double * doublePtr)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  float * depth = (float *)igi_ptr((uintptr_t)(floatPtr2));
-  double * param = (double *)igi_ptr((uintptr_t)(doublePtr));
-  long double floatValue1;
-  long double floatValue2;
-  long double floatValue3;
-  long double floatValue4;
-  long double floatValue5;
-  long double floatValue6;
-  long double floatValue7;
-  long double floatValue8;
-  long double floatValue9;
-  long double floatValue10;
+  rt_native_method_enter(0x00497F20u, "TransContext_Project", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(doublePtr)));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)floatPtr);
+  uint32_t * depth = (uint32_t *)igi_ptr((uintptr_t)floatPtr2);
+  uint8_t * point = (uint8_t *)igi_ptr((uintptr_t)doublePtr);
+  union { uint64_t bits; __typeof__(1.0) value; } px, py, pz, bx, by, bz;
 
-  floatValue1 = (long double)*param - (long double)_globalData_00bcab08;
-  floatValue2 = (long double)param[1] - (long double)_globalData_00bcab10;
-  floatValue3 = (long double)param[2] - (long double)_globalData_00bcab18;
-  floatValue4 = (long double)_globalData_00bcaae8;
-  floatValue5 = (long double)globalData_00bcaae4;
-  floatValue6 = (long double)globalData_00bcaae0;
-  floatValue7 = (long double)_globalData_00bcaaf4;
-  floatValue8 = (long double)_globalData_00bcaaf0;
-  floatValue9 = (long double)_globalData_00bcaaec;
-  floatValue10 = (long double)globalData_00bcaaf8 * floatValue1 +
-           (long double)globalData_00bcaafc * floatValue2 + (long double)globalData_00bcab00 * floatValue3;
-  *depth = (float)floatValue10;
-  if ((long double)0.0 < floatValue10) {
-    *out = (float)((long double)globalData_00bcab28 *
-                       (long double)(float)(floatValue6 * floatValue1 + floatValue5 * floatValue2 + floatValue4 * floatValue3) *
-                       ((long double)1.0 / floatValue10) + (long double)_globalData_00bcab30);
-    out[1] = (float)((long double)globalData_00bcab2c *
-                         (long double)(float)(floatValue9 * floatValue1 + floatValue8 * floatValue2 + floatValue7 * floatValue3) *
-                         ((long double)1.0 / floatValue10) + (long double)_globalData_00bcab34);
-    return;
+  px.bits = *((uint64_t *)igi_ptr((uintptr_t)((point))));
+  py.bits = *((uint64_t *)igi_ptr((uintptr_t)((point + 8))));
+  pz.bits = *((uint64_t *)igi_ptr((uintptr_t)((point + 0x10))));
+  bx.bits = *(uint64_t *)igi_ptr((uintptr_t)0x00BCAB08u);
+  by.bits = *(uint64_t *)igi_ptr((uintptr_t)0x00BCAB10u);
+  bz.bits = *(uint64_t *)igi_ptr((uintptr_t)0x00BCAB18u);
+  __typeof__(1.0) x = px.value - bx.value;
+  __typeof__(1.0) y = py.value - by.value;
+  __typeof__(1.0) z = pz.value - bz.value;
+  __typeof__(1.0) view_depth = (__typeof__(1.0))igi_bits_float(globalData_00bcaaf8) * x +
+      (__typeof__(1.0))igi_bits_float(globalData_00bcaafc) * y +
+      (__typeof__(1.0))igi_bits_float(globalData_00bcab00) * z;
+
+  *depth = igi_float_bits(view_depth);
+  if (view_depth > 0.0) {
+    __typeof__(1.0) horizontal = (__typeof__(1.0))igi_bits_float(globalData_00bcaae0) * x +
+        (__typeof__(1.0))igi_bits_float(globalData_00bcaae4) * y +
+        (__typeof__(1.0))igi_bits_float(_globalData_00bcaae8) * z;
+    __typeof__(1.0) vertical = (__typeof__(1.0))igi_bits_float(_globalData_00bcaaec) * x +
+        (__typeof__(1.0))igi_bits_float(_globalData_00bcaaf0) * y +
+        (__typeof__(1.0))igi_bits_float(_globalData_00bcaaf4) * z;
+    out[0] = igi_float_bits((__typeof__(1.0))igi_bits_float(globalData_00bcab28) *
+        (__typeof__(1.0))(float)horizontal / view_depth +
+        (__typeof__(1.0))igi_bits_float(_globalData_00bcab30));
+    out[1] = igi_float_bits((__typeof__(1.0))igi_bits_float(globalData_00bcab2c) *
+        (__typeof__(1.0))(float)vertical / view_depth +
+        (__typeof__(1.0))igi_bits_float(_globalData_00bcab34));
   }
   return;
 
