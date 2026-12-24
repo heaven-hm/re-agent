@@ -17,10 +17,10 @@
 
 void SplineObjSegment_Shutdown(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x004E43B0u, "SplineObjSegment_Shutdown", 0u);
 
   Task_ClearGlobalFlags((uint32_t)(0x10000000));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e3f4) & 0xFFFFULL)))));
+  TaskType_Free(globalData_00a5e3f4);
   return;
 
 }
