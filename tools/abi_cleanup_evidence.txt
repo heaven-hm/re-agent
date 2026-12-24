@@ -594,3 +594,5 @@ HumanPlayer_FadeFlash	0x00411350	cdecl	c3 at 0x004113B1 -- `ret` with no immedia
 CarAI_GetPedals	0x00426260	cdecl	c3 at 0x004262DF -- `ret` with no immediate, cdecl
 BoneObj_FadeSelectCB	0x004D63B0	cdecl	c3 at 0x004D63D4 -- `ret` with no immediate, cdecl
 HumanView_WeaponAtTarget	0x004647D0	cdecl	c3 at 0x004647FC -- `ret` with no immediate, cdecl
+Script_DeleteSymbol	0x004BAB30	cdecl	c3 at 0x004BAB6C -- plain ret, caller cleans the one argument
+SymbolTable_Remove	0x004C0460	cdecl	c3 at 0x004C0494 -- plain ret, caller cleans the two arguments
