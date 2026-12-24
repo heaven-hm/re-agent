@@ -11,7 +11,7 @@
  "dispatch": {
   "compiled": 5724,
   "active": 1710,
-  "source": "build/gen/src_dispatch.c from a configure+build of the consolidated pointer-width branch after merging origin/develop 0012c0674 (g_src_compiled_total, g_src_active_total); includes the 42 pointer-width activations"
+  "source": "build/gen/src_dispatch.c from a configure+build of the pointer-width batch 4 branch after merging origin/develop be5adcd40 (g_src_compiled_total, g_src_active_total); includes the four Text_* activations"
  },
  "runtime_totals": {
   "active_functions_executed": 186,
@@ -43,8 +43,8 @@
  "dispatch_current": {
   "compiled": 5724,
   "active": 2305,
-  "measured_head": "fae04de8d",
+  "measured_head": "4e7ab03ca merged with origin/develop be5adcd40",
   "measured_at": "2026-12-24",
-  "source": "develop's 2304 at b0dca22fa (session record) plus the App_SetErrorHandlers activation of proj27/store-width-setters"
+  "source": "build/gen/src_dispatch.c from a configure+build of the pointer-width batch 4 branch after merging origin/develop be5adcd40 (g_src_compiled_total, g_src_active_total); includes the four Text_* activations"
  }
 }
