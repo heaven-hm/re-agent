@@ -17,13 +17,14 @@
 
 void AIKickGrenade_End(HumanAI * humanAI, AIAction * aiAction)
 {
+  rt_native_method_enter(0x0048E230u, "AIKickGrenade_End", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiAction)));
   uint32_t aiState = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
   int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiAction)))));
   int32_t intValue1;
 
   intValue1 = *((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((valueA + 0x28)))) + 0x28))));
   if (intValue1 != 0) {
-    TaskRef_Remove((Task **)(uintptr_t)(intValue1));
+    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((intValue1)))));
   }
   return;
 

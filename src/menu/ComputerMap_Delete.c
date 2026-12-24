@@ -17,13 +17,14 @@
 
 void ComputerMap_Delete(ComputerMap * computerMap)
 {
+  rt_native_method_enter(0x0046AA80u, "ComputerMap_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerMap)));
   int32_t map = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerMap)))));
   int32_t view;
 
   view = Computer_GetView();
   globalData_005bdd98 = 0;
   if (*((int32_t *)igi_ptr((uintptr_t)((map + 0x90)))) != 0) {
-    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((map + 0x90))))));
+    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((map + 0x90)))))))));
   }
   if (view != 0) {
     Viewport_SetDrawWorld(view,0);

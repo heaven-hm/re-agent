@@ -1624,6 +1624,309 @@
    "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-23"
+  },
+  "AIDetector_RemoveSlot": {
+   "test_node": "tests/native/test_AIDetector_RemoveSlot.py::test_AIDetector_RemoveSlot_drops_ref_clears_flag_and_unlinks and ::test_AIDetector_RemoveSlot_zero_task_ref_still_unlinks",
+   "oracle_provenance": "US retail 0x004894E0: push esi; mov esi,[esp+8]; mov eax,[esi+8]; push eax; call 0x00401B20; push esi; mov byte [esi+0x2a],0; call 0x004AF960; add esp,8; pop esi; ret. The slot pointer is read from +8 (not its address), the byte at +0x2a is cleared, and the node itself is unlinked with List_Remove.",
+   "fixture_provenance": "ref_object.live_refs seeds a real task-reference registry entry at the slot address stored at +8; ref_object.link_node puts the 0x40-byte detect slot in a two-node ring with a sentinel so List_Remove writes through valid neighbours. Two cases: a live task at the slot, and a live slot whose task pointer is zero.",
+   "observables": [
+    "eax versus retail over both cases",
+    "the cleared byte at +0x2a and the node header zeroed by List_Remove",
+    "the task +0x18 reference count decrement and the registry live count returning to zero"
+   ],
+   "side_effects": "TaskRef_Remove decrements the task reference and registry count; List_Remove unlinks and zeroes the detect node.",
+   "test_result": "37 passed across the eighteen held names' fixtures in the named held-session run (IGI_RUNTIME_REPORT=build/reports/held_session.json); no differential mismatches, no native failures. Vacuity mutation recorded separately.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AITarget_Free": {
+   "test_node": "tests/native/test_AITarget_Free.py::test_AITarget_Free_releases_ref_and_unlinks",
+   "oracle_provenance": "US retail 0x004511D0: push esi; mov esi,[esp+8]; mov eax,[esi+0xc]; push eax; call 0x00401B20; push esi; mov byte [esi+8],0; call 0x004AF960; add esp,8; pop esi; ret.",
+   "fixture_provenance": "A 0x40-byte target with the slot pointer at +0xc and the node header linked into a sentinel ring; the live reference registry holds one entry with a seeded task refcount of 4.",
+   "observables": [
+    "eax versus retail",
+    "the cleared byte at +8",
+    "the List_Remove node-header zeroing and sentinel relink",
+    "the task +0x18 decrement and the registry count"
+   ],
+   "side_effects": "Drops the target task reference, clears the flag byte and unlinks the node.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AIKickGrenade_End": {
+   "test_node": "tests/native/test_AIKickGrenade_End.py::test_AIKickGrenade_End_releases_the_state_reference and ::test_AIKickGrenade_End_null_state_reference_skips_the_release",
+   "oracle_provenance": "US retail 0x0048E230: mov eax,[esp+8]; mov eax,[eax+0x28]; add eax,8; mov eax,[eax+0x20]; test eax,eax; je ret; push eax; call 0x00401B20; pop ecx; ret. Two hops: action+0x28 then +0x28 of that state object (the +8 before the second read is folded into the offset).",
+   "fixture_provenance": "Action with +0x28 pointing to a 0x40-byte state object whose +0x28 is a live task-reference slot; the second case sets both hops but leaves the reference field zero.",
+   "observables": [
+    "eax versus retail",
+    "the released reference count on the task and the registry count",
+    "the branch where the state reference is zero leaves the registry alone"
+   ],
+   "side_effects": "Only TaskRef_Remove when the state reference is non-null.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AISetCombat_End": {
+   "test_node": "tests/native/test_AISetCombat_End.py::test_AISetCombat_End_releases_both_references, ::test_AISetCombat_End_releases_each_single_reference and ::test_AISetCombat_End_skips_both_when_null",
+   "oracle_provenance": "US retail 0x0048E5F0: esi=[action+0x28]; eax=[esi+0x24]; esi+=8; if(eax) TaskRef_Remove(eax); esi=[esi+0x18]; if(esi) TaskRef_Remove(esi); ret. The second field is at state+0x20 after the +8 fold, i.e. state+0x20.",
+   "fixture_provenance": "Action +0x28 to a seeded state object; four boundary cases cover both fields populated, each single field populated, and both null, with a two-entry live registry so the removal rotation path runs.",
+   "observables": [
+    "eax versus retail",
+    "both task +0x18 reference counts and the registry count over the four combinations"
+   ],
+   "side_effects": "Two TaskRef_Remove calls gated on the state fields.",
+   "test_result": "All four branch combinations pass the differential comparison in the held-session run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "AmbientArea_Delete": {
+   "test_node": "tests/native/test_AmbientArea_Delete.py::test_AmbientArea_Delete_releases_target_and_frees_varstring and ::test_AmbientArea_Delete_null_reference_only_frees_the_varstring",
+   "oracle_provenance": "US retail 0x0044C700: eax=[area+0x1b8]; if(eax) TaskRef_Remove(eax); esi=area+0x1bc; push esi; call 0x004F1340 (VarString_Free); add esp,4; ret.",
+   "fixture_provenance": "An AmbientArea with the reference pointer at +0x1b8 and a seeded VarString at +0x1bc whose first dword is a Mem_Alloc-shaped block (ref_object.mem_block_for), so VarString_Free takes its Mem_Free branch; a second case leaves the reference null.",
+   "observables": [
+    "eax versus retail",
+    "the task reference and registry counts",
+    "the VarString pointer cleared by VarString_Free",
+    "the freed block's mem-list header zeroed"
+   ],
+   "side_effects": "TaskRef_Remove on a non-null reference, then VarString_Free on the embedded VarString.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Car_SaveState": {
+   "test_node": "tests/native/test_Car_SaveState.py::test_Car_SaveState_writes_the_vehicle_state_and_the_car_extras and ::test_Car_SaveState_copies_a_different_car_state",
+   "oracle_provenance": "US retail 0x0042FB10: edi=[esp+8] (dataPtr); esi=[edi]; push edi; push car; call 0x004F46E0 (Vehicle_SaveState); mov [esi+0x70],0; mov cl,[edi+0x744]; mov [esi+0x74],cl; mov [esi+0x75],0; ret.",
+   "fixture_provenance": "A patterned 0x780-byte Car, a message block whose [0] is the output buffer and [2] is the secondary vehicle buffer, and two different byte patterns so the copy and the +0x744 byte are discriminators.",
+   "observables": [
+    "eax versus retail",
+    "the saved vehicle record at out[0..0x1c] and the secondary buffer",
+    "the cleared +0x70 dword, the copied +0x74 byte and the zeroed +0x75 byte"
+   ],
+   "side_effects": "Vehicle_SaveState writes the vehicle record; Car_SaveState appends its two fields.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Heli_LoadState": {
+   "test_node": "tests/native/test_Heli_LoadState.py::test_Heli_LoadState_decodes_the_saved_record and ::test_Heli_LoadState_decodes_a_zeroed_record",
+   "oracle_provenance": "US retail 0x00432F20: eax=[esp+8]; ecx=[esp+4]; push eax; push ecx; call 0x004F4780 (Vehicle_LoadState); add esp,8; ret.",
+   "fixture_provenance": "A patterned 0x780-byte Heli and a message whose [0] is a 0x80-byte record; a second case uses a zeroed record so a body that only copied on non-zero bytes is caught.",
+   "observables": [
+    "eax versus retail",
+    "heli +0x108..0x110, +0x70..0x98 and +0x720..0x740 copied from the record"
+   ],
+   "side_effects": "Vehicle_LoadState writes only the heli state.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Heli_SaveState": {
+   "test_node": "tests/native/test_Heli_SaveState.py::test_Heli_SaveState_writes_the_vehicle_state_and_clears_the_extra",
+   "oracle_provenance": "US retail 0x00432F40: esi=[dataPtr]; call 0x004F46E0 (Vehicle_SaveState); mov [esi+0x70],0; ret.",
+   "fixture_provenance": "A patterned 0x780-byte Heli with a message pointing at an output buffer and a secondary buffer.",
+   "observables": [
+    "eax versus retail",
+    "the saved vehicle record and secondary buffer",
+    "the cleared dword at out+0x70"
+   ],
+   "side_effects": "Vehicle_SaveState then the extra clear.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Plane_SaveState": {
+   "test_node": "tests/native/test_Plane_SaveState.py::test_Plane_SaveState_copies_the_five_plane_bytes and ::test_Plane_SaveState_with_zeroed_plane_bytes",
+   "oracle_provenance": "US retail 0x00434DA0: call 0x004F46E0 (Vehicle_SaveState); copy plane+0x82c,0x82d,0x744,0x82e,0x82f to out+0x70..0x74; ret.",
+   "fixture_provenance": "A 0x860-byte patterned Plane with the five source bytes distinct, plus a second all-zero plane so the copy is not vacuous on non-zero data.",
+   "observables": [
+    "eax versus retail",
+    "the vehicle record written by the callee",
+    "the five bytes at out+0x70..0x74"
+   ],
+   "side_effects": "Vehicle_SaveState then five byte copies.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Human_GetWeaponHandler": {
+   "test_node": "tests/native/test_Human_GetWeaponHandler.py::test_Human_GetWeaponHandler_returns_the_slot_task and ::test_Human_GetWeaponHandler_returns_zero_for_an_empty_slot",
+   "oracle_provenance": "US retail 0x00460070: mov eax,[esp+4]; push 0; add eax,0x4c4; push eax; call 0x004F2060 (WeaponSlots_Get); add esp,8; ret. The callee's return value IS the function's return value; the recovered body used to discard it and return zero.",
+   "fixture_provenance": "A Human with slot 0 holding a distinct task object, and an empty-slot case, so the return comparison separates the callee result from a constant zero. The body was corrected to return WeaponSlots_Get's result.",
+   "observables": [
+    "eax versus retail for both the populated and empty slot"
+   ],
+   "side_effects": "None beyond the read of slot 0.",
+   "test_result": "Passes in the held-session differential run; the empty-slot case fails a constant-zero body.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Human_RemoveRefs": {
+   "test_node": "tests/native/test_Human_RemoveRefs.py::test_Human_RemoveRefs_releases_all_six_references, ::test_Human_RemoveRefs_skips_null_references and ::test_Human_RemoveRefs_releases_only_the_populated_fields",
+   "oracle_provenance": "US retail 0x0045EFD0: six blocks each reading [esi+field], testing it and calling 0x00401B20 (TaskRef_Remove) when non-null; fields are +0x768, +0x7b0, +0x7b4, +0x838, +0x83c, +0x840.",
+   "fixture_provenance": "A 0x860-byte Human with six live registry slots, a second with all six explicit zeros, and a third with only three fields populated to show the gating.",
+   "observables": [
+    "eax versus retail",
+    "all six task +0x18 reference counts and the registry count across the three cases"
+   ],
+   "side_effects": "Up to six TaskRef_Remove calls, gated on each field.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Human_SetClimbObject": {
+   "test_node": "tests/native/test_Human_SetClimbObject.py::test_Human_SetClimbObject_drops_the_stale_reference, ::test_Human_SetClimbObject_adds_a_reference_and_returns_its_slot and ::test_Human_SetClimbObject_replaces_an_existing_reference",
+   "oracle_provenance": "US retail 0x004636A0: if [human+0x7b4] != 0 call 0x00401B20 (TaskRef_Remove) and clear the field; if task != 0 call 0x00401AE0 (TaskRef_Add), store its return in +0x7b4; ret with eax = that return (0 on the null-task path). The recovered body returned a constant zero, which the bridge refused for an unrecorded return-mask shrink; it now returns the callee's slot address.",
+   "fixture_provenance": "Three cases: stale reference with null task (drop), null field with a task (add), and stale reference with a replacement task (replace), with a real registry seeded for both Remove and Add.",
+   "observables": [
+    "eax versus retail (equal to TaskRef_Add's slot address on the add paths)",
+    "the +0x7b4 field after each path",
+    "the old and new task reference counts and the registry count across Remove then Add"
+   ],
+   "side_effects": "TaskRef_Remove and/or TaskRef_Add on the climb-object field.",
+   "test_result": "Passes in the held-session differential run after the body correction.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "ParamEnum_Free": {
+   "test_node": "tests/native/test_ParamEnum_Free.py::test_ParamEnum_Free_unlinks_and_frees_all_but_the_tail and ::test_ParamEnum_Free_head_only_chain_is_left_alone",
+   "oracle_provenance": "US retail 0x004F1D80: edi=[paramEnum]; esi=[edi]; while(esi!=0){ call 0x004AF960 (List_Remove) on edi; call 0x004B0D10 (Mem_Free) on edi; edi=esi; esi=[esi]; } ret. The loop stops when the successor is null, so the tail node is never freed.",
+   "fixture_provenance": "Three Mem_Alloc-shaped blocks linked in the mem list and chained A->B->C; A and B are unlinked and freed, C (whose successor is null) is untouched; a single-node chain case checks the zero-iteration path. The body's pointer-to-pointer loop read was rewritten as a typed 32-bit read to clear guest-read-width.",
+   "observables": [
+    "eax versus retail",
+    "unlinked and zeroed A/B headers, freed mem-list headers, C left in place",
+    "the mem-list count"
+   ],
+   "side_effects": "List_Remove and Mem_Free on every node with a non-null successor; crt_free is faked on the guest side only.",
+   "test_result": "Passes in the held-session differential run after the body rewrite.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Soldier_EnsureWeapon": {
+   "test_node": "tests/native/test_Soldier_EnsureWeapon.py::test_Soldier_EnsureWeapon_keeps_an_existing_slot, ::test_Soldier_EnsureWeapon_walks_the_weapon_type_range and ::test_Soldier_EnsureWeapon_walks_a_two_type_range",
+   "oracle_provenance": "US retail 0x0045D360: ebp=human+0x4c4; call 0x004F2060 (WeaponSlots_Get(slots,0)); if result!=0 return; else max=WeaponType_GetMaxId()+1 (0x00413BC0); loop with wrapped index through Task_FindWeapon (0x00413CC0) and WeaponSlots_Set (0x004F2070).",
+   "fixture_provenance": "An existing-slot case that returns early, and two empty-slot cases with the max-id global seeded to 0 and 1 so the loop performs one and two iterations; Task_FindWeapon sees a null weapon list at human+8.",
+   "observables": [
+    "eax versus retail",
+    "slot 0 unchanged or empty",
+    "the callee effects through the trampolined callees"
+   ],
+   "side_effects": "WeaponSlots_Get, WeaponType_GetMaxId and Task_FindWeapon calls; no write when no weapon is found.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "ComputerItem_AddToList": {
+   "test_node": "tests/native/test_ComputerItem_AddToList.py::test_ComputerItem_AddToList_appends_the_item_node",
+   "oracle_provenance": "US retail 0x0046B940: eax=[esp+4]+0x54 (node); ecx=[esp+8] (list pointer); push eax; push ecx; call 0x00504DC0 (MenuItemTask_AddToList); add esp,8; ret.",
+   "fixture_provenance": "An item whose node is at +0x54 and a real list seeded with a tail cell, passed through the dataPtr indirection the signature describes.",
+   "observables": [
+    "eax versus retail",
+    "the node's next/prev words, the list tail pointer and the tail cell written by List_AddTail"
+   ],
+   "side_effects": "MenuItemTask_AddToList clears and appends the node; List_AddTail links it.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "ComputerMap_ClearTarget": {
+   "test_node": "tests/native/test_ComputerMap_ClearTarget.py::test_ComputerMap_ClearTarget_releases_and_zeroes_the_target and ::test_ComputerMap_ClearTarget_null_target_is_untouched",
+   "oracle_provenance": "US retail 0x0046A0A0: eax=[map+0x90]; if(eax){ push eax; call 0x00401B20; mov [map+0x90],0; } ret.",
+   "fixture_provenance": "A map with a live registry slot at +0x90 for the taken branch and an explicit zero for the skip branch.",
+   "observables": [
+    "eax versus retail",
+    "the +0x90 field cleared only on the taken branch",
+    "the task +0x18 decrement and the registry count"
+   ],
+   "side_effects": "TaskRef_Remove and a field clear on the taken branch only.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "ComputerMap_Delete": {
+   "test_node": "tests/native/test_ComputerMap_Delete.py::test_ComputerMap_Delete_releases_target_and_clears_view and ::test_ComputerMap_Delete_without_view_or_target_only_clears_the_global",
+   "oracle_provenance": "US retail 0x0046AA80: call 0x0046C070 (Computer_GetView); cleared global 0x005BDD98; if [map+0x90]!=0 TaskRef_Remove; if view!=0 call Viewport_SetDrawWorld(view,0) (0x004E8250) and Viewport_SetList(view,0,0) (0x004E8220).",
+   "fixture_provenance": "A map with the target slot, a host view object whose +0x130 points at a view, and a null-global/view case that exercises only the global clear.",
+   "observables": [
+    "eax versus retail",
+    "the global 0x005BDD98 cleared",
+    "the target release",
+    "the view +0xc0 dword and +0xb1 byte cleared by the viewport calls"
+   ],
+   "side_effects": "TaskRef_Remove, a global clear and the two viewport writes when a view exists.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
+  },
+  "SoundManager_Delete": {
+   "test_node": "tests/native/test_SoundManager_Delete.py::test_SoundManager_Delete_drops_the_reference and ::test_SoundManager_Delete_null_reference_is_untouched",
+   "oracle_provenance": "US retail 0x0051C0A0: eax=[esp+4]; eax=[eax+0x40]; if(eax){ push eax; call 0x00401B20; pop ecx; } ret.",
+   "fixture_provenance": "A 0x80-byte manager with a live registry slot at +0x40, and an explicit-zero field for the skip branch.",
+   "observables": [
+    "eax versus retail",
+    "the task +0x18 decrement and registry count on the taken branch",
+    "the field left unchanged"
+   ],
+   "side_effects": "One TaskRef_Remove on the non-null field.",
+   "test_result": "Passes in the held-session differential run.",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
   }
  }
 }

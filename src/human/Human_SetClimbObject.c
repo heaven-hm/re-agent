@@ -17,15 +17,16 @@
 
 uint32_t Human_SetClimbObject(int32_t human, int32_t task)
 {
-  uint32_t uintValue1;
+  rt_native_method_enter(0x004636A0u, "Human_SetClimbObject", 2u, (uint64_t)(uint32_t)(human), (uint64_t)(uint32_t)(task));
+  uint32_t climb_slot = 0;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) != 0) {
-    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4))))));
+    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) = 0;
   }
   if (task != 0) {
-    uintValue1 = TaskRef_Add((Task *)(uintptr_t)(task));
-    *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) = uintValue1;
+    climb_slot = (uint32_t)igi_guest_addr((((const void *)igi_ptr((uintptr_t)(TaskRef_Add(((Task *)igi_ptr((uintptr_t)((task))))))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) = climb_slot;
   }
-  return 0;
+  return climb_slot;
 }
