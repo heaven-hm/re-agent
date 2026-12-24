@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 702,
+  "VERIFIED": 706,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 702,
-  "VERIFIED_oracle_bucket": 702,
+  "VERIFIED_total": 706,
+  "VERIFIED_oracle_bucket": 706,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2358
+  "total_records": 2362
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -260421,6 +260421,118 @@
    "status": "VERIFIED"
   },
   {
+   "symbol": "Body_GetPointVelocity",
+   "address": "0x004ECF80",
+   "module": "human",
+   "source": "src/human/Body_GetPointVelocity.c",
+   "signature": "void Body_GetPointVelocity(float * floatPtr, Body * body, const float * floatPtr2)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_computes_point_velocity"
+   ],
+   "test_files": [
+    "tests/native/test_Body_GetPointVelocity.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_computes_point_velocity": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Body_GetPointVelocity.py"
+    ],
+    "watch": [
+     "tests/native/test_Body_GetPointVelocity.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Body_GetPointVelocity.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004ECF80: Body_GetPointVelocity"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/Body_GetPointVelocity.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "71a61c98c",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_computes_point_velocity",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECF80, executed in the Unicorn oracle.",
+    "fixture_provenance": "A body angular term and point offsets; retail computes the cross-product terms and adds the body velocity.",
+    "observables": [
+     "out[0..2]"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "TerrainLightMap_SetDrawInfo",
    "address": "0x004F8EF0",
    "module": "world",
@@ -261759,6 +261871,467 @@
    "status": "VERIFIED"
   },
   {
+   "symbol": "HumanCamera_Close",
+   "address": "0x00484CF0",
+   "module": "human",
+   "source": "src/human/HumanCamera_Close.c",
+   "signature": "void HumanCamera_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close"
+   ],
+   "test_files": [
+    "tests/native/test_HumanCamera_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_HumanCamera_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanCamera_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00484CF0: HumanCamera_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanCamera_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 bucket slice",
+    "review_commit": "e5ad401a4",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_HumanCamera_Close.py::test_HumanCamera_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x00484CF0: mov al,byte ptr [0x540992] / push eax / call 0x4018c0 (TaskEvent_Free), mov cx,word ptr [0x540990] / push ecx / call 0x401a20 (TaskType_Free), then a byte walk from 0x5c118d stepping 8 to 0x5c158d that raises Error_Show on a non-zero byte, and ret.",
+    "fixture_provenance": "Four cases seed the 16-bit task-type id and the 8-bit event id (0/0, 1/2, 12/7, 0xFFFF/0xFF) with their task-type and task-event entries (pooled=0, used=1, event used=1); the entries are compared after the call while the walked list stays clear.",
+    "observables": [
+     "task-event slot and task-type entry after the call versus retail",
+     "eax versus retail"
+    ],
+    "side_effects": "clears the task-event used flag and the task-type used flag",
+    "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
+    "limitations": [
+     "The error path (non-zero human-list byte) is not exercised: it never returns by design."
+    ],
+    "notes": "The decompiler extraOutVar was the high half of the word read from 0x540990; retail emits mov cx (16-bit) and TaskType_Free takes a uint16_t. The list walk reads only guest memory, so the pointer was rewritten as a guest address walk.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Viewport_Shutdown",
+   "address": "0x004E80D0",
+   "module": "camera",
+   "source": "src/camera/Viewport_Shutdown.c",
+   "signature": "void Viewport_Shutdown(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown"
+   ],
+   "test_files": [
+    "tests/native/test_Viewport_Shutdown.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Viewport_Shutdown.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Viewport_Shutdown.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E80D0: Viewport_Shutdown"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/camera/Viewport_Shutdown.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 bucket slice",
+    "review_commit": "e5ad401a4",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Viewport_Shutdown.py::test_Viewport_Shutdown",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x004E80D0: push 0x4e7e20 / call 0x4916e0 (Display_RemoveFrameCallback(Viewport_ResetFrame)), mov ax,word ptr [0x54d98c] / push eax / call 0x401a20 (TaskType_Free of the 16-bit id), then mov byte ptr [0xa5ec64],0 and ret.",
+    "fixture_provenance": "Four cases seed task-type ids 0, 1, 9 and 16 with their table entries (pooled=0, used=1) and the flag byte at 0xa5ec64 (0, 0, 1, 255); the byte and the task-type entry are compared after the call.",
+    "observables": [
+     "task-type entry used flag cleared through TaskType_Free versus retail",
+     "byte at 0x00a5ec64 zeroed",
+     "eax versus retail"
+    ],
+    "side_effects": "clears the task-type used flag and the byte at 0x00a5ec64",
+    "test_result": "4 dedicated cases passed against retail; golden vector recorded.",
+    "limitations": [
+     "Task-type ids are sampled at 0, 1, 9 and 16 only; the pooled branch of TaskType_Free is not taken."
+    ],
+    "notes": "The decompiler extraOutVar was the high half of the word read from 0x54d98c; retail emits mov ax (16-bit) and TaskType_Free takes a uint16_t, so the body passes the global word directly.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Adpcm_Init",
+   "address": "0x00496420",
+   "module": "misc",
+   "source": "src/misc/Adpcm_Init.c",
+   "signature": "uint32_t Adpcm_Init(uint16_t * state, uint16_t channels)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Adpcm_Init.py::test_Adpcm_Init_clears_the_state_and_stores_the_channels_word"
+   ],
+   "test_files": [
+    "tests/native/test_Adpcm_Init.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Adpcm_Init.py::test_Adpcm_Init_clears_the_state_and_stores_the_channels_word": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Adpcm_Init.py"
+    ],
+    "watch": [
+     "tests/native/test_Adpcm_Init.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Adpcm_Init.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Adpcm_Init.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00496420: Adpcm_Init"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/Adpcm_Init.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy narrow-stack-param lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "05cb65656",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Adpcm_Init.py::test_Adpcm_Init_clears_the_state_and_stores_the_channels_word",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The handler stores the 16-bit channels argument at state[0], zeroes state[1..4] and the byte at state+0xa, and leaves eax holding the state pointer. 00496420 mov eax, dword ptr [esp + 4]; 00496424 mov cx, word ptr [esp + 8]; 00496429 mov word ptr [eax], cx; 0049642c xor ecx, ecx; 0049642e mov word ptr [eax + 6], cx; 00496432 mov word ptr [eax + 2], cx; 00496436 mov word ptr [eax + 8], cx; 0049643a mov word ptr [eax + 4], cx; 0049643e mov byte ptr [eax + 0xa], cl; 00496441 ret",
+    "fixture_provenance": "tests/native/test_Adpcm_Init.py seeds 16 incrementing bytes at 0x00B12000 and runs four channels seeds (0x1234, 0x0000, 0xABCD and 0xFFFF1234 so the upper half of the argument slot is garbage). It watches the whole 0x10-byte state and asserts the stored word, the five zeroed fields and the untouched tail bytes. Retail 0x00496424 reads the argument with `mov cx, word ptr [esp + 8]`.",
+    "observables": [
+     "eax (the state pointer) versus retail",
+     "the channels word and the five cleared fields inside the 0x10-byte state versus retail"
+    ],
+    "side_effects": [
+     "no calls; the only writes are the six fields of the state block"
+    ],
+    "test_result": "4 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "Four channels seeds are swept; the state block is a synthetic 0x10-byte region."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Lzss_Decompress",
+   "address": "0x00530740",
+   "module": "lzss",
+   "source": "src/lzss/Lzss_Decompress.c",
+   "signature": "void Lzss_Decompress(void * dataPtr, BitStream * bitStream, uint8_t ** dst)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Lzss_Decompress.py::test_Lzss_Decompress_empty_bitstream_writes_nothing_and_keeps_destination"
+   ],
+   "test_files": [
+    "tests/native/test_Lzss_Decompress.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Lzss_Decompress.py::test_Lzss_Decompress_empty_bitstream_writes_nothing_and_keeps_destination": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Lzss_Decompress.py"
+    ],
+    "watch": [
+     "tests/native/test_Lzss_Decompress.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Lzss_Decompress.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00530740: Lzss_Decompress"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/lzss/Lzss_Decompress.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "c03db5653",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Lzss_Decompress.py::test_Lzss_Decompress_empty_bitstream_writes_nothing_and_keeps_destination",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a bitstream at mask 0x80 whose first byte is zero, so the first literal flag and the following 11-bit match distance are both zero and the loop exits immediately. HeapAlloc imports are stubbed so the allocator path runs on both sides; destination pointer and output buffer are watched.",
+    "observables": [
+     "destination pointer value",
+     "the 0x40-byte output buffer",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "The empty-stream early-exit branch is swept; literal-copy and back-reference paths are not exercised."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "AIStationaryGun_Clamp",
    "address": "0x0046F9D0",
    "module": "ai",
@@ -262200,118 +262773,6 @@
     "fixture_provenance": "Scaled window (10,20) within limit (50,100) and integer backing size (100,200); retail writes min/scaled width and height into the four clip globals.",
     "observables": [
      "globals 0xBCAAC0..0xBCAACC"
-    ],
-    "side_effects": [],
-    "test_result": "",
-    "limitations": [],
-    "notes": "",
-    "accepted": true
-   },
-   "status": "VERIFIED"
-  },
-  {
-   "symbol": "Body_GetPointVelocity",
-   "address": "0x004ECF80",
-   "module": "human",
-   "source": "src/human/Body_GetPointVelocity.c",
-   "signature": "void Body_GetPointVelocity(float * floatPtr, Body * body, const float * floatPtr2)",
-   "return_type": "void",
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "test_nodes": [
-    "tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_cross_product_plus_linear_velocity"
-   ],
-   "test_files": [
-    "tests/native/test_Body_GetPointVelocity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_cross_product_plus_linear_velocity": "handwritten"
-   },
-   "fixture_markers": {
-    "mem": [
-     "tests/native/test_Body_GetPointVelocity.py"
-    ],
-    "watch": [
-     "tests/native/test_Body_GetPointVelocity.py"
-    ],
-    "direct_check": [
-     "tests/native/test_Body_GetPointVelocity.py"
-    ]
-   },
-   "ledger": {
-    "status": "oracle_verified",
-    "counts": {
-     "diff_identical": 1,
-     "diff_different": 0,
-     "diff_fault": 0,
-     "src_identical": 0,
-     "src_different": 0,
-     "src_fault": 0,
-     "oracle_ok": 1,
-     "oracle_unsupported": 0,
-     "oracle_fault": 0
-    },
-    "detail": "",
-    "verified_cases": 1
-   },
-   "observable_comparison": {
-    "return_eax_vs_retail": true,
-    "memory_vs_retail": true,
-    "faked_calls_vs_retail": true,
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "x87_return_value": true,
-    "edx_high_return": true,
-    "eflags": false
-   },
-   "oracle_blocked_cases": 0,
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "ok": true,
-     "detail": "symbols.tsv 004ECF80: Body_GetPointVelocity"
-    },
-    {
-     "check": "source_provenance",
-     "ok": true,
-     "detail": "src/human/Body_GetPointVelocity.c: address/name header"
-    },
-    {
-     "check": "test_nodes_exist",
-     "ok": true,
-     "detail": "1 nodes in 1 files (1 existing)"
-    },
-    {
-     "check": "c11_executed",
-     "ok": true,
-     "detail": "src cases: 1"
-    },
-    {
-     "check": "retail_oracle_executed",
-     "ok": true,
-     "detail": "oracle_ok: 1"
-    },
-    {
-     "check": "ledger_status_matches",
-     "ok": true,
-     "detail": "ledger status: oracle_verified"
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "ok": true,
-     "detail": "function under test must not be a fake"
-    }
-   ],
-   "reasons": [],
-   "manual_review": {
-    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-    "review_commit": "aa0b79c31",
-    "reviewed_at": "2026-12-24",
-    "test_node": "tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_cross_product_plus_linear_velocity",
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECF80, executed in the Unicorn oracle.",
-    "fixture_provenance": "Point (1,2,3), angular velocity (0,1,0), linear velocity (10,20,30); retail writes the cross-product point velocity plus linear velocity.",
-    "observables": [
-     "out[0..2]"
     ],
     "side_effects": [],
     "test_result": "",
