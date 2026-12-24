@@ -17,10 +17,10 @@
 
 void GunShot_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x0047C4A0u, "GunShot_Close", 0u);
 
   TaskEvent_Free(globalData_005be3cc);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL)))));
+  TaskType_Free(globalData_005be3ce);
   return;
 
 }
