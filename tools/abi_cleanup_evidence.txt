@@ -442,6 +442,8 @@ AIAction_PlayAnimation	0x0044D6E0	cdecl	c3 at 0x0044D74E -- bare `ret`, the thre
 AIAction_PlaySound	0x0044D750	cdecl	c3 at 0x0044D7CC -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_PlaySound(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
 AIAction_RunToNode	0x0044D510	cdecl	c3 at 0x0044D57E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_RunToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
 AIAction_WalkToNode	0x0044D4A0	cdecl	c3 at 0x0044D50E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_WalkToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+Glow_QueueAll	0x00512BA0	cdecl	c3 at 0x00512C15 and 0x00512C21 -- plain `ret`, caller pops (void, no arguments)
+Script_FreeSymbols	0x004BAD40	cdecl	c3 at 0x004BAD91 -- plain `ret`, caller pops (void, no arguments)
 FadeOut_Shutdown	0x004E9410	cdecl	c3 at 0x004E942C -- bare `ret`, the void(void) body pops nothing; FadeOut_Shutdown
 Explosion_Close	0x00480FA0	cdecl	c3 at 0x00480FD5 -- bare `ret`, the void(void) body pops nothing; Explosion_Close
 SimpointObj_Close	0x00503BD0	cdecl	c3 at 0x00503BEC -- bare `ret`, the void(void) body pops nothing; SimpointObj_Close

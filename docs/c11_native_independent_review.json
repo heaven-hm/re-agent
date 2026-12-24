@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 517,
+  "VERIFIED": 519,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 517,
-  "VERIFIED_oracle_bucket": 517,
+  "VERIFIED_total": 519,
+  "VERIFIED_oracle_bucket": 519,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2173
+  "total_records": 2175
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -239779,6 +239779,248 @@
     ],
     "notes": "",
     "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Glow_QueueAll",
+   "address": "0x00512BA0",
+   "module": "fx",
+   "source": "src/fx/Glow_QueueAll.c",
+   "signature": "void Glow_QueueAll(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_queues_one_frame",
+    "tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_queues_two_frames_with_a_0x1c_stride",
+    "tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_clears_the_counter_when_empty"
+   ],
+   "test_files": [
+    "tests/native/test_Glow_QueueAll.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_queues_one_frame": "handwritten",
+    "tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_queues_two_frames_with_a_0x1c_stride": "handwritten",
+    "tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_clears_the_counter_when_empty": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Glow_QueueAll.py"
+    ],
+    "watch": [
+     "tests/native/test_Glow_QueueAll.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Glow_QueueAll.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00512BA0: Glow_QueueAll"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/Glow_QueueAll.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "test_node": "tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_queues_one_frame; tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_queues_two_frames_with_a_0x1c_stride; tests/native/test_Glow_QueueAll.py::test_Glow_QueueAll_clears_the_counter_when_empty",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00512BA0: mov eax,[0x00A800EC]; test eax,eax; jle 0x512C16; mov esi,0x00AFA844; push 0x28; call 0x00497800 (Frame_Alloc); mov ecx,[0x00A7DC60]; mov [eax+4],ecx; mov edx,[esi-4]; mov [eax+0xc],edx; ... mov edx,[esi+0x14]; mov [eax+0x24],edx; push 0; call 0x004978B0 (RenderQueue_Add); inc edi; add esi,0x1c; cmp edi,eax; jl; mov dword [0x00A800EC],0; ret. Both epilogues clear the counter.",
+    "fixture_provenance": "tests/native/test_Glow_QueueAll.py seeds the counter 0x00A800EC, the shared context word 0x00A7DC60, two 0x1c-stride table records at 0x00AFA840, the frame arena cursor 0x006E5B98 and peak 0x006E5BA0, the queue pointer 0x00BCABE4 and queue head 0x00BC0000, and watches the frame arena, the queue head and the globals for count 0, 1 and 2.",
+    "observables": [
+     "frame record at the arena 0x00684118 versus retail",
+     "render queue head 0x00BC0000 and frame link versus retail",
+     "counter 0x00A800EC, arena cursor 0x006E5B98, peak 0x006E5BA0 versus retail"
+    ],
+    "side_effects": "calls Frame_Alloc once per glow entry and RenderQueue_Add on queue 0; writes a 0x28-byte frame per entry, the queue head link and the arena cursor/peak; clears 0x00A800EC",
+    "test_result": "3 cases pass; oracle_verified (diff_identical=3, oracle_ok=3) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: table stride 0x1c -> 0x20 (mem@0068414C src=00003001 retail=00003000) and the first record store moved to frame offset 8.",
+    "limitations": [
+     "The recovered signature is void, so eax is not compared.",
+     "EFLAGS are not compared by the harness.",
+     "The table walk reproduces the retail loop: count 0 clears the counter without touching the table."
+    ],
+    "notes": "Body fix for analyzer entry recovery: the decompiled body walked the table with a host pointer local over &globalData_00afa844 and wrote the frame through an int32 alloc; rewritten with the igi_ptr guest-pointer adapter and the 0x1c stride.",
+    "accepted": true,
+    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+    "reviewed_at": "2026-12-24",
+    "status": "VERIFIED",
+    "review_commit": "f55dc6895"
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Script_FreeSymbols",
+   "address": "0x004BAD40",
+   "module": "script",
+   "source": "src/script/Script_FreeSymbols.c",
+   "signature": "void Script_FreeSymbols(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Script_FreeSymbols.py::test_Script_FreeSymbols_releases_the_chain_head"
+   ],
+   "test_files": [
+    "tests/native/test_Script_FreeSymbols.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Script_FreeSymbols.py::test_Script_FreeSymbols_releases_the_chain_head": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Script_FreeSymbols.py"
+    ],
+    "watch": [
+     "tests/native/test_Script_FreeSymbols.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Script_FreeSymbols.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004BAD40: Script_FreeSymbols"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/Script_FreeSymbols.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "test_node": "tests/native/test_Script_FreeSymbols.py::test_Script_FreeSymbols_releases_the_chain_head",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BAD40: mov eax,[0x00A43E88]; test eax,eax; je 0x4BAD5C; push eax; call 0x004C03C0 (SymbolTable_Destroy); mov dword [0x00A43E88],0; mov eax,[0x00A43EA0]; mov esi,[eax]; test esi,esi; je 0x4BAD79; loop: push eax; call 0x004BADA0 (Script_FreeRefBlock); mov eax,esi; mov esi,[esi]; test esi,esi; jne loop; mov eax,[0x00A43E8C]; test eax,eax; je ret; push eax; push 0x00547714; call 0x004AF810 (Warning_Show); ret.",
+    "fixture_provenance": "tests/native/test_Script_FreeSymbols.py builds two Mem_Alloc-shaped blocks with tests/fixtures/res_sprite.mem_block inside setup; the head block's first dword links to the second (terminating) block, the block header points at the first block base, and only crt_free (0x004A6A50) is faked on both sides so the real Script_FreeRefBlock -> List_Remove -> Mem_Free chain runs.",
+    "observables": [
+     "head block 0x00A43EA0 list links and fields versus retail",
+     "next block fields and the unlinked link cell versus retail",
+     "Mem count 0x00942300 versus retail"
+    ],
+    "side_effects": "calls Script_FreeRefBlock on the chain head, which unlinks the block from the allocator list and releases it through Mem_Free (decrementing the Mem count); leaves the terminating block allocated; only warns when the reference count is non-zero",
+    "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the free call removed and the walk starting at the head's successor instead of the head (both as memory comparison failures against retail).",
+    "limitations": [
+     "The recovered signature is void, so eax is not compared.",
+     "EFLAGS are not compared by the harness.",
+     "crt_free (0x004A6A50) is an import stub faked on both sides; the allocator list updates are real."
+    ],
+    "notes": "Body fix for analyzer entry recovery: the generated body passed the address of the 0x00A43EA0 global instead of the head block it holds, and did not dereference it; rewritten to read the head block and walk the chain through igi_ptr.",
+    "accepted": true,
+    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+    "reviewed_at": "2026-12-24",
+    "status": "VERIFIED",
+    "review_commit": "f55dc6895"
    },
    "status": "VERIFIED"
   },
