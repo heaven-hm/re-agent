@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 521 |
-| - oracle bucket | 521 |
+| VERIFIED (total) | 524 |
+| - oracle bucket | 524 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 521 |
+| VERIFIED | 524 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -6328,6 +6328,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.
 
+### `QvmAsm_RegisterOps` @ `0x004C0900`
+
+- Source: `src/qtask/QvmAsm_RegisterOps.c`
+- Test: `tests/native/test_QvmAsm_RegisterOps.py::test_QvmAsm_RegisterOps_fills_the_handler_table`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004C0900: a loop over opcode 0..0x30 calls Qvm_SetHandler(opcode, 2, QvmAsm_OpPlain 0x004C0F80), then the listed opcodes override slot 2 with QvmAsm_OpPush (0x004C0F80 area), 0x14-0x16 with QvmAsm_OpBranch (0x004C12E0) and 0x18 with QvmAsm_OpCall (0x004C1600); the table base is 0x00A96108.
+- Fixture provenance: tests/native/test_QvmAsm_RegisterOps.py seeds the whole handler table span at 0x00A96108 with zeros and watches every slot the registrar writes; no callee is faked.
+- Observables compared: handler table 0x00A96108..0x00A96498 versus retail, the per-opcode handler pointer words for opcodes 0..0x30
+- Side effects: c, a, l, l, s,  , Q, v, m, _, S, e, t, H, a, n, d, l, e, r,  , o, n, c, e,  , p, e, r,  , o, p, c, o, d, e,  , l, i, s, t,  , e, n, t, r, y, ;,  , w, r, i, t, e, s,  , g, u, e, s, t,  , c, o, d, e,  , p, o, i, n, t, e, r, s,  , i, n, t, o,  , t, h, e,  , h, a, n, d, l, e, r,  , t, a, b, l, e
+- Test result: 1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the loop bound 0x31 -> 0x30 and the opcode 0x18 handler replaced by QvmAsm_OpPlain, both as DiffResult comparisons on the table.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The body writes only the handler table; nothing else is seeded.
+- Notes: Body fix for the analyzer entry-recovery leftovers: the bare function names passed to Qvm_SetHandler were refused at takes-func-ptr; they now go through igi_guest_function().
+
+### `QvmDis_RegisterOps` @ `0x004C10E0`
+
+- Source: `src/qtask/QvmDis_RegisterOps.c`
+- Test: `tests/native/test_QvmDis_RegisterOps.py::test_QvmDis_RegisterOps_fills_the_handler_table`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004C10E0: a loop over opcode 0..0x30 calls Qvm_SetHandler(opcode, 3, QvmDis_OpPlain), then the listed opcodes override slot 3 (QvmDis_OpPush, Qvm_InvokeDataSymbolLoad at 0x004C0E00, QvmDis_OpPushW, QvmDis_OpPushF, QvmDis_OpPushIndexed, QvmDis_OpBranch at 0x004C12E0, QvmDis_OpCall at 0x004C1600) and opcode 7 gets Qvm_OpNotImplemented (0x004BC950); the table base is 0x00A96108.
+- Fixture provenance: tests/native/test_QvmDis_RegisterOps.py seeds the handler table span at 0x00A96108 with zeros (slot 3 of every opcode) and watches every word the registrar writes; no callee is faked.
+- Observables compared: handler table 0x00A96108..0x00A96498 versus retail, the per-opcode handler pointer words for opcodes 0..0x30
+- Side effects: c, a, l, l, s,  , Q, v, m, _, S, e, t, H, a, n, d, l, e, r,  , o, n, c, e,  , p, e, r,  , o, p, c, o, d, e,  , l, i, s, t,  , e, n, t, r, y, ;,  , w, r, i, t, e, s,  , g, u, e, s, t,  , c, o, d, e,  , p, o, i, n, t, e, r, s,  , i, n, t, o,  , t, h, e,  , h, a, n, d, l, e, r,  , t, a, b, l, e
+- Test result: 1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the loop bound 0x31 -> 0x30 and QvmDis_OpPushW replaced by QvmDis_OpPushF, both as DiffResult comparisons.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The body writes only the handler table; nothing else is seeded.
+- Notes: Body fix for the analyzer entry-recovery leftovers: bare function names passed to Qvm_SetHandler (takes-func-ptr) now go through igi_guest_function().
+
+### `TerrDraw_Init` @ `0x00516600`
+
+- Source: `src/misc/TerrDraw_Init.c`
+- Test: `tests/native/test_TerrDraw_Init.py::test_TerrDraw_Init_registers_callbacks_and_fills_the_table`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00516600: push 0x516640 call 0x00495170 (Direct3D_AddSetModeCallback); push 0x5166C0 call 0x004951E0 (AddUnsetModeCallback); push 0x5166F0 call 0x00495200 (AddRestoreCallback); then mov eax,0xA7E080; loop: lea ecx,[eax+4]; mov [eax],ecx; mov [eax+8],eax; add eax,0xc; mov [ecx],0; cmp eax,0xA7F85C; jl loop; ret.
+- Fixture provenance: tests/native/test_TerrDraw_Init.py seeds the 509 0xc-stride records 0x00A7E080..0x00A7F85C, the 10-slot guest callback pool at 0x00BCAD20 and the three callback list heads at 0x005CA118..0x005CA124, and watches all three; no callee is faked.
+- Observables compared: 509 record words 0x00A7E080..0x00A7F85C versus retail, callback pool 0x00BCAD20..0x00BCAD70 versus retail, callback list heads 0x005CA118..0x005CA124 versus retail
+- Side effects: r, e, g, i, s, t, e, r, s,  , t, h, e,  , t, h, r, e, e,  , T, e, r, r, D, r, a, w,  , D, i, r, e, c, t, 3, D,  , c, a, l, l, b, a, c, k, s,  , t, h, r, o, u, g, h,  , t, h, e,  , c, a, l, l, b, a, c, k,  , p, o, o, l,  , a, n, d,  , f, i, l, l, s,  , 5, 0, 9,  , s, e, l, f, -, r, e, f, e, r, e, n, t, i, a, l,  , r, e, c, o, r, d, s
+- Test result: 1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: table end cut by one record and the entry stride 0xc -> 0x10, both as DiffResult comparisons.
+- Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The callback names go through igi_guest_function() so no function-pointer value is taken in C.
+- Notes: Body fix: callback names as bare function pointers (takes-func-ptr) now go through igi_guest_function(); the record table is walked with igi_ptr and the retail 0xc stride.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -6430,7 +6466,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1924 retail-evidenced functions; only the entries
+1. Manually inspect the 1927 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
