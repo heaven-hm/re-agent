@@ -4359,6 +4359,23 @@
    "test_node": "tests/native/test_DiscardTerrainArea_Shutdown.py::test_DiscardTerrainArea_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "DiscardTerrain_CollQuery": {
+   "accepted": true,
+   "fixture_provenance": "One query point inside the seeded bounding box.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "query flag"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052BF00, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_DiscardTerrain_CollQuery.py::test_DiscardTerrain_CollQuery_clears_inside_query_flags",
+   "test_result": ""
+  },
   "DiscardTerrain_Draw": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_DiscardTerrain_Draw.py seeds the two level run flag bytes at 0x00A758BD (flagBD, flagBE) with all four combinations and asserts eax is 0 only when flagBE is clear and flagBD is set.",
@@ -10822,6 +10839,23 @@
    "test_node": "tests/native/test_Particle2D_GetCenter.py::test_Particle2D_GetCenter_averages_position_fields",
    "test_result": ""
   },
+  "Particle2D_GetLight": {
+   "accepted": true,
+   "fixture_provenance": "One seeded light entry, base colour, and a 0.5 scale.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out rgb"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FD4E0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Particle2D_GetLight.py::test_Particle2D_GetLight_sums_particle_light",
+   "test_result": ""
+  },
   "Particle2D_SetAutoDelete": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Particle2D_SetAutoDelete.py places the particle system at 0x00A00000 and 0x00B00000, sweeps the flag slot over 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches base+0xFD; a third case seeds four bytes and asserts the neighbours are untouched.",
@@ -16566,6 +16600,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Water_PushLevel.py::test_Water_PushLevel",
    "test_result": "4 dedicated cases passed against retail; golden vector recorded."
+  },
+  "Water_TestPoints": {
+   "accepted": true,
+   "fixture_provenance": "One point inside the seeded water bounds and one outside; the result array starts sentinel.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "results array"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518E50, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Water_TestPoints.py::test_Water_TestPoints_Marks_points_inside_water_bounds",
+   "test_result": ""
   },
   "WeaponConfig_Clear": {
    "accepted": true,

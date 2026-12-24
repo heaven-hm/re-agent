@@ -708,3 +708,6 @@ Controller_Update	0x00507EC0	cdecl	c3 (`ret`) at 00507F0D -- cdecl return with n
 Mesh3D_GetVertex	0x004D0970	cdecl	c3 at 0x004D09D2 -- `ret` with no immediate, cdecl
 Mesh3D_GetWorldVertex	0x004D0A50	cdecl	c3 at 0x004D0B24 -- `ret` with no immediate, cdecl
 Line2_Intersect	0x005251D0	cdecl	c3 at 0x00525202 -- `ret` with no immediate, cdecl
+Particle2D_GetLight	0x004FD4E0	cdecl	c3 at 0x004FD5CC -- `ret` with no immediate, cdecl
+Water_TestPoints	0x00518E50	cdecl	c3 at 0x00518EE1 -- `ret` with no immediate, cdecl
+DiscardTerrain_CollQuery	0x0052BF00	cdecl	c3 at 0x0052BFD9 -- `ret` with no immediate, cdecl

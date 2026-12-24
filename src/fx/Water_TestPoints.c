@@ -17,29 +17,27 @@
 
 void Water_TestPoints(Water * water, WaterPointQuery * waterPointQuery)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(water));
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(waterPointQuery));
-  double * doublePtr1;
-  int32_t intValue2;
-  uint32_t * uintPtr3;
-
-  intValue2 = 0;
-  uintPtr3 = (uint32_t *)quat[2];
-  doublePtr1 = (double *)*quat;
-  if (0 < (int32_t)quat[1]) {
-    do {
-      if ((((*(double *)(weight + 0x4be8) <= *doublePtr1) && (*doublePtr1 <= *(double *)(weight + 0x4c00))
-           ) && (*(double *)(weight + 0x4bf0) <= doublePtr1[1])) &&
-         ((doublePtr1[1] <= *(double *)(weight + 0x4c08) &&
-          ((float)doublePtr1[2] < *(float *)(weight + 0x4b78) * 0.5 + *(float *)(weight + 0x4b8c)))))
-      {
-        *uintPtr3 = *(uint32_t *)(globalData_00a44344 + 0xd64);
-      }
-      doublePtr1 = doublePtr1 + 3;
-      uintPtr3 = uintPtr3 + 1;
-      intValue2 = intValue2 + 1;
-    } while (intValue2 < (int32_t)quat[1]);
+  rt_native_method_enter(0x00518E50u, "Water_TestPoints", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(water)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(waterPointQuery)));
+  uint32_t water_addr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(water))));
+  uint8_t * query = (uint8_t *)igi_ptr((uintptr_t)waterPointQuery);
+  uint32_t points = *(uint32_t *)igi_ptr((uintptr_t)query);
+  int32_t count = *(int32_t *)igi_ptr((uintptr_t)(query + 4));
+  uint32_t results = *(uint32_t *)igi_ptr((uintptr_t)(query + 8));
+  uint32_t light = *(uint32_t *)igi_ptr((uintptr_t)(*(uint32_t *)igi_ptr((uintptr_t)0x00A44344u) + 0xd64));
+  __typeof__(0.0L) min_x = (__typeof__(0.0L))*(__typeof__(1.0) *)igi_ptr((uintptr_t)(water_addr + 0x4be8));
+  __typeof__(0.0L) max_x = (__typeof__(0.0L))*(__typeof__(1.0) *)igi_ptr((uintptr_t)(water_addr + 0x4c00));
+  __typeof__(0.0L) min_y = (__typeof__(0.0L))*(__typeof__(1.0) *)igi_ptr((uintptr_t)(water_addr + 0x4bf0));
+  __typeof__(0.0L) max_y = (__typeof__(0.0L))*(__typeof__(1.0) *)igi_ptr((uintptr_t)(water_addr + 0x4c08));
+  __typeof__(0.0L) height = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(water_addr + 0x4b78))) * (__typeof__(0.0L))0.5 +
+      (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(water_addr + 0x4b8c)));
+  for (int32_t index = 0; index < count; index++) {
+    uint32_t point = points + (uint32_t)index * 24u;
+    __typeof__(1.0) x = *(__typeof__(1.0) *)igi_ptr((uintptr_t)point);
+    __typeof__(1.0) y = *(__typeof__(1.0) *)igi_ptr((uintptr_t)(point + 8));
+    __typeof__(1.0) z = *(__typeof__(1.0) *)igi_ptr((uintptr_t)(point + 16));
+    if (min_x <= x && x <= max_x && min_y <= y && y <= max_y && (__typeof__(0.0L))z < height) {
+      *(uint32_t *)igi_ptr((uintptr_t)(results + (uint32_t)index * 4u)) = light;
+    }
   }
   return;
-
 }
