@@ -1,34 +1,63 @@
-"""Dedicated test record for SymbolTable_Find (``src/script/SymbolTable_Find.c``).
+"""Dedicated differential test for SymbolTable_Find (retail VA 0x004C04B0).
 
-The native is refused by the source bridge at ``implicit-int-to-ptr-assign``
-(``bytePtr5 = name``), so no differential run of its C11 body is possible yet.
-The body was corrected in this branch: the bucket slot holds a 32-bit guest
-address, so it is read as a dword and translated (``igi_ptr(*(uint32_t *)...``)
-instead of being read as a pointer-sized value and left as a host pointer. This
-tripwire pins that fix and the refused state so neither drifts silently.
+Exactly one src function under test: SymbolTable_Find (src/script/SymbolTable_Find.c).
+Retail hashes the name with the table's bucket count, reads the bucket head at
+table->buckets + hash*12, and walks the 12-byte node chain comparing the node name at
+node+8. The last node of a chain (its next word is zero) is never compared; a miss
+writes zero through the out pointer and returns 0.
 """
 from __future__ import annotations
 
-import json
-from pathlib import Path
+import struct
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-SOURCE = REPO_ROOT / "src/script/SymbolTable_Find.c"
+TABLE = 0x00B00000
+BUCKETS = 0x00B01000
+NODE1 = 0x00B02000
+NODE2 = 0x00B03000
+NODE3 = 0x00B04000
+NAME1 = 0x00B05000
+NAME2 = 0x00B05100
+NAME3 = 0x00B05200
+OUT = 0x00B06000
+SEARCH = 0x00B07000
 
 
-def test_SymbolTable_Find_bucket_read_is_translated() -> None:
-    body = SOURCE.read_text()
-    assert "uintPtr2 = (uint32_t *)igi_ptr((uintptr_t)(*(uint32_t *)igi_ptr((uintptr_t)((*table + intValue4 * 0xc)))));" in body, (
-        "the bucket slot must be read as a dword and translated; reading it as a pointer-sized "
-        "value left a guest address in a host pointer and SIGBUSed the removal path"
-    )
+def _mem(nodes, search: bytes, count=1):
+    bucket = struct.pack("<III", nodes[0][0] if nodes else 0, 0, 0)
+    mem = {
+        TABLE: struct.pack("<II", BUCKETS, count),
+        BUCKETS: bucket,
+        OUT: struct.pack("<I", 0xDEADBEEF),
+        SEARCH: search + b"\x00",
+    }
+    for addr, nxt, name_addr, name in nodes:
+        mem[addr] = struct.pack("<III", nxt, 0, name_addr)
+        mem[name_addr] = name + b"\x00"
+    return mem
 
 
-def test_SymbolTable_Find_is_still_refused_by_the_bridge() -> None:
-    rejections = REPO_ROOT / "build" / "gen" / "src_native_rejections.json"
-    if not rejections.is_file():
-        return
-    records = json.loads(rejections.read_text())["records"]
-    entry = next((r for r in records if r["function"] == "SymbolTable_Find"), None)
-    assert entry is not None, "SymbolTable_Find is now active: replace this tripwire with a differential test"
-    assert entry["primary_reason"] == "implicit-int-to-ptr-assign", entry
+def _nodes():
+    return [(NODE1, NODE2, NAME1, b"alpha"), (NODE2, NODE3, NAME2, b"beta"),
+            (NODE3, 0, NAME3, b"gamma")]
+
+
+def test_SymbolTable_Find_first_node(h) -> None:
+    res = h.check("SymbolTable_Find", [TABLE, OUT, SEARCH], mem=_mem(_nodes(), b"alpha"),
+                  watch={OUT: 4})
+    assert (res.eax & 0xFF) == 1
+
+
+def test_SymbolTable_Find_second_node(h) -> None:
+    res = h.check("SymbolTable_Find", [TABLE, OUT, SEARCH], mem=_mem(_nodes(), b"beta"),
+                  watch={OUT: 4})
+    assert (res.eax & 0xFF) == 1
+
+
+def test_SymbolTable_Find_miss_and_short_chain(h) -> None:
+    res = h.check("SymbolTable_Find", [TABLE, OUT, SEARCH], mem=_mem(_nodes(), b"delta"),
+                  watch={OUT: 4})
+    assert (res.eax & 0xFF) == 0
+    single = [(NODE1, 0, NAME1, b"alpha")]
+    res = h.check("SymbolTable_Find", [TABLE, OUT, SEARCH], mem=_mem(single, b"alpha"),
+                  watch={OUT: 4})
+    assert (res.eax & 0xFF) == 0
