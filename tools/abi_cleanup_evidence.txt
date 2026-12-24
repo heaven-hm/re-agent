@@ -357,3 +357,5 @@ HumanAI_GetEvent3Slot	0x00450CC0	cdecl	c3 at 0x00450CD8 -- `ret` with no immedia
 HumanAI_GetEventSlot	0x00450C80	cdecl	c3 at 0x00450C98 -- `ret` with no immediate, caller pops the arguments
 Human_GetEvent0	0x00460BF0	cdecl	c3 at 0x00460C08 -- `ret` with no immediate, caller pops the arguments
 Human_GetEvent1	0x00460C10	cdecl	c3 at 0x00460C28 -- `ret` with no immediate, caller pops the arguments
+DateTime_FormatMs	0x0052D610	cdecl	c3 at 0x0052D62A -- `ret` with no immediate, caller pops the arguments
+Script_FindSymbol	0x004BAB80	cdecl	c3 at 0x004BAB99 -- `ret` with no immediate, caller pops the arguments

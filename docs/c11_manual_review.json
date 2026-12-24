@@ -9520,6 +9520,46 @@
    "accepted": true,
    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
    "reviewed_at": "2026-12-24"
+  },
+  "DateTime_FormatMs": {
+   "test_node": "tests/native/test_DateTime_FormatMs.py::test_DateTime_FormatMs_returns_the_formatted_length",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052D610: `mov eax, [esp+4]; mov edx, [esp+8]; mov ecx, [eax+0x18]; push ecx; push 0x54f754; push edx; call 0x4a53b3; add esp, 0xc; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.",
+   "fixture_provenance": "the fixture allocates a date-time struct (2024-12-24 09:30:15.250) and a 0x80-byte text buffer, calls DateTime_FormatMs(date_time, text) and compares eax and the written text against the oracle.",
+   "observables": [
+    "eax (the formatted length from 0x004A53B3) against retail, and the text buffer the callee wrote",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "side_effects": "The callee at 0x004A53B3 performs the write; the compared memory region covers what the fixture watches.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "The callee's own body runs on both sides; this record verifies the caller's return value, not the callee."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Script_FindSymbol": {
+   "test_node": "tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_returns_the_looked_up_symbol",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BAB80: `mov eax, [esp+4]; mov ecx, [esp+8]; mov edx, [0xa43e88]; push eax; push ecx; push edx; call 0x4c0620; add esp, 0xc; ret` \u2014 the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.",
+   "fixture_provenance": "the fixture builds a one-bucket symbol table seeded through 0x00A43E88 whose entry matches the queried name, calls Script_FindSymbol(name, out) and compares the returned symbol pointer against the oracle.",
+   "observables": [
+    "eax (the looked-up symbol pointer from SymbolTable_Lookup) against retail, and the out slot the lookup wrote",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "side_effects": "The callee at 0x004C0620 performs the write; the compared memory region covers what the fixture watches.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "The callee's own body runs on both sides; this record verifies the caller's return value, not the callee."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
   }
  }
 }
