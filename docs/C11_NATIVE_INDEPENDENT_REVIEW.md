@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 358 |
-| - oracle bucket | 358 |
+| VERIFIED (total) | 366 |
+| - oracle bucket | 366 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 358 |
+| VERIFIED | 366 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -4372,6 +4372,102 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; The callees' pooled path is not exercised: every case sets pooled=0 so Pool_Free is not entered.
 - Notes: Activated by the analyzer entry recovery (the address was swallowed inside 0x005315B0's tail-jump chain).
 
+### `Human_GetMatrix` @ `0x00463140`
+
+- Source: `src/human/Human_GetMatrix.c`
+- Test: `tests/native/test_Human_GetMatrix.py::test_Human_GetMatrix_returns_matrix_pointer`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00463140, executed in the Unicorn oracle.
+- Fixture provenance: One guest Human pointer; retail body loads [esp+4], adds 0x78 and returns it.
+- Observables compared: eax, guest memory unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoundSysMicrophone_GetPos` @ `0x004EBDE0`
+
+- Source: `src/sound/SoundSysMicrophone_GetPos.c`
+- Test: `tests/native/test_SoundSysMicrophone_GetPos.py::test_SoundSysMicrophone_GetPos_returns_position_pointer`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EBDE0, executed in the Unicorn oracle.
+- Fixture provenance: One guest Microphone pointer; retail body loads [esp+4], adds 0x48 and returns it.
+- Observables compared: eax, guest memory unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Viewport_GetRect` @ `0x004E8200`
+
+- Source: `src/camera/Viewport_GetRect.c`
+- Test: `tests/native/test_Viewport_GetRect.py::test_Viewport_GetRect_returns_rect_pointer`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E8200, executed in the Unicorn oracle.
+- Fixture provenance: One guest Viewport pointer; retail body loads [esp+4], adds 0x34 and returns it.
+- Observables compared: eax, guest memory unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BackgroundFX_Run` @ `0x00419800`
+
+- Source: `src/fx/BackgroundFX_Run.c`
+- Test: `tests/native/test_BackgroundFX_Run.py::test_BackgroundFX_Run_adds_one_to_timer`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00419800, executed in the Unicorn oracle.
+- Fixture provenance: Timer float 1.5f (0x3FC00000) at object+0x20; retail fld/fadd 1.0f/fstp adds one.
+- Observables compared: the dword at object+0x20 after the add
+- Side effects: none observed
+- Test result: 
+- Limitations: Single normal float; the x87 80-bit intermediate rounds to the stored float for this exact sum.
+- Notes: 
+
+### `ExplodeMagicObj_Hit` @ `0x0043C2B0`
+
+- Source: `src/fx/ExplodeMagicObj_Hit.c`
+- Test: `tests/native/test_ExplodeMagicObj_Hit.py::test_ExplodeMagicObj_Hit_accumulates_hit_argument`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0043C2B0, executed in the Unicorn oracle.
+- Fixture provenance: Object float 2.5f at +0x13c and hit-arg float 1.25f at +4; retail fld/fadd/fstp stores their sum.
+- Observables compared: the dword at object+0x13c after the add
+- Side effects: none observed
+- Test result: 
+- Limitations: Single normal float pair.
+- Notes: 
+
+### `BoneObj_UpdateAnimDirection` @ `0x004D6550`
+
+- Source: `src/anim/BoneObj_UpdateAnimDirection.c`
+- Test: `tests/native/test_BoneObj_UpdateAnimDirection.py::test_BoneObj_UpdateAnimDirection_nan_speed_is_below_like_x87`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D6550, executed in the Unicorn oracle.
+- Fixture provenance: Speed float -1.0f at +0x28 and zero flag word at +8; retail fcomp 0.0 sets C0 for below and the body ORs bit 1.
+- Observables compared: the flag word at inst+8
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `OffscreenBuffer_SetTarget` @ `0x00498410`
+
+- Source: `src/render/OffscreenBuffer_SetTarget.c`
+- Test: `tests/native/test_OffscreenBuffer_SetTarget.py::test_OffscreenBuffer_SetTarget_copies_target_and_converts_two_words`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498410, executed in the Unicorn oracle.
+- Fixture provenance: Three target words (7, 9, 11) at the argument; retail copies them to 0x00BCAAA0/A4/A8, zeroes 0x00BCAAC0/C4 and fild/fstp-converts the first two into 0x00BCAAC8/CC.
+- Observables compared: the offscreen target globals at 0x00BCAAA0..0x00BCAAD0
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `LevelFlow_GetTicksLeft` @ `0x004894B0`
+
+- Source: `src/core/LevelFlow_GetTicksLeft.c`
+- Test: `tests/native/test_LevelFlow_GetTicksLeft.py::test_LevelFlow_GetTicksLeft_positive_ticks_after_elapsed`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004894B0, executed in the Unicorn oracle.
+- Fixture provenance: Global 0x00BC2360 points to a seeded record whose +0x74 float is 2.0f and +0x68 elapsed count is 10; retail multiplies by -30, rounds, negates and subtracts.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: Single non-clamped value; the clamp branch is unexercised.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -4474,7 +4570,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1761 retail-evidenced functions; only the entries
+1. Manually inspect the 1769 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

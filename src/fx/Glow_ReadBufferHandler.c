@@ -21,9 +21,9 @@ void Glow_ReadBufferHandler(GlowReadPrim * glowReadPrim)
   uint32_t uintValue1;
   uint32_t stackUint_8;
 
-  stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(param + 0x10) - 16.0);
+  stackUint_8 = (uint32_t)(int64_t)ROUND(igi_bits_float(*(uint32_t *)(param + 0x10)) - 16.0);
   uintValue1 = stackUint_8;
-  stackUint_8 = (uint32_t)(int64_t)ROUND(*(float *)(param + 0xc) - 16.0);
+  stackUint_8 = (uint32_t)(int64_t)ROUND(igi_bits_float(*(uint32_t *)(param + 0xc)) - 16.0);
   Task_Nothing(*(uint32_t *)(param + 0x14),stackUint_8,uintValue1,0x20,0x20);
   return;
 

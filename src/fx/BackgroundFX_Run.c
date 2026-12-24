@@ -17,8 +17,10 @@
 
 void BackgroundFX_Run(BackgroundFX * backgroundFX)
 {
-  int32_t effect = (int32_t)igi_guest_addr((const void *)(backgroundFX));
-  *(float *)(effect + 0x20) = *(float *)(effect + 0x20) + 1.0;
+  rt_native_method_enter(0x00419800u, "BackgroundFX_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(backgroundFX)));
+  int32_t effect = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((backgroundFX)))));
+  uint32_t * height = ((uint32_t *)igi_ptr((uintptr_t)((effect + 0x20))));
+  *height = igi_float_bits(igi_bits_float(*height) + igi_bits_float(0x3f800000u));
   return;
 
 }

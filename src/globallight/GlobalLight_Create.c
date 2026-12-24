@@ -17,34 +17,33 @@
 
 void GlobalLight_Create(GlobalLight * globalLight)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(globalLight));
+  rt_native_method_enter(0x005280E0u, "GlobalLight_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(globalLight)));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((globalLight)))));
   uint32_t * uintPtr1;
   int32_t intValue2;
 
   intValue2 = 5;
   *((uint32_t *)igi_ptr((uintptr_t)((group + 0x20)))) = globalData_00a44344;
-  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((group + 0x50))));
-  do {
-    uintPtr1[-1] = 0;
-    *uintPtr1 = 0;
-    uintPtr1[1] = 0;
-    uintPtr1[2] = 0x3f800000;
-    uintPtr1[3] = 0x3f800000;
-    uintPtr1[4] = 0x3f800000;
-    uintPtr1[5] = 0;
-    uintPtr1[6] = 0x3f800000;
-    uintPtr1[7] = 0;
-    uintPtr1[8] = 0;
-    uintPtr1[9] = 0;
-    uintPtr1[10] = 0x3f800000;
-    uintPtr1[0xb] = 0;
-    uintPtr1[0xc] = 0;
-    uintPtr1[0xd] = 0;
-    uintPtr1[0xe] = 0x3f800000;
-    uintPtr1 = uintPtr1 + 0x10;
-    intValue2 = intValue2 + -1;
-  } while (intValue2 != 0);
-  Texture_ResetColorParams((float *)(uintptr_t)(group + 0x198));
+  for (intValue2 = 0; intValue2 != 5; intValue2 = intValue2 + 1) {
+    int32_t entry = group + 0x4c + intValue2 * 0x40;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x00)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x04)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x08)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x0c)))) = 0x3f800000;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x10)))) = 0x3f800000;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x14)))) = 0x3f800000;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x18)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x1c)))) = 0x3f800000;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x20)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x24)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x28)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x2c)))) = 0x3f800000;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x30)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x34)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x38)))) = 0;
+    *((uint32_t *)igi_ptr((uintptr_t)((entry + 0x3c)))) = 0x3f800000;
+  }
+  Texture_ResetColorParams(((void *)igi_ptr((uintptr_t)((group + 0x198)))));
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0x1b5)))) = 1;
   *((uint8_t *)igi_ptr((uintptr_t)((group + 0x1b4)))) = 0;
   globalData_00a8437c = group;

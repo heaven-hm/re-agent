@@ -17,19 +17,16 @@
 
 void DiscardTerrain_GetInfo(DiscardTerrain * discardTerrain, ObjInfo * objInfo)
 {
-  int32_t terrain_object = (int32_t)igi_guest_addr((const void *)(discardTerrain));
+  rt_native_method_enter(0x0052C510u, "DiscardTerrain_GetInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(discardTerrain)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(objInfo)));
+  int32_t terrain_object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((discardTerrain)))));
   uint32_t * obj_info = (uint32_t *)igi_ptr((uintptr_t)(objInfo));
   uint32_t lod_index;
   int32_t word_count;
   uint32_t * source_word;
   uint32_t * target_word;
 
-  source_word = (uint32_t *)(terrain_object + 0xf0);
-  target_word = obj_info;
-  for (word_count = 6; word_count != 0; word_count = word_count + -1) {
-    *target_word = *source_word;
-    source_word = source_word + 1;
-    target_word = target_word + 1;
+  for (word_count = 0; word_count != 6; word_count = word_count + 1) {
+    obj_info[word_count] = *((uint32_t *)igi_ptr((uintptr_t)((terrain_object + 0xf0 + word_count * 4))));
   }
   obj_info[6] = 0;
   obj_info[7] = 0;
@@ -44,9 +41,9 @@ void DiscardTerrain_GetInfo(DiscardTerrain * discardTerrain, ObjInfo * objInfo)
   obj_info[0x10] = 0;
   obj_info[0x11] = 0x3f800000;
   obj_info[0x12] = 0;
-  lod_index = *(uint32_t *)(terrain_object + 0x150);
+  lod_index = *((uint32_t *)igi_ptr((uintptr_t)((terrain_object + 0x150))));
   obj_info[0x14] = 0;
-  obj_info[0x13] = (float)(0x40000000 >> ((uint8_t)lod_index & 0x1f));
+  obj_info[0x13] = igi_float_bits(0x40000000 >> ((uint8_t)lod_index & 0x1f));
   return;
 
 }

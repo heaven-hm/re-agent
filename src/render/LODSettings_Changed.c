@@ -17,15 +17,16 @@
 
 void LODSettings_Changed(LODSettings * lodSettings)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(lodSettings));
-  _globalData_00a4ee88 = *(float *)(text + 0x20) * 0.02;
-  _globalData_00a4ee80 = *(float *)(text + 0x24) * 0.02;
-  _globalData_00a4ee84 = *(float *)(text + 0x28) * 0.02;
-  _globalData_00a4ee94 = *(float *)(text + 0x2c) * 0.02;
-  _globalData_00a4ee8c = *(float *)(text + 0x30) * 0.02;
-  _globalData_00a4ee90 = *(float *)(text + 0x34) * 0.02;
-  _globalData_0054835c = *(uint32_t *)(text + 0x38);
-  _globalData_00a4ee98 = *(float *)(text + 0x3c) * 4096.0;
+  rt_native_method_enter(0x004EDAA0u, "LODSettings_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lodSettings)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lodSettings)))));
+  _globalData_00a4ee88 = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x20))))) * igi_bits_float(0x3ca3d70au));
+  _globalData_00a4ee80 = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x24))))) * igi_bits_float(0x3ca3d70au));
+  _globalData_00a4ee84 = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x28))))) * igi_bits_float(0x3ca3d70au));
+  _globalData_00a4ee94 = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x2c))))) * igi_bits_float(0x3ca3d70au));
+  _globalData_00a4ee8c = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x30))))) * igi_bits_float(0x3ca3d70au));
+  _globalData_00a4ee90 = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x34))))) * igi_bits_float(0x3ca3d70au));
+  _globalData_0054835c = *((uint32_t *)igi_ptr((uintptr_t)((text + 0x38))));
+  _globalData_00a4ee98 = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((text + 0x3c))))) * igi_bits_float(0x45800000u));
   return;
 
 }
