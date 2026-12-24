@@ -178,7 +178,9 @@ if(TARGET igi_src_catalog)
     add_executable(igi_direct_diff tests/direct_diff/direct_c11.c)
     target_include_directories(igi_direct_diff PRIVATE "${CMAKE_SOURCE_DIR}/src")
     target_compile_options(igi_direct_diff PRIVATE -Wall -Wextra ${IGI_COMMON_FLAGS})
-    target_link_libraries(igi_direct_diff PRIVATE igi_src_catalog)
+    # Both halves of src/: a body the bridge rejects lives in the catalog, and one it has
+    # since activated lives in igi_src_active. The direct harness compares either.
+    target_link_libraries(igi_direct_diff PRIVATE igi_src_catalog igi_src_active)
 endif()
 
 # AVI cutscenes use the target's FFmpeg when it is present.

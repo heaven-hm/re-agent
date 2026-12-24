@@ -60,4 +60,11 @@ def test_mutation_verdicts_distinguish_comparison_from_native_absent() -> None:
     assert classify_failure("AssertionError: eax src=00000001 x86=00000002 mask=FFFFFFFF") == "COMPARED"
     assert classify_failure("memory @00B00200 differs\n src=00\n x86=01") == "COMPARED"
     assert classify_failure("KeyError: 'Symbol_Foo'") == "NO_COMPARISON"
+    # The `emu.diff` leg asserts on the whole result rather than on a per-field comparison, so its
+    # failure text carries neither an eax line nor a memory line: without these two markers a real
+    # DIFFERENT came back NO_COMPARISON and was scored as a wrong-reason red (7 of 12 mutants).
+    assert classify_failure(
+        "AssertionError: src vs recompiled: DiffResult(status='DIFFERENT', detail='eax')"
+    ) == "COMPARED"
+    assert classify_failure("DiffResult(status='DIFFERENT', detail='memory')") == "COMPARED"
     assert issubclass(NativeNotActive, AssertionError)

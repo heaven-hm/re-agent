@@ -17,10 +17,10 @@
 
 void FlashBang_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x0047E970u, "FlashBang_Close", 0u);
 
   TaskEvent_Free(globalData_00540914);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c1144) & 0xFFFFULL)))));
+  TaskType_Free(globalData_005c1144);
   return;
 
 }

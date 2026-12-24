@@ -1,3 +1,5 @@
+
+
 AppMain_WinMain	0x0048F530	stdcall:0x10	c2 10 00 at 0x0048F8DE -- `ret 0x10`, the callee pops four argument dwords; the declaration now says four parameters with the __stdcall marker (this branch), so it describes this cleanup
 AIDetector_RemoveSlot	0x004894E0	cdecl	c3 at 0x004894FC -- `ret` with no immediate, cdecl (void AIDetector_RemoveSlot(AIDetectSlot * aiDetectSlot))
 AIKickGrenade_End	0x0048E230	cdecl	c3 at 0x0048E248 -- `ret` with no immediate, cdecl (void AIKickGrenade_End(HumanAI * humanAI, AIAction * aiAction))
@@ -100,6 +102,105 @@ Task_FindNext	0x00401C40	cdecl	c3 at 0x00401C71 -- `ret` with no immediate, call
 Task_FindPrev	0x00401C80	cdecl	c3 at 0x00401CB7 -- `ret` with no immediate, caller pops the arguments
 TaskType_IsA	0x00401CF0	cdecl	c3 at 0x00401D1D -- `ret` with no immediate, caller pops the arguments
 TextWin_SetVisible	0x004E7830	cdecl	c3 at 0x004E783C -- `ret` with no immediate, caller pops the arguments
+SplineObj_Close	0x005031B0	cdecl	c3 at 0x005031E3 -- bare `ret`, the void(void) body pops nothing; SplineObj_Close
+SplinePathNode_Close	0x00519BA0	cdecl	c3 at 0x00519BC4 -- bare `ret`, the void(void) body pops nothing; SplinePathNode_Close
+LevelFlow_Close	0x00489430	cdecl	c3 at 0x0048944B -- bare `ret`, the void(void) body pops nothing; LevelFlow_Close
+LevelTimer_Close	0x0051BF90	cdecl	c3 at 0x0051BFAB -- bare `ret`, the void(void) body pops nothing; LevelTimer_Close
+CutScene_Close	0x004F6590	cdecl	c3 at 0x004F65AB -- bare `ret`, the void(void) body pops nothing; CutScene_Close
+DiscardTerrain_Shutdown	0x0052C5F0	cdecl	c3 at 0x0052C60B -- bare `ret`, the void(void) body pops nothing; DiscardTerrain_Shutdown
+DiscardTerrainArea_Shutdown	0x0052BEE0	cdecl	c3 at 0x0052BEFB -- bare `ret`, the void(void) body pops nothing; DiscardTerrainArea_Shutdown
+EditRigidObj_Close	0x004F3360	cdecl	c3 at 0x004F337B -- bare `ret`, the void(void) body pops nothing; EditRigidObj_Close
+EditVariable_Close	0x00488B90	cdecl	c3 at 0x00488BAB -- bare `ret`, the void(void) body pops nothing; EditVariable_Close
+FlatSky_Close	0x0051EC70	cdecl	c3 at 0x0051ECA3 -- bare `ret`, the void(void) body pops nothing; FlatSky_Close
+FlatWater_Close	0x0051DDB0	cdecl	c3 at 0x0051DDE3 -- bare `ret`, the void(void) body pops nothing; FlatWater_Close
+CubeModifier_Shutdown	0x0052B6A0	cdecl	c3 at 0x0052B6BB -- bare `ret`, the void(void) body pops nothing; CubeModifier_Shutdown
+ExplodeObject_Close	0x00482560	cdecl	c3 at 0x0048257B -- bare `ret`, the void(void) body pops nothing; ExplodeObject_Close
+RainDynCubeObj_Shutdown	0x004F80B0	cdecl	c3 at 0x004F80D4 -- bare `ret`, the void(void) body pops nothing; RainDynCubeObj_Shutdown
+RainEffect_Close	0x00436AF0	cdecl	c3 at 0x00436B0B -- bare `ret`, the void(void) body pops nothing; RainEffect_Close
+SkyTask_Shutdown	0x0052C7F0	cdecl	c3 at 0x0052C814 -- bare `ret`, the void(void) body pops nothing; SkyTask_Shutdown
+Smoke_Close	0x00438370	cdecl	c3 at 0x0043838B -- bare `ret`, the void(void) body pops nothing; Smoke_Close
+Generator_Close	0x0043B830	cdecl	c3 at 0x0043B84B -- bare `ret`, the void(void) body pops nothing; Generator_Close
+GenericPhysicsObj_Close	0x0043EEF0	cdecl	c3 at 0x0043EF0B -- bare `ret`, the void(void) body pops nothing; GenericPhysicsObj_Close
+GenericPickup_Close	0x0046C950	cdecl	c3 at 0x0046C96B -- bare `ret`, the void(void) body pops nothing; GenericPickup_Close
+GlobalLight_Close	0x00528420	cdecl	c3 at 0x00528453 -- bare `ret`, the void(void) body pops nothing; GlobalLight_Close
+GraphNode_Close	0x00518900	cdecl	c3 at 0x00518925 -- bare `ret`, the void(void) body pops nothing; GraphNode_Close
+HumanAIConfig_Shutdown	0x00406D90	cdecl	c3 at 0x00406DC3 -- bare `ret`, the void(void) body pops nothing; HumanAIConfig_Shutdown
+HumanPlayerInput_Close	0x0045E040	cdecl	c3 at 0x0045E05B -- bare `ret`, the void(void) body pops nothing; HumanPlayerInput_Close
+HumanPlayer_Close	0x00413770	cdecl	c3 at 0x00413797 -- bare `ret`, the void(void) body pops nothing; HumanPlayer_Close
+SoldierFemale_Close	0x00455960	cdecl	c3 at 0x0045597B -- bare `ret`, the void(void) body pops nothing; SoldierFemale_Close
+SoldierPistol_Close	0x0045A7C0	cdecl	c3 at 0x0045A7DB -- bare `ret`, the void(void) body pops nothing; SoldierPistol_Close
+SoldierRPG_Close	0x004577E0	cdecl	c3 at 0x004577FB -- bare `ret`, the void(void) body pops nothing; SoldierRPG_Close
+Soldier_Close	0x0045D580	cdecl	c3 at 0x0045D59B -- bare `ret`, the void(void) body pops nothing; Soldier_Close
+ComputerHilight_Close	0x00468870	cdecl	c3 at 0x00468897 -- bare `ret`, the void(void) body pops nothing; ComputerHilight_Close
+DialogWindow_Shutdown	0x0041A1A0	cdecl	c3 at 0x0041A1C4 -- bare `ret`, the void(void) body pops nothing; DialogWindow_Shutdown
+InputBox_Shutdown	0x0041DBF0	cdecl	c3 at 0x0041DC14 -- bare `ret`, the void(void) body pops nothing; InputBox_Shutdown
+ListBox_Shutdown	0x0041F2A0	cdecl	c3 at 0x0041F2C4 -- bare `ret`, the void(void) body pops nothing; ListBox_Shutdown
+MenuButton_Shutdown	0x00421700	cdecl	c3 at 0x00421724 -- bare `ret`, the void(void) body pops nothing; MenuButton_Shutdown
+MenuFrame_Shutdown	0x00422B10	cdecl	c3 at 0x00422B34 -- bare `ret`, the void(void) body pops nothing; MenuFrame_Shutdown
+MenuLoader_Shutdown	0x004192B0	cdecl	c3 at 0x004192D4 -- bare `ret`, the void(void) body pops nothing; MenuLoader_Shutdown
+MenuManager_Shutdown	0x00418AC0	cdecl	c3 at 0x00418AE4 -- bare `ret`, the void(void) body pops nothing; MenuManager_Shutdown
+MenuScreen_Shutdown	0x004223A0	cdecl	c3 at 0x004223C4 -- bare `ret`, the void(void) body pops nothing; MenuScreen_Shutdown
+MenuTextConditional_Shutdown	0x00420C90	cdecl	c3 at 0x00420CB4 -- bare `ret`, the void(void) body pops nothing; MenuTextConditional_Shutdown
+PictureBox_Shutdown	0x0041B840	cdecl	c3 at 0x0041B864 -- bare `ret`, the void(void) body pops nothing; PictureBox_Shutdown
+ScrollListBox_Shutdown	0x0041C660	cdecl	c3 at 0x0041C684 -- bare `ret`, the void(void) body pops nothing; ScrollListBox_Shutdown
+SlideBar_Shutdown	0x004201B0	cdecl	c3 at 0x004201D4 -- bare `ret`, the void(void) body pops nothing; SlideBar_Shutdown
+StatusMessage_Close	0x00485950	cdecl	c3 at 0x0048596B -- bare `ret`, the void(void) body pops nothing; StatusMessage_Close
+TextBox_Shutdown	0x0041B260	cdecl	c3 at 0x0041B284 -- bare `ret`, the void(void) body pops nothing; TextBox_Shutdown
+ToggleBox_Shutdown	0x0041E660	cdecl	c3 at 0x0041E684 -- bare `ret`, the void(void) body pops nothing; ToggleBox_Shutdown
+AppContext_SetCountry	0x0048F300	cdecl	c3 at 0x0048F328 -- plain ret, no immediate: the caller pops the single argument
+StatusScreen_GetActionSprites	0x004871B0	cdecl	c3 at 0x004871B5 -- `ret` with no immediate, caller pops the arguments
+SplinePathGuide_Close	0x0051B3A0	cdecl	c3 at 0x0051B3F5 -- bare `ret`, the void(void) body pops nothing; SplinePathGuide_Close
+Game_Close	0x004166C0	cdecl	c3 at 0x004167C7 -- bare `ret`, the void(void) body pops nothing; Game_Close
+LevelScript_Shutdown	0x0052CA00	cdecl	c3 at 0x0052CA2E -- bare `ret`, the void(void) body pops nothing; LevelScript_Shutdown
+FlashBang_Close	0x0047E970	cdecl	c3 at 0x0047E98B -- bare `ret`, the void(void) body pops nothing; FlashBang_Close
+Particle2D_Close	0x004FDEC0	cdecl	c3 at 0x004FDEE4 -- bare `ret`, the void(void) body pops nothing; Particle2D_Close
+Graph_Close	0x004FB110	cdecl	c3 at 0x004FB1A0 -- bare `ret`, the void(void) body pops nothing; Graph_Close
+ComputerObject_Close	0x00467D30	cdecl	c3 at 0x00467D62 -- bare `ret`, the void(void) body pops nothing; ComputerObject_Close
+MenuItemTask_Close	0x005055A0	cdecl	c3 at 0x005055C7 -- bare `ret`, the void(void) body pops nothing; MenuItemTask_Close
+MenuItem_Shutdown	0x005058E0	cdecl	c3 at 0x0050591B -- bare `ret`, the void(void) body pops nothing; MenuItem_Shutdown
+TypeWriterBox_Shutdown	0x0041AAC0	cdecl	c3 at 0x0041AAE4 -- bare `ret`, the void(void) body pops nothing; TypeWriterBox_Shutdown
+EditHazeLayer_Shutdown	0x0052B300	cdecl	c3 at 0x0052B31B -- bare `ret`, the void(void) body pops nothing; EditHazeLayer_Shutdown
+MipMapControl_Close	0x0051EEC0	cdecl	c3 at 0x0051EEDB -- bare `ret`, the void(void) body pops nothing; MipMapControl_Close
+ShadowTask_Close	0x00519820	cdecl	c3 at 0x00519844 -- bare `ret`, the void(void) body pops nothing; ShadowTask_Close
+ModelViewBox_Shutdown	0x00423050	cdecl	c3 at 0x00423074 -- bare `ret`, the void(void) body pops nothing; ModelViewBox_Shutdown
+NoiseQTask_Shutdown	0x00520710	cdecl	c3 at 0x0052072B -- bare `ret`, the void(void) body pops nothing; NoiseQTask_Shutdown
+DynCubeObj_Shutdown	0x004E53A0	cdecl	c3 at 0x004E53BB -- bare `ret`, the void(void) body pops nothing; DynCubeObj_Shutdown
+GenericTBA_Close	0x00448530	cdecl	c3 at 0x0044854B -- bare `ret`, the void(void) body pops nothing; GenericTBA_Close
+MineField_Close	0x0043AD60	cdecl	c3 at 0x0043AD7B -- bare `ret`, the void(void) body pops nothing; MineField_Close
+Mine_Close	0x00476000	cdecl	c3 at 0x00476027 -- bare `ret`, the void(void) body pops nothing; Mine_Close
+Origo_Shutdown	0x00520B90	cdecl	c3 at 0x00520BAB -- bare `ret`, the void(void) body pops nothing; Origo_Shutdown
+MoveRigidObj_Shutdown	0x0051FED0	cdecl	c3 at 0x0051FEEB -- bare `ret`, the void(void) body pops nothing; MoveRigidObj_Shutdown
+PhysicsObj_Close	0x004FB5A0	cdecl	c3 at 0x004FB5D2 -- bare `ret`, the void(void) body pops nothing; PhysicsObj_Close
+PlaceExplosiveTBA_Close	0x00438C10	cdecl	c3 at 0x00438C2B -- bare `ret`, the void(void) body pops nothing; PlaceExplosiveTBA_Close
+SmoothQTask_Close	0x0051F560	cdecl	c3 at 0x0051F57B -- bare `ret`, the void(void) body pops nothing; SmoothQTask_Close
+Radio_Close	0x0043B2D0	cdecl	c3 at 0x0043B2EB -- bare `ret`, the void(void) body pops nothing; Radio_Close
+LODSettings_Shutdown	0x004EDC60	cdecl	c3 at 0x004EDCA0 -- bare `ret`, the void(void) body pops nothing; LODSettings_Shutdown
+ScreenGrab_Close	0x004EE690	cdecl	c3 at 0x004EE6AB -- bare `ret`, the void(void) body pops nothing; ScreenGrab_Close
+TextureModifier_Shutdown	0x00506CB0	cdecl	c3 at 0x00506CCB -- bare `ret`, the void(void) body pops nothing; TextureModifier_Shutdown
+Wire_Close	0x0043F800	cdecl	c3 at 0x0043F81B -- bare `ret`, the void(void) body pops nothing; Wire_Close
+RotatingObject_Close	0x004397A0	cdecl	c3 at 0x004397BB -- bare `ret`, the void(void) body pops nothing; RotatingObject_Close
+SCamera_Close	0x00443610	cdecl	c3 at 0x00443650 -- bare `ret`, the void(void) body pops nothing; SCamera_Close
+SCameraControl_Close	0x00440FB0	cdecl	c3 at 0x00440FCB -- bare `ret`, the void(void) body pops nothing; SCameraControl_Close
+SimpointObjGenerator_Close	0x0043BE60	cdecl	c3 at 0x0043BE7B -- bare `ret`, the void(void) body pops nothing; SimpointObjGenerator_Close
+EnvironmentSound_Close	0x004374E0	cdecl	c3 at 0x004374FB -- bare `ret`, the void(void) body pops nothing; EnvironmentSound_Close
+SoundSysMicrophone_Shutdown	0x004EBDB0	cdecl	c3 at 0x004EBDCB -- bare `ret`, the void(void) body pops nothing; SoundSysMicrophone_Shutdown
+Sync_Shutdown	0x00508F30	cdecl	c3 at 0x00508F57 -- bare `ret`, the void(void) body pops nothing; Sync_Shutdown
+Terminal_Close	0x00443E60	cdecl	c3 at 0x00443E7B -- bare `ret`, the void(void) body pops nothing; Terminal_Close
+Car_Close	0x0042FDA0	cdecl	c3 at 0x0042FDBB -- bare `ret`, the void(void) body pops nothing; Car_Close
+Heli_Close	0x00433010	cdecl	c3 at 0x0043302B -- bare `ret`, the void(void) body pops nothing; Heli_Close
+Missile_Close	0x00429A00	cdecl	c3 at 0x00429A1B -- bare `ret`, the void(void) body pops nothing; Missile_Close
+Plane_Close	0x00434DF0	cdecl	c3 at 0x00434E0B -- bare `ret`, the void(void) body pops nothing; Plane_Close
+Grenade_Close	0x00477010	cdecl	c3 at 0x0047702B -- bare `ret`, the void(void) body pops nothing; Grenade_Close
+GunHolder_Close	0x0046EAA0	cdecl	c3 at 0x0046EAC7 -- bare `ret`, the void(void) body pops nothing; GunHolder_Close
+GunPickup_Close	0x0046D3E0	cdecl	c3 at 0x0046D407 -- bare `ret`, the void(void) body pops nothing; GunPickup_Close
+Gun_Close	0x0047AA40	cdecl	c3 at 0x0047AAA2 -- bare `ret`, the void(void) body pops nothing; Gun_Close
+Door_Close	0x00447D00	cdecl	c3 at 0x00447D1B -- bare `ret`, the void(void) body pops nothing; Door_Close
+ElevatorFloorIndicator_Close	0x0043CC50	cdecl	c3 at 0x0043CC6B -- bare `ret`, the void(void) body pops nothing; ElevatorFloorIndicator_Close
+Elevator_Close	0x0043E4C0	cdecl	c3 at 0x0043E4DB -- bare `ret`, the void(void) body pops nothing; Elevator_Close
+HeightMap_Shutdown	0x00507D40	cdecl	c3 at 0x00507D5B -- bare `ret`, the void(void) body pops nothing; HeightMap_Shutdown
+StationaryGun_Close	0x004752E0	cdecl	c3 at 0x004752FB -- bare `ret`, the void(void) body pops nothing; StationaryGun_Close
+Switch_Close	0x00445DC0	cdecl	c3 at 0x00445DDB -- bare `ret`, the void(void) body pops nothing; Switch_Close
+TerrainLightMap_Shutdown	0x004F8FB0	cdecl	c3 at 0x004F8FCB -- bare `ret`, the void(void) body pops nothing; TerrainLightMap_Shutdown
 AnimCam_Create	0x00528760	cdecl	c3 at 0x00528849 -- `ret` with no immediate, cdecl; the body pops no argument
 AnimCam_ReadSelectKeys	0x00529AE0	cdecl	c3 at 0x00529C1C -- `ret` with no immediate, cdecl; the body pops no argument
 D3DTex_GetTMUs	0x0050BB80	cdecl	c3 at 0x0050BB9C -- `ret` with no immediate, cdecl; the body pops no argument

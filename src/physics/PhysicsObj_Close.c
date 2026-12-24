@@ -17,12 +17,12 @@
 
 void PhysicsObj_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x004FB5A0u, "PhysicsObj_Close", 0u);
 
   TaskEvent_Free(globalData_0054e4cc);
   TaskEvent_Free(globalData_0054e4cd);
   TaskEvent_Free(globalData_0054e4ce);
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a774b0) & 0xFFFFULL)))));
+  TaskType_Free(globalData_00a774b0);
   return;
 
 }

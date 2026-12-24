@@ -17,10 +17,10 @@
 
 void Missile_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x00429A00u, "Missile_Close", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_0057bc94));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053bb8c) & 0xFFFFULL)))));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_0057bc94)))));
+  TaskType_Free(globalData_0053bb8c);
   return;
 
 }

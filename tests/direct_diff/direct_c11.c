@@ -31,6 +31,14 @@
 
 uint8_t *g_mem;
 
+/* The src bridge wraps every active body with rt_native_method_enter. This harness
+ * records no native-method trace, so the hook is defined here and does nothing: the
+ * body under test is the same compiled C11 either way. */
+void rt_native_method_enter(uint32_t addr, const char *name, unsigned arg_count, ...)
+{
+    (void)addr; (void)name; (void)arg_count;
+}
+
 void AppContext_SetCountry(const char *text);
 
 static void call_SetCountry(const uint32_t *args)
