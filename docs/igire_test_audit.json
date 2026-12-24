@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "6e017cb5eec59f2fa95ce904e448ab8e66ab85f7",
-  "branch": "swarm2700/indirect-call-batch10",
-  "describe": "6e017cb5e Record golden vectors and review evidence for batch 10",
-  "base": "345a3eae6838d05fe8126715c88f0e24da21bff4",
-  "develop": "ec48f11fca81abf4075eba674e2ae835ef6c8efc"
+  "head": "a892c359ed72a61708629213d871821a18fd6ae2",
+  "branch": "swarm2700/indirect-call-batch11",
+  "describe": "a892c359e Activate MagicObj_RunHandler, Dynamic_Run, Level_Run, SubLevel_Run and Controller_Update",
+  "base": "215ce5a151073238d848bb39a4b36ac1e0241621",
+  "develop": "92f2ab3519d61695f6998b117904abe914b26a8c"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2362,
-  "manifest_entries": 281,
-  "manifest_unique_names": 281,
-  "manifest_unique_addresses": 281,
+  "active_natives": 2399,
+  "manifest_entries": 291,
+  "manifest_unique_names": 291,
+  "manifest_unique_addresses": 291,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2351,
+  "native_test_files": 2392,
   "module_test_files": 60,
   "runtime_test_files": 98,
-  "test_modules_total": 2509,
-  "test_modules_reaching_oracle": 2325
+  "test_modules_total": 2550,
+  "test_modules_reaching_oracle": 2367
  },
  "suite": null,
  "verified_manifest": {
@@ -1304,6 +1304,50 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_VarString_Free.py",
     "retail_oracle_test": "tests/native/test_VarString_Free.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Lzss_AddString",
+    "addr": "0x00530630",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/lzss/Lzss_AddString.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Lzss_AddString.py",
+    "retail_oracle_test": "tests/native/test_Lzss_AddString.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "SectorObject_Create",
+    "addr": "0x004DDF60",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/object/SectorObject_Create.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_SectorObject_Create.py",
+    "retail_oracle_test": "tests/native/test_SectorObject_Create.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "StatusMessageScreen_RemoveLine",
+    "addr": "0x00485D20",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/menu/StatusMessageScreen_RemoveLine.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_StatusMessageScreen_RemoveLine.py",
+    "retail_oracle_test": "tests/native/test_StatusMessageScreen_RemoveLine.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "TaskEvent_WarnLeaks",
+    "addr": "0x00401270",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/qtask/TaskEvent_WarnLeaks.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_TaskEvent_WarnLeaks.py",
+    "retail_oracle_test": "tests/native/test_TaskEvent_WarnLeaks.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
    },
@@ -3121,10 +3165,76 @@
     "retail_oracle_test": "tests/native/test_Offscreen_ClipWindow.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
+   },
+   {
+    "name": "TransContext_Project",
+    "addr": "0x00497F20",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/render/TransContext_Project.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_TransContext_Project.py",
+    "retail_oracle_test": "tests/native/test_TransContext_Project.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "View_Project",
+    "addr": "0x00470EC0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/misc/View_Project.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_View_Project.py",
+    "retail_oracle_test": "tests/native/test_View_Project.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "RainObj_IsCameraOutside",
+    "addr": "0x004F6FE0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/fx/RainObj_IsCameraOutside.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_RainObj_IsCameraOutside.py",
+    "retail_oracle_test": "tests/native/test_RainObj_IsCameraOutside.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Vec2_Normalize",
+    "addr": "0x004B2900",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/core/Vec2_Normalize.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Vec2_Normalize.py",
+    "retail_oracle_test": "tests/native/test_Vec2_Normalize.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Vec2d_Normalize",
+    "addr": "0x004B29A0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/core/Vec2d_Normalize.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Vec2d_Normalize.py",
+    "retail_oracle_test": "tests/native/test_Vec2d_Normalize.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Vec3d_Normalize",
+    "addr": "0x004B3100",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/core/Vec3d_Normalize.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Vec3d_Normalize.py",
+    "retail_oracle_test": "tests/native/test_Vec3d_Normalize.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 281,
-  "with_dedicated_file": 277,
+  "with_retail_oracle_test": 291,
+  "with_dedicated_file": 287,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -3242,6 +3352,10 @@
    "Lzss_Decompress",
    "TaskType_Find",
    "VarString_Free",
+   "Lzss_AddString",
+   "SectorObject_Create",
+   "StatusMessageScreen_RemoveLine",
+   "TaskEvent_WarnLeaks",
    "TaskType_GetMask",
    "TaskEvent_Free",
    "TaskType_Free",
@@ -3406,14 +3520,20 @@
    "Body_GetPointVelocity",
    "TerrainLightMap_SetDrawInfo",
    "StationaryGun_Clamp",
-   "Offscreen_ClipWindow"
+   "Offscreen_ClipWindow",
+   "TransContext_Project",
+   "View_Project",
+   "RainObj_IsCameraOutside",
+   "Vec2_Normalize",
+   "Vec2d_Normalize",
+   "Vec3d_Normalize"
   ]
  },
  "targets": {
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 246,
+  "without_dedicated_test_file": 239,
   "classes": {
    "PARTIALLY_TESTED": 1100,
    "NO_TEST": 2
@@ -5313,10 +5433,10 @@
    {
     "name": "BoneObj_FadeFreeCB",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_BoneObj_FadeFreeCB.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_anim.py"
+    "retail_oracle_tests": "tests/native/test_BoneObj_FadeFreeCB.py"
    },
    {
     "name": "BoneObj_Free",
@@ -5337,18 +5457,18 @@
    {
     "name": "BoneObj_FreeFade",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_BoneObj_FreeFade.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_anim.py"
+    "retail_oracle_tests": "tests/native/test_BoneObj_FreeFade.py"
    },
    {
     "name": "BoneObj_FreeOrientation",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_BoneObj_FreeOrientation.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_anim.py"
+    "retail_oracle_tests": "tests/native/test_BoneObj_FreeOrientation.py"
    },
    {
     "name": "BoneObj_FreeSkeleton",
@@ -7185,7 +7305,7 @@
    {
     "name": "File_CompareTime",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_File_CompareTime.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
     "retail_oracle_tests": "tests/native/test_core.py"
@@ -9729,18 +9849,18 @@
    {
     "name": "ModelLod_LoadTexAnimState",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_ModelLod_LoadTexAnimState.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_render.py"
+    "retail_oracle_tests": "tests/native/test_ModelLod_LoadTexAnimState.py"
    },
    {
     "name": "ModelLod_SaveTexAnimState",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_ModelLod_SaveTexAnimState.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_render.py"
+    "retail_oracle_tests": "tests/native/test_ModelLod_SaveTexAnimState.py"
    },
    {
     "name": "ModelLod_SetTexAnimFrame",
@@ -11273,10 +11393,10 @@
    {
     "name": "SectorObject_Create",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
-    "ledger_status": null,
+    "dedicated_file": "tests/native/test_SectorObject_Create.py",
+    "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_object.py"
+    "retail_oracle_tests": "tests/native/test_SectorObject_Create.py"
    },
    {
     "name": "SectorObject_Delete",
@@ -13345,9 +13465,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2362,
-  "with_passing_retail_comparison": 4,
-  "without_passing_retail_comparison": 2358,
+  "active_natives": 2399,
+  "with_passing_retail_comparison": 5,
+  "without_passing_retail_comparison": 2394,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -13406,6 +13526,7 @@
    "AIGraph_GetType",
    "AIGraph_GetViewCriteria",
    "AIGraph_OnAlloc",
+   "AIGraph_Shutdown",
    "AIIdle_Start",
    "AIKickGrenade_End",
    "AILookAtEvent_Start",
@@ -13511,6 +13632,7 @@
    "Anim_GetInst",
    "Anim_GetLengthTicks",
    "Anim_GetPosKey",
+   "Anim_GetPosKeyCount",
    "AppContext_Close",
    "AppContext_GetCmdLine",
    "AppContext_GetCompileScripts",
@@ -13554,6 +13676,7 @@
    "AppMain_AddWinProcCallback",
    "AppMain_SetRunning",
    "AppMain_WinMain",
+   "App_ResetErrorHandlers",
    "App_SetErrorHandlers",
    "AreaActivate_Activate",
    "AreaActivate_AddCriteria",
@@ -13820,6 +13943,7 @@
    "ControlsMenu_Activate",
    "ControlsMenu_GetParams",
    "ControlsMenu_LoadDefaults",
+   "ControlsMenu_Shutdown",
    "CreateTerrainTileMap",
    "CubeModifier_Create",
    "CubeModifier_Delete",
@@ -13919,6 +14043,7 @@
    "DiscardTerrainArea_GetInfo",
    "DiscardTerrainArea_GetParams",
    "DiscardTerrainArea_Shutdown",
+   "DiscardTerrain_Draw",
    "DiscardTerrain_GetInfo",
    "DiscardTerrain_GetParams",
    "DiscardTerrain_MaskVisible",
@@ -14181,6 +14306,7 @@
    "GlobalLight_Create",
    "GlobalLight_Delete",
    "GlobalLight_GetParams",
+   "GlowTask_Draw",
    "GlowTask_New",
    "GlowTask_Shutdown",
    "Glow_QueueAll",
@@ -14490,6 +14616,7 @@
    "IntroScreen_Delete",
    "Joystick_Acquire",
    "Joystick_InitInput",
+   "Joystick_Shutdown",
    "Keyboard_SetBlocked",
    "Keyboard_SetPresent",
    "Keyboard_VKToDIK",
@@ -14556,6 +14683,7 @@
    "Lexer_Line",
    "Lexer_LineText",
    "Lexer_TextLine",
+   "LightObj_Pop",
    "LightObj_Shutdown",
    "LightSource_Add",
    "Light_Close",
@@ -14594,6 +14722,7 @@
    "LocalDevice_Tell",
    "LocalDevice_Unregister",
    "LocalDevice_Write",
+   "Lzss_AddString",
    "Lzss_ContractNode",
    "Lzss_Decompress",
    "Lzss_FindNextNode",
@@ -14698,6 +14827,8 @@
    "MenuWindow_GetUpdateTextEvent",
    "MenuWindow_New",
    "MenuWindow_Place",
+   "MenuWindow_Shutdown",
+   "Mesh3D_GetBoneWorldVertex",
    "Mesh3D_GetDrawBoneMethod",
    "Mesh3D_GetDrawRigidMethod",
    "Mesh3D_GetDrawSplineMethod",
@@ -14743,6 +14874,7 @@
    "ModelLODSettingsContainer_PreDelete",
    "ModelLODSettings_Delete",
    "ModelLODSettings_GetParams",
+   "ModelLod_Find",
    "ModelLod_GetAttach",
    "ModelLod_GetAttachCount",
    "ModelLod_GetTexAnimCount",
@@ -14909,6 +15041,7 @@
    "PatrolPathCommand_GetType",
    "PatrolPath_Changed",
    "PatrolPath_Close",
+   "PatrolPath_CountCommands",
    "PatrolPath_Create",
    "PatrolPath_Delete",
    "PatrolPath_FromNode",
@@ -14985,6 +15118,7 @@
    "QCube_Reset",
    "QCube_RunCallbacks",
    "QCube_SetDetail",
+   "QCube_Shutdown",
    "QObj_Close",
    "QObj_GetEvent",
    "QObj_GetRenderData",
@@ -14995,6 +15129,7 @@
    "QTaskList_Remove",
    "QVertex_Shutdown",
    "QVertex_ShutdownDriver",
+   "QscGen_Init",
    "QscGen_WriteIndent",
    "QscGen_WriteNewline",
    "QscGen_WriteOpcode",
@@ -15045,6 +15180,7 @@
    "RainObj_CreateHandler",
    "RainObj_DeleteHandler",
    "RainObj_GetParamTableHandler",
+   "RainObj_IsCameraOutside",
    "RainObj_QueueDraw",
    "RainObj_RemoveDrop",
    "Rain_Close",
@@ -15074,12 +15210,14 @@
    "RenderMode_SetMethod",
    "RenderQueue_Add",
    "RenderQueue_Init",
+   "Resource_CompareTime",
    "Resource_Find",
    "Resource_FreeAll",
    "Resource_Hash",
    "Resource_Init",
    "Resource_Register",
    "Resource_Shutdown",
+   "RigidDynCubeObj_Close",
    "RigidDynCubeObj_CollFilter",
    "RigidDynCubeObj_GetEvent0",
    "RigidDynCubeObj_GetEvent1",
@@ -15160,10 +15298,15 @@
    "ScrollListBox_GetParams",
    "ScrollListBox_Shutdown",
    "SectorInteriorObject_GetType",
+   "SectorObject_Create",
    "SectorObject_Delete",
    "SectorObject_GetType",
    "SectorObject_MatchLightmaps",
    "SectorObject_SetModel",
+   "SectorObject_Slot10",
+   "SectorObject_Slot8",
+   "SectorObject_Slot9",
+   "Sector_Close",
    "Sector_Delete",
    "Sector_MoveObject",
    "ShadowTask_Close",
@@ -15399,6 +15542,7 @@
    "StatusMessageScreen_Delete",
    "StatusMessageScreen_GetFont",
    "StatusMessageScreen_GetMessage",
+   "StatusMessageScreen_RemoveLine",
    "StatusMessage_Activate",
    "StatusMessage_Changed",
    "StatusMessage_Close",
@@ -15429,6 +15573,7 @@
    "Switch_Press",
    "SymbolTable_Create",
    "SymbolTable_Destroy",
+   "SymbolTable_Find",
    "SymbolTable_Hash",
    "SymbolTable_Remove",
    "Sync_Create",
@@ -15444,6 +15589,7 @@
    "TagItemString16_GetParams",
    "TagItemString256_Create",
    "TagItemString256_GetParams",
+   "TagItem_Find",
    "TagItem_OnChanged",
    "TagItem_SetParamType",
    "TagItem_Shutdown",
@@ -15453,6 +15599,8 @@
    "TaskEvent_ResetAll",
    "TaskEvent_Set",
    "TaskEvent_Set2",
+   "TaskEvent_WarnLeaks",
+   "TaskNote_Find",
    "TaskNote_Free",
    "TaskNote_GetText",
    "TaskRef_Add",
@@ -15509,6 +15657,7 @@
    "TerrainLightMap_SetDrawInfo",
    "TerrainLightMap_Show",
    "TerrainLightMap_Shutdown",
+   "TerrainMesh_Init",
    "TerrainMesh_SetAmbient",
    "TerrainMesh_SetTextures",
    "TerrainMesh_SetUnusedTextures",
@@ -15557,6 +15706,7 @@
    "Texture_GetSizeId",
    "Texture_ReloadAll",
    "Texture_ResetColorParams",
+   "Texture_Shutdown",
    "Tga_WriteHeader",
    "Timer_GetMs",
    "Timer_Open",
@@ -15576,6 +15726,7 @@
    "TransContext_GetNearClipMethod",
    "TransContext_GetSelectCount",
    "TransContext_Invalidate",
+   "TransContext_Project",
    "TransContext_ProjectView",
    "TransContext_Queue",
    "TransContext_SetAutoNear",
@@ -15596,8 +15747,11 @@
    "VarString_HasExpr",
    "VarString_Init",
    "VarString_ParseId",
+   "Vec2_Normalize",
+   "Vec2d_Normalize",
    "Vec3d_Equal",
    "Vec3d_IsZero",
+   "Vec3d_Normalize",
    "VehiclePart_CollFilter",
    "VehiclePart_Delete",
    "Vehicle_Close",
@@ -15625,6 +15779,7 @@
    "ViewSlot_Free",
    "ViewSlot_GetCurrent",
    "ViewSlot_SetCurrent",
+   "View_Project",
    "Viewport_AddCallback",
    "Viewport_Delete",
    "Viewport_GetCamera",
@@ -15705,6 +15860,7 @@
    "Wire_SetInUse",
    "World_GetEvent0",
    "World_GetEvent1",
+   "World_Shutdown",
    "crt_remove",
    "crt_swap"
   ]
@@ -16816,22 +16972,88 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/ai/AIGraph_Shutdown.json",
+   "path": "tests/golden/anim/BoneObj_SetFrameRate.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "14be3990d Re-record AIGraph_Shutdown after the develop merge"
+   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
   },
   {
-   "path": "tests/golden/vehicle/Missile_CollFilter.json",
+   "path": "tests/golden/core/Vec3_RayPlane.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "89ce46628 Activate AIGraph_Shutdown and pin Missile_CollFilter's 16-bit type compare"
+   "introduced_on_base": "7b4a97ff5 Merge remote-tracking branch 'origin/develop' into capy/x87-batch-9"
   },
   {
-   "path": "tests/native/test_AIGraph_Shutdown.py",
+   "path": "tests/golden/fx/SkyDome_Init.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
+  },
+  {
+   "path": "tests/golden/localdevice/LocalDevice_Register.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
+  },
+  {
+   "path": "tests/golden/misc/LineFilter_SetLevel.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
+  },
+  {
+   "path": "tests/golden/render/TransContext_SetUnk5C.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
+  },
+  {
+   "path": "tests/golden/script/ParamEnum_Init.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
+  },
+  {
+   "path": "tests/native/test_BoneObj_SetFrameRate.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "89ce46628 Activate AIGraph_Shutdown and pin Missile_CollFilter's 16-bit type compare"
+   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
+  },
+  {
+   "path": "tests/native/test_LineFilter_SetLevel.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
+  },
+  {
+   "path": "tests/native/test_LocalDevice_Register.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
+  },
+  {
+   "path": "tests/native/test_ParamEnum_Init.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
+  },
+  {
+   "path": "tests/native/test_SkyDome_Init.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "c8fb6c11b Pass guest code pointers through igi_guest_function for three takes-func-ptr bodies"
+  },
+  {
+   "path": "tests/native/test_TransContext_SetUnk5C.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "47291a8b5 Activate three x87 float-copy natives (batch 8)"
+  },
+  {
+   "path": "tests/native/test_Vec3_RayPlane.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "8f5f80de0 x87 batch 9: activate Vec3_RayPlane"
   }
  ]
 }
