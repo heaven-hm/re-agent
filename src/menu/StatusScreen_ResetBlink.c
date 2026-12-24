@@ -17,8 +17,8 @@
 
 void StatusScreen_ResetBlink(StatusScreen * statusScreen)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(statusScreen));
-  *(uint32_t *)(uintptr_t)(int64_t)((text + 0x4e8)) = 0;
+  rt_native_method_enter(0x004872B0u, "StatusScreen_ResetBlink", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(statusScreen)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statusScreen)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x4e8)))) = 0;
   return;
-
 }

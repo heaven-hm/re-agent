@@ -17,8 +17,8 @@
 
 StatusMessage * StatusMessageScreen_GetMessage(StatusMessageScreen * statusMessageScreen, int intValue)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(statusMessageScreen));
-  int32_t index = (int32_t)(intValue);
-  return (StatusMessage *)igi_guest_ptr((uint32_t)(**((uint32_t **)igi_ptr((uintptr_t)((text + 0x20 + index * 0x102c))))));
-
+  rt_native_method_enter(0x00485D00u, "StatusMessageScreen_GetMessage", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(statusMessageScreen)), (uint64_t)(uint32_t)(intValue));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statusMessageScreen)))));
+  uint32_t slot = *((uint32_t *)igi_ptr((uintptr_t)((text + 0x20 + intValue * 0x102c))));
+  return ((StatusMessage *)igi_ptr((uintptr_t)(igi_guest_ptr(*((uint32_t *)igi_ptr((uintptr_t)(slot)))))));
 }
