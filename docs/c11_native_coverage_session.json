@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2006,
-  "measured_head": "0a1634eeb",
+  "active": 2149,
+  "measured_head": "4e9ca3b4d",
   "measured_at": "2026-12-24",
-  "source": "build/gen/src_dispatch.c from a configure of proj27/analyzer-entry-recovery after merging origin/develop 4e492640d (g_src_compiled_total, g_src_active_total)"
+  "source": "build/gen/src_dispatch.c from a configure of swarm2700/indirect-call-batch3 after merging origin/develop 7a60b541d (g_src_compiled_total, g_src_active_total)"
  }
 }

@@ -121,6 +121,32 @@ class TestSourceBodySafetyRules(unittest.TestCase):
         )
         self.assertIsNone(bridge.takes_function_pointer(body, {"QTaskList_Remove"}))
 
+    def test_a_comment_naming_a_float_is_not_using_one(self) -> None:
+        """A body that documents a float was refused at uses-float-double.
+
+        The token scan read the raw body, so the word `double` in a comment (or in a
+        string) was enough to reject a body that neither declares nor stores one. Only
+        code may be scanned, which is what `clean_body` is for.
+        """
+        body = (
+            "{\n"
+            "  /* retail keeps this in a double; our body stores the integer word */\n"
+            '  const char *note = "double precision is not used here";\n'
+            "  globalData_00548370 = task;\n"
+            "  (void)note;\n"
+            "  return 0;\n}"
+        )
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_a_float_in_code_is_still_rejected(self) -> None:
+        body = "{\n  float scale;\n  scale = (float)task;\n  globalData_00548370 = (uint32_t)scale;\n  return 0;\n}"
+        self.check(body, "uses-float-double")
+
+    def test_a_double_store_in_code_is_still_rejected(self) -> None:
+        body = "{\n  *(double *)igi_ptr((uintptr_t)(task + 8)) = 1.0;\n  return 0;\n}"
+        self.check(body, "uses-float-double")
+
     def test_a_bare_function_name_in_code_is_still_rejected(self) -> None:
         body = "{\n  result[0] = QTaskList_Remove;\n  return 0;\n}"
         self.assertEqual(bridge.takes_function_pointer(body, {"QTaskList_Remove"}), "QTaskList_Remove")
