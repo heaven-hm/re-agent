@@ -17,6 +17,7 @@
 
 void Body_GetPointVelocity(float * floatPtr, Body * body, const float * floatPtr2)
 {
+  rt_native_method_enter(0x004ECF80u, "Body_GetPointVelocity", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(body)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)));
   uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
   uint8_t * body_state = (uint8_t *)igi_ptr((uintptr_t)body);
   uint8_t * param = (uint8_t *)igi_ptr((uintptr_t)floatPtr2);

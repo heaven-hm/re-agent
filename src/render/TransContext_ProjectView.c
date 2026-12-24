@@ -17,6 +17,7 @@
 
 void TransContext_ProjectView(float * floatPtr, const float * floatPtr2)
 {
+  rt_native_method_enter(0x00498000u, "TransContext_ProjectView", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)));
   uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
   uint8_t * vector = (uint8_t *)igi_ptr((uintptr_t)floatPtr2);
   __typeof__(0.0L) reciprocal = (__typeof__(0.0L))1.0 /
