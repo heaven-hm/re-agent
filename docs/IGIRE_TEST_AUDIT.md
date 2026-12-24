@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch5` at `9673ad0ff` - 9673ad0ff Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch5
-**Integration base:** `origin/develop` at `af2b2b71e` (merge-base `9d64e2152`)
+**Branch:** branch `swarm2700/indirect-call-batch5` at `c4743ed77` - c4743ed77 Refresh status table and dispatch count after merging latest develop
+**Integration base:** `origin/develop` at `0528cd02c` (merge-base `f0774074e`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2269 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 2271 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 241 (241 names, 241 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2256 | tree |
+| `tests/native/test_*.py` files | 2258 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 97 | tree |
-| Test modules reaching the retail oracle | 2233 of 2413 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2235 of 2415 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **248 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2260 of 2269 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2262 of 2271 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -66,10 +66,10 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/ai/AIAction_MoveToEvent.json` | test module | b4c37cb76 Activate AIEvent_GetPos from its differential evidence |
-| `tests/golden/ai/AIEvent_GetPos.json` | test module | b4c37cb76 Activate AIEvent_GetPos from its differential evidence |
-| `tests/native/test_AIAction_MoveToEvent.py` | per-function test | 242ead9c6 Fix the AIEvent_GetPos double dereference and activate AIAction_MoveToEvent |
-| `tests/native/test_AIEvent_GetPos.py` | per-function test | b4c37cb76 Activate AIEvent_GetPos from its differential evidence |
+| `tests/golden/ai/AIAction_KickGrenade.json` | test module | fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat |
+| `tests/golden/ai/AIAction_SetCombat.json` | test module | fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat |
+| `tests/native/test_AIAction_KickGrenade.py` | per-function test | fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat |
+| `tests/native/test_AIAction_SetCombat.py` | per-function test | fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat |
 
 ## Test modules in this tree
 
@@ -77,8 +77,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 97 | 97 | 41 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2256 | 2256 | 2132 |
-| **total** | **2413** | **2413** | **2233** |
+| `native` | 2258 | 2258 | 2134 |
+| **total** | **2415** | **2415** | **2235** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -147,11 +147,13 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AIAction_Activate.py` | 1 | 1 | yes |
 | `tests/native/test_AIAction_Dead.py` | 1 | 1 | yes |
 | `tests/native/test_AIAction_Idle.py` | 1 | 1 | yes |
+| `tests/native/test_AIAction_KickGrenade.py` | 1 | 1 | yes |
 | `tests/native/test_AIAction_MoveToEvent.py` | 1 | 1 | yes |
 | `tests/native/test_AIAction_Patrol.py` | 1 | 1 | yes |
 | `tests/native/test_AIAction_PlayAnimation.py` | 1 | 1 | yes |
 | `tests/native/test_AIAction_PlaySound.py` | 1 | 1 | yes |
 | `tests/native/test_AIAction_RunToNode.py` | 1 | 1 | yes |
+| `tests/native/test_AIAction_SetCombat.py` | 1 | 1 | yes |
 | `tests/native/test_AIAction_SetStep.py` | 1 | 1 | yes |
 | `tests/native/test_AIAction_WalkToNode.py` | 1 | 1 | yes |
 | `tests/native/test_AIClaim_IsClaimed.py` | 2 | 2 | yes |
@@ -2419,7 +2421,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/test_ci_suite_split.py` | 3 | 4 | no |
 | `tests/test_coverage_consistency.py` | 4 | 4 | yes |
 | `tests/test_coverage_registry.py` | 7 | 7 | no |
-| `tests/test_coverage_score_register.py` | 6 | 6 | yes |
+| `tests/test_coverage_score_register.py` | 7 | 7 | yes |
 | `tests/test_debt_register_rows.py` | 4 | 4 | no |
 | `tests/test_declared_hang_reality.py` | 4 | 4 | no |
 | `tests/test_declared_non_terminating.py` | 12 | 12 | no |

@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "9673ad0ff0db541fa9a73e1932ef684b638519f7",
+  "head": "c4743ed771663d3a33b9390e8e522d183d11adfb",
   "branch": "swarm2700/indirect-call-batch5",
-  "describe": "9673ad0ff Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch5",
-  "base": "9d64e2152fd630b58f17d0a91efe7b75b1b26058",
-  "develop": "af2b2b71eab5b9f59c003a278366242915f848ce"
+  "describe": "c4743ed77 Refresh status table and dispatch count after merging latest develop",
+  "base": "f0774074ede22d8a0b345ff18627880738d27d56",
+  "develop": "0528cd02c6d5d63e8db42f2ef34475d9b08de0f0"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2269,
+  "active_natives": 2271,
   "manifest_entries": 241,
   "manifest_unique_names": 241,
   "manifest_unique_addresses": 241,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2256,
+  "native_test_files": 2258,
   "module_test_files": 60,
   "runtime_test_files": 97,
-  "test_modules_total": 2413,
-  "test_modules_reaching_oracle": 2233
+  "test_modules_total": 2415,
+  "test_modules_reaching_oracle": 2235
  },
  "suite": null,
  "verified_manifest": {
@@ -2470,7 +2470,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_BackgroundFX_Run.py",
     "retail_oracle_test": "tests/native/test_BackgroundFX_Run.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2481,7 +2481,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_ExplodeMagicObj_Hit.py",
     "retail_oracle_test": "tests/native/test_ExplodeMagicObj_Hit.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2492,7 +2492,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_BoneObj_UpdateAnimDirection.py",
     "retail_oracle_test": "tests/native/test_BoneObj_UpdateAnimDirection.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2503,7 +2503,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_OffscreenBuffer_SetTarget.py",
     "retail_oracle_test": "tests/native/test_OffscreenBuffer_SetTarget.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2514,7 +2514,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_CubeModifier_GetInfo.py",
     "retail_oracle_test": "tests/native/test_CubeModifier_GetInfo.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2547,7 +2547,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_NodeGrid_GetSize.py",
     "retail_oracle_test": "tests/native/test_NodeGrid_GetSize.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2558,7 +2558,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_LevelFlow_GetTicksLeft.py",
     "retail_oracle_test": "tests/native/test_LevelFlow_GetTicksLeft.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2569,7 +2569,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Anim_GetLengthTicks.py",
     "retail_oracle_test": "tests/native/test_Anim_GetLengthTicks.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2580,7 +2580,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Missile_SteerKeyboard.py",
     "retail_oracle_test": "tests/native/test_Missile_SteerKeyboard.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2591,7 +2591,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_HumanPlayer_CheckDeath.py",
     "retail_oracle_test": "tests/native/test_HumanPlayer_CheckDeath.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2602,7 +2602,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_Human_ApplyGravity.py",
     "retail_oracle_test": "tests/native/test_Human_ApplyGravity.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2613,7 +2613,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_LODSettings_Changed.py",
     "retail_oracle_test": "tests/native/test_LODSettings_Changed.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2624,7 +2624,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_ComputerMenu_Create.py",
     "retail_oracle_test": "tests/native/test_ComputerMenu_Create.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2635,7 +2635,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_BandFilter_FillSolid.py",
     "retail_oracle_test": "tests/native/test_BandFilter_FillSolid.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2646,7 +2646,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_BandFilter_FillStripes.py",
     "retail_oracle_test": "tests/native/test_BandFilter_FillStripes.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2657,7 +2657,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_HumanPlayer_UpdateBodyInput.py",
     "retail_oracle_test": "tests/native/test_HumanPlayer_UpdateBodyInput.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2668,7 +2668,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_HumanPlayer_UpdateWeaponInput.py",
     "retail_oracle_test": "tests/native/test_HumanPlayer_UpdateWeaponInput.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    },
    {
@@ -2679,7 +2679,7 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_SoldierRPG_UpdateInput.py",
     "retail_oracle_test": "tests/native/test_SoldierRPG_UpdateInput.py",
-    "ledger_status": null,
+    "ledger_status": "not_tested",
     "oracle_ok": 0
    }
   ],
@@ -12865,13 +12865,14 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2269,
+  "active_natives": 2271,
   "with_passing_retail_comparison": 9,
-  "without_passing_retail_comparison": 2260,
+  "without_passing_retail_comparison": 2262,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
    "AIAction_Idle",
+   "AIAction_MoveToEvent",
    "AIAction_Patrol",
    "AIAction_PlayAnimation",
    "AIAction_PlaySound",
@@ -12898,6 +12899,7 @@
    "AIDetection_Shutdown",
    "AIDetector_RemoveSlot",
    "AIEvent_GetCurrent",
+   "AIEvent_GetPos",
    "AIFallFlat_Start",
    "AIFireAtNode_Start",
    "AIFireAtTask_Start",
@@ -16238,28 +16240,28 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/ai/AIAction_MoveToEvent.json",
+   "path": "tests/golden/ai/AIAction_KickGrenade.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "b4c37cb76 Activate AIEvent_GetPos from its differential evidence"
+   "introduced_on_base": "fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat"
   },
   {
-   "path": "tests/golden/ai/AIEvent_GetPos.json",
+   "path": "tests/golden/ai/AIAction_SetCombat.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "b4c37cb76 Activate AIEvent_GetPos from its differential evidence"
+   "introduced_on_base": "fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat"
   },
   {
-   "path": "tests/native/test_AIAction_MoveToEvent.py",
+   "path": "tests/native/test_AIAction_KickGrenade.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "242ead9c6 Fix the AIEvent_GetPos double dereference and activate AIAction_MoveToEvent"
+   "introduced_on_base": "fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat"
   },
   {
-   "path": "tests/native/test_AIEvent_GetPos.py",
+   "path": "tests/native/test_AIAction_SetCombat.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "b4c37cb76 Activate AIEvent_GetPos from its differential evidence"
+   "introduced_on_base": "fee7ed2f9 Recover the ScriptValue frame for AIAction_KickGrenade and AIAction_SetCombat"
   }
  ]
 }

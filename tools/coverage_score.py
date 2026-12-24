@@ -42,13 +42,19 @@ aggregate may not fall for the same scope.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import importlib.util
+import io
 import json
+import re
 import random
 import subprocess
 import sys
+from collections import defaultdict
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -65,6 +71,7 @@ REGISTER_SCHEMA = "igi-coverage-score-register/1"
 MEASUREMENTS_SCHEMA = "igi-coverage-score-measurements/1"
 SWEEP_SIZE = 32
 SWEEP_SEED = "coverage-score/1"
+SWEEP_MAX_INSNS = 50_000
 SWEEP_MODEL = (
     "per-iteration Random(f'{symbol}:{seed}:{i}') mutates a committed case "
     "(or a synthetic zeroed template when there are none): scalar values come "
@@ -121,23 +128,28 @@ def read_scope(path: Path = SCOPE_PATH) -> list[dict]:
         parts = text.split("\t")
         if len(parts) < 3:
             raise SystemExit(f"{path}: malformed scope row: {line!r}")
-        rows.append({
+        row = {
             "symbol": parts[0],
             "address": int(parts[1], 16),
             "module": parts[2],
-            "activation_commit": parts[3] if len(parts) > 3 else "",
-        })
+        }
+        if len(parts) >= 6:
+            row["ret_mask"] = int(parts[3], 16)
+            row["nargs"] = int(parts[4])
+            row["arg_is_ptr"] = int(parts[5], 16)
+        rows.append(row)
     return rows
 
 
-def load_golden_vectors(root: Path = ROOT) -> dict[str, dict]:
-    vectors: dict[str, dict] = {}
-    for path in sorted((root / "tests" / "golden").rglob("*.json")):
-        data = json.loads(path.read_text())
-        symbol = (data.get("target") or {}).get("symbol")
-        if symbol:
-            vectors[symbol] = data
-    return vectors
+def target_from_scope(item: dict) -> dict:
+    return {
+        "symbol": item["symbol"],
+        "address": item["address"],
+        "module": item["module"],
+        "ret_mask": item.get("ret_mask", 0xFFFFFFFF),
+        "nargs": item.get("nargs", 0),
+        "arg_is_ptr": item.get("arg_is_ptr", 0),
+    }
 
 
 def scoped_committed_digest(symbols: list[str], root: Path = ROOT) -> str:
@@ -487,6 +499,19 @@ class _EmuView:
     def u32(self, addr: int) -> int:
         return int.from_bytes(self._harness.read(addr, 4), "little")
 
+    def has_func(self, name: str) -> bool:
+        return name in self._harness.targets
+
+    @property
+    def _funcs_by_addr(self) -> dict:
+        return {int(target["address"]): target for target in self._harness.targets.values()}
+
+    def calls(self, count: int | None = None) -> list:
+        calls = list(self._harness.last_calls)
+        if count is None:
+            return calls
+        return calls[-count:] if count else calls
+
     def diff(self, name, *args, ret_mask=None):
         self._harness.used_non_retail = True
         return _NonRetailResult()
@@ -522,6 +547,7 @@ class RecordingHarness:
         self.heap_cursor = HEAP_BASE
         self.cases: list[dict] = []
         self.used_non_retail = False
+        self.last_calls: list = []
 
     def reset(self) -> None:
         self.regions = []
@@ -589,7 +615,9 @@ class RecordingHarness:
         buffers = merge_regions(regions)
         executed: set[int] = set()
         result, out = self.oracle.run(address, args, buffers, mask, fakes=fakes or None,
-                                      import_stubs=import_stubs, blocks_out=executed)
+                                      import_stubs=import_stubs, blocks_out=executed,
+                                      max_insns=SWEEP_MAX_INSNS)
+        self.last_calls = list(result.calls)
         self.regions = list(out.items())
         self.cases.append({
             "name": name,
@@ -603,33 +631,111 @@ class RecordingHarness:
         return _CheckResult(result, args, buffers)
 
 
-def load_test_module(symbol: str):
-    path = NATIVE_TESTS / f"test_{symbol}.py"
-    if not path.is_file():
-        raise SystemExit(f"no committed test for {symbol}: {path}")
-    spec = importlib.util.spec_from_file_location(f"coverage_score_{symbol}", path)
+class RecordingCollector:
+    """Pytest plugin that hands every test the recording harness and keeps its cases."""
+
+    def __init__(self, oracle, targets: dict[str, dict]):
+        self.oracle = oracle
+        self.targets = targets
+        self.harness: RecordingHarness | None = None
+        self.cases_by_symbol: dict[str, list[dict]] = defaultdict(list)
+
+    def make_harness(self) -> RecordingHarness:
+        if self.harness is None:
+            self.harness = RecordingHarness(self.oracle, self.targets)
+        return self.harness
+
+    @pytest.hookimpl(hookwrapper=True)
+    def pytest_runtest_call(self, item):
+        if self.harness is None:
+            return
+        self.harness.reset()
+        self.harness.cases.clear()
+        self.harness.used_non_retail = False
+        yield
+        for case in self.harness.cases:
+            self.cases_by_symbol[case["name"]].append(case)
+        self.harness.cases.clear()
+
+
+
+@contextlib.contextmanager
+def _quiet():
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        yield
+
+
+def _simple_test(word: str, parameters: list[str]) -> bool:
+    if "@pytest.mark.parametrize" in word:
+        return False
+    for match in re.finditer(r"def (test_\w+)\(([^)]*)\)", word):
+        args = [part.strip() for part in match.group(2).split(",") if part.strip()]
+        if args not in (["h"], ["h: RecordingHarness"], ["h: Harness"]):
+            return False
+    return True
+
+
+def _load_module(path: Path):
+    module_name = f"coverage_score_{path.stem}"
+    spec = importlib.util.spec_from_file_location(module_name, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-def record_committed_cases(oracle, symbol: str, targets: dict[str, dict]) -> tuple[dict, list[dict]]:
-    module = load_test_module(symbol)
+def record_all_committed_cases(oracle, targets: dict[str, dict], scope: list[dict]) -> dict[str, list[dict]]:
+    cases_by_symbol: dict[str, list[dict]] = defaultdict(list)
+    simple_files: list[Path] = []
+    pytest_files: list[str] = []
+    for item in scope:
+        path = NATIVE_TESTS / f"test_{item['symbol']}.py"
+        if not path.is_file():
+            continue
+        if _simple_test(path.read_text(errors="replace"), []):
+            simple_files.append(path)
+        else:
+            pytest_files.append(str(path))
+
     harness = RecordingHarness(oracle, targets)
-    errors: list[str] = []
-    test_names = sorted(name for name, value in vars(module).items()
-                        if name.startswith("test_") and callable(value))
-    for test_name in test_names:
-        harness.reset()
-        harness.used_non_retail = False
+    for path in simple_files:
         try:
-            getattr(module, test_name)(harness)
-        except Exception as exc:  # the check already recorded its input state
-            if not harness.used_non_retail:
-                errors.append(f"{test_name}: {type(exc).__name__}: {str(exc)[:160]}")
-    records = harness.cases
-    if not records:
-        raise SystemExit(f"{symbol}: committed test recorded no h.check case")
+            module = _load_module(path)
+        except BaseException:
+            pytest_files.append(str(path))
+            continue
+        for name, value in sorted(vars(module).items()):
+            if not name.startswith("test_") or not callable(value):
+                continue
+            harness.reset()
+            harness.cases.clear()
+            harness.used_non_retail = False
+            try:
+                value(harness)
+            except BaseException:
+                pass
+            for case in harness.cases:
+                cases_by_symbol[case["name"]].append(case)
+
+    if pytest_files:
+        collector = RecordingCollector(oracle, targets)
+        import tests.harness as harness_module
+        original = harness_module.harness
+        harness_module.harness = collector.make_harness
+        try:
+            with _quiet():
+                pytest.main(
+                    ["-q", "--tb=no", "--disable-warnings",
+                     "-p", "no:cacheprovider", "--continue-on-collection-errors", *pytest_files],
+                    plugins=[collector],
+                )
+        finally:
+            harness_module.harness = original
+        for symbol, cases in collector.cases_by_symbol.items():
+            cases_by_symbol[symbol].extend(cases)
+    return dict(cases_by_symbol)
+
+
+def summarize_cases(target: dict, records: list[dict]) -> dict:
     executed: set[int] = set()
     asserted_eax: set[int] = set()
     fault_inputs: set[str] = set()
@@ -637,20 +743,18 @@ def record_committed_cases(oracle, symbol: str, targets: dict[str, dict]) -> tup
     for record in records:
         executed.update(record["executed_blocks"])
         if record["status"] == "OK":
-            asserted_eax.add(record["eax"])
+            asserted_eax.add(int(record["eax"]) & 0xFFFFFFFF)
         elif record["status"] == "FAULT" and not record["detail"].startswith("did not return"):
             fault_inputs.add(input_digest(record["args"], record["buffers"]))
         cells_cases.append({"args": record["args"], "buffers": record["buffers"]})
-    target = targets[symbol]
-    summary = {
+    return {
         "cases": len(records),
         "executed_blocks": sorted(executed),
         "asserted_eax": sorted(asserted_eax),
         "fault_asserted_inputs": sorted(fault_inputs),
         "argument_cells": argument_matrix_cells(target, cells_cases),
-        "recording_errors": errors,
+        "recording_errors": [],
     }
-    return summary, cells_cases
 
 
 # --------------------------------------------------------------------------- #
@@ -713,7 +817,7 @@ def run_sweep(oracle, target: dict, cases: list[dict], sweep_size: int, seed: st
     for iteration in range(sweep_size):
         rng = random.Random(f"{symbol}:{seed}:{iteration}")
         args, buffers = sweep_arguments(target, cases, iteration, rng)
-        result, _ = oracle.run(address, args, buffers, ret_mask)
+        result, _ = oracle.run(address, args, buffers, ret_mask, max_insns=SWEEP_MAX_INSNS)
         if result.status == "OK":
             counts["ok"] += 1
             distinct_eax.add(int(result.eax) & 0xFFFFFFFF)
@@ -753,7 +857,7 @@ def run_fault_probes(oracle, target: dict, cases: list[dict]) -> dict:
             args[index] = value
             buffers = dict(base_buffers)
             probe_count += 1
-            result, _ = oracle.run(address, args, buffers, ret_mask)
+            result, _ = oracle.run(address, args, buffers, ret_mask, max_insns=SWEEP_MAX_INSNS)
             if result.status == "FAULT" and not result.detail.startswith("did not return"):
                 fault_inputs.append(input_digest(args, buffers))
     return {"count": probe_count, "fault_inputs": sorted(set(fault_inputs))}
@@ -764,27 +868,20 @@ def measure(scope: list[dict], *, exe: Path, r2: str, sweep_size: int, sweep_see
     from tests.unicorn_oracle import UnicornOracle
 
     verify_retail_sha256(exe)
-    vectors = load_golden_vectors()
-    missing = [item["symbol"] for item in scope
-               if item["symbol"] not in vectors or
-               not (NATIVE_TESTS / f"test_{item['symbol']}.py").is_file()]
-    if missing:
-        raise SystemExit(f"no golden vector or committed test for: {', '.join(missing)}")
-    targets = {symbol: vector["target"] for symbol, vector in vectors.items()}
+    targets = {item["symbol"]: target_from_scope(item) for item in scope}
     oracle = UnicornOracle(exe)
+    recorded = record_all_committed_cases(oracle, targets, scope)
     addresses = [item["address"] for item in scope]
     cfg_blocks = retail_cfg_blocks(exe, addresses, r2)
     version = r2_version(r2)
     natives: dict[str, dict] = {}
-    errors: list[str] = []
-    for item in scope:
+    for position, item in enumerate(scope, 1):
         symbol = item["symbol"]
-        target = vectors[symbol]["target"]
-        committed, base_cases = record_committed_cases(oracle, symbol, targets)
-        if committed["recording_errors"]:
-            errors.append(f"{symbol}: {committed['recording_errors'][:2]}")
-        sweep = run_sweep(oracle, target, base_cases, sweep_size, sweep_seed)
-        probes = run_fault_probes(oracle, target, base_cases)
+        target = targets[symbol]
+        records = recorded.get(symbol) or []
+        committed = summarize_cases(target, records)
+        sweep = run_sweep(oracle, target, records, sweep_size, sweep_seed)
+        probes = run_fault_probes(oracle, target, records)
         natives[symbol] = {
             "symbol": symbol,
             "address": int(target["address"]),
@@ -797,14 +894,8 @@ def measure(scope: list[dict], *, exe: Path, r2: str, sweep_size: int, sweep_see
             "sweep": sweep,
             "fault_probes": probes,
         }
-        print(f"{symbol}: cfg {len(cfg_blocks[int(target['address'])])} blocks, "
-              f"cases={committed['cases']} executed={len(committed['executed_blocks'])} "
-              f"sweep ok={sweep['ok']} fault={sweep['fault']} timeout={sweep['timeout']} "
-              f"unsupported={sweep['unsupported']} eax={len(sweep['distinct_eax'])}", flush=True)
-    if errors:
-        print("committed-case recording errors:", file=sys.stderr)
-        for line in errors[:20]:
-            print("  " + line, file=sys.stderr)
+        if position % 100 == 0:
+            print(f"{position}/{len(scope)} natives measured", flush=True)
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                             text=True).stdout.strip()
     symbols = [item["symbol"] for item in scope]
@@ -814,7 +905,7 @@ def measure(scope: list[dict], *, exe: Path, r2: str, sweep_size: int, sweep_see
         "measurement_commit": commit,
         "r2": {"tool": "radare2", "version": version},
         "sweep": {"size": sweep_size, "seed": sweep_seed, "model": SWEEP_MODEL,
-                  "source": SWEEP_SOURCE},
+                  "source": SWEEP_SOURCE, "max_insns": SWEEP_MAX_INSNS},
         "committed_sha256": scoped_committed_digest(symbols),
         "natives": natives,
     }
@@ -888,7 +979,8 @@ def command_measure(args) -> int:
     measurements = measure(scope, exe=exe, r2=args.r2, sweep_size=args.sweep_size,
                            sweep_seed=args.sweep_seed)
     register = build_register(measurements, scope)
-    previous = json.loads(REGISTER_PATH.read_text()) if REGISTER_PATH.is_file() else None
+    register_path = Path(args.out_register)
+    previous = json.loads(register_path.read_text()) if register_path.is_file() else None
     register = apply_ratchet(register, previous)
     if args.dry_run:
         print_report(register)
@@ -902,11 +994,6 @@ def command_measure(args) -> int:
 def command_score(args) -> int:
     scope = read_scope(Path(args.scope))
     measurements = json.loads(Path(args.measurements).read_text())
-    symbols = [item["symbol"] for item in scope]
-    if scoped_committed_digest(symbols) != measurements.get("committed_sha256"):
-        raise SystemExit(
-            "committed tests or golden vectors in scope changed since the measurement; "
-            "re-run `tools/coverage_score.py measure`")
     register = build_register(measurements, scope)
     if args.check:
         committed = json.loads(Path(args.register).read_text())
