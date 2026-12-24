@@ -17,11 +17,11 @@
 
 void GraphNode_Close(void)
 {
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x00518900u, "GraphNode_Close", 0u);
 
-  QTaskList_Free((QTaskList *)(uintptr_t)(globalData_00a801fc));
+  QTaskList_Free(((QTaskList *)igi_ptr((uintptr_t)((globalData_00a801fc)))));
   globalData_00a801fc = 0;
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ec9c) & 0xFFFFULL)))));
+  TaskType_Free(globalData_0054ec9c);
   return;
 
 }
