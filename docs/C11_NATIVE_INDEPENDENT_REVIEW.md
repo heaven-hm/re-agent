@@ -38,13 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-<<<<<<< HEAD
-| VERIFIED (total) | 758 |
-| - oracle bucket | 758 |
-=======
-| VERIFIED (total) | 761 |
-| - oracle bucket | 761 |
->>>>>>> origin/develop
+| VERIFIED (total) | 763 |
+| - oracle bucket | 763 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -57,11 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-<<<<<<< HEAD
-| VERIFIED | 758 |
-=======
-| VERIFIED | 761 |
->>>>>>> origin/develop
+| VERIFIED | 763 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9157,15 +9148,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: While building this fixture the bucket sentinel link was found wrong: a removed node's prev link must name the slot that points at it, otherwise List_Remove leaves the bucket head on the freed node and the next lookup loops. Fixed in tests/symbol_table_fixtures.py.
 
-<<<<<<< HEAD
-### `Door_FindNearest` @ `0x00446470`
-
-- Source: `src/world/Door_FindNearest.c`
-- Test: `tests/native/test_Door_FindNearest.py::test_Door_FindNearest_updates_query_when_inside_radius`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00446470, executed in the Unicorn oracle.
-- Fixture provenance: A query point within the seeded radius of the door.
-- Observables compared: query distance and nearest pointer
-=======
 ### `RainObj_MoveDrops` @ `0x004F70B0`
 
 - Source: `src/fx/RainObj_MoveDrops.c`
@@ -9173,25 +9155,11 @@ Oracle bucket (1441 retail-evidenced functions):
 - Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F70B0, executed in the Unicorn oracle.
 - Fixture provenance: Two drop pointers with positions and velocities, rain kill threshold 100.0f; retail advances both positions and keeps the drops above the threshold.
 - Observables compared: d1[0..5], d2[0..5]
->>>>>>> origin/develop
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded
 - Notes: 
 
-<<<<<<< HEAD
-### `Text_GetRect` @ `0x004B6F90`
-
-- Source: `src/menu/Text_GetRect.c`
-- Test: `tests/native/test_Text_GetRect.py::test_Text_GetRect_returns_rounded_text_rect`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B6F90, executed in the Unicorn oracle.
-- Fixture provenance: A text item with fractional coordinates, a one-frame grid width, and a sprite height.
-- Observables compared: rect x, y, width, height
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-=======
 ### `Light_Remove` @ `0x004DAAF0`
 
 - Source: `src/light/Light_Remove.c`
@@ -9239,7 +9207,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
 - Limitations: The non-zero sound-handle branch is not seeded: Sound_Stop would enter the guest sound dispatcher.
 - Notes: The body translates plane+0x834 and the task pointer explicitly through igi_ptr.
->>>>>>> origin/develop
+
+### `Door_FindNearest` @ `0x00446470`
+
+- Source: `src/world/Door_FindNearest.c`
+- Test: `tests/native/test_Door_FindNearest.py::test_Door_FindNearest_updates_query_when_inside_radius`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00446470, executed in the Unicorn oracle.
+- Fixture provenance: A query point within the seeded radius of the door.
+- Observables compared: query distance and nearest pointer
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Text_GetRect` @ `0x004B6F90`
+
+- Source: `src/menu/Text_GetRect.c`
+- Test: `tests/native/test_Text_GetRect.py::test_Text_GetRect_returns_rounded_text_rect`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B6F90, executed in the Unicorn oracle.
+- Fixture provenance: A text item with fractional coordinates, a one-frame grid width, and a sprite height.
+- Observables compared: rect x, y, width, height
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
 
 ## Faulted functions
 
@@ -9343,11 +9334,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-<<<<<<< HEAD
-1. Manually inspect the 2161 retail-evidenced functions; only the entries
-=======
-1. Manually inspect the 2164 retail-evidenced functions; only the entries
->>>>>>> origin/develop
+1. Manually inspect the 2166 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
