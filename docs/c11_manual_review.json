@@ -2290,6 +2290,24 @@
    "test_node": "tests/native/test_BoneObj_AllocOrientation.py::test_BoneObj_AllocOrientation",
    "test_result": "dedicated case green against the retail oracle at 7dbc98201; two mutation rounds reddened every case while the native stayed active"
   },
+  "BoneObj_FadeSelectCB": {
+   "accepted": true,
+   "fixture_provenance": "Fade 0.0f with limit 2.0f advances to 1.0f, computes remaining 0.5f and returns -1.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "fade[0..3]",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D63B0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_advances_fade_and_reports_remaining",
+   "test_result": ""
+  },
   "BoneObj_FindBlendParent": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_BoneObj_FindBlendParent.py builds a chain of 0x80-byte bones in guest memory (flags at +4, parent link at +0x74) and covers a null link, a two-node chain ending on the flag, and a chain that stops one node earlier.",
@@ -2551,6 +2569,24 @@
    "source_inspected": true,
    "test_node": "tests/native/test_CarAI_Close.py::test_CarAI_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "CarAI_GetPedals": {
+   "accepted": true,
+   "fixture_provenance": "Vehicle speed term and large accel produce a throttle over 1.0f; retail clamps throttle to 1.0f and brake to 0 when heading is level and error is not below -5.0.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out_throttle",
+    "out_brake"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00426260, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_clamps_throttle_above_one_and_hyperbolic_brake",
+   "test_result": ""
   },
   "CarDoor_SetOpen": {
    "accepted": true,
@@ -6567,6 +6603,23 @@
    "test_node": "tests/native/test_HumanPlayer_DeactivateHandler.py::test_HumanPlayer_DeactivateHandler_deactivates_an_active_human",
    "test_result": "1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee."
   },
+  "HumanPlayer_FadeFlash": {
+   "accepted": true,
+   "fixture_provenance": "Flash timer 0.5f (<= 1.0), retail subtracts 0.016666668f and stores the result.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "human+0xddc"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411350, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_subtracts_frame_step_below_one",
+   "test_result": ""
+  },
   "HumanPlayer_FadeHitFlash": {
    "accepted": true,
    "fixture_provenance": "Four flash timer floats; retail decrements non-zero values by 0.022222223f and clamps below zero to zero.",
@@ -7045,6 +7098,23 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_HumanView_GetForward.py::test_HumanView_GetForward_copies_matrix_forward_vector",
+   "test_result": ""
+  },
+  "HumanView_WeaponAtTarget": {
+   "accepted": true,
+   "fixture_provenance": "Both float pairs compare equal; retail returns 1.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647D0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_both_pairs_equal_returns_one",
    "test_result": ""
   },
   "Human_ActivateHandler": {

@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 658 |
-| - oracle bucket | 658 |
+| VERIFIED (total) | 661 |
+| - oracle bucket | 661 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 658 |
+| VERIFIED | 661 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -7960,17 +7960,53 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.
 - Notes: Body fix for the analyzer entry-recovery leftovers: the bare callback names were refused at takes-func-ptr and now go through igi_guest_function(); the callees Error_SetHandler, Error_SetExitHandler and Warning_SetHandler were storing an 8-byte CodePointer into a 4-byte slot and now store 32 bits.
 
-### `AIGraph_Shutdown` @ `0x00509650`
+### `HumanPlayer_FadeFlash` @ `0x00411350`
 
-- Source: `src/ai/AIGraph_Shutdown.c`
-- Test: `tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00509650: NodeCriteria_Unregister over the 0x00A7B2D0/0x00A7B2D4/0x00A7B2D8 criteria bits, QTaskList_Free on the list pointer at 0x00A7B2CC, TaskEvent_Free on the byte at 0x0054E83E when it is not the 0xFF sentinel (`cmp al,0xff` at 0x00509684), and TaskType_Free with the 16-bit id at 0x0054E83C (`mov dx, word ptr [0x54e83c]` at 0x0050968C, so the register's upper half is stale, not an argument).
-- Fixture provenance: the fixture seeds a real Mem block behind the list pointer (mem_block + link_mem_blocks), a task-type table entry with used=1 and pooled=0 for the swept id and the event-table slot for the swept byte, then sweeps the type id through 0, 1, 0x7FFF and 0xFFFE and the event byte through the 0xFF sentinel, a live slot 0x05 and slot 0x00, comparing the entry, the event used byte, the two globals and the freed block against retail.
-- Observables compared: eax and the freed task-type entry used byte against retail, the event slot used byte: the 0xFF sentinel must skip TaskEvent_Free while a live slot is cleared, the Mem allocator list and the 0x00A7B2CC/0x0054E83E globals against retail
-- Side effects: N, o, d, e, C, r, i, t, e, r, i, a, _, U, n, r, e, g, i, s, t, e, r, ,,  , Q, T, a, s, k, L, i, s, t, _, F, r, e, e, ,,  , T, a, s, k, E, v, e, n, t, _, F, r, e, e,  , a, n, d,  , T, a, s, k, T, y, p, e, _, F, r, e, e,  , r, u, n,  , f, o, r,  , r, e, a, l,  , o, n,  , b, o, t, h,  , s, i, d, e, s, ;,  , t, h, e,  , f, i, x, t, u, r, e,  , s, e, e, d, s,  , t, h, e,  , s, t, a, t, e,  , e, a, c, h,  , o, f,  , t, h, e, m,  , r, e, a, d, s, .
-- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL on every sweep case); a golden vector recorded from the same case rides with the activation.
-- Limitations: The 32 task-registry records at 0x0057D844 and the nine script slots at 0x0058A9F4 are seeded zero so the TaskRef_Remove and Script_Free branches are not exercised.; The shared callees run on both sides; this record verifies the caller's own arguments and branches, not the callees.
-- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The body no longer carries the decompiler's uninitialised high half into the TaskType_Free argument, and the event byte is compared against its 0xFF sentinel instead of -1.
+- Source: `src/human/HumanPlayer_FadeFlash.c`
+- Test: `tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_subtracts_frame_step_below_one`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411350, executed in the Unicorn oracle.
+- Fixture provenance: Flash timer 0.5f (<= 1.0), retail subtracts 0.016666668f and stores the result.
+- Observables compared: human+0xddc
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `CarAI_GetPedals` @ `0x00426260`
+
+- Source: `src/vehicle/CarAI_GetPedals.c`
+- Test: `tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_clamps_throttle_above_one_and_hyperbolic_brake`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00426260, executed in the Unicorn oracle.
+- Fixture provenance: Vehicle speed term and large accel produce a throttle over 1.0f; retail clamps throttle to 1.0f and brake to 0 when heading is level and error is not below -5.0.
+- Observables compared: out_throttle, out_brake
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BoneObj_FadeSelectCB` @ `0x004D63B0`
+
+- Source: `src/anim/BoneObj_FadeSelectCB.c`
+- Test: `tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_advances_fade_and_reports_remaining`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D63B0, executed in the Unicorn oracle.
+- Fixture provenance: Fade 0.0f with limit 2.0f advances to 1.0f, computes remaining 0.5f and returns -1.
+- Observables compared: fade[0..3], eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanView_WeaponAtTarget` @ `0x004647D0`
+
+- Source: `src/human/HumanView_WeaponAtTarget.c`
+- Test: `tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_both_pairs_equal_returns_one`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647D0, executed in the Unicorn oracle.
+- Fixture provenance: Both float pairs compare equal; retail returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
 
 ## Faulted functions
 
@@ -8074,7 +8110,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2061 retail-evidenced functions; only the entries
+1. Manually inspect the 2064 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

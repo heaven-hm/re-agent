@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 658,
+  "VERIFIED": 661,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 658,
-  "VERIFIED_oracle_bucket": 658,
+  "VERIFIED_total": 661,
+  "VERIFIED_oracle_bucket": 661,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2314
+  "total_records": 2317
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -257099,54 +257099,50 @@
    "status": "VERIFIED"
   },
   {
-   "symbol": "AIGraph_Shutdown",
-   "address": "0x00509650",
-   "module": "ai",
-   "source": "src/ai/AIGraph_Shutdown.c",
-   "signature": "void AIGraph_Shutdown(void)",
+   "symbol": "HumanPlayer_FadeFlash",
+   "address": "0x00411350",
+   "module": "human",
+   "source": "src/human/HumanPlayer_FadeFlash.c",
+   "signature": "void HumanPlayer_FadeFlash(HumanPlayer * humanPlayer)",
    "return_type": "void",
    "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
-    "tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep"
+    "tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_subtracts_frame_step_below_one",
+    "tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_subtracts_larger_step_above_one"
    ],
    "test_files": [
-    "tests/native/test_AIGraph_Shutdown.py"
+    "tests/native/test_HumanPlayer_FadeFlash.py"
    ],
    "test_kinds": {
-    "tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep": "handwritten"
+    "tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_subtracts_frame_step_below_one": "handwritten",
+    "tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_subtracts_larger_step_above_one": "handwritten"
    },
    "fixture_markers": {
-    "setup": [
-     "tests/native/test_AIGraph_Shutdown.py"
+    "mem": [
+     "tests/native/test_HumanPlayer_FadeFlash.py"
     ],
     "watch": [
-     "tests/native/test_AIGraph_Shutdown.py"
-    ],
-    "fakes": [
-     "tests/native/test_AIGraph_Shutdown.py"
+     "tests/native/test_HumanPlayer_FadeFlash.py"
     ],
     "direct_check": [
-     "tests/native/test_AIGraph_Shutdown.py"
-    ],
-    "memory_assert": [
-     "tests/native/test_AIGraph_Shutdown.py"
+     "tests/native/test_HumanPlayer_FadeFlash.py"
     ]
    },
    "ledger": {
     "status": "oracle_verified",
     "counts": {
-     "diff_identical": 0,
+     "diff_identical": 2,
      "diff_different": 0,
      "diff_fault": 0,
-     "src_identical": 12,
+     "src_identical": 0,
      "src_different": 0,
      "src_fault": 0,
-     "oracle_ok": 12,
+     "oracle_ok": 2,
      "oracle_unsupported": 0,
      "oracle_fault": 0
     },
     "detail": "",
-    "verified_cases": 12
+    "verified_cases": 2
    },
    "observable_comparison": {
     "return_eax_vs_retail": true,
@@ -257162,27 +257158,27 @@
     {
      "check": "symbol_address",
      "ok": true,
-     "detail": "symbols.tsv 00509650: AIGraph_Shutdown"
+     "detail": "symbols.tsv 00411350: HumanPlayer_FadeFlash"
     },
     {
      "check": "source_provenance",
      "ok": true,
-     "detail": "src/ai/AIGraph_Shutdown.c: address/name header"
+     "detail": "src/human/HumanPlayer_FadeFlash.c: address/name header"
     },
     {
      "check": "test_nodes_exist",
      "ok": true,
-     "detail": "1 nodes in 1 files (1 existing)"
+     "detail": "2 nodes in 1 files (1 existing)"
     },
     {
      "check": "c11_executed",
      "ok": true,
-     "detail": "src cases: 12"
+     "detail": "src cases: 2"
     },
     {
      "check": "retail_oracle_executed",
      "ok": true,
-     "detail": "oracle_ok: 12"
+     "detail": "oracle_ok: 2"
     },
     {
      "check": "ledger_status_matches",
@@ -257197,26 +257193,364 @@
    ],
    "reasons": [],
    "manual_review": {
-    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
-    "review_commit": "73ad36b6c",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "11aace492",
     "reviewed_at": "2026-12-24",
-    "test_node": "tests/native/test_AIGraph_Shutdown.py::test_AIGraph_Shutdown_sweep",
+    "test_node": "tests/native/test_HumanPlayer_FadeFlash.py::test_HumanPlayer_FadeFlash_subtracts_frame_step_below_one",
     "source_inspected": true,
     "retail_disassembly_inspected": true,
-    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00509650: NodeCriteria_Unregister over the 0x00A7B2D0/0x00A7B2D4/0x00A7B2D8 criteria bits, QTaskList_Free on the list pointer at 0x00A7B2CC, TaskEvent_Free on the byte at 0x0054E83E when it is not the 0xFF sentinel (`cmp al,0xff` at 0x00509684), and TaskType_Free with the 16-bit id at 0x0054E83C (`mov dx, word ptr [0x54e83c]` at 0x0050968C, so the register's upper half is stale, not an argument).",
-    "fixture_provenance": "the fixture seeds a real Mem block behind the list pointer (mem_block + link_mem_blocks), a task-type table entry with used=1 and pooled=0 for the swept id and the event-table slot for the swept byte, then sweeps the type id through 0, 1, 0x7FFF and 0xFFFE and the event byte through the 0xFF sentinel, a live slot 0x05 and slot 0x00, comparing the entry, the event used byte, the two globals and the freed block against retail.",
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411350, executed in the Unicorn oracle.",
+    "fixture_provenance": "Flash timer 0.5f (<= 1.0), retail subtracts 0.016666668f and stores the result.",
     "observables": [
-     "eax and the freed task-type entry used byte against retail",
-     "the event slot used byte: the 0xFF sentinel must skip TaskEvent_Free while a live slot is cleared",
-     "the Mem allocator list and the 0x00A7B2CC/0x0054E83E globals against retail"
+     "human+0xddc"
     ],
-    "side_effects": "NodeCriteria_Unregister, QTaskList_Free, TaskEvent_Free and TaskType_Free run for real on both sides; the fixture seeds the state each of them reads.",
-    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on every sweep case); a golden vector recorded from the same case rides with the activation.",
-    "limitations": [
-     "The 32 task-registry records at 0x0057D844 and the nine script slots at 0x0058A9F4 are seeded zero so the TaskRef_Remove and Script_Free branches are not exercised.",
-     "The shared callees run on both sides; this record verifies the caller's own arguments and branches, not the callees."
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "CarAI_GetPedals",
+   "address": "0x00426260",
+   "module": "vehicle",
+   "source": "src/vehicle/CarAI_GetPedals.c",
+   "signature": "void CarAI_GetPedals(float * floatPtr, float * floatPtr2, CarAI * carAI)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_clamps_throttle_above_one_and_hyperbolic_brake",
+    "tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_negative_throttle_and_braking"
+   ],
+   "test_files": [
+    "tests/native/test_CarAI_GetPedals.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_clamps_throttle_above_one_and_hyperbolic_brake": "handwritten",
+    "tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_negative_throttle_and_braking": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_CarAI_GetPedals.py"
     ],
-    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The body no longer carries the decompiler's uninitialised high half into the TaskType_Free argument, and the event byte is compared against its 0xFF sentinel instead of -1.",
+    "watch": [
+     "tests/native/test_CarAI_GetPedals.py"
+    ],
+    "direct_check": [
+     "tests/native/test_CarAI_GetPedals.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00426260: CarAI_GetPedals"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/vehicle/CarAI_GetPedals.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "11aace492",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_clamps_throttle_above_one_and_hyperbolic_brake",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00426260, executed in the Unicorn oracle.",
+    "fixture_provenance": "Vehicle speed term and large accel produce a throttle over 1.0f; retail clamps throttle to 1.0f and brake to 0 when heading is level and error is not below -5.0.",
+    "observables": [
+     "out_throttle",
+     "out_brake"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "BoneObj_FadeSelectCB",
+   "address": "0x004D63B0",
+   "module": "anim",
+   "source": "src/anim/BoneObj_FadeSelectCB.c",
+   "signature": "int BoneObj_FadeSelectCB(Fade * fade)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_advances_fade_and_reports_remaining",
+    "tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_finishes_fade_and_returns_caller_value"
+   ],
+   "test_files": [
+    "tests/native/test_BoneObj_FadeSelectCB.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_advances_fade_and_reports_remaining": "handwritten",
+    "tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_finishes_fade_and_returns_caller_value": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_BoneObj_FadeSelectCB.py"
+    ],
+    "watch": [
+     "tests/native/test_BoneObj_FadeSelectCB.py"
+    ],
+    "direct_check": [
+     "tests/native/test_BoneObj_FadeSelectCB.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D63B0: BoneObj_FadeSelectCB"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/BoneObj_FadeSelectCB.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "11aace492",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_BoneObj_FadeSelectCB.py::test_BoneObj_FadeSelectCB_advances_fade_and_reports_remaining",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D63B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Fade 0.0f with limit 2.0f advances to 1.0f, computes remaining 0.5f and returns -1.",
+    "observables": [
+     "fade[0..3]",
+     "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanView_WeaponAtTarget",
+   "address": "0x004647D0",
+   "module": "human",
+   "source": "src/human/HumanView_WeaponAtTarget.c",
+   "signature": "char HumanView_WeaponAtTarget(HumanView * humanView)",
+   "return_type": "char",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_both_pairs_equal_returns_one",
+    "tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_mismatched_pair_returns_zero",
+    "tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_unordered_pair_returns_one_like_retail"
+   ],
+   "test_files": [
+    "tests/native/test_HumanView_WeaponAtTarget.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_both_pairs_equal_returns_one": "handwritten",
+    "tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_mismatched_pair_returns_zero": "handwritten",
+    "tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_unordered_pair_returns_one_like_retail": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanView_WeaponAtTarget.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanView_WeaponAtTarget.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004647D0: HumanView_WeaponAtTarget"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanView_WeaponAtTarget.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "11aace492",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_HumanView_WeaponAtTarget.py::test_HumanView_WeaponAtTarget_both_pairs_equal_returns_one",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647D0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Both float pairs compare equal; retail returns 1.",
+    "observables": [
+     "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
     "accepted": true
    },
    "status": "VERIFIED"
