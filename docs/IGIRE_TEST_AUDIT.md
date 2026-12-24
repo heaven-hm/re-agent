@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch5` at `e344ee681` - e344ee681 Refresh status table and dispatch count after merging latest develop
-**Integration base:** `origin/develop` at `1e2c81a2f` (merge-base `0528cd02c`)
+**Branch:** branch `swarm2700/indirect-call-batch5` at `efbdc24e4` - efbdc24e4 Merge remote-tracking branch 'origin/develop' into swarm2700/indirect-call-batch5
+**Integration base:** `origin/develop` at `29aff28e5` (merge-base `1e2c81a2f`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -14,10 +14,10 @@
 | Active C11 natives | 2273 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 249 (249 names, 249 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2266 | tree |
+| `tests/native/test_*.py` files | 2270 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
-| `tests/test_*.py` files | 97 | tree |
-| Test modules reaching the retail oracle | 2243 of 2423 | static scan of oracle entry points |
+| `tests/test_*.py` files | 98 | tree |
+| Test modules reaching the retail oracle | 2248 of 2428 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -62,35 +62,27 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-16 test files exist on the integration base and are absent from this branch: **8** per-function native tests and **8** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+8 test files exist on the integration base and are absent from this branch: **4** per-function native tests and **4** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/anim/AnimScaleTask_Create.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/golden/anim/SplineObjSegment_Delete.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/golden/camera/BinocularOverlay_DrawHandler.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/golden/inputport/InputPort_Run.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/golden/misc/Hemicube_Free.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/golden/render/Grid_Print.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/golden/script/ParamExpression_Parse.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/golden/script/ParamQTaskNote_Copy.json` | test module | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/native/test_AnimScaleTask_Create.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/native/test_BinocularOverlay_DrawHandler.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/native/test_Grid_Print.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/native/test_Hemicube_Free.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/native/test_InputPort_Run.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/native/test_ParamExpression_Parse.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/native/test_ParamQTaskNote_Copy.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
-| `tests/native/test_SplineObjSegment_Delete.py` | per-function test | a0cb62fea Activate the second batch of evidence-only manifest natives |
+| `tests/golden/core/Resource_Find.json` | test module | 13aa27a1f Record the four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
+| `tests/golden/localdevice/LocalDevice_Tell.json` | test module | 13aa27a1f Record the four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
+| `tests/golden/vehicle/Car_GetMountedGun.json` | test module | 13aa27a1f Record the four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
+| `tests/native/test_Car_GetMountedGun.py` | per-function test | d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
+| `tests/native/test_Heli_FindDoor.py` | per-function test | d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
+| `tests/native/test_LocalDevice_Tell.py` | per-function test | d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
+| `tests/native/test_Resource_Find.py` | per-function test | d83c5ce5d Activate four body-return-value natives: Resource_Find, Car_GetMountedGun, Heli_FindDoor, LocalDevice_Tell |
+| `tests/test_difftest_data_restore.py` | test module | 3c15b1092 difftest: restore and compare the whole image window, not .data+.bss only |
 
 ## Test modules in this tree
 
 | Directory | modules | with test functions | reaching retail oracle |
 |---|---:|---:|---:|
-| `(root)` | 97 | 97 | 41 |
+| `(root)` | 98 | 98 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2266 | 2266 | 2142 |
-| **total** | **2423** | **2423** | **2243** |
+| `native` | 2270 | 2270 | 2146 |
+| **total** | **2428** | **2428** | **2248** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -200,7 +192,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AIGraph_ClearRoutes.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_GetDoorCriteria.py` | 1 | 1 | yes |
-| `tests/native/test_AIGraph_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_AIGraph_GetEvent.py` | 2 | 2 | yes |
 | `tests/native/test_AIGraph_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_GetRoute.py` | 1 | 1 | yes |
 | `tests/native/test_AIGraph_GetStairCriteria.py` | 1 | 1 | yes |
@@ -446,6 +438,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Car_GetDefSize.py` | 1 | 1 | yes |
 | `tests/native/test_Car_GetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_Car_GetLight.py` | 1 | 1 | yes |
+| `tests/native/test_Car_GetMountedGun.py` | 1 | 1 | yes |
 | `tests/native/test_Car_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Car_GetSoundParams.py` | 1 | 1 | yes |
 | `tests/native/test_Car_GetType.py` | 1 | 1 | yes |
@@ -511,9 +504,9 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ComputerMenu_SetScreen.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerMenu_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObject_Close.py` | 1 | 1 | yes |
-| `tests/native/test_ComputerObject_GetEvent0.py` | 1 | 1 | yes |
-| `tests/native/test_ComputerObject_GetEvent1.py` | 1 | 1 | yes |
-| `tests/native/test_ComputerObject_GetEvent2.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerObject_GetEvent0.py` | 2 | 2 | yes |
+| `tests/native/test_ComputerObject_GetEvent1.py` | 2 | 2 | yes |
+| `tests/native/test_ComputerObject_GetEvent2.py` | 2 | 2 | yes |
 | `tests/native/test_ComputerObject_New.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObject_SetFlags.py` | 2 | 2 | yes |
 | `tests/native/test_ComputerObjective_Create.py` | 1 | 1 | yes |
@@ -1028,6 +1021,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HeliWheel_Close.py` | 1 | 1 | yes |
 | `tests/native/test_HeliWheel_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Heli_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Heli_FindDoor.py` | 1 | 1 | yes |
 | `tests/native/test_Heli_GetConfigSize.py` | 1 | 1 | yes |
 | `tests/native/test_Heli_GetControlInfo.py` | 1 | 1 | yes |
 | `tests/native/test_Heli_GetParamTable.py` | 1 | 1 | yes |
@@ -1052,9 +1046,9 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanAI_AllocParam.py` | 2 | 2 | yes |
 | `tests/native/test_HumanAI_Create.py` | 1 | 1 | no |
 | `tests/native/test_HumanAI_FindFreeAction.py` | 1 | 1 | yes |
-| `tests/native/test_HumanAI_GetDoorSlot.py` | 1 | 1 | yes |
-| `tests/native/test_HumanAI_GetEvent3Slot.py` | 1 | 1 | yes |
-| `tests/native/test_HumanAI_GetEventSlot.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAI_GetDoorSlot.py` | 2 | 2 | yes |
+| `tests/native/test_HumanAI_GetEvent3Slot.py` | 2 | 2 | yes |
+| `tests/native/test_HumanAI_GetEventSlot.py` | 2 | 2 | yes |
 | `tests/native/test_HumanAI_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAI_GetTarget.py` | 2 | 2 | yes |
 | `tests/native/test_HumanAI_GetTopAction.py` | 2 | 2 | yes |
@@ -1147,8 +1141,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Human_GetAmmoHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Human_GetAttached.py` | 2 | 2 | yes |
 | `tests/native/test_Human_GetClimbObject.py` | 2 | 2 | yes |
-| `tests/native/test_Human_GetEvent0.py` | 1 | 1 | yes |
-| `tests/native/test_Human_GetEvent1.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetEvent0.py` | 2 | 2 | yes |
+| `tests/native/test_Human_GetEvent1.py` | 2 | 2 | yes |
 | `tests/native/test_Human_GetGround.py` | 2 | 2 | yes |
 | `tests/native/test_Human_GetGunshotEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Human_GetIndex.py` | 1 | 1 | yes |
@@ -1304,6 +1298,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_LocalDevice_GetUnused.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_Read.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_Size.py` | 1 | 1 | yes |
+| `tests/native/test_LocalDevice_Tell.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_Write.py` | 1 | 1 | yes |
 | `tests/native/test_Lzss_ContractNode.py` | 2 | 2 | yes |
 | `tests/native/test_Lzss_FindNextNode.py` | 2 | 2 | yes |
@@ -1758,6 +1753,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_RenderMode_SetMethod.py` | 2 | 2 | yes |
 | `tests/native/test_RenderQueue_Add.py` | 1 | 1 | yes |
 | `tests/native/test_RenderQueue_Init.py` | 1 | 1 | yes |
+| `tests/native/test_Resource_Find.py` | 1 | 1 | yes |
 | `tests/native/test_Resource_Hash.py` | 1 | 1 | yes |
 | `tests/native/test_Resource_Init.py` | 1 | 1 | yes |
 | `tests/native/test_Resource_Shutdown.py` | 1 | 1 | yes |
@@ -2446,6 +2442,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/test_declared_hang_reality.py` | 4 | 4 | no |
 | `tests/test_declared_non_terminating.py` | 12 | 12 | no |
 | `tests/test_declared_tool_inputs.py` | 5 | 5 | yes |
+| `tests/test_difftest_data_restore.py` | 1 | 1 | yes |
 | `tests/test_difftest_watchdog.py` | 3 | 3 | no |
 | `tests/test_direct_diff_setcountry.py` | 1 | 1 | yes |
 | `tests/test_dispatch_accounting.py` | 6 | 6 | no |

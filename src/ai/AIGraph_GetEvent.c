@@ -18,7 +18,7 @@
 uint8_t AIGraph_GetEvent(void)
 {
   rt_native_method_enter(0x005096A0u, "AIGraph_GetEvent", 0u);
-  if (globalData_0054e83e == -1) {
+  if (globalData_0054e83e == 0xFF) {
     globalData_0054e83e = TaskEvent_Alloc(0);
   }
   return (uint8_t)(globalData_0054e83e);
