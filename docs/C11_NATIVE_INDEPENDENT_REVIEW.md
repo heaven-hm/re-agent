@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 514 |
-| - oracle bucket | 514 |
+| VERIFIED (total) | 516 |
+| - oracle bucket | 516 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 514 |
+| VERIFIED | 516 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -6208,6 +6208,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void, so eax is not compared.; EFLAGS are not compared by the harness.; crt_free (0x004A6A50) is an import stub faked on both sides; the allocator list updates are real.
 - Notes: Body fix for analyzer entry recovery: the generated body passed the address of the 0x00A43EA0 global instead of the head block it holds, and did not dereference it; rewritten to read the head block and walk the chain through igi_ptr.
 
+### `Script_FindSymbol` @ `0x004BAB80`
+
+- Source: `src/script/Script_FindSymbol.c`
+- Test: `tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_returns_the_looked_up_symbol`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BAB80: `mov eax, [esp+4]; mov ecx, [esp+8]; mov edx, [0xa43e88]; push eax; push ecx; push edx; call 0x4c0620; add esp, 0xc; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.
+- Fixture provenance: the fixture builds a one-bucket symbol table seeded through 0x00A43E88 whose entry matches the queried name, calls Script_FindSymbol(name, out) and compares the returned symbol pointer against the oracle.
+- Observables compared: eax (the looked-up symbol pointer from SymbolTable_Lookup) against retail, and the out slot the lookup wrote, the stack frame and callee-saved registers against retail
+- Side effects: T, h, e,  , c, a, l, l, e, e,  , a, t,  , 0, x, 0, 0, 4, C, 0, 6, 2, 0,  , p, e, r, f, o, r, m, s,  , t, h, e,  , w, r, i, t, e, ;,  , t, h, e,  , c, o, m, p, a, r, e, d,  , m, e, m, o, r, y,  , r, e, g, i, o, n,  , c, o, v, e, r, s,  , w, h, a, t,  , t, h, e,  , f, i, x, t, u, r, e,  , w, a, t, c, h, e, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The callee's own body runs on both sides; this record verifies the caller's return value, not the callee.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.
+
+### `DateTime_FormatMs` @ `0x0052D610`
+
+- Source: `src/datetime/DateTime_FormatMs.c`
+- Test: `tests/native/test_DateTime_FormatMs.py::test_DateTime_FormatMs_returns_the_formatted_length`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052D610: `mov eax, [esp+4]; mov edx, [esp+8]; mov ecx, [eax+0x18]; push ecx; push 0x54f754; push edx; call 0x4a53b3; add esp, 0xc; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.
+- Fixture provenance: the fixture allocates a date-time struct (2024-12-24 09:30:15.250) and a 0x80-byte text buffer, calls DateTime_FormatMs(date_time, text) and compares eax and the written text against the oracle.
+- Observables compared: eax (the formatted length from 0x004A53B3) against retail, and the text buffer the callee wrote, the stack frame and callee-saved registers against retail
+- Side effects: T, h, e,  , c, a, l, l, e, e,  , a, t,  , 0, x, 0, 0, 4, A, 5, 3, B, 3,  , p, e, r, f, o, r, m, s,  , t, h, e,  , w, r, i, t, e, ;,  , t, h, e,  , c, o, m, p, a, r, e, d,  , m, e, m, o, r, y,  , r, e, g, i, o, n,  , c, o, v, e, r, s,  , w, h, a, t,  , t, h, e,  , f, i, x, t, u, r, e,  , w, a, t, c, h, e, s, .
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: The callee's own body runs on both sides; this record verifies the caller's return value, not the callee.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.
+
 ### `QvmAsm_RegisterOps` @ `0x004C0900`
 
 - Source: `src/qtask/QvmAsm_RegisterOps.c`
@@ -6346,7 +6370,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1917 retail-evidenced functions; only the entries
+1. Manually inspect the 1919 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

@@ -11370,6 +11370,46 @@
    "reviewed_at": "2026-12-24",
    "status": "VERIFIED"
   },
+  "DateTime_FormatMs": {
+   "test_node": "tests/native/test_DateTime_FormatMs.py::test_DateTime_FormatMs_returns_the_formatted_length",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052D610: `mov eax, [esp+4]; mov edx, [esp+8]; mov ecx, [eax+0x18]; push ecx; push 0x54f754; push edx; call 0x4a53b3; add esp, 0xc; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.",
+   "fixture_provenance": "the fixture allocates a date-time struct (2024-12-24 09:30:15.250) and a 0x80-byte text buffer, calls DateTime_FormatMs(date_time, text) and compares eax and the written text against the oracle.",
+   "observables": [
+    "eax (the formatted length from 0x004A53B3) against retail, and the text buffer the callee wrote",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "side_effects": "The callee at 0x004A53B3 performs the write; the compared memory region covers what the fixture watches.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "The callee's own body runs on both sides; this record verifies the caller's return value, not the callee."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
+  "Script_FindSymbol": {
+   "test_node": "tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_returns_the_looked_up_symbol",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BAB80: `mov eax, [esp+4]; mov ecx, [esp+8]; mov edx, [0xa43e88]; push eax; push ecx; push edx; call 0x4c0620; add esp, 0xc; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.",
+   "fixture_provenance": "the fixture builds a one-bucket symbol table seeded through 0x00A43E88 whose entry matches the queried name, calls Script_FindSymbol(name, out) and compares the returned symbol pointer against the oracle.",
+   "observables": [
+    "eax (the looked-up symbol pointer from SymbolTable_Lookup) against retail, and the out slot the lookup wrote",
+    "the stack frame and callee-saved registers against retail"
+   ],
+   "side_effects": "The callee at 0x004C0620 performs the write; the compared memory region covers what the fixture watches.",
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "The callee's own body runs on both sides; this record verifies the caller's return value, not the callee."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-24"
+  },
   "QvmAsm_RegisterOps": {
    "test_node": "tests/native/test_QvmAsm_RegisterOps.py::test_QvmAsm_RegisterOps_fills_the_handler_table",
    "source_inspected": true,
@@ -11388,29 +11428,6 @@
     "The body writes only the handler table; nothing else is seeded."
    ],
    "notes": "Body fix for the analyzer entry-recovery leftovers: the bare function names passed to Qvm_SetHandler were refused at takes-func-ptr; they now go through igi_guest_function().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24",
-   "status": "VERIFIED"
-  },
-  "QvmDis_RegisterOps": {
-   "test_node": "tests/native/test_QvmDis_RegisterOps.py::test_QvmDis_RegisterOps_fills_the_handler_table",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C10E0: a loop over opcode 0..0x30 calls Qvm_SetHandler(opcode, 3, QvmDis_OpPlain), then the listed opcodes override slot 3 (QvmDis_OpPush, Qvm_InvokeDataSymbolLoad at 0x004C0E00, QvmDis_OpPushW, QvmDis_OpPushF, QvmDis_OpPushIndexed, QvmDis_OpBranch at 0x004C12E0, QvmDis_OpCall at 0x004C1600) and opcode 7 gets Qvm_OpNotImplemented (0x004BC950); the table base is 0x00A96108.",
-   "fixture_provenance": "tests/native/test_QvmDis_RegisterOps.py seeds the handler table span at 0x00A96108 with zeros (slot 3 of every opcode) and watches every word the registrar writes; no callee is faked.",
-   "observables": [
-    "handler table 0x00A96108..0x00A96498 versus retail",
-    "the per-opcode handler pointer words for opcodes 0..0x30"
-   ],
-   "side_effects": "calls Qvm_SetHandler once per opcode list entry; writes guest code pointers into the handler table",
-   "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the loop bound 0x31 -> 0x30 and QvmDis_OpPushW replaced by QvmDis_OpPushF, both as DiffResult comparisons.",
-   "limitations": [
-    "The recovered signature is void, so eax is not compared.",
-    "EFLAGS are not compared by the harness.",
-    "The body writes only the handler table; nothing else is seeded."
-   ],
-   "notes": "Body fix for the analyzer entry-recovery leftovers: bare function names passed to Qvm_SetHandler (takes-func-ptr) now go through igi_guest_function().",
    "accepted": true,
    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24",
@@ -11435,6 +11452,29 @@
     "The callback names go through igi_guest_function() so no function-pointer value is taken in C."
    ],
    "notes": "Body fix: callback names as bare function pointers (takes-func-ptr) now go through igi_guest_function(); the record table is walked with igi_ptr and the retail 0xc stride.",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24",
+   "status": "VERIFIED"
+  },
+  "QvmDis_RegisterOps": {
+   "test_node": "tests/native/test_QvmDis_RegisterOps.py::test_QvmDis_RegisterOps_fills_the_handler_table",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C10E0: a loop over opcode 0..0x30 calls Qvm_SetHandler(opcode, 3, QvmDis_OpPlain), then the listed opcodes override slot 3 (QvmDis_OpPush, Qvm_InvokeDataSymbolLoad at 0x004C0E00, QvmDis_OpPushW, QvmDis_OpPushF, QvmDis_OpPushIndexed, QvmDis_OpBranch at 0x004C12E0, QvmDis_OpCall at 0x004C1600) and opcode 7 gets Qvm_OpNotImplemented (0x004BC950); the table base is 0x00A96108.",
+   "fixture_provenance": "tests/native/test_QvmDis_RegisterOps.py seeds the handler table span at 0x00A96108 with zeros (slot 3 of every opcode) and watches every word the registrar writes; no callee is faked.",
+   "observables": [
+    "handler table 0x00A96108..0x00A96498 versus retail",
+    "the per-opcode handler pointer words for opcodes 0..0x30"
+   ],
+   "side_effects": "calls Qvm_SetHandler once per opcode list entry; writes guest code pointers into the handler table",
+   "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the loop bound 0x31 -> 0x30 and QvmDis_OpPushW replaced by QvmDis_OpPushF, both as DiffResult comparisons.",
+   "limitations": [
+    "The recovered signature is void, so eax is not compared.",
+    "EFLAGS are not compared by the harness.",
+    "The body writes only the handler table; nothing else is seeded."
+   ],
+   "notes": "Body fix for the analyzer entry-recovery leftovers: bare function names passed to Qvm_SetHandler (takes-func-ptr) now go through igi_guest_function().",
    "accepted": true,
    "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24",
