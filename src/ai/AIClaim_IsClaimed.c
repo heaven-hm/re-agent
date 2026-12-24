@@ -17,22 +17,16 @@
 
 char AIClaim_IsClaimed(void * dataPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
-
-  uintPtr3 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda28));
-  uintPtr2 = globalData_005bda28;
-  while( true ) {
-    uintPtr1 = uintPtr3;
-    if (uintPtr1 == (uint32_t *)0x0) {
-      return (char)(0);
+  rt_native_method_enter(0x004532D0u, "AIClaim_IsClaimed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t claim_address = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t node = globalData_005bda28;
+  uint32_t next_node = *((uint32_t *)igi_ptr((uintptr_t)(node)));
+  while (next_node != 0) {
+    if (*((uint32_t *)igi_ptr((uintptr_t)((node + 8)))) == claim_address) {
+      return 1;
     }
-    if (uintPtr2[2] == task) break;
-    uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr1)));
-    uintPtr2 = uintPtr1;
+    node = next_node;
+    next_node = *((uint32_t *)igi_ptr((uintptr_t)(node)));
   }
-  return (char)(((uint32_t)(((uint64_t)((int3)((uint32_t)uintPtr1 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
-
+  return 0;
 }

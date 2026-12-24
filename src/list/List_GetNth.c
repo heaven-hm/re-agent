@@ -17,24 +17,22 @@
 
 Node * List_GetNth(List * list, int index)
 {
-  uint32_t * list_ptr = (uint32_t *)igi_ptr((uintptr_t)(list));
-  int32_t target_index = (int32_t)(index);
-  uint32_t * previous_node;
-  uint32_t * current_node;
-  int32_t current_index;
-
-  current_index = 0;
-  previous_node = ((uint32_t *)igi_ptr((uintptr_t)(*list_ptr)));
-  current_node = *((uint32_t **)igi_ptr((uintptr_t)(*list_ptr)));
-  while( true ) {
-    if (current_node == (uint32_t *)0x0) {
-      return (Node *)((uint32_t *)0x0);
-    }
-    if (current_index == target_index) break;
-    current_index = current_index + 1;
-    previous_node = current_node;
-    current_node = ((uint32_t *)igi_ptr((uintptr_t)(*current_node)));
+  rt_native_method_enter(0x004CF300u, "List_GetNth", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(list)), (uint64_t)(uint32_t)index);
+  int32_t list_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((list)))));
+  int32_t wanted_index = (int32_t)index;
+  uint32_t current_node = *((uint32_t *)igi_ptr((uintptr_t)(list_address)));
+  uint32_t next_node = *((uint32_t *)igi_ptr((uintptr_t)(current_node)));
+  if (next_node == 0) {
+    return (Node *)0;
   }
-  return (Node *)(previous_node);
-
+  int32_t current_index = 0;
+  while (current_index != wanted_index) {
+    current_node = next_node;
+    next_node = *((uint32_t *)igi_ptr((uintptr_t)(current_node)));
+    current_index += 1;
+    if (next_node == 0) {
+      return (Node *)0;
+    }
+  }
+  return (Node *)igi_ptr((uintptr_t)(igi_guest_ptr(current_node)));
 }

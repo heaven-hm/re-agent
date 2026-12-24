@@ -17,19 +17,20 @@
 
 int Sound_HashBucket(char * text)
 {
-  char * key = (char *)igi_ptr((uintptr_t)(text));
-  char * charPtr1;
-  char charValue2;
-
-  charValue2 = *key;
-  while (charValue2 != '\0') {
-    if (('`' < charValue2) && (charValue2 < '{')) {
-      *key = charValue2 + -0x20;
+  rt_native_method_enter(0x00497450u, "Sound_HashBucket", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  int32_t text_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
+  uint32_t hash = 0;
+  uint32_t factor = 1;
+  int8_t character = *((int8_t *)igi_ptr((uintptr_t)(text_address)));
+  while (character != 0) {
+    if (character >= 'a' && character <= 'z') {
+      character = (int8_t)(character - 0x20);
+      *((int8_t *)igi_ptr((uintptr_t)(text_address))) = character;
     }
-    charPtr1 = key + 1;
-    key = key + 1;
-    charValue2 = *charPtr1;
+    hash = (hash + (uint32_t)((int32_t)character * (int32_t)factor)) % 0x65u;
+    factor = (factor + 0x13eu) & 0xffffu;
+    text_address += 1;
+    character = *((int8_t *)igi_ptr((uintptr_t)(text_address)));
   }
-  return (int)(0);
-
+  return (int)hash;
 }

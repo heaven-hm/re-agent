@@ -17,31 +17,31 @@
 
 IffNode * Iff_FindNextChunk(IffNode * iffNode, int wanted_id)
 {
-  int32_t * node = (int32_t *)igi_ptr((uintptr_t)(iffNode));
-  int32_t chunk_id = (int32_t)(wanted_id);
-  int32_t parent_node;
-  int32_t * next_node;
-
-  if (node == (int32_t *)0x0) {
-    return (IffNode *)((int32_t *)0x0);
+  rt_native_method_enter(0x00517980u, "Iff_FindNextChunk", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(iffNode)), (uint64_t)(uint32_t)wanted_id);
+  int32_t node_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((iffNode)))));
+  int32_t chunk_id = (int32_t)wanted_id;
+  if (node_address == 0) {
+    return (IffNode *)0;
   }
-  do {
-    next_node = ((int32_t *)igi_ptr((uintptr_t)(*node)));
-    if (next_node == (int32_t *)0x0) {
-      if (((int32_t *)igi_ptr((uintptr_t)(node[1]))) == (int32_t *)0x0) {
-        return (IffNode *)((int32_t *)0x0);
+  for (;;) {
+    uint32_t candidate = *((uint32_t *)igi_ptr((uintptr_t)(node_address)));
+    if (candidate == 0) {
+      uint32_t parent_address = *((uint32_t *)igi_ptr((uintptr_t)((node_address + 4))));
+      if (parent_address == 0) {
+        return (IffNode *)0;
       }
-      parent_node = *((int32_t *)igi_ptr((uintptr_t)(node[1])));
-      if (parent_node == 0) {
-        return (IffNode *)((int32_t *)0x0);
+      uint32_t parent_next = *((uint32_t *)igi_ptr((uintptr_t)(parent_address)));
+      if (parent_next == 0) {
+        return (IffNode *)0;
       }
-      next_node = *((int32_t **)igi_ptr((uintptr_t)((parent_node + 8))));
+      candidate = *((uint32_t *)igi_ptr((uintptr_t)((parent_next + 8))));
     }
-    if (next_node == (int32_t *)0x0) {
-      return (IffNode *)((int32_t *)0x0);
+    if (candidate == 0) {
+      return (IffNode *)0;
     }
-    node = next_node;
-  } while (next_node[4] != chunk_id);
-  return (IffNode *)(next_node);
-
+    if ((int32_t)*((uint32_t *)igi_ptr((uintptr_t)((candidate + 0x10)))) == chunk_id) {
+      return (IffNode *)igi_ptr((uintptr_t)(igi_guest_ptr(candidate)));
+    }
+    node_address = (int32_t)candidate;
+  }
 }

@@ -17,23 +17,18 @@
 
 AmmoEntry * AmmoList_Find(AmmoList * ammoList, int intValue)
 {
-  int32_t * list = (int32_t *)igi_ptr((uintptr_t)(ammoList));
-  int32_t itemId = (int32_t)(intValue);
-  int32_t * ptrVal1;
-  int32_t intValue2;
-
-  intValue2 = 0;
-  ptrVal1 = (int32_t *)0x0;
-  if (0 < *list) {
-    ptrVal1 = list + 1;
-    while (*ptrVal1 != itemId) {
-      intValue2 = intValue2 + 1;
-      ptrVal1 = ptrVal1 + 3;
-      if (*list <= intValue2) {
-        return (AmmoEntry *)((int32_t *)0x0);
-      }
+  rt_native_method_enter(0x0047CEE0u, "AmmoList_Find", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ammoList)), (uint64_t)(uint32_t)intValue);
+  int32_t list_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((ammoList)))));
+  uint32_t item_id = (uint32_t)intValue;
+  int32_t entry_count = (int32_t)*((uint32_t *)igi_ptr((uintptr_t)(list_address)));
+  uint32_t entry_address = (uint32_t)(list_address + 4);
+  int32_t entry_index = 0;
+  while (entry_index < entry_count) {
+    if (*((uint32_t *)igi_ptr((uintptr_t)(entry_address))) == item_id) {
+      return (AmmoEntry *)igi_ptr((uintptr_t)(igi_guest_ptr(entry_address)));
     }
+    entry_index += 1;
+    entry_address += 0xc;
   }
-  return (AmmoEntry *)(ptrVal1);
-
+  return (AmmoEntry *)0;
 }

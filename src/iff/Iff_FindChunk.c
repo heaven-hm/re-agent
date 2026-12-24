@@ -17,26 +17,21 @@
 
 IffNode * Iff_FindChunk(IffNode * iffNode, int wanted_id)
 {
-  int32_t form_node = (int32_t)igi_guest_addr((const void *)(iffNode));
-  int32_t chunk_id = (int32_t)(wanted_id);
-  uint32_t * chunk;
-  uint32_t * found_chunk;
-
-  chunk = *((uint32_t **)igi_ptr((uintptr_t)((form_node + 8))));
-  do {
-    if (chunk == (uint32_t *)0x0) {
-      return (IffNode *)((uint32_t *)0x0);
-    }
-    if (chunk[4] == 0x464f524d) {
-      found_chunk = (uint32_t *)((uint32_t * (*)())Iff_FindChunk)(chunk,chunk_id);
-      if (found_chunk != (uint32_t *)0x0) {
-        return (IffNode *)(found_chunk);
+  rt_native_method_enter(0x00517940u, "Iff_FindChunk", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(iffNode)), (uint64_t)(uint32_t)wanted_id);
+  int32_t form_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((iffNode)))));
+  int32_t chunk_id = (int32_t)wanted_id;
+  uint32_t chunk = *((uint32_t *)igi_ptr((uintptr_t)((form_address + 8))));
+  while (chunk != 0) {
+    uint32_t chunk_type = *((uint32_t *)igi_ptr((uintptr_t)((chunk + 0x10))));
+    if (chunk_type == 0x464F524Du) {
+      IffNode * nested_chunk = Iff_FindChunk((IffNode *)igi_ptr((uintptr_t)(igi_guest_ptr(chunk))), chunk_id);
+      if (nested_chunk != (IffNode *)0) {
+        return nested_chunk;
       }
+    } else if ((int32_t)chunk_type == chunk_id) {
+      return (IffNode *)igi_ptr((uintptr_t)(igi_guest_ptr(chunk)));
     }
-    else if (chunk[4] == chunk_id) {
-      return (IffNode *)(chunk);
-    }
-    chunk = ((uint32_t *)igi_ptr((uintptr_t)(*chunk)));
-  } while( true );
-
+    chunk = *((uint32_t *)igi_ptr((uintptr_t)(chunk)));
+  }
+  return (IffNode *)0;
 }
