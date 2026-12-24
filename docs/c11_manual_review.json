@@ -2497,6 +2497,25 @@
    "test_node": "tests/native/test_BoneObj_FindBlendParent.py::test_BoneObj_FindBlendParent",
    "test_result": "dedicated case green against the retail oracle at 7dbc98201; two mutation rounds reddened every case while the native stayed active"
   },
+  "BoneObj_InitAnimInst": {
+   "accepted": true,
+   "fixture_provenance": "A zeroed skeleton table slot, a two-node animation description, and flags selecting the negated global-fade branch.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "anim instance fields",
+    "source offset copies",
+    "negated fade global"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4F60, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BoneObj_InitAnimInst.py::test_BoneObj_InitAnimInst_initialises_an_anim_instance_with_negated_global",
+   "test_result": ""
+  },
   "BoneObj_InitFade": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_BoneObj_InitFade.py places the fade struct at 0x00A00000 and 0x00B00000, sweeps the duration over 0, 1, 0x3F800000, 0x40400000, 0xBF800000, 0xFFFFFFFF and the result over 0, 1, 2, 0x7FFFFFFF, and asserts the four dwords (0, duration, 0x3F800000, result); a third case asserts the next dword is untouched.",
@@ -6588,6 +6607,25 @@
    "source_inspected": true,
    "test_node": "tests/native/test_GunPickup_Close.py::test_GunPickup_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "GunShot_AddBullet": {
+   "accepted": true,
+   "fixture_provenance": "An empty fifteen-slot bullet list, a seeded bullet type with a half-speed float, and one position/direction pair.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "bullet list pointer",
+    "bullet record fields",
+    "list counters"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0047B190, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_GunShot_AddBullet.py::test_GunShot_AddBullet_writes_one_bullet_slot",
+   "test_result": ""
   },
   "GunShot_Close": {
    "accepted": true,
@@ -11594,6 +11632,25 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Qvm_OpBlk.py::test_Qvm_OpBlk_advances_pc",
    "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "Qvm_OpPushF": {
+   "accepted": true,
+   "fixture_provenance": "A seeded Qvm operand stream, stack and type arrays, with the opcode pointer at stream offset four.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "qvm offset increment",
+    "value stack slot",
+    "type stack slot"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004BE9A0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Qvm_OpPushF.py::test_Qvm_OpPushF_pushes_float_from_instruction_stream",
+   "test_result": ""
   },
   "Qvm_OpPushS": {
    "accepted": true,

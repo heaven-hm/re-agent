@@ -17,65 +17,63 @@
 
 void BoneObj_InitAnimInst(AnimInst * animInst, AnimDesc * animDesc, unsigned int uintValue, int intValue, int intValue2, int intValue3)
 {
-  uint32_t * inst = (uint32_t *)igi_ptr((uintptr_t)(animInst));
-  uint32_t * desc = (uint32_t *)igi_ptr((uintptr_t)(animDesc));
-  uint32_t flags = (uint32_t)(uintValue);
-  int32_t skel = (int32_t)(intValue);
-  uint32_t bone = (uint32_t)(intValue2);
-  uint32_t itemId = (uint32_t)(intValue3);
-  uint32_t * uintPtr1;
-  int32_t * ptrVal2;
-  float floatValue3;
-  int32_t entryOffset;
-  int32_t intValue5;
+  rt_native_method_enter(0x004D4F60u, "BoneObj_InitAnimInst", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(animInst)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(animDesc)), (uint64_t)(uint32_t)(uintValue), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2), (uint64_t)(uint32_t)(intValue3));
+  uint32_t inst = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((animInst)))));
+  uint32_t desc = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((animDesc)))));
+  uint32_t skel = (uint32_t)intValue;
+  uint32_t bone = (uint32_t)intValue2;
+  uint32_t item = (uint32_t)intValue3;
+  int32_t entry_offset = (int32_t)(skel * 0x28u);
 
-  entryOffset = skel * 0x28;
-  if (*(int32_t *)(&globalData_00a53910 + entryOffset) == 0) {
-    inst[0xc] = 0;
-  }
-  else {
-    intValue5 = *(int32_t *)(*(int32_t *)(&globalData_00a538fc + entryOffset) + *(int32_t *)(&globalData_00a53900 + entryOffset) * 4) *
-            *(int32_t *)(&globalData_00a53908 + entryOffset) + *(int32_t *)(&globalData_00a538f8 + entryOffset);
-    *(int32_t *)(*(int32_t *)(&globalData_00a5390c + entryOffset) + intValue5) = *(int32_t *)(&globalData_00a53900 + entryOffset);
-    *(int32_t *)(&globalData_00a53900 + entryOffset) = *(int32_t *)(&globalData_00a53900 + entryOffset) + 1;
-    inst[0xc] = intValue5;
-    *(int32_t *)(intValue5 + 0xc) = intValue5 + 0x10;
-    *(int32_t *)inst[0xc] = skel;
-    *(uint32_t *)(inst[0xc] + 4) = 0;
-    *(uint32_t *)(inst[0xc] + 8) = 0;
-    entryOffset = (&globalData_00a542f0)[skel * 3];
-    intValue5 = 0;
-    if (0 < entryOffset) {
-      do {
-        intValue5 = intValue5 + 1;
-        *(uint32_t *)(*(int32_t *)(inst[0xc] + 0xc) + -4 + intValue5 * 4) = 0;
-      } while (intValue5 < entryOffset);
+  if (*(int32_t *)igi_ptr((uintptr_t)(0x00a53910u + (uint32_t)entry_offset)) == 0) {
+    *(uint32_t *)igi_ptr((uintptr_t)(inst + 0x30u)) = 0u;
+  } else {
+    uint32_t table = *(uint32_t *)igi_ptr((uintptr_t)(0x00a538fcu + (uint32_t)entry_offset));
+    uint32_t index = *(uint32_t *)igi_ptr((uintptr_t)(0x00a53900u + (uint32_t)entry_offset));
+    int32_t stride = *(int32_t *)igi_ptr((uintptr_t)(0x00a53908u + (uint32_t)entry_offset));
+    int32_t base = *(int32_t *)igi_ptr((uintptr_t)(0x00a538f8u + (uint32_t)entry_offset));
+    int32_t entry = *(int32_t *)igi_ptr((uintptr_t)(table + index * 4u)) * stride + base;
+    uint32_t entry_map = *(uint32_t *)igi_ptr((uintptr_t)(0x00a5390cu + (uint32_t)entry_offset));
+    *(uint32_t *)igi_ptr((uintptr_t)(entry_map + (uint32_t)entry)) = index;
+    *(uint32_t *)igi_ptr((uintptr_t)(0x00a53900u + (uint32_t)entry_offset)) = index + 1u;
+    *(uint32_t *)igi_ptr((uintptr_t)(inst + 0x30u)) = (uint32_t)entry;
+    *(uint32_t *)igi_ptr((uintptr_t)((uint32_t)entry + 0xcu)) = (uint32_t)entry + 0x10u;
+    *(uint32_t *)igi_ptr((uintptr_t)(uint32_t)entry) = skel;
+    *(uint32_t *)igi_ptr((uintptr_t)((uint32_t)entry + 4u)) = 0u;
+    *(uint32_t *)igi_ptr((uintptr_t)((uint32_t)entry + 8u)) = 0u;
+    entry_offset = *(int32_t *)igi_ptr((uintptr_t)(0x00a542f0u + skel * 0x0cu));
+    for (int32_t bone_index = 1; bone_index <= entry_offset; bone_index++) {
+      uint32_t node_base = *(uint32_t *)igi_ptr((uintptr_t)((uint32_t)entry + 0xcu));
+      *(uint32_t *)igi_ptr((uintptr_t)(node_base + (uint32_t)bone_index * 4u - 4u)) = 0u;
     }
   }
-  *inst = bone;
-  inst[1] = itemId;
-  inst[3] = desc;
-  inst[7] = 0;
-  inst[8] = 0;
-  inst[9] = 0;
-  inst[2] = flags;
-  ptrVal2 = (int32_t *)desc[2];
-  if ((flags & 2) == 0) {
-    uintPtr1 = (uint32_t *)ptrVal2[1];
-    inst[4] = *uintPtr1;
-    inst[5] = uintPtr1[1];
-    inst[6] = uintPtr1[2];
-    floatValue3 = globalData_00a54658;
-    inst[0xb] = 0;
-    inst[10] = floatValue3;
-    return;
+  *(uint32_t *)igi_ptr((uintptr_t)inst) = bone;
+  *(uint32_t *)igi_ptr((uintptr_t)(inst + 4u)) = item;
+  *(uint32_t *)igi_ptr((uintptr_t)(inst + 0xcu)) = desc;
+  *(uint32_t *)igi_ptr((uintptr_t)(inst + 0x1cu)) = 0u;
+  *(uint32_t *)igi_ptr((uintptr_t)(inst + 0x20u)) = 0u;
+  *(uint32_t *)igi_ptr((uintptr_t)(inst + 0x24u)) = 0u;
+  *(uint32_t *)igi_ptr((uintptr_t)(inst + 8u)) = (uint32_t)uintValue;
+  uint32_t data = *(uint32_t *)igi_ptr((uintptr_t)(desc + 8u));
+  if ((uintValue & 2u) == 0u) {
+    uint32_t source = *(uint32_t *)igi_ptr((uintptr_t)(data + 4u));
+    for (int word_index = 0; word_index < 3; word_index++) {
+      *(uint32_t *)igi_ptr((uintptr_t)(inst + 0x10u + (uint32_t)word_index * 4u)) =
+          *(uint32_t *)igi_ptr((uintptr_t)(source + (uint32_t)word_index * 4u));
+    }
+    *(uint32_t *)igi_ptr((uintptr_t)(inst + 0x2cu)) = 0u;
+    *(uint32_t *)igi_ptr((uintptr_t)(inst + 0x28u)) = globalData_00a54658;
+  } else {
+    uint32_t node_count = *(uint32_t *)igi_ptr((uintptr_t)data);
+    uint32_t node_base = *(uint32_t *)igi_ptr((uintptr_t)(data + 4u));
+    uint32_t source = node_base + node_count * 0x28u - 0x28u;
+    for (int word_index = 0; word_index < 3; word_index++) {
+      *(uint32_t *)igi_ptr((uintptr_t)(inst + 0x10u + (uint32_t)word_index * 4u)) =
+          *(uint32_t *)igi_ptr((uintptr_t)(source + (uint32_t)word_index * 4u));
+    }
+    *(uint32_t *)igi_ptr((uintptr_t)(inst + 0x28u)) = globalData_00a54658 ^ 0x80000000u;
+    *(uint32_t *)igi_ptr((uintptr_t)(inst + 0x2cu)) = *(uint32_t *)igi_ptr((uintptr_t)desc);
   }
-  uintPtr1 = (uint32_t *)(ptrVal2[1] + -0x28 + *ptrVal2 * 0x28);
-  inst[4] = *uintPtr1;
-  inst[5] = uintPtr1[1];
-  inst[6] = uintPtr1[2];
-  inst[10] = -globalData_00a54658;
-  inst[0xb] = *desc;
   return;
 
 }
