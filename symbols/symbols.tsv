@@ -2038,7 +2038,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 00469D70	ComputerMap_OnTab	void ComputerMap_OnTab(ComputerItem * computerItem, int * intPtr)	menu	PASS	5/6	callgraph	1.0	PickupTrigger_Invoke28_469D70	ComputerMap_OnTab	reference-placeholder-resolution
 00469DA0	ComputerMap_OnButton	void ComputerMap_OnButton(ComputerButtonItem * computerButtonItem, int * intPtr)	menu	PASS	5/6	callgraph	0.909	AI_SelectTarget_26	ComputerMap_OnButton	reference-placeholder-resolution
 00469FE0	ComputerMap_SetFov	void ComputerMap_SetFov(ComputerMap * computerMap, float floatValue)	menu	PASS	5/6	callgraph	1.0	mapcomp_05	ComputerMap_SetFov	reference-placeholder-resolution
-0046A080	ComputerMap_SetNoise	void ComputerMap_SetNoise(ComputerMap * computerMap, float floatValue, int intValue)	menu	PASS	5/6	callgraph	1.0	AI_UpdateSensors_26	ComputerMap_SetNoise	reference-placeholder-resolution
+0046A080	ComputerMap_SetNoise	void ComputerMap_SetNoise(ComputerMap * computerMap, uint32_t noise_level_bits, int32_t noise_time)	menu	PASS	5/6	callgraph	1.0	AI_UpdateSensors_26	ComputerMap_SetNoise	reference-placeholder-resolution
 0046A0A0	ComputerMap_ClearTarget	void ComputerMap_ClearTarget(ComputerMap * computerMap)	menu	PASS	5/6	callgraph	1.0	AI_CheckSector_26	ComputerMap_ClearTarget	reference-placeholder-resolution
 0046A0D0	ComputerMap_Run	void ComputerMap_Run(ComputerMap * computerMap)	menu	PASS	5/6	callgraph	0.833	PickupTrigger_Invoke29	ComputerMap_Run	reference-verified-callgraph
 0046A200	ComputerMap_ClampCamera	uint32_t ComputerMap_ClampCamera(void)	menu	PASS	5/6	callgraph	1.0	AI_UpdatePatrol_27	ComputerMap_ClampCamera	reference-placeholder-resolution
@@ -2901,7 +2901,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 00495DA0	Stream_Stop	void Stream_Stop(void)	misc	PASS	5/6	callgraph	1.0	Display_OpenDevice_10	Stream_Stop	reference-placeholder-resolution
 00495DF0	Stream_Update	void Stream_Update(void)	misc	PASS	5/6	callgraph	1.0	Display_CloseDevice_10	Stream_Update	reference-placeholder-resolution
 00495E70	Music_SetVolume	void Music_SetVolume(float floatValue, float floatValue2)	sound	PASS	5/6	name-agrees	1.0	Music_SetVolume	Music_SetVolume	catalog
-00495F30	Music_SetSfxVolume	void Music_SetSfxVolume(float floatValue)	sound	PASS	5/6	name-agrees	1.0	Music_SetSfxVolume	Music_SetSfxVolume	catalog
+00495F30	Music_SetSfxVolume	void Music_SetSfxVolume(uint32_t volume_bits)	sound	PASS	5/6	name-agrees	1.0	Music_SetSfxVolume	Music_SetSfxVolume	catalog
 00495F40	CD_Stop	void CD_Stop(void)	misc	PASS	5/6	callgraph	1.0	Display_SetDisplayMode_10	CD_Stop	reference-placeholder-resolution
 00495F70	Sound_Load	uint32_t Sound_Load(char * name)	sound	PASS	5/6	callgraph	1.0	Display_SoundFileSNotValidFo	Sound_Load	reference-verified-callgraph
 00496250	SoundList_Add	void SoundList_Add(SoundList * soundList, int intValue, int intValue2, Sound * sound)	sound	PASS	5/6	callgraph	1.0	Display_SyncVSync_10	SoundList_Add	reference-placeholder-resolution
@@ -3058,7 +3058,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004A26C0	BandFilter_FillSolid	void BandFilter_FillSolid(BandFilter * bandFilter)	fx	PASS	5/6	callgraph	1.0	Camera_UpdateTransform_2	BandFilter_FillSolid	reference-placeholder-resolution
 004A2720	BandFilter_AddNoise	void BandFilter_AddNoise(BandFilter * bandFilter)	fx	PASS	5/6	callgraph	1.0	Camera_SetFieldOfView_2	BandFilter_AddNoise	reference-placeholder-resolution
 004A2800	BandFilter_SetColor	void BandFilter_SetColor(BandFilter * bandFilter, float floatValue, float floatValue2, float floatValue3)	fx	PASS	5/6	callgraph	1.0	Camera_ApplyLineFilter_2	BandFilter_SetColor	reference-placeholder-resolution
-004A28B0	BandFilter_SetFont	void BandFilter_SetFont(const char * text, float floatValue, float floatValue2, float floatValue3, float floatValue4)	fx	PASS	5/6	callgraph	1.0	Camera_ApplyBandFilter_2	BandFilter_SetFont	reference-placeholder-resolution
+004A28B0	BandFilter_SetFont	void BandFilter_SetFont(const char * text, uint32_t value_a, uint32_t value_b, uint32_t count_value, uint32_t distance_value)	fx	PASS	5/6	callgraph	1.0	Camera_ApplyBandFilter_2	BandFilter_SetFont	reference-placeholder-resolution
 004A28F0	BandFilter_NextCamera	void BandFilter_NextCamera(void)	fx	PASS	5/6	callgraph	1.0	Camera_ApplyHandiCam_2	BandFilter_NextCamera	reference-placeholder-resolution
 004A2910	HandiCamFilter_New	HandiCamFilter * HandiCamFilter_New(void * dataPtr, float floatValue, float floatValue2, float floatValue3, float floatValue4)	handicamfilter	PASS	5/6	callgraph	1.0	Camera_ApplyWideScreen_2	HandiCamFilter_New	reference-placeholder-resolution
 004A29A0	HandiCamFilter_Delete	void HandiCamFilter_Delete(HandiCamFilter * handiCamFilter)	handicamfilter	PASS	5/6	callgraph	1.0	BandFilter_Cleanup_2	HandiCamFilter_Delete	reference-placeholder-resolution
@@ -4051,7 +4051,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004D0E50	ModelLod_GetTexAnimStateSize	int ModelLod_GetTexAnimStateSize(ModelLod * lod)	render	PASS	5/6	callgraph	1.0	Render_DrawBoneMesh_3	ModelLod_GetTexAnimStateSize	reference-placeholder-resolution
 004D0E60	ModelLod_SaveTexAnimState	void ModelLod_SaveTexAnimState(ModelLod * modelLod, int * intPtr)	render	PASS	5/6	callgraph	1.0	Render_DrawSplineMesh_3	ModelLod_SaveTexAnimState	reference-placeholder-resolution
 004D0EA0	ModelLod_LoadTexAnimState	void ModelLod_LoadTexAnimState(ModelLod * modelLod, const int * intPtr)	render	PASS	5/6	callgraph	1.0	Render_DrawLightmapMesh_3	ModelLod_LoadTexAnimState	reference-placeholder-resolution
-004D0EE0	Mesh3D_SetLodScale	void Mesh3D_SetLodScale(float floatValue)	render	PASS	5/6	callgraph	1.0	Render_SkinBones_3	Mesh3D_SetLodScale	reference-placeholder-resolution
+004D0EE0	Mesh3D_SetLodScale	void Mesh3D_SetLodScale(uint32_t scale_bits)	render	PASS	5/6	callgraph	1.0	Render_SkinBones_3	Mesh3D_SetLodScale	reference-placeholder-resolution
 004D0EF0	QCube_Init	void QCube_Init(void)	object	PASS	5/6	callgraph	1.0	Render_TransformVertices_3	QCube_Init	reference-placeholder-resolution
 004D11C0	QCube_Reset	void QCube_Reset(void)	object	PASS	5/6	callgraph	1.000	Render_ComputeNormals_3	QCube_Reset	us-multisignal-verified
 004D1220	QCube_Clear	void QCube_Clear(void)	object	PASS	5/6	callgraph	1.000	Render_SetupLighting_3	QCube_Clear	us-multisignal-verified
@@ -4124,7 +4124,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004D5820	BoneObj_GetOrientationCB	int BoneObj_GetOrientationCB(Quat * quat, Bone * bone2, OrientData * orientData)	anim	PASS	5/6	callgraph	1.0	PhysicsRigid_Invoke7	BoneObj_GetOrientationCB	reference-verified-callgraph
 004D5EC0	BoneObj_FadeIn	void BoneObj_FadeIn(Bone * bone2, BlendSource * src, float floatValue, int intValue)	anim	PASS	5/6	callgraph	0.833	Render_DrawLightmapMesh_9	BoneObj_FadeIn	us-multisignal-verified
 004D5F90	BoneObj_AllocFade	Fade * BoneObj_AllocFade(void)	anim	PASS	5/6	callgraph	1.0	Render_SkinBones_9	BoneObj_AllocFade	reference-placeholder-resolution
-004D5FD0	BoneObj_InitFade	void BoneObj_InitFade(Fade * fade, float floatValue, int intValue)	anim	PASS	5/6	callgraph	1.0	Render_TransformVertices_9	BoneObj_InitFade	reference-placeholder-resolution
+004D5FD0	BoneObj_InitFade	void BoneObj_InitFade(Fade * fade, uint32_t duration_bits, int32_t result_value)	anim	PASS	5/6	callgraph	1.0	Render_TransformVertices_9	BoneObj_InitFade	reference-placeholder-resolution
 004D5FF0	BoneObj_BlendTo	void BoneObj_BlendTo(Bone * bone2, BlendNode * blendNode, float floatValue, int intValue)	anim	PASS	5/6	callgraph	0.857	Render_ComputeNormals_9	BoneObj_BlendTo	us-multisignal-verified
 004D6110	Anim_PlayNow	uint32_t Anim_PlayNow(uint32_t object, uint32_t track, uint32_t itemId, uint32_t flags)	anim	PASS	5/6	callgraph	1.0	Render_SetupLighting_9	Anim_PlayNow	reference-placeholder-resolution
 004D6130	Anim_PlayOriented	uint32_t Anim_PlayOriented(uint32_t * object, int32_t track, uint32_t mode, uint32_t quat, int32_t itemId, uint32_t flags, double blend)	anim	PASS	5/6	callgraph	1.0	Render_BindTexture_9	Anim_PlayOriented	reference-placeholder-resolution

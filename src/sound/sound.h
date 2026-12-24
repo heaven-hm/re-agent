@@ -51,7 +51,7 @@ void EnvironmentSound_SetListener(Listener * listener);
 void EnvironmentSound_UpdateAmbient(EnvSound * envSound);
 void EnvironmentSound_UpdateEcho(EnvSound * envSound);
 void EnvironmentSound_UpdateSurfaces(EnvSound * envSound);
-void Music_SetSfxVolume(float floatValue);
+void Music_SetSfxVolume(uint32_t volume_bits);
 void Music_SetVolume(float floatValue, float floatValue2);
 void SoundDefGraph_Create(SoundDefGraph * soundDefGraph, SoundCreateArg * soundCreateArg);
 void SoundDefGraph_Delete(SoundDefGraph * soundDef);
