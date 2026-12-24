@@ -17,30 +17,29 @@
 
 void RigidDynCubeObj_Close(void)
 {
-  uint16_t extraOutVar;
-  int32_t * ptrVal1;
-  int32_t intValue2;
+  rt_native_method_enter(0x004C4820u, "RigidDynCubeObj_Close", 0u);
+  int32_t index;
+  uint32_t slotAddress;
 
+  rt_native_method_enter(0x004C4820u, "RigidDynCubeObj_Close", 0u);
   Task_ClearGlobalFlags((uint32_t)(0x8000000));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00547f42) & 0xFFFFULL)))));
-  intValue2 = 0;
+  /* Retail frees the 16-bit type id with `mov ax, word ptr [0x547f42]`, then restores 0x181. */
+  TaskType_Free((uint16_t)globalData_00547f42);
   globalData_00547f42 = 0x181;
-  if (0 < globalData_00a4433c) {
-    ptrVal1 = &globalData_00b97e24;
-    do {
-      if (*ptrVal1 != 0) {
-        Mem_Free((void *)(uintptr_t)(*ptrVal1));
-        *ptrVal1 = 0;
-      }
-      intValue2 = intValue2 + 1;
-      ptrVal1 = ptrVal1 + 10;
-    } while (intValue2 < globalData_00a4433c);
+  slotAddress = 0x00B97E24u;
+  for (index = 0; index < globalData_00a4433c; index = index + 1) {
+    uint32_t *slot = (uint32_t *)igi_ptr((uintptr_t)slotAddress);
+    if (*slot != 0) {
+      Mem_Free(((void *)igi_ptr((uintptr_t)((*slot)))));
+      *slot = 0;
+    }
+    slotAddress = slotAddress + 0x28u;
   }
-  TaskEvent_Free((uint8_t)globalData_00547f3c);
-  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_00547f3c), 1));
-  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_00547f3c), 2));
-  TaskEvent_Free(igi_subpiece8((const void *)&(globalData_00547f3c), 3));
+  /* Retail frees five event ids read as bytes at 0x00547f3c..0x00547f40. */
+  TaskEvent_Free(*(const uint8_t *)igi_ptr((uintptr_t)0x00547F3Cu));
+  TaskEvent_Free(*(const uint8_t *)igi_ptr((uintptr_t)0x00547F3Du));
+  TaskEvent_Free(*(const uint8_t *)igi_ptr((uintptr_t)0x00547F3Eu));
+  TaskEvent_Free(*(const uint8_t *)igi_ptr((uintptr_t)0x00547F3Fu));
   TaskEvent_Free(globalData_00547f40);
   return;
-
 }

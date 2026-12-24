@@ -17,15 +17,13 @@
 
 void Sector_Close(void)
 {
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
-
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00a5e318));
-  Pool_Free((Pool *)(uintptr_t)(&globalData_00a5e338));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(igi_subpiece16((const void *)&(globalData_00548694), 2)) & 0xFFFFULL)))));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)((uint16_t)globalData_00548694) & 0xFFFFULL)))));
-  TaskType_Free((uint16_t)(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00548698) & 0xFFFFULL)))));
+  rt_native_method_enter(0x004DEE40u, "Sector_Close", 0u);
+  Pool_Free((Pool *)igi_ptr(0x00A5E318u));
+  Pool_Free((Pool *)igi_ptr(0x00A5E338u));
+  /* Retail loads each task type id with `mov r16, word ptr [...]` before TaskType_Free:
+     0x00548696 first, then 0x00548694 and 0x00548698. */
+  TaskType_Free(*(const uint16_t *)igi_ptr((uintptr_t)0x00548696u));
+  TaskType_Free((uint16_t)globalData_00548694);
+  TaskType_Free((uint16_t)globalData_00548698);
   return;
-
 }

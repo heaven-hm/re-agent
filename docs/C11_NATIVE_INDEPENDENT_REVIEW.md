@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 702 |
-| - oracle bucket | 702 |
+| VERIFIED (total) | 704 |
+| - oracle bucket | 704 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 702 |
+| VERIFIED | 704 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -8500,6 +8500,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The empty-stream early-exit branch is swept; literal-copy and back-reference paths are not exercised.
 - Notes: 
 
+### `RigidDynCubeObj_Close` @ `0x004C4820`
+
+- Source: `src/anim/RigidDynCubeObj_Close.c`
+- Test: `tests/native/test_RigidDynCubeObj_Close.py::test_RigidDynCubeObj_Close`
+- Oracle provenance: US retail 0x004C4820: push 0x8000000 / call 0x401f80 (Task_ClearGlobalFlags), mov ax,word ptr [0x547f42] / push eax / call 0x401a20 (TaskType_Free), mov word ptr [0x547f42],0x181, loop over dword [0xa4433c] entries stepping 0x28 from 0xb97e24 freeing each non-zero slot with Mem_Free, then five TaskEvent_Free calls on the bytes 0x00547f3c..0x00547f40 and ret.
+- Fixture provenance: Three cases seed the slot count at 0x00A4433C (0, 1, 2) with live Mem_Alloc-shaped blocks in the first slots of the 0x28-byte table at 0x00B97E24, task-type ids 5, 7 and 0 at 0x00547F42 (pooled=0, used=1) and event bytes 3..7 at 0x00547F3C. crt_free is faked on both sides; the post-call type word, slot dwords, allocator list and event bytes are asserted.
+- Observables compared: type word at 0x00547F42 restored to 0x181, each freed slot dword zeroed in table order, crt_free argument order (Mem_Alloc bases), allocator list and MEM_COUNT restored, event bytes left intact, eax versus retail
+- Side effects: c, l, e, a, r, s,  , g, l, o, b, a, l,  , t, a, s, k,  , f, l, a, g,  , 0, x, 0, 8, 0, 0, 0, 0, 0, 0, ,,  , f, r, e, e, s,  , t, h, e,  , R, i, g, i, d, D, y, n, C, u, b, e, O, b, j,  , t, a, s, k,  , t, y, p, e,  , a, n, d,  , e, a, c, h,  , l, i, v, e,  , s, l, o, t,  , b, l, o, c, k, ,,  , f, r, e, e, s,  , f, i, v, e,  , t, a, s, k,  , e, v, e, n, t, s
+- Test result: 3 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The slot table is exercised at indices 0 and 1 only, with the 0x28 stride verified by the second case.
+- Notes: The decompiler extraOutVar was the dead high half of `mov ax,word ptr [0x547f42]`; the event ids are byte loads (igi_subpiece8 in the decompile), which the body now reads as bytes through igi_ptr, and the slot walk uses an integer address so the bridge accepts it.
+
+### `Sector_Close` @ `0x004DEE40`
+
+- Source: `src/world/Sector_Close.c`
+- Test: `tests/native/test_Sector_Close.py::test_Sector_Close`
+- Oracle provenance: US retail 0x004DEE40: push 0xa5e318 / call 0x4b0b70 (Pool_Free), push 0xa5e338 / call 0x4b0b70, mov ax,word ptr [0x548696] / push eax / call 0x401a20 (TaskType_Free), mov cx,word ptr [0x548694] / push ecx / call 0x401a20, mov dx,word ptr [0x548698] / push edx / call 0x401a20, add esp,0x14, ret.
+- Fixture provenance: One case seeds two Mem_Alloc-shaped blocks (tests/fixtures/res_sprite.py mem_block + link_mem_blocks) behind the pool heads at 0x00A5E318 and 0x00A5E338, and three task-type entries with ids 1, 2 and 3 stored at 0x00548696, 0x00548694 and 0x00548698 (pooled=0, used=1). crt_free (0x004A6A50, imported HeapFree) is faked on both sides; the post-call state (pool heads, allocator list and count, used flags, crt_free arguments) is asserted.
+- Observables compared: pool heads at 0x00A5E318 and 0x00A5E338 zeroed, task-type used flags cleared through TaskType_Free, crt_free argument order (both Mem_Alloc bases), allocator list and MEM_COUNT restored, eax versus retail
+- Side effects: f, r, e, e, s,  , b, o, t, h,  , s, e, c, t, o, r,  , p, o, o, l, s,  , a, n, d,  , t, h, e,  , t, h, r, e, e,  , t, a, s, k,  , t, y, p, e, s
+- Test result: 1 dedicated case passed against retail; golden vector recorded.
+- Limitations: Only one pool/type configuration is exercised; the pooled branch of TaskType_Free is not taken.
+- Notes: The decompiler extraOutVar was the high half of each word loaded by mov r16 before TaskType_Free, so the body passes the 16-bit ids directly; the first free reads the word at 0x00548696 (the decompiled igi_subpiece16 call) and the pool arguments use igi_ptr so the bridge accepts the global address.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -8602,7 +8626,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2105 retail-evidenced functions; only the entries
+1. Manually inspect the 2107 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
