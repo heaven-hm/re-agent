@@ -279353,6 +279353,1448 @@
    ]
   },
   {
+   "address": "0x00404BF0",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Config_SoundOptionsGetMusic.py"
+    ],
+    "mem": [
+     "tests/native/test_Config_SoundOptionsGetMusic.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Config_SoundOptionsGetMusic.py"
+    ],
+    "watch": [
+     "tests/native/test_Config_SoundOptionsGetMusic.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Config_SoundOptionsGetMusic.py::test_Config_SoundOptionsGetMusic_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404BF0: `call 0x404A70` (Config_GetSoundOptions), `movsx eax,byte ptr [eax+0xd]`, the value is written to [esp+0xc], `fild dword [esp+8]` (0x00404C13), `fstp qword [esp+0x14]` (0x00404C2A), `mov dword [esp+0x1c],0x567c74` (0x00404C22) is the ScriptValue type pointer, `rep movsd` copies six dwords from [esp+0xc] to the out pointer and `ret` at 0x00404C35 returns the out pointer. Dwords 1 and 5 are never written by retail.",
+    "fixture_provenance": "tests/native/test_Config_SoundOptionsGetMusic.py seeds the sound-options byte at 0x00BC25AC+0x0d (index 0) with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Config_SoundOptionsGetMusic.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "config",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * Config_SoundOptionsGetMusic(ScriptValue * scriptValue)",
+   "source": "src/config/Config_SoundOptionsGetMusic.c",
+   "status": "VERIFIED",
+   "symbol": "Config_SoundOptionsGetMusic",
+   "test_files": [
+    "tests/native/test_Config_SoundOptionsGetMusic.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Config_SoundOptionsGetMusic.py::test_Config_SoundOptionsGetMusic_writes_the_script_value": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Config_SoundOptionsGetMusic.py::test_Config_SoundOptionsGetMusic_writes_the_script_value"
+   ]
+  },
+  {
+   "address": "0x00404D50",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Config_SoundOptionsGetSpeech.py"
+    ],
+    "mem": [
+     "tests/native/test_Config_SoundOptionsGetSpeech.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Config_SoundOptionsGetSpeech.py"
+    ],
+    "watch": [
+     "tests/native/test_Config_SoundOptionsGetSpeech.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Config_SoundOptionsGetSpeech.py::test_Config_SoundOptionsGetSpeech_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404D50: `call 0x404A70`, `movsx eax,byte ptr [eax+0xe]`, struct at [esp+0xc], `fild dword [esp+8]` (0x00404D73), `fstp qword [esp+0x14]` (0x00404D8A), type pointer 0x567c74 at [esp+0x1c] (0x00404D82), `rep movsd` six dwords, `ret` at 0x00404D95.",
+    "fixture_provenance": "tests/native/test_Config_SoundOptionsGetSpeech.py seeds the sound-options byte at 0x00BC25AC+0x0e with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Config_SoundOptionsGetSpeech.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "config",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * Config_SoundOptionsGetSpeech(ScriptValue * scriptValue)",
+   "source": "src/config/Config_SoundOptionsGetSpeech.c",
+   "status": "VERIFIED",
+   "symbol": "Config_SoundOptionsGetSpeech",
+   "test_files": [
+    "tests/native/test_Config_SoundOptionsGetSpeech.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Config_SoundOptionsGetSpeech.py::test_Config_SoundOptionsGetSpeech_writes_the_script_value": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Config_SoundOptionsGetSpeech.py::test_Config_SoundOptionsGetSpeech_writes_the_script_value"
+   ]
+  },
+  {
+   "address": "0x00404A90",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Config_SoundOptionsGetSoundsEffects.py"
+    ],
+    "mem": [
+     "tests/native/test_Config_SoundOptionsGetSoundsEffects.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Config_SoundOptionsGetSoundsEffects.py"
+    ],
+    "watch": [
+     "tests/native/test_Config_SoundOptionsGetSoundsEffects.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Config_SoundOptionsGetSoundsEffects.py::test_Config_SoundOptionsGetSoundsEffects_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404A90: `call 0x404A70`, `movsx eax,byte ptr [eax+0xc]`, struct at [esp+0xc], `fild dword [esp+8]` (0x00404AB3), `fstp qword [esp+0x14]` (0x00404ACA), type pointer 0x567c74 at [esp+0x1c] (0x00404AC2), `rep movsd` six dwords, `ret` at 0x00404AD5.",
+    "fixture_provenance": "tests/native/test_Config_SoundOptionsGetSoundsEffects.py seeds the sound-options byte at 0x00BC25AC+0x0c with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Config_SoundOptionsGetSoundsEffects.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "config",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * Config_SoundOptionsGetSoundsEffects(ScriptValue * scriptValue)",
+   "source": "src/config/Config_SoundOptionsGetSoundsEffects.c",
+   "status": "VERIFIED",
+   "symbol": "Config_SoundOptionsGetSoundsEffects",
+   "test_files": [
+    "tests/native/test_Config_SoundOptionsGetSoundsEffects.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Config_SoundOptionsGetSoundsEffects.py::test_Config_SoundOptionsGetSoundsEffects_writes_the_script_value": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Config_SoundOptionsGetSoundsEffects.py::test_Config_SoundOptionsGetSoundsEffects_writes_the_script_value"
+   ]
+  },
+  {
+   "address": "0x00404EB0",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Config_SoundOptionsGetReverseStereo.py"
+    ],
+    "mem": [
+     "tests/native/test_Config_SoundOptionsGetReverseStereo.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Config_SoundOptionsGetReverseStereo.py"
+    ],
+    "watch": [
+     "tests/native/test_Config_SoundOptionsGetReverseStereo.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Config_SoundOptionsGetReverseStereo.py::test_Config_SoundOptionsGetReverseStereo_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404EB0: `call 0x404A70`, `movsx eax,byte ptr [eax+0xf]`, struct at [esp+0xc], `fild dword [esp+8]` (0x00404ED3), `fstp qword [esp+0x14]` (0x00404EEA), type pointer 0x567c74 at [esp+0x1c] (0x00404EE2), `rep movsd` six dwords, `ret` at 0x00404EF5.",
+    "fixture_provenance": "tests/native/test_Config_SoundOptionsGetReverseStereo.py seeds the sound-options byte at 0x00BC25AC+0x0f with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Config_SoundOptionsGetReverseStereo.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "config",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * Config_SoundOptionsGetReverseStereo(ScriptValue * scriptValue)",
+   "source": "src/config/Config_SoundOptionsGetReverseStereo.c",
+   "status": "VERIFIED",
+   "symbol": "Config_SoundOptionsGetReverseStereo",
+   "test_files": [
+    "tests/native/test_Config_SoundOptionsGetReverseStereo.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Config_SoundOptionsGetReverseStereo.py::test_Config_SoundOptionsGetReverseStereo_writes_the_script_value": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Config_SoundOptionsGetReverseStereo.py::test_Config_SoundOptionsGetReverseStereo_writes_the_script_value"
+   ]
+  },
+  {
+   "address": "0x00404340",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py"
+    ],
+    "mem": [
+     "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py"
+    ],
+    "watch": [
+     "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 10,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 10,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 10
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404340: `call 0x406220` (Profile_GetActive), `movsx eax,byte ptr [eax+8]`, struct at [esp+0xc], `fild dword [esp+8]` (0x00404363), `fstp qword [esp+0x14]` (0x0040437A), type pointer 0x567c74 at [esp+0x1c] (0x00404372), `rep movsd` six dwords, `ret` at 0x00404385.",
+    "fixture_provenance": "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py seeds the profile index (0 and 1) and the byte at profile+8 with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 10 differential case(s) IDENTICAL against retail in tests/native/test_Config_GameOptionsInputGetBloodEnabled.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "config",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * Config_GameOptionsInputGetBloodEnabled(ScriptValue * scriptValue)",
+   "source": "src/config/Config_GameOptionsInputGetBloodEnabled.c",
+   "status": "VERIFIED",
+   "symbol": "Config_GameOptionsInputGetBloodEnabled",
+   "test_files": [
+    "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Config_GameOptionsInputGetBloodEnabled.py::test_Config_GameOptionsInputGetBloodEnabled_writes_the_script_value"
+   ]
+  },
+  {
+   "address": "0x004049C0",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Config_GraphicOptionsGetTransparency.py"
+    ],
+    "mem": [
+     "tests/native/test_Config_GraphicOptionsGetTransparency.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Config_GraphicOptionsGetTransparency.py"
+    ],
+    "watch": [
+     "tests/native/test_Config_GraphicOptionsGetTransparency.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 10,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 10,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 10
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Config_GraphicOptionsGetTransparency.py::test_Config_GraphicOptionsGetTransparency_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004049C0: `call 0x404590` (Config_GetGraphicOptions), `movsx eax,byte ptr [eax+0x10]`, struct at [esp+0xc], `fild dword [esp+8]` (0x004049E3), `fstp qword [esp+0x14]` (0x004049FA), type pointer 0x567c74 at [esp+0x1c] (0x004049F2), `rep movsd` six dwords, `ret` at 0x00404A05.",
+    "fixture_provenance": "tests/native/test_Config_GraphicOptionsGetTransparency.py seeds the profile index (0 and 1) and the graphic-options byte at +0x10 with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 10 differential case(s) IDENTICAL against retail in tests/native/test_Config_GraphicOptionsGetTransparency.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "config",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * Config_GraphicOptionsGetTransparency(ScriptValue * scriptValue)",
+   "source": "src/config/Config_GraphicOptionsGetTransparency.c",
+   "status": "VERIFIED",
+   "symbol": "Config_GraphicOptionsGetTransparency",
+   "test_files": [
+    "tests/native/test_Config_GraphicOptionsGetTransparency.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Config_GraphicOptionsGetTransparency.py::test_Config_GraphicOptionsGetTransparency_writes_the_script_value": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Config_GraphicOptionsGetTransparency.py::test_Config_GraphicOptionsGetTransparency_writes_the_script_value"
+   ]
+  },
+  {
+   "address": "0x004054F0",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Config_GetNumberOfPlayerProfiles.py"
+    ],
+    "mem": [
+     "tests/native/test_Config_GetNumberOfPlayerProfiles.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Config_GetNumberOfPlayerProfiles.py"
+    ],
+    "watch": [
+     "tests/native/test_Config_GetNumberOfPlayerProfiles.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Config_GetNumberOfPlayerProfiles.py::test_Config_GetNumberOfPlayerProfiles_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004054F0: `mov eax,[0xBC2380]`, `fild dword [0xBC2380]` (0x004054F9), the value is written to [esp+4], `fstp qword [esp+0x10]` (0x0040550D), type pointer 0x567c74 at [esp+0x18] (0x00405517), `rep movsd` six dwords from [esp+8], `ret` at 0x00405526.",
+    "fixture_provenance": "tests/native/test_Config_GetNumberOfPlayerProfiles.py seeds the count at 0x00BC2380 with 0, 5, -1 and both int32 extremes and compares the whole 24-byte ScriptValue.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Config_GetNumberOfPlayerProfiles.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "config",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * Config_GetNumberOfPlayerProfiles(ScriptValue * scriptValue)",
+   "source": "src/config/Config_GetNumberOfPlayerProfiles.c",
+   "status": "VERIFIED",
+   "symbol": "Config_GetNumberOfPlayerProfiles",
+   "test_files": [
+    "tests/native/test_Config_GetNumberOfPlayerProfiles.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Config_GetNumberOfPlayerProfiles.py::test_Config_GetNumberOfPlayerProfiles_writes_the_script_value": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Config_GetNumberOfPlayerProfiles.py::test_Config_GetNumberOfPlayerProfiles_writes_the_script_value"
+   ]
+  },
+  {
+   "address": "0x00488E50",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_LevelFlow_LevelFailed.py"
+    ],
+    "mem": [
+     "tests/native/test_LevelFlow_LevelFailed.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_LevelFlow_LevelFailed.py"
+    ],
+    "watch": [
+     "tests/native/test_LevelFlow_LevelFailed.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_LevelFlow_LevelFailed.py::test_LevelFlow_LevelFailed_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00488E50: `mov eax,[0xBC2360]`, `movsx eax,byte ptr [eax+0x61]`, the value at [esp+0xc], `fild dword [esp+8]` (0x00488E6B), `fstp qword [esp+0x14]` (0x00488E81), type pointer 0x567c74 at [esp+0x1c] (0x00488E79), `rep movsd` six dwords, `ret` at 0x00488E8C.",
+    "fixture_provenance": "tests/native/test_LevelFlow_LevelFailed.py seeds the level-flow pointer at 0x00BC2360 and the byte at +0x61 with 0, 1, 0x7F, 0x80 and 0xFF and compares the whole 24-byte ScriptValue.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_LevelFlow_LevelFailed.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "core",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * LevelFlow_LevelFailed(ScriptValue * scriptValue)",
+   "source": "src/core/LevelFlow_LevelFailed.c",
+   "status": "VERIFIED",
+   "symbol": "LevelFlow_LevelFailed",
+   "test_files": [
+    "tests/native/test_LevelFlow_LevelFailed.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_LevelFlow_LevelFailed.py::test_LevelFlow_LevelFailed_writes_the_script_value": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_LevelFlow_LevelFailed.py::test_LevelFlow_LevelFailed_writes_the_script_value"
+   ]
+  },
+  {
+   "address": "0x00403D90",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Config_IsContentControlPasswordEnabled.py"
+    ],
+    "mem": [
+     "tests/native/test_Config_IsContentControlPasswordEnabled.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Config_IsContentControlPasswordEnabled.py"
+    ],
+    "watch": [
+     "tests/native/test_Config_IsContentControlPasswordEnabled.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Config_IsContentControlPasswordEnabled.py::test_Config_IsContentControlPasswordEnabled_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00403D90: `repne scasb` over the string at 0xBC79C8 gives the length, `fild qword [esp+8]` (0x00403DC5), `fstp qword [esp+0x18]` (0x00403DD8), type pointer 0x567c74 at [esp+0x20] (0x00403DD0), `rep movsd` six dwords from [esp+0x10], `ret` at 0x00403DE3.",
+    "fixture_provenance": "tests/native/test_Config_IsContentControlPasswordEnabled.py seeds the password string at 0x00BC79C8 with lengths 0, 1, 6 and 10 and compares the whole 24-byte ScriptValue.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Config_IsContentControlPasswordEnabled.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "config",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * Config_IsContentControlPasswordEnabled(ScriptValue * scriptValue)",
+   "source": "src/config/Config_IsContentControlPasswordEnabled.c",
+   "status": "VERIFIED",
+   "symbol": "Config_IsContentControlPasswordEnabled",
+   "test_files": [
+    "tests/native/test_Config_IsContentControlPasswordEnabled.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Config_IsContentControlPasswordEnabled.py::test_Config_IsContentControlPasswordEnabled_writes_the_script_value": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Config_IsContentControlPasswordEnabled.py::test_Config_IsContentControlPasswordEnabled_writes_the_script_value"
+   ]
+  },
+  {
+   "address": "0x004057D0",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Config_PlayerGetActiveMission.py"
+    ],
+    "mem": [
+     "tests/native/test_Config_PlayerGetActiveMission.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Config_PlayerGetActiveMission.py"
+    ],
+    "watch": [
+     "tests/native/test_Config_PlayerGetActiveMission.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Config_PlayerGetActiveMission.py::test_Config_PlayerGetActiveMission_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004057D0: `call 0x4B8A20` (Script_GetArgInt) with argument 0 on the ScriptArgs pointer, the profile table is indexed at 0xBC28E8 with stride 0x564, `fild dword [esp+0x2c]` (0x00405812), `fstp qword [esp+0x10]` (0x0040581C), type pointer 0x567c74 at [esp+0x18] (0x004057F0), `rep movsd` six dwords from [esp+8], `ret` at 0x00405827.",
+    "fixture_provenance": "tests/native/test_Config_PlayerGetActiveMission.py drives ScriptArgs through tests.param_fixtures for arguments 0, 1 and 3 and seeds the profile table dwords at 0x00BC28E8+index*0x564; the whole 24-byte ScriptValue is compared.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 3 differential case(s) IDENTICAL against retail in tests/native/test_Config_PlayerGetActiveMission.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "config",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * Config_PlayerGetActiveMission(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)",
+   "source": "src/config/Config_PlayerGetActiveMission.c",
+   "status": "VERIFIED",
+   "symbol": "Config_PlayerGetActiveMission",
+   "test_files": [
+    "tests/native/test_Config_PlayerGetActiveMission.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Config_PlayerGetActiveMission.py::test_Config_PlayerGetActiveMission_writes_the_script_value": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Config_PlayerGetActiveMission.py::test_Config_PlayerGetActiveMission_writes_the_script_value"
+   ]
+  },
+  {
+   "address": "0x0044E740",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_AIFunction_GetScriptIntegerValue.py"
+    ],
+    "mem": [
+     "tests/native/test_AIFunction_GetScriptIntegerValue.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIFunction_GetScriptIntegerValue.py"
+    ],
+    "watch": [
+     "tests/native/test_AIFunction_GetScriptIntegerValue.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_AIFunction_GetScriptIntegerValue.py::test_AIFunction_GetScriptIntegerValue_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044E740: `call 0x4B8A20` (Script_GetArgInt) with argument 0, `mov ecx,[0x5BDA58]`, `mov eax,[ecx+eax*4+0x3ad4]`, `fild dword [esp+0x2c]` (0x0044E77A), `fstp qword [esp+0x10]` (0x0044E784), type pointer 0x567c74 at [esp+0x18] (0x0044E75E), `rep movsd` six dwords from [esp+0x10], `ret` at 0x0044E78F.",
+    "fixture_provenance": "tests/native/test_AIFunction_GetScriptIntegerValue.py drives ScriptArgs through tests.param_fixtures for arguments 0, 1 and 3 and seeds the table base at 0x005BDA58 plus element base+0x3AD4+arg*4; the whole 24-byte ScriptValue is compared.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 3 differential case(s) IDENTICAL against retail in tests/native/test_AIFunction_GetScriptIntegerValue.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "ai",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * AIFunction_GetScriptIntegerValue(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2)",
+   "source": "src/ai/AIFunction_GetScriptIntegerValue.c",
+   "status": "VERIFIED",
+   "symbol": "AIFunction_GetScriptIntegerValue",
+   "test_files": [
+    "tests/native/test_AIFunction_GetScriptIntegerValue.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIFunction_GetScriptIntegerValue.py::test_AIFunction_GetScriptIntegerValue_writes_the_script_value": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_AIFunction_GetScriptIntegerValue.py::test_AIFunction_GetScriptIntegerValue_writes_the_script_value"
+   ]
+  },
+  {
+   "address": "0x00404710",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Config_GraphicOptionsGetDevice.py"
+    ],
+    "mem": [
+     "tests/native/test_Config_GraphicOptionsGetDevice.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Config_GraphicOptionsGetDevice.py"
+    ],
+    "watch": [
+     "tests/native/test_Config_GraphicOptionsGetDevice.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 6,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 6,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 6
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "2e0d64f4c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Config_GraphicOptionsGetDevice.py::test_Config_GraphicOptionsGetDevice_writes_the_script_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00404710: the device count at 0x567C90 bounds a walk over the table at 0x567C98 (stride 0x404) comparing each listed name with the string at +0x13 of Config_GetGraphicOptions() (0x404590), the matching index is converted with `fild dword [esp+0x10]` (0x004047BB) and `fstp qword [esp+0x1c]` (0x004047CE) and copied with `rep movsd` six dwords from [esp+0x14] with the type pointer 0x567c74 at [esp+0x24] (0x004047D2); a miss leaves the value 0 (0x00404789).",
+    "fixture_provenance": "tests/native/test_Config_GraphicOptionsGetDevice.py seeds the device count and names (Display A/B/C) at 0x00567C90/0x00567C98 and the configured name at +0x13 of the graphic options for a match at index 0, a match at a non-zero index, a miss and an empty table.",
+    "observables": [
+     "the 24-byte ScriptValue written through the out pointer versus retail: the value, the two untouched dwords as the oracle leaves them, the int-to-double bit pattern and the type pointer 0x00567C74",
+     "eax (the returned out pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes only the 24-byte out struct through the caller's out pointer"
+    ],
+    "test_result": "passes at the submitted head: 6 differential case(s) IDENTICAL against retail in tests/native/test_Config_GraphicOptionsGetDevice.py.",
+    "limitations": [
+     "Retail leaves dwords 1 and 5 of the 24-byte struct untouched; the oracle stack is zero there, so the body writes 0 and the comparison pins that."
+    ],
+    "notes": "Member of the ScriptValue getter family: the rewritten body drops the local array (local-stack-array) and the raw pointer forms, produces the int-to-double bit pattern through a union of __typeof__(1.0) and uint64_t, returns the out pointer retail returns, and clears the bridge's x87 rule through its tools/x87_verified_functions.txt row.",
+    "accepted": true
+   },
+   "module": "config",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "ScriptValue *",
+   "signature": "ScriptValue * Config_GraphicOptionsGetDevice(ScriptValue * scriptValue)",
+   "source": "src/config/Config_GraphicOptionsGetDevice.c",
+   "status": "VERIFIED",
+   "symbol": "Config_GraphicOptionsGetDevice",
+   "test_files": [
+    "tests/native/test_Config_GraphicOptionsGetDevice.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Config_GraphicOptionsGetDevice.py::test_Config_GraphicOptionsGetDevice_writes_the_script_value": "handwritten",
+    "tests/native/test_Config_GraphicOptionsGetDevice.py::test_Config_GraphicOptionsGetDevice_returns_zero_when_no_device_is_listed": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Config_GraphicOptionsGetDevice.py::test_Config_GraphicOptionsGetDevice_writes_the_script_value",
+    "tests/native/test_Config_GraphicOptionsGetDevice.py::test_Config_GraphicOptionsGetDevice_returns_zero_when_no_device_is_listed"
+   ]
+  },
+  {
    "symbol": "SplinePath_CollectNodes",
    "address": "0x0051A110",
    "module": "anim",
@@ -282387,8 +283829,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 800,
-  "VERIFIED_oracle_bucket": 800,
+  "VERIFIED_total": 812,
+  "VERIFIED_oracle_bucket": 812,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -282396,7 +283838,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2456
+  "total_records": 2468
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -282410,7 +283852,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 800,
+  "VERIFIED": 812,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,

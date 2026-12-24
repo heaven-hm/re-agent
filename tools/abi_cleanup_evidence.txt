@@ -733,3 +733,15 @@ Gun_Reset	0x004785F0	cdecl	c3 at 0x00478638 -- bare `ret`, the one gun pointer i
 GunShot_AddBullet	0x0047B190	cdecl	c3 at 0x0047B25B -- `ret` with no immediate, cdecl
 BoneObj_InitAnimInst	0x004D4F60	cdecl	c3 at 0x004D504F -- `ret` with no immediate, cdecl
 Qvm_OpPushF	0x004BE9A0	cdecl	c3 at 0x004BE9C4 -- `ret` with no immediate, cdecl
+Config_SoundOptionsGetMusic	0x00404BF0	cdecl	c3 at 0x00404C35 -- `ret` with no immediate, cdecl (Config_SoundOptionsGetMusic)
+Config_SoundOptionsGetSpeech	0x00404D50	cdecl	c3 at 0x00404D95 -- `ret` with no immediate, cdecl (Config_SoundOptionsGetSpeech)
+Config_SoundOptionsGetSoundsEffects	0x00404A90	cdecl	c3 at 0x00404AD5 -- `ret` with no immediate, cdecl (Config_SoundOptionsGetSoundsEffects)
+Config_SoundOptionsGetReverseStereo	0x00404EB0	cdecl	c3 at 0x00404EF5 -- `ret` with no immediate, cdecl (Config_SoundOptionsGetReverseStereo)
+Config_GameOptionsInputGetBloodEnabled	0x00404340	cdecl	c3 at 0x00404385 -- `ret` with no immediate, cdecl (Config_GameOptionsInputGetBloodEnabled)
+Config_GraphicOptionsGetTransparency	0x004049C0	cdecl	c3 at 0x00404A05 -- `ret` with no immediate, cdecl (Config_GraphicOptionsGetTransparency)
+Config_GetNumberOfPlayerProfiles	0x004054F0	cdecl	c3 at 0x00405526 -- `ret` with no immediate, cdecl (Config_GetNumberOfPlayerProfiles)
+LevelFlow_LevelFailed	0x00488E50	cdecl	c3 at 0x00488E8C -- `ret` with no immediate, cdecl (LevelFlow_LevelFailed)
+Config_IsContentControlPasswordEnabled	0x00403D90	cdecl	c3 at 0x00403DE3 -- `ret` with no immediate, cdecl (Config_IsContentControlPasswordEnabled)
+Config_PlayerGetActiveMission	0x004057D0	cdecl	c3 at 0x00405827 -- `ret` with no immediate, cdecl (Config_PlayerGetActiveMission)
+AIFunction_GetScriptIntegerValue	0x0044E740	cdecl	c3 at 0x0044E78F -- `ret` with no immediate, cdecl (AIFunction_GetScriptIntegerValue)
+Config_GraphicOptionsGetDevice	0x00404710	cdecl	c3 at 0x004047E3 -- `ret` with no immediate, cdecl (Config_GraphicOptionsGetDevice)
