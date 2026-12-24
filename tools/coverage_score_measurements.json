@@ -1,7 +1,7 @@
 {
- "committed_sha256": "da7397add2597284c40ed133386297b172efb177b5aa98ad31e3f4bf492e3079",
+ "committed_sha256": "ab1f9a4e20ca54b55b2fa1fc6a5af5e9f552497ba74910a500740006951b6a4e",
  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
- "measurement_commit": "bff72d3596c85d3f9ca9b15fb9406dee7a532c34",
+ "measurement_commit": "be5adcd4067bec4d3511910f804da8aa150617bd",
  "natives": {
   "AIAction_Activate": {
    "address": 4510752,
@@ -311,6 +311,140 @@
     "unsupported": 2
    },
    "symbol": "AIAction_Idle"
+  },
+  "AIAction_KickGrenade": {
+   "address": 4512096,
+   "arg_is_ptr": [
+    0,
+    1,
+    2
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4512096,
+     "last": "je",
+     "n_instr": 15,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4512198
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4512136
+      }
+     ]
+    },
+    {
+     "addr": 4512136,
+     "last": "pop",
+     "n_instr": 21,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4512198
+      }
+     ]
+    },
+    {
+     "addr": 4512198,
+     "last": "ret",
+     "n_instr": 14,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     11665408
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4201184,
+     4507840,
+     4512096,
+     4512107,
+     4512121,
+     4512136,
+     4512149,
+     4512162,
+     4512164,
+     4512175,
+     4512194,
+     4512245,
+     4512247,
+     4525536,
+     4525578,
+     4525584,
+     4525595,
+     4525661,
+     4526128,
+     4526146,
+     4526152,
+     4913392,
+     4913504,
+     4950560,
+     4950586,
+     4950602,
+     4952352,
+     4952549
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 6,
+    "fault_inputs": [
+     "08f9014bd8f0214e",
+     "1f2bc5c842a8640d",
+     "3e2bf6414b716ab5",
+     "7b96572090f0ec3b"
+    ]
+   },
+   "module": "ai",
+   "nargs": 3,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     11665408,
+     11665409
+    ],
+    "fault": 16,
+    "fault_inputs": [
+     "08f9014bd8f0214e",
+     "328f9b7666aacfce",
+     "3bb893a6a69791d7",
+     "3e2bf6414b716ab5",
+     "5c00f53a57c5c5ad",
+     "776ff3e70cacd5b0",
+     "7b96572090f0ec3b",
+     "9705ea7e3257267d",
+     "bfeee81ab5d7882b",
+     "cb414026f28e901b",
+     "e26cdbeac20777bf",
+     "f00a8bcad780bf51"
+    ],
+    "ok": 12,
+    "timeout": 0,
+    "unsupported": 4
+   },
+   "symbol": "AIAction_KickGrenade"
   },
   "AIAction_MoveToEvent": {
    "address": 4511696,
@@ -871,6 +1005,259 @@
     "unsupported": 3
    },
    "symbol": "AIAction_RunToNode"
+  },
+  "AIAction_SetCombat": {
+   "address": 4512480,
+   "arg_is_ptr": [
+    0,
+    1,
+    2
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4512480,
+     "last": "je",
+     "n_instr": 19,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4512632
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4512530
+      }
+     ]
+    },
+    {
+     "addr": 4512530,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4512632
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4512537
+      }
+     ]
+    },
+    {
+     "addr": 4512537,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4512632
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4512542
+      }
+     ]
+    },
+    {
+     "addr": 4512542,
+     "last": "je",
+     "n_instr": 10,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4512588
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4512570
+      }
+     ]
+    },
+    {
+     "addr": 4512570,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4512588
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4512576
+      }
+     ]
+    },
+    {
+     "addr": 4512576,
+     "last": "mov",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4512588
+      }
+     ]
+    },
+    {
+     "addr": 4512588,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4512613
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4512595
+      }
+     ]
+    },
+    {
+     "addr": 4512595,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4512613
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4512601
+      }
+     ]
+    },
+    {
+     "addr": 4512601,
+     "last": "mov",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4512613
+      }
+     ]
+    },
+    {
+     "addr": 4512613,
+     "last": "add",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4512632
+      }
+     ]
+    },
+    {
+     "addr": 4512632,
+     "last": "ret",
+     "n_instr": 15,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     11665408
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4201184,
+     4507840,
+     4512480,
+     4512498,
+     4512505,
+     4512519,
+     4512530,
+     4512537,
+     4512542,
+     4512553,
+     4512555,
+     4512570,
+     4512576,
+     4512582,
+     4512595,
+     4512601,
+     4512607,
+     4512629,
+     4512679,
+     4512681,
+     4525536,
+     4525578,
+     4525584,
+     4525595,
+     4525661,
+     4526128,
+     4526146,
+     4526152,
+     4913392,
+     4913504,
+     4950560,
+     4950586,
+     4950602,
+     4952352,
+     4952549
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 6,
+    "fault_inputs": [
+     "0a548346286d3cfd",
+     "65399df1df5b2cc2",
+     "79a36cb50296994c",
+     "add210668a29e350"
+    ]
+   },
+   "module": "ai",
+   "nargs": 3,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     11665408
+    ],
+    "fault": 19,
+    "fault_inputs": [
+     "07138ebe3edf4800",
+     "0a548346286d3cfd",
+     "3cad4a925f7e0b83",
+     "41667adb922e99fa",
+     "49dc1ae6d155909e",
+     "4cd3aba570710244",
+     "65399df1df5b2cc2",
+     "79a36cb50296994c",
+     "7e0f38157403d7a5",
+     "a9ce4dfdf48113c0",
+     "add210668a29e350",
+     "caa6ce9b5691028d",
+     "fc4d0440cf5432b8"
+    ],
+    "ok": 11,
+    "timeout": 0,
+    "unsupported": 2
+   },
+   "symbol": "AIAction_SetCombat"
   },
   "AIAction_SetStep": {
    "address": 4763248,
@@ -4041,11 +4428,16 @@
     "asserted_eax": [
      0,
      5,
+     32,
      127
     ],
-    "cases": 3,
+    "cases": 4,
     "executed_blocks": [
+     4200384,
+     4200426,
      5281440,
+     5281449,
+     5281456,
      5281464
     ],
     "fault_asserted_inputs": [],
@@ -4062,6 +4454,7 @@
     "distinct_eax": [
      0,
      5,
+     32,
      127
     ],
     "fault": 0,
@@ -11477,6 +11870,70 @@
    },
    "symbol": "AnimScaleTask_Close"
   },
+  "AnimScaleTask_Create": {
+   "address": 5418576,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5418576,
+     "last": "ret",
+     "n_instr": 57,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4913392,
+     5182240,
+     5194064,
+     5418576,
+     5418708,
+     5418721,
+     5418723,
+     5418737,
+     5418743
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "57fcd1dd0be8ac4d",
+     "95b8bf1470ab1154"
+    ]
+   },
+   "module": "anim",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 12,
+    "fault_inputs": [
+     "57fcd1dd0be8ac4d",
+     "95b8bf1470ab1154"
+    ],
+    "ok": 20,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "AnimScaleTask_Create"
+  },
   "AnimSound_Close": {
    "address": 5354800,
    "arg_is_ptr": [],
@@ -18061,6 +18518,92 @@
    },
    "symbol": "BandFilter_Delete"
   },
+  "BandFilter_DrawPrim": {
+   "address": 4863664,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4863664,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4863691
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4863680
+      }
+     ]
+    },
+    {
+     "addr": 4863680,
+     "last": "pop",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4863691
+      }
+     ]
+    },
+    {
+     "addr": 4863691,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4781360,
+     4863664,
+     4863680,
+     4863690,
+     4863691
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "69d859ba161ff202",
+     "d6158b31f0178e80"
+    ]
+   },
+   "module": "fx",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 2,
+    "fault_inputs": [
+     "69d859ba161ff202",
+     "d6158b31f0178e80"
+    ],
+    "ok": 16,
+    "timeout": 0,
+    "unsupported": 14
+   },
+   "symbol": "BandFilter_DrawPrim"
+  },
   "BandFilter_FillSolid": {
    "address": 4859584,
    "arg_is_ptr": [
@@ -18678,6 +19221,66 @@
     "unsupported": 0
    },
    "symbol": "BinocularOverlay_Delete"
+  },
+  "BinocularOverlay_DrawHandler": {
+   "address": 4662272,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4662272,
+     "last": "ret",
+     "n_instr": 20,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4658304,
+     4662272,
+     4662291,
+     4662293,
+     4662328
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "1e88b230c71f5b15",
+     "aae350ecfeb2cd01"
+    ]
+   },
+   "module": "camera",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [],
+    "fault": 32,
+    "fault_inputs": [
+     "1e88b230c71f5b15",
+     "49f137fc34193ef2",
+     "aae350ecfeb2cd01",
+     "d97d2161e43b6ab6"
+    ],
+    "ok": 0,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "BinocularOverlay_DrawHandler"
   },
   "BinocularOverlay_SetDir": {
    "address": 4662864,
@@ -24859,6 +25462,70 @@
    },
    "symbol": "Car_GetLight"
   },
+  "Car_GetMountedGun": {
+   "address": 4390352,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4390352,
+     "last": "ret",
+     "n_instr": 10,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     33554768
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4201440,
+     4201453,
+     4201458,
+     4201464,
+     4201474,
+     4390352,
+     4390368,
+     4390375,
+     4674304
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "0fbb4efbbb6d523d",
+     "44a28ddc3214c689"
+    ]
+   },
+   "module": "vehicle",
+   "nargs": 1,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     33554768
+    ],
+    "fault": 12,
+    "fault_inputs": [
+     "0fbb4efbbb6d523d",
+     "44a28ddc3214c689"
+    ],
+    "ok": 20,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Car_GetMountedGun"
+  },
   "Car_GetParamTable": {
    "address": 4385280,
    "arg_is_ptr": [
@@ -30228,11 +30895,16 @@
     "asserted_eax": [
      0,
      5,
+     32,
      127
     ],
-    "cases": 3,
+    "cases": 4,
     "executed_blocks": [
+     4200384,
+     4200426,
      4619664,
+     4619673,
+     4619683,
      4619691
     ],
     "fault_asserted_inputs": [],
@@ -30249,6 +30921,7 @@
     "distinct_eax": [
      0,
      5,
+     32,
      127
     ],
     "fault": 0,
@@ -30301,11 +30974,16 @@
     "asserted_eax": [
      0,
      5,
+     32,
      127
     ],
-    "cases": 3,
+    "cases": 4,
     "executed_blocks": [
+     4200384,
+     4200426,
      4619696,
+     4619705,
+     4619715,
      4619723
     ],
     "fault_asserted_inputs": [],
@@ -30322,6 +31000,7 @@
     "distinct_eax": [
      0,
      5,
+     32,
      127
     ],
     "fault": 0,
@@ -30374,11 +31053,16 @@
     "asserted_eax": [
      0,
      5,
+     32,
      127
     ],
-    "cases": 3,
+    "cases": 4,
     "executed_blocks": [
+     4200384,
+     4200426,
      4619728,
+     4619737,
+     4619747,
      4619755
     ],
     "fault_asserted_inputs": [],
@@ -30395,6 +31079,7 @@
     "distinct_eax": [
      0,
      5,
+     32,
      127
     ],
     "fault": 0,
@@ -31623,6 +32308,109 @@
     "unsupported": 0
    },
    "symbol": "ComputerStartup_SetCallback"
+  },
+  "ComputerStartup_SortDraw": {
+   "address": 4615264,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4615264,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4615298
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4615277
+      }
+     ]
+    },
+    {
+     "addr": 4615277,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4615298
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4615294
+      }
+     ]
+    },
+    {
+     "addr": 4615294,
+     "last": "pop",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4615298
+      }
+     ]
+    },
+    {
+     "addr": 4615298,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 3,
+    "executed_blocks": [
+     4615264,
+     4615277,
+     4615294,
+     4615297,
+     4615298,
+     4781360
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "074b8bfb9d7d4b34",
+     "43e51ecd3a50c111"
+    ]
+   },
+   "module": "menu",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 9,
+    "fault_inputs": [
+     "43e51ecd3a50c111",
+     "881f0000df9bf0d3",
+     "becf0e58f9d0cea2"
+    ],
+    "ok": 11,
+    "timeout": 0,
+    "unsupported": 12
+   },
+   "symbol": "ComputerStartup_SortDraw"
   },
   "ComputerStartup_Start": {
    "address": 4613040,
@@ -45402,6 +46190,98 @@
    },
    "symbol": "Display_SetPreferredDevice"
   },
+  "Display_UnsetMode": {
+   "address": 4790864,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4790864,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4790915
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4790873
+      }
+     ]
+    },
+    {
+     "addr": 4790873,
+     "last": "mov",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4790915
+      }
+     ]
+    },
+    {
+     "addr": 4790915,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4781360,
+     4790864,
+     4790873,
+     4790878,
+     4790890,
+     4790908,
+     4790915,
+     4791840,
+     4919152
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "44c467b216495903",
+     "6339b09a5d1da42f"
+    ]
+   },
+   "module": "display",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 16,
+    "fault_inputs": [
+     "44c467b216495903",
+     "6339b09a5d1da42f",
+     "8e0254b9e5075cef",
+     "fe50a7ad1ff240e8"
+    ],
+    "ok": 16,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Display_UnsetMode"
+  },
   "Door_AIGraphHandler": {
    "address": 4482224,
    "arg_is_ptr": [
@@ -50999,6 +51879,123 @@
    },
    "symbol": "ExplodeObject_GetType"
   },
+  "ExplodeObject_HitHandler": {
+   "address": 4726368,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4726368,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4726424
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4726382
+      }
+     ]
+    },
+    {
+     "addr": 4726382,
+     "last": "jne",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4726424
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4726414
+      }
+     ]
+    },
+    {
+     "addr": 4726414,
+     "last": "mov",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4726424
+      }
+     ]
+    },
+    {
+     "addr": 4726424,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4726368,
+     4726382,
+     4726414
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "003c8b2606e81d74",
+     "18340be17fdcc0b0",
+     "c7fce0ed3c8a0503",
+     "f2375c425847a297"
+    ]
+   },
+   "module": "fx",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 14,
+    "fault_inputs": [
+     "16368c154ea33dc4",
+     "206ff96c5b10552f",
+     "2ab5e4b684e1d64d",
+     "2afc94d6abbaa66e",
+     "4487d550bf212f85",
+     "51ecc2c06272f93a",
+     "5a749d1452f6ab1d",
+     "72a7ab452112e6ae",
+     "86143ec0b470d5b6",
+     "a64032e4fc715b0c",
+     "abb6665036b8be26",
+     "f3cd3d3ae5259df5"
+    ],
+    "ok": 18,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "ExplodeObject_HitHandler"
+  },
   "ExplodeObject_RegisterVarsHandler": {
    "address": 4726672,
    "arg_is_ptr": [
@@ -54650,6 +55647,81 @@
     "unsupported": 0
    },
    "symbol": "GFXCapsViewer_Close"
+  },
+  "GFXCapsViewer_GetCaps": {
+   "address": 5347056,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5347056,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4781360,
+     4791776,
+     5347056,
+     5347061,
+     5347073
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "05354d9ebeb72cc4",
+     "184eae7ca7fbde2f",
+     "456a5710cf4ca79d",
+     "7d99a333c7be26ad"
+    ]
+   },
+   "module": "misc",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [],
+    "fault": 32,
+    "fault_inputs": [
+     "05354d9ebeb72cc4",
+     "0b3fecc63fd30834",
+     "184eae7ca7fbde2f",
+     "2f7d48f4c8bde4b3",
+     "456a5710cf4ca79d",
+     "4832b0d75c0184b0",
+     "5d7c6b49569132cc",
+     "7723596965766821",
+     "7d99a333c7be26ad",
+     "9b2d5313d45b809f",
+     "eccf3538022ebd25"
+    ],
+    "ok": 0,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "GFXCapsViewer_GetCaps"
   },
   "GOActiveMission": {
    "address": 4208464,
@@ -65241,6 +66313,152 @@
    },
    "symbol": "Grid_LoadCharMap"
   },
+  "Grid_Print": {
+   "address": 4945904,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4945904,
+     "last": "je",
+     "n_instr": 16,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4945971
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4945947
+      }
+     ]
+    },
+    {
+     "addr": 4945947,
+     "last": "lea",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4945951
+      }
+     ]
+    },
+    {
+     "addr": 4945951,
+     "last": "jne",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4945951
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4945971
+      }
+     ]
+    },
+    {
+     "addr": 4945971,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "2": {
+      "-1": false,
+      "0": false,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": true
+     },
+     "3": {
+      "-1": false,
+      "0": false,
+      "1": true,
+      "max": false,
+      "min": false,
+      "typical": false
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4945712,
+     4945815,
+     4945888,
+     4945904,
+     4945947,
+     4945951,
+     4945971,
+     4945978
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "41c35a3bbd048a90",
+     "4ddeb77992a149df",
+     "d459030d103a5808",
+     "f81d456592bd97f3"
+    ]
+   },
+   "module": "render",
+   "nargs": 4,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 20,
+    "fault_inputs": [
+     "10f2c5971d1689f7",
+     "21aded670834fbaf",
+     "22eecc292cb1d596",
+     "4160befa917b47ba",
+     "44dcdb5675833efc",
+     "46d01c6c7e6715fe",
+     "4d981f009246caf9",
+     "58c6cff008cd093a",
+     "5e141dcc72bf4ab8",
+     "5f92861365da71ed",
+     "65200fec8f52c3c0",
+     "65810407fcb8495a",
+     "6a63ab7ccdac70c2",
+     "717a30d9a45a737a",
+     "92b5e74d898d46ba",
+     "93ee24c6b8fdddbf",
+     "9f0603ae9cde3872",
+     "baa7026482743992",
+     "c32d931b3ffa0a89",
+     "d3ca7bc8d05105a9"
+    ],
+    "ok": 10,
+    "timeout": 0,
+    "unsupported": 2
+   },
+   "symbol": "Grid_Print"
+  },
   "Grid_Width": {
    "address": 4946928,
    "arg_is_ptr": [
@@ -68350,6 +69568,91 @@
    },
    "symbol": "HandiCamFilter_Delete"
   },
+  "HandiCamFilter_DrawPrim": {
+   "address": 4869264,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4869264,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4869291
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4869280
+      }
+     ]
+    },
+    {
+     "addr": 4869280,
+     "last": "pop",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4869291
+      }
+     ]
+    },
+    {
+     "addr": 4869291,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4781360,
+     4869264,
+     4869280,
+     4869290,
+     4869291
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "1bcda2baab0b81c4",
+     "4aaaf94534722735"
+    ]
+   },
+   "module": "handicamfilter",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 4,
+    "fault_inputs": [
+     "4aaaf94534722735"
+    ],
+    "ok": 16,
+    "timeout": 0,
+    "unsupported": 12
+   },
+   "symbol": "HandiCamFilter_DrawPrim"
+  },
   "HandiCamFilter_SetFont": {
    "address": 4860384,
    "arg_is_ptr": [
@@ -69964,6 +71267,71 @@
    },
    "symbol": "Heli_Create"
   },
+  "Heli_FindDoor": {
+   "address": 4397760,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4397760,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     33554768
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4201440,
+     4201453,
+     4201458,
+     4201464,
+     4201474,
+     4356128,
+     4397760,
+     4397765,
+     4397782
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "3cfe0bbf5bcd98bf",
+     "3f92c420beb25d20"
+    ]
+   },
+   "module": "vehicle",
+   "nargs": 1,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     33554768
+    ],
+    "fault": 15,
+    "fault_inputs": [
+     "3cfe0bbf5bcd98bf",
+     "3f92c420beb25d20",
+     "8783da361ef7661f"
+    ],
+    "ok": 17,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Heli_FindDoor"
+  },
   "Heli_GetConfigSize": {
    "address": 4403072,
    "arg_is_ptr": [
@@ -70780,6 +72148,102 @@
     "unsupported": 3
    },
    "symbol": "Heli_SaveState"
+  },
+  "Hemicube_Free": {
+   "address": 5387168,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5387168,
+     "last": "mov",
+     "n_instr": 25,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5387237
+      }
+     ]
+    },
+    {
+     "addr": 5387237,
+     "last": "jne",
+     "n_instr": 12,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5387237
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5387268
+      }
+     ]
+    },
+    {
+     "addr": 5387268,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4876880,
+     4913504,
+     4918544,
+     4918575,
+     4918581,
+     5387168,
+     5387185,
+     5387199,
+     5387211,
+     5387223,
+     5387237,
+     5387246,
+     5387257,
+     5387268,
+     5387274
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "78a83e5d74623e38",
+     "7d6f34a953c6b36d"
+    ]
+   },
+   "module": "misc",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [],
+    "fault": 32,
+    "fault_inputs": [
+     "752076ce8e363080",
+     "78a83e5d74623e38",
+     "7d6f34a953c6b36d",
+     "909fc5f6459cf5fd"
+    ],
+    "ok": 0,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Hemicube_Free"
   },
   "HitZone_ClearHit": {
    "address": 4358032,
@@ -71918,11 +73382,16 @@
     "asserted_eax": [
      0,
      5,
+     32,
      127
     ],
-    "cases": 3,
+    "cases": 4,
     "executed_blocks": [
+     4200384,
+     4200426,
      4525216,
+     4525225,
+     4525232,
      4525240
     ],
     "fault_asserted_inputs": [],
@@ -71939,6 +73408,7 @@
     "distinct_eax": [
      0,
      5,
+     32,
      127
     ],
     "fault": 0,
@@ -71991,11 +73461,16 @@
     "asserted_eax": [
      0,
      5,
+     32,
      127
     ],
-    "cases": 3,
+    "cases": 4,
     "executed_blocks": [
+     4200384,
+     4200426,
      4525248,
+     4525257,
+     4525264,
      4525272
     ],
     "fault_asserted_inputs": [],
@@ -72012,6 +73487,7 @@
     "distinct_eax": [
      0,
      5,
+     32,
      127
     ],
     "fault": 0,
@@ -72064,11 +73540,16 @@
     "asserted_eax": [
      0,
      5,
+     32,
      127
     ],
-    "cases": 3,
+    "cases": 4,
     "executed_blocks": [
+     4200384,
+     4200426,
      4525184,
+     4525193,
+     4525200,
      4525208
     ],
     "fault_asserted_inputs": [],
@@ -72085,6 +73566,7 @@
     "distinct_eax": [
      0,
      5,
+     32,
      127
     ],
     "fault": 0,
@@ -74425,6 +75907,133 @@
     "unsupported": 0
    },
    "symbol": "HumanPlayer_DeactivateHandler"
+  },
+  "HumanPlayer_FadeHitFlash": {
+   "address": 4264704,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4264704,
+     "last": "lea",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4264719
+      }
+     ]
+    },
+    {
+     "addr": 4264719,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4264763
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4264734
+      }
+     ]
+    },
+    {
+     "addr": 4264734,
+     "last": "je",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4264763
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4264757
+      }
+     ]
+    },
+    {
+     "addr": 4264757,
+     "last": "mov",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4264763
+      }
+     ]
+    },
+    {
+     "addr": 4264763,
+     "last": "jne",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4264719
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4264769
+      }
+     ]
+    },
+    {
+     "addr": 4264769,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4264704,
+     4264719,
+     4264734,
+     4264763,
+     4264769
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "9b6eaf8e960bd213",
+     "d2c60d1cba4ef908"
+    ]
+   },
+   "module": "human",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 8,
+    "fault_inputs": [
+     "9b6eaf8e960bd213",
+     "d2c60d1cba4ef908"
+    ],
+    "ok": 24,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "HumanPlayer_FadeHitFlash"
   },
   "HumanPlayer_GetParamTableHandler": {
    "address": 4262064,
@@ -78913,6 +80522,263 @@
    },
    "symbol": "HumanState_Update18"
   },
+  "HumanState_Update20": {
+   "address": 4238624,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4238624,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4238670
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4238636
+      }
+     ]
+    },
+    {
+     "addr": 4238636,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    },
+    {
+     "addr": 4238670,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4238715
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4238678
+      }
+     ]
+    },
+    {
+     "addr": 4238678,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    },
+    {
+     "addr": 4238715,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4238760
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4238723
+      }
+     ]
+    },
+    {
+     "addr": 4238723,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    },
+    {
+     "addr": 4238760,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4238799
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4238765
+      }
+     ]
+    },
+    {
+     "addr": 4238765,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    },
+    {
+     "addr": 4238799,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4238838
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4238804
+      }
+     ]
+    },
+    {
+     "addr": 4238804,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    },
+    {
+     "addr": 4238838,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4238877
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4238843
+      }
+     ]
+    },
+    {
+     "addr": 4238843,
+     "last": "ret",
+     "n_instr": 12,
+     "succ": []
+    },
+    {
+     "addr": 4238877,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4238954
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4238885
+      }
+     ]
+    },
+    {
+     "addr": 4238885,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4238927
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4238899
+      }
+     ]
+    },
+    {
+     "addr": 4238899,
+     "last": "ret",
+     "n_instr": 10,
+     "succ": []
+    },
+    {
+     "addr": 4238927,
+     "last": "add",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4238954
+      }
+     ]
+    },
+    {
+     "addr": 4238954,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 4,
+    "executed_blocks": [
+     4238624,
+     4238636,
+     4238666,
+     4238670,
+     4238678,
+     4238711,
+     4238715,
+     4238760,
+     4238799,
+     4238804,
+     4238834,
+     4238838,
+     4238843,
+     4238873,
+     4780416
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "7e3e2024c5eda606",
+     "dfce482248781a82"
+    ]
+   },
+   "module": "human",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 16,
+    "fault_inputs": [
+     "01a8f6e3f4dc8ac3",
+     "04752d5f6ea4910d",
+     "10edae870e7b004c",
+     "49a2d698a174e1df",
+     "7e3e2024c5eda606",
+     "91d4ff1eb9a43538",
+     "a5076721a5c51be8",
+     "b085ee4a3b2185d4",
+     "bb53e74414f7da3e",
+     "c978d6e07052739b"
+    ],
+    "ok": 16,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "HumanState_Update20"
+  },
   "HumanViewCam": {
    "address": 4601696,
    "arg_is_ptr": [
@@ -79222,6 +81088,73 @@
     "unsupported": 0
    },
    "symbol": "HumanView_Free"
+  },
+  "HumanView_GetForward": {
+   "address": 4610208,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4610208,
+     "last": "ret",
+     "n_instr": 9,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4610208
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "234d8f5d0b93de07",
+     "291b39a9e1e9aba8",
+     "32900d7b331719cc",
+     "dd6f0f274a7bf23f"
+    ]
+   },
+   "module": "human",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 17,
+    "fault_inputs": [
+     "234d8f5d0b93de07",
+     "291b39a9e1e9aba8",
+     "32900d7b331719cc",
+     "536e12bafb43c46c",
+     "dd6f0f274a7bf23f"
+    ],
+    "ok": 15,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "HumanView_GetForward"
   },
   "HumanView_JoinWorldHandler": {
    "address": 4605360,
@@ -81067,11 +83000,16 @@
     "asserted_eax": [
      0,
      5,
+     32,
      127
     ],
-    "cases": 3,
+    "cases": 4,
     "executed_blocks": [
+     4200384,
+     4200426,
      4590576,
+     4590585,
+     4590592,
      4590600
     ],
     "fault_asserted_inputs": [],
@@ -81088,6 +83026,7 @@
     "distinct_eax": [
      0,
      5,
+     32,
      127
     ],
     "fault": 0,
@@ -81140,11 +83079,16 @@
     "asserted_eax": [
      0,
      5,
+     32,
      127
     ],
-    "cases": 3,
+    "cases": 4,
     "executed_blocks": [
+     4200384,
+     4200426,
      4590608,
+     4590617,
+     4590624,
      4590632
     ],
     "fault_asserted_inputs": [],
@@ -81161,6 +83105,7 @@
     "distinct_eax": [
      0,
      5,
+     32,
      127
     ],
     "fault": 0,
@@ -85317,6 +87262,126 @@
     "unsupported": 0
    },
    "symbol": "InputPort_ResetUnused"
+  },
+  "InputPort_Run": {
+   "address": 5166432,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5166432,
+     "last": "mov",
+     "n_instr": 9,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5166461
+      }
+     ]
+    },
+    {
+     "addr": 5166461,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5166484
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5166468
+      }
+     ]
+    },
+    {
+     "addr": 5166468,
+     "last": "add",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5166484
+      }
+     ]
+    },
+    {
+     "addr": 5166484,
+     "last": "jl",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5166461
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5166499
+      }
+     ]
+    },
+    {
+     "addr": 5166499,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4783136,
+     4784688,
+     5166432,
+     5166440,
+     5166445,
+     5166450,
+     5166461,
+     5166468,
+     5166481,
+     5166484,
+     5166499,
+     5275328,
+     5283056
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "a553c9813f932f24",
+     "b38e7419189d8684"
+    ]
+   },
+   "module": "inputport",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [],
+    "fault": 32,
+    "fault_inputs": [
+     "3e9af84632485470",
+     "a553c9813f932f24",
+     "b38e7419189d8684",
+     "bb12f07cb3649f5b"
+    ],
+    "ok": 0,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "InputPort_Run"
   },
   "InputPort_Shutdown": {
    "address": 5166512,
@@ -92405,6 +94470,92 @@
    },
    "symbol": "Lightmaps_Free"
   },
+  "LineFilter_DrawPrim": {
+   "address": 4863280,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4863280,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4863307
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4863296
+      }
+     ]
+    },
+    {
+     "addr": 4863296,
+     "last": "pop",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4863307
+      }
+     ]
+    },
+    {
+     "addr": 4863307,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4781360,
+     4863280,
+     4863296,
+     4863306,
+     4863307
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "37dfdc70f17a8d8f",
+     "958b5b2c66c7521e"
+    ]
+   },
+   "module": "misc",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 5,
+    "fault_inputs": [
+     "37dfdc70f17a8d8f",
+     "958b5b2c66c7521e"
+    ],
+    "ok": 16,
+    "timeout": 0,
+    "unsupported": 11
+   },
+   "symbol": "LineFilter_DrawPrim"
+  },
   "LineFilter_New": {
    "address": 4858848,
    "arg_is_ptr": [],
@@ -94085,6 +96236,84 @@
     "unsupported": 3
    },
    "symbol": "LocalDevice_Size"
+  },
+  "LocalDevice_Tell": {
+   "address": 5285200,
+   "arg_is_ptr": [
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5285200,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "-1": false,
+      "0": true,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": false
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     4294967295
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4877693,
+     4877823,
+     4877847,
+     4877875,
+     4877884,
+     4877985,
+     4878186,
+     5285200,
+     5285216
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "2c1387188ec3da99",
+     "91e70a04b4b64236"
+    ]
+   },
+   "module": "localdevice",
+   "nargs": 2,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     4294967295
+    ],
+    "fault": 11,
+    "fault_inputs": [
+     "2531ce56560560ff",
+     "2c1387188ec3da99",
+     "31e5e3d33a94c62d",
+     "3d2b573ff5bae3bb",
+     "51ca75017c87a568",
+     "6fb34fc1f7484522",
+     "83eda9e029a28c6d",
+     "bbf5e5407a46af76"
+    ],
+    "ok": 20,
+    "timeout": 0,
+    "unsupported": 1
+   },
+   "symbol": "LocalDevice_Tell"
   },
   "LocalDevice_Unregister": {
    "address": 5282000,
@@ -110264,6 +112493,194 @@
    },
    "symbol": "ParamBool8_Copy"
   },
+  "ParamBool8_Format": {
+   "address": 5178672,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5178672,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5178692
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5178684
+      }
+     ]
+    },
+    {
+     "addr": 5178684,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5178684
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5178692
+      }
+     ]
+    },
+    {
+     "addr": 5178692,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 7,
+    "executed_blocks": [
+     4871091,
+     4871137,
+     4871147,
+     4871168,
+     4880160,
+     4880197,
+     4880204,
+     4880212,
+     4880221,
+     4880226,
+     4880231,
+     4880247,
+     4880270,
+     4880277,
+     4880643,
+     4880655,
+     4880664,
+     4880908,
+     4880913,
+     4880918,
+     4881413,
+     4881442,
+     4881467,
+     4881481,
+     4881491,
+     4881496,
+     4881507,
+     4881513,
+     4881517,
+     4881519,
+     4881523,
+     4881540,
+     4881544,
+     4881550,
+     4881559,
+     4881572,
+     4881578,
+     4881582,
+     4881588,
+     4881598,
+     4881604,
+     4881623,
+     4881641,
+     4881653,
+     4881663,
+     4881706,
+     4881716,
+     4881724,
+     4881729,
+     4881735,
+     4881746,
+     4881755,
+     4881762,
+     4881776,
+     4881791,
+     4881813,
+     4881844,
+     4881915,
+     4881933,
+     4881960,
+     4881977,
+     4882017,
+     4882028,
+     4882053,
+     4882066,
+     4882070,
+     4882116,
+     4882119,
+     4882133,
+     4882141,
+     4882156,
+     4882164,
+     4882171,
+     4882175,
+     4903232,
+     4903242,
+     4903331,
+     4903344,
+     4903353,
+     4903457,
+     5178672,
+     5178684,
+     5178692,
+     5178711
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "81c985fa990a71d1",
+     "83631aab593e2c9d",
+     "b1dfd0f34240d77f",
+     "d092b8c32a7fa5e8"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 19,
+    "fault_inputs": [
+     "163574599b86d8b8",
+     "30b1ce2e8d815b90",
+     "48d2121905066c9d",
+     "83631aab593e2c9d",
+     "8c0231b9d2b07645",
+     "9478d36b4f84abc6",
+     "98c47de353f56e5d",
+     "acb6a0f1c8e1a969",
+     "cfdc4dd8a35be74c",
+     "d322837a0e68baba",
+     "e4aa54f9cc3082f3",
+     "e5a4188b0156941a",
+     "f75a924294fb0d3b"
+    ],
+    "ok": 12,
+    "timeout": 0,
+    "unsupported": 1
+   },
+   "symbol": "ParamBool8_Format"
+  },
   "ParamBool8_Parse": {
    "address": 5178624,
    "arg_is_ptr": [
@@ -111069,6 +113486,254 @@
    },
    "symbol": "ParamEvent_Free"
   },
+  "ParamExpression_Format": {
+   "address": 5178528,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5178528,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5178548
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5178540
+      }
+     ]
+    },
+    {
+     "addr": 5178540,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5178540
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5178548
+      }
+     ]
+    },
+    {
+     "addr": 5178548,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 6,
+    "executed_blocks": [
+     4871091,
+     4871137,
+     4871147,
+     4871168,
+     4880160,
+     4880197,
+     4880204,
+     4880212,
+     4880221,
+     4880226,
+     4880231,
+     4880247,
+     4880270,
+     4880277,
+     4880643,
+     4880717,
+     4880725,
+     4880739,
+     4881195,
+     4881204,
+     4881213,
+     4881220,
+     4881223,
+     4881267,
+     4881280,
+     4881282,
+     4881289,
+     4881294,
+     4881297,
+     4881703,
+     4881716,
+     4881762,
+     4881776,
+     4881791,
+     4881813,
+     4881844,
+     4881915,
+     4881933,
+     4881960,
+     4881977,
+     4882017,
+     4882028,
+     4882053,
+     4882066,
+     4882070,
+     4882116,
+     4882119,
+     4882133,
+     4882141,
+     4882156,
+     4882164,
+     4882171,
+     4882175,
+     5178528,
+     5178540,
+     5178548,
+     5178566
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "2b2b561a89e60a03",
+     "6ea13c2d1282a29d",
+     "9ee5d1471f5b77b1",
+     "a1f723c267cfd7d4"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 21,
+    "fault_inputs": [
+     "052ea4e5e48f061b",
+     "060dd036be098598",
+     "10e1ba846b98ec25",
+     "22a188a725170edc",
+     "23057423bc4cba8a",
+     "2b2b561a89e60a03",
+     "3fe2e685402bab34",
+     "6867f908041353c3",
+     "7986aedc8788c863",
+     "9ee5d1471f5b77b1",
+     "a1f723c267cfd7d4",
+     "b6650c6526fe3aaf",
+     "da1ed0c58ac490fb",
+     "f3b7c9bd77158115",
+     "f4d0b78228e8250e",
+     "f7864720c187385a",
+     "fce7c58613fc4741"
+    ],
+    "ok": 7,
+    "timeout": 0,
+    "unsupported": 4
+   },
+   "symbol": "ParamExpression_Format"
+  },
+  "ParamExpression_Parse": {
+   "address": 5178464,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5178464,
+     "last": "ret",
+     "n_instr": 28,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4950656,
+     4950692,
+     4950718,
+     4950784,
+     4951264,
+     4951284,
+     5178464,
+     5178478,
+     5178491,
+     5178493,
+     5178510,
+     5184544,
+     5184564,
+     5184577,
+     5184584,
+     5184589
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "03a68b0ff4d2d4c7",
+     "b21b50fcd75dbcae",
+     "c0225b80eb999312",
+     "d3c0c42d37501940"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 17,
+    "fault_inputs": [
+     "03a68b0ff4d2d4c7",
+     "573e235a3696e028",
+     "b21b50fcd75dbcae",
+     "c0225b80eb999312",
+     "d16ed0f088f4fbc6",
+     "e2319ce65f4780e9"
+    ],
+    "ok": 10,
+    "timeout": 0,
+    "unsupported": 5
+   },
+   "symbol": "ParamExpression_Parse"
+  },
   "ParamGraphEnvelope_ArgCount": {
    "address": 5175472,
    "arg_is_ptr": [
@@ -111413,6 +114078,194 @@
    },
    "symbol": "ParamInt16_Copy"
   },
+  "ParamInt16_Format": {
+   "address": 5177664,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5177664,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5177684
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5177676
+      }
+     ]
+    },
+    {
+     "addr": 5177676,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5177676
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5177684
+      }
+     ]
+    },
+    {
+     "addr": 5177684,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 8,
+    "executed_blocks": [
+     4871091,
+     4871137,
+     4871147,
+     4871168,
+     4880160,
+     4880197,
+     4880204,
+     4880212,
+     4880221,
+     4880226,
+     4880231,
+     4880247,
+     4880270,
+     4880277,
+     4880643,
+     4880655,
+     4880664,
+     4880908,
+     4880913,
+     4880918,
+     4881413,
+     4881442,
+     4881467,
+     4881481,
+     4881491,
+     4881496,
+     4881507,
+     4881513,
+     4881517,
+     4881519,
+     4881523,
+     4881540,
+     4881544,
+     4881550,
+     4881559,
+     4881572,
+     4881578,
+     4881582,
+     4881588,
+     4881598,
+     4881604,
+     4881623,
+     4881641,
+     4881653,
+     4881663,
+     4881706,
+     4881716,
+     4881724,
+     4881729,
+     4881735,
+     4881746,
+     4881755,
+     4881762,
+     4881776,
+     4881791,
+     4881813,
+     4881844,
+     4881915,
+     4881933,
+     4881960,
+     4881977,
+     4882017,
+     4882028,
+     4882053,
+     4882066,
+     4882070,
+     4882116,
+     4882119,
+     4882133,
+     4882141,
+     4882156,
+     4882164,
+     4882171,
+     4882175,
+     4903232,
+     4903242,
+     4903331,
+     4903344,
+     4903353,
+     4903457,
+     5177664,
+     5177676,
+     5177684,
+     5177703
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "41a2511374ceced9",
+     "5c2aa25c8011ba00",
+     "d788dcb39c969851",
+     "ee2486634dc7b247"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 17,
+    "fault_inputs": [
+     "1a8db97e91061dcf",
+     "220d7455b8c2c864",
+     "30d1aefdd23d0e62",
+     "408f1ebc0e9dc2b0",
+     "611e580867da791d",
+     "69e18f2dfa217c3d",
+     "708f2f7cae14476d",
+     "acc6463fcf8bbbe6",
+     "b5b6a32e4c7c87a7",
+     "bbd35e986335a341",
+     "d788dcb39c969851",
+     "ee2486634dc7b247",
+     "f89fadcc5885a3b6"
+    ],
+    "ok": 14,
+    "timeout": 0,
+    "unsupported": 1
+   },
+   "symbol": "ParamInt16_Format"
+  },
   "ParamInt16_Parse": {
    "address": 5177616,
    "arg_is_ptr": [
@@ -111623,6 +114476,195 @@
     "unsupported": 0
    },
    "symbol": "ParamInt16_Size"
+  },
+  "ParamInt32_Format": {
+   "address": 5177568,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5177568,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5177588
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5177580
+      }
+     ]
+    },
+    {
+     "addr": 5177580,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5177580
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5177588
+      }
+     ]
+    },
+    {
+     "addr": 5177588,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 8,
+    "executed_blocks": [
+     4871091,
+     4871137,
+     4871147,
+     4871168,
+     4880160,
+     4880197,
+     4880204,
+     4880212,
+     4880221,
+     4880226,
+     4880231,
+     4880247,
+     4880270,
+     4880277,
+     4880643,
+     4880655,
+     4880664,
+     4880908,
+     4880913,
+     4880918,
+     4881413,
+     4881442,
+     4881467,
+     4881481,
+     4881491,
+     4881496,
+     4881507,
+     4881513,
+     4881517,
+     4881519,
+     4881523,
+     4881540,
+     4881544,
+     4881550,
+     4881559,
+     4881572,
+     4881578,
+     4881582,
+     4881588,
+     4881598,
+     4881604,
+     4881623,
+     4881641,
+     4881653,
+     4881663,
+     4881706,
+     4881716,
+     4881724,
+     4881729,
+     4881735,
+     4881746,
+     4881755,
+     4881762,
+     4881776,
+     4881791,
+     4881813,
+     4881844,
+     4881915,
+     4881933,
+     4881960,
+     4881977,
+     4882017,
+     4882028,
+     4882053,
+     4882066,
+     4882070,
+     4882116,
+     4882119,
+     4882133,
+     4882141,
+     4882156,
+     4882164,
+     4882171,
+     4882175,
+     4903232,
+     4903242,
+     4903331,
+     4903344,
+     4903353,
+     4903457,
+     5177568,
+     5177580,
+     5177588,
+     5177606
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "785d8d64e1b0fd1a",
+     "a39f058b7d4d8744",
+     "e4e7a9a3969d2584",
+     "ee6974046bd4bf83"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 18,
+    "fault_inputs": [
+     "017a44f3132652cf",
+     "2b83b770ddb968cc",
+     "3179902df6d4b2b6",
+     "388b2e197f235a58",
+     "569567db1d16af67",
+     "6d04106a38b7c925",
+     "6f82c9a286ee8488",
+     "7f106599d48497b9",
+     "8045e2a1158d2a4d",
+     "a39f058b7d4d8744",
+     "bbd328cef14254d0",
+     "c2844f21d3fe070f",
+     "df13f6a1a4caf4b6",
+     "ee6974046bd4bf83"
+    ],
+    "ok": 12,
+    "timeout": 0,
+    "unsupported": 2
+   },
+   "symbol": "ParamInt32_Format"
   },
   "ParamInt32_Parse": {
    "address": 5177520,
@@ -111996,6 +115038,86 @@
     "unsupported": 0
    },
    "symbol": "ParamOp_Size"
+  },
+  "ParamQTaskNote_Copy": {
+   "address": 5175280,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5175280,
+     "last": "ret",
+     "n_instr": 24,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "1": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     5175280,
+     5175292,
+     5175304,
+     5175323,
+     5175328,
+     5175330,
+     5181824,
+     5181834,
+     5181845,
+     5181856
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "2309b1f4d963fa07",
+     "594130a7960f47d6",
+     "7da4244abcbff57f",
+     "9265cb7ff7fc4396"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [],
+    "fault": 32,
+    "fault_inputs": [
+     "14b722bc16e09434",
+     "2309b1f4d963fa07",
+     "2830078d3e8b0e11",
+     "2f25e7e1fa917b23",
+     "4389295d70815f6d",
+     "594130a7960f47d6",
+     "5d908e5e3a81ff38",
+     "7da4244abcbff57f",
+     "90219089240533b6",
+     "9265cb7ff7fc4396",
+     "ea334b8fd160ba21"
+    ],
+    "ok": 0,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "ParamQTaskNote_Copy"
   },
   "ParamQTaskNote_Size": {
    "address": 5175376,
@@ -113198,6 +116320,164 @@
     "unsupported": 0
    },
    "symbol": "ParamString32_Parse"
+  },
+  "ParamString_Format": {
+   "address": 5178416,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5178416,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5178436
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5178428
+      }
+     ]
+    },
+    {
+     "addr": 5178428,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5178428
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5178436
+      }
+     ]
+    },
+    {
+     "addr": 5178436,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 5,
+    "executed_blocks": [
+     4871091,
+     4871137,
+     4871147,
+     4871168,
+     4880160,
+     4880197,
+     4880204,
+     4880212,
+     4880221,
+     4880226,
+     4880231,
+     4880247,
+     4880270,
+     4880277,
+     4880643,
+     4880717,
+     4880725,
+     4880739,
+     4881195,
+     4881204,
+     4881213,
+     4881220,
+     4881223,
+     4881267,
+     4881280,
+     4881282,
+     4881289,
+     4881294,
+     4881297,
+     4881703,
+     4881716,
+     4881762,
+     4881776,
+     4881791,
+     4881813,
+     4881844,
+     4881915,
+     4881933,
+     4881960,
+     4881977,
+     4882017,
+     4882028,
+     4882053,
+     4882066,
+     4882070,
+     4882116,
+     4882119,
+     4882133,
+     4882141,
+     4882156,
+     4882164,
+     4882171,
+     4882175,
+     5178416,
+     5178428,
+     5178436,
+     5178452
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "5de37cf84a92b9f3",
+     "764b10ba7045dc10",
+     "e6cc9892f6ef8f48"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 12,
+    "fault_inputs": [
+     "18f2742f6d125178",
+     "26bb4cf1b4e31227",
+     "411e33e2de276df9",
+     "421d2aeb6887dcd5",
+     "4f1e028d42ae3447",
+     "5de37cf84a92b9f3",
+     "680788a92f59dfcb",
+     "764b10ba7045dc10",
+     "80020189ee7224a9",
+     "d9aab74738a08e17",
+     "eb711bf20f1c1b18"
+    ],
+    "ok": 16,
+    "timeout": 0,
+    "unsupported": 4
+   },
+   "symbol": "ParamString_Format"
   },
   "ParamString_Paste": {
    "address": 5178320,
@@ -123889,6 +127169,175 @@
    },
    "symbol": "QvmLex_InitRules"
   },
+  "Qvm_CallHandler": {
+   "address": 4969456,
+   "arg_is_ptr": [
+    2,
+    3
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4969456,
+     "last": "jl",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4969516
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4969464
+      }
+     ]
+    },
+    {
+     "addr": 4969464,
+     "last": "jge",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4969516
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4969469
+      }
+     ]
+    },
+    {
+     "addr": 4969469,
+     "last": "jl",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4969516
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4969477
+      }
+     ]
+    },
+    {
+     "addr": 4969477,
+     "last": "jge",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4969516
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4969482
+      }
+     ]
+    },
+    {
+     "addr": 4969482,
+     "last": "je",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4969516
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4969499
+      }
+     ]
+    },
+    {
+     "addr": 4969499,
+     "last": "add",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4969516
+      }
+     ]
+    },
+    {
+     "addr": 4969516,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "-1": false,
+      "0": true,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": true
+     },
+     "1": {
+      "-1": false,
+      "0": true,
+      "1": true,
+      "max": false,
+      "min": false,
+      "typical": true
+     },
+     "2": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     },
+     "3": {
+      "alias_or_unaligned": true,
+      "null": false,
+      "valid": false
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 4,
+    "executed_blocks": [
+     4781360,
+     4969456,
+     4969464,
+     4969469,
+     4969477,
+     4969482,
+     4969499,
+     4969513,
+     4969516
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "55f3e27c639a799c",
+     "96b5dfad40eca67b"
+    ]
+   },
+   "module": "qtask",
+   "nargs": 4,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 0,
+    "fault_inputs": [],
+    "ok": 32,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Qvm_CallHandler"
+  },
   "Qvm_Free": {
    "address": 4969344,
    "arg_is_ptr": [
@@ -130087,6 +133536,111 @@
    },
    "symbol": "RenderQueue_Init"
   },
+  "Resource_Find": {
+   "address": 4941024,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4941024,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     1
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4904765,
+     4904779,
+     4904791,
+     4904800,
+     4904966,
+     4919328,
+     4919348,
+     4919391,
+     4919406,
+     4919417,
+     4919419,
+     4919434,
+     4919436,
+     4919443,
+     4919445,
+     4919450,
+     4919452,
+     4919468,
+     4919470,
+     4919475,
+     4919477,
+     4938480,
+     4938491,
+     4938496,
+     4938505,
+     4938519,
+     4938544,
+     4938559,
+     4938574,
+     4938640,
+     4938674,
+     4938698,
+     4938709,
+     4938713,
+     4938723,
+     4938726,
+     4938736,
+     4938746,
+     4938764,
+     4938769,
+     4938776,
+     4938784,
+     4938788,
+     4938798,
+     4938808,
+     4938817,
+     4938843,
+     4938856,
+     4941024,
+     4941036
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "1a44e6bab57a7cbe",
+     "1d74c8e62ad4c150"
+    ]
+   },
+   "module": "core",
+   "nargs": 1,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     1
+    ],
+    "fault": 8,
+    "fault_inputs": [
+     "1a44e6bab57a7cbe",
+     "1d74c8e62ad4c150"
+    ],
+    "ok": 17,
+    "timeout": 0,
+    "unsupported": 7
+   },
+   "symbol": "Resource_Find"
+  },
   "Resource_FreeAll": {
    "address": 4939488,
    "arg_is_ptr": [],
@@ -132164,6 +135718,121 @@
     "unsupported": 0
    },
    "symbol": "SCameraLens_GetList"
+  },
+  "SCameraLens_Hit": {
+   "address": 4465328,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4465328,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4465387
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4465348
+      }
+     ]
+    },
+    {
+     "addr": 4465348,
+     "last": "jne",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4465387
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4465380
+      }
+     ]
+    },
+    {
+     "addr": 4465380,
+     "last": "mov",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4465387
+      }
+     ]
+    },
+    {
+     "addr": 4465387,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4465328,
+     4465348,
+     4465380
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "557c6e6ac6ca3d25",
+     "5742053661567914",
+     "89ad4cbef0acaf57",
+     "8f9c8ff4c367236c"
+    ]
+   },
+   "module": "scameralens",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 13,
+    "fault_inputs": [
+     "0b4ec7c47be6e773",
+     "433d2de008d0ebac",
+     "62ff084a4c78a0c7",
+     "8c525bf5073d102e",
+     "8fd74dd022315cea",
+     "9c8df2df89d71a2c",
+     "d3d1c23b953bda50",
+     "edad4c3455a6430c",
+     "f9bb3a7eefea4b46",
+     "fbcd64660f606f25"
+    ],
+    "ok": 16,
+    "timeout": 0,
+    "unsupported": 3
+   },
+   "symbol": "SCameraLens_Hit"
   },
   "SCameraLens_IsOther": {
    "address": 4465600,
@@ -148995,6 +152664,134 @@
    },
    "symbol": "SoundDefGraph_SetPitch"
   },
+  "SoundDefGraph_SetVolume": {
+   "address": 5155792,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5155792,
+     "last": "jne",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5155823
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5155815
+      }
+     ]
+    },
+    {
+     "addr": 5155815,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5155823
+      }
+     ]
+    },
+    {
+     "addr": 5155823,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5155848
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5155839
+      }
+     ]
+    },
+    {
+     "addr": 5155839,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5155848
+      }
+     ]
+    },
+    {
+     "addr": 5155848,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     5155792,
+     5155815,
+     5155848
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "9f510e852549ae2a",
+     "ca13ae960ceb6c14",
+     "ed3826835f13e79d",
+     "fb8c6f386ad3d4f9"
+    ]
+   },
+   "module": "sound",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 16,
+    "fault_inputs": [
+     "758bbcd3fda3f84c",
+     "812addd696e8fe02",
+     "8462b1e06e06b856",
+     "8b4d4077eae549e8",
+     "8c01c9461a5d6c36",
+     "987d953803394245",
+     "a71f70d1a9072a8b",
+     "b5e47db9a0291bbe",
+     "c3b9605a16c6da1c",
+     "c6b853f137f42d19",
+     "ca13ae960ceb6c14",
+     "fb8c6f386ad3d4f9"
+    ],
+    "ok": 16,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "SoundDefGraph_SetVolume"
+  },
   "SoundDefGraph_Shutdown": {
    "address": 5156064,
    "arg_is_ptr": [],
@@ -150026,6 +153823,134 @@
     "unsupported": 0
    },
    "symbol": "SoundDefSound_SetPitch"
+  },
+  "SoundDefSound_SetVolume": {
+   "address": 5147424,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5147424,
+     "last": "jne",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5147455
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5147447
+      }
+     ]
+    },
+    {
+     "addr": 5147447,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5147455
+      }
+     ]
+    },
+    {
+     "addr": 5147455,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5147480
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5147471
+      }
+     ]
+    },
+    {
+     "addr": 5147471,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5147480
+      }
+     ]
+    },
+    {
+     "addr": 5147480,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     5147424,
+     5147447,
+     5147480
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "4a318d7b68fceef5",
+     "7e4d8c01c7359959",
+     "96b445fb99edeae4",
+     "cc1c005a61b9a234"
+    ]
+   },
+   "module": "sound",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 21,
+    "fault_inputs": [
+     "089792d5b5d4bbb2",
+     "3e171035a6d29a41",
+     "4a318d7b68fceef5",
+     "58b8f87302396b4e",
+     "5b39e290d0e8ca3c",
+     "5b58c3731536d9ac",
+     "8481000d49ddb077",
+     "b436eb63f3bc3d06",
+     "bdeb652c86578948",
+     "cc1c005a61b9a234",
+     "f044d51188590587",
+     "f049ca9a1228ec45"
+    ],
+    "ok": 11,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "SoundDefSound_SetVolume"
   },
   "SoundDefSound_Shutdown": {
    "address": 5147680,
@@ -155173,6 +159098,126 @@
     "unsupported": 0
    },
    "symbol": "SplineCache_Reset"
+  },
+  "SplineObjSegment_Delete": {
+   "address": 5128064,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5128064,
+     "last": "mov",
+     "n_instr": 10,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5128097
+      }
+     ]
+    },
+    {
+     "addr": 5128097,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5128118
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5128103
+      }
+     ]
+    },
+    {
+     "addr": 5128103,
+     "last": "mov",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5128118
+      }
+     ]
+    },
+    {
+     "addr": 5128118,
+     "last": "jne",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5128097
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5128124
+      }
+     ]
+    },
+    {
+     "addr": 5128124,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4876880,
+     4913504,
+     4918544,
+     4918575,
+     4918581,
+     5010784,
+     5128064,
+     5128083,
+     5128097,
+     5128103,
+     5128109,
+     5128118,
+     5128124
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "a8ff4d442945b4b8",
+     "fccffe6fe1bc776f"
+    ]
+   },
+   "module": "anim",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [],
+    "fault": 32,
+    "fault_inputs": [
+     "2bd01e927fc245e3",
+     "6963346b44879598",
+     "a8ff4d442945b4b8",
+     "fccffe6fe1bc776f"
+    ],
+    "ok": 0,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "SplineObjSegment_Delete"
   },
   "SplineObjSegment_GetType": {
    "address": 5133136,
@@ -164097,9 +168142,10 @@
     },
     "asserted_eax": [
      0,
-     1
+     1,
+     2
     ],
-    "cases": 6,
+    "cases": 8,
     "executed_blocks": [
      4199600,
      4199609,
@@ -164144,35 +168190,35 @@
     ],
     "fault": 29,
     "fault_inputs": [
-     "05933011c162b286",
-     "1304fbea4f548630",
-     "28a3513a40fb5d63",
-     "2bd58ef897b4457f",
-     "2ef99706ddbab7cf",
-     "335759424d608511",
-     "3ab90b882294696a",
-     "52213eba31dbcb67",
-     "5989196610cbb770",
-     "8a8ee02db6fe60c7",
-     "8eb22c21f45526f2",
-     "8f279d7097cff5f0",
-     "947fb70661297171",
-     "956c668f19ae5a05",
-     "ac3e35842903ec12",
-     "ad3051c2ff81532a",
-     "b481f7510ec8ffbe",
-     "d1266eb0e69e8834",
-     "d4dae9aee2f47a6f",
-     "da8cc51489b5b056",
-     "ddec95100e9c5727",
-     "df8e813408b4dc62",
-     "dfba53b4b3740fd5",
-     "e9fba3a677c0e114",
-     "ea21eae4ae744366",
-     "f4e5f38fd8e3b3ca",
-     "f72f2a53c8422b72",
-     "f7899df0ccf61cd6",
-     "ff94d42b4e6f309f"
+     "031e9f4d35828aad",
+     "0e7934e8772ee97d",
+     "189c55ae9ae715ef",
+     "19ce178446dc9298",
+     "1c1d50d9ddf531e4",
+     "1e278bd5baa2fb24",
+     "2ad06fb09fef0cba",
+     "2febc1f34e6aadd3",
+     "35a2165867d3662d",
+     "433b355537f55965",
+     "5475b00d68a57fed",
+     "5ab83ed7c4d4e857",
+     "647fef57495db645",
+     "76389eef0fdd0d10",
+     "7c16f381f315de4b",
+     "8452fbc4039089aa",
+     "86e7331c7d5dc6af",
+     "8768623d6e4e6f31",
+     "91d0b58f8519d957",
+     "9d476f1c9cdf2b5a",
+     "9fc40ace60a07e53",
+     "a50600167b2089cd",
+     "a8d2c71bb3c4e19e",
+     "b941d2367beeed79",
+     "be0841c07a6ee1cc",
+     "cd70811550744bfc",
+     "d121749dec07c8cd",
+     "d9e2982db78c564f",
+     "fd9374b23d989aa2"
     ],
     "ok": 2,
     "timeout": 0,
@@ -171377,6 +175423,83 @@
    },
    "symbol": "Texture_GetSizeId"
   },
+  "Texture_ReloadAll": {
+   "address": 4925120,
+   "arg_is_ptr": [],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4925120,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4925151
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4925136
+      }
+     ]
+    },
+    {
+     "addr": 4925136,
+     "last": "pop",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4925151
+      }
+     ]
+    },
+    {
+     "addr": 4925151,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {},
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4781360,
+     4925120,
+     4925125,
+     4925136,
+     4925141,
+     4925150,
+     4925151,
+     4925168
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 0,
+    "fault_inputs": []
+   },
+   "module": "render",
+   "nargs": 0,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 16,
+    "fault_inputs": [
+     "0fc387e7ffacb63f"
+    ],
+    "ok": 16,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Texture_ReloadAll"
+  },
   "Texture_ResetColorParams": {
    "address": 4925248,
    "arg_is_ptr": [
@@ -173570,6 +177693,129 @@
     "unsupported": 0
    },
    "symbol": "TransContext_SetAutoNear"
+  },
+  "TransparencyList_Compare": {
+   "address": 5447888,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5447888,
+     "last": "jne",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5447911
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5447907
+      }
+     ]
+    },
+    {
+     "addr": 5447907,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": 5447911,
+     "last": "je",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5447928
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5447922
+      }
+     ]
+    },
+    {
+     "addr": 5447922,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    },
+    {
+     "addr": 5447928,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0,
+     1
+    ],
+    "cases": 3,
+    "executed_blocks": [
+     5447888,
+     5447911,
+     5447922,
+     5447928
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "4c227a39ab7def9d",
+     "a97fb6d2f4000ccc",
+     "d45fa9cd1f189177",
+     "d886ee1bbf22dbd4"
+    ]
+   },
+   "module": "transparencylist",
+   "nargs": 2,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     0,
+     1,
+     4294967295
+    ],
+    "fault": 19,
+    "fault_inputs": [
+     "0264aa7e0758db06",
+     "1897cf8b083d2caf",
+     "23fbbfb87806af54",
+     "2ae67bde8ef7612e",
+     "321e819cc428463f",
+     "4c227a39ab7def9d",
+     "5b905b66a3cca4a9",
+     "a6fb7eadf1b06b50",
+     "a97fb6d2f4000ccc",
+     "cc5d5e9b1f2d6066",
+     "d45fa9cd1f189177",
+     "e4b3216cebef9f35",
+     "f1c36257b480da00"
+    ],
+    "ok": 13,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "TransparencyList_Compare"
   },
   "TransparencyList_Delete": {
    "address": 5447520,
@@ -178820,6 +183066,83 @@
    },
    "symbol": "Water_FindById"
   },
+  "Water_GetInfo": {
+   "address": 5345824,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5345824,
+     "last": "ret",
+     "n_instr": 36,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     5345824,
+     5345845,
+     5345847
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "0c5f44567310cb58",
+     "1401aea4a6df2905",
+     "848e692211165181",
+     "aa4a9bd0d67b160d"
+    ]
+   },
+   "module": "fx",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 19,
+    "fault_inputs": [
+     "0c20e6878a157586",
+     "1401aea4a6df2905",
+     "1f81c70f0a879017",
+     "26f7ea0f2c4cc2b8",
+     "3343a7b6a675ae0e",
+     "71b04565176b024c",
+     "848e692211165181",
+     "b8b2d792aff02029",
+     "ba8a2d7ff26a757d",
+     "bb7a7fa7bd275194",
+     "c5622de34f9d27cc",
+     "e2cdf07e41803d61",
+     "eb20a3c0833749e5"
+    ],
+    "ok": 13,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Water_GetInfo"
+  },
   "Water_GetParamTable": {
    "address": 5345808,
    "arg_is_ptr": [
@@ -178883,6 +183206,198 @@
     "unsupported": 0
    },
    "symbol": "Water_GetParamTable"
+  },
+  "Water_PopLevel": {
+   "address": 5344064,
+   "arg_is_ptr": [],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5344064,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5344113
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5344077
+      }
+     ]
+    },
+    {
+     "addr": 5344077,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    },
+    {
+     "addr": 5344113,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {},
+    "asserted_eax": [
+     1,
+     3,
+     4,
+     33554496
+    ],
+    "cases": 4,
+    "executed_blocks": [
+     5344064,
+     5344077,
+     5344113
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 0,
+    "fault_inputs": []
+   },
+   "module": "fx",
+   "nargs": 0,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     1,
+     3,
+     4,
+     33554496
+    ],
+    "fault": 0,
+    "fault_inputs": [],
+    "ok": 32,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Water_PopLevel"
+  },
+  "Water_PostDraw": {
+   "address": 5343920,
+   "arg_is_ptr": [],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5343920,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5343969
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5343933
+      }
+     ]
+    },
+    {
+     "addr": 5343933,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    },
+    {
+     "addr": 5343969,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {},
+    "asserted_eax": [
+     1,
+     3,
+     4,
+     33554496
+    ],
+    "cases": 4,
+    "executed_blocks": [
+     5343920,
+     5343933,
+     5343969
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 0,
+    "fault_inputs": []
+   },
+   "module": "fx",
+   "nargs": 0,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     1,
+     3,
+     4,
+     33554496
+    ],
+    "fault": 0,
+    "fault_inputs": [],
+    "ok": 32,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Water_PostDraw"
+  },
+  "Water_PushLevel": {
+   "address": 5344000,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5344000,
+     "last": "ret",
+     "n_instr": 10,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 4,
+    "executed_blocks": [
+     5344000
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": []
+   },
+   "module": "fx",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 0,
+    "fault_inputs": [],
+    "ok": 26,
+    "timeout": 0,
+    "unsupported": 6
+   },
+   "symbol": "Water_PushLevel"
   },
   "Water_SetTint": {
    "address": 5347024,
