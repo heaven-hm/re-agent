@@ -17,14 +17,15 @@
 
 void OffscreenBuffer_SetTarget(OffscreenBuffer * offscreenBuffer)
 {
+  rt_native_method_enter(0x00498410u, "OffscreenBuffer_SetTarget", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(offscreenBuffer)));
   int32_t * valueB = (int32_t *)igi_ptr((uintptr_t)(offscreenBuffer));
   globalData_00bcaaa0 = *valueB;
   globalData_00bcaaa4 = valueB[1];
   globalData_00bcaac0 = 0;
   globalData_00bcaaa8 = valueB[2];
   globalData_00bcaac4 = 0;
-  _globalData_00bcaac8 = (float)*valueB;
-  _globalData_00bcaacc = (float)valueB[1];
+  _globalData_00bcaac8 = igi_float_bits(*valueB);
+  _globalData_00bcaacc = igi_float_bits(valueB[1]);
   return;
 
 }
