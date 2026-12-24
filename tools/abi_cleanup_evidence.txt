@@ -710,4 +710,5 @@ Controller_Update	0x00507EC0	cdecl	c3 (`ret`) at 00507F0D -- cdecl return with n
 Mesh3D_GetVertex	0x004D0970	cdecl	c3 at 0x004D09D2 -- `ret` with no immediate, cdecl
 Mesh3D_GetWorldVertex	0x004D0A50	cdecl	c3 at 0x004D0B24 -- `ret` with no immediate, cdecl
 Line2_Intersect	0x005251D0	cdecl	c3 at 0x00525202 -- `ret` with no immediate, cdecl
+AIDetection_Init	0x00489560	cdecl	c3 at 0x004895C7 -- bare `ret`, no arguments (void AIDetection_Init(void))
 Config_GetActivePlayerProfileIndex	0x00405010	cdecl	c3 at 0x00405046 -- `ret` with no immediate, cdecl (ScriptValue * Config_GetActivePlayerProfileIndex(ScriptValue * scriptValue))
