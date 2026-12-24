@@ -22,14 +22,14 @@ frontier_address: 0x0048F360
 frontier_caller: FDFDFD00
 refusal_text: native mode: cannot execute AppMain_ParseCmdLineArgs @ 0048F360 (caller FDFDFD00): no registered native implementation
 c11_calls_measured: 1
-active_functions_compiled: 1775
+active_functions_compiled: 1776
 
 blocking_stage: safety
 blocking_reason: indirect-call
-blocking_evidence: the bridge's safety stage refuses the body with "call through function-pointer expression": the parser invokes a callback it was handed. Frontier evidence: two identical headless native boots print the refusal_text line and "src C11 execution summary: 1 calls across 1775 active functions", so the entry point ran and the stop is this dispatch
+blocking_evidence: the bridge's safety stage refuses the body with "call through function-pointer expression": the parser invokes a callback it was handed. Frontier evidence: two identical headless native boots print the refusal_text line and "src C11 execution summary: 1 calls across 1776 active functions", so the entry point ran and the stop is this dispatch
 cleared_when: the indirect call in AppMain_ParseCmdLineArgs is modelled through igi_call_guest (the guest-call adapter that reports NATIVE or GUEST and honours the callee's ret form) so the body passes the bridge and appears in build/gen/src_dispatch.c; the boot must then advance past 0x0048F360 with a frontier further into the entry chain
 
 measured_at: 2026-12-23
 measured_head: 94a70b848
-measured_binary_sha256: b6ac71113bd5b57c507683fcb424e3ff836d8cfc33709c592041ca5ba87093b7
+measured_binary_sha256: 6a2630626d6f613a0cfd5560bac29fab75225b4fc2eac8bef699d089ae66b63f
 measured_by: from-scratch build at 4fdbac1fc (rm -rf build build/gen, cmake -G Ninja -DCMAKE_BUILD_TYPE=Release), then two `IGI_EXEC_MODE=native IGI_HEADLESS=1 ./build/igi1` runs; re-confirmed after each develop merge -- f5ef967db (develop f6ee5d716) and a4983d0de (develop 3673aa409), 7f577cd72 (develop 2ff5598fc), c321626d0 (develop 10e1ba932, v0.2.0) -- and again after AppMain_WinMain's signature gained its fourth parameter and its __stdcall marker (ret 0x10), where two more runs print the same frontier and the rebuilt igi1 is 78836398...
