@@ -397,3 +397,4 @@ AIAction_PlaySound	0x0044D750	cdecl	c3 at 0x0044D7CC -- bare `ret`, the three ha
 AIAction_RunToNode	0x0044D510	cdecl	c3 at 0x0044D57E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_RunToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
 AIAction_WalkToNode	0x0044D4A0	cdecl	c3 at 0x0044D50E -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_WalkToNode(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
 AIAction_MoveToEvent	0x0044D7D0	cdecl	c3 at 0x0044D847 -- bare `ret`, the three handler arguments are popped by the caller (ScriptValue * AIAction_MoveToEvent(ScriptValue * scriptValue, void * dataPtr, void * dataPtr2))
+AIEvent_GetPos	0x0044D850	cdecl	c3 at 0x0044D86E -- bare `ret`, the one Vec3d* argument is popped by the caller (void AIEvent_GetPos(Vec3d * vec3D))

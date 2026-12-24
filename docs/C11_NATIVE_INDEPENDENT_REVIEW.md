@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 464 |
-| - oracle bucket | 464 |
+| VERIFIED (total) | 465 |
+| - oracle bucket | 465 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 464 |
+| VERIFIED | 465 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -5644,6 +5644,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
 - Notes: 
 
+### `AIEvent_GetPos` @ `0x0044D850`
+
+- Source: `src/ai/AIEvent_GetPos.c`
+- Test: `tests/native/test_AIEvent_GetPos.py::test_AIEvent_GetPos_copies_six_words_when_the_event_state_is_present`
+- Oracle provenance: The handler dereferences globalData_005bda60 twice to reach the event state and, when the state's first word is set, copies six dwords from state+0x10 to the argument, then copies the six-word ScriptValue built in its retail frame to the out pointer and returns the out pointer in eax. 0044d850 mov eax, dword ptr [0x5bda60]; 0044d855 mov eax, dword ptr [eax]; 0044d857 cmp dword ptr [eax], 0; 0044d85a je 0x44d86e; 0044d85c push esi; 0044d85d push edi; 0044d85e mov edi, dword ptr [esp + 0xc]; 0044d862 lea esi, [eax + 0x10]; 0044d865 mov ecx, 6; 0044d86a rep movsd dword ptr es:[edi], dword ptr [esi]; 0044d86c pop edi; 0044d86d pop esi; 0044d86e ret
+- Fixture provenance: tests/ai_action_fixtures.py seeds a real ScriptArgs for the script arguments, a HumanAI block at 0x00B10000 with a linked parameter-pool node at humanAI+0x1508 and a free 0x30-byte action slot at the start of the action stack (humanAI+0x908), the list head at globalData_005bda5c and the globals the callees read. The test watches the out buffer, the used action slot, the list block and the pool node byte for byte against retail and asserts the ScriptValue words.
+- Observables compared: eax (the out pointer) versus retail, the six-word ScriptValue written to the out buffer, the pushed action slot, the list block and the parameter node versus retail
+- Side effects: HumanAI_AllocParam unlinks the parameter-pool node and HumanAI_PushAction appends the filled 0x30-byte action slot to the list; both run on the same guest memory as retail
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The fixture exercises the first free action slot only; the full action stack path is not covered.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -5746,7 +5758,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1867 retail-evidenced functions; only the entries
+1. Manually inspect the 1868 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
