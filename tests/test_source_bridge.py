@@ -187,18 +187,20 @@ class TestSourceBodySafetyRules(unittest.TestCase):
         ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
         self.assertTrue(ok, got)
 
-    def test_real_list_bodies_are_rejected_for_store_width(self) -> None:
-        """The recovered list bodies store 8 bytes where retail stores 4.
+    def test_real_list_bodies_store_the_guest_word(self) -> None:
+        """The list bodies now store the 4 bytes retail writes, not a host pointer.
 
         Retail (0x004AF910) uses `mov dword ptr [ecx+4], eax` / `mov dword ptr
-        [eax], ecx`; the C11 assigns through an `int32_t **` cast, which writes a
-        full host pointer over a 4-byte guest slot.
+        [eax], ecx`; the decompiled bodies assigned through an `int32_t **` cast,
+        which writes a full host pointer over a 4-byte guest slot. The narrowed form
+        stores a 32-bit guest address, so the detector no longer flags the real
+        bodies. The positive side of the rule stays covered by the synthetic cases
+        above (`guest-store-width`).
         """
         for rel in ("src/list/List_AddHead.c", "src/list/List_RemHead.c"):
             text = (ROOT / rel).read_text()
             hit = bridge.body_stores_through_pointer_cast(text)
-            self.assertIsNotNone(hit, rel)
-            self.assertIn("**", hit)
+            self.assertIsNone(hit, rel)
 
     def test_correct_four_byte_store_forms_are_not_flagged(self) -> None:
         for body in (
