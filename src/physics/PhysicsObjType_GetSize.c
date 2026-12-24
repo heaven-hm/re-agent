@@ -17,11 +17,12 @@
 
 float * PhysicsObjType_GetSize(PhysicsObjType * physicsObjType)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(physicsObjType));
-  if (((*(float *)(task + 0xc) == 0.0) || (*(float *)(task + 0x10) == 0.0)) ||
-     (*(float *)(task + 0x14) == 0.0)) {
-    PhysicsObjType_CalcSize((PhysicsObjType *)(uintptr_t)(task));
-  }
-  return (float *)igi_guest_ptr((uint32_t)(task + 0xc));
+  rt_native_method_enter(0x004EE1B0u, "PhysicsObjType_GetSize", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(physicsObjType)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((physicsObjType)))));
 
+  if ((igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((task + 0xc))))) == 0.0) || (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x10))))) == 0.0) ||
+     (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((task + 0x14))))) == 0.0)) {
+    PhysicsObjType_CalcSize(((PhysicsObjType *)igi_ptr((uintptr_t)((task)))));
+  }
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(task + 0xc)))));
 }

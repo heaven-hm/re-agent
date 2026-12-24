@@ -17,31 +17,28 @@
 
 void StationaryGun_Clamp(StatGun * statGun)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(statGun));
-  float floatValue1;
-  float floatValue2;
-
-  floatValue1 = *(float *)(uintptr_t)(int64_t)((object + 0x1e4)) * 0.017453292;
-  if (floatValue1 <= *(float *)(object + 0x1f8)) {
-    floatValue1 = *(float *)(uintptr_t)(int64_t)((object + 0x1e0)) * 0.017453292;
-    if (floatValue1 < *(float *)(object + 0x1f8)) {
-      *(float *)(object + 0x1f8) = floatValue1;
+  rt_native_method_enter(0x004748B0u, "StationaryGun_Clamp", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(statGun)));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((statGun)))));
+  uint32_t angle = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1e4))))) * igi_bits_float(0x3c8efa35u));
+  if (igi_bits_float(angle) <= igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1f8)))))) {
+    uint32_t low_angle = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1e0))))) * igi_bits_float(0x3c8efa35u));
+    if (igi_bits_float(low_angle) < igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1f8)))))) {
+      *((uint32_t *)igi_ptr((uintptr_t)((object + 0x1f8)))) = low_angle;
     }
   }
   else {
-    *(float *)(object + 0x1f8) = floatValue1;
+    *((uint32_t *)igi_ptr((uintptr_t)((object + 0x1f8)))) = angle;
   }
-  floatValue1 = *(float *)(uintptr_t)(int64_t)((object + 0x1e8)) * 0.017453292;
-  if (floatValue1 < 6.2831855) {
-    floatValue2 = -*(float *)(uintptr_t)(int64_t)((object + 0x1e8)) * 0.017453292;
-    if (*(float *)(object + 0x1fc) < floatValue2) {
-      *(float *)(object + 0x1fc) = floatValue2;
+  angle = igi_float_bits(igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1e8))))) * igi_bits_float(0x3c8efa35u));
+  if (igi_bits_float(angle) < igi_bits_float(0x40c90fdbu)) {
+    uint32_t negative_angle = igi_float_bits(-igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1e8))))) * igi_bits_float(0x3c8efa35u));
+    if (igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1fc))))) < igi_bits_float(negative_angle)) {
+      *((uint32_t *)igi_ptr((uintptr_t)((object + 0x1fc)))) = negative_angle;
       return;
     }
-    if (floatValue1 < *(float *)(object + 0x1fc)) {
-      *(float *)(object + 0x1fc) = floatValue1;
+    if (igi_bits_float(angle) < igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)((object + 0x1fc)))))) {
+      *((uint32_t *)igi_ptr((uintptr_t)((object + 0x1fc)))) = angle;
     }
   }
   return;
-
 }
