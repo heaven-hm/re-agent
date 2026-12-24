@@ -1,0 +1,101 @@
+# Four-measure coverage register scope: the natives most recently activated by
+# the swarm's batches, one row per symbol (Symbol<TAB>address<TAB>module<TAB>activation commit).
+# The register (tools/coverage_score_register.json) has exactly one row per line here.
+# Seeded from the golden vectors committed with these seven activations:
+#   e592c30bb QvmAsm_RegisterOps/QvmDis_RegisterOps/TerrDraw_Init
+#   589f6d715 Glow_QueueAll/Script_FreeSymbols
+#   1a7a6c8bb DateTime_FormatMs/Script_FindSymbol
+#   fa4d71691 five raw-dword argument setters
+#   4167a18fa 46 human/soldier state-machine indirect-call natives
+#   3e0485455 eight AIAction script commands
+#   b1e0c6b69 24 script-symbol registration handlers
+AIAction_Activate	0x0044D420	ai	3e0485455
+AIAction_Dead	0x0044D260	ai	3e0485455
+AIAction_Idle	0x0044DA80	ai	3e0485455
+AIAction_Patrol	0x0044D0E0	ai	3e0485455
+AIAction_PlayAnimation	0x0044D6E0	ai	3e0485455
+AIAction_PlaySound	0x0044D750	ai	3e0485455
+AIAction_RunToNode	0x0044D510	ai	3e0485455
+AIAction_WalkToNode	0x0044D4A0	ai	3e0485455
+AlarmLight_Activate	0x0043A710	world	b1e0c6b69
+AnimTask_RegisterSymbols	0x004F3BA0	anim	b1e0c6b69
+AreaActivate_Activate	0x00504530	world	b1e0c6b69
+BandFilter_SetFont	0x004A28B0	fx	fa4d71691
+BoneObj_InitFade	0x004D5FD0	anim	fa4d71691
+Cabinet_AddSymbols	0x004449C0	world	b1e0c6b69
+Car_RegisterSymbols	0x0042FCE0	vehicle	b1e0c6b69
+ComputerMap_SetNoise	0x0046A080	menu	fa4d71691
+ConditionalContainer_Activate	0x00487920	sound	b1e0c6b69
+ConditionalSound_Activate	0x004253C0	sound	b1e0c6b69
+ControlsMenu_Activate	0x00423CB0	menu	b1e0c6b69
+CutScene_RegisterVarsHandler	0x004F4FB0	cutscene	b1e0c6b69
+DateTime_FormatMs	0x0052D610	datetime	1a7a6c8bb
+Door_AddSymbols	0x00447A90	world	b1e0c6b69
+EditVariable_Activate	0x00488AD0	editvariable	b1e0c6b69
+ExplodeObject_RegisterVarsHandler	0x00481F90	fx	b1e0c6b69
+Glow_QueueAll	0x00512BA0	fx	589f6d715
+GuardGenerator_Activate	0x00488430	ai	b1e0c6b69
+HumanAI_AddSymbols	0x00450770	human	b1e0c6b69
+HumanPlayer_RunBackLeftUpdate	0x0040B410	human	4167a18fa
+HumanPlayer_RunBackRightUpdate	0x0040B5C0	human	4167a18fa
+HumanPlayer_RunBackUpdate	0x0040B240	human	4167a18fa
+HumanPlayer_RunForwardLeftUpdate	0x0040AEF0	human	4167a18fa
+HumanPlayer_RunForwardRightUpdate	0x0040B0A0	human	4167a18fa
+HumanPlayer_RunLeftUpdate	0x0040B760	human	4167a18fa
+HumanPlayer_RunRightUpdate	0x0040B920	human	4167a18fa
+HumanPlayer_State41Update	0x0040DD00	human	4167a18fa
+HumanState_Update17	0x0040AA30	human	4167a18fa
+HumanState_Update18	0x0040AAC0	human	4167a18fa
+Human_RegisterVarsHandler	0x00460850	human	b1e0c6b69
+InputBox_Activate	0x0041DB30	menu	b1e0c6b69
+LevelTimer_Register	0x0051BCC0	core	b1e0c6b69
+ListBox_Activate	0x0041F1E0	menu	b1e0c6b69
+Mesh3D_SetLodScale	0x004D0EE0	render	fa4d71691
+Music_SetSfxVolume	0x00495F30	sound	fa4d71691
+QvmAsm_RegisterOps	0x004C0900	qtask	e592c30bb
+QvmDis_RegisterOps	0x004C10E0	qtask	e592c30bb
+SCamera_AddSymbols	0x00442890	scamera	b1e0c6b69
+Script_FindSymbol	0x004BAB80	script	1a7a6c8bb
+Script_FreeSymbols	0x004BAD40	script	589f6d715
+ScrollListBox_Activate	0x0041C5A0	menu	b1e0c6b69
+SoldierFemale_AimUpdate	0x00454220	human	4167a18fa
+SoldierFemale_LowerUpdate	0x00454410	human	4167a18fa
+SoldierFemale_RaiseUpdate	0x00454330	human	4167a18fa
+SoldierFemale_RunUpdate	0x00453E50	human	4167a18fa
+SoldierFemale_StandUpdate	0x00453AE0	human	4167a18fa
+SoldierFemale_WalkUpdate	0x00453CB0	human	4167a18fa
+SoldierPistol_StandUpdate	0x00457A00	human	4167a18fa
+SoldierPistol_State11Update	0x00458810	human	4167a18fa
+SoldierPistol_State13Update	0x00458DD0	human	4167a18fa
+SoldierPistol_State14Update	0x00458950	human	4167a18fa
+SoldierPistol_State15Update	0x00458A30	human	4167a18fa
+SoldierPistol_State16Update	0x00458B10	human	4167a18fa
+SoldierPistol_State17Update	0x00457FC0	human	4167a18fa
+SoldierPistol_State19Update	0x00458BF0	human	4167a18fa
+SoldierPistol_State1Update	0x00457D30	human	4167a18fa
+SoldierPistol_State25Update	0x00459040	human	4167a18fa
+SoldierPistol_State3Update	0x004582C0	human	4167a18fa
+SoldierRPG_AimFireRaiseUpdate	0x004565A0	human	4167a18fa
+SoldierRPG_AimLowerUpdate	0x004561A0	human	4167a18fa
+SoldierRPG_AimRaiseUpdate	0x004560F0	human	4167a18fa
+SoldierRPG_AimUpdate	0x00456250	human	4167a18fa
+SoldierRPG_AnimUpdate	0x00456A10	human	4167a18fa
+SoldierRPG_RaiseUpdate	0x00456010	human	4167a18fa
+SoldierRPG_RunUpdate	0x00455D80	human	4167a18fa
+SoldierRPG_StandUpdate	0x00455A40	human	4167a18fa
+SoldierRPG_WalkUpdate	0x00455BE0	human	4167a18fa
+Soldier_AimRun	0x0045BF90	human	4167a18fa
+Soldier_CrouchAimRun	0x0045BDC0	human	4167a18fa
+Soldier_LowerRun	0x0045BB40	human	4167a18fa
+Soldier_RaiseRun	0x0045BA80	human	4167a18fa
+Soldier_RiseAimRun	0x0045BED0	human	4167a18fa
+Soldier_StandUpRun	0x0045B9C0	human	4167a18fa
+Soldier_State10Update	0x0045B6E0	human	4167a18fa
+Soldier_State12Update	0x0045B820	human	4167a18fa
+Soldier_State2Update	0x0045AD10	human	4167a18fa
+Soldier_ToCrouchRun	0x0045B900	human	4167a18fa
+StatusMessage_Activate	0x00485770	menu	b1e0c6b69
+Switch_AddSymbols	0x00445860	world	b1e0c6b69
+TerrDraw_Init	0x00516600	misc	e592c30bb
+ToggleBox_Activate	0x0041E5A0	menu	b1e0c6b69
+Wire_Activate	0x0043F700	render	b1e0c6b69

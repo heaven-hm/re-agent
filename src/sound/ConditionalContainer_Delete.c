@@ -17,19 +17,20 @@
 
 void ConditionalContainer_Delete(ConditionalContainer * conditionalContainer)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(conditionalContainer));
+  rt_native_method_enter(0x00487730u, "ConditionalContainer_Delete", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(conditionalContainer)));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((conditionalContainer)))));
   int32_t deactivateEvent;
 
-  deactivateEvent = Task_GetId((Task *)(uintptr_t)(count));
+  deactivateEvent = Task_GetId(((Task *)igi_ptr((uintptr_t)((count)))));
   if (-1 < deactivateEvent) {
     deactivateEvent = Level_GetDeactivateEvent();
-    if ((CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)] != (CodePointer *)0x0) {
-      (*(CodePointer *)(&globalData_00a96ae0)[deactivateEvent * 0x180 + (uint32_t)*(uint16_t *)(count + 0x1c)])(count);
+    if (igi_guest_code_pointer(0x00a96ae0u + ((deactivateEvent * 0x180 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((count + 0x1c))))) * 4u)) != 0u) {
+      { GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + ((deactivateEvent * 0x180 + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((count + 0x1c))))) * 4u)); uint32_t arguments[1] = { count }; (void)igi_call_guest(handler, 1u, arguments); }
     }
   }
-  VarString_Free((VarString *)(uintptr_t)(count + 0x20));
-  VarString_Free((VarString *)(uintptr_t)(count + 0x70));
-  VarString_Free((VarString *)(uintptr_t)(count + 0xc0));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((count + 0x20)))));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((count + 0x70)))));
+  VarString_Free(((VarString *)igi_ptr((uintptr_t)((count + 0xc0)))));
   return;
 
 }
