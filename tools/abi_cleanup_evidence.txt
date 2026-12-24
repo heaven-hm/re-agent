@@ -498,3 +498,5 @@ VarString_CheckRefs	0x004F1740	cdecl	c3 at 0x004F17B7 -- `ret` with no immediate
 VirModel_InitAllLods	0x004CF050	cdecl	c3 at 0x004CF072 -- `ret` with no immediate, caller pops the arguments
 ModelViewBox_Activate	0x00422FC0	cdecl	c3 at 0x00422FFD -- plain ret, caller cleans the 1 argument(s)
 ModelViewBox_Deactivate	0x00423000	cdecl	c3 at 0x00423042 -- plain ret, caller cleans the 1 argument(s)
+DiscardTerrainArea_GetInfo	0x0052BE70	cdecl	c3 at 0x0052BED0 -- `ret` with no immediate, cdecl
+DiscardTerrain_GetInfo	0x0052C510	cdecl	c3 at 0x0052C576 -- `ret` with no immediate, cdecl

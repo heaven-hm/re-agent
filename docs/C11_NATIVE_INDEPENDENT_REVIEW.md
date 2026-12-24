@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 565 |
-| - oracle bucket | 565 |
+| VERIFIED (total) | 567 |
+| - oracle bucket | 567 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 565 |
+| VERIFIED | 567 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -6856,6 +6856,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.; EFLAGS are not compared by the harness; the body has no flag-dependent observable.
 - Notes: The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.
 
+### `DiscardTerrainArea_GetInfo` @ `0x0052BE70`
+
+- Source: `src/discardterrainarea/DiscardTerrainArea_GetInfo.c`
+- Test: `tests/native/test_DiscardTerrainArea_GetInfo.py::test_DiscardTerrainArea_GetInfo`
+- Oracle provenance: US retail 0x0052BE70 copies six dwords from [arg1+0x20] to ObjInfo, stores zero/0x3f800000 identity slots at +0x18..+0x48, reads field [arg1+0x68], computes 0x40000000 >> (cl & 0x1f) with sar, converts that signed int with fild m32 and stores the 32-bit result at ObjInfo+0x4c with fstp m32.
+- Fixture provenance: Six cases seed distinct terrain dwords at +0x20 and lod words at +0x68 whose high bits are set; only the low five bits drive the x86 shift. The whole ObjInfo and terrain buffers are compared after the call.
+- Observables compared: ObjInfo 0x60 bytes and terrain bytes after the call versus retail, eax versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , 0, x, 6, 0, -, b, y, t, e,  , O, b, j, I, n, f, o,  , b, l, o, c, k
+- Test result: 6 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The LOD index is sampled at shift counts 0, 1, 5, 15, 20 and 31; the identity stores are fixed constants.
+- Notes: x87 use is only fild m32/fstp m32 (signed int to single), so the standard C cast reproduces it after the bridge float-token rewrite.
+
+### `DiscardTerrain_GetInfo` @ `0x0052C510`
+
+- Source: `src/discardterrain/DiscardTerrain_GetInfo.c`
+- Test: `tests/native/test_DiscardTerrain_GetInfo.py::test_DiscardTerrain_GetInfo`
+- Oracle provenance: US retail 0x0052C510 copies six dwords from [arg1+0xf0] to ObjInfo, stores zero/0x3f800000 identity slots at +0x18..+0x48, reads field [arg1+0x150], computes 0x40000000 >> (cl & 0x1f) with sar, converts that signed int with fild m32 and stores the 32-bit result at ObjInfo+0x4c with fstp m32.
+- Fixture provenance: Six cases seed distinct terrain dwords at +0xf0 and lod words at +0x150 whose high bits are set; only the low five bits drive the x86 shift. The whole ObjInfo and terrain buffers are compared after the call.
+- Observables compared: ObjInfo 0x60 bytes and terrain bytes after the call versus retail, eax versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , 0, x, 6, 0, -, b, y, t, e,  , O, b, j, I, n, f, o,  , b, l, o, c, k
+- Test result: 6 dedicated cases passed against retail; golden vector recorded.
+- Limitations: The LOD index is sampled at shift counts 0, 1, 5, 15, 20 and 31; the identity stores are fixed constants.
+- Notes: x87 use is only fild m32/fstp m32 (signed int to single), so the standard C cast reproduces it after the bridge float-token rewrite.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -6958,7 +6982,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1968 retail-evidenced functions; only the entries
+1. Manually inspect the 1970 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
