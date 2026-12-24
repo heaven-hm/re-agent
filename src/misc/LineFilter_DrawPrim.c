@@ -17,9 +17,10 @@
 
 void LineFilter_DrawPrim(FilterPrim * filterPrim)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(filterPrim));
-  if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00936010]) != (CodePointer *)0x0) {
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00936010]))(*(uint32_t *)(param + 0xc));
+  rt_native_method_enter(0x004A3530u, "LineFilter_DrawPrim", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(filterPrim)));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((filterPrim)))));
+  if (igi_guest_code_pointer(0x00a94e84u + ((globalData_00936010) * 4u)) != 0u) {
+    { GuestCodePointer handler = igi_guest_code_pointer(0x00a94e84u + ((globalData_00936010) * 4u)); { uint32_t arguments[1] = { *((uint32_t *)igi_ptr((uintptr_t)((param + 0xc)))) }; (void)igi_call_guest(handler, 1u, arguments); } }
   }
   return;
 

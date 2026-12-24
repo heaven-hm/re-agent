@@ -569,6 +569,20 @@ SCameraLens_Hit	0x004422B0	cdecl	c3 at 0x004422EB -- `ret` with no immediate, cd
 ExplodeObject_HitHandler	0x00481E60	cdecl	c3 at 0x00481E98 -- `ret` with no immediate, cdecl
 Water_GetInfo	0x00519220	cdecl	c3 at 0x00519285 -- `ret` with no immediate, cdecl
 HumanPlayer_FadeHitFlash	0x00411300	cdecl	c3 at 0x00411341 -- `ret` with no immediate, cdecl
+ParamBool8_Format	0x004F0530	cdecl	c3 at 0x004F055A -- bare `ret`, the two arguments are popped by the caller (void ParamBool8_Format(char * text, ParamText * paramText))
+ParamExpression_Format	0x004F04A0	cdecl	c3 at 0x004F04C9 -- bare `ret`, the two arguments are popped by the caller (void ParamExpression_Format(char ** text, ParamText * paramText))
+ParamInt16_Format	0x004F0140	cdecl	c3 at 0x004F016A -- bare `ret`, the two arguments are popped by the caller (void ParamInt16_Format(int16_t * int16Ptr, ParamText * paramText))
+ParamInt32_Format	0x004F00E0	cdecl	c3 at 0x004F0109 -- bare `ret`, the two arguments are popped by the caller (void ParamInt32_Format(int * intPtr, ParamText * paramText))
+ParamString_Format	0x004F0430	cdecl	c3 at 0x004F0457 -- bare `ret`, the two arguments are popped by the caller (void ParamString_Format(char * text, ParamText * paramText))
+BandFilter_DrawPrim	0x004A36B0	cdecl	c3 (`ret`) at 004A36CB -- cdecl return with no immediate; the callee pops no arguments
+ComputerStartup_SortDraw	0x00466C60	cdecl	c3 (`ret`) at 00466C82 -- cdecl return with no immediate; the callee pops no arguments
+Display_UnsetMode	0x00491A50	cdecl	c3 (`ret`) at 00491A83 -- cdecl return with no immediate; the callee pops no arguments
+GFXCapsViewer_GetCaps	0x005196F0	cdecl	c3 (`ret`) at 0051970E -- cdecl return with no immediate; the callee pops no arguments
+HandiCamFilter_DrawPrim	0x004A4C90	cdecl	c3 (`ret`) at 004A4CAB -- cdecl return with no immediate; the callee pops no arguments
+LineFilter_DrawPrim	0x004A3530	cdecl	c3 (`ret`) at 004A354B -- cdecl return with no immediate; the callee pops no arguments
+Texture_ReloadAll	0x004B26C0	cdecl	c3 (`ret`) at 004B26DF -- cdecl return with no immediate; the callee pops no arguments
+HumanState_Update20	0x0040AD20	cdecl	c3 (`ret`) at 0040AD4D -- cdecl return with no immediate; the callee pops no arguments
+Qvm_CallHandler	0x004BD3F0	cdecl	c3 (`ret`) at 004BD42C -- cdecl return with no immediate; the callee pops no arguments
 Water_PostDraw	0x00518AB0	cdecl	c3 at 0x00518AE0 and 0x00518AF0 -- `ret` with no immediate, cdecl
 Water_PushLevel	0x00518B00	cdecl	c3 at 0x00518B34 -- `ret` with no immediate, cdecl
 Water_PopLevel	0x00518B40	cdecl	c3 at 0x00518B70 and 0x00518B80 -- `ret` with no immediate, cdecl
