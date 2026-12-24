@@ -1,0 +1,86 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Sound_Find_finds_head_key-0",
+   "expected": {
+    "eax": 11535104,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070712,
+      "bytes": "0003b0000000000000000000"
+     },
+     {
+      "addr": 11535104,
+      "bytes": "4003b000000000000000000007000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11535168,
+      "bytes": "00000000000000000000000009000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4e70d1f3100fbb0b8f2d6b36e16afdff1abc615dba6c4098d266dd815a88f196",
+   "inputs": {
+    "args": [
+     0,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 6070712,
+      "bytes": "0003b0000000000000000000"
+     },
+     {
+      "addr": 11535104,
+      "bytes": "4003b000000000000000000007000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11535168,
+      "bytes": "00000000000000000000000009000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sound_Find:0",
+    "test_node": "tests/native/test_Sound_Find.py::test_Sound_Find_finds_head_key"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "2f0a1f54794315a45405090065bf1decc0d517be69548da3bba366def32a36a8",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:50:02Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "fced25bd2bdfc5830454cc73edc2553b5ef8447ba8775aa977996aec34a2f9a6",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4809808,
+  "arg_is_ptr": [],
+  "module": "sound",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/sound/Sound_Find.c",
+  "symbol": "Sound_Find"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ComputerMap_Delete_deletes_without_view-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020504,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6021836,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "961215c2a4acb9262a92dd3b76273f212f1533fe647c6f53850256643274f01b",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 6020504,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6021836,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_Delete:0",
+    "test_node": "tests/native/test_ComputerMap_Delete.py::test_ComputerMap_Delete_deletes_without_view"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "42f640cc66c982f295ce47213c021c34dca004914c9d135ce9aca26fb12858e6",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T00:48:25Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "fced25bd2bdfc5830454cc73edc2553b5ef8447ba8775aa977996aec34a2f9a6",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@10e1ba932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4631168,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "menu",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void ComputerMap_Delete(ComputerMap * computerMap)",
+  "source": "src/menu/ComputerMap_Delete.c",
+  "symbol": "ComputerMap_Delete"
+ }
+}

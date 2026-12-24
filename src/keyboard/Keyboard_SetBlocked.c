@@ -17,6 +17,7 @@
 
 void Keyboard_SetBlocked(char character)
 {
+  rt_native_method_enter(0x00490350u, "Keyboard_SetBlocked", 1u, (uint64_t)(uint32_t)(character));
   uint32_t enabled = (uint32_t)(character);
   globalData_00c28c60 = enabled;
   return;
