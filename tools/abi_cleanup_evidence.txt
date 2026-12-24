@@ -746,6 +746,23 @@ Config_PlayerGetActiveMission	0x004057D0	cdecl	c3 at 0x00405827 -- `ret` with no
 AIFunction_GetScriptIntegerValue	0x0044E740	cdecl	c3 at 0x0044E78F -- `ret` with no immediate, cdecl (AIFunction_GetScriptIntegerValue)
 Config_GraphicOptionsGetDevice	0x00404710	cdecl	c3 at 0x004047E3 -- `ret` with no immediate, cdecl (Config_GraphicOptionsGetDevice)
 SoundSysMicrophone_Run	0x004EBCD0	cdecl	c3 (`ret`) at 004EBDA1 -- cdecl return with no immediate; the callee pops no arguments
+Human_GetEyePos	0x00465820	cdecl	c3 at 0x00465875 -- `ret` with no immediate, cdecl
+HumanAI_GetTargetPos	0x00451380	cdecl	c3 at 0x004513d0 -- `ret` with no immediate, cdecl
+HumanPlayer_ZiplineUpdate	0x0040DEF0	cdecl	c3 at 0x0040DF61 -- `ret` with no immediate, cdecl
+Water_PreDraw	0x00518A00	cdecl	c3 at 0x00518AAF -- `ret` with no immediate, cdecl
+SplinePathGuide_SetStart	0x0051B0B0	cdecl	c3 at 0x0051B120 -- `ret` with no immediate, cdecl
+ComputerMap_ClampCamera	0x0046A200	cdecl	c3 at 0x0046A2CA -- `ret` with no immediate, cdecl
+Param32_Copy	0x004EFA90	cdecl	c3 at 0x004EFA9E -- `ret` with no immediate, caller pops the arguments
+Param32_Paste	0x004EFAA0	cdecl	c3 at 0x004EFAAE -- `ret` with no immediate, caller pops the arguments
+ParamBool8_Copy	0x004F0560	cdecl	c3 at 0x004F056E -- `ret` with no immediate, caller pops the arguments
+ParamBool8_Paste	0x004F0570	cdecl	c3 at 0x004F057E -- `ret` with no immediate, caller pops the arguments
+ParamInt16_Copy	0x004F0170	cdecl	c3 at 0x004F0180 -- `ret` with no immediate, caller pops the arguments
+ParamInt16_Paste	0x004F0190	cdecl	c3 at 0x004F01A0 -- `ret` with no immediate, caller pops the arguments
+Lexer_Line	0x004BF390	cdecl	c3 at 0x004BF39A -- `ret` with no immediate, caller pops the arguments
+Lexer_TextLine	0x004C0230	cdecl	c3 at 0x004C0239 -- `ret` with no immediate, caller pops the arguments
+VarString_HasExpr	0x004F16C0	cdecl	c3 at 0x004F16CB and 0x004F16D6 and 0x004F16DF -- `ret` with no immediate, caller pops the arguments
+ModelLod_GetTexAnimFrames	0x004D0DA0	cdecl	c3 at 0x004D0DB4 -- `ret` with no immediate, caller pops the arguments
+ModelLod_SetTexAnimFrame	0x004D0DC0	cdecl	c3 at 0x004D0DD9 -- `ret` with no immediate, caller pops the arguments
 HumanAI_ClearMoveQueue	0x0044FF80	cdecl	c3 at 0x0044FFBD -- `ret` with no immediate, cdecl
 ConditionalSound_UpdatePlaying	0x004252E0	cdecl	c3 at 0x00425337 -- `ret` with no immediate, cdecl
 PatrolRoute_Seek	0x00453880	cdecl	c3 at 0x004538DF -- `ret` with no immediate, cdecl

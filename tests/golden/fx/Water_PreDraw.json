@@ -1,0 +1,143 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Water_PreDraw_predraw_halves_level_vectors-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10765124,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 10967229,
+      "bytes": "0000"
+     },
+     {
+      "addr": 11010824,
+      "bytes": "000000000000b0000000000000000000"
+     },
+     {
+      "addr": 11014176,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11553612,
+      "bytes": "0000003f0000803f0000c03f000080400000a0400000c040"
+     },
+     {
+      "addr": 11553820,
+      "bytes": "00006040"
+     },
+     {
+      "addr": 11603452,
+      "bytes": "4020ba00"
+     },
+     {
+      "addr": 12064928,
+      "bytes": "0000803f0000004000004040"
+     },
+     {
+      "addr": 12197936,
+      "bytes": "000080400000a0400000c040"
+     },
+     {
+      "addr": 12197952,
+      "bytes": "0000000000000c40"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ff7821901de8316e62e584b0a10170d42215c74b9bbbace6239e8ce9029c0cc6",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 10765124,
+      "bytes": "0000b100"
+     },
+     {
+      "addr": 10967229,
+      "bytes": "0000"
+     },
+     {
+      "addr": 11010824,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11014176,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11553612,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11553820,
+      "bytes": "00006040"
+     },
+     {
+      "addr": 11603452,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12064928,
+      "bytes": "0000803f0000004000004040"
+     },
+     {
+      "addr": 12197936,
+      "bytes": "000080400000a0400000c040"
+     },
+     {
+      "addr": 12197952,
+      "bytes": "0000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Water_PreDraw:0",
+    "test_node": "tests/native/test_Water_PreDraw.py::test_Water_PreDraw_predraw_halves_level_vectors"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3f546caf879a54dfd89d92cf42a3a1b9a6da1d1a58eb75c24036ba91ae01b0ce",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T20:59:36Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "fbc38f7f65b811722eb85ef1bb5003ddc9cb1938b92ae870d30aefa08c06949a",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c919db2d3"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5343744,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "fx",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Water_PreDraw(Water * water)",
+  "source": "src/fx/Water_PreDraw.c",
+  "symbol": "Water_PreDraw"
+ }
+}

@@ -435,6 +435,7 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
 
     /* 2. Restore identical pre-call state and run src/ C11 implementation. */
     restore_snap(&pre_snap);
+    uint32_t scratch_mark = scratch_top_address();
     win32_difftest_reset_clock();
     *c = c_entry;
     g_igi_src_native = 1;
@@ -442,6 +443,7 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
     g_phase = 1;
     uint64_t r_src = rt_call_indirect(c, addr, esp, c->r[1], c->r[0]);
     Ctx c_src = *c;
+    uint32_t scratch_used = scratch_top_address();
 
 #if !defined(_WIN32)
     fault_armed = 0;
@@ -499,9 +501,33 @@ static int run_one_diff(Ctx *c, uint32_t addr, uint32_t ret_mask, int nargs, con
         diffs++;
     }
 
-    diffs += diff_region(GUEST_SCRATCH_BASE, GUEST_IMAGE_BASE - GUEST_SCRATCH_BASE,
-                         oracle_snap.scratch, g_mem + GUEST_SCRATCH_BASE, pre_snap.scratch,
-                         &writes, detail, detail_cap);
+    /* The scratch arena is host-owned. A body that takes private temporaries from
+     * scratch_alloc leaves them where retail would have used its own stack (below
+     * caller_sp, outside this comparison), so the range the src leg allocated is
+     * not compared; the heap, the image data, the stack and every fixture-declared
+     * watch region still are. */
+    uint32_t exempt_lo = (scratch_mark + 3u) & ~3u;
+    uint32_t exempt_hi = scratch_used & ~3u;
+    if (exempt_lo < GUEST_SCRATCH_BASE)
+        exempt_lo = GUEST_SCRATCH_BASE;
+    if (exempt_hi > GUEST_IMAGE_BASE)
+        exempt_hi = GUEST_IMAGE_BASE;
+    if (exempt_hi <= exempt_lo) {
+        diffs += diff_region(GUEST_SCRATCH_BASE, GUEST_IMAGE_BASE - GUEST_SCRATCH_BASE,
+                             oracle_snap.scratch, g_mem + GUEST_SCRATCH_BASE, pre_snap.scratch,
+                             &writes, detail, detail_cap);
+    } else {
+        uint32_t low_len = exempt_lo - GUEST_SCRATCH_BASE;
+        uint32_t high_off = exempt_hi - GUEST_SCRATCH_BASE;
+        uint32_t high_len = GUEST_IMAGE_BASE - exempt_hi;
+        diffs += diff_region(GUEST_SCRATCH_BASE, low_len,
+                             oracle_snap.scratch, g_mem + GUEST_SCRATCH_BASE, pre_snap.scratch,
+                             &writes, detail, detail_cap);
+        diffs += diff_region(exempt_hi, high_len,
+                             oracle_snap.scratch + high_off, g_mem + exempt_hi,
+                             pre_snap.scratch + high_off,
+                             &writes, detail, detail_cap);
+    }
     diffs += diff_region(IMG_DATA_LO, IMG_DATA_HI - IMG_DATA_LO,
                          oracle_snap.data, g_mem + IMG_DATA_LO, pre_snap.data,
                          &writes, detail, detail_cap);

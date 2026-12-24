@@ -17,44 +17,40 @@
 
 void SplinePathGuide_SetStart(SplinePathGuide * splinePathGuide)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(splinePathGuide));
-  int32_t intValue1;
-  int32_t intValue2;
-  float floatValue3;
-  int32_t byId;
-  int32_t * ptrVal5;
-  int32_t intValue6;
+  rt_native_method_enter(0x0051B0B0u, "SplinePathGuide_SetStart", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePathGuide)));
+  uint8_t * group = (uint8_t *)igi_ptr((uintptr_t)splinePathGuide);
+  uint8_t * task;
+  uint32_t count;
+  int32_t nodeCount;
+  __typeof__(1.0) total;
+  int32_t index;
+  uint32_t node;
 
-  byId = Task_FindById((int)(*(uint32_t *)(group + 0x20)));
-  if ((byId != 0) && (2 < *(int32_t *)(byId + 0x1f8))) {
-    floatValue3 = 0.0;
-    intValue1 = *(int32_t *)(byId + 0x1f8) + -1;
-    if (0 < intValue1) {
-      ptrVal5 = (int32_t *)(byId + 0x68);
-      intValue6 = intValue1;
-      do {
-        intValue2 = *ptrVal5;
-        ptrVal5 = ptrVal5 + 1;
-        intValue6 = intValue6 + -1;
-        floatValue3 = floatValue3 + *(float *)(intValue2 + 0x98);
-      } while (intValue6 != 0);
+  task = ((uint8_t *)igi_ptr((uintptr_t)(Task_FindById((int)(*((uint32_t *)igi_ptr((uintptr_t)(group + 0x20))))))));
+  if (task == 0) {
+    return;
+  }
+  count = *((uint32_t *)igi_ptr((uintptr_t)(task + 0x1f8)));
+  if ((int32_t)count < 3) {
+    return;
+  }
+  nodeCount = (int32_t)count - 1;
+  total = 0.0;
+  for (index = 0; index < nodeCount; index++) {
+    node = *((uint32_t *)igi_ptr((uintptr_t)(task + 0x68 + index * 4)));
+    total = total + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(node + 0x98))));
+  }
+  total = total * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(group + 0x40))));
+  for (index = 0; index < nodeCount; index++) {
+    __typeof__(1.0) segment;
+    node = *((uint32_t *)igi_ptr((uintptr_t)(task + 0x68 + index * 4)));
+    segment = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(node + 0x98))));
+    if (!(total > segment)) {
+      *((uint32_t *)igi_ptr((uintptr_t)(group + 0x28))) = (uint32_t)index;
+      *((uint32_t *)igi_ptr((uintptr_t)(group + 0x38))) = igi_float_bits(total / segment);
+      return;
     }
-    floatValue3 = floatValue3 * *(float *)(group + 0x40);
-    intValue6 = 0;
-    if (0 < intValue1) {
-      ptrVal5 = (int32_t *)(byId + 0x68);
-      do {
-        byId = *ptrVal5;
-        if (floatValue3 <= *(float *)(byId + 0x98)) {
-          *(int32_t *)(group + 0x28) = intValue6;
-          *(float *)(group + 0x38) = floatValue3 / *(float *)(byId + 0x98);
-          return;
-        }
-        floatValue3 = floatValue3 - *(float *)(byId + 0x98);
-        intValue6 = intValue6 + 1;
-        ptrVal5 = ptrVal5 + 1;
-      } while (intValue6 < intValue1);
-    }
+    total = total - segment;
   }
   return;
 
