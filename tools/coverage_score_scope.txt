@@ -1,4 +1,4 @@
-# Four-measure coverage register scope: the whole active set at commit e2d1b9f45.
+# Four-measure coverage register scope: the whole active set at commit bb9d8f27e.
 # One row per active native: Symbol<TAB>address<TAB>module<TAB>ret_mask<TAB>nargs<TAB>arg_is_ptr_bitmask.
 # Generated from build/gen/src_dispatch.c (tools/gen_src_bridge.py) at that commit,
 # with the retail executable dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
@@ -39,6 +39,7 @@ AIEvent_GetPos	0x0044D850	ai	0x00000000	1	0x01
 AIFallFlat_Start	0x0048EB40	ai	0x00000000	2	0x03
 AIFireAtNode_Start	0x0048ECA0	ai	0x00000000	2	0x03
 AIFireAtTask_Start	0x0048EDE0	ai	0x00000000	2	0x03
+AIFunction_GetScriptIntegerValue	0x0044E740	ai	0xFFFFFFFF	3	0x07
 AIFunction_SetAlarmAccess	0x0044E330	ai	0xFFFFFFFF	3	0x07
 AIFunction_SetAlarmControlID	0x0044E2D0	ai	0xFFFFFFFF	3	0x07
 AIFunction_SetAlarmTriggerID	0x0044E270	ai	0xFFFFFFFF	3	0x07
@@ -453,6 +454,7 @@ ConditionalSound_GetParams	0x00425390	sound	0x00000000	2	0x03
 ConditionalSound_Play	0x00425200	sound	0x00000000	1	0x01
 ConditionalSound_Reset	0x00425560	sound	0x00000000	1	0x01
 Config_AddDisplayMode	0x00404390	config	0x00000000	1	0x01
+Config_GameOptionsInputGetBloodEnabled	0x00404340	config	0xFFFFFFFF	1	0x01
 Config_GetAction	0x00406280	config	0x00000000	3	0x06
 Config_GetActionCount	0x004062B0	config	0xFFFFFFFF	0	0x00
 Config_GetActivePlayerProfileIndex	0x00405010	config	0xFFFFFFFF	1	0x01
@@ -463,15 +465,24 @@ Config_GetKey	0x00406240	config	0x00000000	3	0x06
 Config_GetKeyCount	0x00406270	config	0xFFFFFFFF	0	0x00
 Config_GetLanguageCount	0x00406310	config	0xFFFFFFFF	0	0x00
 Config_GetLanguageName	0x00406320	config	0xFFFFFFFF	1	0x00
+Config_GetNumberOfPlayerProfiles	0x004054F0	config	0xFFFFFFFF	1	0x01
 Config_GetSoundOptions	0x00404A70	config	0xFFFFFFFF	0	0x00
+Config_GraphicOptionsGetDevice	0x00404710	config	0xFFFFFFFF	1	0x01
+Config_GraphicOptionsGetTransparency	0x004049C0	config	0xFFFFFFFF	1	0x01
 Config_GraphicOptionsNumPerfLevels	0x00405620	config	0xFFFFFFFF	1	0x01
 Config_GraphicOptionsSetPerformanceFlags	0x00404F00	config	0xFFFFFFFF	3	0x07
 Config_GraphicOptionsSetResolution	0x00404510	config	0xFFFFFFFF	3	0x07
 Config_GraphicOptionsSetTransparency	0x00404960	config	0xFFFFFFFF	3	0x07
+Config_IsContentControlPasswordEnabled	0x00403D90	config	0xFFFFFFFF	1	0x01
+Config_PlayerGetActiveMission	0x004057D0	config	0xFFFFFFFF	3	0x07
 Config_Read	0x00405850	config	0x00000000	1	0x01
 Config_RemoveLanguageAlias	0x00405830	config	0x00000000	0	0x00
 Config_SetActivePlayerProfileIndex	0x00405050	config	0xFFFFFFFF	3	0x07
 Config_SetContentControlPassword	0x00403C10	config	0xFFFFFFFF	3	0x01
+Config_SoundOptionsGetMusic	0x00404BF0	config	0xFFFFFFFF	1	0x01
+Config_SoundOptionsGetReverseStereo	0x00404EB0	config	0xFFFFFFFF	1	0x01
+Config_SoundOptionsGetSoundsEffects	0x00404A90	config	0xFFFFFFFF	1	0x01
+Config_SoundOptionsGetSpeech	0x00404D50	config	0xFFFFFFFF	1	0x01
 Config_SoundOptionsSetMusic	0x00404B90	config	0xFFFFFFFF	3	0x07
 Config_SoundOptionsSetReverseStereo	0x00404E50	config	0xFFFFFFFF	3	0x07
 Config_SoundOptionsSetSoundsEffects	0x00404A10	config	0xFFFFFFFF	3	0x07
@@ -585,6 +596,7 @@ DiscardTerrainArea_Create	0x0052B7F0	discardterrainarea	0x00000000	1	0x01
 DiscardTerrainArea_GetInfo	0x0052BE70	discardterrainarea	0x00000000	2	0x03
 DiscardTerrainArea_GetParams	0x0052BE60	discardterrainarea	0x00000000	2	0x03
 DiscardTerrainArea_Shutdown	0x0052BEE0	discardterrainarea	0x00000000	0	0x00
+DiscardTerrain_CollQuery	0x0052BF00	discardterrain	0x00000000	2	0x03
 DiscardTerrain_Draw	0x0052BFF0	discardterrain	0xFFFFFFFF	0	0x00
 DiscardTerrain_GetInfo	0x0052C510	discardterrain	0x00000000	2	0x03
 DiscardTerrain_GetParams	0x0052C500	discardterrain	0x00000000	2	0x03
@@ -1199,6 +1211,7 @@ LevelFlow_GetParams	0x00489280	core	0x00000000	2	0x03
 LevelFlow_GetTicksLeft	0x004894B0	core	0xFFFFFFFF	0	0x00
 LevelFlow_IsComplete	0x00489450	core	0x000000FF	0	0x00
 LevelFlow_IsFailed	0x00489460	core	0x000000FF	0	0x00
+LevelFlow_LevelFailed	0x00488E50	core	0xFFFFFFFF	1	0x01
 LevelLoad	0x004F0E10	core	0x00000000	2	0x01
 LevelScript_Create	0x0052C8F0	core	0x00000000	1	0x01
 LevelScript_GetParams	0x0052C8E0	core	0x00000000	2	0x03
