@@ -17,14 +17,21 @@
 
 PatrolCommand * PatrolRoute_Next(PatrolRoute * patrolRoute)
 {
-  int32_t * result = (int32_t *)igi_ptr((uintptr_t)(patrolRoute));
-  int32_t * ptrVal1;
-
-  ptrVal1 = *(int32_t **)result[1];
-  if ((((ptrVal1 == (int32_t *)0x0) || (*ptrVal1 == 0)) || (ptrVal1 == (int32_t *)0x0)) &&
-     (ptrVal1 = (int32_t *)result[2], ptrVal1 == (int32_t *)0x0)) {
-    ptrVal1 = (int32_t *)(-(uint32_t)(**(int32_t **)(*result + 8) != 0) & (uint32_t)*(int32_t **)(*result + 8));
+  rt_native_method_enter(0x00453730u, "PatrolRoute_Next", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(patrolRoute)));
+  int32_t route = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrolRoute)))));
+  uint32_t active = *((uint32_t *)igi_ptr((uintptr_t)((route + 4))));
+  uint32_t command = *((uint32_t *)igi_ptr((uintptr_t)(active)));
+  if (command != 0 && *((uint32_t *)igi_ptr((uintptr_t)(command))) != 0) {
+    return ((PatrolCommand *)igi_ptr((uintptr_t)(igi_guest_ptr(command))));
   }
-  return (PatrolCommand *)(ptrVal1);
-
+  uint32_t fallback = *((uint32_t *)igi_ptr((uintptr_t)((route + 8))));
+  if (fallback != 0) {
+    return ((PatrolCommand *)igi_ptr((uintptr_t)(igi_guest_ptr(fallback))));
+  }
+  uint32_t owner = *((uint32_t *)igi_ptr((uintptr_t)(route)));
+  uint32_t list = *((uint32_t *)igi_ptr((uintptr_t)((owner + 8))));
+  if (*((uint32_t *)igi_ptr((uintptr_t)(list))) == 0) {
+    return (PatrolCommand *)0;
+  }
+  return ((PatrolCommand *)igi_ptr((uintptr_t)(igi_guest_ptr(list))));
 }

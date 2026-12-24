@@ -217,23 +217,17 @@
         {
           "index": 0,
           "original": "list",
-          "type": "int32_t *",
-          "name": "list_ptr"
+          "type": "int32_t",
+          "name": "list_address"
         },
         {
           "index": 1,
-          "original": "ptrVal1",
-          "type": "int32_t *",
+          "original": "first_node",
+          "type": "uint32_t",
           "name": "first_node"
-        },
-        {
-          "index": 2,
-          "original": "intValue2",
-          "type": "int32_t",
-          "name": "next_node"
         }
       ],
-      "body_digest": "3a1031cf675be8041798b4af52eba40b36dc81f95477bb4f866bdfdbe0e72268"
+      "body_digest": "e4b5629cd3cef7f2c126916d6f420a709a61a6e2d3cb6b3dcfa01ed9d49ad5d1"
     },
     "List_Remove": {
       "address": "004AF960",
