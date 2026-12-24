@@ -207,7 +207,8 @@ class UnicornOracle:
             fakes: dict[int, tuple[int, int, int]] | None = None,
             pages_out: dict[int, bytes] | None = None,
             import_stubs: dict[int, ImportStub] | None = None,
-            blocks_out: set[int] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
+            blocks_out: set[int] | None = None,
+            max_insns: int | None = None) -> tuple[OracleResult, dict[int, bytes]]:
         """Run the retail function and return its result and post-call buffers.
 
         ``pages_out`` (optional) receives every page the oracle mapped around the
@@ -226,7 +227,7 @@ class UnicornOracle:
         execution started, for measuring test coverage against the retail CFG.
         """
         res = self._run_impl(addr, args, buffers, ret_mask, fakes, pages_out, import_stubs,
-                             blocks_out)
+                             blocks_out, max_insns)
         try:
             from tests import coverage_registry
             coverage_registry.record_oracle_addr(addr, res[0].status, res[0].detail)
@@ -239,7 +240,8 @@ class UnicornOracle:
                   fakes: dict[int, tuple[int, int, int]] | None = None,
                   pages_out: dict[int, bytes] | None = None,
                   import_stubs: dict[int, ImportStub] | None = None,
-                  blocks_out: set[int] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
+                  blocks_out: set[int] | None = None,
+                  max_insns: int | None = None) -> tuple[OracleResult, dict[int, bytes]]:
         """fakes: {callee_addr: (nargs, pop_bytes, return_value)}; each call is logged
         and skipped, mirroring igi1's FAKE command."""
         fakes = fakes or {}
@@ -394,7 +396,7 @@ class UnicornOracle:
             return detail
 
         try:
-            uc.emu_start(addr, RET_MAGIC, count=MAX_INSNS)
+            uc.emu_start(addr, RET_MAGIC, count=max_insns or MAX_INSNS)
         except UcError as exc:
             return OracleResult("FAULT", detail=named(str(exc)),
                                 stub_calls=stub_calls, missing_imports=missing_imports), {}
