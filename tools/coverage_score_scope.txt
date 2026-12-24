@@ -1,4 +1,4 @@
-# Four-measure coverage register scope: the whole active set at commit bb9d8f27e.
+# Four-measure coverage register scope: the whole active set at commit 5c39909fb.
 # One row per active native: Symbol<TAB>address<TAB>module<TAB>ret_mask<TAB>nargs<TAB>arg_is_ptr_bitmask.
 # Generated from build/gen/src_dispatch.c (tools/gen_src_bridge.py) at that commit,
 # with the retail executable dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
@@ -589,6 +589,7 @@ DirlightKeyframe_Create	0x005272F0	render	0x00000000	1	0x01
 DirlightKeyframe_Delete	0x00527470	render	0x00000000	1	0x01
 DirlightKeyframe_GetParams	0x00527460	render	0x00000000	2	0x03
 Dirlight_Close	0x00527480	render	0x00000000	0	0x00
+Dirlight_Create	0x00527160	render	0x00000000	1	0x01
 Dirlight_GetParams	0x00527260	render	0x00000000	2	0x03
 Dirlight_GetType	0x005274C0	render	0x0000FFFF	0	0x00
 Dirlight_IsLightSource	0x00525450	render	0x00000000	2	0x03
@@ -1033,10 +1034,13 @@ HumanCamera_CleanupList	0x00484CE0	human	0xFFFFFFFF	1	0x01
 HumanCamera_Close	0x00484CF0	human	0x00000000	0	0x00
 HumanCamera_ControlListInput	0x004828D0	human	0x00000000	1	0x01
 HumanCamera_DeathCameraEnter	0x00483D40	human	0x00000000	1	0x01
+HumanCamera_FindHuman	0x00482880	human	0x00000000	1	0x01
 HumanCamera_FirstPersonEnter	0x00482A30	human	0x00000000	1	0x01
 HumanCamera_GetEvent	0x00484D30	human	0x000000FF	0	0x00
 HumanCamera_MovementEnter	0x00483360	human	0x00000000	1	0x01
 HumanCamera_New	0x00484D40	human	0xFFFFFFFF	2	0x03
+HumanCamera_NextHuman	0x00482930	human	0x00000000	1	0x01
+HumanCamera_PrevHuman	0x004829A0	human	0x00000000	1	0x01
 HumanCamera_ThirdPersonEnter	0x00482C10	human	0x00000000	1	0x01
 HumanDamage_GetZone	0x00489E10	human	0xFFFFFFFF	2	0x01
 HumanMonitor_FindTargetNode	0x00453200	human	0xFFFFFFFF	1	0x01
@@ -1595,6 +1599,7 @@ Param_String256	0x004F0FF0	script	0xFFFFFFFF	0	0x00
 Param_String32	0x004F0FE0	script	0xFFFFFFFF	0	0x00
 Param_Three	0x004EFB00	script	0x00000000	2	0x03
 Param_VarString	0x004F0FC0	script	0xFFFFFFFF	0	0x00
+Parse_Keyword	0x004BF3A0	script	0xFFFFFFFF	1	0x01
 Particle2D_Close	0x004FDEC0	fx	0x00000000	0	0x00
 Particle2D_Create	0x004FD5E0	fx	0x00000000	1	0x01
 Particle2D_Delete	0x004FDD70	fx	0x00000000	1	0x01
@@ -2091,6 +2096,7 @@ SplinePathNode_Delete	0x00519B80	anim	0x00000000	1	0x01
 SplinePathNode_GetInfo	0x005199D0	anim	0x00000000	2	0x03
 SplinePathNode_GetParamTable	0x00519A50	anim	0x00000000	2	0x03
 SplinePath_Close	0x0051A260	anim	0x00000000	0	0x00
+SplinePath_CollectNodes	0x0051A110	anim	0x00000000	1	0x01
 SplinePath_Create	0x0051A240	anim	0x00000000	1	0x01
 SplinePath_GetParamTable	0x0051A230	anim	0x00000000	2	0x03
 SplinePath_RemoveNode	0x0051A160	anim	0x00000000	2	0x03

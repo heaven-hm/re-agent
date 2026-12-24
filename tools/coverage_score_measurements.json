@@ -1,7 +1,7 @@
 {
- "committed_sha256": "a7d2aa54749486803809939e9ca884e3d6ae76f1c83f3b90121d8ce59fe78f18",
+ "committed_sha256": "e46acbd9df74036e802e27447494666c23888d68d5ab2c1097be20a162aa3e67",
  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
- "measurement_commit": "bb9d8f27e9d8742c0ccfb79ad649d02a2962edd7",
+ "measurement_commit": "5c39909fb55fc3a839ab15e3f2201d1762510dd4",
  "natives": {
   "AIAction_Activate": {
    "address": 4510752,
@@ -47750,6 +47750,65 @@
    },
    "symbol": "Dirlight_Close"
   },
+  "Dirlight_Create": {
+   "address": 5402976,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5402976,
+     "last": "ret",
+     "n_instr": 36,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     5400800,
+     5402976,
+     5403097
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "0d40351d5d4db6a7",
+     "b2a16d3cd6021812"
+    ]
+   },
+   "module": "render",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 8,
+    "fault_inputs": [
+     "07e1550a8f458cd3",
+     "a97acee416c22b50",
+     "b2a16d3cd6021812"
+    ],
+    "ok": 24,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Dirlight_Create"
+  },
   "Dirlight_GetParams": {
    "address": 5403232,
    "arg_is_ptr": [
@@ -80505,6 +80564,153 @@
    },
    "symbol": "HumanCamera_DeathCameraEnter"
   },
+  "HumanCamera_FindHuman": {
+   "address": 4728960,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4728960,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4728967
+      }
+     ]
+    },
+    {
+     "addr": 4728967,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4728984
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4728972
+      }
+     ]
+    },
+    {
+     "addr": 4728972,
+     "last": "jl",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4728967
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4728983
+      }
+     ]
+    },
+    {
+     "addr": 4728983,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    },
+    {
+     "addr": 4728984,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4729010
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4728996
+      }
+     ]
+    },
+    {
+     "addr": 4728996,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    },
+    {
+     "addr": 4729010,
+     "last": "add",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4729023
+      }
+     ]
+    },
+    {
+     "addr": 4729023,
+     "last": "jmp",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4729023
+      }
+     ]
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 3,
+    "executed_blocks": [
+     4728960,
+     4728967,
+     4728972,
+     4728983,
+     4728984,
+     4728996
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "24df69c370fd8252",
+     "5e4cbc5ced8a8bd4"
+    ]
+   },
+   "module": "human",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 6,
+    "fault_inputs": [
+     "07eb705cd8e33b98",
+     "24df69c370fd8252",
+     "530208960d3fdfcc",
+     "5e4cbc5ced8a8bd4"
+    ],
+    "ok": 26,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "HumanCamera_FindHuman"
+  },
   "HumanCamera_FirstPersonEnter": {
    "address": 4729392,
    "arg_is_ptr": [
@@ -80791,6 +80997,358 @@
     "unsupported": 0
    },
    "symbol": "HumanCamera_New"
+  },
+  "HumanCamera_NextHuman": {
+   "address": 4729136,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4729136,
+     "last": "mov",
+     "n_instr": 10,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4729162
+      }
+     ]
+    },
+    {
+     "addr": 4729162,
+     "last": "jns",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4729176
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4729171
+      }
+     ]
+    },
+    {
+     "addr": 4729171,
+     "last": "inc",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4729176
+      }
+     ]
+    },
+    {
+     "addr": 4729176,
+     "last": "jne",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4729208
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4729187
+      }
+     ]
+    },
+    {
+     "addr": 4729187,
+     "last": "jl",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4729162
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4729197
+      }
+     ]
+    },
+    {
+     "addr": 4729197,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    },
+    {
+     "addr": 4729208,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4729233
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4729220
+      }
+     ]
+    },
+    {
+     "addr": 4729220,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    },
+    {
+     "addr": 4729233,
+     "last": "add",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4729246
+      }
+     ]
+    },
+    {
+     "addr": 4729246,
+     "last": "jmp",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4729246
+      }
+     ]
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 5,
+    "executed_blocks": [
+     4729136,
+     4729162,
+     4729176,
+     4729187,
+     4729197,
+     4729208,
+     4729220
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "4024a6d88e72cb25",
+     "e19075dd38fc1c95"
+    ]
+   },
+   "module": "human",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 13,
+    "fault_inputs": [
+     "4024a6d88e72cb25",
+     "5a3aa5cffb7ee64b",
+     "852a3c6b757015b4",
+     "89386ed7081a022f",
+     "e40fc24bed56225a"
+    ],
+    "ok": 19,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "HumanCamera_NextHuman"
+  },
+  "HumanCamera_PrevHuman": {
+   "address": 4729248,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4729248,
+     "last": "lea",
+     "n_instr": 13,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4729288
+      }
+     ]
+    },
+    {
+     "addr": 4729288,
+     "last": "jge",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4729304
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4729296
+      }
+     ]
+    },
+    {
+     "addr": 4729296,
+     "last": "add",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4729304
+      }
+     ]
+    },
+    {
+     "addr": 4729304,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4729343
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4729313
+      }
+     ]
+    },
+    {
+     "addr": 4729313,
+     "last": "jl",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4729288
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4729327
+      }
+     ]
+    },
+    {
+     "addr": 4729327,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    },
+    {
+     "addr": 4729343,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4729372
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4729354
+      }
+     ]
+    },
+    {
+     "addr": 4729354,
+     "last": "ret",
+     "n_instr": 8,
+     "succ": []
+    },
+    {
+     "addr": 4729372,
+     "last": "add",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4729385
+      }
+     ]
+    },
+    {
+     "addr": 4729385,
+     "last": "jmp",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4729385
+      }
+     ]
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 5,
+    "executed_blocks": [
+     4729248,
+     4729288,
+     4729296,
+     4729304,
+     4729313,
+     4729327,
+     4729343,
+     4729354
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "89386ed7081a022f",
+     "deec763b7f882f74"
+    ]
+   },
+   "module": "human",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 9,
+    "fault_inputs": [
+     "653d965a710f56d0",
+     "73e6aa09bee35883",
+     "7a3f696e7ce2d5bd",
+     "89386ed7081a022f",
+     "8c430d9beeb48ca9",
+     "a31b313675cbd36a"
+    ],
+    "ok": 23,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "HumanCamera_PrevHuman"
   },
   "HumanCamera_ThirdPersonEnter": {
    "address": 4729872,
@@ -128219,6 +128777,901 @@
    },
    "symbol": "Param_VarString"
   },
+  "Parse_Keyword": {
+   "address": 4977568,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4977568,
+     "last": "mov",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977585
+      }
+     ]
+    },
+    {
+     "addr": 4977585,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977625
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977595
+      }
+     ]
+    },
+    {
+     "addr": 4977595,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977621
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977599
+      }
+     ]
+    },
+    {
+     "addr": 4977599,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977625
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977611
+      }
+     ]
+    },
+    {
+     "addr": 4977611,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977585
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977621
+      }
+     ]
+    },
+    {
+     "addr": 4977621,
+     "last": "jmp",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4977630
+      }
+     ]
+    },
+    {
+     "addr": 4977625,
+     "last": "sbb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977630
+      }
+     ]
+    },
+    {
+     "addr": 4977630,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977643
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977634
+      }
+     ]
+    },
+    {
+     "addr": 4977634,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    },
+    {
+     "addr": 4977643,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977650
+      }
+     ]
+    },
+    {
+     "addr": 4977650,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977690
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977660
+      }
+     ]
+    },
+    {
+     "addr": 4977660,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977686
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977664
+      }
+     ]
+    },
+    {
+     "addr": 4977664,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977690
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977676
+      }
+     ]
+    },
+    {
+     "addr": 4977676,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977650
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977686
+      }
+     ]
+    },
+    {
+     "addr": 4977686,
+     "last": "jmp",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4977695
+      }
+     ]
+    },
+    {
+     "addr": 4977690,
+     "last": "sbb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977695
+      }
+     ]
+    },
+    {
+     "addr": 4977695,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977708
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977699
+      }
+     ]
+    },
+    {
+     "addr": 4977699,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    },
+    {
+     "addr": 4977708,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977715
+      }
+     ]
+    },
+    {
+     "addr": 4977715,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977755
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977725
+      }
+     ]
+    },
+    {
+     "addr": 4977725,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977751
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977729
+      }
+     ]
+    },
+    {
+     "addr": 4977729,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977755
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977741
+      }
+     ]
+    },
+    {
+     "addr": 4977741,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977715
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977751
+      }
+     ]
+    },
+    {
+     "addr": 4977751,
+     "last": "jmp",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4977760
+      }
+     ]
+    },
+    {
+     "addr": 4977755,
+     "last": "sbb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977760
+      }
+     ]
+    },
+    {
+     "addr": 4977760,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977773
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977764
+      }
+     ]
+    },
+    {
+     "addr": 4977764,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    },
+    {
+     "addr": 4977773,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977780
+      }
+     ]
+    },
+    {
+     "addr": 4977780,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977820
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977790
+      }
+     ]
+    },
+    {
+     "addr": 4977790,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977816
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977794
+      }
+     ]
+    },
+    {
+     "addr": 4977794,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977820
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977806
+      }
+     ]
+    },
+    {
+     "addr": 4977806,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977780
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977816
+      }
+     ]
+    },
+    {
+     "addr": 4977816,
+     "last": "jmp",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4977825
+      }
+     ]
+    },
+    {
+     "addr": 4977820,
+     "last": "sbb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977825
+      }
+     ]
+    },
+    {
+     "addr": 4977825,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977838
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977829
+      }
+     ]
+    },
+    {
+     "addr": 4977829,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    },
+    {
+     "addr": 4977838,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977845
+      }
+     ]
+    },
+    {
+     "addr": 4977845,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977885
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977855
+      }
+     ]
+    },
+    {
+     "addr": 4977855,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977881
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977859
+      }
+     ]
+    },
+    {
+     "addr": 4977859,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977885
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977871
+      }
+     ]
+    },
+    {
+     "addr": 4977871,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977845
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977881
+      }
+     ]
+    },
+    {
+     "addr": 4977881,
+     "last": "jmp",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4977890
+      }
+     ]
+    },
+    {
+     "addr": 4977885,
+     "last": "sbb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977890
+      }
+     ]
+    },
+    {
+     "addr": 4977890,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977903
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977894
+      }
+     ]
+    },
+    {
+     "addr": 4977894,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    },
+    {
+     "addr": 4977903,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977910
+      }
+     ]
+    },
+    {
+     "addr": 4977910,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977950
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977920
+      }
+     ]
+    },
+    {
+     "addr": 4977920,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977946
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977924
+      }
+     ]
+    },
+    {
+     "addr": 4977924,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977950
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977936
+      }
+     ]
+    },
+    {
+     "addr": 4977936,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977910
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977946
+      }
+     ]
+    },
+    {
+     "addr": 4977946,
+     "last": "jmp",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4977955
+      }
+     ]
+    },
+    {
+     "addr": 4977950,
+     "last": "sbb",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977955
+      }
+     ]
+    },
+    {
+     "addr": 4977955,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977968
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977959
+      }
+     ]
+    },
+    {
+     "addr": 4977959,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    },
+    {
+     "addr": 4977968,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4977975
+      }
+     ]
+    },
+    {
+     "addr": 4977975,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4978026
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977985
+      }
+     ]
+    },
+    {
+     "addr": 4977985,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4978011
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4977989
+      }
+     ]
+    },
+    {
+     "addr": 4977989,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4978026
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4978001
+      }
+     ]
+    },
+    {
+     "addr": 4978001,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4977975
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4978011
+      }
+     ]
+    },
+    {
+     "addr": 4978011,
+     "last": "ret",
+     "n_instr": 9,
+     "succ": []
+    },
+    {
+     "addr": 4978026,
+     "last": "ret",
+     "n_instr": 10,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "cases": 11,
+    "executed_blocks": [
+     4977568,
+     4977595,
+     4977599,
+     4977611,
+     4977621,
+     4977625,
+     4977630,
+     4977634,
+     4977643,
+     4977660,
+     4977664,
+     4977676,
+     4977686,
+     4977690,
+     4977695,
+     4977699,
+     4977708,
+     4977715,
+     4977725,
+     4977729,
+     4977741,
+     4977751,
+     4977755,
+     4977760,
+     4977764,
+     4977773,
+     4977780,
+     4977790,
+     4977794,
+     4977806,
+     4977816,
+     4977820,
+     4977825,
+     4977829,
+     4977838,
+     4977845,
+     4977855,
+     4977859,
+     4977871,
+     4977881,
+     4977885,
+     4977890,
+     4977894,
+     4977903,
+     4977910,
+     4977920,
+     4977924,
+     4977936,
+     4977946,
+     4977950,
+     4977955,
+     4977959,
+     4977968,
+     4977975,
+     4977985,
+     4977989,
+     4978001,
+     4978011,
+     4978026
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "4e39ac901fbfc49e",
+     "b7a380421249b733"
+    ]
+   },
+   "module": "script",
+   "nargs": 1,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     6,
+     7
+    ],
+    "fault": 11,
+    "fault_inputs": [
+     "000c7c5094517bea",
+     "11d6ac821b9bfb54",
+     "4f9b81b3c0fddea3",
+     "6d108efbbc64be42",
+     "8261edd5d4fda500",
+     "a59e46ac1062dc0f",
+     "b7a380421249b733",
+     "e8c2c32e20017635",
+     "f6fdd7aec23f0497"
+    ],
+    "ok": 19,
+    "timeout": 0,
+    "unsupported": 2
+   },
+   "symbol": "Parse_Keyword"
+  },
   "Particle2D_Close": {
    "address": 5234368,
    "arg_is_ptr": [],
@@ -173980,6 +175433,166 @@
     "unsupported": 0
    },
    "symbol": "SplinePath_Close"
+  },
+  "SplinePath_CollectNodes": {
+   "address": 5349648,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5349648,
+     "last": "je",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5349722
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5349671
+      }
+     ]
+    },
+    {
+     "addr": 5349671,
+     "last": "push",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5349672
+      }
+     ]
+    },
+    {
+     "addr": 5349672,
+     "last": "jne",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5349713
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5349685
+      }
+     ]
+    },
+    {
+     "addr": 5349685,
+     "last": "jge",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5349713
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5349696
+      }
+     ]
+    },
+    {
+     "addr": 5349696,
+     "last": "mov",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5349713
+      }
+     ]
+    },
+    {
+     "addr": 5349713,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5349672
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5349721
+      }
+     ]
+    },
+    {
+     "addr": 5349721,
+     "last": "pop",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5349722
+      }
+     ]
+    },
+    {
+     "addr": 5349722,
+     "last": "ret",
+     "n_instr": 1,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 4,
+    "executed_blocks": [
+     5349648,
+     5349671,
+     5349672,
+     5349685,
+     5349696,
+     5349713,
+     5349721,
+     5349722
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "8d6e6ffd1db678e1",
+     "9e4274e058f0a95e"
+    ]
+   },
+   "module": "anim",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 9,
+    "fault_inputs": [
+     "1b3b1c9c4bc3ae07",
+     "318ce70f1fd9379b",
+     "5639598f1e49b067",
+     "9e4274e058f0a95e",
+     "a7850bcae324ad92",
+     "e6928f5a139150ad"
+    ],
+    "ok": 21,
+    "timeout": 0,
+    "unsupported": 2
+   },
+   "symbol": "SplinePath_CollectNodes"
   },
   "SplinePath_Create": {
    "address": 5349952,
