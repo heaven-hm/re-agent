@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 681 |
-| - oracle bucket | 681 |
+| VERIFIED (total) | 679 |
+| - oracle bucket | 679 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 681 |
+| VERIFIED | 679 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -6211,14 +6211,14 @@ Oracle bucket (1441 retail-evidenced functions):
 ### `Script_FindSymbol` @ `0x004BAB80`
 
 - Source: `src/script/Script_FindSymbol.c`
-- Test: `tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_returns_the_looked_up_symbol`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BAB80: `mov eax, [esp+4]; mov ecx, [esp+8]; mov edx, [0xa43e88]; push eax; push ecx; push edx; call 0x4c0620; add esp, 0xc; ret` — the function returns the value its callee leaves in eax; the recovered body discarded the call result and returned zero.
-- Fixture provenance: the fixture builds a one-bucket symbol table seeded through 0x00A43E88 whose entry matches the queried name, calls Script_FindSymbol(name, out) and compares the returned symbol pointer against the oracle.
-- Observables compared: eax (the looked-up symbol pointer from SymbolTable_Lookup) against retail, and the out slot the lookup wrote, the stack frame and callee-saved registers against retail
-- Side effects: T, h, e,  , c, a, l, l, e, e,  , a, t,  , 0, x, 0, 0, 4, C, 0, 6, 2, 0,  , p, e, r, f, o, r, m, s,  , t, h, e,  , w, r, i, t, e, ;,  , t, h, e,  , c, o, m, p, a, r, e, d,  , m, e, m, o, r, y,  , r, e, g, i, o, n,  , c, o, v, e, r, s,  , w, h, a, t,  , t, h, e,  , f, i, x, t, u, r, e,  , w, a, t, c, h, e, s, .
-- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
-- Limitations: The callee's own body runs on both sides; this record verifies the caller's return value, not the callee.
-- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the callee result and returned zero; retail returns the callee's eax.
+- Test: `tests/native/test_Script_FindSymbol.py::test_Script_FindSymbol_found`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x004BAB80 inspected against the C11 body.
+- Fixture provenance: The fixture seeds one symbol in a one-bucket table with Mem_Alloc nodes and compares a found name and a missing name through Emu.diff against the recompiled retail guest. Retail calls SymbolTable_Lookup(table, out, name) and returns its result (0x004BAB91 call, 0x004BAB99 ret): the symbol name pointer when found, 0 when the name is unknown.
+- Observables compared: eax (the symbol name pointer or 0) and the Symbol** out slot
+- Side effects: e, a, x,  , (, t, h, e,  , s, y, m, b, o, l,  , n, a, m, e,  , p, o, i, n, t, e, r,  , o, r,  , 0, ),  , a, n, d,  , t, h, e,  , S, y, m, b, o, l, *, *,  , o, u, t,  , s, l, o, t
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
 
 ### `DateTime_FormatMs` @ `0x0052D610`
 
@@ -8200,53 +8200,29 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
-### `TransContext_ProjectView` @ `0x00498000`
+### `Script_DeleteSymbol` @ `0x004BAB30`
 
-- Source: `src/render/TransContext_ProjectView.c`
-- Test: `tests/native/test_TransContext_ProjectView.py::test_TransContext_ProjectView_projects_with_reciprocal_depth`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498000, executed in the Unicorn oracle.
-- Fixture provenance: Vector (1,3,2) and nonzero projection globals; retail divides by the third component, scales and offsets both words.
-- Observables compared: out[0..1]
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
+- Source: `src/script/Script_DeleteSymbol.c`
+- Test: `tests/native/test_Script_DeleteSymbol.py::test_Script_DeleteSymbol_removes_the_symbol`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x004BAB30 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the task type name, a zero symbol reference head at 0x00A43E90 and one symbol table node allocated through Mem_Alloc (0x004B0C60) so the Mem_Free header is real, then compares the whole removal through Emu.diff against the recompiled retail guest. Retail looks the symbol up (Script_FindSymbol), removes it with the caller's name kept in esi (0x004BAB45 push esi, SymbolTable_Remove at 0x004BAB48-0x004BAB4F), clears its references (Script_ClearRefs 0x004BAB59) and frees the symbol block (Mem_Free 0x004BAB63).
+- Observables compared: the symbol table bucket head, the freed node block and eax
+- Side effects: t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , h, e, a, d, ,,  , t, h, e,  , f, r, e, e, d,  , n, o, d, e,  , b, l, o, c, k,  , a, n, d,  , e, a, x
+- Test result: 1 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
 
-### `Car_ApplyWheelDrop` @ `0x0042EC30`
+### `SymbolTable_Remove` @ `0x004C0460`
 
-- Source: `src/vehicle/Car_ApplyWheelDrop.c`
-- Test: `tests/native/test_Car_ApplyWheelDrop.py::test_Car_ApplyWheelDrop_null_body_is_noop`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0042EC30, executed in the Unicorn oracle.
-- Fixture provenance: One wheel index 1 and drop 0.5, with wheel height 3.0; retail stores 2.5.
-- Observables compared: the wheel slot at car+1*0x38+0x1d0
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `Body_GetPointVelocity` @ `0x004ECF80`
-
-- Source: `src/human/Body_GetPointVelocity.c`
-- Test: `tests/native/test_Body_GetPointVelocity.py::test_Body_GetPointVelocity_computes_point_velocity`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECF80, executed in the Unicorn oracle.
-- Fixture provenance: A body angular term and point offsets; retail computes the cross-product terms and adds the body velocity.
-- Observables compared: out[0..2]
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
-### `TerrainLightMap_SetDrawInfo` @ `0x004F8EF0`
-
-- Source: `src/world/TerrainLightMap_SetDrawInfo.c`
-- Test: `tests/native/test_TerrainLightMap_SetDrawInfo.py::test_TerrainLightMap_SetDrawInfo_writes_lightmap_entry`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F8EF0, executed in the Unicorn oracle.
-- Fixture provenance: Lightmap index 1, shift 19 and scale denominator 2; retail writes the six lightmap fields at the indexed global entry.
-- Observables compared: global entry at 0x00BA80A4+0x30
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
+- Source: `src/script/SymbolTable_Remove.c`
+- Test: `tests/native/test_SymbolTable_Remove.py::test_SymbolTable_Remove_removes_the_node`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x004C0460 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the ref head and one symbol whose node is a real Mem_Alloc block, then compares the removal through Emu.diff against the recompiled retail guest. Retail looks the name up (SymbolTable_Find with the out-address in its own text argument slot, 0x004C0469 lea eax,[esp+0xc]), unlinks the node (List_Remove 0x004C0481) and frees it (Mem_Free 0x004C048B).
+- Observables compared: the bucket list links, the freed node block and eax
+- Side effects: t, h, e,  , b, u, c, k, e, t,  , l, i, s, t,  , l, i, n, k, s, ,,  , t, h, e,  , f, r, e, e, d,  , n, o, d, e,  , b, l, o, c, k,  , a, n, d,  , e, a, x
+- Test result: 1 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
 
 ## Faulted functions
 
@@ -8350,7 +8326,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2084 retail-evidenced functions; only the entries
+1. Manually inspect the 2082 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
