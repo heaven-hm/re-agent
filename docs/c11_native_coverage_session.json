@@ -45,6 +45,6 @@
   "active": 2098,
   "measured_head": "37277ebf6",
   "measured_at": "2026-12-24",
-  "source": "build/gen/src_dispatch.c from a configure of proj27/body-refusals after merging origin/develop 3afdea4e5 and the Light_Open and CellMask_Init body fixes (g_src_compiled_total, g_src_active_total)"
+  "source": "build/gen/src_dispatch.c from a configure of proj27/body-refusals after merging origin/develop ed4a4e022 and the Light_Open and CellMask_Init body fixes (g_src_compiled_total, g_src_active_total)"
  }
 }
