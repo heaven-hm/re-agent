@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch5` at `a1117981b` - a1117981b Refresh status table and dispatch count after merging latest develop
-**Integration base:** `origin/develop` at `b61cf5216` (merge-base `7c7719e5c`)
+**Branch:** branch `swarm2700/indirect-call-batch5` at `ca5514f68` - ca5514f68 Refresh status table and dispatch count after merging release point
+**Integration base:** `origin/develop` at `9d64e2152` (merge-base `b61cf5216`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2224 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 223 (223 names, 223 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Active C11 natives | 2247 | `build/gen/active_src_files.txt` |
+| Verified manifest entries | 241 (241 names, 241 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2232 | tree |
+| `tests/native/test_*.py` files | 2254 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 97 | tree |
-| Test modules reaching the retail oracle | 2209 of 2389 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2231 of 2411 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **223 / 223**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **219 / 223**
-- Entries without any recorded passing retail comparison in the last session: **223** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **241 / 241**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **237 / 241**
+- Entries without any recorded passing retail comparison in the last session: **241** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **248 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2215 of 2224 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2238 of 2247 active hooks have no passing retail comparison** in the last recorded session: 9 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,55 +62,52 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-45 test files exist on the integration base and are absent from this branch: **23** per-function native tests and **22** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+42 test files exist on the integration base and are absent from this branch: **22** per-function native tests and **20** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/camera/CameraControl_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/core/GameScreen_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/core/Level_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/cursor/Cursor_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/fx/BackgroundFX_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/fx/Water_Close.json` | test module | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
-| `tests/golden/inputport/InputPort_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/menu/ComputerObject_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/menu/ComputerStartup_Close.json` | test module | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
-| `tests/golden/menu/MenuButton_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/menu/MenuItemTask_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/menu/MenuWindow_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/menu/StatusScreen_Close.json` | test module | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
-| `tests/golden/menu/StatusScreen_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/misc/LineFilter_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/object/MagicObjContainer_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/render/PolyList_Close.json` | test module | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
-| `tests/golden/screen/Screen_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/screen/Screen_Shutdown.json` | test module | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
-| `tests/golden/script/ParamTable_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/sortrender/SortRender_NewList.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/golden/sound/SoundSysMicrophone_New.json` | test module | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_BackgroundFX_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_CameraControl_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_ComputerObject_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_ComputerStartup_Close.py` | per-function test | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
-| `tests/native/test_Cursor_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_GameScreen_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_HumanCamera_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_InputPort_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_Level_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_LineFilter_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_MagicObjContainer_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_MenuButton_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_MenuItemTask_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_MenuWindow_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_ParamTable_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_PolyList_Close.py` | per-function test | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
-| `tests/native/test_Screen_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_Screen_Shutdown.py` | per-function test | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
-| `tests/native/test_SortRender_NewList.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_SoundSysMicrophone_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_StatusScreen_Close.py` | per-function test | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
-| `tests/native/test_StatusScreen_New.py` | per-function test | 8fbd416b7 Activate the eighteen *_New constructors from the body-return-value bucket |
-| `tests/native/test_Water_Close.py` | per-function test | d61830bfc Batch 5 of body-extra-out: 6 natives, the shutdown family with their callees seeded |
+| `tests/golden/anim/Anim_GetLengthTicks.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/camera/Viewport_GetRect.json` | test module | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/golden/core/LevelFlow_GetTicksLeft.json` | test module | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/golden/fx/BackgroundFX_Run.json` | test module | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/golden/fx/BandFilter_FillSolid.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/fx/BandFilter_FillStripes.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/fx/CubeModifier_GetInfo.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/globallight/GlobalLight_Create.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/human/HumanPlayer_CheckDeath.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/human/HumanPlayer_UpdateBodyInput.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/human/HumanPlayer_UpdateWeaponInput.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/human/Human_ApplyGravity.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/human/Human_GetMatrix.json` | test module | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/golden/human/SoldierRPG_UpdateInput.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/menu/ComputerMenu_Create.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/nodegrid/NodeGrid_GetSize.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/render/LODSettings_Changed.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/golden/render/OffscreenBuffer_SetTarget.json` | test module | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/golden/sound/SoundSysMicrophone_GetPos.json` | test module | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/golden/vehicle/Missile_SteerKeyboard.json` | test module | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_Anim_GetLengthTicks.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_BackgroundFX_Run.py` | per-function test | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/native/test_BandFilter_FillSolid.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_BandFilter_FillStripes.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_BoneObj_UpdateAnimDirection.py` | per-function test | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/native/test_ComputerMenu_Create.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_CubeModifier_GetInfo.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_ExplodeMagicObj_Hit.py` | per-function test | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/native/test_GlobalLight_Create.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_HumanPlayer_CheckDeath.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_HumanPlayer_UpdateBodyInput.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_HumanPlayer_UpdateWeaponInput.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_Human_ApplyGravity.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_Human_GetMatrix.py` | per-function test | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/native/test_LODSettings_Changed.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_LevelFlow_GetTicksLeft.py` | per-function test | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/native/test_Missile_SteerKeyboard.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_NodeGrid_GetSize.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_OffscreenBuffer_SetTarget.py` | per-function test | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/native/test_SoldierRPG_UpdateInput.py` | per-function test | 1fd12d810 x87 batch 2: 16 more natives verified via batch recorder |
+| `tests/native/test_SoundSysMicrophone_GetPos.py` | per-function test | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
+| `tests/native/test_Viewport_GetRect.py` | per-function test | dd62738be x87 batch 1: 8 natives verified, 17 more x87 bodies prepared |
 
 ## Test modules in this tree
 
@@ -118,8 +115,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 97 | 97 | 41 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2232 | 2232 | 2108 |
-| **total** | **2389** | **2389** | **2209** |
+| `native` | 2254 | 2254 | 2130 |
+| **total** | **2411** | **2411** | **2231** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -324,6 +321,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AnimTrigger_Shutdown.py` | 1 | 2 | yes |
 | `tests/native/test_Anim_Exists.py` | 1 | 1 | yes |
 | `tests/native/test_Anim_GetInst.py` | 1 | 1 | yes |
+| `tests/native/test_Anim_GetLengthTicks.py` | 1 | 1 | yes |
 | `tests/native/test_Anim_GetPosKey.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_Close.py` | 1 | 1 | yes |
 | `tests/native/test_AppContext_GetCmdLine.py` | 1 | 1 | yes |
@@ -388,9 +386,12 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_BackgroundFX_Create.py` | 1 | 1 | yes |
 | `tests/native/test_BackgroundFX_DrawShape.py` | 1 | 1 | yes |
 | `tests/native/test_BackgroundFX_New.py` | 1 | 1 | yes |
+| `tests/native/test_BackgroundFX_Run.py` | 1 | 1 | yes |
 | `tests/native/test_BackgroundFX_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_BandFilter_AddNoise.py` | 1 | 1 | no |
 | `tests/native/test_BandFilter_DrawPrim.py` | 2 | 2 | yes |
+| `tests/native/test_BandFilter_FillSolid.py` | 1 | 1 | yes |
+| `tests/native/test_BandFilter_FillStripes.py` | 1 | 1 | yes |
 | `tests/native/test_BandFilter_NextCamera.py` | 1 | 1 | yes |
 | `tests/native/test_BandFilter_SetFont.py` | 2 | 2 | yes |
 | `tests/native/test_BinocularHolder_Create.py` | 1 | 1 | yes |
@@ -427,6 +428,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_BoneObj_SetBlendSource.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_SetRoot.py` | 2 | 2 | yes |
 | `tests/native/test_BoneObj_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_UpdateAnimDirection.py` | 3 | 3 | yes |
 | `tests/native/test_BreakScript.py` | 1 | 1 | yes |
 | `tests/native/test_Building_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Building_GetParamsHandler.py` | 1 | 1 | yes |
@@ -518,6 +520,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ComputerMap_SetNoise.py` | 2 | 2 | yes |
 | `tests/native/test_ComputerMap_SetStartTask.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerMap_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerMenu_Create.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerMenu_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerMenu_Get.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerMenu_Get2.py` | 1 | 1 | yes |
@@ -598,6 +601,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Crt_MemoryCopy.py` | 1 | 1 | no |
 | `tests/native/test_CubeModifier_Create.py` | 2 | 2 | yes |
 | `tests/native/test_CubeModifier_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_CubeModifier_GetInfo.py` | 1 | 1 | yes |
 | `tests/native/test_CubeModifier_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_CubeModifier_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Cursor_Close.py` | 1 | 1 | yes |
@@ -793,6 +797,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Error_SetUnusedHandler.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeMagicObj_Close.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeMagicObj_GetArgSize.py` | 1 | 1 | yes |
+| `tests/native/test_ExplodeMagicObj_Hit.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeObject_Close.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeObject_GetParamTableHandler.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeObject_GetParams.py` | 1 | 1 | yes |
@@ -935,6 +940,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_GlobalLightKeyframe_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_GlobalLightKeyframe_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_GlobalLight_Close.py` | 1 | 1 | yes |
+| `tests/native/test_GlobalLight_Create.py` | 1 | 1 | yes |
 | `tests/native/test_GlobalLight_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_GlobalLight_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_GlowTask_Shutdown.py` | 1 | 1 | yes |
@@ -1094,6 +1100,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanPlayerInput_GetWeaponSelect.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayerInput_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_HumanPlayer_AnimDone.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_CheckDeath.py` | 3 | 3 | yes |
 | `tests/native/test_HumanPlayer_ClearFlagD44.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_ClearFlagD68.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_Close.py` | 1 | 1 | yes |
@@ -1114,7 +1121,9 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanPlayer_SetFlagD68.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_SetUnlimitedAmmo.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_State41Update.py` | 3 | 3 | yes |
+| `tests/native/test_HumanPlayer_UpdateBodyInput.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_UpdateFenceTimer.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_UpdateWeaponInput.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_Use34Update.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_WeaponComputerEnter.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_WeaponComputerRun.py` | 2 | 2 | yes |
@@ -1139,6 +1148,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanView_SoundInfoHandler.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_UnlockPitch.py` | 1 | 1 | yes |
 | `tests/native/test_Human_ActivateHandler.py` | 2 | 2 | yes |
+| `tests/native/test_Human_ApplyGravity.py` | 1 | 1 | yes |
 | `tests/native/test_Human_BeginUse.py` | 1 | 1 | yes |
 | `tests/native/test_Human_ClearExactMotion.py` | 1 | 1 | yes |
 | `tests/native/test_Human_ClearPlatform.py` | 1 | 1 | yes |
@@ -1162,6 +1172,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Human_GetIndex.py` | 1 | 1 | yes |
 | `tests/native/test_Human_GetList.py` | 1 | 1 | yes |
 | `tests/native/test_Human_GetMaskType.py` | 1 | 1 | yes |
+| `tests/native/test_Human_GetMatrix.py` | 1 | 1 | yes |
 | `tests/native/test_Human_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Human_GetParamTableHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Human_GetPunchEvent.py` | 1 | 1 | yes |
@@ -1219,6 +1230,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Keys_Push.py` | 1 | 1 | yes |
 | `tests/native/test_Keys_WndProc.py` | 3 | 3 | yes |
 | `tests/native/test_KnifeStab_Close.py` | 1 | 1 | yes |
+| `tests/native/test_LODSettings_Changed.py` | 1 | 1 | yes |
 | `tests/native/test_LODSettings_Create.py` | 1 | 1 | yes |
 | `tests/native/test_LODSettings_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_LODSettings_Shutdown.py` | 1 | 1 | yes |
@@ -1235,6 +1247,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Lensflare_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_LevelFlow_Close.py` | 1 | 1 | yes |
 | `tests/native/test_LevelFlow_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_LevelFlow_GetTicksLeft.py` | 1 | 1 | yes |
 | `tests/native/test_LevelFlow_IsComplete.py` | 1 | 1 | yes |
 | `tests/native/test_LevelFlow_IsFailed.py` | 1 | 1 | yes |
 | `tests/native/test_LevelScript_Create.py` | 1 | 1 | yes |
@@ -1441,6 +1454,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Missile_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Missile_New.py` | 1 | 1 | no |
 | `tests/native/test_Missile_ParamsChanged.py` | 1 | 1 | no |
+| `tests/native/test_Missile_SteerKeyboard.py` | 1 | 1 | yes |
 | `tests/native/test_Missile_SteerNone.py` | 1 | 1 | yes |
 | `tests/native/test_Missile_UpdateSound.py` | 1 | 1 | yes |
 | `tests/native/test_MissionOpen.py` | 1 | 1 | no |
@@ -1489,6 +1503,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_NodeCriteria_Register.py` | 1 | 1 | yes |
 | `tests/native/test_NodeCriteria_Unregister.py` | 1 | 1 | yes |
 | `tests/native/test_NodeGrid_Find.py` | 2 | 2 | yes |
+| `tests/native/test_NodeGrid_GetSize.py` | 1 | 1 | yes |
 | `tests/native/test_NodeGrid_Release.py` | 1 | 1 | yes |
 | `tests/native/test_NodeGrid_Stamp.py` | 2 | 2 | yes |
 | `tests/native/test_NoiseQTask_Delete.py` | 1 | 1 | yes |
@@ -1497,6 +1512,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_OffscreenBufferSprite_Draw.py` | 1 | 1 | yes |
 | `tests/native/test_OffscreenBuffer_DeAllocPalette.py` | 1 | 1 | yes |
 | `tests/native/test_OffscreenBuffer_Free.py` | 1 | 1 | yes |
+| `tests/native/test_OffscreenBuffer_SetTarget.py` | 1 | 1 | yes |
 | `tests/native/test_Offscreen_Clear.py` | 2 | 2 | yes |
 | `tests/native/test_Offscreen_GetMode.py` | 1 | 1 | yes |
 | `tests/native/test_Offscreen_Open.py` | 1 | 1 | yes |
@@ -1899,6 +1915,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SoldierRPG_RaiseUpdate.py` | 3 | 3 | yes |
 | `tests/native/test_SoldierRPG_RunUpdate.py` | 3 | 3 | yes |
 | `tests/native/test_SoldierRPG_StandUpdate.py` | 3 | 3 | yes |
+| `tests/native/test_SoldierRPG_UpdateInput.py` | 1 | 1 | yes |
 | `tests/native/test_SoldierRPG_WalkUpdate.py` | 3 | 3 | yes |
 | `tests/native/test_Soldier_AimRun.py` | 3 | 3 | yes |
 | `tests/native/test_Soldier_Close.py` | 1 | 1 | yes |
@@ -1970,6 +1987,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SoundSysDef_Create.py` | 1 | 1 | no |
 | `tests/native/test_SoundSysDef_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_GetPlayEvent.py` | 1 | 1 | yes |
+| `tests/native/test_SoundSysMicrophone_GetPos.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_New.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_Find.py` | 1 | 1 | yes |
@@ -2251,6 +2269,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Viewport_GetCurrentCamera.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_GetDrawWorld.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_GetLists.py` | 1 | 1 | yes |
+| `tests/native/test_Viewport_GetRect.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_ResetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_SetFog.py` | 1 | 1 | yes |

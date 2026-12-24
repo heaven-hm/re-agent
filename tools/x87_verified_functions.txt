@@ -29,5 +29,23 @@
 #   worse than a missing one. Its record is ENTRY_POINT_BLOCKED in
 #   docs/c11_native_independent_review.json, and tools/x87_entry_point_natives.txt carries the
 #   allowance that lets the `abi` stage accept this function's x87 use without promoting it.
-0x0052BE70 DiscardTerrainArea_GetInfo src/discardterrainarea/DiscardTerrainArea_GetInfo.c  # x87: fild m32, fstp m32 (int to float scale)
-0x0052C510 DiscardTerrain_GetInfo src/discardterrain/DiscardTerrain_GetInfo.c  # x87: fild m32, fstp m32 (int to float scale)
+0x00419800 BackgroundFX_Run src/fx/BackgroundFX_Run.c  # x87: fld m32, fadd m32, fstp m32
+0x0043C2B0 ExplodeMagicObj_Hit src/fx/ExplodeMagicObj_Hit.c  # x87: fld m32, fadd m32, fstp m32
+0x004D6550 BoneObj_UpdateAnimDirection src/anim/BoneObj_UpdateAnimDirection.c  # x87: fld m32, fcomp m32, fnstsw
+0x00498410 OffscreenBuffer_SetTarget src/render/OffscreenBuffer_SetTarget.c  # x87: fild m32, fstp m32
+0x0052B630 CubeModifier_GetInfo src/fx/CubeModifier_GetInfo.c  # x87: fild m32, fmul m32, fstp m32
+0x0052BE70 DiscardTerrainArea_GetInfo src/discardterrainarea/DiscardTerrainArea_GetInfo.c  # x87: fild m32, fstp m32
+0x0052C510 DiscardTerrain_GetInfo src/discardterrain/DiscardTerrain_GetInfo.c  # x87: fild m32, fstp m32
+0x00453040 NodeGrid_GetSize src/nodegrid/NodeGrid_GetSize.c  # x87: fld m32, fmul m32, fistp m64
+0x004894B0 LevelFlow_GetTicksLeft src/core/LevelFlow_GetTicksLeft.c  # x87: fld m32, fmul m32, fistp m64
+0x004D7040 Anim_GetLengthTicks src/anim/Anim_GetLengthTicks.c  # x87: fld m32, fistp m64
+0x00428A00 Missile_SteerKeyboard src/vehicle/Missile_SteerKeyboard.c  # x87: fild m32, fstp m32
+0x00408420 HumanPlayer_CheckDeath src/human/HumanPlayer_CheckDeath.c  # x87: fld m32, fcomp m32, fnstsw
+0x00463770 Human_ApplyGravity src/human/Human_ApplyGravity.c  # x87: fld m32, fmul m32, fstp m32, fld m32, fsub m32
+0x004EDAA0 LODSettings_Changed src/render/LODSettings_Changed.c  # x87: fld m32, fmul m32, fstp m32
+0x0046ABE0 ComputerMenu_Create src/menu/ComputerMenu_Create.c  # x87: fild m32, fmul m32, fstp m32
+0x004A26C0 BandFilter_FillSolid src/fx/BandFilter_FillSolid.c  # x87: fld m32, fmul m32, fistp m64
+0x004A2600 BandFilter_FillStripes src/fx/BandFilter_FillStripes.c  # x87: fld m32, fmul m32, fistp m64
+0x004105C0 HumanPlayer_UpdateBodyInput src/human/HumanPlayer_UpdateBodyInput.c  # x87: fld m32, fcomp m32, fnstsw
+0x00410700 HumanPlayer_UpdateWeaponInput src/human/HumanPlayer_UpdateWeaponInput.c  # x87: fld m32, fcomp m32, fnstsw
+0x00456CF0 SoldierRPG_UpdateInput src/human/SoldierRPG_UpdateInput.c  # x87: fld m32, fcomp m32, fnstsw, fld m32, fistp m64

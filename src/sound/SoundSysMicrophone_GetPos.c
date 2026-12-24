@@ -17,7 +17,8 @@
 
 double * SoundSysMicrophone_GetPos(SoundSysMicrophone * soundSysMicrophone)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(soundSysMicrophone));
-  return (double *)igi_guest_ptr((uint32_t)(matrix + 0x48));
+  rt_native_method_enter(0x004EBDE0u, "SoundSysMicrophone_GetPos", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundSysMicrophone)));
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundSysMicrophone)))));
+  return ((void *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(matrix + 0x48)))));
 
 }
