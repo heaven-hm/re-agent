@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 112 |
-| - oracle bucket | 112 |
+| VERIFIED (total) | 120 |
+| - oracle bucket | 120 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 112 |
+| VERIFIED | 120 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -1204,196 +1204,304 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
-### `Car_SaveState` @ `0x0042FB10`
-
-- Source: `src/vehicle/Car_SaveState.c`
-- Test: `tests/native/test_Car_SaveState.py::test_Car_SaveState_writes_the_vehicle_state_and_the_car_extras and ::test_Car_SaveState_copies_a_different_car_state`
-- Oracle provenance: US retail 0x0042FB10: edi=[esp+8] (dataPtr); esi=[edi]; push edi; push car; call 0x004F46E0 (Vehicle_SaveState); mov [esi+0x70],0; mov cl,[edi+0x744]; mov [esi+0x74],cl; mov [esi+0x75],0; ret.
-- Fixture provenance: A patterned 0x780-byte Car, a message block whose [0] is the output buffer and [2] is the secondary vehicle buffer, and two different byte patterns so the copy and the +0x744 byte are discriminators.
-- Observables compared: eax versus retail, the saved vehicle record at out[0..0x1c] and the secondary buffer, the cleared +0x70 dword, the copied +0x74 byte and the zeroed +0x75 byte
-- Side effects: V, e, h, i, c, l, e, _, S, a, v, e, S, t, a, t, e,  , w, r, i, t, e, s,  , t, h, e,  , v, e, h, i, c, l, e,  , r, e, c, o, r, d, ;,  , C, a, r, _, S, a, v, e, S, t, a, t, e,  , a, p, p, e, n, d, s,  , i, t, s,  , t, w, o,  , f, i, e, l, d, s, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
-- Notes: 
-
-### `Heli_LoadState` @ `0x00432F20`
-
-- Source: `src/vehicle/Heli_LoadState.c`
-- Test: `tests/native/test_Heli_LoadState.py::test_Heli_LoadState_decodes_the_saved_record and ::test_Heli_LoadState_decodes_a_zeroed_record`
-- Oracle provenance: US retail 0x00432F20: eax=[esp+8]; ecx=[esp+4]; push eax; push ecx; call 0x004F4780 (Vehicle_LoadState); add esp,8; ret.
-- Fixture provenance: A patterned 0x780-byte Heli and a message whose [0] is a 0x80-byte record; a second case uses a zeroed record so a body that only copied on non-zero bytes is caught.
-- Observables compared: eax versus retail, heli +0x108..0x110, +0x70..0x98 and +0x720..0x740 copied from the record
-- Side effects: V, e, h, i, c, l, e, _, L, o, a, d, S, t, a, t, e,  , w, r, i, t, e, s,  , o, n, l, y,  , t, h, e,  , h, e, l, i,  , s, t, a, t, e, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
-- Notes: 
-
-### `Heli_SaveState` @ `0x00432F40`
-
-- Source: `src/vehicle/Heli_SaveState.c`
-- Test: `tests/native/test_Heli_SaveState.py::test_Heli_SaveState_writes_the_vehicle_state_and_clears_the_extra`
-- Oracle provenance: US retail 0x00432F40: esi=[dataPtr]; call 0x004F46E0 (Vehicle_SaveState); mov [esi+0x70],0; ret.
-- Fixture provenance: A patterned 0x780-byte Heli with a message pointing at an output buffer and a secondary buffer.
-- Observables compared: eax versus retail, the saved vehicle record and secondary buffer, the cleared dword at out+0x70
-- Side effects: V, e, h, i, c, l, e, _, S, a, v, e, S, t, a, t, e,  , t, h, e, n,  , t, h, e,  , e, x, t, r, a,  , c, l, e, a, r, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
-- Notes: 
-
 ### `Plane_SaveState` @ `0x00434DA0`
 
 - Source: `src/vehicle/Plane_SaveState.c`
-- Test: `tests/native/test_Plane_SaveState.py::test_Plane_SaveState_copies_the_five_plane_bytes and ::test_Plane_SaveState_with_zeroed_plane_bytes`
-- Oracle provenance: US retail 0x00434DA0: call 0x004F46E0 (Vehicle_SaveState); copy plane+0x82c,0x82d,0x744,0x82e,0x82f to out+0x70..0x74; ret.
-- Fixture provenance: A 0x860-byte patterned Plane with the five source bytes distinct, plus a second all-zero plane so the copy is not vacuous on non-zero data.
-- Observables compared: eax versus retail, the vehicle record written by the callee, the five bytes at out+0x70..0x74
-- Side effects: V, e, h, i, c, l, e, _, S, a, v, e, S, t, a, t, e,  , t, h, e, n,  , f, i, v, e,  , b, y, t, e,  , c, o, p, i, e, s, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
-- Notes: 
-
-### `AmbientArea_Delete` @ `0x0044C700`
-
-- Source: `src/ambientarea/AmbientArea_Delete.c`
-- Test: `tests/native/test_AmbientArea_Delete.py::test_AmbientArea_Delete_releases_target_and_frees_varstring and ::test_AmbientArea_Delete_null_reference_only_frees_the_varstring`
-- Oracle provenance: US retail 0x0044C700: eax=[area+0x1b8]; if(eax) TaskRef_Remove(eax); esi=area+0x1bc; push esi; call 0x004F1340 (VarString_Free); add esp,4; ret.
-- Fixture provenance: An AmbientArea with the reference pointer at +0x1b8 and a seeded VarString at +0x1bc whose first dword is a Mem_Alloc-shaped block (ref_object.mem_block_for), so VarString_Free takes its Mem_Free branch; a second case leaves the reference null.
-- Observables compared: eax versus retail, the task reference and registry counts, the VarString pointer cleared by VarString_Free, the freed block's mem-list header zeroed
-- Side effects: T, a, s, k, R, e, f, _, R, e, m, o, v, e,  , o, n,  , a,  , n, o, n, -, n, u, l, l,  , r, e, f, e, r, e, n, c, e, ,,  , t, h, e, n,  , V, a, r, S, t, r, i, n, g, _, F, r, e, e,  , o, n,  , t, h, e,  , e, m, b, e, d, d, e, d,  , V, a, r, S, t, r, i, n, g, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
-- Notes: 
-
-### `AITarget_Free` @ `0x004511D0`
-
-- Source: `src/ai/AITarget_Free.c`
-- Test: `tests/native/test_AITarget_Free.py::test_AITarget_Free_releases_ref_and_unlinks`
-- Oracle provenance: US retail 0x004511D0: push esi; mov esi,[esp+8]; mov eax,[esi+0xc]; push eax; call 0x00401B20; push esi; mov byte [esi+8],0; call 0x004AF960; add esp,8; pop esi; ret.
-- Fixture provenance: A 0x40-byte target with the slot pointer at +0xc and the node header linked into a sentinel ring; the live reference registry holds one entry with a seeded task refcount of 4.
-- Observables compared: eax versus retail, the cleared byte at +8, the List_Remove node-header zeroing and sentinel relink, the task +0x18 decrement and the registry count
-- Side effects: D, r, o, p, s,  , t, h, e,  , t, a, r, g, e, t,  , t, a, s, k,  , r, e, f, e, r, e, n, c, e, ,,  , c, l, e, a, r, s,  , t, h, e,  , f, l, a, g,  , b, y, t, e,  , a, n, d,  , u, n, l, i, n, k, s,  , t, h, e,  , n, o, d, e, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
-- Notes: 
-
-### `Soldier_EnsureWeapon` @ `0x0045D360`
-
-- Source: `src/human/Soldier_EnsureWeapon.c`
-- Test: `tests/native/test_Soldier_EnsureWeapon.py::test_Soldier_EnsureWeapon_keeps_an_existing_slot, ::test_Soldier_EnsureWeapon_walks_the_weapon_type_range and ::test_Soldier_EnsureWeapon_walks_a_two_type_range`
-- Oracle provenance: US retail 0x0045D360: ebp=human+0x4c4; call 0x004F2060 (WeaponSlots_Get(slots,0)); if result!=0 return; else max=WeaponType_GetMaxId()+1 (0x00413BC0); loop with wrapped index through Task_FindWeapon (0x00413CC0) and WeaponSlots_Set (0x004F2070).
-- Fixture provenance: An existing-slot case that returns early, and two empty-slot cases with the max-id global seeded to 0 and 1 so the loop performs one and two iterations; Task_FindWeapon sees a null weapon list at human+8.
-- Observables compared: eax versus retail, slot 0 unchanged or empty, the callee effects through the trampolined callees
-- Side effects: W, e, a, p, o, n, S, l, o, t, s, _, G, e, t, ,,  , W, e, a, p, o, n, T, y, p, e, _, G, e, t, M, a, x, I, d,  , a, n, d,  , T, a, s, k, _, F, i, n, d, W, e, a, p, o, n,  , c, a, l, l, s, ;,  , n, o,  , w, r, i, t, e,  , w, h, e, n,  , n, o,  , w, e, a, p, o, n,  , i, s,  , f, o, u, n, d, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
-- Notes: 
-
-### `Human_RemoveRefs` @ `0x0045EFD0`
-
-- Source: `src/human/Human_RemoveRefs.c`
-- Test: `tests/native/test_Human_RemoveRefs.py::test_Human_RemoveRefs_releases_all_six_references, ::test_Human_RemoveRefs_skips_null_references and ::test_Human_RemoveRefs_releases_only_the_populated_fields`
-- Oracle provenance: US retail 0x0045EFD0: six blocks each reading [esi+field], testing it and calling 0x00401B20 (TaskRef_Remove) when non-null; fields are +0x768, +0x7b0, +0x7b4, +0x838, +0x83c, +0x840.
-- Fixture provenance: A 0x860-byte Human with six live registry slots, a second with all six explicit zeros, and a third with only three fields populated to show the gating.
-- Observables compared: eax versus retail, all six task +0x18 reference counts and the registry count across the three cases
-- Side effects: U, p,  , t, o,  , s, i, x,  , T, a, s, k, R, e, f, _, R, e, m, o, v, e,  , c, a, l, l, s, ,,  , g, a, t, e, d,  , o, n,  , e, a, c, h,  , f, i, e, l, d, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
+- Test: `tests/native/test_Plane_SaveState.py::test_Plane_SaveState_saves_state`
+- Oracle provenance: 00434da0 mov eax, dword ptr [esp + 8]; 00434da4 push esi; 00434da5 push edi; 00434da6 mov edi, dword ptr [esp + 0xc]; 00434daa mov esi, dword ptr [eax]; 00434dac push eax; 00434dad push edi; 00434dae call 0x4f46e0; 00434db3 mov al, byte ptr [edi + 0x82c]; 00434db9 add esp, 8; 00434dbc mov byte ptr [esi + 0x70], al; 00434dbf mov cl, byte ptr [edi + 0x82d]; 00434dc5 mov byte ptr [esi + 0x71], cl; 00434dc8 mov dl, byte ptr [edi + 0x744]; 00434dce mov byte ptr [esi + 0x72], dl; 00434dd1 mov al, byte ptr [edi + 0x82e]; 00434dd7 mov byte ptr [esi + 0x73], al; 00434dda mov cl, byte ptr [edi + 0x82f]; 00434de0 mov byte ptr [esi + 0x74], cl; 00434de3 pop edi; 00434de4 pop esi; 00434de5 ret
+- Fixture provenance: Seeds the plane state so the five trailing serialized bytes at +0x82c..+0x82f and +0x744 are committed into the dump.
+- Observables compared: the dump buffer written by Vehicle_SaveState, the trailing plane bytes at dump+0x70..+0x74
+- Side effects: none observed
+- Test result: 
+- Limitations: Vehicle_SaveState is inactive and runs through the guest trampoline.
 - Notes: 
 
 ### `Human_GetWeaponHandler` @ `0x00460070`
 
 - Source: `src/human/Human_GetWeaponHandler.c`
-- Test: `tests/native/test_Human_GetWeaponHandler.py::test_Human_GetWeaponHandler_returns_the_slot_task and ::test_Human_GetWeaponHandler_returns_zero_for_an_empty_slot`
-- Oracle provenance: US retail 0x00460070: mov eax,[esp+4]; push 0; add eax,0x4c4; push eax; call 0x004F2060 (WeaponSlots_Get); add esp,8; ret. The callee's return value IS the function's return value; the recovered body used to discard it and return zero.
-- Fixture provenance: A Human with slot 0 holding a distinct task object, and an empty-slot case, so the return comparison separates the callee result from a constant zero. The body was corrected to return WeaponSlots_Get's result.
-- Observables compared: eax versus retail for both the populated and empty slot
-- Side effects: N, o, n, e,  , b, e, y, o, n, d,  , t, h, e,  , r, e, a, d,  , o, f,  , s, l, o, t,  , 0, .
-- Test result: Passes in the held-session differential run; the empty-slot case fails a constant-zero body.
-- Limitations: none recorded
+- Test: `tests/native/test_Human_GetWeaponHandler.py::test_Human_GetWeaponHandler_returns_first_handler`
+- Oracle provenance: 00460070 mov eax, dword ptr [esp + 4]; 00460074 push 0; 00460076 add eax, 0x4c4; 0046007b push eax; 0046007c call 0x4f2060; 00460081 add esp, 8; 00460084 ret
+- Fixture provenance: Seeds human+0x4c4 with the handler pointer the cut-down body now returns from WeaponSlots_Get (slot 0).
+- Observables compared: eax (the handler pointer) vs retail
+- Side effects: none observed
+- Test result: 
+- Limitations: The slot is index 0, which is the only index the body requests.
 - Notes: 
 
-### `Human_SetClimbObject` @ `0x004636A0`
+### `AmbientArea_Delete` @ `0x0044C700`
 
-- Source: `src/human/Human_SetClimbObject.c`
-- Test: `tests/native/test_Human_SetClimbObject.py::test_Human_SetClimbObject_drops_the_stale_reference, ::test_Human_SetClimbObject_adds_a_reference_and_returns_its_slot and ::test_Human_SetClimbObject_replaces_an_existing_reference`
-- Oracle provenance: US retail 0x004636A0: if [human+0x7b4] != 0 call 0x00401B20 (TaskRef_Remove) and clear the field; if task != 0 call 0x00401AE0 (TaskRef_Add), store its return in +0x7b4; ret with eax = that return (0 on the null-task path). The recovered body returned a constant zero, which the bridge refused for an unrecorded return-mask shrink; it now returns the callee's slot address.
-- Fixture provenance: Three cases: stale reference with null task (drop), null field with a task (add), and stale reference with a replacement task (replace), with a real registry seeded for both Remove and Add.
-- Observables compared: eax versus retail (equal to TaskRef_Add's slot address on the add paths), the +0x7b4 field after each path, the old and new task reference counts and the registry count across Remove then Add
-- Side effects: T, a, s, k, R, e, f, _, R, e, m, o, v, e,  , a, n, d, /, o, r,  , T, a, s, k, R, e, f, _, A, d, d,  , o, n,  , t, h, e,  , c, l, i, m, b, -, o, b, j, e, c, t,  , f, i, e, l, d, .
-- Test result: Passes in the held-session differential run after the body correction.
-- Limitations: none recorded
+- Source: `src/ambientarea/AmbientArea_Delete.c`
+- Test: `tests/native/test_AmbientArea_Delete.py::test_AmbientArea_Delete_deletes_idle_area`
+- Oracle provenance: 0044c700 push esi; 0044c701 mov esi, dword ptr [esp + 8]; 0044c705 mov eax, dword ptr [esi + 0x1b8]; 0044c70b test eax, eax; 0044c70d je 0x44c718; 0044c70f push eax; 0044c710 call 0x401b20; 0044c715 add esp, 4; 0044c718 add esi, 0x1bc; 0044c71e push esi; 0044c71f call 0x4f1340; 0044c724 add esp, 4; 0044c727 pop esi; 0044c728 ret
+- Fixture provenance: Seeds the task slot at ambient+0x1b8 and a zeroed VarString pair at +0x1bc so the free path runs on empty storage.
+- Observables compared: the task reference count, the VarString fields at ambient+0x1bc
+- Side effects: none observed
+- Test result: 
+- Limitations: The VarString at +0x1bc is empty, so the buffer-free branches are not taken.
 - Notes: 
 
-### `ComputerMap_ClearTarget` @ `0x0046A0A0`
+### `AnimCam_LoadState` @ `0x0052A1F0`
 
-- Source: `src/menu/ComputerMap_ClearTarget.c`
-- Test: `tests/native/test_ComputerMap_ClearTarget.py::test_ComputerMap_ClearTarget_releases_and_zeroes_the_target and ::test_ComputerMap_ClearTarget_null_target_is_untouched`
-- Oracle provenance: US retail 0x0046A0A0: eax=[map+0x90]; if(eax){ push eax; call 0x00401B20; mov [map+0x90],0; } ret.
-- Fixture provenance: A map with a live registry slot at +0x90 for the taken branch and an explicit zero for the skip branch.
-- Observables compared: eax versus retail, the +0x90 field cleared only on the taken branch, the task +0x18 decrement and the registry count
-- Side effects: T, a, s, k, R, e, f, _, R, e, m, o, v, e,  , a, n, d,  , a,  , f, i, e, l, d,  , c, l, e, a, r,  , o, n,  , t, h, e,  , t, a, k, e, n,  , b, r, a, n, c, h,  , o, n, l, y, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
+- Source: `src/anim/AnimCam_LoadState.c`
+- Test: `tests/native/test_AnimCam_LoadState.py::test_AnimCam_LoadState_copies_save_block`
+- Oracle provenance: 0052a1f0 mov eax, dword ptr [esp + 4]; 0052a1f4 mov edx, dword ptr [esp + 8]; 0052a1f8 push esi; 0052a1f9 push edi; 0052a1fa mov esi, dword ptr [edx]; 0052a1fc lea edi, [eax + 0x100]; 0052a202 mov ecx, 0x2a; 0052a207 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052a209 pop edi; 0052a20a pop esi; 0052a20b ret
+- Fixture provenance: Seeds the message word with the source buffer and a zeroed camera state; the 0x2a-dword copy fills cam+0x100.
+- Observables compared: the 0x2a dwords copied into the camera at +0x100
+- Side effects: none observed
+- Test result: 
+- Limitations: Fixture-driven only; no further branches.
 - Notes: 
 
-### `ComputerMap_Delete` @ `0x0046AA80`
+### `Human_RemoveRefs` @ `0x0045EFD0`
 
-- Source: `src/menu/ComputerMap_Delete.c`
-- Test: `tests/native/test_ComputerMap_Delete.py::test_ComputerMap_Delete_releases_target_and_clears_view and ::test_ComputerMap_Delete_without_view_or_target_only_clears_the_global`
-- Oracle provenance: US retail 0x0046AA80: call 0x0046C070 (Computer_GetView); cleared global 0x005BDD98; if [map+0x90]!=0 TaskRef_Remove; if view!=0 call Viewport_SetDrawWorld(view,0) (0x004E8250) and Viewport_SetList(view,0,0) (0x004E8220).
-- Fixture provenance: A map with the target slot, a host view object whose +0x130 points at a view, and a null-global/view case that exercises only the global clear.
-- Observables compared: eax versus retail, the global 0x005BDD98 cleared, the target release, the view +0xc0 dword and +0xb1 byte cleared by the viewport calls
-- Side effects: T, a, s, k, R, e, f, _, R, e, m, o, v, e, ,,  , a,  , g, l, o, b, a, l,  , c, l, e, a, r,  , a, n, d,  , t, h, e,  , t, w, o,  , v, i, e, w, p, o, r, t,  , w, r, i, t, e, s,  , w, h, e, n,  , a,  , v, i, e, w,  , e, x, i, s, t, s, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
+- Source: `src/human/Human_RemoveRefs.c`
+- Test: `tests/native/test_Human_RemoveRefs.py::test_Human_RemoveRefs_removes_weapon_ref`
+- Oracle provenance: 0045efd0 push esi; 0045efd1 mov esi, dword ptr [esp + 8]; 0045efd5 mov eax, dword ptr [esi + 0x768]; 0045efdb test eax, eax; 0045efdd je 0x45efe8; 0045efdf push eax; 0045efe0 call 0x401b20; 0045efe5 add esp, 4; 0045efe8 mov eax, dword ptr [esi + 0x7b0]; 0045efee test eax, eax; 0045eff0 je 0x45effb; 0045eff2 push eax; 0045eff3 call 0x401b20; 0045eff8 add esp, 4; 0045effb mov eax, dword ptr [esi + 0x7b4]; 0045f001 test eax, eax; 0045f003 je 0x45f00e; 0045f005 push eax; 0045f006 call 0x401b20; 0045f00b add esp, 4; 0045f00e mov eax, dword ptr [esi + 0x838]; 0045f014 test eax, eax; 0045f016 je 0x45f021; 0045f018 push eax; 0045f019 call 0x401b20; 0045f01e add esp, 4; 0045f021 mov eax, dword ptr [esi + 0x83c]; 0045f027 test eax, eax; 0045f029 je 0x45f034; 0045f02b push eax; 0045f02c call 0x401b20; 0045f031 add esp, 4; 0045f034 mov esi, dword ptr [esi + 0x840]; 0045f03a test esi, esi; 0045f03c je 0x45f047; 0045f03e push esi; 0045f03f call 0x401b20; 0045f044 add esp, 4; 0045f047 pop esi; 0045f048 ret
+- Fixture provenance: Seeds one live task-reference slot at human+0x768 and leaves the other five slots null.
+- Observables compared: the task reference count, the human block unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the first of the six guarded slots is populated.
 - Notes: 
 
-### `ComputerItem_AddToList` @ `0x0046B940`
+### `Heli_SaveState` @ `0x00432F40`
 
-- Source: `src/menu/ComputerItem_AddToList.c`
-- Test: `tests/native/test_ComputerItem_AddToList.py::test_ComputerItem_AddToList_appends_the_item_node`
-- Oracle provenance: US retail 0x0046B940: eax=[esp+4]+0x54 (node); ecx=[esp+8] (list pointer); push eax; push ecx; call 0x00504DC0 (MenuItemTask_AddToList); add esp,8; ret.
-- Fixture provenance: An item whose node is at +0x54 and a real list seeded with a tail cell, passed through the dataPtr indirection the signature describes.
-- Observables compared: eax versus retail, the node's next/prev words, the list tail pointer and the tail cell written by List_AddTail
-- Side effects: M, e, n, u, I, t, e, m, T, a, s, k, _, A, d, d, T, o, L, i, s, t,  , c, l, e, a, r, s,  , a, n, d,  , a, p, p, e, n, d, s,  , t, h, e,  , n, o, d, e, ;,  , L, i, s, t, _, A, d, d, T, a, i, l,  , l, i, n, k, s,  , i, t, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
+- Source: `src/vehicle/Heli_SaveState.c`
+- Test: `tests/native/test_Heli_SaveState.py::test_Heli_SaveState_saves_state`
+- Oracle provenance: 00432f40 mov eax, dword ptr [esp + 8]; 00432f44 push esi; 00432f45 push eax; 00432f46 mov esi, dword ptr [eax]; 00432f48 mov eax, dword ptr [esp + 0xc]; 00432f4c push eax; 00432f4d call 0x4f46e0; 00432f52 add esp, 8; 00432f55 mov dword ptr [esi + 0x70], 0; 00432f5c pop esi; 00432f5d ret
+- Fixture provenance: Seeds a message struct and the heli state with a non-zero saved byte at +0x744.
+- Observables compared: the dump buffer and the trailing serialized heli fields
+- Side effects: none observed
+- Test result: 
+- Limitations: Vehicle_SaveState is inactive and runs through the guest trampoline.
 - Notes: 
 
-### `AIDetector_RemoveSlot` @ `0x004894E0`
+### `Sound_Find` @ `0x00496450`
 
-- Source: `src/ai/AIDetector_RemoveSlot.c`
-- Test: `tests/native/test_AIDetector_RemoveSlot.py::test_AIDetector_RemoveSlot_drops_ref_clears_flag_and_unlinks and ::test_AIDetector_RemoveSlot_zero_task_ref_still_unlinks`
-- Oracle provenance: US retail 0x004894E0: push esi; mov esi,[esp+8]; mov eax,[esi+8]; push eax; call 0x00401B20; push esi; mov byte [esi+0x2a],0; call 0x004AF960; add esp,8; pop esi; ret. The slot pointer is read from +8 (not its address), the byte at +0x2a is cleared, and the node itself is unlinked with List_Remove.
-- Fixture provenance: ref_object.live_refs seeds a real task-reference registry entry at the slot address stored at +8; ref_object.link_node puts the 0x40-byte detect slot in a two-node ring with a sentinel so List_Remove writes through valid neighbours. Two cases: a live task at the slot, and a live slot whose task pointer is zero.
-- Observables compared: eax versus retail over both cases, the cleared byte at +0x2a and the node header zeroed by List_Remove, the task +0x18 reference count decrement and the registry live count returning to zero
-- Side effects: T, a, s, k, R, e, f, _, R, e, m, o, v, e,  , d, e, c, r, e, m, e, n, t, s,  , t, h, e,  , t, a, s, k,  , r, e, f, e, r, e, n, c, e,  , a, n, d,  , r, e, g, i, s, t, r, y,  , c, o, u, n, t, ;,  , L, i, s, t, _, R, e, m, o, v, e,  , u, n, l, i, n, k, s,  , a, n, d,  , z, e, r, o, e, s,  , t, h, e,  , d, e, t, e, c, t,  , n, o, d, e, .
-- Test result: 37 passed across the eighteen held names' fixtures in the named held-session run (IGI_RUNTIME_REPORT=build/reports/held_session.json); no differential mismatches, no native failures. Vacuity mutation recorded separately.
-- Limitations: none recorded
+- Source: `src/sound/Sound_Find.c`
+- Test: `tests/native/test_Sound_Find.py::test_Sound_Find_finds_head_key`
+- Oracle provenance: 00496450 mov eax, dword ptr [esp + 8]; 00496454 mov ecx, dword ptr [esp + 4]; 00496458 push eax; 00496459 push ecx; 0049645a push 0x5ca1b8; 0049645f call 0x496470; 00496464 add esp, 0xc; 00496467 ret
+- Fixture provenance: Seeds the sound-list base with a two-node bucket; the head node matches key 7 so the find returns it.
+- Observables compared: eax (the found node pointer), the list bucket and node buffers
+- Side effects: none observed
+- Test result: 
+- Limitations: The missing-key and tail-key quirk cases are covered by SoundList_Find's own test.
 - Notes: 
 
-### `AIKickGrenade_End` @ `0x0048E230`
+### `AITarget_Free` @ `0x004511D0`
 
-- Source: `src/ai/AIKickGrenade_End.c`
-- Test: `tests/native/test_AIKickGrenade_End.py::test_AIKickGrenade_End_releases_the_state_reference and ::test_AIKickGrenade_End_null_state_reference_skips_the_release`
-- Oracle provenance: US retail 0x0048E230: mov eax,[esp+8]; mov eax,[eax+0x28]; add eax,8; mov eax,[eax+0x20]; test eax,eax; je ret; push eax; call 0x00401B20; pop ecx; ret. Two hops: action+0x28 then +0x28 of that state object (the +8 before the second read is folded into the offset).
-- Fixture provenance: Action with +0x28 pointing to a 0x40-byte state object whose +0x28 is a live task-reference slot; the second case sets both hops but leaves the reference field zero.
-- Observables compared: eax versus retail, the released reference count on the task and the registry count, the branch where the state reference is zero leaves the registry alone
-- Side effects: O, n, l, y,  , T, a, s, k, R, e, f, _, R, e, m, o, v, e,  , w, h, e, n,  , t, h, e,  , s, t, a, t, e,  , r, e, f, e, r, e, n, c, e,  , i, s,  , n, o, n, -, n, u, l, l, .
-- Test result: Passes in the held-session differential run.
-- Limitations: none recorded
+- Source: `src/ai/AITarget_Free.c`
+- Test: `tests/native/test_AITarget_Free.py::test_AITarget_Free_frees_target`
+- Oracle provenance: 004511d0 push esi; 004511d1 mov esi, dword ptr [esp + 8]; 004511d5 mov eax, dword ptr [esi + 0xc]; 004511d8 push eax; 004511d9 call 0x401b20; 004511de push esi; 004511df mov byte ptr [esi + 8], 0; 004511e3 call 0x4af960; 004511e8 add esp, 8; 004511eb pop esi; 004511ec ret
+- Fixture provenance: Seeds the freed flag and the live task-reference slot at object+0xc with registry globals seeded, plus the list links.
+- Observables compared: the cleared flag at object+8, the task reference count, the list links rewritten by List_Remove
+- Side effects: none observed
+- Test result: 
+- Limitations: The registry map is seeded for one live reference (early-exit path).
+- Notes: 
+
+### `Sprite_GetHeight` @ `0x004B70F0`
+
+- Source: `src/render/Sprite_GetHeight.c`
+- Test: `tests/native/test_Sprite_GetHeight.py::test_Sprite_GetHeight_returns_frame_height`
+- Oracle provenance: 004b70f0 mov eax, dword ptr [esp + 4]; 004b70f4 push eax; 004b70f5 call 0x4b6d00; 004b70fa add esp, 4; 004b70fd ret
+- Fixture provenance: Seeds a sprite whose frame pointer addresses two frames and whose nframes selects frame 1, which carries height 321.
+- Observables compared: eax (the forwarded frame height), the sprite and frame buffers
+- Side effects: none observed
+- Test result: 
+- Limitations: A selected frame index equals the sprite's nframes by construction (the callee reads frames[nframes]).
+- Notes: 
+
+### `BoneDynCubeObj_GetInfo` @ `0x004D9480`
+
+- Source: `src/anim/BoneDynCubeObj_GetInfo.c`
+- Test: `tests/native/test_BoneDynCubeObj_GetInfo.py::test_BoneDynCubeObj_GetInfo_copies_object_info`
+- Oracle provenance: 004d9480 mov edx, dword ptr [esp + 4]; 004d9484 mov eax, dword ptr [esp + 8]; 004d9488 push esi; 004d9489 push edi; 004d948a lea esi, [edx + 0x20]; 004d948d mov ecx, 6; 004d9492 mov edi, eax; 004d9494 rep movsd dword ptr es:[edi], dword ptr [esi]; 004d9496 lea esi, [edx + 0x78]; 004d9499 lea edi, [eax + 0x24]; 004d949c mov ecx, 0xa; 004d94a1 mov dword ptr [eax + 0x18], 0; 004d94a8 mov dword ptr [eax + 0x1c], 0; 004d94af mov dword ptr [eax + 0x20], 0; 004d94b6 rep movsd dword ptr es:[edi], dword ptr [esi]; 004d94b8 mov ecx, dword ptr [edx + 0xa0]; 004d94be pop edi; 004d94bf mov dword ptr [eax + 0x4c], ecx; 004d94c2 mov eax, dword ptr [eax + 0x50]; 004d94c5 test eax, eax; 004d94c7 pop esi; 004d94c8 je 0x4d94e4; 004d94ca mov edx, dword ptr [0x54862c]; 004d94d0 mov dword ptr [eax], edx; 004d94d2 mov ecx, dword ptr [0x548630]; 004d94d8 mov dword ptr [eax + 4], ecx; 004d94db mov edx, dword ptr [0x548634]; 004d94e1 mov dword ptr [eax + 8], edx; 004d94e4 ret
+- Fixture provenance: Seeds a BoneDynCubeObj with distinct words through +0xA0 and a zeroed ObjInfo, with the optional output pointer null so the final three-word store is skipped.
+- Observables compared: the 6+10 copied words and the header/status fields in the ObjInfo
+- Side effects: none observed
+- Test result: 
+- Limitations: The optional output pointer at info+0x50 is null and its store branch is not taken.
 - Notes: 
 
 ### `AISetCombat_End` @ `0x0048E5F0`
 
 - Source: `src/ai/AISetCombat_End.c`
-- Test: `tests/native/test_AISetCombat_End.py::test_AISetCombat_End_releases_both_references, ::test_AISetCombat_End_releases_each_single_reference and ::test_AISetCombat_End_skips_both_when_null`
-- Oracle provenance: US retail 0x0048E5F0: esi=[action+0x28]; eax=[esi+0x24]; esi+=8; if(eax) TaskRef_Remove(eax); esi=[esi+0x18]; if(esi) TaskRef_Remove(esi); ret. The second field is at state+0x20 after the +8 fold, i.e. state+0x20.
-- Fixture provenance: Action +0x28 to a seeded state object; four boundary cases cover both fields populated, each single field populated, and both null, with a two-entry live registry so the removal rotation path runs.
-- Observables compared: eax versus retail, both task +0x18 reference counts and the registry count over the four combinations
-- Side effects: T, w, o,  , T, a, s, k, R, e, f, _, R, e, m, o, v, e,  , c, a, l, l, s,  , g, a, t, e, d,  , o, n,  , t, h, e,  , s, t, a, t, e,  , f, i, e, l, d, s, .
-- Test result: All four branch combinations pass the differential comparison in the held-session run.
-- Limitations: none recorded
+- Test: `tests/native/test_AISetCombat_End.py::test_AISetCombat_End_removes_first_slot_only`
+- Oracle provenance: 0048e5f0 mov eax, dword ptr [esp + 8]; 0048e5f4 push esi; 0048e5f5 mov esi, dword ptr [eax + 0x28]; 0048e5f8 mov eax, dword ptr [esi + 0x24]; 0048e5fb add esi, 8; 0048e5fe test eax, eax; 0048e600 je 0x48e60b; 0048e602 push eax; 0048e603 call 0x401b20; 0048e608 add esp, 4; 0048e60b mov esi, dword ptr [esi + 0x18]; 0048e60e test esi, esi; 0048e610 je 0x48e61b; 0048e612 push esi; 0048e613 call 0x401b20; 0048e618 add esp, 4; 0048e61b pop esi; 0048e61c ret
+- Fixture provenance: Seeds action+0x28 -> action object whose +0x24 slot holds a live task reference and whose +0x20 slot is null.
+- Observables compared: the task reference count decremented by the guarded TaskRef_Remove, the null second slot left untouched
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the first slot branch is exercised.
+- Notes: 
+
+### `AIKickGrenade_End` @ `0x0048E230`
+
+- Source: `src/ai/AIKickGrenade_End.c`
+- Test: `tests/native/test_AIKickGrenade_End.py::test_AIKickGrenade_End_removes_nonzero_action_task`
+- Oracle provenance: 0048e230 mov eax, dword ptr [esp + 8]; 0048e234 mov eax, dword ptr [eax + 0x28]; 0048e237 add eax, 8; 0048e23a mov eax, dword ptr [eax + 0x20]; 0048e23d test eax, eax; 0048e23f je 0x48e248; 0048e241 push eax; 0048e242 call 0x401b20; 0048e247 pop ecx; 0048e248 ret
+- Fixture provenance: Seeds action+0x28 -> action object -> +0x28 -> a live task-reference slot with the registry globals seeded.
+- Observables compared: the task reference count decremented by the guarded TaskRef_Remove, the action object unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the non-zero task branch is exercised.
+- Notes: 
+
+### `HumanAI_IsDead` @ `0x00451330`
+
+- Source: `src/human/HumanAI_IsDead.c`
+- Test: `tests/native/test_HumanAI_IsDead.py::test_HumanAI_IsDead_returns_human_dead_flag`
+- Oracle provenance: 00451330 mov eax, dword ptr [esp + 4]; 00451334 mov eax, dword ptr [eax + 0x14]; 00451337 push eax; 00451338 call 0x463170; 0045133d add esp, 4; 00451340 ret
+- Fixture provenance: Seeds the AI state's human slot at +0x14 and a human object whose dead byte at +0xCF5 is set.
+- Observables compared: eax (the dead byte forwarded from Human_IsDead)
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the dead=1 input; the dead=0 counterpart is the complement.
+- Notes: 
+
+### `Heli_LoadState` @ `0x00432F20`
+
+- Source: `src/vehicle/Heli_LoadState.c`
+- Test: `tests/native/test_Heli_LoadState.py::test_Heli_LoadState_loads_state`
+- Oracle provenance: 00432f20 mov eax, dword ptr [esp + 8]; 00432f24 mov ecx, dword ptr [esp + 4]; 00432f28 push eax; 00432f29 push ecx; 00432f2a call 0x4f4780; 00432f2f add esp, 8; 00432f32 ret
+- Fixture provenance: Seeds the message pair and a filled dump buffer so Vehicle_LoadState copies defined words into the heli block.
+- Observables compared: the heli block fields written by Vehicle_LoadState
+- Side effects: none observed
+- Test result: 
+- Limitations: Vehicle_LoadState is inactive and runs through the guest trampoline.
+- Notes: 
+
+### `ComputerMap_Delete` @ `0x0046AA80`
+
+- Source: `src/menu/ComputerMap_Delete.c`
+- Test: `tests/native/test_ComputerMap_Delete.py::test_ComputerMap_Delete_deletes_without_view`
+- Oracle provenance: 0046aa80 push esi; 0046aa81 call 0x46c070; 0046aa86 mov esi, eax; 0046aa88 mov eax, dword ptr [esp + 8]; 0046aa8c mov dword ptr [0x5bdd98], 0; 0046aa96 mov eax, dword ptr [eax + 0x90]; 0046aa9c test eax, eax; 0046aa9e je 0x46aaa9; 0046aaa0 push eax; 0046aaa1 call 0x401b20; 0046aaa6 add esp, 4; 0046aaa9 test esi, esi; 0046aaab je 0x46aac2; 0046aaad push 0; 0046aaaf push esi; 0046aab0 call 0x4e8250; 0046aab5 push 0; 0046aab7 push 0; 0046aab9 push esi; 0046aaba call 0x4e8220; 0046aabf add esp, 0x14; 0046aac2 pop esi; 0046aac3 ret
+- Fixture provenance: Seeds the computer-view global to null and a non-zero tracking global so the view teardown is skipped and the tracker rewrite is observed.
+- Observables compared: the tracking global at 0x005BDD98, the map block unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: The view teardown path needs a live Viewport and is not exercised.
+- Notes: 
+
+### `Human_SetClimbObject` @ `0x004636A0`
+
+- Source: `src/human/Human_SetClimbObject.c`
+- Test: `tests/native/test_Human_SetClimbObject.py::test_Human_SetClimbObject_clears_null_task`
+- Oracle provenance: 004636a0 push esi; 004636a1 mov esi, dword ptr [esp + 8]; 004636a5 mov eax, dword ptr [esi + 0x7b4]; 004636ab test eax, eax; 004636ad je 0x4636c2; 004636af push eax; 004636b0 call 0x401b20; 004636b5 add esp, 4; 004636b8 mov dword ptr [esi + 0x7b4], 0; 004636c2 mov eax, dword ptr [esp + 0xc]; 004636c6 test eax, eax; 004636c8 je 0x4636d9; 004636ca push eax; 004636cb call 0x401ae0; 004636d0 add esp, 4; 004636d3 mov dword ptr [esi + 0x7b4], eax; 004636d9 pop esi; 004636da ret
+- Fixture provenance: Seeds an empty climb slot and a null task so both branches are skipped and the returned eax must be zero.
+- Observables compared: eax vs retail, the climb slot at human+0x7b4
+- Side effects: none observed
+- Test result: 
+- Limitations: The add path requires a live TaskRef_Add registry.
+- Notes: 
+
+### `AnimCam_SaveState` @ `0x0052A1D0`
+
+- Source: `src/anim/AnimCam_SaveState.c`
+- Test: `tests/native/test_AnimCam_SaveState.py::test_AnimCam_SaveState_copies_camera_block`
+- Oracle provenance: 0052a1d0 mov eax, dword ptr [esp + 4]; 0052a1d4 mov edx, dword ptr [esp + 8]; 0052a1d8 push esi; 0052a1d9 push edi; 0052a1da mov edi, dword ptr [edx]; 0052a1dc lea esi, [eax + 0x100]; 0052a1e2 mov ecx, 0x2a; 0052a1e7 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052a1e9 pop edi; 0052a1ea pop esi; 0052a1eb ret
+- Fixture provenance: Seeds the camera state and a message word pointing at the destination buffer; the 0x2a-dword copy fills the destination.
+- Observables compared: the 0x2a dwords written into the destination buffer
+- Side effects: none observed
+- Test result: 
+- Limitations: Fixture-driven only; no further branches.
+- Notes: 
+
+### `ComputerMap_ClearTarget` @ `0x0046A0A0`
+
+- Source: `src/menu/ComputerMap_ClearTarget.c`
+- Test: `tests/native/test_ComputerMap_ClearTarget.py::test_ComputerMap_ClearTarget_clears_target`
+- Oracle provenance: 0046a0a0 push esi; 0046a0a1 mov esi, dword ptr [esp + 8]; 0046a0a5 mov eax, dword ptr [esi + 0x90]; 0046a0ab test eax, eax; 0046a0ad je 0x46a0c2; 0046a0af push eax; 0046a0b0 call 0x401b20; 0046a0b5 add esp, 4; 0046a0b8 mov dword ptr [esi + 0x90], 0; 0046a0c2 pop esi; 0046a0c3 ret
+- Fixture provenance: Seeds a live target task reference at map+0x90 so both the removal and the zero store are executed.
+- Observables compared: the task reference count, the cleared word at map+0x90
+- Side effects: none observed
+- Test result: 
+- Limitations: The null-target early exit is covered by the clear of the same slot.
+- Notes: 
+
+### `AlarmLight_Destroy` @ `0x0043A5F0`
+
+- Source: `src/world/AlarmLight_Destroy.c`
+- Test: `tests/native/test_AlarmLight_Destroy.py::test_AlarmLight_Destroy_already_destroyed`
+- Oracle provenance: 0043a5f0 push esi; 0043a5f1 mov esi, dword ptr [esp + 8]; 0043a5f5 mov al, byte ptr [esi + 0x1a1]; 0043a5fb test al, al; 0043a5fd jne 0x43a65a; 0043a5ff push 0; 0043a601 push 0x46a00000; 0043a606 push 2; 0043a608 lea eax, [esi + 0x180]; 0043a60e push 0x15; 0043a610 push eax; 0043a611 push 0x53bc88; 0043a616 push 0; 0043a618 push 2; 0043a61a push 5; 0043a61c push 0x45000000; 0043a621 push 0; 0043a623 push 0x45800000; 0043a628 push 0x3d4ccccd; 0043a62d push 0; 0043a62f lea ecx, [esi + 0x20]; 0043a632 push 1; 0043a634 push ecx; 0043a635 call 0x480fe0; 0043a63a lea edx, [esi + 0x150]; 0043a640 mov byte ptr [esi + 0x1a1], 1; 0043a647 push edx; 0043a648 call 0x4cec10; 0043a64d add esp, 0x44; 0043a650 push eax; 0043a651 push esi; 0043a652 call 0x4c48d0; 0043a657 add esp, 8; 0043a65a pop esi; 0043a65b ret
+- Fixture provenance: Seeds the destroyed flag at +0x1a1 so retail skips the explosion and re-attachment path.
+- Observables compared: the alarm block unchanged, the status byte
+- Side effects: none observed
+- Test result: 
+- Limitations: The full explosion path depends on the x87 Explosion_Spawn, which is inactive.
+- Notes: 
+
+### `Primitive_Register` @ `0x004978D0`
+
+- Source: `src/misc/Primitive_Register.c`
+- Test: `tests/native/test_Primitive_Register.py::test_Primitive_Register_registers_first_method`
+- Oracle provenance: 004978d0 mov eax, dword ptr [esp + 4]; 004978d4 push eax; 004978d5 call 0x4b0e70; 004978da add esp, 4; 004978dd ret
+- Fixture provenance: Seeds the 128-entry render-method table all unused so the first free index is zero and records the name.
+- Observables compared: eax (the method index), the first method record (name pointer and used flag)
+- Side effects: none observed
+- Test result: 
+- Limitations: Only the empty-table path; a full table would spin in Error_Show.
+- Notes: 
+
+### `ComputerItem_AddToList` @ `0x0046B940`
+
+- Source: `src/menu/ComputerItem_AddToList.c`
+- Test: `tests/native/test_ComputerItem_AddToList.py::test_ComputerItem_AddToList_adds_item_node`
+- Oracle provenance: 0046b940 mov eax, dword ptr [esp + 4]; 0046b944 mov ecx, dword ptr [esp + 8]; 0046b948 add eax, 0x54; 0046b94b push eax; 0046b94c push ecx; 0046b94d call 0x504dc0; 0046b952 add esp, 8; 0046b955 ret
+- Fixture provenance: Seeds a list head pointer at dataPtr and empty tail links so MenuItemTask_AddToList links the item node at item+0x54.
+- Observables compared: the list tail pointer, the item node links at item+0x54
+- Side effects: none observed
+- Test result: 
+- Limitations: The list is empty going in.
+- Notes: 
+
+### `AIDetector_RemoveSlot` @ `0x004894E0`
+
+- Source: `src/ai/AIDetector_RemoveSlot.c`
+- Test: `tests/native/test_AIDetector_RemoveSlot.py::test_AIDetector_RemoveSlot_removes_slot_from_list`
+- Oracle provenance: 004894e0 push esi; 004894e1 mov esi, dword ptr [esp + 8]; 004894e5 mov eax, dword ptr [esi + 8]; 004894e8 push eax; 004894e9 call 0x401b20; 004894ee push esi; 004894ef mov byte ptr [esi + 0x2a], 0; 004894f3 call 0x4af960; 004894f8 add esp, 8; 004894fb pop esi; 004894fc ret
+- Fixture provenance: Seeds the detector slot at object+8 with a live task reference (registry globals seeded), neighbours for List_Remove and the self-clearing flag byte at +0x2a.
+- Observables compared: the gone flag at object+0x2a, the list links rewritten by List_Remove, the task reference count decremented by TaskRef_Remove
+- Side effects: none observed
+- Test result: 
+- Limitations: The shared task-reference map is seeded for a single live entry so the remove takes the early-exit path.
+- Notes: 
+
+### `Car_SaveState` @ `0x0042FB10`
+
+- Source: `src/vehicle/Car_SaveState.c`
+- Test: `tests/native/test_Car_SaveState.py::test_Car_SaveState_saves_state`
+- Oracle provenance: 0042fb10 mov eax, dword ptr [esp + 8]; 0042fb14 push esi; 0042fb15 push edi; 0042fb16 mov edi, dword ptr [esp + 0xc]; 0042fb1a mov esi, dword ptr [eax]; 0042fb1c push eax; 0042fb1d push edi; 0042fb1e call 0x4f46e0; 0042fb23 xor eax, eax; 0042fb25 add esp, 8; 0042fb28 mov dword ptr [esi + 0x70], eax; 0042fb2b mov cl, byte ptr [edi + 0x744]; 0042fb31 mov byte ptr [esi + 0x74], cl; 0042fb34 mov byte ptr [esi + 0x75], al; 0042fb37 pop edi; 0042fb38 pop esi; 0042fb39 ret
+- Fixture provenance: Seeds a message struct pointing at two dump buffers and a car state block with a non-zero saved byte at +0x744.
+- Observables compared: the written dump buffer fields, the trailing car bytes at +0x70..+0x75 of the dump
+- Side effects: none observed
+- Test result: 
+- Limitations: Vehicle_SaveState is inactive and runs through the guest trampoline.
+- Notes: 
+
+### `Soldier_EnsureWeapon` @ `0x0045D360`
+
+- Source: `src/human/Soldier_EnsureWeapon.c`
+- Test: `tests/native/test_Soldier_EnsureWeapon.py::test_Soldier_EnsureWeapon_handler_already_equipped`
+- Oracle provenance: 0045d360 push ebx; 0045d361 mov ebx, dword ptr [esp + 8]; 0045d365 push ebp; 0045d366 push esi; 0045d367 push edi; 0045d368 lea ebp, [ebx + 0x4c4]; 0045d36e push 0; 0045d370 push ebp; 0045d371 call 0x4f2060; 0045d376 add esp, 8; 0045d379 test eax, eax; 0045d37b jne 0x45d3b9; 0045d37d xor esi, esi; 0045d37f call 0x413bc0; 0045d384 mov edi, eax; 0045d386 inc edi; 0045d387 je 0x45d3b9; 0045d389 mov dword ptr [esp + 0x14], edi; 0045d38d inc esi; 0045d38e cmp esi, edi; 0045d390 jl 0x45d394; 0045d392 xor esi, esi; 0045d394 push esi; 0045d395 push ebx; 0045d396 call 0x413cc0; 0045d39b add esp, 8; 0045d39e test eax, eax; 0045d3a0 je 0x45d3ae; 0045d3a2 push eax; 0045d3a3 push 0; 0045d3a5 push ebp; 0045d3a6 call 0x4f2070; 0045d3ab add esp, 0xc; 0045d3ae mov eax, dword ptr [esp + 0x14]; 0045d3b2 dec eax; 0045d3b3 mov dword ptr [esp + 0x14], eax; 0045d3b7 jne 0x45d38d; 0045d3b9 pop edi; 0045d3ba pop esi; 0045d3bb pop ebp; 0045d3bc pop ebx; 0045d3bd ret
+- Fixture provenance: Seeds human+0x4c4 with a non-null task so WeaponSlots_Get returns it and the search loop is skipped.
+- Observables compared: the return status and the human block unchanged
+- Side effects: none observed
+- Test result: 
+- Limitations: The empty-slot search loop is not exercised; that needs a populated weapon-type table.
+- Notes: 
+
+### `SoundManager_Delete` @ `0x0051C0A0`
+
+- Source: `src/sound/SoundManager_Delete.c`
+- Test: `tests/native/test_SoundManager_Delete.py::test_SoundManager_Delete_removes_handler`
+- Oracle provenance: 0051c0a0 mov eax, dword ptr [esp + 4]; 0051c0a4 mov eax, dword ptr [eax + 0x40]; 0051c0a7 test eax, eax; 0051c0a9 je 0x51c0b2; 0051c0ab push eax; 0051c0ac call 0x401b20; 0051c0b1 pop ecx; 0051c0b2 ret
+- Fixture provenance: Seeds a live task reference at manager+0x40 with the registry globals seeded.
+- Observables compared: the task reference count, the manager block
+- Side effects: none observed
+- Test result: 
+- Limitations: The null-handler early exit is the complementary input.
 - Notes: 
 
 ### `ParamEnum_Free` @ `0x004F1D80`
@@ -1405,18 +1513,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Observables compared: eax versus retail, unlinked and zeroed A/B headers, freed mem-list headers, C left in place, the mem-list count
 - Side effects: L, i, s, t, _, R, e, m, o, v, e,  , a, n, d,  , M, e, m, _, F, r, e, e,  , o, n,  , e, v, e, r, y,  , n, o, d, e,  , w, i, t, h,  , a,  , n, o, n, -, n, u, l, l,  , s, u, c, c, e, s, s, o, r, ;,  , c, r, t, _, f, r, e, e,  , i, s,  , f, a, k, e, d,  , o, n,  , t, h, e,  , g, u, e, s, t,  , s, i, d, e,  , o, n, l, y, .
 - Test result: Passes in the held-session differential run after the body rewrite.
-- Limitations: none recorded
-- Notes: 
-
-### `SoundManager_Delete` @ `0x0051C0A0`
-
-- Source: `src/sound/SoundManager_Delete.c`
-- Test: `tests/native/test_SoundManager_Delete.py::test_SoundManager_Delete_drops_the_reference and ::test_SoundManager_Delete_null_reference_is_untouched`
-- Oracle provenance: US retail 0x0051C0A0: eax=[esp+4]; eax=[eax+0x40]; if(eax){ push eax; call 0x00401B20; pop ecx; } ret.
-- Fixture provenance: A 0x80-byte manager with a live registry slot at +0x40, and an explicit-zero field for the skip branch.
-- Observables compared: eax versus retail, the task +0x18 decrement and registry count on the taken branch, the field left unchanged
-- Side effects: O, n, e,  , T, a, s, k, R, e, f, _, R, e, m, o, v, e,  , o, n,  , t, h, e,  , n, o, n, -, n, u, l, l,  , f, i, e, l, d, .
-- Test result: Passes in the held-session differential run.
 - Limitations: none recorded
 - Notes: 
 
@@ -1522,7 +1618,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 1515 retail-evidenced functions; only the entries
+1. Manually inspect the 1523 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

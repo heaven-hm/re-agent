@@ -18,15 +18,17 @@
 uint32_t Human_SetClimbObject(int32_t human, int32_t task)
 {
   rt_native_method_enter(0x004636A0u, "Human_SetClimbObject", 2u, (uint64_t)(uint32_t)(human), (uint64_t)(uint32_t)(task));
-  uint32_t climb_slot = 0;
+  uint32_t added = 0;
 
   if (*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) != 0) {
     TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))))))));
     *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) = 0;
   }
   if (task != 0) {
-    climb_slot = (uint32_t)igi_guest_addr((((const void *)igi_ptr((uintptr_t)(TaskRef_Add(((Task *)igi_ptr((uintptr_t)((task))))))))));
-    *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) = climb_slot;
+    /* Retail keeps TaskRef_Add's return value as eax (0x004636CB) and stores the
+     * same reference into the climb slot; a null task leaves eax at zero. */
+    added = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(TaskRef_Add(((Task *)igi_ptr((uintptr_t)((task)))))))));
+    *((uint32_t *)igi_ptr((uintptr_t)((human + 0x7b4)))) = added;
   }
-  return climb_slot;
+  return added;
 }

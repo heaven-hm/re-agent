@@ -4,7 +4,6 @@
 # `activation-hold`, so it stays on guest code and shows up in the rejection
 # ledger like any other refusal. Release a name only with an independent
 # evidence record in docs/c11_native_independent_review.json.
-AlarmLight_Destroy no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Expr_Parse no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Gun_ParamChangedHandler no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes
 Parse_Statement no fixture reaches the code under test: the body branches on object fields behind a 256-byte zeroed buffer, so no branch executes

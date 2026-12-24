@@ -17,7 +17,7 @@
 
 void Plane_SaveState(Plane * plane, void ** msg)
 {
-  rt_native_method_enter(0x00434DA0u, "Plane_SaveState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(plane)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  rt_native_method_enter(0x00434DA0u, "Plane_SaveState", 2u, (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((plane))))), (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg))))));
   int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((plane)))));
   int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
   int32_t intValue1;
