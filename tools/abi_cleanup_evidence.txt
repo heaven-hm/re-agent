@@ -45,3 +45,9 @@ Reader_Refill	0x004BF1E0	cdecl	c3 (`ret`) at 004BF1EB -- cdecl return with no im
 Texture_EndList	0x004B25F0	cdecl	c3 (`ret`) at 004B2605 -- cdecl return with no immediate; the callee pops no arguments
 QCube_RunCallbacks	0x004D14A0	cdecl	c3 (`ret`) at 004D14BD -- cdecl return with no immediate; the callee pops no arguments
 Display_RunCallbacks	0x00491CA0	cdecl	c3 (`ret`) at 00491CB3 -- cdecl return with no immediate; the callee pops no arguments
+BoneDynCubeObj_Close	0x004D95E0	cdecl	c3 at 0x004D960B -- plain `ret`, caller pops (void, no arguments)
+InputPort_ResetUnused	0x004ED000	cdecl	c3 at 0x004ED00A -- plain `ret`, caller pops (void, no arguments)
+Light_Pop	0x004DAA00	cdecl	c3 at 0x004DAA1C -- plain `ret`, caller pops (void, no arguments)
+QObj_Close	0x004D9790	cdecl	c3 at 0x004D97D0 -- plain `ret`, caller pops (void, no arguments)
+Stream_Init	0x00495A60	cdecl	c3 at 0x00495A82 -- plain `ret`, caller pops (void, no arguments)
+VirModel_SaveCount	0x004CEF30	cdecl	c3 at 0x004CEF3A -- plain `ret`, caller pops (void, no arguments)

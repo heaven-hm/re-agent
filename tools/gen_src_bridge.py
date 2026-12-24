@@ -1118,18 +1118,21 @@ def main() -> int:
     gen_dir = Path(args.gen_dir)
     gen_dir.mkdir(parents=True, exist_ok=True)
 
+    with (root / "symbols" / "symbols.tsv").open() as fh:
+        sym_rows = list(csv.DictReader(fh, delimiter="\t"))
+    sym_by_name = {r["name"]: r for r in sym_rows}
+    sym_by_addr = {int(r["address"], 16): r for r in sym_rows}
+
     an = Analyzer(args.exe)
-    funcs, _ = an.run()
+    # Every recovered function's entry is known from symbols/symbols.tsv; seeding
+    # them keeps recursive descent from walking a tail jump into the next
+    # function and swallowing its entry point.
+    funcs, _ = an.run(entry_seeds=sym_by_addr.keys())
     funcs = {e: f for e, f in funcs.items() if not f.bad}
     abi_model = abi_analysis.AbiModel(funcs, an)
     caller_reads_eax = build_caller_reads_eax_set(funcs, an)
     inferred_void_addrs: set[int] = set()
     reserved = load_reserved_addresses()
-
-    with (root / "symbols" / "symbols.tsv").open() as fh:
-        sym_rows = list(csv.DictReader(fh, delimiter="\t"))
-    sym_by_name = {r["name"]: r for r in sym_rows}
-    sym_by_addr = {int(r["address"], 16): r for r in sym_rows}
 
     all_src_files = sorted((root / "src").glob("*/*.c"))
     parsed_by_name = {}
