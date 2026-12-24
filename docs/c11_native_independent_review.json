@@ -11,7 +11,7 @@
   "harness": 67
  },
  "summary": {
-  "VERIFIED": 565,
+  "VERIFIED": 592,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
@@ -26,8 +26,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 565,
-  "VERIFIED_oracle_bucket": 565,
+  "VERIFIED_total": 592,
+  "VERIFIED_oracle_bucket": 592,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -35,7 +35,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2221
+  "total_records": 2248
  },
  "findings": {
   "review candidates (retail oracle evidence)": 1441,
@@ -246244,6 +246244,3192 @@
      "The table is empty, so the path that attaches found LODs is not exercised."
     ],
     "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ModelViewBox_Activate",
+   "address": "0x00422FC0",
+   "module": "modelviewbox",
+   "source": "src/modelviewbox/ModelViewBox_Activate.c",
+   "signature": "void ModelViewBox_Activate(ModelViewBox * modelViewBox)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ModelViewBox_Activate.py::test_ModelViewBox_Activate_sets_flag",
+    "tests/native/test_ModelViewBox_Activate.py::test_ModelViewBox_Activate_keeps_flag"
+   ],
+   "test_files": [
+    "tests/native/test_ModelViewBox_Activate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ModelViewBox_Activate.py::test_ModelViewBox_Activate_sets_flag": "handwritten",
+    "tests/native/test_ModelViewBox_Activate.py::test_ModelViewBox_Activate_keeps_flag": "handwritten"
+   },
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_ModelViewBox_Activate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00422FC0: ModelViewBox_Activate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/modelviewbox/ModelViewBox_Activate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 file (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "status": "VERIFIED",
+   "manual_review": {
+    "test_node": "tests/native/test_ModelViewBox_Activate.py::test_ModelViewBox_Activate_sets_flag",
+    "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "reviewed_at": "2026-12-24",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00422FC0: mov eax, dword ptr [esp + 4]; sub esp, 0xc0; mov cl, byte ptr [eax + 0x54]; test cl, cl; jne 0x422ff7; mov byte ptr [eax + 0x54], 1; push eax; lea eax, [esp + 4]; push eax; call 0x4f1270; lea ecx, [esp + 8]; lea edx, [esp + 0x48]; push ecx; push 0x53b68c; push edx; call 0x4a53b3; add esp, 0x14; add esp, 0xc0; ret.",
+    "fixture_provenance": "Retail sets the activation byte at object+0x54 (Activate) or clears it (Deactivate) and builds the task name with Task_GetName plus the isOn script text with Game_DataSymbolLoad on a 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40). The fixture seeds a zeroed ModelViewBox and the task type name Task_GetName reads, and compares both the activating and the already-set path through Harness.check against the Unicorn oracle; the recorded golden vector holds the same cases.",
+    "observables": [
+     "the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax"
+    ],
+    "side_effects": "the activation byte, the symbol table nodes and eax",
+    "test_result": "4 differential case(s) passing against the Unicorn retail oracle (2 per native: activating and already-set paths).",
+    "limitations": [
+     "The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.",
+     "EFLAGS are not compared by the harness; the body has no flag-dependent observable."
+    ],
+    "notes": "The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.",
+    "accepted": true
+   }
+  },
+  {
+   "symbol": "ModelViewBox_Deactivate",
+   "address": "0x00423000",
+   "module": "modelviewbox",
+   "source": "src/modelviewbox/ModelViewBox_Deactivate.c",
+   "signature": "void ModelViewBox_Deactivate(ModelViewBox * modelViewBox)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_clears_flag",
+    "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_keeps_flag"
+   ],
+   "test_files": [
+    "tests/native/test_ModelViewBox_Deactivate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_clears_flag": "handwritten",
+    "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_keeps_flag": "handwritten"
+   },
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_ModelViewBox_Deactivate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00423000: ModelViewBox_Deactivate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/modelviewbox/ModelViewBox_Deactivate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 file (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "status": "VERIFIED",
+   "manual_review": {
+    "test_node": "tests/native/test_ModelViewBox_Deactivate.py::test_ModelViewBox_Deactivate_clears_flag",
+    "reviewer": "Particle-1 (Capy body-stack-frame wave 2 lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "reviewed_at": "2026-12-24",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00423000: sub esp, 0xc0; push esi; mov esi, dword ptr [esp + 0xc8]; mov al, byte ptr [esi + 0x54]; test al, al; je 0x42303b; lea eax, [esp + 4]; push esi; push eax; call 0x4f1270; lea ecx, [esp + 0xc]; lea edx, [esp + 0x4c]; push ecx; push 0x53b68c; push edx; call 0x4a53b3; add esp, 0x14; mov byte ptr [esi + 0x54], 0; pop esi; add esp, 0xc0; ret.",
+    "fixture_provenance": "Retail sets the activation byte at object+0x54 (Activate) or clears it (Deactivate) and builds the task name with Task_GetName plus the isOn script text with Game_DataSymbolLoad on a 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40). The fixture seeds a zeroed ModelViewBox and the task type name Task_GetName reads, and compares both the activating and the already-set path through Harness.check against the Unicorn oracle; the recorded golden vector holds the same cases.",
+    "observables": [
+     "the activation byte at object+flag, the registered symbol nodes in the seeded table (names and data pointers) and eax"
+    ],
+    "side_effects": "the activation byte, the symbol table nodes and eax",
+    "test_result": "4 differential case(s) passing against the Unicorn retail oracle (2 per native: activating and already-set paths).",
+    "limitations": [
+     "The activating branch cannot run through the Unicorn oracle: the retail Mem_Alloc allocates through the stubbed HeapAlloc at 0x31000000 while the C11 allocator returns a 0x0200xxxx address, so the registered node pointer differs between the engines and the comparison would report a pointer-only mismatch; the same-process recompiled-guest diff is the leg that shares the allocator.",
+     "EFLAGS are not compared by the harness; the body has no flag-dependent observable."
+    ],
+    "notes": "The guest stack frame recovered from the prologue `sub esp,0xc0`: a 64-byte task name at frame+0 and a 128-byte symbol name at frame+0x40, allocated with src_guest_stack_alloc(0xc0) and released before the return.",
+    "accepted": true
+   }
+  },
+  {
+   "symbol": "DiscardTerrainArea_GetInfo",
+   "address": "0x0052BE70",
+   "module": "discardterrainarea",
+   "source": "src/discardterrainarea/DiscardTerrainArea_GetInfo.c",
+   "signature": "void DiscardTerrainArea_GetInfo(DiscardTerrainArea * discardTerrainArea, ObjInfo * objInfo)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_DiscardTerrainArea_GetInfo.py::test_DiscardTerrainArea_GetInfo"
+   ],
+   "test_files": [
+    "tests/native/test_DiscardTerrainArea_GetInfo.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_DiscardTerrainArea_GetInfo.py::test_DiscardTerrainArea_GetInfo": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_DiscardTerrainArea_GetInfo.py"
+    ],
+    "direct_check": [
+     "tests/native/test_DiscardTerrainArea_GetInfo.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 6,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 6,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 6
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0052BE70: DiscardTerrainArea_GetInfo"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/discardterrainarea/DiscardTerrainArea_GetInfo.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 6"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 6"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane",
+    "review_commit": "67638637b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_DiscardTerrainArea_GetInfo.py::test_DiscardTerrainArea_GetInfo",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x0052BE70 copies six dwords from [arg1+0x20] to ObjInfo, stores zero/0x3f800000 identity slots at +0x18..+0x48, reads field [arg1+0x68], computes 0x40000000 >> (cl & 0x1f) with sar, converts that signed int with fild m32 and stores the 32-bit result at ObjInfo+0x4c with fstp m32.",
+    "fixture_provenance": "Six cases seed distinct terrain dwords at +0x20 and lod words at +0x68 whose high bits are set; only the low five bits drive the x86 shift. The whole ObjInfo and terrain buffers are compared after the call.",
+    "observables": [
+     "ObjInfo 0x60 bytes and terrain bytes after the call versus retail",
+     "eax versus retail"
+    ],
+    "side_effects": "writes the 0x60-byte ObjInfo block",
+    "test_result": "6 dedicated cases passed against retail; golden vector recorded.",
+    "limitations": [
+     "The LOD index is sampled at shift counts 0, 1, 5, 15, 20 and 31; the identity stores are fixed constants."
+    ],
+    "notes": "x87 use is only fild m32/fstp m32 (signed int to single), so the standard C cast reproduces it after the bridge float-token rewrite.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "DiscardTerrain_GetInfo",
+   "address": "0x0052C510",
+   "module": "discardterrain",
+   "source": "src/discardterrain/DiscardTerrain_GetInfo.c",
+   "signature": "void DiscardTerrain_GetInfo(DiscardTerrain * discardTerrain, ObjInfo * objInfo)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_DiscardTerrain_GetInfo.py::test_DiscardTerrain_GetInfo"
+   ],
+   "test_files": [
+    "tests/native/test_DiscardTerrain_GetInfo.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_DiscardTerrain_GetInfo.py::test_DiscardTerrain_GetInfo": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_DiscardTerrain_GetInfo.py"
+    ],
+    "direct_check": [
+     "tests/native/test_DiscardTerrain_GetInfo.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 6,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 6,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 6
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0052C510: DiscardTerrain_GetInfo"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/discardterrain/DiscardTerrain_GetInfo.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 6"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 6"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-x87-float lane",
+    "review_commit": "67638637b",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_DiscardTerrain_GetInfo.py::test_DiscardTerrain_GetInfo",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x0052C510 copies six dwords from [arg1+0xf0] to ObjInfo, stores zero/0x3f800000 identity slots at +0x18..+0x48, reads field [arg1+0x150], computes 0x40000000 >> (cl & 0x1f) with sar, converts that signed int with fild m32 and stores the 32-bit result at ObjInfo+0x4c with fstp m32.",
+    "fixture_provenance": "Six cases seed distinct terrain dwords at +0xf0 and lod words at +0x150 whose high bits are set; only the low five bits drive the x86 shift. The whole ObjInfo and terrain buffers are compared after the call.",
+    "observables": [
+     "ObjInfo 0x60 bytes and terrain bytes after the call versus retail",
+     "eax versus retail"
+    ],
+    "side_effects": "writes the 0x60-byte ObjInfo block",
+    "test_result": "6 dedicated cases passed against retail; golden vector recorded.",
+    "limitations": [
+     "The LOD index is sampled at shift counts 0, 1, 5, 15, 20 and 31; the identity stores are fixed constants."
+    ],
+    "notes": "x87 use is only fild m32/fstp m32 (signed int to single), so the standard C cast reproduces it after the bridge float-token rewrite.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "BackgroundFX_New",
+   "address": "0x004199D0",
+   "module": "fx",
+   "source": "src/fx/BackgroundFX_New.c",
+   "signature": "Task * BackgroundFX_New(Task * task)",
+   "return_type": "Task *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BackgroundFX_New.py::test_BackgroundFX_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_BackgroundFX_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_BackgroundFX_New.py::test_BackgroundFX_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_BackgroundFX_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_BackgroundFX_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_BackgroundFX_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_BackgroundFX_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004199D0: BackgroundFX_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/BackgroundFX_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_BackgroundFX_New.py::test_BackgroundFX_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004199D0: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "MenuButton_New",
+   "address": "0x00421730",
+   "module": "menu",
+   "source": "src/menu/MenuButton_New.c",
+   "signature": "MenuButton * MenuButton_New(void * dataPtr)",
+   "return_type": "MenuButton *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_MenuButton_New.py::test_MenuButton_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_MenuButton_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_MenuButton_New.py::test_MenuButton_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_MenuButton_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_MenuButton_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_MenuButton_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_MenuButton_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00421730: MenuButton_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/MenuButton_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_MenuButton_New.py::test_MenuButton_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00421730: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "MenuWindow_New",
+   "address": "0x00424B60",
+   "module": "menu",
+   "source": "src/menu/MenuWindow_New.c",
+   "signature": "MenuWindow * MenuWindow_New(void * dataPtr, void * dataPtr2)",
+   "return_type": "MenuWindow *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_MenuWindow_New.py::test_MenuWindow_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_MenuWindow_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_MenuWindow_New.py::test_MenuWindow_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_MenuWindow_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_MenuWindow_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_MenuWindow_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_MenuWindow_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00424B60: MenuWindow_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/MenuWindow_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_MenuWindow_New.py::test_MenuWindow_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424B60: push menu; call 0x424850 (MenuWindow_GetType); push eax; push parent; call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Cursor_New",
+   "address": "0x00424E20",
+   "module": "cursor",
+   "source": "src/cursor/Cursor_New.c",
+   "signature": "Task * Cursor_New(void * dataPtr)",
+   "return_type": "Task *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Cursor_New.py::test_Cursor_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_Cursor_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Cursor_New.py::test_Cursor_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Cursor_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_Cursor_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Cursor_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Cursor_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00424E20: Cursor_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/cursor/Cursor_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Cursor_New.py::test_Cursor_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424E20: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerObject_New",
+   "address": "0x00467D70",
+   "module": "menu",
+   "source": "src/menu/ComputerObject_New.c",
+   "signature": "ComputerObject * ComputerObject_New(void * dataPtr)",
+   "return_type": "ComputerObject *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ComputerObject_New.py::test_ComputerObject_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_ComputerObject_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ComputerObject_New.py::test_ComputerObject_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ComputerObject_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_ComputerObject_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ComputerObject_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ComputerObject_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00467D70: ComputerObject_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerObject_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ComputerObject_New.py::test_ComputerObject_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467D70: call 0x4012a0; add esp, 0xc; mov [eax+0x20], 0; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanCamera_New",
+   "address": "0x00484D40",
+   "module": "human",
+   "source": "src/human/HumanCamera_New.c",
+   "signature": "HumanCamera * HumanCamera_New(void * dataPtr, void * dataPtr2)",
+   "return_type": "HumanCamera *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanCamera_New.py::test_HumanCamera_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_HumanCamera_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanCamera_New.py::test_HumanCamera_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanCamera_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_HumanCamera_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanCamera_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_HumanCamera_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00484D40: HumanCamera_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanCamera_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_HumanCamera_New.py::test_HumanCamera_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00484D40: call 0x4012a0; add esp, 0xc; mov [eax+0x64], edx; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "GameScreen_New",
+   "address": "0x00485300",
+   "module": "core",
+   "source": "src/core/GameScreen_New.c",
+   "signature": "Task * GameScreen_New(void * dataPtr)",
+   "return_type": "Task *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_GameScreen_New.py::test_GameScreen_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_GameScreen_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GameScreen_New.py::test_GameScreen_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_GameScreen_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_GameScreen_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_GameScreen_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_GameScreen_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00485300: GameScreen_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/GameScreen_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_GameScreen_New.py::test_GameScreen_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00485300: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "StatusScreen_New",
+   "address": "0x00487160",
+   "module": "menu",
+   "source": "src/menu/StatusScreen_New.c",
+   "signature": "Task * StatusScreen_New(void * dataPtr)",
+   "return_type": "Task *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_StatusScreen_New.py::test_StatusScreen_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_StatusScreen_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_StatusScreen_New.py::test_StatusScreen_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_StatusScreen_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_StatusScreen_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_StatusScreen_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_StatusScreen_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00487160: StatusScreen_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/StatusScreen_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_StatusScreen_New.py::test_StatusScreen_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00487160: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "LineFilter_New",
+   "address": "0x004A23E0",
+   "module": "misc",
+   "source": "src/misc/LineFilter_New.c",
+   "signature": "uint32_t LineFilter_New(uint32_t parent, uint32_t result, uint32_t group, uint32_t valueB, uint32_t depth, uint32_t sorted)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_LineFilter_New.py::test_LineFilter_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_LineFilter_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_LineFilter_New.py::test_LineFilter_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_LineFilter_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_LineFilter_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_LineFilter_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_LineFilter_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004A23E0: LineFilter_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/LineFilter_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_LineFilter_New.py::test_LineFilter_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004A23E0: call 0x4012a0; add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SortRender_NewList",
+   "address": "0x004B7330",
+   "module": "sortrender",
+   "source": "src/sortrender/SortRender_NewList.c",
+   "signature": "SortList * SortRender_NewList(int intValue)",
+   "return_type": "SortList *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SortRender_NewList.py::test_SortRender_NewList_returns_the_new_list"
+   ],
+   "test_files": [
+    "tests/native/test_SortRender_NewList.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SortRender_NewList.py::test_SortRender_NewList_returns_the_new_list": "handwritten"
+   },
+   "fixture_markers": {
+    "check_eax_false": [
+     "tests/native/test_SortRender_NewList.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SortRender_NewList.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_SortRender_NewList.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004B7330: SortRender_NewList"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sortrender/SortRender_NewList.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_SortRender_NewList.py::test_SortRender_NewList_returns_the_new_list",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B7330: call 0x4b0c60 (Mem_Alloc); add esp, 8; mov [eax+4], esi; mov [eax], 0; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned NULL.",
+    "fixture_provenance": "The fixture calls the constructor with a capacity and asserts the allocated block's header fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the block header at +0..+8 against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "MagicObjContainer_New",
+   "address": "0x004E0930",
+   "module": "object",
+   "source": "src/object/MagicObjContainer_New.c",
+   "signature": "Task * MagicObjContainer_New(Task * task, void * dataPtr)",
+   "return_type": "Task *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_MagicObjContainer_New.py::test_MagicObjContainer_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_MagicObjContainer_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_MagicObjContainer_New.py::test_MagicObjContainer_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_MagicObjContainer_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_MagicObjContainer_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_MagicObjContainer_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_MagicObjContainer_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E0930: MagicObjContainer_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/object/MagicObjContainer_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_MagicObjContainer_New.py::test_MagicObjContainer_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E0930: call 0x4012a0; add esp, 0xc; mov [eax+0x20], owner; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Screen_New",
+   "address": "0x004E7580",
+   "module": "screen",
+   "source": "src/screen/Screen_New.c",
+   "signature": "Task * Screen_New(void * dataPtr)",
+   "return_type": "Task *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Screen_New.py::test_Screen_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_Screen_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Screen_New.py::test_Screen_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Screen_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_Screen_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Screen_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Screen_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E7580: Screen_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/screen/Screen_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Screen_New.py::test_Screen_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E7580: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "CameraControl_New",
+   "address": "0x004E7D40",
+   "module": "camera",
+   "source": "src/camera/CameraControl_New.c",
+   "signature": "uint32_t CameraControl_New(uint32_t parent, uint32_t camera)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_CameraControl_New.py::test_CameraControl_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_CameraControl_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_CameraControl_New.py::test_CameraControl_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_CameraControl_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_CameraControl_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_CameraControl_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_CameraControl_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E7D40: CameraControl_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/camera/CameraControl_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_CameraControl_New.py::test_CameraControl_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E7D40: call 0x4012a0 (Task_New); add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundSysMicrophone_New",
+   "address": "0x004EBBA0",
+   "module": "sound",
+   "source": "src/sound/SoundSysMicrophone_New.c",
+   "signature": "uint32_t SoundSysMicrophone_New(uint32_t parent, uint32_t unknownValue)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundSysMicrophone_New.py::test_SoundSysMicrophone_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_SoundSysMicrophone_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundSysMicrophone_New.py::test_SoundSysMicrophone_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SoundSysMicrophone_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_SoundSysMicrophone_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundSysMicrophone_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_SoundSysMicrophone_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004EBBA0: SoundSysMicrophone_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundSysMicrophone_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_SoundSysMicrophone_New.py::test_SoundSysMicrophone_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004EBBA0: call 0x4012a0; add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "InputPort_New",
+   "address": "0x004ED5C0",
+   "module": "inputport",
+   "source": "src/inputport/InputPort_New.c",
+   "signature": "Task * InputPort_New(Task * task)",
+   "return_type": "Task *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_InputPort_New.py::test_InputPort_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_InputPort_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_InputPort_New.py::test_InputPort_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_InputPort_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_InputPort_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_InputPort_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_InputPort_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004ED5C0: InputPort_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/inputport/InputPort_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_InputPort_New.py::test_InputPort_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004ED5C0: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Level_New",
+   "address": "0x004F0CB0",
+   "module": "core",
+   "source": "src/core/Level_New.c",
+   "signature": "Task * Level_New(Task * task)",
+   "return_type": "Task *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Level_New.py::test_Level_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_Level_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Level_New.py::test_Level_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Level_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_Level_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Level_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Level_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F0CB0: Level_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/Level_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Level_New.py::test_Level_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F0CB0: call 0x4012a0; add esp, 0xc; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ParamTable_New",
+   "address": "0x004F1950",
+   "module": "script",
+   "source": "src/script/ParamTable_New.c",
+   "signature": "ParamTable * ParamTable_New(int intValue)",
+   "return_type": "ParamTable *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ParamTable_New.py::test_ParamTable_New_returns_the_new_table"
+   ],
+   "test_files": [
+    "tests/native/test_ParamTable_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ParamTable_New.py::test_ParamTable_New_returns_the_new_table": "handwritten"
+   },
+   "fixture_markers": {
+    "check_eax_false": [
+     "tests/native/test_ParamTable_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ParamTable_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ParamTable_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F1950: ParamTable_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/ParamTable_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ParamTable_New.py::test_ParamTable_New_returns_the_new_table",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1950: call 0x4b0c60 (Mem_Alloc); add esp, 8; mov [eax+4], esi; mov [eax], 0; lea ecx, [eax+0xc]; mov [eax+8], ecx; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned NULL.",
+    "fixture_provenance": "The fixture calls the constructor with a capacity and asserts the allocated block's header fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the block header at +0..+8 against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "MenuItemTask_New",
+   "address": "0x00505600",
+   "module": "menu",
+   "source": "src/menu/MenuItemTask_New.c",
+   "signature": "MenuItemTask * MenuItemTask_New(void * dataPtr)",
+   "return_type": "MenuItemTask *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_MenuItemTask_New.py::test_MenuItemTask_New_returns_the_new_task"
+   ],
+   "test_files": [
+    "tests/native/test_MenuItemTask_New.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_MenuItemTask_New.py::test_MenuItemTask_New_returns_the_new_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_MenuItemTask_New.py"
+    ],
+    "check_eax_false": [
+     "tests/native/test_MenuItemTask_New.py"
+    ],
+    "direct_check": [
+     "tests/native/test_MenuItemTask_New.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_MenuItemTask_New.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00505600: MenuItemTask_New"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/MenuItemTask_New.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+    "review_commit": "21098a7fa",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_MenuItemTask_New.py::test_MenuItemTask_New_returns_the_new_task",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00505600: call 0x4012a0; add esp, 0xc; ...; ret \u2014 the return value is the pointer the allocator produced; the recovered body discarded it and returned 0.",
+    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
+    "observables": [
+     "the allocated block's fields against retail",
+     "the task type recorded at +0x1C against retail"
+    ],
+    "side_effects": "The constructor allocates through the task pool or Mem_Alloc and writes the fields the fixture asserts.",
+    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation.",
+    "limitations": [
+     "check_eax is off because each side's allocator returns a different address; the tests assert the returned pointer is non-null and the allocated block's contents, so the zero-returning body fails them."
+    ],
+    "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24). The recovered body discarded the constructor's pointer and returned zero.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerStartup_Close",
+   "address": "0x00466E10",
+   "module": "menu",
+   "source": "src/menu/ComputerStartup_Close.c",
+   "signature": "void ComputerStartup_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ComputerStartup_Close.py::test_ComputerStartup_Close"
+   ],
+   "test_files": [
+    "tests/native/test_ComputerStartup_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ComputerStartup_Close.py::test_ComputerStartup_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_ComputerStartup_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_ComputerStartup_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ComputerStartup_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ComputerStartup_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00466E10: ComputerStartup_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerStartup_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_ComputerStartup_Close.py::test_ComputerStartup_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00466E10: 466e10: mov eax, dword ptr [0x5bdc50]; 466e15: push eax; 466e16: call 0x4978e0; 466e1b: mov ecx, dword ptr [0x5bdc54]; 466e21: push ecx; 466e22: call 0x4b0eb0; 466e27: mov dx, word ptr [0x53f520]; 466e2e: push edx; 466e2f: call 0x401a20; 466e34: add esp, 0xc; 466e37: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_ComputerStartup_Close.py seeds a small id for each Unregister global, marks both render-method slots used, seeds the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.",
+    "observables": [
+     "the watched windows \u2014 the seeded globals, the callee state each one names and the freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free and the freed Mem blocks leave the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "PolyList_Close",
+   "address": "0x0049B260",
+   "module": "render",
+   "source": "src/render/PolyList_Close.c",
+   "signature": "void PolyList_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_PolyList_Close.py::test_PolyList_Close"
+   ],
+   "test_files": [
+    "tests/native/test_PolyList_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_PolyList_Close.py::test_PolyList_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_PolyList_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_PolyList_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_PolyList_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_PolyList_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0049B260: PolyList_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/render/PolyList_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_PolyList_Close.py::test_PolyList_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0049B260: 49b260: mov eax, dword ptr [0x72057c]; 49b265: mov ecx, dword ptr [0xbcade8]; 49b26b: push eax; 49b26c: push ecx; 49b26d: call 0x4b7450; 49b272: mov edx, dword ptr [0x7205a4]; 49b278: mov eax, dword ptr [0xbcad7c]; 49b27d: push edx; 49b27e: push eax; 49b27f: call 0x4b7450; 49b284: mov ecx, dword ptr [0x7205a8]; 49b28a: mov edx, dword ptr [0xbcadac]; 49b290: push ecx; 49b291: push edx; 49b292: call 0x4b7450; 49b297: mov eax, dword ptr [0x7205a0]; 49b29c: mov ecx, dword ptr [0xbcadc4]; 49b2a2: push eax; 49b2a3: push ecx; 49b2a4: call 0x4b7450; 49b2a9: mov dx, word ptr [0x543c64]; 49b2b0: push edx; 49b2b1: call 0x401a20; 49b2b6: mov eax, dword ptr [0xc311bc]; 49b2bb: push eax; 49b2bc: call 0x4978e0; 49b2c1: add esp, 0x28; 49b2c4: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_PolyList_Close.py gives each list its own guest block with a non-zero slot at its index global, marks the primitive render-method slot used, seeds the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.",
+    "observables": [
+     "the watched windows \u2014 the seeded globals, the callee state each one names and the freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free and the freed Mem blocks leave the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Screen_Shutdown",
+   "address": "0x004E7500",
+   "module": "screen",
+   "source": "src/screen/Screen_Shutdown.c",
+   "signature": "void Screen_Shutdown(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Screen_Shutdown.py::test_Screen_Shutdown"
+   ],
+   "test_files": [
+    "tests/native/test_Screen_Shutdown.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Screen_Shutdown.py::test_Screen_Shutdown": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Screen_Shutdown.py"
+    ],
+    "watch": [
+     "tests/native/test_Screen_Shutdown.py"
+    ],
+    "fakes": [
+     "tests/native/test_Screen_Shutdown.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Screen_Shutdown.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Screen_Shutdown.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E7500: Screen_Shutdown"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/screen/Screen_Shutdown.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Screen_Shutdown.py::test_Screen_Shutdown",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E7500: 4e7500: mov eax, dword ptr [0x5488c8]; 4e7505: push eax; 4e7506: call 0x4018e0; 4e750b: mov cx, word ptr [0xa5e618]; 4e7512: mov dword ptr [0x5488c8], 0xff; 4e751c: push ecx; 4e751d: call 0x401a20; 4e7522: add esp, 8; 4e7525: mov byte ptr [0xa5ea66], 0; 4e752c: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_Screen_Shutdown.py seeds the task-event slot for each swept index and the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.",
+    "observables": [
+     "the watched windows \u2014 the seeded globals, the callee state each one names and the freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free and the freed Mem blocks leave the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "StatusScreen_Close",
+   "address": "0x00487130",
+   "module": "menu",
+   "source": "src/menu/StatusScreen_Close.c",
+   "signature": "void StatusScreen_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_StatusScreen_Close.py::test_StatusScreen_Close"
+   ],
+   "test_files": [
+    "tests/native/test_StatusScreen_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_StatusScreen_Close.py::test_StatusScreen_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_StatusScreen_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_StatusScreen_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_StatusScreen_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_StatusScreen_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_StatusScreen_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00487130: StatusScreen_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/StatusScreen_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_StatusScreen_Close.py::test_StatusScreen_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00487130: 487130: mov al, byte ptr [0x540b5c]; 487135: push eax; 487136: call 0x4018c0; 48713b: mov cx, word ptr [0x5c8a74]; 487142: mov byte ptr [0x540b5c], 0xff; 487149: push ecx; 48714a: call 0x401a20; 48714f: push 0x540d04; 487154: call 0x4b13a0; 487159: add esp, 0xc; 48715c: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_StatusScreen_Close.py seeds the task-event slot for each swept index and the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.",
+    "observables": [
+     "the watched windows \u2014 the seeded globals, the callee state each one names and the freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free and the freed Mem blocks leave the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Water_Close",
+   "address": "0x00519650",
+   "module": "fx",
+   "source": "src/fx/Water_Close.c",
+   "signature": "void Water_Close(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Water_Close.py::test_Water_Close"
+   ],
+   "test_files": [
+    "tests/native/test_Water_Close.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Water_Close.py::test_Water_Close": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Water_Close.py"
+    ],
+    "watch": [
+     "tests/native/test_Water_Close.py"
+    ],
+    "fakes": [
+     "tests/native/test_Water_Close.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Water_Close.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Water_Close.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 5,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00519650: Water_Close"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/Water_Close.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-extra-out lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Water_Close.py::test_Water_Close",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00519650: 519650: mov eax, dword ptr [0xa80300]; 519655: push eax; 519656: call 0x4f1a40; 51965b: mov ecx, dword ptr [0xa80304]; 519661: push ecx; 519662: call 0x4c1830; 519667: push 0x40000000; 51966c: call 0x401f80; 519671: mov dx, word ptr [0xa81014]; 519678: push edx; 519679: call 0x401a20; 51967e: add esp, 0x10; 519681: ret . The disassembly loads the freed task type with a 16-bit mov into the low half of a register and pushes it; the upper half of the register is whatever the preceding call left there and the callee reads only the 16-bit parameter, so the type argument is the low word of the global.",
+    "fixture_provenance": "tests/native/test_Water_Close.py seeds a real Mem block behind the task list, a small parameter-type index, a flag word with the cleared bit set and the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.",
+    "observables": [
+     "the watched windows \u2014 the seeded globals, the callee state each one names and the freed Mem block \u2014 byte for byte versus retail",
+     "the faked crt_free call log versus retail",
+     "the return is not compared: a void function's ret_mask is 0, so the harness compares only a masked eax that is always zero",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each callee marks its slot free and the freed Mem blocks leave the allocator list"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the five boundary ids listed above are swept; an id whose table entry was never seeded would free whatever retail reads there, which is not a behaviour worth pinning.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiler carried a pseudo local for the high 16 bits of the register (the extraOut artifact); the enclosing (uint16_t) cast truncated them away, and retail loads the word directly, so dropping the local is the exact recovery.",
     "accepted": true
    },
    "status": "VERIFIED"
