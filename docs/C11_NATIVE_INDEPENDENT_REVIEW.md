@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 832 |
-| - oracle bucket | 832 |
+| VERIFIED (total) | 834 |
+| - oracle bucket | 834 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 832 |
+| VERIFIED | 834 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10060,6 +10060,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Command types outside 2, 3 and 6 are only covered by the type 4 node, which records nothing.
 - Notes: PatrolPathCommand_GetType is an active native and runs on our side from the fixture's seeded command nodes.
 
+### `ParamString_Copy` @ `0x004F04D0`
+
+- Source: `src/script/ParamString_Copy.c`
+- Test: `tests/native/test_ParamString_Copy.py::test_ParamString_Copy`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F04D0: the source text is measured including its terminating NUL (inline repne scasb), rewound to its start, then copied into the buffer the pointer at dst names: rep movsd for the whole dwords, rep movsb for the 0-3 byte tail.
+- Fixture provenance: tests/native/test_ParamString_Copy.py seeds the source text (empty, "a", "abc", "hello", "IGI-PARAMETER-STRING") with a 0xCC tail, a destination buffer filled with 0xEE and the pointer slot that holds its address, and sweeps the five texts.
+- Observables compared: the destination buffer bytes for byte versus retail, including that nothing past the copied length is touched, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the counted bytes are written into the buffer dst points at; the source text is untouched
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The symbols.tsv CFG gate row is FAIL (the frame is a branchless strlen-plus-copy pair, so no CFG evidence exists) and the tools/gate_fail_differential_evidence.txt row clears it as DIFFERENTIAL_VERIFIED; the body previously stalled the source bridge at implicit-int-to-ptr-assign and was rewritten to guest addresses with igi_ptr() indexing.
+
+### `ParamType_New` @ `0x004F19C0`
+
+- Source: `src/script/ParamType_New.c`
+- Test: `tests/native/test_ParamType_New.py::test_ParamType_New`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F19C0: scans the 64 slots for the first zero used flag (xor eax,eax; mov ecx,0xa75928; cmp [ecx],0; add ecx,0x4c until 0xa76c28), copies the parent entry with rep movsd 0x13 when parent != -1, writes used = 1, the name at 0x00A758E0 + slot*0x4C and the parent at 0x00A758E4 + slot*0x4C, and returns the slot index in eax.
+- Fixture provenance: tests/native/test_ParamType_New.py seeds the whole 0x1348-byte span at 0x00A758E0 (64 slots of 0x4C bytes, used flag at 0x00A75928 + slot*0x4C) with a deterministic pattern, clears the used flags, marks the occupied slots, and sweeps five states: parent -1 with 0, 1 and 2 occupied slots, and parent 0 and parent 1 with two occupied slots.
+- Observables compared: the seeded table span for byte for byte versus retail, the return (eax, the chosen slot index) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the chosen 0x4C-byte slot becomes used and carries the name and parent, and the parent entry is cloned into it when parent != -1
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The symbols.tsv CFG gate row is FAIL (slot scan plus a rep movsd clone) and the tools/gate_fail_differential_evidence.txt row clears it as DIFFERENTIAL_VERIFIED; the decompiled body assigned pointer arithmetic (entryOffset = entryOffset + 1) and returned 0 where retail leaves the slot index in eax, so the body was rewritten to igi_ptr() indexing and returns the slot.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10162,7 +10186,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2235 retail-evidenced functions; only the entries
+1. Manually inspect the 2237 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

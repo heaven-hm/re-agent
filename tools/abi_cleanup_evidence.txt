@@ -795,3 +795,5 @@ GlobalLightKeyframe_Delete	0x00528400	cdecl	c3 at 0x00528411 -- `ret` with no im
 TransparencyList_Start	0x00532100	cdecl	c3 at 0x00532137 -- `ret` with no immediate, caller pops the arguments
 TextureModifier_Collect	0x00505F20	cdecl	c3 at 0x00505F58 -- `ret` with no immediate, caller pops the arguments
 
+ParamString_Copy	0x004F04D0	cdecl	ret at 0x004F04F9 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+ParamType_New	0x004F19C0	cdecl	jmp at 0x004F19E5 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
