@@ -17,17 +17,20 @@
 
 void HazeLayer_Open(void)
 {
-  uint32_t uintValue1;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
+  rt_native_method_enter(0x004DA1D0u, "HazeLayer_Open", 0u);
+  uint32_t type;
 
-  uintValue1 = TaskType_New(string_Hazinglayers_0054866c,0x90,globalData_00548638,0,0);
-  globalData_00a5e304 = (uint16_t)uintValue1;
-  TaskType_SetHandler(uintValue1,0x11,HazeLayer_Push);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),0x12,HazeLayer_Pop);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),4,HazeLayer_Enter);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e304) & 0xFFFFULL))),5,HazeLayer_Leave);
+  /* Retail reads the parent type with mov ax, word ptr [0x548638], registers the
+     type (TaskType_New's fourth argument is the explicit 0 push) and installs four
+     handler slots. The decompiled body built each slot's type argument from an
+     uninitialised host local << 16 OR global&0xffff; retail loads the 16-bit type
+     from 0x00A5E304. */
+  type = TaskType_New(string_Hazinglayers_0054866c,0x90,globalData_00548638,0);
+  globalData_00a5e304 = (uint16_t)type;
+  TaskType_SetHandler(type,0x11,(uint32_t)igi_guest_function("HazeLayer_Push"));
+  TaskType_SetHandler(globalData_00a5e304,0x12,(uint32_t)igi_guest_function("HazeLayer_Pop"));
+  TaskType_SetHandler(globalData_00a5e304,4,(uint32_t)igi_guest_function("HazeLayer_Enter"));
+  TaskType_SetHandler(globalData_00a5e304,5,(uint32_t)igi_guest_function("HazeLayer_Leave"));
   return;
 
 }

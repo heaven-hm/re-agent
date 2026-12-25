@@ -17,34 +17,34 @@
 
 void * Mtp_FindChunk(const void * dataPtr, unsigned int uintValue, unsigned int * uintPtr)
 {
-  int32_t file = (int32_t)igi_guest_addr((const void *)(dataPtr));
+  rt_native_method_enter(0x004CEAA0u, "Mtp_FindChunk", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)(uintValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(uintPtr)));
+  uint32_t file = igi_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t itemId = (uint32_t)(uintValue);
   uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(uintPtr));
-  uint32_t * uintPtr1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
+  uint32_t cursor;
+  uint32_t declared_size;
+  uint32_t chunkId;
 
-  uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((file + 4))));
-  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((file + 0xc))));
-  uintValue3 = *uintPtr1;
-  uintValue3 = (uintValue3 & 0xff0000 | uintValue3 >> 0x10) >> 8 | (uintValue3 & 0xff00 | uintValue3 << 0x10) << 8;
-  while( true ) {
-    if (itemId == uintValue3) {
+  declared_size = *((uint32_t *)igi_ptr((uintptr_t)((file + 4))));
+  cursor = file + 0xc;
+  chunkId = *(uint32_t *)igi_ptr((uintptr_t)cursor);
+  chunkId = (chunkId & 0xff0000 | chunkId >> 0x10) >> 8 | (chunkId & 0xff00 | chunkId << 0x10) << 8;
+  while (true) {
+    if (itemId == chunkId) {
       if (size != (uint32_t *)0x0) {
-        uintValue2 = uintPtr1[1];
-        *size = (uintValue2 & 0xff0000 | uintValue2 >> 0x10) >> 8 | (uintValue2 & 0xff00 | uintValue2 << 0x10) << 8;
+        declared_size = *(uint32_t *)igi_ptr((uintptr_t)(cursor + 4));
+        *size = (declared_size & 0xff0000 | declared_size >> 0x10) >> 8 |
+                (declared_size & 0xff00 | declared_size << 0x10) << 8;
       }
-      return (void *)(uintPtr1 + 2);
+      return (void *)igi_ptr((uintptr_t)(cursor + 8));
     }
-    uintValue3 = uintPtr1[1];
-    uintPtr1 = (uint32_t *)((int32_t)uintPtr1 +
-                     (((uintValue3 & 0xff0000 | uintValue3 >> 0x10) >> 8 |
-                      (uintValue3 & 0xff00 | uintValue3 << 0x10) << 8) + 3 & 0xfffffffc) + 8);
-    if ((uint32_t *)(((uintValue2 & 0xff0000 | uintValue2 >> 0x10) >> 8 | (uintValue2 << 0x10 | uintValue2 & 0xff00) << 8) +
-                 8 + file) <= uintPtr1) break;
-    uintValue3 = *uintPtr1;
-    uintValue3 = (uintValue3 & 0xff0000 | uintValue3 >> 0x10) >> 8 | (uintValue3 & 0xff00 | uintValue3 << 0x10) << 8;
+    chunkId = *(uint32_t *)igi_ptr((uintptr_t)(cursor + 4));
+    cursor = cursor + (((chunkId & 0xff0000 | chunkId >> 0x10) >> 8 |
+                        (chunkId & 0xff00 | chunkId << 0x10) << 8) + 3 & 0xfffffffc) + 8;
+    if (((declared_size & 0xff0000 | declared_size >> 0x10) >> 8 |
+         (declared_size << 0x10 | declared_size & 0xff00) << 8) + 8 + file <= cursor) break;
+    chunkId = *(uint32_t *)igi_ptr((uintptr_t)cursor);
+    chunkId = (chunkId & 0xff0000 | chunkId >> 0x10) >> 8 | (chunkId & 0xff00 | chunkId << 0x10) << 8;
   }
   return (void *)((uint32_t *)0x0);
-
 }
