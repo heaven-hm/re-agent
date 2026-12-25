@@ -1,4 +1,4 @@
-# Four-measure coverage register scope: the whole active set at commit 5c39909fb.
+# Four-measure coverage register scope: the whole active set at commit 76625bdc9.
 # One row per active native: Symbol<TAB>address<TAB>module<TAB>ret_mask<TAB>nargs<TAB>arg_is_ptr_bitmask.
 # Generated from build/gen/src_dispatch.c (tools/gen_src_bridge.py) at that commit,
 # with the retail executable dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
@@ -387,6 +387,7 @@ ComputerLog_New	0x00468DB0	menu	0x00000000	1	0x01
 ComputerLog_OnScroll	0x00468B30	menu	0x00000000	2	0x03
 ComputerLog_OnTab	0x00468B00	menu	0x00000000	2	0x03
 ComputerLog_Shutdown	0x00468DA0	menu	0x00000000	0	0x00
+ComputerMap_ClampCamera	0x0046A200	menu	0x00000000	0	0x00
 ComputerMap_ClearTarget	0x0046A0A0	menu	0x00000000	1	0x01
 ComputerMap_Delete	0x0046AA80	menu	0x00000000	1	0x01
 ComputerMap_Get	0x0046AB10	menu	0xFFFFFFFF	0	0x00
@@ -453,6 +454,7 @@ ConditionalSound_Delete	0x00425340	sound	0x00000000	1	0x01
 ConditionalSound_GetParams	0x00425390	sound	0x00000000	2	0x03
 ConditionalSound_Play	0x00425200	sound	0x00000000	1	0x01
 ConditionalSound_Reset	0x00425560	sound	0x00000000	1	0x01
+ConditionalSound_UpdatePlaying	0x004252E0	sound	0x00000000	1	0x01
 Config_AddDisplayMode	0x00404390	config	0x00000000	1	0x01
 Config_GameOptionsInputGetBloodEnabled	0x00404340	config	0xFFFFFFFF	1	0x01
 Config_GetAction	0x00406280	config	0x00000000	3	0x06
@@ -530,6 +532,7 @@ D3DTex_MipLevels	0x0050B4C0	core	0xFFFFFFFF	2	0x00
 D3DTex_SetActiveTMU	0x0050BBB0	core	0x00000000	1	0x01
 D3DTex_SetLOD	0x0050BBD0	core	0x00000000	1	0x01
 D3DTex_Shutdown	0x0050BD70	core	0x00000000	0	0x00
+D3DTex_Unregister	0x00509920	core	0x00000000	0	0x00
 DDraw_GetErrorString	0x00492BE0	misc	0xFFFFFFFF	1	0x00
 DInput_GetErrorString	0x0048FA80	d3d	0xFFFFFFFF	1	0x00
 DateTime_FormatMs	0x0052D610	datetime	0xFFFFFFFF	2	0x03
@@ -942,6 +945,7 @@ GunShot_AddBullet	0x0047B190	weapon	0x00000000	6	0x0F
 GunShot_Close	0x0047C4A0	weapon	0x00000000	0	0x00
 GunShot_GetEvent	0x0047B100	weapon	0x000000FF	0	0x00
 GunShot_Release	0x0047B170	weapon	0x00000000	2	0x01
+GunShot_SetMuzzlePos	0x0047B270	weapon	0x00000000	2	0x03
 GunShot_UpdateTrails	0x0047C560	weapon	0x00000000	1	0x01
 Gun_AddHandler	0x0047A9E0	weapon	0x00000000	2	0x03
 Gun_Close	0x0047AA40	weapon	0x00000000	0	0x00
@@ -1013,6 +1017,7 @@ HumanAIConfig_GetType	0x00406DD0	human	0x0000FFFF	0	0x00
 HumanAIConfig_Shutdown	0x00406D90	human	0x00000000	0	0x00
 HumanAI_AddSymbols	0x00450770	human	0x00000000	1	0x01
 HumanAI_AllocParam	0x00451030	human	0xFFFFFFFF	1	0x01
+HumanAI_ClearMoveQueue	0x0044FF80	human	0x00000000	1	0x01
 HumanAI_FindFreeAction	0x00450DE0	human	0xFFFFFFFF	1	0x01
 HumanAI_FreeParam	0x00451050	human	0x00000000	2	0x03
 HumanAI_GetDoorSlot	0x00450CA0	human	0x000000FF	0	0x00
@@ -1020,6 +1025,7 @@ HumanAI_GetEvent3Slot	0x00450CC0	human	0x000000FF	0	0x00
 HumanAI_GetEventSlot	0x00450C80	human	0x000000FF	0	0x00
 HumanAI_GetParams	0x004505C0	human	0x00000000	2	0x03
 HumanAI_GetTarget	0x004513E0	human	0xFFFFFFFF	1	0x01
+HumanAI_GetTargetPos	0x00451380	human	0x00000000	2	0x03
 HumanAI_GetTopAction	0x00450DC0	human	0xFFFFFFFF	1	0x01
 HumanAI_InPose	0x0048EFE0	human	0x000000FF	2	0x01
 HumanAI_IsDead	0x00451330	human	0x000000FF	1	0x01
@@ -1086,6 +1092,7 @@ HumanPlayer_WeaponMeleeEnter	0x0040FA60	human	0x00000000	2	0x03
 HumanPlayer_WeaponPlaceEnter	0x0040F930	human	0x00000000	2	0x03
 HumanPlayer_WeaponReloadEnter	0x0040F170	human	0x00000000	1	0x01
 HumanPlayer_WeaponWaitRun	0x0040FD70	human	0x00000000	2	0x03
+HumanPlayer_ZiplineUpdate	0x0040DEF0	human	0x00000000	2	0x03
 HumanState_Update17	0x0040AA30	human	0x00000000	2	0x03
 HumanState_Update18	0x0040AAC0	human	0x00000000	2	0x03
 HumanState_Update20	0x0040AD20	human	0x00000000	2	0x03
@@ -1115,6 +1122,7 @@ Human_ClearResult	0x0045E3D0	human	0x00000000	2	0x03
 Human_CountCriteria	0x00460A70	human	0x00000000	1	0x01
 Human_DeactivateHandler	0x004609A0	human	0x00000000	2	0x03
 Human_DeadRun	0x0045C740	human	0x00000000	2	0x03
+Human_DetectInfoHandler	0x0045FE30	human	0x00000000	2	0x03
 Human_DisableCollision	0x00463570	human	0x00000000	1	0x01
 Human_DisableLook	0x0048A330	human	0x00000000	1	0x01
 Human_EnableCollision	0x00463580	human	0x00000000	1	0x01
@@ -1127,6 +1135,7 @@ Human_GetAttached	0x00463740	human	0xFFFFFFFF	1	0x01
 Human_GetClimbObject	0x004636E0	human	0xFFFFFFFF	1	0x01
 Human_GetEvent0	0x00460BF0	human	0x000000FF	0	0x00
 Human_GetEvent1	0x00460C10	human	0x000000FF	0	0x00
+Human_GetEyePos	0x00465820	human	0x00000000	2	0x03
 Human_GetGround	0x00463680	human	0xFFFFFFFF	1	0x01
 Human_GetGunshotEvent	0x00460C30	human	0x000000FF	0	0x00
 Human_GetIndex	0x00463120	human	0xFFFFFFFF	1	0x01
@@ -1255,6 +1264,7 @@ LightObj_Pop	0x00531470	misc	0x00000000	0	0x00
 LightObj_Shutdown	0x005314F0	misc	0x00000000	0	0x00
 LightSource_Add	0x005268E0	misc	0x00000000	1	0x01
 Light_Close	0x004DA8A0	light	0x00000000	0	0x00
+Light_GetActive	0x004DAA20	light	0xFFFFFFFF	1	0x01
 Light_Open	0x004DA880	light	0x00000000	0	0x00
 Light_Pop	0x004DAA00	light	0x00000000	0	0x00
 Light_Remove	0x004DAAF0	light	0x00000000	1	0x01
@@ -1559,11 +1569,13 @@ ParamReal64x3_Size	0x004F00A0	script	0x00000000	2	0x03
 ParamString16_Parse	0x004F0350	script	0x00000000	2	0x03
 ParamString256_Parse	0x004F0400	script	0x00000000	2	0x03
 ParamString32_Parse	0x004F03A0	script	0x00000000	2	0x03
+ParamString_Copy	0x004F04D0	script	0x00000000	2	0x03
 ParamString_Format	0x004F0430	script	0x00000000	2	0x03
 ParamString_Paste	0x004F03D0	script	0x00000000	2	0x03
 ParamString_Size	0x004F0380	script	0x00000000	2	0x03
 ParamTable_New	0x004F1950	script	0xFFFFFFFF	1	0x00
 ParamType_Free	0x004F1A40	script	0x00000000	1	0x00
+ParamType_New	0x004F19C0	script	0xFFFFFFFF	2	0x00
 ParamVarString_Copy	0x004F0270	script	0x00000000	2	0x03
 ParamVarString_Paste	0x004F02B0	script	0x00000000	2	0x03
 ParamVarString_Size	0x004F0320	script	0x00000000	2	0x03
@@ -1629,6 +1641,7 @@ PatrolPath_GetParams	0x00453670	patrolpath	0x00000000	2	0x03
 PatrolRoute_Advance	0x00453760	misc	0xFFFFFFFF	1	0x01
 PatrolRoute_Current	0x00453720	misc	0xFFFFFFFF	1	0x01
 PatrolRoute_Next	0x00453730	misc	0xFFFFFFFF	1	0x01
+PatrolRoute_Seek	0x00453880	misc	0xFFFFFFFF	2	0x01
 PhysicsMagicObj_Close	0x00504280	physics	0x00000000	0	0x00
 PhysicsMagicObj_GetType	0x005042A0	physics	0x0000FFFF	0	0x00
 PhysicsMagicObj_Slot12	0x00504250	physics	0x00000000	2	0x03
@@ -1780,6 +1793,7 @@ Reader_Free	0x004BEFC0	misc	0x00000000	1	0x01
 Reader_Refill	0x004BF1E0	misc	0xFFFFFFFF	1	0x01
 Regex_ClassHas	0x004B0670	script	0xFFFFFFFF	3	0x02
 Regex_Find	0x004B0850	script	0xFFFFFFFF	6	0x1F
+Regex_InitClasses	0x004AFF90	script	0x00000000	2	0x03
 Regex_Match	0x004B08A0	script	0xFFFFFFFF	5	0x0F
 Regex_Next	0x004B07A0	script	0xFFFFFFFF	3	0x01
 Regex_Pop	0x004B0720	script	0xFFFFFFFF	6	0x3F
@@ -1854,6 +1868,8 @@ Screen_New	0x004E7580	screen	0xFFFFFFFF	1	0x01
 Screen_Shutdown	0x004E7500	screen	0x00000000	0	0x00
 ScriptInit	0x004F0E50	script	0x000000FF	4	0x00
 Script_AllocRefs	0x004BAC30	script	0x00000000	1	0x00
+Script_Bool8Value	0x004B7F00	script	0xFFFFFFFF	2	0x03
+Script_ConstantValue	0x004B8830	script	0xFFFFFFFF	2	0x01
 Script_DeleteSymbol	0x004BAB30	script	0x00000000	1	0x01
 Script_EvalConst	0x0047CDA0	script	0xFFFFFFFF	1	0x01
 Script_FindSymbol	0x004BAB80	script	0xFFFFFFFF	2	0x03
@@ -1865,6 +1881,8 @@ Script_GetArgString	0x004B8A80	script	0xFFFFFFFF	4	0x05
 Script_GetSymbolTable	0x004BABA0	script	0xFFFFFFFF	0	0x00
 Script_HasArg	0x004B8B00	script	0x000000FF	2	0x01
 Script_InitSymbols	0x004BACD0	script	0x00000000	0	0x00
+Script_Int16Value	0x004B7F60	script	0xFFFFFFFF	2	0x03
+Script_IntValue	0x004B7EA0	script	0xFFFFFFFF	2	0x03
 Script_PopWarningLevel	0x004B89C0	script	0x00000000	0	0x00
 Script_PushWarningLevel	0x004B8980	script	0x00000000	1	0x00
 Script_RegisterFunction	0x004B8890	script	0x00000000	4	0x07
@@ -2038,6 +2056,7 @@ SoundSysDef_Delete	0x004E5F50	sound	0x00000000	1	0x01
 SoundSysMicrophone_GetPlayEvent	0x004EBDD0	sound	0x000000FF	0	0x00
 SoundSysMicrophone_GetPos	0x004EBDE0	sound	0xFFFFFFFF	1	0x01
 SoundSysMicrophone_New	0x004EBBA0	sound	0xFFFFFFFF	2	0x00
+SoundSysMicrophone_Run	0x004EBCD0	sound	0x00000000	1	0x01
 SoundSysMicrophone_Shutdown	0x004EBDB0	sound	0x00000000	0	0x00
 SoundSys_NewController	0x004E6530	sound	0x00000000	1	0x00
 SoundSys_NewDef	0x004E65D0	sound	0x00000000	2	0x03
@@ -2091,6 +2110,7 @@ SplinePathGuide_Close	0x0051B3A0	anim	0x00000000	0	0x00
 SplinePathGuide_Create	0x0051AE50	anim	0x00000000	1	0x01
 SplinePathGuide_Delete	0x0051AE90	anim	0x00000000	1	0x01
 SplinePathGuide_GetParamTable	0x0051B390	anim	0x00000000	2	0x03
+SplinePathGuide_SetStart	0x0051B0B0	anim	0x00000000	1	0x01
 SplinePathNode_Close	0x00519BA0	anim	0x00000000	0	0x00
 SplinePathNode_Delete	0x00519B80	anim	0x00000000	1	0x01
 SplinePathNode_GetInfo	0x005199D0	anim	0x00000000	2	0x03
@@ -2190,6 +2210,7 @@ TaskEvent_Free2	0x004018E0	qtask	0xFFFFFFFF	1	0x00
 TaskEvent_ResetAll	0x004011D0	qtask	0x00000000	0	0x00
 TaskEvent_Set	0x00401860	qtask	0x00000000	2	0x00
 TaskEvent_Set2	0x00401890	qtask	0x00000000	2	0x00
+TaskEvent_UnmapSlot	0x00401D50	qtask	0x00000000	1	0x00
 TaskEvent_WarnLeaks	0x00401270	qtask	0x00000000	0	0x00
 TaskNote_Find	0x004F11A0	qtask	0xFFFFFFFF	1	0x01
 TaskNote_Free	0x004F0C90	qtask	0x00000000	1	0x01
@@ -2322,6 +2343,7 @@ TransContext_Invalidate	0x00497ED0	render	0x00000000	0	0x00
 TransContext_Project	0x00497F20	render	0x00000000	3	0x07
 TransContext_ProjectView	0x00498000	render	0x00000000	2	0x03
 TransContext_Queue	0x00497EE0	render	0x00000000	1	0x01
+TransContext_RegisterModeCB	0x00497950	render	0x00000000	1	0x01
 TransContext_SetAutoNear	0x00497940	render	0x00000000	1	0x00
 TransContext_SetUnk5C	0x00497E60	render	0x00000000	2	0x01
 TransparencyList_Compare	0x005320D0	transparencylist	0xFFFFFFFF	2	0x03
@@ -2335,6 +2357,7 @@ TypeWriterBox_Deactivate	0x0041AAA0	menu	0x00000000	1	0x01
 TypeWriterBox_Delete	0x0041A3C0	menu	0x00000000	1	0x01
 TypeWriterBox_GetParams	0x0041A9E0	menu	0x00000000	2	0x03
 TypeWriterBox_Shutdown	0x0041AAC0	menu	0x00000000	0	0x00
+VUMeter_Init	0x004712E0	misc	0x00000000	3	0x01
 VarString_AddRef	0x004F13C0	varstring	0x00000000	2	0x03
 VarString_CheckRefs	0x004F1740	varstring	0x00000000	1	0x01
 VarString_Free	0x004F1340	varstring	0x00000000	1	0x01
@@ -2405,6 +2428,7 @@ Water_GetInfo	0x00519220	fx	0x00000000	2	0x03
 Water_GetParamTable	0x00519210	fx	0x00000000	2	0x03
 Water_PopLevel	0x00518B40	fx	0xFFFFFFFF	0	0x00
 Water_PostDraw	0x00518AB0	fx	0xFFFFFFFF	0	0x00
+Water_PreDraw	0x00518A00	fx	0x00000000	1	0x01
 Water_PushLevel	0x00518B00	fx	0x00000000	1	0x01
 Water_SetTint	0x005196D0	fx	0x00000000	1	0x01
 Water_TestPoints	0x00518E50	fx	0x00000000	2	0x03
@@ -2448,6 +2472,7 @@ Wheel_Close	0x00430940	vehicle	0x00000000	0	0x00
 Wheel_Delete	0x00430170	vehicle	0x00000000	1	0x01
 Wheel_GetDefSize	0x0042FEF0	vehicle	0x00000000	2	0x03
 Wheel_GetType	0x00430950	vehicle	0x0000FFFF	0	0x00
+Wildcard_Find	0x004B09C0	misc	0xFFFFFFFF	6	0x1F
 Wildcard_ToRegex	0x004B08F0	misc	0x00000000	2	0x03
 Wire_Activate	0x0043F700	render	0x00000000	1	0x01
 Wire_Close	0x0043F800	render	0x00000000	0	0x00
