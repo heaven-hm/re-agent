@@ -27,7 +27,7 @@ void PushButton_Init(void)
      body dropped both callback arguments and built the list-event type from an
      uninitialised host local; the body now passes each callback explicitly. */
   type = MenuItem_GetType();
-  globalData_0054f718 = (uint16_t)TaskType_New(string_PushButton_0054dee8,0x7c,type,0);
+  globalData_0054f718 = (uint16_t)TaskType_New(string_PushButton_0054dee8,0x7c,type,0, 0);
   TaskType_SetHandler2(globalData_0054f718,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("PushButton_Draw"));
   TaskType_SetHandler(globalData_0054f718,MenuItemTask_GetListEvent(),(uint32_t)igi_guest_function("PushButton_AddToList"));
   return;
