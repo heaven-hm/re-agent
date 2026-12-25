@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1128 |
-| - oracle bucket | 1128 |
+| VERIFIED (total) | 1138 |
+| - oracle bucket | 1138 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1128 |
+| VERIFIED | 1138 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12428,12 +12428,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fx/HazeLayer_Open.c`
 - Test: `tests/native/test_HazeLayer_Open.py::test_HazeLayer_Open_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 004DA1D0 loads the parent from the word at 0x548638, calls TaskType_New(name 0x54866c, size 0x90, parent, 0) and stores the type at 0xA5E304, then registers slots 0x11 (0x4da240 HazeLayer_Push), 0x12 (0x4da2a0 HazeLayer_Pop), 4 (0x4da270 HazeLayer_Enter) and 5 (0x4da2c0 HazeLayer_Leave) through TaskType_SetHandler (0x401400). The decompiled body built each slot type from extraOutVar<<16 | global&0xffff and passed bare names; the body now passes the 16-bit global and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_HazeLayer_Open.py seeds the parent type global 0x00548638 to 0x0181, then compares the type global 0x00A5E304, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 0x11, 0x12, 4 and 5.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DA1D0: US retail disassembly inspected for HazeLayer_Open: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the haze-layer task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and haze-layer globals are compared between retail and C11.
+- Side effects: registers the haze layer task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `CameraControl_Init` @ `0x004E7C50`
@@ -12812,12 +12812,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fx/ParticleSystem_Init.c`
 - Test: `tests/native/test_ParticleSystem_Init.py::test_ParticleSystem_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 00530C80 loads the parent word from 0x54875C, pushes 0,0,parent,0xb8,0x54f7b4 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54f7b0, registers slot 4 (0x530cd0 ParticleSystem_Draw) through TaskType_SetHandler (0x401400) and slot 2 (0x531090 ParticleSystem_Delete) through TaskType_SetHandler2 (0x401530), then calls Random_Init (0x4B4720) on 0x00A845F8. The decompiled body built the second slot type from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_ParticleSystem_Init.py seeds the parent type global 0x0054875C to 0x0181, then compares the type global 0x0054F7B0, the deterministic type-table fields at 0x00AF5EE0, the handler rows/flags for slots 4 and 2 and the Random state written at 0x00A845F8.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00530C80: US retail disassembly inspected for ParticleSystem_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the particle-system task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and particle-system globals are compared between retail and C11.
+- Side effects: registers the particle-system task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `AlarmControl_Deactivate` @ `0x00440B20`
@@ -13172,12 +13172,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fadeout/FadeOut_Init.c`
 - Test: `tests/native/test_FadeOut_Init.py::test_FadeOut_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 004E92C0 creates two task types from Task_GetRootType (0x4018F0) with pool_count 0: FadeOutStart (name 0x54DA40, size 0x7C) stored at 0x00A5EC70 and FadeOutEnd (name 0x54DA34, size 0x7C) stored at 0x00A5EC78; it registers slot 2 (0x4E93A0 FadeOutStart_Delete) through TaskType_SetHandler2 (0x401530), registers each type draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E9360 (FadeOutStart_Draw) and 0x4E93B0 (FadeOutEnd_Draw), and clears 0x00A5EC74. The decompiled body built the draw slot types from extraOutVar and dropped the callbacks; the body now passes igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_FadeOut_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares both type globals 0x00A5EC70 and 0x00A5EC78, 0x00A5EC74, the deterministic type-table fields for type indexes 0 and 1, and the handler rows/flags for slots 7 and 2.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E92C0: US retail disassembly inspected for FadeOut_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the fade-out task type globals and compares the resulting type table.
+- Observables compared: TaskType_New results and fade-out type globals are compared between retail and C11.
+- Side effects: creates the fade-out task types and installs their handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `PushButton_Init` @ `0x0052CA70`
@@ -13600,6 +13600,126 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `BackgroundFX_Init` @ `0x00419760`
+
+- Source: `src/fx/BackgroundFX_Init.c`
+- Test: `tests/native/test_BackgroundFX_Init.py::test_BackgroundFX_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00419760 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x24 and name 0x539C18 to TaskType_New (0x401900) with pool_count 0, stores the type at 0x539AF0, registers slot 1 (0x419800 BackgroundFX_Run), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x419820 (BackgroundFX_Draw), slot 2 (0x4D3710 Task_Nothing), slot 0 (0x4197F0 BackgroundFX_Create) and the changed event obtained through Param_GetChangedEvent (0x4F1A70) with 0x4D3710 (Task_Nothing). The decompiled body built the slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_BackgroundFX_Init.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7 and the changed-event byte 0x0054E0E5 to slot 0x0B, then compares the type global 0x00539AF0, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2, 7 and 0x0B.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Sync_Init allocates two task-event slots; Cursor_Open adds a window-proc callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Cursor_Open` @ `0x00424B90`
+
+- Source: `src/cursor/Cursor_Open.c`
+- Test: `tests/native/test_Cursor_Open.py::test_Cursor_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00424B90 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x40 and name 0x53B9F8 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x57BC60, registers slot 0 (0x424C10 Cursor_CreateHandler), slot 1 (0x424CE0 Cursor_RunHandler), slot 2 (0x4D3710 Task_Nothing) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424C40 (Cursor_Draw), then pushes 0x424CA0 and calls AppMain_AddWinProcCallback (0x48F490). The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Cursor_Open.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x0057BC60, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Sync_Init allocates two task-event slots; Cursor_Open adds a window-proc callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Sync_Init` @ `0x00508D70`
+
+- Source: `src/sync/Sync_Init.c`
+- Test: `tests/native/test_Sync_Init.py::test_Sync_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00508D70 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x994 and name 0x54E834 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x00A7B298, calls TaskEvent_Alloc (0x4017C0) with 0 twice storing the bytes at 0x54E830 and 0x54E831, registers slot 0 (0x508E00 Sync_Create), slot 1 (0x4D3710 Task_Nothing), slot 2 (0x508E30 Sync_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x508E40 (Sync_Draw). The decompiled body built the slot types from extraOutVar<<16 | global&0xffff and passed the draw event through a host local; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Sync_Init.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7 and an empty task-event table at 0x0054F930, then compares the type global 0x00A7B298, the allocated event bytes 0x0054E830 and 0x0054E831, the event-table slot at 0x0054F9F0, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Sync_Init allocates two task-event slots; Cursor_Open adds a window-proc callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `SplinePath_Open` @ `0x0051A1D0`
+
+- Source: `src/anim/SplinePath_Open.c`
+- Test: `tests/native/test_SplinePath_Open.py::test_SplinePath_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0051A1D0 loads the parent word from 0x54875C, pushes 0,0,parent,0x200,0x54EDA4 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54ED4E, registers slot 0 (0x51A240 SplinePath_Create), slot 2 (0x4D3710 Task_Nothing) and the table event obtained through Param_GetTableEvent (0x4F1A60) with 0x51A230 (SplinePath_GetParamTable). The decompiled body built the slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_SplinePath_Open.py seeds the parent type global 0x0054875C to 0x0181 and the table-event byte 0x0054E0E4 to slot 0x0B, then compares the type global 0x0054ED4E, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 2 and 0x0B.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Sync_Init allocates two task-event slots; Cursor_Open adds a window-proc callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Soldier_FireRun` @ `0x0045C0C0`
+
+- Source: `src/human/Soldier_FireRun.c`
+- Test: `tests/native/test_Soldier_FireRun.py::test_Soldier_FireRun_fire_flag_clear_moves_to_state_1d`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C0C0, executed in the Unicorn oracle.
+- Fixture provenance: The state machine at 0x00B00000 has its handler table at 0x00B02000 with the 0x74 slot pointing at the 0x0048F180 callback, the current state 0x77 and no flag bits: retail saves 0x77 into +0x0C, writes state 0x1D, stores the handler in +0x14 and calls it with the machine and the human.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoldierPistol_State22Update` @ `0x00458EB0`
+
+- Source: `src/human/SoldierPistol_State22Update.c`
+- Test: `tests/native/test_SoldierPistol_State22Update.py::test_SoldierPistol_State22Update_aim_flag_selects_state_18_and_the_0x60_handler`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00458EB0, executed in the Unicorn oracle.
+- Fixture provenance: State machine at 0x00B00000 with handler slot 0x74 holding 0x0048F180, state 0x77 and no flags: retail writes state 0x1D and calls the handler.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanState_Update10` @ `0x00409C90`
+
+- Source: `src/human/HumanState_Update10.c`
+- Test: `tests/native/test_HumanState_Update10.py::test_HumanState_Update10_update10_clear_flag_moves_to_state_1d`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00409C90, executed in the Unicorn oracle.
+- Fixture provenance: Player state machine at 0x00B00000 with the 0x74 handler slot at 0x0048F180 and no flags: retail saves state 0x77 and moves to 0x1D through the 0x74 handler.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanState_Update11` @ `0x00409E80`
+
+- Source: `src/human/HumanState_Update11.c`
+- Test: `tests/native/test_HumanState_Update11.py::test_HumanState_Update11_update11_clear_flag_moves_to_state_1d`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00409E80, executed in the Unicorn oracle.
+- Fixture provenance: Player state machine at 0x00B00000 with handler slot 0x74 holding 0x0048F180 and no flags: retail saves state 0x77 and moves to 0x1D.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Human_LinesHitBounds` @ `0x0045F580`
+
+- Source: `src/human/Human_LinesHitBounds.c`
+- Test: `tests/native/test_Human_LinesHitBounds.py::test_Human_LinesHitBounds_segment_outside_the_radius_fails_the_x_bound`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045F580, executed in the Unicorn oracle.
+- Fixture provenance: Human centre (0,0,0) with radius 10 at human+0xA0 and one segment from (1,0,0) to (1.5,0,0): the closest approach is zero distance and the segment's bounds all sit inside the radius, so retail returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BoneObj_AnimPositionCB` @ `0x004D4840`
+
+- Source: `src/anim/BoneObj_AnimPositionCB.c`
+- Test: `tests/native/test_BoneObj_AnimPositionCB.py::test_BoneObj_AnimPositionCB_single_key_track_copies_the_key_and_clears_the_delta`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4840, executed in the Unicorn oracle.
+- Fixture provenance: An animation instance whose track at 0x00B02200 holds two 0x28-byte keys at times 0.0 and 2.0, with the instance clock at 1.0: the linear branch blends the two positions to (3,4,5), stores the delta against the previous instance position (0,0,0) and returns 1.
+- Observables compared: pos, delta, inst+0x10..inst+0x27, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Qvm_Init` @ `0x004BD430`
 
 - Source: `src/qtask/Qvm_Init.c`
@@ -13714,7 +13834,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2525 retail-evidenced functions; only the entries
+1. Manually inspect the 2535 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

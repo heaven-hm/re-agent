@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/tasktype-callers-2` at `604cbc43d` - 604cbc43d Merge pull request #435 from heaven-hm/swarm2700/camtask-init-batch1
-**Integration base:** `origin/develop` at `604cbc43d` (merge-base `604cbc43d`)
+**Branch:** branch `swarm2700/tasktype-callers-3` at `edc768c98` - edc768c98 Activate TaskType_New arity callers batch 3
+**Integration base:** `origin/develop` at `e57ce6d81` (merge-base `c495d8e92`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2734 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 450 (450 names, 450 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Active C11 natives | 2752 | `build/gen/active_src_files.txt` |
+| Verified manifest entries | 456 (456 names, 456 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2745 | tree |
+| `tests/native/test_*.py` files | 2761 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 99 | tree |
-| Test modules reaching the retail oracle | 2731 of 2904 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2747 of 2920 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **450 / 450**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **447 / 450**
-- Entries without any recorded passing retail comparison in the last session: **450** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **456 / 456**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **453 / 456**
+- Entries without any recorded passing retail comparison in the last session: **456** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -43,16 +43,16 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 `docs/igire_gap_classification.json` carries the per-name classification; `docs/igire_test_audit.json` carries the same entries with their ledger status.
 
-- Targets with their own `tests/native/test_<Name>.py`: **884**; without: **218** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
-- Those 218 gap targets: NO_TEST 1, PARTIALLY_TESTED 217; with a passing retail comparison anywhere: **0**.
+- Targets with their own `tests/native/test_<Name>.py`: **885**; without: **217** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
+- Those 217 gap targets: NO_TEST 1, PARTIALLY_TESTED 216; with a passing retail comparison anywhere: **0**.
 
 - Targets with a passing retail-verified execution anywhere: **0 / 1102**; without: **1102** (named in the JSON ledger).
 
 ## Documented limits (recorded, not fixed)
 
-1. **218 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
+1. **217 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2731 of 2734 active hooks have no passing retail comparison** in the last recorded session: 3 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2749 of 2752 active hooks have no passing retail comparison** in the last recorded session: 3 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,15 +62,33 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-None: every test file that exists on the integration base exists here too (measured with `git diff --diff-filter=D <base> HEAD -- tests/`). A file that disappears from the base branch will be listed here with its reason.
+14 test files exist on the integration base and are absent from this branch: **7** per-function native tests and **7** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+
+| File | Kind | Introduced on base by |
+|---|---|---|
+| `tests/golden/anim/SplinePath_Open.json` | test module | 404256035 Record the four slice 7 handler-registration activations as VERIFIED with golden vectors |
+| `tests/golden/cursor/Cursor_Open.json` | test module | 404256035 Record the four slice 7 handler-registration activations as VERIFIED with golden vectors |
+| `tests/golden/fx/BackgroundFX_Init.json` | test module | 404256035 Record the four slice 7 handler-registration activations as VERIFIED with golden vectors |
+| `tests/golden/fx/WaterMesh_Open.json` | test module | 1d4ba2893 Record the differential, golden and review evidence for WaterMesh_Open and OffscreenBuffer_InitTextures |
+| `tests/golden/menu/SlideBar_NewVertical.json` | test module | d1c5fdd44 Activate SlideBar_NewVertical with verified differential vector |
+| `tests/golden/render/OffscreenBuffer_InitTextures.json` | test module | 1d4ba2893 Record the differential, golden and review evidence for WaterMesh_Open and OffscreenBuffer_InitTextures |
+| `tests/golden/sync/Sync_Init.json` | test module | 404256035 Record the four slice 7 handler-registration activations as VERIFIED with golden vectors |
+| `tests/native/test_BackgroundFX_Init.py` | per-function test | d815eadab Recover four more extraOutVar handler-registration natives (slice 7) |
+| `tests/native/test_Cursor_Open.py` | per-function test | f5543e38d Reword slice 7 comments past the extraOut token rule and seed winproc list for Cursor_Open |
+| `tests/native/test_OffscreenBuffer_InitTextures.py` | per-function test | 4ca16400e Pass the guest handler addresses so WaterMesh_Open and OffscreenBuffer_InitTextures can activate |
+| `tests/native/test_SlideBar_NewVertical.py` | per-function test | d1c5fdd44 Activate SlideBar_NewVertical with verified differential vector |
+| `tests/native/test_SplinePath_Open.py` | per-function test | d815eadab Recover four more extraOutVar handler-registration natives (slice 7) |
+| `tests/native/test_Sync_Init.py` | per-function test | d815eadab Recover four more extraOutVar handler-registration natives (slice 7) |
+| `tests/native/test_WaterMesh_Open.py` | per-function test | 4ca16400e Pass the guest handler addresses so WaterMesh_Open and OffscreenBuffer_InitTextures can activate |
+
 ## Test modules in this tree
 
 | Directory | modules | with test functions | reaching retail oracle |
 |---|---:|---:|---:|
 | `(root)` | 99 | 99 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2745 | 2745 | 2629 |
-| **total** | **2904** | **2904** | **2731** |
+| `native` | 2761 | 2761 | 2645 |
+| **total** | **2920** | **2920** | **2747** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -398,6 +416,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Binocular_ParseArg.py` | 1 | 1 | yes |
 | `tests/native/test_Binocular_StopSound.py` | 2 | 2 | yes |
 | `tests/native/test_BitStream_WriteBit.py` | 1 | 1 | yes |
+| `tests/native/test_Body_AddForce.py` | 1 | 1 | yes |
 | `tests/native/test_Body_AllocForces.py` | 1 | 1 | yes |
 | `tests/native/test_Body_Free.py` | 2 | 2 | yes |
 | `tests/native/test_Body_GetPointVelocity.py` | 1 | 1 | yes |
@@ -416,6 +435,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_BoneObj_AllocBlendSource.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_AllocFade.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_AllocOrientation.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_AnimCollectEvents.py` | 2 | 2 | yes |
 | `tests/native/test_BoneObj_DeleteBlendNode.py` | 2 | 2 | yes |
 | `tests/native/test_BoneObj_DeleteBlendNodeBranch.py` | 3 | 3 | yes |
 | `tests/native/test_BoneObj_FadeFreeCB.py` | 3 | 3 | yes |
@@ -444,6 +464,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_BoneObj_SetRoot.py` | 2 | 2 | yes |
 | `tests/native/test_BoneObj_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_UpdateAnimDirection.py` | 3 | 3 | yes |
+| `tests/native/test_Bone_Init.py` | 1 | 1 | yes |
 | `tests/native/test_BreakScript.py` | 1 | 1 | yes |
 | `tests/native/test_Building_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Building_GetParamsHandler.py` | 1 | 1 | yes |
@@ -537,6 +558,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ComputerLog_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerLog_OnScroll.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerLog_OnTab.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerLog_Open.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerLog_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerMap_ClampCamera.py` | 2 | 2 | yes |
 | `tests/native/test_ComputerMap_ClearTarget.py` | 1 | 1 | yes |
@@ -575,6 +597,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ComputerObjective_Get.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjective_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjectives_Draw.py` | 1 | 1 | no |
+| `tests/native/test_ComputerObjectives_Init.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjectives_OnSelect.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjectives_OnTab.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerObjectives_Shutdown.py` | 1 | 1 | yes |
@@ -817,6 +840,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Door_SetPicked.py` | 2 | 2 | yes |
 | `tests/native/test_Door_Toggle.py` | 1 | 1 | yes |
 | `tests/native/test_Dragunov_Close.py` | 1 | 1 | yes |
+| `tests/native/test_DynCubeNode_Init.py` | 1 | 1 | yes |
 | `tests/native/test_DynCubeNode_Link.py` | 1 | 1 | yes |
 | `tests/native/test_DynCubeNode_Unlink.py` | 1 | 1 | yes |
 | `tests/native/test_DynCubeObj_ClearRenderData.py` | 1 | 1 | yes |
@@ -961,6 +985,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_GameMaterial_SetActive.py` | 1 | 1 | yes |
 | `tests/native/test_GameScreen_Close.py` | 1 | 1 | yes |
 | `tests/native/test_GameScreen_GetView.py` | 1 | 1 | yes |
+| `tests/native/test_GameScreen_Init.py` | 1 | 1 | yes |
 | `tests/native/test_GameScreen_New.py` | 1 | 1 | yes |
 | `tests/native/test_Game_AddSprite.py` | 1 | 1 | no |
 | `tests/native/test_Game_AddTexture.py` | 1 | 1 | no |
@@ -1224,6 +1249,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_HumanAI_InitEvents.py` | 2 | 2 | yes |
 | `tests/native/test_HumanAI_IsDead.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAI_NewEvent.py` | 3 | 3 | yes |
+| `tests/native/test_HumanAI_NewMoveItem.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAI_PopRoute.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAI_PushAction.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAI_RemoveSymbols.py` | 2 | 2 | yes |
@@ -1256,6 +1282,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_HumanPlayerInput_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_HumanPlayer_AnimDone.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_BodyComputerRun.py` | 3 | 3 | yes |
+| `tests/native/test_HumanPlayer_BodyLeanRun.py` | 3 | 3 | yes |
 | `tests/native/test_HumanPlayer_CheckDeath.py` | 3 | 3 | yes |
 | `tests/native/test_HumanPlayer_ClearFlagD44.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_ClearFlagD68.py` | 1 | 1 | yes |
@@ -1877,6 +1904,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ParticleSystem_Draw.py` | 1 | 1 | no |
 | `tests/native/test_ParticleSystem_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_ParticleSystem_Init.py` | 1 | 1 | yes |
+| `tests/native/test_ParticleSystem_IsVisible.py` | 3 | 3 | yes |
 | `tests/native/test_ParticleSystem_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Path_GetDir.py` | 2 | 2 | yes |
 | `tests/native/test_Path_SkipDevice.py` | 1 | 1 | yes |
@@ -2105,6 +2133,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_SCameraLens_IsOther.py` | 1 | 1 | yes |
 | `tests/native/test_SCamera_AddSymbols.py` | 2 | 2 | yes |
 | `tests/native/test_SCamera_Close.py` | 1 | 1 | yes |
+| `tests/native/test_SCamera_GetDetectInfo.py` | 2 | 2 | yes |
 | `tests/native/test_SCamera_GetDetectMask.py` | 1 | 1 | yes |
 | `tests/native/test_SCamera_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SCamera_RemoveSymbols.py` | 2 | 2 | yes |
@@ -2174,6 +2203,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_ShadowTask_Close.py` | 1 | 1 | yes |
 | `tests/native/test_ShadowTask_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Shadow_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Shadow_Open.py` | 1 | 1 | yes |
 | `tests/native/test_SimBoneDynCubeObj_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SimpointObjContainer_New.py` | 1 | 1 | no |
 | `tests/native/test_SimpointObjContainer_SetAutoDelete.py` | 2 | 2 | yes |
@@ -2414,6 +2444,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_SplinePath_CollectNodes.py` | 4 | 4 | yes |
 | `tests/native/test_SplinePath_Create.py` | 1 | 3 | yes |
 | `tests/native/test_SplinePath_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_SplinePath_GetTangent.py` | 2 | 2 | yes |
 | `tests/native/test_SplinePath_RemoveNode.py` | 1 | 1 | yes |
 | `tests/native/test_SpotLightObj_GetInfo.py` | 1 | 1 | yes |
 | `tests/native/test_Sprite3D_Init.py` | 1 | 1 | yes |
@@ -2576,6 +2607,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Terrain_SetMaterial.py` | 1 | 1 | yes |
 | `tests/native/test_TexRes_Count.py` | 1 | 1 | yes |
 | `tests/native/test_TextBox_AddItem.py` | 2 | 2 | yes |
+| `tests/native/test_TextBox_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_TextBox_DrawWrapped.py` | 1 | 1 | no |
 | `tests/native/test_TextBox_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_TextBox_Shutdown.py` | 1 | 1 | yes |
@@ -2663,6 +2695,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Vec2_Normalize.py` | 1 | 1 | yes |
 | `tests/native/test_Vec2d_Normalize.py` | 1 | 1 | yes |
 | `tests/native/test_Vec3_RayPlane.py` | 1 | 1 | yes |
+| `tests/native/test_Vec3_TriangleCoords.py` | 4 | 4 | yes |
 | `tests/native/test_Vec3d_Cross.py` | 2 | 2 | yes |
 | `tests/native/test_Vec3d_Equal.py` | 1 | 1 | yes |
 | `tests/native/test_Vec3d_IsZero.py` | 1 | 1 | yes |
@@ -2715,6 +2748,7 @@ None: every test file that exists on the integration base exists here too (measu
 | `tests/native/test_Warning_SetHandler.py` | 1 | 1 | yes |
 | `tests/native/test_WaterMesh_Close.py` | 1 | 1 | yes |
 | `tests/native/test_WaterMesh_Light.py` | 1 | 1 | yes |
+| `tests/native/test_WaterMesh_SetEdgeFlags.py` | 2 | 2 | yes |
 | `tests/native/test_Water_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Water_Create.py` | 1 | 1 | yes |
 | `tests/native/test_Water_Delete.py` | 1 | 1 | yes |
