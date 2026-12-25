@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1010 |
-| - oracle bucket | 1010 |
+| VERIFIED (total) | 1017 |
+| - oracle bucket | 1017 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1010 |
+| VERIFIED | 1017 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -12172,6 +12172,90 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Both children resolve to the same two-layer chain shape; deeper pointer chains are not exercised.
 - Notes: The pool, the task, the children, the chain and the sphere records are all 32-bit guest addresses; the recursive call passes guest pointers from igi_ptr.
 
+### `HumanPlayer_WeaponDryFireRun` @ `0x0040F100`
+
+- Source: `src/human/HumanPlayer_WeaponDryFireRun.c`
+- Test: `tests/native/test_HumanPlayer_WeaponDryFireRun.py::test_HumanPlayer_WeaponDryFireRun_dry_fire_flag_switches_state`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040F100, executed in the Unicorn oracle.
+- Fixture provenance: Human dry-fire byte +0xd44 is set, so retail moves the current state (+0x10 = 9) into +0x0c, clears +0x10 and calls handler table[0] with (stateMachine, human); the handler is AppContext_SetActiveCallback, which records the two arguments.
+- Observables compared: sm+0x0c..sm+0x17, 0x005C8C18..0x005C8C1f
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanPlayer_BodyComputerRun` @ `0x0040E3C0`
+
+- Source: `src/human/HumanPlayer_BodyComputerRun.c`
+- Test: `tests/native/test_HumanPlayer_BodyComputerRun.py::test_HumanPlayer_BodyComputerRun_busy_machine_returns_early`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040E3C0, executed in the Unicorn oracle.
+- Fixture provenance: Machine timer +0x230 is zero and the body flag +0x190 is non-zero, so retail deletes the computer, unlocks the view at +0x4ec, clears the three body words at +0x670..+0x678 and calls handler table[0] with (stateMachine, human).
+- Observables compared: sm+0x0c..sm+0x17, human+0x670..human+0x67b, 0x005C8C18..0x005C8C1f
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanPlayer_Use33Update` @ `0x0040CAE0`
+
+- Source: `src/human/HumanPlayer_Use33Update.c`
+- Test: `tests/native/test_HumanPlayer_Use33Update.py::test_HumanPlayer_Use33Update_finished_use_clears_and_switches`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040CAE0, executed in the Unicorn oracle.
+- Fixture provenance: The use timer +0x1d4 is zero while the +0x134 flag is non-zero, so the use has finished: retail sets the +0x4d0 byte, clears the use state, releases the climb object and calls handler table[0] with (stateMachine, human).
+- Observables compared: sm+0x0c..sm+0x17, human+0x4d0, 0x005C8C18..0x005C8C1f
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Soldier_MountRun` @ `0x0045C9B0`
+
+- Source: `src/human/Soldier_MountRun.c`
+- Test: `tests/native/test_Soldier_MountRun.py::test_Soldier_MountRun_forced_exit_bit_releases_gun`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C9B0, executed in the Unicorn oracle.
+- Fixture provenance: The mount timer +0x210 is zero and the +0x170 flag is non-zero, so the soldier has finished mounting: retail releases the climb object, unfreezes the view and calls handler table[0] with (stateMachine, human).
+- Observables compared: sm+0x0c..sm+0x17, 0x005C8C18..0x005C8C1f
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SplinePathGuide_ParamsChanged` @ `0x0051B2C0`
+
+- Source: `src/anim/SplinePathGuide_ParamsChanged.c`
+- Test: `tests/native/test_SplinePathGuide_ParamsChanged.py::test_SplinePathGuide_ParamsChanged_pace_high_clamps_to_one`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051B2C0, executed in the Unicorn oracle.
+- Fixture provenance: A spline group with pace 0.5, a null flag word at +0x34 (bit 0 cleared in +0x2c), a positive +0x3c value, and a task id 7 whose task exposes handler index 5 (word at +0x1c): retail clamps, updates the flags and calls that handler with (task, 0).
+- Observables compared: group+0x2c..group+0x43, 0x005C8C18..0x005C8C1f
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `AIFunction_IsEventBehind` @ `0x0044E860`
+
+- Source: `src/ai/AIFunction_IsEventBehind.c`
+- Test: `tests/native/test_AIFunction_IsEventBehind.py::test_AIFunction_IsEventBehind_event_ahead_returns_zero`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E860, executed in the Unicorn oracle.
+- Fixture provenance: The AI plane is state (0x5BDA58) at (1,0,0) with direction (1,0,0) at +0x7c/+0x88/+0x94; the node list at 0x5BDA60 holds a sentinel head (node1) whose next is node2, and node2's next is null. node1 sits at 0.0 on x, so the dot product behind = 1*(x - 1) is negative: retail takes the behind path.
+- Observables compared: out+0x00..out+0x17, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `LocalDevice_Seek` @ `0x0050A4D0`
+
+- Source: `src/localdevice/LocalDevice_Seek.c`
+- Test: `tests/native/test_LocalDevice_Seek.py::test_LocalDevice_Seek_returns_whence_minus_two_for_unknown_origin`
+- Oracle provenance: Retail maps whence 0/1/2 to the CRT origins and returns the Crt_FileSeek result; any other whence falls out of the decrement chain with eax = whence - 2. The long parameter was retyped int32_t (Win32 long is 32 bits) so the ABI rule accepts it, and the body now returns retail's eax instead of zero. 0050a4d0 mov eax, dword ptr [esp + 0x10]; 0050a4d4 sub eax, 0; 0050a4d7 je 0x50a4e7; 0050a4d9 dec eax; 0050a4da je 0x50a4e3; 0050a4dc dec eax; 0050a4dd jne 0x50a501; 0050a4df push 2; 0050a4e1 jmp 0x50a4e9
+- Fixture provenance: tests/native/test_LocalDevice_Seek.py passes whence 3 with a 0x100 byte LocalFile record and asserts eax = whence - 2 = 1.
+- Observables compared: eax (whence - 2 for an unknown origin) versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Only the unknown-origin path is compared: the CRT path needs a live FILE record.
+- Notes: 
+
 ### `AIDetector_Init` @ `0x004896C0`
 
 - Source: `src/ai/AIDetector_Init.c`
@@ -12298,7 +12382,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2413 retail-evidenced functions; only the entries
+1. Manually inspect the 2420 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
