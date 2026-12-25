@@ -1,0 +1,77 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ParamQTaskNote_Paste_logs_the_source_word-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "34120000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9acdbccdc1123b7f485eb3105b686728caf042f07a6590466bd03efe4b321bf4",
+   "inputs": {
+    "args": [
+     33554448,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 33554528,
+      "bytes": "34120000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamQTaskNote_Paste:0",
+    "test_node": "tests/native/test_ParamQTaskNote_Paste.py::test_ParamQTaskNote_Paste_logs_the_source_word"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "91bed93ef5ddff6eefbc29f0ae378ad03f8c7516f7af2abad2442e016c808251",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:06:36Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "613f55aab16a76519fca16470f44410be6a91db9e6b4c243face763a3e85e8ba",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@265d0bbc1"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5175344,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "script",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void ParamQTaskNote_Paste(void * dataPtr, char ** src)",
+  "source": "src/script/ParamQTaskNote_Paste.c",
+  "symbol": "ParamQTaskNote_Paste"
+ }
+}

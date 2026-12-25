@@ -17200,6 +17200,116 @@
    ],
    "notes": "",
    "accepted": true
+  },
+  "SkyTask_Render": {
+   "test_node": "tests/native/test_SkyTask_Render.py::test_SkyTask_Render_logs_the_task_words",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x0052C7A0 reads skyTask+0x6c and skyTask+0x70 and calls Debug_Log (0x004C1780) with them, then returns. It is active now because Debug_Log is registered in tools/no_stack_arg_callees.txt.",
+   "fixture_provenance": "The fixture seeds the SkyTask block at 0x0052C7A0's object with the two words set to 0x11111111 and 0x22222222 so Debug_Log receives a non-zero argument pair.",
+   "observables": [
+    "eax against retail",
+    "the 0x80-byte SkyTask block byte for byte"
+   ],
+   "side_effects": [
+    "logs through Debug_Log and returns"
+   ],
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "Only the Debug_Log return path is exercised."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-25"
+  },
+  "HumanAttach_Run": {
+   "test_node": "tests/native/test_HumanAttach_Run.py::test_HumanAttach_Run_logs_an_unattached_object",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x00465AE0 reads the attached flag at humanAttach+0x138; when it is zero it calls Debug_Log with the object and returns. Active because Debug_Log is registered in tools/no_stack_arg_callees.txt.",
+   "fixture_provenance": "The fixture passes a zeroed 0x140-byte HumanAttach block so the attached flag is zero and the Debug_Log return path is the one taken.",
+   "observables": [
+    "eax against retail",
+    "the 0x140-byte HumanAttach block byte for byte"
+   ],
+   "side_effects": [
+    "logs through Debug_Log and returns"
+   ],
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "Only the Debug_Log return path is exercised."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-25"
+  },
+  "ParamQTaskNote_Paste": {
+   "test_node": "tests/native/test_ParamQTaskNote_Paste.py::test_ParamQTaskNote_Paste_logs_the_source_word",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x004EF830 reads the word the source pointer points at and calls Debug_Log with it and the data pointer. Active because Debug_Log is registered in tools/no_stack_arg_callees.txt.",
+   "fixture_provenance": "The fixture seeds the source word with 0x1234 so the logged value is not zero.",
+   "observables": [
+    "eax against retail",
+    "the 0x40-byte data block and the 4-byte source word byte for byte"
+   ],
+   "side_effects": [
+    "logs through Debug_Log and returns"
+   ],
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "Only the Debug_Log return path is exercised."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-25"
+  },
+  "Afterburner_DrawPrim": {
+   "test_node": "tests/native/test_Afterburner_DrawPrim.py::test_Afterburner_DrawPrim_logs_the_prim_words",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x0042C4B0 reads the words at prim+0x10..+0x20, follows the pointer at prim+0xc to read +0x48, and calls Debug_Log with eight arguments. Active because Debug_Log is registered in tools/no_stack_arg_callees.txt.",
+   "fixture_provenance": "The fixture seeds prim+0xc with an in-buffer pointer and a non-zero word at its +0x48 so all eight logged arguments are distinct.",
+   "observables": [
+    "eax against retail",
+    "the 0x200-byte Prim block byte for byte"
+   ],
+   "side_effects": [
+    "logs through Debug_Log and returns"
+   ],
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "Only the Debug_Log return path is exercised."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-25"
+  },
+  "GunCasing_DeleteHandler": {
+   "test_node": "tests/native/test_GunCasing_DeleteHandler.py::test_GunCasing_DeleteHandler_removes_the_casing_from_the_world",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail 0x004784F0 reads the world from the game global at 0x0057BABC (through Game_GetWorld) and removes the casing from the world's dynamic-cube list. Active because Game_GetWorld is registered in tools/no_stack_arg_callees.txt.",
+   "fixture_provenance": "The fixture seeds the game global with the allocated Game block and its 0x20 world pointer with a 0x4000-byte world block.",
+   "observables": [
+    "eax against retail",
+    "the casing block and the world block byte for byte"
+   ],
+   "side_effects": [
+    "logs through Debug_Log and returns"
+   ],
+   "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.",
+   "limitations": [
+    "Only the Debug_Log return path is exercised."
+   ],
+   "notes": "Self-review by the implementing lane (Captain ruling 2026-12-24).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending)",
+   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",

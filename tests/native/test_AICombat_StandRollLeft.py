@@ -7,7 +7,20 @@ exists this case records the fault on a zeroed block and skips.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 
 def test_AICombat_StandRollLeft_against_retail(h) -> None:
     human = h.alloc(bytes(0x5000))
     h.check("AICombat_StandRollLeft", [human], watch={human: 0x5000})
+
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SOURCE = REPO_ROOT / "src/ai/AICombat_StandRollLeft.c"
+
+
+def test_AICombat_StandRollLeft_body_is_the_recovered_one() -> None:
+    """The body this test covers is the committed source file and nothing else."""
+    assert SOURCE.is_file(), f"{SOURCE} is missing"
+    body = SOURCE.read_text()
+    assert "AICombat_StandRollLeft(" in body, "AICombat_StandRollLeft is not defined in {SOURCE}"

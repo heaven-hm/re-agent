@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 794 |
-| - oracle bucket | 794 |
+| VERIFIED (total) | 799 |
+| - oracle bucket | 799 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 794 |
+| VERIFIED | 799 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -9604,6 +9604,66 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Afterburner_DrawPrim` @ `0x0042C4B0`
+
+- Source: `src/afterburner/Afterburner_DrawPrim.c`
+- Test: `tests/native/test_Afterburner_DrawPrim.py::test_Afterburner_DrawPrim_logs_the_prim_words`
+- Oracle provenance: US retail 0x0042C4B0 reads the words at prim+0x10..+0x20, follows the pointer at prim+0xc to read +0x48, and calls Debug_Log with eight arguments. Active because Debug_Log is registered in tools/no_stack_arg_callees.txt.
+- Fixture provenance: The fixture seeds prim+0xc with an in-buffer pointer and a non-zero word at its +0x48 so all eight logged arguments are distinct.
+- Observables compared: eax against retail, the 0x200-byte Prim block byte for byte
+- Side effects: logs through Debug_Log and returns
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: Only the Debug_Log return path is exercised.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
+
+### `HumanAttach_Run` @ `0x00465AE0`
+
+- Source: `src/human/HumanAttach_Run.c`
+- Test: `tests/native/test_HumanAttach_Run.py::test_HumanAttach_Run_logs_an_unattached_object`
+- Oracle provenance: US retail 0x00465AE0 reads the attached flag at humanAttach+0x138; when it is zero it calls Debug_Log with the object and returns. Active because Debug_Log is registered in tools/no_stack_arg_callees.txt.
+- Fixture provenance: The fixture passes a zeroed 0x140-byte HumanAttach block so the attached flag is zero and the Debug_Log return path is the one taken.
+- Observables compared: eax against retail, the 0x140-byte HumanAttach block byte for byte
+- Side effects: logs through Debug_Log and returns
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: Only the Debug_Log return path is exercised.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
+
+### `GunCasing_DeleteHandler` @ `0x004784F0`
+
+- Source: `src/weapon/GunCasing_DeleteHandler.c`
+- Test: `tests/native/test_GunCasing_DeleteHandler.py::test_GunCasing_DeleteHandler_removes_the_casing_from_the_world`
+- Oracle provenance: US retail 0x004784F0 reads the world from the game global at 0x0057BABC (through Game_GetWorld) and removes the casing from the world's dynamic-cube list. Active because Game_GetWorld is registered in tools/no_stack_arg_callees.txt.
+- Fixture provenance: The fixture seeds the game global with the allocated Game block and its 0x20 world pointer with a 0x4000-byte world block.
+- Observables compared: eax against retail, the casing block and the world block byte for byte
+- Side effects: logs through Debug_Log and returns
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: Only the Debug_Log return path is exercised.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
+
+### `ParamQTaskNote_Paste` @ `0x004EF830`
+
+- Source: `src/script/ParamQTaskNote_Paste.c`
+- Test: `tests/native/test_ParamQTaskNote_Paste.py::test_ParamQTaskNote_Paste_logs_the_source_word`
+- Oracle provenance: US retail 0x004EF830 reads the word the source pointer points at and calls Debug_Log with it and the data pointer. Active because Debug_Log is registered in tools/no_stack_arg_callees.txt.
+- Fixture provenance: The fixture seeds the source word with 0x1234 so the logged value is not zero.
+- Observables compared: eax against retail, the 0x40-byte data block and the 4-byte source word byte for byte
+- Side effects: logs through Debug_Log and returns
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: Only the Debug_Log return path is exercised.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
+
+### `SkyTask_Render` @ `0x0052C7A0`
+
+- Source: `src/fx/SkyTask_Render.c`
+- Test: `tests/native/test_SkyTask_Render.py::test_SkyTask_Render_logs_the_task_words`
+- Oracle provenance: US retail 0x0052C7A0 reads skyTask+0x6c and skyTask+0x70 and calls Debug_Log (0x004C1780) with them, then returns. It is active now because Debug_Log is registered in tools/no_stack_arg_callees.txt.
+- Fixture provenance: The fixture seeds the SkyTask block at 0x0052C7A0's object with the two words set to 0x11111111 and 0x22222222 so Debug_Log receives a non-zero argument pair.
+- Observables compared: eax against retail, the 0x80-byte SkyTask block byte for byte
+- Side effects: logs through Debug_Log and returns
+- Test result: The dedicated differential case passes against the retail oracle (h.check IDENTICAL); a golden vector recorded from the same case rides with the activation.
+- Limitations: Only the Debug_Log return path is exercised.
+- Notes: Self-review by the implementing lane (Captain ruling 2026-12-24).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -9706,7 +9766,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2197 retail-evidenced functions; only the entries
+1. Manually inspect the 2202 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

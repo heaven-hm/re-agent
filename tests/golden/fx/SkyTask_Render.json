@@ -1,0 +1,71 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SkyTask_Render_logs_the_task_words-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111122222222000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "85f75f14ab93e0e5b9c773be95809077317a18870d79eaebedf8beb88c8bb72c",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111111122222222000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SkyTask_Render:0",
+    "test_node": "tests/native/test_SkyTask_Render.py::test_SkyTask_Render_logs_the_task_words"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3ec0eb660bb594fb0195180984ffe036dea1b15132325b17c5420c3f70cf11d7",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:06:35Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "613f55aab16a76519fca16470f44410be6a91db9e6b4c243face763a3e85e8ba",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@265d0bbc1"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5425056,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "fx",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void SkyTask_Render(SkyTask * skyTask)",
+  "source": "src/fx/SkyTask_Render.c",
+  "symbol": "SkyTask_Render"
+ }
+}

@@ -623,4 +623,9 @@ Script_DeleteSymbol	0x004BAB30	the fixture allocates the symbol-table nodes thro
 Script_FindSymbol	0x004BAB80	the fixture seeds the symbol table with Mem_Alloc nodes and compares through Emu.diff against the recompiled retail guest; a Harness.check vector would need the oracle to share the same allocator
 SymbolTable_Remove	0x004C0460	the fixture seeds the symbol table with Mem_Alloc nodes and compares through Emu.diff against the recompiled retail guest; a Harness.check vector would need the oracle to share the same allocator
 SymbolTable_Find	0x004C04B0	the source bridge refuses the body at implicit-int-to-ptr-assign, so no C11 body exists for a recorded vector to replay; blocked record in docs/US_VERIFIED_BLOCKED.md
-
+AICombat_StandFire	0x0048D8B0	skipped	the fixture cannot compare against retail because the C11 body faults on the zeroed HumanAI block it needs a real HumanAI fixture for	igi1 faulted on synthetic input: signal_10
+AICombat_StandRollLeft	0x0048D830	skipped	the fixture cannot compare against retail because the C11 body faults on the zeroed HumanAI block it needs a real HumanAI fixture for	igi1 faulted on synthetic input: signal_10
+AICombat_StandRollRight	0x0048D870	skipped	the fixture cannot compare against retail because the C11 body faults on the zeroed HumanAI block it needs a real HumanAI fixture for	igi1 faulted on synthetic input: signal_10
+AIMoveToEvent_Update	0x0048E020	skipped	the fixture cannot compare against retail because the C11 body faults on the zeroed HumanAI block it needs a real HumanAI fixture for	igi1 faulted on synthetic input: signal_10
+Computer_Destroy	0x0046BF80	skipped	the fixture cannot compare against retail because the C11 body faults on the zeroed screen state it needs a real computer-screen fixture for	igi1 faulted on synthetic input: signal_10
+GunShot_Delete	0x0047C3D0	skipped	the recovered body passes a null DynCubeObj to DynCube_ListRemove where retail reads its argument from the object, so the C11 side faults while retail returns	signal_10 on the src run

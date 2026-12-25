@@ -4138,3 +4138,57 @@ Members (1):
   differential can exist; the corrected read is instruction-justified (`0x004C04B5` reads the
   bucket word) and pinned by the tripwire test.
 - **Stage:** implicit-int-to-ptr-assign
+
+## AICombat_StandFire — 0x0048D8B0 — BLOCKED
+
+- **Status:** BLOCKED (active via `tools/no_stack_arg_callees.txt`, no completed US retail comparison).
+- **Source:** `src/ai/AICombat_StandFire.c`.
+- **Why:** the body reads the HumanAI block and calls HumanAI_GetTargetPos (through the pointer chain at humanAI+0x3aa8) and AICombat_Fire; a zeroed HumanAI block faults the C11 side (signal_10).
+- **What would unblock it:** a HumanAI fixture laying out the dynamic-cube pointer chain at humanAI+0x3aa8 and the action state AICombat_Fire reads.
+- **Current test state:** `tests/native/test_AICombat_StandFire.py` skips with the reason above; it is not counted as a pass anywhere.
+
+
+## AICombat_StandRollLeft — 0x0048D830 — BLOCKED
+
+- **Status:** BLOCKED (active via `tools/no_stack_arg_callees.txt`, no completed US retail comparison).
+- **Source:** `src/ai/AICombat_StandRollLeft.c`.
+- **Why:** the body reads the HumanAI block and calls HumanAI_GetTargetPos and AICombat_Fire; a zeroed HumanAI block faults the C11 side (signal_10).
+- **What would unblock it:** a HumanAI fixture laying out the dynamic-cube pointer chain at humanAI+0x3aa8 and the action state AICombat_Fire reads.
+- **Current test state:** `tests/native/test_AICombat_StandRollLeft.py` skips with the reason above; it is not counted as a pass anywhere.
+
+
+## AICombat_StandRollRight — 0x0048D870 — BLOCKED
+
+- **Status:** BLOCKED (active via `tools/no_stack_arg_callees.txt`, no completed US retail comparison).
+- **Source:** `src/ai/AICombat_StandRollRight.c`.
+- **Why:** the body reads the HumanAI block and calls HumanAI_GetTargetPos and AICombat_Fire; a zeroed HumanAI block faults the C11 side (signal_10).
+- **What would unblock it:** a HumanAI fixture laying out the dynamic-cube pointer chain at humanAI+0x3aa8 and the action state AICombat_Fire reads.
+- **Current test state:** `tests/native/test_AICombat_StandRollRight.py` skips with the reason above; it is not counted as a pass anywhere.
+
+
+## AIMoveToEvent_Update — 0x0048E020 — BLOCKED
+
+- **Status:** BLOCKED (active via `tools/no_stack_arg_callees.txt`, no completed US retail comparison).
+- **Source:** `src/ai/AIMoveToEvent_Update.c`.
+- **Why:** the body reads the HumanAI block and the AIAction; a zeroed pair faults the C11 side (signal_10).
+- **What would unblock it:** a HumanAI plus AIAction fixture with the action fields this update reads.
+- **Current test state:** `tests/native/test_AIMoveToEvent_Update.py` skips with the reason above; it is not counted as a pass anywhere.
+
+
+## Computer_Destroy — 0x0046BF80 — BLOCKED
+
+- **Status:** BLOCKED (active via `tools/no_stack_arg_callees.txt`, no completed US retail comparison).
+- **Source:** `src/menu/Computer_Destroy.c`.
+- **Why:** the body goes through ComputerMenu_Get, GameScreen_GetView and the DynCube list; a zeroed computer block faults the C11 side (signal_10).
+- **What would unblock it:** a fixture laying out the computer screen state and the world object it removes from.
+- **Current test state:** `tests/native/test_Computer_Destroy.py` skips with the reason above; it is not counted as a pass anywhere.
+
+
+## GunShot_Delete — 0x0047C3D0 — BLOCKED
+
+- **Status:** BLOCKED (active via `tools/no_stack_arg_callees.txt`, no completed US retail comparison).
+- **Source:** `src/weapon/GunShot_Delete.c`.
+- **Why:** the recovered body passes a null DynCubeObj to DynCube_ListRemove where retail reads its argument from the object, so the C11 side faults (signal_10) while retail returns.
+- **What would unblock it:** recovering the DynCubeObj argument retail passes to DynCube_ListRemove and updating the body.
+- **Current test state:** `tests/native/test_GunShot_Delete.py` skips with the reason above; it is not counted as a pass anywhere.
+
