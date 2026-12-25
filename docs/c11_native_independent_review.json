@@ -302767,6 +302767,958 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundDefGroup_SetVolume",
+   "address": "0x004EB780",
+   "module": "sound",
+   "source": "src/sound/SoundDefGroup_SetVolume.c",
+   "signature": "void SoundDefGroup_SetVolume(SoundDefGroup * soundDefGroup, void * dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundDefGroup_SetVolume.py::test_SoundDefGroup_SetVolume_forwards_to_the_event_handler",
+    "tests/native/test_SoundDefGroup_SetVolume.py::test_SoundDefGroup_SetVolume_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_SoundDefGroup_SetVolume.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundDefGroup_SetVolume.py::test_SoundDefGroup_SetVolume_forwards_to_the_event_handler": "handwritten",
+    "tests/native/test_SoundDefGroup_SetVolume.py::test_SoundDefGroup_SetVolume_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_SoundDefGroup_SetVolume.py"
+    ],
+    "setup": [
+     "tests/native/test_SoundDefGroup_SetVolume.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundDefGroup_SetVolume.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004EB780: SoundDefGroup_SetVolume"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundDefGroup_SetVolume.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "8efcd6b5b",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SoundDefGroup_SetVolume.py::test_SoundDefGroup_SetVolume_forwards_to_the_event_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004EB780: .",
+    "fixture_provenance": "Seeds gSoundSetVolumeEvent at 0x00548817 with a non-0xFF event byte (avoiding TaskEvent_Alloc), the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing."
+    ],
+    "side_effects": [
+     "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundDefGroup_SetPitch",
+   "address": "0x004EB810",
+   "module": "sound",
+   "source": "src/sound/SoundDefGroup_SetPitch.c",
+   "signature": "void SoundDefGroup_SetPitch(SoundDefGroup * soundDefGroup, void * dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundDefGroup_SetPitch.py::test_SoundDefGroup_SetPitch_forwards_to_the_event_handler",
+    "tests/native/test_SoundDefGroup_SetPitch.py::test_SoundDefGroup_SetPitch_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_SoundDefGroup_SetPitch.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundDefGroup_SetPitch.py::test_SoundDefGroup_SetPitch_forwards_to_the_event_handler": "handwritten",
+    "tests/native/test_SoundDefGroup_SetPitch.py::test_SoundDefGroup_SetPitch_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_SoundDefGroup_SetPitch.py"
+    ],
+    "setup": [
+     "tests/native/test_SoundDefGroup_SetPitch.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundDefGroup_SetPitch.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004EB810: SoundDefGroup_SetPitch"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundDefGroup_SetPitch.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "8efcd6b5b",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SoundDefGroup_SetPitch.py::test_SoundDefGroup_SetPitch_forwards_to_the_event_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004EB810: .",
+    "fixture_provenance": "Seeds gSoundSetPitchEvent at 0x00548818 with a non-0xFF event byte (avoiding TaskEvent_Alloc), the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing."
+    ],
+    "side_effects": [
+     "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundDefGroup_SetGlobal",
+   "address": "0x004EB8A0",
+   "module": "sound",
+   "source": "src/sound/SoundDefGroup_SetGlobal.c",
+   "signature": "void SoundDefGroup_SetGlobal(SoundDefGroup * soundDefGroup, void * dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundDefGroup_SetGlobal.py::test_SoundDefGroup_SetGlobal_forwards_to_the_event_handler",
+    "tests/native/test_SoundDefGroup_SetGlobal.py::test_SoundDefGroup_SetGlobal_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_SoundDefGroup_SetGlobal.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundDefGroup_SetGlobal.py::test_SoundDefGroup_SetGlobal_forwards_to_the_event_handler": "handwritten",
+    "tests/native/test_SoundDefGroup_SetGlobal.py::test_SoundDefGroup_SetGlobal_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_SoundDefGroup_SetGlobal.py"
+    ],
+    "setup": [
+     "tests/native/test_SoundDefGroup_SetGlobal.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundDefGroup_SetGlobal.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004EB8A0: SoundDefGroup_SetGlobal"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundDefGroup_SetGlobal.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "8efcd6b5b",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SoundDefGroup_SetGlobal.py::test_SoundDefGroup_SetGlobal_forwards_to_the_event_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004EB8A0: .",
+    "fixture_provenance": "Seeds gSoundSetGlobalEvent at 0x0054881B with a non-0xFF event byte (avoiding TaskEvent_Alloc), the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing."
+    ],
+    "side_effects": [
+     "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundSysDef_Find",
+   "address": "0x004E5F70",
+   "module": "sound",
+   "source": "src/sound/SoundSysDef_Find.c",
+   "signature": "void SoundSysDef_Find(Task * task2, SoundFindArg * soundFindArg)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundSysDef_Find.py::test_SoundSysDef_Find_forwards_to_the_event_handler",
+    "tests/native/test_SoundSysDef_Find.py::test_SoundSysDef_Find_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_SoundSysDef_Find.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundSysDef_Find.py::test_SoundSysDef_Find_forwards_to_the_event_handler": "handwritten",
+    "tests/native/test_SoundSysDef_Find.py::test_SoundSysDef_Find_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_SoundSysDef_Find.py"
+    ],
+    "setup": [
+     "tests/native/test_SoundSysDef_Find.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundSysDef_Find.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E5F70: SoundSysDef_Find"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundSysDef_Find.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "8efcd6b5b",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SoundSysDef_Find.py::test_SoundSysDef_Find_forwards_to_the_event_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E5F70: .",
+    "fixture_provenance": "Seeds gSoundFindEvent at 0x00548814 with a non-0xFF event byte (avoiding TaskEvent_Alloc), the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer and the caller SoundFindArg pointer in that order; an empty list calls nothing."
+    ],
+    "side_effects": [
+     "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "MenuItem_ForwardPointer",
+   "address": "0x00505850",
+   "module": "menu",
+   "source": "src/menu/MenuItem_ForwardPointer.c",
+   "signature": "void MenuItem_ForwardPointer(MenuItem * menuItem, void * dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_MenuItem_ForwardPointer.py::test_MenuItem_ForwardPointer_forwards_to_the_event_handler",
+    "tests/native/test_MenuItem_ForwardPointer.py::test_MenuItem_ForwardPointer_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_MenuItem_ForwardPointer.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_MenuItem_ForwardPointer.py::test_MenuItem_ForwardPointer_forwards_to_the_event_handler": "handwritten",
+    "tests/native/test_MenuItem_ForwardPointer.py::test_MenuItem_ForwardPointer_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_MenuItem_ForwardPointer.py"
+    ],
+    "setup": [
+     "tests/native/test_MenuItem_ForwardPointer.py"
+    ],
+    "direct_check": [
+     "tests/native/test_MenuItem_ForwardPointer.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00505850: MenuItem_ForwardPointer"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/MenuItem_ForwardPointer.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "8efcd6b5b",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_MenuItem_ForwardPointer.py::test_MenuItem_ForwardPointer_forwards_to_the_event_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00505850: .",
+    "fixture_provenance": "Seeds globalData_0054e70a with a non-zero event byte, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing."
+    ],
+    "side_effects": [
+     "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "MenuItem_Commit",
+   "address": "0x00505710",
+   "module": "menu",
+   "source": "src/menu/MenuItem_Commit.c",
+   "signature": "void MenuItem_Commit(MenuItem * menuItem, void * dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_MenuItem_Commit.py::test_MenuItem_Commit_forwards_and_clears_the_flag",
+    "tests/native/test_MenuItem_Commit.py::test_MenuItem_Commit_latches_the_pending_choice"
+   ],
+   "test_files": [
+    "tests/native/test_MenuItem_Commit.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_MenuItem_Commit.py::test_MenuItem_Commit_forwards_and_clears_the_flag": "handwritten",
+    "tests/native/test_MenuItem_Commit.py::test_MenuItem_Commit_latches_the_pending_choice": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_MenuItem_Commit.py"
+    ],
+    "setup": [
+     "tests/native/test_MenuItem_Commit.py"
+    ],
+    "direct_check": [
+     "tests/native/test_MenuItem_Commit.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_MenuItem_Commit.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00505710: MenuItem_Commit"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/MenuItem_Commit.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "8efcd6b5b",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_MenuItem_Commit.py::test_MenuItem_Commit_forwards_and_clears_the_flag",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00505710: .",
+    "fixture_provenance": "Seeds globalData_0054e71c with a non-zero event byte, the +0x4d flag byte, the +0x4e pending choice byte, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty with a clear flag.",
+    "observables": [
+     "the handler receives the list-head pointer and the caller data pointer in that order; +0x4e latches 1 when the +0x4d flag is set, otherwise the sign-extended +0x4e byte, and +0x4d is cleared after the walk."
+    ],
+    "side_effects": [
+     "walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then clears the +0x4d byte."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "TypeWriterBox_Restart",
+   "address": "0x0041A9F0",
+   "module": "menu",
+   "source": "src/menu/TypeWriterBox_Restart.c",
+   "signature": "void TypeWriterBox_Restart(TypeWriterBox * typeWriterBox)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TypeWriterBox_Restart.py::test_TypeWriterBox_Restart_forwards_and_resets_the_counters",
+    "tests/native/test_TypeWriterBox_Restart.py::test_TypeWriterBox_Restart_still_resets_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_TypeWriterBox_Restart.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TypeWriterBox_Restart.py::test_TypeWriterBox_Restart_forwards_and_resets_the_counters": "handwritten",
+    "tests/native/test_TypeWriterBox_Restart.py::test_TypeWriterBox_Restart_still_resets_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_TypeWriterBox_Restart.py"
+    ],
+    "setup": [
+     "tests/native/test_TypeWriterBox_Restart.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TypeWriterBox_Restart.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_TypeWriterBox_Restart.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0041A9F0: TypeWriterBox_Restart"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/TypeWriterBox_Restart.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "8efcd6b5b",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_TypeWriterBox_Restart.py::test_TypeWriterBox_Restart_forwards_and_resets_the_counters",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0041A9F0: .",
+    "fixture_provenance": "Seeds MenuWindow_GetLoadEvent at 0x0053B914 with a non-zero event byte, the 0x00A96AE0 handler slot, a head/node list and non-zero counters at +0x60..+0x74; a second case leaves the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer alone; the counters at +0x60, +0x64, +0x68, +0x70 and +0x74 are cleared and +0x6c becomes 0x10 after the walk."
+    ],
+    "side_effects": [
+     "walks the +8 list through the 0x00AFA6E0 depth stack with a one-argument igi_call_guest, then resets the rollout counters."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Sector_WorldAdd",
+   "address": "0x004DE770",
+   "module": "world",
+   "source": "src/world/Sector_WorldAdd.c",
+   "signature": "void Sector_WorldAdd(Sector * sector, void ** dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Sector_WorldAdd.py::test_Sector_WorldAdd_forwards_to_the_event_handler",
+    "tests/native/test_Sector_WorldAdd.py::test_Sector_WorldAdd_skips_an_empty_list",
+    "tests/native/test_Sector_WorldAdd.py::test_Sector_WorldAdd_skips_without_a_carrier"
+   ],
+   "test_files": [
+    "tests/native/test_Sector_WorldAdd.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Sector_WorldAdd.py::test_Sector_WorldAdd_forwards_to_the_event_handler": "handwritten",
+    "tests/native/test_Sector_WorldAdd.py::test_Sector_WorldAdd_skips_an_empty_list": "handwritten",
+    "tests/native/test_Sector_WorldAdd.py::test_Sector_WorldAdd_skips_without_a_carrier": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_Sector_WorldAdd.py"
+    ],
+    "setup": [
+     "tests/native/test_Sector_WorldAdd.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Sector_WorldAdd.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004DE770: Sector_WorldAdd"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/Sector_WorldAdd.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "8efcd6b5b",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Sector_WorldAdd.py::test_Sector_WorldAdd_forwards_to_the_event_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DE770: .",
+    "fixture_provenance": "Seeds World_GetEvent0 at 0x00548176, the 0x00A96AE0 handler slot, a carrier object at sector+0xe8 holding the list head at carrier+8, and a head/node list; two further cases leave the list empty and omit the carrier.",
+    "observables": [
+     "the handler receives the list-head pointer and the caller data pointer in that order; an empty list or a null carrier calls nothing."
+    ],
+    "side_effects": [
+     "walks the carrier+8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest."
+    ],
+    "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -305047,8 +305999,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 985,
-  "VERIFIED_oracle_bucket": 985,
+  "VERIFIED_total": 993,
+  "VERIFIED_oracle_bucket": 993,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -305056,7 +306008,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2641
+  "total_records": 2649
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -305070,7 +306022,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 985,
+  "VERIFIED": 993,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
