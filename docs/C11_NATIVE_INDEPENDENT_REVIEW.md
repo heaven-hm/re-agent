@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1081 |
-| - oracle bucket | 1081 |
+| VERIFIED (total) | 1083 |
+| - oracle bucket | 1083 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1081 |
+| VERIFIED | 1083 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13048,6 +13048,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The size argument is not exercised as a bound: retail's body does not read it, and the fixture always passes a buffer larger than the source.
 - Notes: The decompiled body mixed host pointers with guest addresses in its index arithmetic; the rewrite keeps every offset in guest space through igi_ptr.
 
+### `Grid_Clear` @ `0x004B7C40`
+
+- Source: `src/render/Grid_Clear.c`
+- Test: `tests/native/test_Grid_Clear.py::test_Grid_Clear`
+- Oracle provenance: US retail 0x004B7C40: mov edx,[esp+4]; push esi; push edi; xor eax,eax; movsx ecx,word [edx+6]; mov edi,[edx+0xc]; shl ecx,1; mov esi,ecx; shr ecx,2; rep stosd; mov ecx,esi; and ecx,3; rep stosb; movsx ecx,word [edx+4]; movsx eax,word [edx+6]; imul ecx,eax; lea edi,[edx+0x10]; mov edx,ecx; xor eax,eax; shr ecx,2; rep stosd; mov ecx,edx; and ecx,3; rep stosb; pop edi; pop esi; ret.
+- Fixture provenance: Three cases seed a 0x50-byte grid header (int16 columns at +4, int16 rows at +6, pixel buffer pointer at +0xC) and a 0x40-byte pixel buffer, both pre-filled 0xA5, with (columns, rows) 5/3, 1/1 and 7/4; the watch covers the header block and the pixel buffer.
+- Observables compared: the pointer-buffer fill of rows*2 bytes, the inline fill of columns*rows bytes at grid+0x10
+- Side effects: zeroes the pixel buffer and the inline block at grid+0x10
+- Test result: 3 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded.
+- Limitations: Only non-negative sizes are exercised: retail sign-extends both words, so a negative word would drive a huge rep stos on both sides.
+- Notes: Gate-fail row cleared with a recorded retail differential; the body was rewritten with guest addresses (the recovered pointer-to-pointer read was a guest-read-width refusal, and a comment wording that read as a nested deref was reworded).
+
+### `BoneObj_SetOrientation` @ `0x004D5790`
+
+- Source: `src/anim/BoneObj_SetOrientation.c`
+- Test: `tests/native/test_BoneObj_SetOrientation.py::test_BoneObj_SetOrientation`
+- Oracle provenance: US retail 0x004D5790: mov eax,[esp+4]; mov ecx,[esp+8]; mov edx,[esp+0xc]; push esi; mov esi,[esp+0x14]; push edi; mov [eax],ecx; lea edi,[eax+8]; mov ecx,5; mov [eax+4],edx; rep movsd; pop edi; pop esi; ret -- eax is left untouched.
+- Fixture provenance: Two cases pass an OrientData block pre-filled 0x5A and a 5-dword quaternion (bone/mode 3/7 and 0/1, quats 0x11111111.. and 0xDEADBEEF/0/0x7F800000/0xFFC00000/0x80000000), watching the 0x28-byte out block.
+- Observables compared: the 0x28-byte OrientData block (bone, mode, five quaternion dwords)
+- Side effects: writes the 0x1c-byte OrientData record
+- Test result: 2 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded.
+- Limitations: none recorded
+- Notes: Gate-fail row cleared with a recorded retail differential; the decompiled body built host pointers from the guest address (implicit-int-to-ptr-assign) and was rewritten with guest addresses plus explicit igi_ptr stores.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13150,7 +13174,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2478 retail-evidenced functions; only the entries
+1. Manually inspect the 2480 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
