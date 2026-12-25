@@ -1,0 +1,165 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SCameraControl_RemoveSymbols_removes_its_symbols-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5490304,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "5c010002"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "495e569c4963e8f5b9dfa669076a97a6a98ee98ffb91a3c2bd6421caaa6656ac",
+   "inputs": {
+    "args": [
+     33554780
+    ],
+    "mem": [
+     {
+      "addr": 5490304,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SCameraControl_RemoveSymbols:0",
+    "test_node": "tests/native/test_SCameraControl_RemoveSymbols.py::test_SCameraControl_RemoveSymbols_removes_its_symbols"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SCameraControl_RemoveSymbols_keeps_symbols_when_inactive-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5490304,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "495e569c4963e8f5b9dfa669076a97a6a98ee98ffb91a3c2bd6421caaa6656ac",
+   "inputs": {
+    "args": [
+     33554780
+    ],
+    "mem": [
+     {
+      "addr": 5490304,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SCameraControl_RemoveSymbols:1",
+    "test_node": "tests/native/test_SCameraControl_RemoveSymbols.py::test_SCameraControl_RemoveSymbols_keeps_symbols_when_inactive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "b9bf9c42b401a62445843cf32320b018f0229d67dac1e2dafdd9a648de3a745e",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T11:49:27Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "051c8ecd6feb0f21d13189aa077771cb6f5bd94561267cc2b5df5ffe3d844823",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@07ff89b76"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4460336,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "scameracontrol",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void SCameraControl_RemoveSymbols(SCameraControl * sCameraControl)",
+  "source": "src/scameracontrol/SCameraControl_RemoveSymbols.c",
+  "symbol": "SCameraControl_RemoveSymbols"
+ }
+}

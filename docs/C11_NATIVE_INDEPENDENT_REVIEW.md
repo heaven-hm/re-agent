@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1038 |
-| - oracle bucket | 1038 |
+| VERIFIED (total) | 1046 |
+| - oracle bucket | 1046 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1038 |
+| VERIFIED | 1046 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12532,6 +12532,102 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Radio_Deactivate` @ `0x0043B250`
+
+- Source: `src/radio/Radio_Deactivate.c`
+- Test: `tests/native/test_Radio_Deactivate.py::test_Radio_Deactivate_removes_its_symbols`
+- Oracle provenance: Retail 0043B250: sub esp,0xc0; guard `mov al,[esi+0x241]; test al,al; je`; calls ExplodeObject_GetType (0x481340), masks di to 0xffff, calls Level_GetDeactivateEvent (0x4f1220), indexes 0x00A96AE0+(type+event*0x180)*4 and calls the handler with the radio; then Task_GetName (0x4f1270), removes 0x53b68c isOn through Game_DataSymbolLoad (0x4a53b3) and Script_RemoveSymbol (0x4b80a0), and clears [esi+0x241] after the removal. Ret c3.
+- Fixture provenance: tests/native/test_Radio_Deactivate.py seeds the symbol table with the task's isOn symbol plus an unrelated symbol, a task block with type 0 at +0x1C and the activation byte at +0x241, the getter global ExplodeObject_GetType 0x0054097C=9 and Level_GetDeactivateEvent 0x0054DDAC=5, and the active recorder AppContext_SethWnd (0x0048F0E0) in the handler slot; a second case leaves the activation byte 0.
+- Observables compared: the symbol table after the call versus retail, the activation byte at radio+0x241 (cleared after the symbol removal, untouched when inactive), the handler-recorded argument at 0x005C8BC4 versus retail
+- Side effects: calls the type/event-selected handler through igi_call_guest with the radio, removes the isOn task symbol
+- Test result: 2 dedicated differential cases green against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.
+- Notes: The decompiler emitted a CodePointer table call; it is now igi_guest_code_pointer + igi_call_guest, with the two buffers in a 0xc0 guest stack frame.
+
+### `Generator_Deactivate` @ `0x0043B790`
+
+- Source: `src/generator/Generator_Deactivate.c`
+- Test: `tests/native/test_Generator_Deactivate.py::test_Generator_Deactivate_removes_its_symbols`
+- Oracle provenance: Retail 0043B790: sub esp,0xc0; guard `mov al,[esi+0x23d]; test al,al; je`; calls ExplodeObject_GetType (0x481340), masks di to 0xffff, calls Level_GetDeactivateEvent (0x4f1220), indexes 0x00A96AE0+(type+event*0x180)*4 and calls the handler with the generator; then Task_GetName (0x4f1270), removes 0x53b68c isOn and 0x53c30c nBackupTimer through Game_DataSymbolLoad (0x4a53b3) and Script_RemoveSymbol (0x4b80a0), and clears [esi+0x23d] after the removals. Ret c3.
+- Fixture provenance: tests/native/test_Generator_Deactivate.py seeds the symbol table with the task's two symbols plus an unrelated symbol, a task block with type 0 at +0x1C and the activation byte at +0x23d, the getter global ExplodeObject_GetType 0x0054097C=9 and Level_GetDeactivateEvent 0x0054DDAC=5, and the active recorder AppContext_SethWnd (0x0048F0E0) in the handler slot; a second case leaves the activation byte 0.
+- Observables compared: the symbol table after the call versus retail, the activation byte at generator+0x23d (cleared after the symbol removals, untouched when inactive), the handler-recorded argument at 0x005C8BC4 versus retail
+- Side effects: calls the type/event-selected handler through igi_call_guest with the generator, removes the isOn and nBackupTimer task symbols
+- Test result: 2 dedicated differential cases green against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.
+- Notes: The decompiler emitted a CodePointer table call; it is now igi_guest_code_pointer + igi_call_guest, with the two buffers in a 0xc0 guest stack frame.
+
+### `Elevator_Deactivate` @ `0x0043E0A0`
+
+- Source: `src/world/Elevator_Deactivate.c`
+- Test: `tests/native/test_Elevator_Deactivate.py::test_Elevator_Deactivate_removes_its_symbols`
+- Oracle provenance: Retail 0043E0A0: sub esp,0xc0; guard `mov al,[edi+0x1c0]; test al,al; je`; Task_GetName (0x4f1270), clears [edi+0x1c0], then removes 0x53c460 vFloor, 0x53c450 vLastFloor, 0x53c43c isWantedFloor%d for esi=0..9 (a four-argument Game_DataSymbolLoad call 0x4a53b3 with the index in the vararg slot), 0x53c42c nInactive, 0x53c41c nWantedFloor, 0x53c410 isMoving, 0x53c404 isStart and 0x53c3f8 isStop through Game_DataSymbolLoad and Script_RemoveSymbol (0x4b80a0), then clears [edi+0x1c0] again. Ret c3.
+- Fixture provenance: tests/native/test_Elevator_Deactivate.py seeds the symbol table with the task's seventeen symbols (vFloor, vLastFloor, isWantedFloor0-9, nInactive, nWantedFloor, isMoving, isStart, isStop) plus an unrelated symbol, and a task block with type 0 at +0x1C and the activation byte at +0x1c0; a second case leaves the activation byte 0.
+- Observables compared: the symbol table after the call versus retail (all seventeen names removed, the unrelated symbol kept), the activation byte at elevator+0x1c0 (cleared, untouched when inactive)
+- Side effects: removes seventeen task symbols including the ten traversed isWantedFloor indices
+- Test result: 2 dedicated differential cases green against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.
+- Notes: The 4-argument Game_DataSymbolLoad call is a variadic call to the 3-parameter recovered declaration, which the bridge rejects at call-arity-mismatch; the body now calls it through igi_guest_function + igi_call_guest with four argument words, so the guest implementation formats the index.
+
+### `AlarmControl_Deactivate` @ `0x00440B20`
+
+- Source: `src/world/AlarmControl_Deactivate.c`
+- Test: `tests/native/test_AlarmControl_Deactivate.py::test_AlarmControl_Deactivate_removes_its_symbols`
+- Oracle provenance: Retail 00440B20: sub esp,0xc0; guard `mov al,[esi+0x2a8]; test al,al; je`; calls Terminal_GetType (0x443e80), masks di to 0xffff, calls Level_GetDeactivateEvent (0x4f1220), indexes 0x00A96AE0+(type+event*0x180)*4 and calls the handler with the alarm; then Task_GetName (0x4f1270), clears [esi+0x2a8], and removes the three symbols 0x53c570 isTrigger, 0x53c564 isAlarm and 0x53c550 nTriggerLastTick through Game_DataSymbolLoad (0x4a53b3) and Script_RemoveSymbol (0x4b80a0). Ret c3.
+- Fixture provenance: tests/native/test_AlarmControl_Deactivate.py seeds the symbol table with the task's three symbols plus an unrelated symbol, a task block with type 0 at +0x1C and the activation byte at +0x2a8, the getter global Terminal_GetType 0x0053C680=9 and Level_GetDeactivateEvent 0x0054DDAC=5, and the active recorder AppContext_SethWnd (0x0048F0E0) in the handler slot; a second case leaves the activation byte 0.
+- Observables compared: the symbol table after the call versus retail, the activation byte at alarm+0x2a8 (cleared when active, untouched when inactive), the handler-recorded argument at 0x005C8BC4 versus retail
+- Side effects: calls the type/event-selected handler through igi_call_guest with the alarm, removes three task symbols
+- Test result: 2 dedicated differential cases green against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.
+- Notes: The decompiler emitted a CodePointer table call; it is now igi_guest_code_pointer + igi_call_guest, with the two buffers in a 0xc0 guest stack frame.
+
+### `SCameraControl_RemoveSymbols` @ `0x00440F30`
+
+- Source: `src/scameracontrol/SCameraControl_RemoveSymbols.c`
+- Test: `tests/native/test_SCameraControl_RemoveSymbols.py::test_SCameraControl_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: Retail 00440F30: sub esp,0xc0; guard `mov al,[esi+0x2a1]; test al,al; je`; calls Terminal_GetType (0x443e80), masks di to 0xffff, calls Level_GetDeactivateEvent (0x4f1220), indexes 0x00A96AE0+(type+event*0x180)*4 and calls the handler with the object; then Task_GetName (0x4f1270), clears [esi+0x2a1], and removes the single symbol format 0x53c590 isDetection through Game_DataSymbolLoad (0x4a53b3) and Script_RemoveSymbol (0x4b80a0). Ret c3.
+- Fixture provenance: tests/native/test_SCameraControl_RemoveSymbols.py seeds the symbol table with the task's isDetection symbol plus an unrelated symbol, a task block with type 0 at +0x1C and the activation byte at +0x2a1, the getter global Terminal_GetType 0x0053C680=9 and Level_GetDeactivateEvent 0x0054DDAC=5, and the active recorder AppContext_SethWnd (0x0048F0E0) in the handler slot; a second case leaves the activation byte 0.
+- Observables compared: the symbol table after the call versus retail, the activation byte at camera+0x2a1 (cleared when active, untouched when inactive), the handler-recorded argument at 0x005C8BC4 versus retail
+- Side effects: calls the type/event-selected handler through igi_call_guest with the object, removes the isDetection task symbol
+- Test result: 2 dedicated differential cases green against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.
+- Notes: The decompiler emitted a CodePointer table call; it is now igi_guest_code_pointer + igi_call_guest, with the two buffers in a 0xc0 guest stack frame.
+
+### `Terminal_RemoveSymbols` @ `0x00443B80`
+
+- Source: `src/terminal/Terminal_RemoveSymbols.c`
+- Test: `tests/native/test_Terminal_RemoveSymbols.py::test_Terminal_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: Retail 00443B80: sub esp,0xc0; guard `mov al,[esi+0x248]; test al,al; je`; calls ExplodeObject_GetType (0x481340), masks di to 0xffff, calls Level_GetDeactivateEvent (0x4f1220), computes (event*3)<<7 + type and calls the dword at 0x00A96AE0 + index*4 with the task; then Task_GetName (0x4f1270), clears [esi+0x248], and for each of the five formats (0x53c4f4 isInUse, 0x53c4e4 isLastInUse, 0x53b68c isOn, 0x53c6b0 isHacked, 0x53c69c isHackedThisTick) calls Game_DataSymbolLoad (0x4a53b3) and Script_RemoveSymbol (0x4b80a0). Ret c3.
+- Fixture provenance: tests/native/test_Terminal_RemoveSymbols.py seeds the symbol table with the task's five names plus an unrelated symbol, a task block with type 0 at +0x1C and the activation byte at +0x248, the getter global ExplodeObject_GetType 0x0054097C=9 and Level_GetDeactivateEvent 0x0054DDAC=5, and puts the active recorder AppContext_SethWnd (0x0048F0E0, writes 0x005C8BC4) in the handler slot 0x00A96AE0+(9+5*0x180)*4; a second case leaves the activation byte 0.
+- Observables compared: the symbol table after the call versus retail (five names removed, the unrelated symbol kept), the activation byte at terminal+0x248 (cleared when active, untouched when inactive), the handler-recorded argument at 0x005C8BC4 versus retail
+- Side effects: calls the type/event-selected handler through igi_call_guest with the task, removes five task symbols from the script symbol table
+- Test result: 2 dedicated differential cases green against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.
+- Notes: The decompiler emitted a CodePointer table call; the body now resolves the slot with igi_guest_code_pointer(0x00A96AE0 + ((type + event*0x180) << 2)), calls it through igi_call_guest, and builds both buffers in a 0xc0 guest stack frame.
+
+### `GenericTBA_RemoveSymbols` @ `0x004483F0`
+
+- Source: `src/object/GenericTBA_RemoveSymbols.c`
+- Test: `tests/native/test_GenericTBA_RemoveSymbols.py::test_GenericTBA_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: Retail 004483F0: sub esp,0xc0; guard `mov al,[esi+0x248]; test al,al; je`; calls ExplodeObject_GetType (0x481340), masks di to 0xffff, calls Level_GetDeactivateEvent (0x4f1220), indexes 0x00A96AE0+(type+event*0x180)*4 and calls the handler with the task; then Task_GetName (0x4f1270), clears [esi+0x248], and removes the five formats 0x53c4f4 isInUse, 0x53c4e4 isLastInUse, 0x53b68c isOn, 0x53c804 isFinished and 0x53c7ec isFinishedThisTick through Game_DataSymbolLoad (0x4a53b3) and Script_RemoveSymbol (0x4b80a0). Ret c3.
+- Fixture provenance: tests/native/test_GenericTBA_RemoveSymbols.py seeds the symbol table with the task's five symbols plus an unrelated symbol, a task block with type 0 at +0x1C and the activation byte at +0x248, the getter global ExplodeObject_GetType 0x0054097C=9 and Level_GetDeactivateEvent 0x0054DDAC=5, and the active recorder AppContext_SethWnd (0x0048F0E0) in the handler slot; a second case leaves the activation byte 0.
+- Observables compared: the symbol table after the call versus retail (five names removed, the unrelated symbol kept), the activation byte at task+0x248 (cleared when active, untouched when inactive), the handler-recorded argument at 0x005C8BC4 versus retail
+- Side effects: calls the type/event-selected handler through igi_call_guest with the task, removes five task symbols
+- Test result: 2 dedicated differential cases green against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.
+- Notes: The decompiler emitted a CodePointer table call; it is now igi_guest_code_pointer + igi_call_guest, with the two buffers in a 0xc0 guest stack frame.
+
+### `Siren_RemoveSymbols` @ `0x00449710`
+
+- Source: `src/world/Siren_RemoveSymbols.c`
+- Test: `tests/native/test_Siren_RemoveSymbols.py::test_Siren_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: Retail 00449710: sub esp,0xc0; guard `mov al,[esi+0x2d2]; test al,al; je`; calls ExplodeObject_GetType (0x481340), masks di to 0xffff, calls Level_GetDeactivateEvent (0x4f1220), indexes 0x00A96AE0+(type+event*0x180)*4 and calls the handler with the siren; then Task_GetName (0x4f1270), clears [esi+0x2d2], and removes 0x53b68c isOn and 0x53c734 isLastOn through Game_DataSymbolLoad (0x4a53b3) and Script_RemoveSymbol (0x4b80a0). Ret c3.
+- Fixture provenance: tests/native/test_Siren_RemoveSymbols.py seeds the symbol table with the task's two symbols plus an unrelated symbol, a task block with type 0 at +0x1C and the activation byte at +0x2d2, the getter global ExplodeObject_GetType 0x0054097C=9 and Level_GetDeactivateEvent 0x0054DDAC=5, and the active recorder AppContext_SethWnd (0x0048F0E0) in the handler slot; a second case leaves the activation byte 0.
+- Observables compared: the symbol table after the call versus retail, the activation byte at siren+0x2d2 (cleared when active, untouched when inactive), the handler-recorded argument at 0x005C8BC4 versus retail
+- Side effects: calls the type/event-selected handler through igi_call_guest with the siren, removes the isOn and isLastOn task symbols
+- Test result: 2 dedicated differential cases green against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.
+- Notes: The decompiler emitted a CodePointer table call; it is now igi_guest_code_pointer + igi_call_guest, with the two buffers in a 0xc0 guest stack frame.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -12634,7 +12730,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2435 retail-evidenced functions; only the entries
+1. Manually inspect the 2443 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

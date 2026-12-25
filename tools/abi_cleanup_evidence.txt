@@ -1005,3 +1005,11 @@ HumanView_SetDip	0x004659B0	cdecl	c3 at 0x004659C8 -- `ret` with no immediate, c
 HumanView_SetWeaponAngles	0x004647A0	cdecl	c3 at 0x004647C8 -- `ret` with no immediate, cdecl
 ComputerButtonItem_SetPos	0x0046B7D0	cdecl	c3 at 0x0046B7EC -- `ret` with no immediate, cdecl
 Rain_SetAlpha	0x00499FA0	cdecl	c3 at 0x00499FCC -- `ret` with no immediate, cdecl
+Terminal_RemoveSymbols	0x00443B80	cdecl	bare `ret` at 0x00443C7E -- `ret` with no immediate, cdecl (void Terminal_RemoveSymbols(Terminal * terminal))
+SCameraControl_RemoveSymbols	0x00440F30	cdecl	bare `ret` at 0x00440FA9 -- `ret` with no immediate, cdecl (void SCameraControl_RemoveSymbols(SCameraControl * sCameraControl))
+AlarmControl_Deactivate	0x00440B20	cdecl	bare `ret` at 0x00440BDC -- `ret` with no immediate, cdecl (void AlarmControl_Deactivate(AlarmControl * alarmControl))
+Siren_RemoveSymbols	0x00449710	cdecl	bare `ret` at 0x004497A7 -- `ret` with no immediate, cdecl (void Siren_RemoveSymbols(Siren * siren))
+Generator_Deactivate	0x0043B790	cdecl	bare `ret` at 0x0043B827 -- `ret` with no immediate, cdecl (void Generator_Deactivate(Generator * generator))
+GenericTBA_RemoveSymbols	0x004483F0	cdecl	bare `ret` at 0x004484EE -- `ret` with no immediate, cdecl (void GenericTBA_RemoveSymbols(GenericTBA * genericTBA))
+Radio_Deactivate	0x0043B250	cdecl	bare `ret` at 0x0043B2C9 -- `ret` with no immediate, cdecl (void Radio_Deactivate(Radio * radio))
+Elevator_Deactivate	0x0043E0A0	cdecl	bare `ret` at 0x0043E1E6 -- `ret` with no immediate, cdecl (void Elevator_Deactivate(Elevator * elevator))
