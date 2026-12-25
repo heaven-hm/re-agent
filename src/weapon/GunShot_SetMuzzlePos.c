@@ -17,17 +17,21 @@
 
 void GunShot_SetMuzzlePos(GunShot * gunShot, Vec3d * vec3D)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(gunShot));
+  rt_native_method_enter(0x0047B270u, "GunShot_SetMuzzlePos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gunShot)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)));
+  rt_native_method_enter(0x0047B270u, "GunShot_SetMuzzlePos", 2u,
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunShot))))),
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vec3D))))));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunShot)))));
   uint32_t * vector = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
   int32_t intValue1;
   uint32_t * uintPtr2;
 
-  uintPtr2 = (uint32_t *)(text + 0x78);
+  /* Retail: rep movsd of six dwords from the vector into gunShot+0x78. */
+  uintPtr2 = (uint32_t *)igi_ptr((uintptr_t)(text + 0x78));
   for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
     *uintPtr2 = *vector;
     vector = vector + 1;
     uintPtr2 = uintPtr2 + 1;
   }
   return;
-
 }

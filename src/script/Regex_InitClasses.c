@@ -17,15 +17,19 @@
 
 void Regex_InitClasses(char * text, int * intPtr)
 {
+  rt_native_method_enter(0x004AFF90u, "Regex_InitClasses", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
+  rt_native_method_enter(0x004AFF90u, "Regex_InitClasses", 2u,
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text))))),
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))));
   uint32_t * classes = (uint32_t *)igi_ptr((uintptr_t)(text));
   uint32_t * count = (uint32_t *)igi_ptr((uintptr_t)(intPtr));
   int32_t intValue1;
 
+  /* Retail: rep stosd 0x40 dwords of 0x01010101 at the class table, then *count = 1. */
   for (intValue1 = 0x40; intValue1 != 0; intValue1 = intValue1 + -1) {
     *classes = 0x1010101;
     classes = classes + 1;
   }
   *count = 1;
   return;
-
 }
