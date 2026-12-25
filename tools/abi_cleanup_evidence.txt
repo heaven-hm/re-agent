@@ -885,5 +885,14 @@ Human_UnregisterVarsHandler	0x004608D0	cdecl	c3 at 0x00460940 -- `ret` with no i
 InputBox_Deactivate	0x0041DB90	cdecl	c3 at 0x0041DBE2 -- `ret` with no immediate, cdecl (void InputBox_Deactivate(InputBox * inputBox))
 ListBox_Deactivate	0x0041F240	cdecl	c3 at 0x0041F292 -- `ret` with no immediate, cdecl (void ListBox_Deactivate(ListBox * listBox2))
 StatusMessage_Deactivate	0x00485870	cdecl	c3 at 0x00485941 -- `ret` with no immediate, cdecl (void StatusMessage_Deactivate(StatusMessage * statusMessage))
+SCamera_RemoveSymbols	0x00442970	cdecl	c3 at 0x00442A23 -- `ret` with no immediate, cdecl (void SCamera_RemoveSymbols(SCamera * sCamera))
+ScrollListBox_Deactivate	0x0041C600	cdecl	c3 at 0x0041C652 -- `ret` with no immediate, cdecl (void ScrollListBox_Deactivate(ScrollListBox * scrollListBox))
+SlideBar_Deactivate	0x00420140	cdecl	c3 at 0x004201AB -- `ret` with no immediate, cdecl (void SlideBar_Deactivate(SlideBar * slideBar2))
+Smoke_Deactivate	0x00437D00	cdecl	c3 at 0x00437D4C -- `ret` with no immediate, cdecl (void Smoke_Deactivate(Smoke * smoke))
+SmoothQTask_Deactivate	0x0051F270	cdecl	c3 at 0x0051F2DD -- `ret` with no immediate, cdecl (void SmoothQTask_Deactivate(SmoothQTask * smoothQTask))
+Switch_RemoveSymbols	0x00445980	cdecl	c3 at 0x00445A76 -- `ret` with no immediate, cdecl (void Switch_RemoveSymbols(Switch * switch2))
+ToggleBox_Deactivate	0x0041E600	cdecl	c3 at 0x0041E652 -- `ret` with no immediate, cdecl (void ToggleBox_Deactivate(ToggleBox * toggleBox))
+Wire_Deactivate	0x0043F780	cdecl	c3 at 0x0043F7F7 -- `ret` with no immediate, cdecl (void Wire_Deactivate(Wire * wire))
+MenuScreen_Deactivate	0x00422200	cdecl	c3 at 0x0042225B -- `ret` with no immediate, cdecl (void MenuScreen_Deactivate(MenuScreen * menuScreen))
 WeaponType_FindByKey	0x00413C00	cdecl	jmp at 0x00413C4D -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 PhysicsObjType_Find	0x004EE140	cdecl	jmp at 0x004EE188 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv

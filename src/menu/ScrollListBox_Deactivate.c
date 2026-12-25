@@ -17,15 +17,16 @@
 
 void ScrollListBox_Deactivate(ScrollListBox * scrollListBox)
 {
-  int32_t listBox = (int32_t)igi_guest_addr((const void *)(scrollListBox));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
+  rt_native_method_enter(0x0041C600u, "ScrollListBox_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scrollListBox)));
+  int32_t listBox = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scrollListBox)))));
+  uint8_t * stackBytes_c0 = igi_guest_ptr(scratch_alloc(64u, 4u));
+  uint8_t * stackBytes_80 = igi_guest_ptr(scratch_alloc(128u, 4u));
 
-  if (*(char *)(listBox + 0x12a8) != '\0') {
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(listBox));
-    Game_DataSymbolLoad(stackBytes_80,string_s_nActiveID_0053b5e4,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-    *(uint8_t *)(listBox + 0x12a8) = 0;
+  if (*((char *)igi_ptr((uintptr_t)((listBox + 0x12a8)))) != '\0') {
+    Task_GetName(((char *)igi_ptr((uintptr_t)((stackBytes_c0)))), ((Task *)igi_ptr((uintptr_t)((listBox)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_nActiveID_0053b5e4,stackBytes_c0);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
+    *((uint8_t *)igi_ptr((uintptr_t)((listBox + 0x12a8)))) = 0;
   }
   return;
 
