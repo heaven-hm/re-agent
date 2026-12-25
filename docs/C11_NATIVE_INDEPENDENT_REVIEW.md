@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1184 |
-| - oracle bucket | 1184 |
+| VERIFIED (total) | 1185 |
+| - oracle bucket | 1185 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1184 |
+| VERIFIED | 1185 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14284,6 +14284,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `GuardGenerator_Spawn` @ `0x00488000`
+
+- Source: `src/ai/GuardGenerator_Spawn.c`
+- Test: `tests/native/test_GuardGenerator_Spawn.py::test_GuardGenerator_Spawn_returns_when_no_guard_template_is_attached`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00488000, executed in the Unicorn oracle.
+- Fixture provenance: A GuardGenerator block with its template pointer at +0x7C cleared.
+- Observables compared: the unchanged GuardGenerator block, void return
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14386,7 +14398,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2581 retail-evidenced functions; only the entries
+1. Manually inspect the 2582 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
