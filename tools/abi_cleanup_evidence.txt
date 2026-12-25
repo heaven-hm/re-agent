@@ -1094,3 +1094,4 @@ SCamera_GetDetectInfo	0x00442A30	cdecl	bare ret at 0x00442a6b -- the arguments a
 WaterMesh_Open	0x0052DD70	cdecl	c3 at 0x0052DD8D -- `ret` with no immediate, cdecl (void WaterMesh_Open(void))
 OffscreenBuffer_InitTextures	0x0050BD80	cdecl	c3 at 0x0050BE02 -- `ret` with no immediate, cdecl (void OffscreenBuffer_InitTextures(void))
 SlideBar_NewVertical	0x004201E0	cdecl	c3 at 0x00420234 -- `ret` with no immediate, cdecl
+Qvm_Init	0x004BD430	cdecl	c3 at 0x004BD726 -- `ret` with no immediate, cdecl (void Qvm_Init(void))
