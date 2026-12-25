@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 983 |
-| - oracle bucket | 983 |
+| VERIFIED (total) | 986 |
+| - oracle bucket | 986 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 983 |
+| VERIFIED | 986 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11872,6 +11872,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: A group whose recorded length exceeds the buffer size is only covered by the truncated case, which stops on the size bound.
 - Notes: Both tables are read through igi_ptr with 32-bit index arithmetic, replacing the decompiler's int64_t casts.
 
+### `Spas12_Create` @ `0x00472CA0`
+
+- Source: `src/misc/Spas12_Create.c`
+- Test: `tests/native/test_Spas12_Create.py::test_Spas12_Create_copies_spas12_identity_from_string`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00472CA0, executed in the Unicorn oracle.
+- Fixture provenance: A gun type selecting table entry zero, a benign active handler in that slot, and a seeded identity string.
+- Observables compared: gun identity words, identity trailing byte
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Weapon_GetType` @ `0x00413C80`
+
+- Source: `src/weapon/Weapon_GetType.c`
+- Test: `tests/native/test_Weapon_GetType.py::test_Weapon_GetType_returns_handler_lookup_result`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00413C80, executed in the Unicorn oracle.
+- Fixture provenance: A task type index and table selector that resolve to a benign active handler slot.
+- Observables compared: returned weapon type pointer
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Task_Broadcast` @ `0x00401D80`
+
+- Source: `src/qtask/Task_Broadcast.c`
+- Test: `tests/native/test_Task_Broadcast.py::test_Task_Broadcast_calls_slot_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00401D80: 0x00401D80..0x00401E3D: push depth; store task on depth stack; look up event handler in 0x00A96AE0 table using task+0x1C event and masked slot; call handler with task and data; recurse over task+8 children; pop depth..
+- Fixture provenance: Seeds a task with a terminal child sentinel at +0x08 and event index 7 at +0x1C, depth global 0x00AFA7E0 to 0, and the event-table slot for slot 2/index 7 with a fake two-arg handler. A second case uses a zero handler entry.
+- Observables compared: the slot handler receives the task and data arguments; the zero-handler case makes no handler call.
+- Side effects: writes the task to the 0x00AFA6E0 depth stack, dispatches through the 0x00A96AE0 event table, and restores the depth on exit.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -11974,7 +12010,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2386 retail-evidenced functions; only the entries
+1. Manually inspect the 2389 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
