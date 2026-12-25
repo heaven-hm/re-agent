@@ -63,3 +63,4 @@ Vehicle_CreateHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing wa
 Vehicle_DeleteHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
 Vehicle_RunHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
 ComputerMap_ClampCamera	measured: the C body returns 0 while retail leaves the last x87 comparison value in eax; a void-like helper whose callers ignore the result
+HumanAI_SendSimple	not compared: body mirrors the callee residual eax, which no caller reads; hold taken with stack-struct batch 1 activation
