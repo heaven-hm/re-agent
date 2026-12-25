@@ -2597,6 +2597,23 @@
    "test_node": "tests/native/test_BackgroundFX_Run.py::test_BackgroundFX_Run_adds_one_to_timer",
    "test_result": ""
   },
+  "BackgroundFX_SetTransform": {
+   "accepted": true,
+   "fixture_provenance": "A 0x20-byte transform block filled with 0xA5 and angle/scale/texture/type float bits (0/2/0.25/3 and 1/0.5/1.5/-1).",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "seven stored floats"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004192E0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BackgroundFX_SetTransform.py::test_BackgroundFX_SetTransform_builds_the_background_transform_quad",
+   "test_result": ""
+  },
   "BandFilter_DrawPrim": {
    "accepted": true,
    "fixture_provenance": "Seeds the handler-table index global 0x00935C00 with 3, writes the active entry-point native 0x0048F530 into table 0x00A94E84+3*4 and fakes it as a 1-argument cdecl callee returning 0xCAFEBABE, and seeds filterPrim+0xC with 0xDEADBEEF. A second case seeds the slot with zero and asserts no call.",
@@ -2885,6 +2902,42 @@
    "test_node": "tests/native/test_Body_Reset.py::test_Body_Reset_clears_the_eighteen_words",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
   },
+  "Body_SetBox": {
+   "accepted": true,
+   "fixture_provenance": "A 0x70-byte body block filled with 0xA5 and two mass/dimension argument sets passed as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "stored mass and reciprocals",
+    "cleared body fields"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECED0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Body_SetBox.py::test_Body_SetBox_derives_box_inertia_and_sets_the_mass",
+   "test_result": ""
+  },
+  "Body_SetMass": {
+   "accepted": true,
+   "fixture_provenance": "A 0x70-byte body block filled with 0xA5 and two mass/inertia argument sets passed as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "five stored floats",
+    "cleared body fields"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EC5E0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Body_SetMass.py::test_Body_SetMass_stores_mass_reciprocals_and_resets_the_body",
+   "test_result": ""
+  },
   "BoneDynCubeObj_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_BoneDynCubeObj_Close.py sweeps task type / event id pairs (0,0), (5,2), (1,0x7F) and (0xFFFF,0xFF). For each it seeds the task-type table entry at 0x00AF5EE0+type*0x30 with pooled=0, used=1 and the task-event slot at 0x0054F930+(event&0xFF)*6 with used=1, seeds the two globals, and watches both globals plus both table slots. TaskType_Free and TaskEvent_Free are active natives and run for real on both sides.",
@@ -3160,6 +3213,53 @@
    "source_inspected": true,
    "test_node": "tests/native/test_BoneObj_LerpVec.py::test_BoneObj_LerpVec_half_blend_between_two_vectors",
    "test_result": ""
+  },
+  "BoneObj_NewOrientationSource": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_BoneObj_NewOrientationSource.py seeds both pools the way Pool_Init leaves them (blend source at 0x00A545F0..0x00A54604 and orientation at 0x00A54608..0x00A5461C, each base pointing at its own 0x240-byte guest buffer with an eight-entry slot table), a 0x20-byte quaternion buffer and the arguments 0x21, 0x12, watching both pool buffers and both index words.",
+   "limitations": [
+    "Only the layouts the pool globals produce are compared; memory the fixture never seeds is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare callback names BoneObj_GetOrientationCB and BoneObj_FreeOrientation were replaced by (void *)igi_ptr((uintptr_t)igi_guest_function(\"Name\")), the 32-bit guest addresses retail pushes at 0x004D572D and 0x004D5726 before calling BoneObj_SetBlendSource (0x004D4750).",
+   "observables": [
+    "the orientation slot words (bone, mode, five quaternion words) versus retail",
+    "the blend-source words (get-position, get-orientation callback, get-events, free, data) versus retail",
+    "both pool next-index words versus retail",
+    "eax (the allocated blend-source slot) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D5700: push esi; push edi; call 0x4d4710 (BoneObj_AllocBlendSource); mov esi,eax; call 0x4d5750 (BoneObj_AllocOrientation); ...; call 0x4d5790 (BoneObj_SetOrientation); push edi; push 0x4d57c0; push 0; push 0x4d5820; push 0; push esi; call 0x4d4750 (BoneObj_SetBlendSource); ret at 0x004D5741.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "allocates an orientation slot and a blend source, copies the caller's quaternion into the orientation slot and writes the 0x004D5820 / 0x004D57C0 handlers into the blend source",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_BoneObj_NewOrientationSource.py::test_BoneObj_NewOrientationSource_binds_the_orientation_handlers",
+   "test_result": "2 cases pass; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the free callback given another recovered function (mem@0200001C src=004D65F0 retail=004D57C0) and the mode argument replaced by 0 (mem@02000294 src=00000000 retail=00000012)."
+  },
+  "BoneObj_NewParentSource": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_BoneObj_NewParentSource.py seeds the source pool the way Pool_Init leaves it (base at 0x00A545F0 pointing at a 0x240-byte guest buffer, the eight-entry slot table at 0x00A545F4, next index 0 and 3 at 0x00A545F8, stride 0x40 at 0x00A54600, size 0x14 at 0x00A54604) and a 0x40-byte bone buffer, then watches the pool buffer and the index word.",
+   "limitations": [
+    "Only the layouts the pool globals produce are compared; memory the fixture never seeds is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare callback name BoneObj_ParentOrientationCB was replaced by (void *)igi_ptr((uintptr_t)igi_guest_function(\"BoneObj_ParentOrientationCB\")), the 32-bit guest address retail pushes at 0x004D46F1 before calling BoneObj_SetBlendSource (0x004D4750).",
+   "observables": [
+    "the blend-source words (get-position, get-orientation callback, get-events, free, data) written into the pool slot versus retail",
+    "the pool next-index word at 0x00A545F8 versus retail",
+    "eax (the allocated pool slot) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D46E0: push esi; call 0x4d4710 (BoneObj_AllocBlendSource); mov esi,eax; mov eax,[esp+8]; push eax; push 0; push 0; push 0x4d4780; push 0; push esi; call 0x4d4750 (BoneObj_SetBlendSource); add esp,0x18; mov eax,esi; pop esi; ret at 0x004D4704.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "allocates a blend source from the source pool and writes the parent-orientation handler 0x004D4780 and the caller's bone pointer into it",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_BoneObj_NewParentSource.py::test_BoneObj_NewParentSource_binds_the_parent_handler",
+   "test_result": "2 cases pass; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function (mem@02000014 src=004D5820 retail=004D4780) and the bone argument replaced by 0 (mem@02000020 src=00000000 retail=02000290)."
   },
   "BoneObj_ReleaseBlendNodeData": {
    "accepted": true,
@@ -6351,6 +6451,30 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Display_SetClearColor.py::test_Display_SetClearColor_returns_the_masked_red_channel",
    "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return red unmasked, `return red;`): measured in both fixture orders \u2014 with the ORIGINAL fixture the mutant is green on the 0x7F case and red only on 0x1234 (eax(src=00001234,retail=00000034)), so the reported 'second mutation is equivalent' was input-local, not a property of the function; with the STRENGTHENED 0xFFFFFF7F case both are red (eax(src=FFFFFF7F,retail=0000007F)). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) "
+  },
+  "Display_Snapshot": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Display_Snapshot.py seeds globalData_0054233c (the snapshot primitive id) at 0x0054233C, passes destination 0x00B21000, and fakes Primitive_Draw (0x00497860) with no argument capture so the dispatch table is not dereferenced. The h.check case compares the snapshot global and the boundary effects against the US retail oracle.",
+   "limitations": [
+    "Primitive_Draw is faked with no argument capture, so the RenderNode stores (node+4 snapshot primitive, node+0xc destination) are not directly compared through the faked call: the node pointer is guest scratch on our side and a stack pointer in the oracle.",
+    "One destination argument is compared."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "globalData_0054233c unchanged",
+    "the call to Primitive_Draw issued on both sides"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00491d80: 00491d80 sub esp, 0x10; 00491d83 call 0x491dd0; 00491d88 mov dword ptr [esp + 4], eax; 00491d8c mov eax, dword ptr [esp + 0x14]; 00491d90 lea ecx, [esp]; 00491d94 mov dword ptr [esp + 0xc], eax; 00491d98 push ecx; 00491d99 call 0x497860; 00491d9e add esp, 0x14; 00491da1 ret. The rewritten body backs the removed mixed stack array/scalar locals with guest scratch_alloc so the callees see guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-struct batch lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Primitive_Draw is faked in the fixture; the native writes the RenderNode into guest scratch memory"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Display_Snapshot.py::test_Display_Snapshot_builds_render_node_and_calls_primitive_draw",
+   "test_result": "Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: removing the Primitive_Draw call reddened the case; the mutant was confirmed on disk and in the dispatch table (active 2660) before the run."
   },
   "Display_UnsetMode": {
    "accepted": true,
@@ -10113,6 +10237,32 @@
    "test_node": "tests/native/test_HumanAI_Send.py::test_HumanAI_Send_dispatches_message",
    "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
+  "HumanAI_SendSimple": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_HumanAI_SendSimple.py seeds a 0x40-byte Task at 0x00B21000 with message type 2 at +0x1c, event slot 0x0053C922 = 0, and the event dispatch entry at 0x00A96AE8 to DiscardTerrain_Visit (0x0052C0B0), which sets 0x00B12BB8 to 1. The h.check case compares the task and dispatch regions and the handler's global write against the US retail oracle. HumanAI_Send executes a real handler on both sides rather than being faked, because fakes only replace guest-dispatch calls.",
+   "limitations": [
+    "The AIMessage contents built in guest scratch are not directly compared: the message pointer is guest scratch on our side and a stack pointer in the oracle, so the dispatched handler sees the pointer but the contents are only implied by the matching handler side effect.",
+    "eax is masked by the recorded ret-mask hold because retail returns the callee residual eax and no caller reads it.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "",
+   "observables": [
+    "eax held by tools/ret_mask_holds.txt (body returns the callee residual eax)",
+    "Task region unchanged",
+    "event dispatch table unchanged",
+    "DiscardTerrain_Visit global 0x00B12BB8 becomes 1"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450d80: 00450d80 sub esp, 0x1c; 00450d83 mov eax, dword ptr [esp + 0x24]; 00450d87 mov ecx, dword ptr [esp + 0x28]; 00450d8b mov dword ptr [esp], eax; 00450d8f xor eax, eax; 00450d91 mov dword ptr [esp + 0x18], eax; 00450d95 mov dword ptr [esp + 0x14], eax; 00450d99 mov dword ptr [esp + 0x10], eax; 00450d9d mov eax, dword ptr [esp + 0x20]; 00450da1 lea edx, [esp]; 00450da5 mov dword ptr [esp + 8], ecx; 00450da9 push edx; 00450daa push eax; 00450dab call 0x450d50; 00450db0 add esp, 0x24; 00450db3 ret. The rewritten body backs the removed mixed stack array/scalar locals with guest scratch_alloc so the callees see guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-struct batch lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "HumanAI_Send dispatches through the event table to DiscardTerrain_Visit, which writes globalData_00b12bb8 = 1"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanAI_SendSimple.py::test_HumanAI_SendSimple_builds_message_and_calls_humanai_send",
+   "test_result": "Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: removing the HumanAI_Send call reddened the case with mem@00B12BB8(src=00000000,retail=00000001); the mutant was confirmed on disk and in the dispatch table (active 2660) before the run."
+  },
   "HumanCamera_CleanupList": {
    "accepted": true,
    "fixture_provenance": "The fixture seeds +0x68 with 0x7FFFFFFF and +0x6C with 0x11223344 and asserts (a) masked eax equals the camera pointer, (b) +0x68 is zero, and (c) +0x6C still holds 0x11223344, so a four-byte store that spilled into the neighbour would fail.",
@@ -13390,6 +13540,23 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_Matrix_SetRotY.py::test_Matrix_SetRotY_builds_the_y_rotation_matrix",
+   "test_result": ""
+  },
+  "Matrix_SetRotZ": {
+   "accepted": true,
+   "fixture_provenance": "A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "ten matrix floats"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3BE0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Matrix_SetRotZ.py::test_Matrix_SetRotZ_builds_the_z_rotation_matrix",
    "test_result": ""
   },
   "Matrix_SetScale": {
@@ -19992,6 +20159,29 @@
    "test_node": "tests/native/test_SortRender_Add.py::test_SortRender_Add",
    "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head; golden vector recorded."
   },
+  "SortRender_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_SortRender_Init.py seeds the 'SortRender' name text at 0x005471E0, the zeroed 128-entry render-mode method table at 0x00A94A80, two 0x208-byte render-mode records at 0x00A950A0 with mode 1 marked active (id at +0, used byte at +0x204) and the handler global 0x00943E48 at 0xFFFFFFFF, then watches the method table, the render-mode records, the handler global and the name text.",
+   "limitations": [
+    "The recovered signature is void with no arguments, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare callback name SortRender_Flush was replaced by (void *)igi_ptr((uintptr_t)igi_guest_function(\"SortRender_Flush\")), the 32-bit guest address retail pushes at 0x004B73CA before calling Primitive_SetHandler (0x004978F0).",
+   "observables": [
+    "the method table entry (name pointer, used byte) at 0x00A94A80 after registration versus retail",
+    "the callback word stored into the active render mode's method table (0x00A952AC) versus retail",
+    "the handler id stored at 0x00943E48 versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B73C0: push 0x5471e0; call 0x4978d0 (Primitive_Register); push 0x4b7100; push eax; mov [0x943e48],eax; call 0x4978f0 (Primitive_SetHandler); add esp,0xc; ret at 0x004B73DD.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "registers the SortRender primitive and stores the SortRender_Flush guest address 0x004B7100 into each active render mode's method table",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_SortRender_Init.py::test_SortRender_Init_registers_the_flush_primitive",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function (mem@00A952AC src=004B7360 retail=004B7100) and the Primitive_SetHandler call dropped (mem@00A952AC src=00000000 retail=004B7100)."
+  },
   "SortRender_NewList": {
    "accepted": true,
    "fixture_provenance": "The fixture calls the constructor with a capacity and asserts the allocated block's header fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
@@ -24385,126 +24575,6 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
-  },
-  "Display_Snapshot": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_Display_Snapshot.py seeds globalData_0054233c (the snapshot primitive id) at 0x0054233C, passes destination 0x00B21000, and fakes Primitive_Draw (0x00497860) with no argument capture so the dispatch table is not dereferenced. The h.check case compares the snapshot global and the boundary effects against the US retail oracle.",
-   "limitations": [
-    "Primitive_Draw is faked with no argument capture, so the RenderNode stores (node+4 snapshot primitive, node+0xc destination) are not directly compared through the faked call: the node pointer is guest scratch on our side and a stack pointer in the oracle.",
-    "One destination argument is compared."
-   ],
-   "notes": "",
-   "observables": [
-    "eax (void return) versus retail",
-    "globalData_0054233c unchanged",
-    "the call to Primitive_Draw issued on both sides"
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00491d80: 00491d80 sub esp, 0x10; 00491d83 call 0x491dd0; 00491d88 mov dword ptr [esp + 4], eax; 00491d8c mov eax, dword ptr [esp + 0x14]; 00491d90 lea ecx, [esp]; 00491d94 mov dword ptr [esp + 0xc], eax; 00491d98 push ecx; 00491d99 call 0x497860; 00491d9e add esp, 0x14; 00491da1 ret. The rewritten body backs the removed mixed stack array/scalar locals with guest scratch_alloc so the callees see guest addresses.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy stack-struct batch lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "side_effects": [
-    "Primitive_Draw is faked in the fixture; the native writes the RenderNode into guest scratch memory"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Display_Snapshot.py::test_Display_Snapshot_builds_render_node_and_calls_primitive_draw",
-   "test_result": "Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: removing the Primitive_Draw call reddened the case; the mutant was confirmed on disk and in the dispatch table (active 2660) before the run."
-  },
-  "HumanAI_SendSimple": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_HumanAI_SendSimple.py seeds a 0x40-byte Task at 0x00B21000 with message type 2 at +0x1c, event slot 0x0053C922 = 0, and the event dispatch entry at 0x00A96AE8 to DiscardTerrain_Visit (0x0052C0B0), which sets 0x00B12BB8 to 1. The h.check case compares the task and dispatch regions and the handler's global write against the US retail oracle. HumanAI_Send executes a real handler on both sides rather than being faked, because fakes only replace guest-dispatch calls.",
-   "limitations": [
-    "The AIMessage contents built in guest scratch are not directly compared: the message pointer is guest scratch on our side and a stack pointer in the oracle, so the dispatched handler sees the pointer but the contents are only implied by the matching handler side effect.",
-    "eax is masked by the recorded ret-mask hold because retail returns the callee residual eax and no caller reads it.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
-   ],
-   "notes": "",
-   "observables": [
-    "eax held by tools/ret_mask_holds.txt (body returns the callee residual eax)",
-    "Task region unchanged",
-    "event dispatch table unchanged",
-    "DiscardTerrain_Visit global 0x00B12BB8 becomes 1"
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450d80: 00450d80 sub esp, 0x1c; 00450d83 mov eax, dword ptr [esp + 0x24]; 00450d87 mov ecx, dword ptr [esp + 0x28]; 00450d8b mov dword ptr [esp], eax; 00450d8f xor eax, eax; 00450d91 mov dword ptr [esp + 0x18], eax; 00450d95 mov dword ptr [esp + 0x14], eax; 00450d99 mov dword ptr [esp + 0x10], eax; 00450d9d mov eax, dword ptr [esp + 0x20]; 00450da1 lea edx, [esp]; 00450da5 mov dword ptr [esp + 8], ecx; 00450da9 push edx; 00450daa push eax; 00450dab call 0x450d50; 00450db0 add esp, 0x24; 00450db3 ret. The rewritten body backs the removed mixed stack array/scalar locals with guest scratch_alloc so the callees see guest addresses.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy stack-struct batch lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "side_effects": [
-    "HumanAI_Send dispatches through the event table to DiscardTerrain_Visit, which writes globalData_00b12bb8 = 1"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_HumanAI_SendSimple.py::test_HumanAI_SendSimple_builds_message_and_calls_humanai_send",
-   "test_result": "Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: removing the HumanAI_Send call reddened the case with mem@00B12BB8(src=00000000,retail=00000001); the mutant was confirmed on disk and in the dispatch table (active 2660) before the run."
-  },
-  "SortRender_Init": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_SortRender_Init.py seeds the 'SortRender' name text at 0x005471E0, the zeroed 128-entry render-mode method table at 0x00A94A80, two 0x208-byte render-mode records at 0x00A950A0 with mode 1 marked active (id at +0, used byte at +0x204) and the handler global 0x00943E48 at 0xFFFFFFFF, then watches the method table, the render-mode records, the handler global and the name text.",
-   "limitations": [
-    "The recovered signature is void with no arguments, so eax is not compared.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body fix for the takes-func-ptr bucket: the bare callback name SortRender_Flush was replaced by (void *)igi_ptr((uintptr_t)igi_guest_function(\"SortRender_Flush\")), the 32-bit guest address retail pushes at 0x004B73CA before calling Primitive_SetHandler (0x004978F0).",
-   "observables": [
-    "the method table entry (name pointer, used byte) at 0x00A94A80 after registration versus retail",
-    "the callback word stored into the active render mode's method table (0x00A952AC) versus retail",
-    "the handler id stored at 0x00943E48 versus retail"
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B73C0: push 0x5471e0; call 0x4978d0 (Primitive_Register); push 0x4b7100; push eax; mov [0x943e48],eax; call 0x4978f0 (Primitive_SetHandler); add esp,0xc; ret at 0x004B73DD.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
-   "side_effects": "registers the SortRender primitive and stores the SortRender_Flush guest address 0x004B7100 into each active render mode's method table",
-   "source_inspected": true,
-   "status": "VERIFIED",
-   "test_node": "tests/native/test_SortRender_Init.py::test_SortRender_Init_registers_the_flush_primitive",
-   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function (mem@00A952AC src=004B7360 retail=004B7100) and the Primitive_SetHandler call dropped (mem@00A952AC src=00000000 retail=004B7100)."
-  },
-  "BoneObj_NewParentSource": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_BoneObj_NewParentSource.py seeds the source pool the way Pool_Init leaves it (base at 0x00A545F0 pointing at a 0x240-byte guest buffer, the eight-entry slot table at 0x00A545F4, next index 0 and 3 at 0x00A545F8, stride 0x40 at 0x00A54600, size 0x14 at 0x00A54604) and a 0x40-byte bone buffer, then watches the pool buffer and the index word.",
-   "limitations": [
-    "Only the layouts the pool globals produce are compared; memory the fixture never seeds is not compared.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body fix for the takes-func-ptr bucket: the bare callback name BoneObj_ParentOrientationCB was replaced by (void *)igi_ptr((uintptr_t)igi_guest_function(\"BoneObj_ParentOrientationCB\")), the 32-bit guest address retail pushes at 0x004D46F1 before calling BoneObj_SetBlendSource (0x004D4750).",
-   "observables": [
-    "the blend-source words (get-position, get-orientation callback, get-events, free, data) written into the pool slot versus retail",
-    "the pool next-index word at 0x00A545F8 versus retail",
-    "eax (the allocated pool slot) versus retail"
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D46E0: push esi; call 0x4d4710 (BoneObj_AllocBlendSource); mov esi,eax; mov eax,[esp+8]; push eax; push 0; push 0; push 0x4d4780; push 0; push esi; call 0x4d4750 (BoneObj_SetBlendSource); add esp,0x18; mov eax,esi; pop esi; ret at 0x004D4704.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
-   "side_effects": "allocates a blend source from the source pool and writes the parent-orientation handler 0x004D4780 and the caller's bone pointer into it",
-   "source_inspected": true,
-   "status": "VERIFIED",
-   "test_node": "tests/native/test_BoneObj_NewParentSource.py::test_BoneObj_NewParentSource_binds_the_parent_handler",
-   "test_result": "2 cases pass; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function (mem@02000014 src=004D5820 retail=004D4780) and the bone argument replaced by 0 (mem@02000020 src=00000000 retail=02000290)."
-  },
-  "BoneObj_NewOrientationSource": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_BoneObj_NewOrientationSource.py seeds both pools the way Pool_Init leaves them (blend source at 0x00A545F0..0x00A54604 and orientation at 0x00A54608..0x00A5461C, each base pointing at its own 0x240-byte guest buffer with an eight-entry slot table), a 0x20-byte quaternion buffer and the arguments 0x21, 0x12, watching both pool buffers and both index words.",
-   "limitations": [
-    "Only the layouts the pool globals produce are compared; memory the fixture never seeds is not compared.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body fix for the takes-func-ptr bucket: the bare callback names BoneObj_GetOrientationCB and BoneObj_FreeOrientation were replaced by (void *)igi_ptr((uintptr_t)igi_guest_function(\"Name\")), the 32-bit guest addresses retail pushes at 0x004D572D and 0x004D5726 before calling BoneObj_SetBlendSource (0x004D4750).",
-   "observables": [
-    "the orientation slot words (bone, mode, five quaternion words) versus retail",
-    "the blend-source words (get-position, get-orientation callback, get-events, free, data) versus retail",
-    "both pool next-index words versus retail",
-    "eax (the allocated blend-source slot) versus retail"
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D5700: push esi; push edi; call 0x4d4710 (BoneObj_AllocBlendSource); mov esi,eax; call 0x4d5750 (BoneObj_AllocOrientation); ...; call 0x4d5790 (BoneObj_SetOrientation); push edi; push 0x4d57c0; push 0; push 0x4d5820; push 0; push esi; call 0x4d4750 (BoneObj_SetBlendSource); ret at 0x004D5741.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
-   "side_effects": "allocates an orientation slot and a blend source, copies the caller's quaternion into the orientation slot and writes the 0x004D5820 / 0x004D57C0 handlers into the blend source",
-   "source_inspected": true,
-   "status": "VERIFIED",
-   "test_node": "tests/native/test_BoneObj_NewOrientationSource.py::test_BoneObj_NewOrientationSource_binds_the_orientation_handlers",
-   "test_result": "2 cases pass; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the free callback given another recovered function (mem@0200001C src=004D65F0 retail=004D57C0) and the mode argument replaced by 0 (mem@02000294 src=00000000 retail=00000012)."
   }
  },
  "reviewed_at": "2026-12-25",

@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1104 |
-| - oracle bucket | 1104 |
+| VERIFIED (total) | 1108 |
+| - oracle bucket | 1108 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1104 |
+| VERIFIED | 1108 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13324,6 +13324,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the layouts the pool globals produce are compared; memory the fixture never seeds is not compared.; EFLAGS are not compared by the harness.
 - Notes: Body fix for the takes-func-ptr bucket: the bare callback names BoneObj_GetOrientationCB and BoneObj_FreeOrientation were replaced by (void *)igi_ptr((uintptr_t)igi_guest_function("Name")), the 32-bit guest addresses retail pushes at 0x004D572D and 0x004D5726 before calling BoneObj_SetBlendSource (0x004D4750).
 
+### `Matrix_SetRotZ` @ `0x004B3BE0`
+
+- Source: `src/core/Matrix_SetRotZ.c`
+- Test: `tests/native/test_Matrix_SetRotZ.py::test_Matrix_SetRotZ_builds_the_z_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3BE0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.
+- Observables compared: ten matrix floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BackgroundFX_SetTransform` @ `0x004192E0`
+
+- Source: `src/fx/BackgroundFX_SetTransform.c`
+- Test: `tests/native/test_BackgroundFX_SetTransform.py::test_BackgroundFX_SetTransform_builds_the_background_transform_quad`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004192E0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x20-byte transform block filled with 0xA5 and angle/scale/texture/type float bits (0/2/0.25/3 and 1/0.5/1.5/-1).
+- Observables compared: seven stored floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Body_SetMass` @ `0x004EC5E0`
+
+- Source: `src/human/Body_SetMass.c`
+- Test: `tests/native/test_Body_SetMass.py::test_Body_SetMass_stores_mass_reciprocals_and_resets_the_body`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EC5E0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x70-byte body block filled with 0xA5 and two mass/inertia argument sets passed as float bits.
+- Observables compared: five stored floats, cleared body fields
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Body_SetBox` @ `0x004ECED0`
+
+- Source: `src/human/Body_SetBox.c`
+- Test: `tests/native/test_Body_SetBox.py::test_Body_SetBox_derives_box_inertia_and_sets_the_mass`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECED0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x70-byte body block filled with 0xA5 and two mass/dimension argument sets passed as float bits.
+- Observables compared: stored mass and reciprocals, cleared body fields
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13426,7 +13474,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2501 retail-evidenced functions; only the entries
+1. Manually inspect the 2505 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
