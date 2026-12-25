@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AnimTrigger_GetSizeEvent-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561217,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3dd2cb04e68c3b5a083429c2c560eaa31877fb8c348dbdf79c075d2a3bf9e021",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561217,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimTrigger_GetSizeEvent:0",
+    "test_node": "tests/native/test_AnimTrigger_GetSizeEvent.py::test_AnimTrigger_GetSizeEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AnimTrigger_GetSizeEvent-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561217,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f5ec2eb3ae595fe24262b4900df8aa1af323bac5dd0f467cdfdf86affb76d3fd",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561217,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimTrigger_GetSizeEvent:1",
+    "test_node": "tests/native/test_AnimTrigger_GetSizeEvent.py::test_AnimTrigger_GetSizeEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AnimTrigger_GetSizeEvent-2",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561217,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "65b87442c71e3064fe11b72792d3abeb2e661ae9eda116158d020ab2c81fe8da",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561217,
+      "bytes": "7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimTrigger_GetSizeEvent:2",
+    "test_node": "tests/native/test_AnimTrigger_GetSizeEvent.py::test_AnimTrigger_GetSizeEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AnimTrigger_GetSizeEvent-3",
+   "expected": {
+    "eax": 128,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561217,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f25d1bf9e45b510ff33f0b89b8050c2b24779b2075ae2abe8b4812a5dfc43453",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561217,
+      "bytes": "80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimTrigger_GetSizeEvent:3",
+    "test_node": "tests/native/test_AnimTrigger_GetSizeEvent.py::test_AnimTrigger_GetSizeEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AnimTrigger_GetSizeEvent-4",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561217,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6fa22bc481e9afa4471c27ab01455a1d3331572ba60e479117308df7a26fefb0",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561217,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimTrigger_GetSizeEvent:4",
+    "test_node": "tests/native/test_AnimTrigger_GetSizeEvent.py::test_AnimTrigger_GetSizeEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3c805eece0fff885ac6e7017bda1751409c627606653ec31076c6904c8441241",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:36:18Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5161040,
+  "arg_is_ptr": [],
+  "module": "anim",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/anim/AnimTrigger_GetSizeEvent.c",
+  "symbol": "AnimTrigger_GetSizeEvent"
+ }
+}

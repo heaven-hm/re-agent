@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Model_GetDeinitMethod-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538308,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5243f463437cc0f8b0acaf02fb638f50a52517f0a829c258144f297fecf28603",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5538308,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Model_GetDeinitMethod:0",
+    "test_node": "tests/native/test_Model_GetDeinitMethod.py::test_Model_GetDeinitMethod"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Model_GetDeinitMethod-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538308,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "675e0d03556d100bf9985ded018fbf93cba404417d2a42234c90c45298ab62b4",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5538308,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Model_GetDeinitMethod:1",
+    "test_node": "tests/native/test_Model_GetDeinitMethod.py::test_Model_GetDeinitMethod"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Model_GetDeinitMethod-2",
+   "expected": {
+    "eax": 2147483647,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538308,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7e6f47bd6c7807f2c5a73bbfc6d8f58e2fdfab1e93e8448e3a38431c3fce0dad",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5538308,
+      "bytes": "ffffff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Model_GetDeinitMethod:2",
+    "test_node": "tests/native/test_Model_GetDeinitMethod.py::test_Model_GetDeinitMethod"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Model_GetDeinitMethod-3",
+   "expected": {
+    "eax": 2147483648,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538308,
+      "bytes": "00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "03737c4c4cedf1426e0b012b27d07961c8e4d8b4c1c1c9a84824a070229dc47f",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5538308,
+      "bytes": "00000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Model_GetDeinitMethod:3",
+    "test_node": "tests/native/test_Model_GetDeinitMethod.py::test_Model_GetDeinitMethod"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Model_GetDeinitMethod-4",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538308,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "41c52c45a7b2c871ce9b60c47bb43b1dd3734162603fadc771687ad1497ad32d",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5538308,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Model_GetDeinitMethod:4",
+    "test_node": "tests/native/test_Model_GetDeinitMethod.py::test_Model_GetDeinitMethod"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "380ae0ecd2744b68874235f4b7018b02f27d0491078f508ba0d4b27fc1f6caf1",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:48:18Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5040752,
+  "arg_is_ptr": [],
+  "module": "model",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/model/Model_GetDeinitMethod.c",
+  "symbol": "Model_GetDeinitMethod"
+ }
+}

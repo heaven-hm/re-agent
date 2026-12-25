@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_MagicObj_GetType-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539400,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fb028cf76adde7d8ad3997894ee4cb99a01457d17a32aff4ca4179c0e0617b9e",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539400,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MagicObj_GetType:0",
+    "test_node": "tests/native/test_MagicObj_GetType.py::test_MagicObj_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_MagicObj_GetType-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539400,
+      "bytes": "0100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4b5fb80e1f2a49a20540057a3116569347db431a5c33811006a47f784955e6e6",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539400,
+      "bytes": "0100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MagicObj_GetType:1",
+    "test_node": "tests/native/test_MagicObj_GetType.py::test_MagicObj_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_MagicObj_GetType-2",
+   "expected": {
+    "eax": 32767,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539400,
+      "bytes": "ff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0b63454141ddcabc36564fe594b16578ab0caf95059dd5f084fec816eed395c9",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539400,
+      "bytes": "ff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MagicObj_GetType:2",
+    "test_node": "tests/native/test_MagicObj_GetType.py::test_MagicObj_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_MagicObj_GetType-3",
+   "expected": {
+    "eax": 32768,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539400,
+      "bytes": "0080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "342dd6f431c8c8ef6a4b42c9088c3815049160c28d86405adc88074a9c7114d3",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539400,
+      "bytes": "0080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MagicObj_GetType:3",
+    "test_node": "tests/native/test_MagicObj_GetType.py::test_MagicObj_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_MagicObj_GetType-4",
+   "expected": {
+    "eax": 65535,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539400,
+      "bytes": "ffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6f0ed72d3a1f8fc16edadf98ba5065df2284b808e560804b073917e76d1a746d",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539400,
+      "bytes": "ffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MagicObj_GetType:4",
+    "test_node": "tests/native/test_MagicObj_GetType.py::test_MagicObj_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fe7cca763c33b203a567508b383b1ca9091c088624fd21249d54887f00911fef",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:49:35Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5087136,
+  "arg_is_ptr": [],
+  "module": "object",
+  "nargs": 0,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/object/MagicObj_GetType.c",
+  "symbol": "MagicObj_GetType"
+ }
+}

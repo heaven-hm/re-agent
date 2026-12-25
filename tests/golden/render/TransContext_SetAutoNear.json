@@ -1,0 +1,59 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TransContext_SetAutoNear-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8bb43d098a96097b24e47ae9ef6fdf52c8c73b5408bed045c6e93752da057b65",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "TransContext_SetAutoNear:0",
+    "test_node": "tests/native/test_TransContext_SetAutoNear.py::test_TransContext_SetAutoNear"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "dc1e507de0293d32546e632797f8a2496a59591ffb9b3712ead7c9f7b979611f",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:52:52Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4815168,
+  "arg_is_ptr": [],
+  "module": "render",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void TransContext_SetAutoNear(int intValue)",
+  "source": "src/render/TransContext_SetAutoNear.c",
+  "symbol": "TransContext_SetAutoNear"
+ }
+}

@@ -1,0 +1,283 @@
+{
+ "cases": [
+  {
+   "case_id": "test_PhysicsObjType_Get-0",
+   "expected": {
+    "eax": 10874848,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8bb43d098a96097b24e47ae9ef6fdf52c8c73b5408bed045c6e93752da057b65",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "PhysicsObjType_Get:0",
+    "test_node": "tests/native/test_PhysicsObjType_Get.py::test_PhysicsObjType_Get"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PhysicsObjType_Get-1",
+   "expected": {
+    "eax": 10875576,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f8c2e7e8424a3bf6ba1ac63b08185252f10e3b1ab3a12983bf59344422b40051",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "PhysicsObjType_Get:1",
+    "test_node": "tests/native/test_PhysicsObjType_Get.py::test_PhysicsObjType_Get"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PhysicsObjType_Get-2",
+   "expected": {
+    "eax": 10876304,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a48e9c2dfcfa339d25d7cb2f9e0e1a1a4ccdcc0543fb4c1ea8cab0c2f0628715",
+   "inputs": {
+    "args": [
+     2
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "PhysicsObjType_Get:2",
+    "test_node": "tests/native/test_PhysicsObjType_Get.py::test_PhysicsObjType_Get"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PhysicsObjType_Get-3",
+   "expected": {
+    "eax": 10885768,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c3b7299f20e6ed405fbf381f9831a5ef7ae727d6c43fd2130e15a3109c67d9b7",
+   "inputs": {
+    "args": [
+     15
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "PhysicsObjType_Get:3",
+    "test_node": "tests/native/test_PhysicsObjType_Get.py::test_PhysicsObjType_Get"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PhysicsObjType_Get-4",
+   "expected": {
+    "eax": 10901784,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "80f67f39895875b3476eb9a43f0044b7f29631cb50fbe7b9457e04a2482ecc57",
+   "inputs": {
+    "args": [
+     37
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "PhysicsObjType_Get:4",
+    "test_node": "tests/native/test_PhysicsObjType_Get.py::test_PhysicsObjType_Get"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PhysicsObjType_Get-5",
+   "expected": {
+    "eax": 10941096,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7ce037d2a5e2efe140f740c2083db782d3b4e1194ae4ec770f3e4a006f7fded3",
+   "inputs": {
+    "args": [
+     91
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "PhysicsObjType_Get:5",
+    "test_node": "tests/native/test_PhysicsObjType_Get.py::test_PhysicsObjType_Get"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PhysicsObjType_Get-6",
+   "expected": {
+    "eax": 11060488,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f6792bc09a62ce25ebbbbd801bc17ef412ee76a3d17ee503e37aa284f3d44011",
+   "inputs": {
+    "args": [
+     255
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "PhysicsObjType_Get:6",
+    "test_node": "tests/native/test_PhysicsObjType_Get.py::test_PhysicsObjType_Get"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PhysicsObjType_Get-7",
+   "expected": {
+    "eax": 10874120,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5bdd4403a41534cc762fca9e4c9b59484be203928a31dcbe99d3a45a48b12f8b",
+   "inputs": {
+    "args": [
+     -1
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "PhysicsObjType_Get:7",
+    "test_node": "tests/native/test_PhysicsObjType_Get.py::test_PhysicsObjType_Get"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "89638dc51b4c09b21bc3336ad087754a72cb17403f46f8d233e02f2cd4fc71d7",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:49:52Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5169440,
+  "arg_is_ptr": [],
+  "module": "physics",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/physics/PhysicsObjType_Get.c",
+  "symbol": "PhysicsObjType_Get"
+ }
+}

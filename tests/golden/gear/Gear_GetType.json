@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Gear_GetType-0",
+   "expected": {
+    "eax": 13398,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5750116,
+      "bytes": "5634"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "589496cd9814db57f0d48050a11756f094a72f6dc0935fca11d828392265ed7a",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5750116,
+      "bytes": "5634"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gear_GetType:0",
+    "test_node": "tests/native/test_Gear_GetType.py::test_Gear_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "322c7cc27967854279fc5e06c157a8b026b07581ca6ceb3fbc83688b93a96767",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:42:16Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4414528,
+  "arg_is_ptr": [],
+  "module": "gear",
+  "nargs": 0,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/gear/Gear_GetType.c",
+  "symbol": "Gear_GetType"
+ }
+}

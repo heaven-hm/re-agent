@@ -1,0 +1,79 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Script_AllocRefs-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10763936,
+      "bytes": "000000002001000220010002"
+     },
+     {
+      "addr": 10763952,
+      "bytes": "000000002c01000238010002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "43a0b4d9c9ea58c8b096bfc20cdf0ff347eef428674aa7cdbe941fa00543938b",
+   "inputs": {
+    "args": [
+     2
+    ],
+    "mem": [
+     {
+      "addr": 10763936,
+      "bytes": "0000000000000000a43ea400"
+     },
+     {
+      "addr": 10763952,
+      "bytes": "0000000000000000b43ea400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_AllocRefs:0",
+    "test_node": "tests/native/test_Script_AllocRefs.py::test_Script_AllocRefs"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "27eb1cb158d92994f970e4866cf0b1275940c1b2e7533c825e4429a74fd45e71",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:54:52Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4959280,
+  "arg_is_ptr": [],
+  "module": "script",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Script_AllocRefs(int intValue)",
+  "source": "src/script/Script_AllocRefs.c",
+  "symbol": "Script_AllocRefs"
+ }
+}

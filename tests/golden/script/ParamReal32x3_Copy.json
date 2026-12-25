@@ -1,0 +1,266 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ParamReal32x3_Copy-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "000000000000000000000000a5a5a5a5"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "30000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b4e9c643de79fb877d994c06b82d125012ca21ae030f7051f53d14a352851265",
+   "inputs": {
+    "args": [
+     33554448,
+     33554512
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "efbeaddeefbeaddeefbeaddea5a5a5a5"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "30000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamReal32x3_Copy:0",
+    "test_node": "tests/native/test_ParamReal32x3_Copy.py::test_ParamReal32x3_Copy"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ParamReal32x3_Copy-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "010000000200000003000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "010000000200000003000000a5a5a5a5"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "30000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "63409324da25df23161c3707b09238379a7784f0d5f3e2c9cf61195ed308f209",
+   "inputs": {
+    "args": [
+     33554448,
+     33554512
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "010000000200000003000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "efbeaddeefbeaddeefbeaddea5a5a5a5"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "30000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamReal32x3_Copy:1",
+    "test_node": "tests/native/test_ParamReal32x3_Copy.py::test_ParamReal32x3_Copy"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ParamReal32x3_Copy-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffff00000080ffffff7f"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "ffffffff00000080ffffff7fa5a5a5a5"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "30000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "90166ecce3d2b94676dd277655d45e165ee894ddffa5b7a1162a3b03a725cf13",
+   "inputs": {
+    "args": [
+     33554448,
+     33554512
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffff00000080ffffff7f"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "efbeaddeefbeaddeefbeaddea5a5a5a5"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "30000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamReal32x3_Copy:2",
+    "test_node": "tests/native/test_ParamReal32x3_Copy.py::test_ParamReal32x3_Copy"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ParamReal32x3_Copy-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000803fdb0f49400000c8c2"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "0000803fdb0f49400000c8c2a5a5a5a5"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "30000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7bc4e4527ffb1c8041864388bdfe7ee50c16ecb7b0a356da5e08394ca0b1acae",
+   "inputs": {
+    "args": [
+     33554448,
+     33554512
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000803fdb0f49400000c8c2"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "efbeaddeefbeaddeefbeaddea5a5a5a5"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "30000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamReal32x3_Copy:3",
+    "test_node": "tests/native/test_ParamReal32x3_Copy.py::test_ParamReal32x3_Copy"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "95da49c152d013d302878f4043f4b9b5c75469f33cb96e330cbe9d8c8e6da3e4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:53:50Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5176160,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "script",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void ParamReal32x3_Copy(uint32_t * vector, uint32_t ** dst)",
+  "source": "src/script/ParamReal32x3_Copy.c",
+  "symbol": "ParamReal32x3_Copy"
+ }
+}

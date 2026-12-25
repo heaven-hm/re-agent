@@ -1,0 +1,589 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Vec3d_Equal-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dd7f3930c83f452ab4281b246ad8974e093874c8dfd5030fb3cea0178ca0a60c",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:0",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000008000000000000000800000000000000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8182b52503c1e0b598c3f97f6616ac9e6b12ed97c4067f2068c82204ab5cbe59",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000008000000000000000800000000000000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:1",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-2",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f03f00000000000000400000000000000840000000000000f03f00000000000000400000000000000840"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9cfd7834f46e29badd2b658b0673d44c321ee39c69179b721726cd47f3422275",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f03f00000000000000400000000000000840000000000000f03f00000000000000400000000000000840"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:2",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f03f00000000000000400000000000000840000000000000104000000000000000400000000000000840"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "30b5d6c22ae3b37b74bc1b82e07e4aaa46fb4f10e090def21a6f129018b10ad4",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f03f00000000000000400000000000000840000000000000104000000000000000400000000000000840"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:3",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f03f00000000000000400000000000000840000000000000f03f00000000000010400000000000000840"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "acf382e0b6d5812e83e15c625be55cbf15538b8810c91fb693f9d0e02e06002e",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f03f00000000000000400000000000000840000000000000f03f00000000000010400000000000000840"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:4",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f03f00000000000000400000000000000840000000000000f03f00000000000000400000000000001040"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5eb73176d001ebd1d3dd7042b77f5d90102dffad59ccefcbf18231610cc051e1",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f03f00000000000000400000000000000840000000000000f03f00000000000000400000000000001040"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:5",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000059f3f8c21f6ea581"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "582c0c54ade8715133ee88eb662bd9a498e4719e281bfa86c3e6efc1bf317062",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000059f3f8c21f6ea581"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:6",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-7",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f07f00000000000000000000000000000000000000000000f07f00000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "568a21eca04ea9b25497c008f10f459e8b4c269d5af71d93ecc493f826c8b5cf",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f07f00000000000000000000000000000000000000000000f07f00000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:7",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-8",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f07f00000000000000000000000000000000000000000000f0ff00000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "24ed848ba9beb0126c983ea9c3c57a3e8d05840aad94f4110180358a1fc28f94",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f07f00000000000000000000000000000000000000000000f0ff00000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:8",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-9",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f87f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "49cfe316494c2f137a6c93a96260d8372fb3d5bed9d21a29ec31fee0a57b811e",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f87f00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:9",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-10",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000f87f0000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a0151fae914dd81303446e80f74f5a6e3843b26144c8a049f60ca1d663c87175",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000f87f0000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:10",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-11",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f03f00000000000000400000000000000840000000000000f03f0000000000000040000000000000f87f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7af94970f8d9b2a9e2f3aab6b8a1e56443cb8fcbfb4a0e1c694aef9ac63667f0",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f03f00000000000000400000000000000840000000000000f03f0000000000000040000000000000f87f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:11",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Equal-12",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f87f000000000000f87f000000000000f87f000000000000f03f00000000000000400000000000000840"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "98277f6b327f9ecc73bd470cd8cc4c26b631cdb73e821746bfdb71859457c5cd",
+   "inputs": {
+    "args": [
+     33554448,
+     33554472
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000f87f000000000000f87f000000000000f87f000000000000f03f00000000000000400000000000000840"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Equal:12",
+    "test_node": "tests/native/test_Vec3d_Equal.py::test_Vec3d_Equal"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c519d1d258294cecce00743a29315656af2f80ce262c0b76cadf88a4ef292cb1",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:40:10Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4928352,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "core",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/Vec3d_Equal.c",
+  "symbol": "Vec3d_Equal"
+ }
+}

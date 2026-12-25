@@ -1,0 +1,307 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TaskRef_Remove_drops_the_count_and_the_task_reference-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 1048832,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667896,
+      "bytes": "000000000010b50000000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "0001000000001000"
+     },
+     {
+      "addr": 11862016,
+      "bytes": "0001b500"
+     },
+     {
+      "addr": 11862272,
+      "bytes": "0000000000000000000000000000000000000000000000000400000000000000"
+     },
+     {
+      "addr": 11866112,
+      "bytes": "0100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 12910592,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8507834c7dc12ab53b8a68c2075029bf8462f36cdc2d1529676c08ac6a509ffc",
+   "inputs": {
+    "args": [
+     11862016
+    ],
+    "mem": [
+     {
+      "addr": 1048832,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667896,
+      "bytes": "000000000010b50001000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "0001000000001000"
+     },
+     {
+      "addr": 11862016,
+      "bytes": "0001b500"
+     },
+     {
+      "addr": 11862272,
+      "bytes": "0000000000000000000000000000000000000000000000000500000000000000"
+     },
+     {
+      "addr": 11866112,
+      "bytes": "0100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 12910592,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskRef_Remove:0",
+    "test_node": "tests/native/test_TaskRef_Remove.py::test_TaskRef_Remove_drops_the_count_and_the_task_reference"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskRef_Remove_swaps_the_tail_entry_into_the_hole-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 1048832,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 1049088,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667896,
+      "bytes": "000000000010b50001000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "0001000000001000"
+     },
+     {
+      "addr": 11862016,
+      "bytes": "0001b500"
+     },
+     {
+      "addr": 11862272,
+      "bytes": "0000000000000000000000000000000000000000000000000400000000000000"
+     },
+     {
+      "addr": 11866112,
+      "bytes": "0200000001000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 12910592,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4f4741336f30c09643c9b254ceb0a2dcac63138ad5416c772335d9f96c3af943",
+   "inputs": {
+    "args": [
+     11862016
+    ],
+    "mem": [
+     {
+      "addr": 1048832,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 1049088,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 5667896,
+      "bytes": "000000000010b50002000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "0001000000001000"
+     },
+     {
+      "addr": 11862016,
+      "bytes": "0001b500"
+     },
+     {
+      "addr": 11862272,
+      "bytes": "0000000000000000000000000000000000000000000000000500000000000000"
+     },
+     {
+      "addr": 11866112,
+      "bytes": "0100000002000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 12910592,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskRef_Remove:1",
+    "test_node": "tests/native/test_TaskRef_Remove.py::test_TaskRef_Remove_swaps_the_tail_entry_into_the_hole"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskRef_Remove_releases_the_pool_for_an_empty_reference_cell-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 1048832,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667896,
+      "bytes": "000000000010b50000000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "0001000000001000"
+     },
+     {
+      "addr": 11862016,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11862272,
+      "bytes": "0000000000000000000000000000000000000000000000000500000000000000"
+     },
+     {
+      "addr": 11866112,
+      "bytes": "0100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 12910592,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b8c1dbc4c56f1120b9bd0ecc2b0a47a2085a10a3fe06c85891aaf4e787d4cebf",
+   "inputs": {
+    "args": [
+     11862016
+    ],
+    "mem": [
+     {
+      "addr": 1048832,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667896,
+      "bytes": "000000000010b50001000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "0001000000001000"
+     },
+     {
+      "addr": 11862016,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11862272,
+      "bytes": "0000000000000000000000000000000000000000000000000500000000000000"
+     },
+     {
+      "addr": 11866112,
+      "bytes": "0100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 12910592,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskRef_Remove:2",
+    "test_node": "tests/native/test_TaskRef_Remove.py::test_TaskRef_Remove_releases_the_pool_for_an_empty_reference_cell"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0883d9a4769a7228a23ec39f9f080aec18598d004d7fa1d41fb8e8632473585d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:50:22Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4201248,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "qtask",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void TaskRef_Remove(Task ** taskPtr)",
+  "source": "src/qtask/TaskRef_Remove.c",
+  "symbol": "TaskRef_Remove"
+ }
+}

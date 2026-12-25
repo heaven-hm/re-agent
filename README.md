@@ -109,20 +109,20 @@ Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
 | :------- | --------: | ----: |
 | Total recovered | **5,724** | 100% |
 | C11 source compiled | **5,724** | 100% |
-| ✅ Active direct-native C11 | **2,636** | 46.1% |
-| 🔄 Recompiled x86 fallback | **3,088** | 53.9% |
+| ✅ Active direct-native C11 | **2,640** | 46.1% |
+| 🔄 Recompiled x86 fallback | **3,084** | 53.9% |
 | Trampolines generated | **220** | 186 natives exercised |
 
 | Independent review | Records | Share of active |
 | :----------------- | ------: | --------------: |
-| VERIFIED | **995** | 37.7% |
+| VERIFIED | **1,010** | 38.3% |
 | ENTRY_POINT_BLOCKED | **1** | 0.0% |
-| INSUFFICIENT_EVIDENCE | **1,402** | 53.2% |
+| INSUFFICIENT_EVIDENCE | **1,402** | 53.1% |
 | BLOCKED | **0** | 0.0% |
 | REVIEW_FAILED | **0** | 0.0% |
 | NOT_REVIEWED | **0** | 0.0% |
 
-*Counts read from the dispatch totals re-measured at `merge of develop 0f295b630 with int-to-ptr batch 17` and the review ledger's records; commit `a4f52658a`, 2026-12-25. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
+*Counts read from the dispatch totals re-measured at `merge of develop 04607d54c with int-to-ptr batch 17` and the review ledger's records; commit `f6e2ad6b0`, 2026-12-25. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
 
 <!-- status-table:end -->
 

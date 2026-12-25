@@ -1,0 +1,239 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ViewSlot_Alloc[empty]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010240,
+      "bytes": "01000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "24b97560b9c12858d6b4a41eb9fbf3d68aa86d04fd55c3ac6e87d808ef88d2d4",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 11010240,
+      "bytes": "00000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ViewSlot_Alloc:0",
+    "test_node": "tests/native/test_ViewSlot_Alloc.py::test_ViewSlot_Alloc[empty]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ViewSlot_Alloc[one]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010240,
+      "bytes": "01010000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "01b63ad5936cd8d2b058e521f0f45659d1c50c9d9875041de6d631f3ffcfa684",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 11010240,
+      "bytes": "01000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ViewSlot_Alloc:1",
+    "test_node": "tests/native/test_ViewSlot_Alloc.py::test_ViewSlot_Alloc[one]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ViewSlot_Alloc[gap]-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010240,
+      "bytes": "01010101000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "555c0fa4fa05ad4c688baf82cfc84f8dc2d9846a0a571ee983ce5c0cdb965db0",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 11010240,
+      "bytes": "01010001000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ViewSlot_Alloc:2",
+    "test_node": "tests/native/test_ViewSlot_Alloc.py::test_ViewSlot_Alloc[gap]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ViewSlot_Alloc[leading_zero]-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010240,
+      "bytes": "01010000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "188364e215262ba70d0021882b583fb01b85cd9afe4fdcfe0d3eb6b9c739d32e",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 11010240,
+      "bytes": "00010000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ViewSlot_Alloc:3",
+    "test_node": "tests/native/test_ViewSlot_Alloc.py::test_ViewSlot_Alloc[leading_zero]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ViewSlot_Alloc[full15]-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010240,
+      "bytes": "01010101010101010101010101010101"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1f2b7259877f7ec868224b5699dca6d2aa1174c0ef12ca00bd6fab8380ee109b",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 11010240,
+      "bytes": "01010101010101010101010101010100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ViewSlot_Alloc:4",
+    "test_node": "tests/native/test_ViewSlot_Alloc.py::test_ViewSlot_Alloc[full15]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "78651507fae2663248a811e06807115cf0d0739978fa68c77dfc6f529e4dd5ce",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:48:14Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5341680,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void ViewSlot_Alloc(int * intPtr)",
+  "source": "src/misc/ViewSlot_Alloc.c",
+  "symbol": "ViewSlot_Alloc"
+ }
+}
