@@ -17,4 +17,4 @@ def test_HumanPlayerInput_GetWeaponSelect(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("HumanPlayerInput_GetWeaponSelect", setup=setup)
+    h.check("HumanPlayerInput_GetWeaponSelect", setup=setup, mem={0x00B00000: bytes(4)})

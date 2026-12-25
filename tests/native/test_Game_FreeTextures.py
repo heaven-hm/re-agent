@@ -17,4 +17,4 @@ def test_Game_FreeTextures(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Game_FreeTextures", setup=setup)
+    h.check("Game_FreeTextures", setup=setup, mem={0x00B00000: bytes(4)})

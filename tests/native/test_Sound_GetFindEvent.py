@@ -17,4 +17,4 @@ def test_Sound_GetFindEvent(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Sound_GetFindEvent", setup=setup)
+    h.check("Sound_GetFindEvent", setup=setup, mem={0x00B00000: bytes(4)})

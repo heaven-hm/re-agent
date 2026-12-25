@@ -982,6 +982,7 @@ Soldier_MountRun	0x0045C9B0	cdecl	c3 at 0x0045CA40 -- `ret` with no immediate, c
 SplinePathGuide_ParamsChanged	0x0051B2C0	cdecl	c3 at 0x0051B38A -- `ret` with no immediate, cdecl
 AIFunction_IsEventBehind	0x0044E860	cdecl	c3 at 0x0044E92F -- `ret` with no immediate, cdecl
 LocalDevice_Seek	0x0050A4D0	cdecl	c3 at 0x0050A501 -- bare `ret`, caller pops the 4 argument(s)
+Qvm_ProcessRigidObject	0x004C3110	cdecl	c3 at 0x004C31F0 -- `ret` with no immediate, cdecl
 AIDetector_Init	0x004896C0	cdecl	ret at 0x0048974D -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 VertexLights_Free	0x00523670	cdecl	ret at 0x005236BC -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 ComputerLog_OnTab	0x00468B00	cdecl	c3 at 0x00468B28 -- `ret` with no immediate, cdecl (void ComputerLog_OnTab(ComputerItem * computerItem, int * intPtr))
@@ -1006,6 +1007,14 @@ HumanView_SetWeaponAngles	0x004647A0	cdecl	c3 at 0x004647C8 -- `ret` with no imm
 ComputerButtonItem_SetPos	0x0046B7D0	cdecl	c3 at 0x0046B7EC -- `ret` with no immediate, cdecl
 Rain_SetAlpha	0x00499FA0	cdecl	c3 at 0x00499FCC -- `ret` with no immediate, cdecl
 Mtp_FindChunk	0x004CEAA0	cdecl	ret at 0x004CEB98 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+ToggleBox_Save	0x0041E500	cdecl	c3 (`ret`) at 0041E593 -- cdecl return with no immediate; the callee pops no arguments
+Human_AIEventHandler	0x0045FDA0	cdecl	c3 (`ret`) at 0045FE2A -- cdecl return with no immediate; the callee pops no arguments
+Vehicle_Activate	0x004F43E0	cdecl	c3 (`ret`) at 004F449B -- cdecl return with no immediate; the callee pops no arguments
+Vehicle_Deactivate	0x004F44A0	cdecl	c3 (`ret`) at 004F455F -- cdecl return with no immediate; the callee pops no arguments
+ExplodeObject_LeaveWorldHandler	0x004824C0	cdecl	c3 (`ret`) at 0048255B -- cdecl return with no immediate; the callee pops no arguments
+DynCubeObj_DeactivateHandler	0x004C5A10	cdecl	c3 (`ret`) at 004C5A9E -- cdecl return with no immediate; the callee pops no arguments
+SCamera_WorldRemove	0x00443450	cdecl	c3 (`ret`) at 004434E4 -- cdecl return with no immediate; the callee pops no arguments
+Sector_WorldRemove	0x004DE800	cdecl	c3 (`ret`) at 004DE893 -- cdecl return with no immediate; the callee pops no arguments
 Device_SetName	0x004B1290	cdecl	c3 at 0x004B12CC -- `ret` with no immediate, cdecl (void Device_SetName(int device_index, const char * text))
 Model_SetDir	0x004CFBD0	cdecl	c3 at 0x004CFBF8 -- `ret` with no immediate, cdecl (void Model_SetDir(const char * dir))
 Model_SetAnimDir	0x004CFC00	cdecl	c3 at 0x004CFC28 -- `ret` with no immediate, cdecl (void Model_SetAnimDir(const char * dir))

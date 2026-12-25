@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_GenericTBA_GetParams-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3db870b6e60af12c3c7f5b84ec201fe96ebc657e7a8a19dbe42d6358353a9801",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GenericTBA_GetParams:0",
+    "test_node": "tests/native/test_GenericTBA_GetParams.py::test_GenericTBA_GetParams"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fd9e5b5e1acaeb47e4467d704e8f3a0afca62fb120d46d92de9593630b5970e9",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T10:19:13Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "daa30c0a8ec3cfce72bbef88c7dd83ac5907ee21efdb758e462ac3f8ce7a19ed",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@be0ed974b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4490592,
+  "arg_is_ptr": [],
+  "module": "object",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/object/GenericTBA_GetParams.c",
+  "symbol": "GenericTBA_GetParams"
+ }
+}
