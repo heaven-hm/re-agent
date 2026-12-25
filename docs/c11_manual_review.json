@@ -21995,6 +21995,52 @@
    ],
    "notes": "",
    "accepted": true
+  },
+  "File_ParseMode": {
+   "test_node": "tests/native/test_File_ParseMode.py::test_File_ParseMode_second_entry",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B1620: walk the NULL-terminated name table at 0x00546F04 comparing the argument byte by byte with each entry, and return the mode id from the parallel table at 0x00534A70 for the first match, or 0 when the table ends.",
+   "fixture_provenance": "tests/native/test_File_ParseMode.py seeds the name table with two entries (single, multi), the mode table with ids 11 and 22, and the three argument strings, covering the first match, the second match and a miss.",
+   "observables": [
+    "eax (the mode id, or 0 on a miss) versus retail for all three cases",
+    "the argument string, both name strings, the name table and the mode table, byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
+   ],
+   "side_effects": [
+    "none: the body only reads guest memory"
+   ],
+   "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "Only three name-table entries are seeded; a table of many entries is not swept."
+   ],
+   "notes": "The table walk uses guest addresses through igi_ptr instead of the decompiler's pointer-to-pointer local, which is what the bridge rejected as multi-level-ptr.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - x87 ledger lane",
+   "reviewed_at": "2026-12-25"
+  },
+  "Regex_GetGroup": {
+   "test_node": "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_full_copy",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B0A10: when the group index is below the count at 0x009422E4 and the buffer size is non-zero, copy up to min(size-1, length-1) bytes from the source at the offset the match table at 0x009422E0 records for that group and NUL-terminate; a group index at or past the count writes a single NUL when the size is non-zero.",
+   "fixture_provenance": "tests/native/test_Regex_GetGroup.py seeds a two-group match table (offsets 1 and 6, lengths 4 and 3) over a ten-byte source and checks a truncated copy, a full copy, the second group, an out-of-range group and a zero-sized buffer.",
+   "observables": [
+    "eax (1 on a copy, 0 otherwise) versus retail for all five cases",
+    "the output buffer and the source region, byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
+   ],
+   "side_effects": [
+    "writes the copied group text and its terminator into the caller's buffer"
+   ],
+   "test_result": "passed at 6fc8efe21: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "A group whose recorded length exceeds the buffer size is only covered by the truncated case, which stops on the size bound."
+   ],
+   "notes": "Both tables are read through igi_ptr with 32-bit index arithmetic, replacing the decompiler's int64_t casts.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - x87 ledger lane",
+   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",

@@ -17,33 +17,31 @@
 
 int Regex_GetGroup(char * text, int intValue, const char * src, int intValue3)
 {
-  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)(text));
-  int32_t size = (int32_t)(intValue);
-  int32_t source = (int32_t)igi_guest_addr((const void *)(src));
-  int32_t group = (int32_t)(intValue3);
-  int32_t intValue1;
-  int32_t intValue2;
-
-  if (group < globalData_009422e4) {
+  rt_native_method_enter(0x004B0A10u, "Regex_GetGroup", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)), (uint64_t)(uint32_t)(intValue3));
+  uint32_t out_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(text)));
+  int32_t size = (int32_t)intValue;
+  uint32_t source_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(src)));
+  int32_t group = (int32_t)intValue3;
+  if (group < (int32_t)globalData_009422e4) {
     if (size != 0) {
-      intValue1 = 0;
-      intValue2 = intValue1;
-      if (0 < size + -1) {
-        do {
-          intValue2 = intValue1;
-          if (*(int32_t *)(uintptr_t)(int64_t)((globalData_009422e0 + 4 + group * 8)) + -1 <= intValue1) break;
-          intValue2 = intValue1 + 1;
-          out[intValue1] = *(uint8_t *)(uintptr_t)(int64_t)((*(int32_t *)(globalData_009422e0 + group * 8) + intValue1 + source));
-          intValue1 = intValue2;
-        } while (intValue2 < size + -1);
+      uint32_t match_base = globalData_009422e0;
+      int32_t start_offset = (int32_t)*(uint32_t *)igi_ptr((uintptr_t)(match_base + (uint32_t)group * 8u));
+      int32_t group_length = (int32_t)*(uint32_t *)igi_ptr((uintptr_t)(match_base + 4u + (uint32_t)group * 8u));
+      int32_t index = 0;
+      while (index < size - 1) {
+        if (group_length - 1 <= index) {
+          break;
+        }
+        *(uint8_t *)igi_ptr((uintptr_t)(out_address + (uint32_t)index)) =
+            *(uint8_t *)igi_ptr((uintptr_t)(source_address + (uint32_t)start_offset + (uint32_t)index));
+        index += 1;
       }
-      out[intValue2] = 0;
-      return (int)(1);
+      *(uint8_t *)igi_ptr((uintptr_t)(out_address + (uint32_t)index)) = 0;
+      return 1;
     }
   }
   else if (size != 0) {
-    *out = 0;
+    *(uint8_t *)igi_ptr((uintptr_t)(out_address)) = 0;
   }
-  return (int)(0);
-
+  return 0;
 }
