@@ -189,4 +189,10 @@
 0x004647A0 HumanView_SetWeaponAngles src/human/HumanView_SetWeaponAngles.c  # x87: fld m32, fstp m32
 0x0046B7D0 ComputerButtonItem_SetPos src/menu/ComputerButtonItem_SetPos.c  # x87: fld m32, fstp m32
 0x00499FA0 Rain_SetAlpha src/fx/Rain_SetAlpha.c  # x87: fld m32, fmul m32, fistp m64
-
+# --- x87 float batch 20 (2026-12-25) ---
+0x00464770 HumanView_SetWeaponTarget src/human/HumanView_SetWeaponTarget.c  # x87: fld m32, fstp m32
+0x00498040 TransContext_ScaleSize src/render/TransContext_ScaleSize.c  # x87: fld m32, fdivr m64, fld m32, fmul m32, fmul st, fstp m32
+0x00470F70 View_ScaleSize src/misc/View_ScaleSize.c  # x87: fld m32, fdivr m64, fld m32, fmul m32, fmul st, fstp m32
+0x004B4660 Quat_SetAxisAngle src/misc/Quat_SetAxisAngle.c  # x87: fld m32, fmul m32, fsin, fmul m32, fstp m32, fcos, fstp m32
+0x004B3B60 Matrix_SetRotX src/core/Matrix_SetRotX.c  # x87: fld m32, fsin, fcos, fstp m32, fchs
+0x004B3BA0 Matrix_SetRotY src/core/Matrix_SetRotY.c  # x87: fld m32, fsin, fcos, fstp m32, fchs

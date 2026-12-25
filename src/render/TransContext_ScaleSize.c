@@ -17,11 +17,11 @@
 
 void TransContext_ScaleSize(float * floatPtr, const float * floatPtr2, float floatValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  float * size = (float *)igi_ptr((uintptr_t)(floatPtr2));
-  double depth = (double)(floatValue);
-  *out = *size * globalData_00bcab28 * (1.0 / depth);
-  out[1] = size[1] * globalData_00bcab2c * (1.0 / depth);
+  rt_native_method_enter(0x00498040u, "TransContext_ScaleSize", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)(floatValue));
+  uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
+  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(floatPtr2));
+  __typeof__(1.0) depth_reciprocal = 1.0 / (__typeof__(1.0))floatValue;
+  destination[0] = igi_float_bits((__typeof__(1.0f))(igi_bits_float(size[0]) * igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00bcab28u)) * depth_reciprocal));
+  destination[1] = igi_float_bits((__typeof__(1.0f))(igi_bits_float(size[1]) * igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00bcab2cu)) * depth_reciprocal));
   return;
-
 }
