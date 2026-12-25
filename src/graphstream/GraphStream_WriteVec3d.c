@@ -15,24 +15,27 @@
  */
 #include "graphstream.h"
 
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
+
 char GraphStream_WriteVec3d(GraphStream * graphStream, const Vec3d * vec3D)
 {
-  int32_t param1 = (int32_t)igi_guest_addr((const void *)(graphStream));
-  uint32_t * param2 = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-  uint8_t localVar_1c;
-  uint32_t localVar_1b [6];
+  rt_native_method_enter(0x004FA6E0u, "GraphStream_WriteVec3d", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStream)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)));
+  uint32_t stream = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStream)))));
+  uint32_t fileHandle = *((uint32_t *)igi_ptr((uintptr_t)(stream + 4)));
+  uint32_t record;
+  uint8_t * dst;
+  uint8_t * src;
+  int index;
 
-  localVar_1c = 8;
-  uintPtr2 = localVar_1b;
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *param2;
-    param2 = param2 + 1;
-    uintPtr2 = uintPtr2 + 1;
+  /* Retail writes a 0x19 byte record: tag 8, then the 24 bytes of vector. */
+  record = scratch_alloc(32, 4);
+  *((uint8_t *)igi_ptr((uintptr_t)(record))) = 8;
+  dst = (uint8_t *)igi_ptr((uintptr_t)(record + 1));
+  src = (uint8_t *)igi_ptr((uintptr_t)(vec3D));
+  for (index = 0; index < 24; index = index + 1) {
+    dst[index] = src[index];
   }
-  File_Flush(*(uint32_t *)(param1 + 4));
-  File_Write(*(uint32_t *)(param1 + 4),&localVar_1c,0x19);
+  File_Flush(((int32_t *)igi_ptr((uintptr_t)((fileHandle)))));
+  File_Write(((int32_t *)igi_ptr((uintptr_t)((fileHandle)))), record, 0x19);
   return (char)(1);
-
 }

@@ -170,6 +170,13 @@ GUEST_COMPARED_NAMES = (
         "DynCube_UpdateSlotCounts",
         *SOUND_FINDS,
     }
+    | {
+        "GraphStream_WriteUInt",
+        "GraphStream_WriteUShort",
+        "GraphStream_WriteShort",
+        "GraphStream_WriteDouble",
+        "GraphStream_WriteVec3d",
+    }
 )
 
 # SectorObject_Create is not covered here: with no retail comparison possible it
@@ -390,6 +397,36 @@ def test_ai_target_remove_guest_parity(emu: Emu) -> None:
 def test_status_screen_get_action_sprites_guest_parity(emu: Emu) -> None:
     emu.reset()
     _assert_guest_identical(emu, "StatusScreen_GetActionSprites", [])
+
+
+GRAPHSTREAM_WRITES = [
+    ("GraphStream_WriteUInt", 0x11223344, 0),
+    ("GraphStream_WriteUShort", 0xBEEF, 0),
+    ("GraphStream_WriteShort", 0xFFFE, 0),
+    ("GraphStream_WriteDouble", 0x11223344, 0x3FF00000),
+    ("GraphStream_WriteVec3d", 0, 0),
+]
+
+
+@pytest.mark.parametrize("name,low,high", GRAPHSTREAM_WRITES, ids=[n for n, _, _ in GRAPHSTREAM_WRITES])
+def test_graphstream_write_guest_parity(emu: Emu, name: str, low: int, high: int) -> None:
+    emu.reset()
+    for slot in (0x009436C0, 0x009436C4, 0x009436C8, 0x009436E4):
+        emu.u32(slot, 0x0048F1B0)
+    emu.u32(0x005C8BF8, 0)
+    file_desc = emu.alloc(4)
+    emu.u32(file_desc, 0)
+    stream = emu.alloc(8)
+    emu.u32(stream, 0)
+    emu.u32(stream + 4, file_desc)
+    if name == "GraphStream_WriteVec3d":
+        vector = emu.alloc(24)
+        emu.write(vector, bytes(range(1, 25)))
+        _assert_guest_identical(emu, name, [stream, vector])
+    elif name == "GraphStream_WriteDouble":
+        _assert_guest_identical(emu, name, [stream, low, high])
+    else:
+        _assert_guest_identical(emu, name, [stream, low])
 
 
 @pytest.mark.parametrize("name, slot_global", EVENT_SLOT_GETTERS)

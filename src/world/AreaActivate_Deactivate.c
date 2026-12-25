@@ -17,15 +17,16 @@
 
 void AreaActivate_Deactivate(AreaActivate * areaActivate)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(areaActivate));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
+  rt_native_method_enter(0x00504590u, "AreaActivate_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(areaActivate)));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((areaActivate)))));
+  uint8_t * stackBytes_c0 = igi_guest_ptr(scratch_alloc(64u, 4u));
+  uint8_t * stackBytes_80 = igi_guest_ptr(scratch_alloc(128u, 4u));
 
-  if (*(char *)(valueA + 0xb5) != '\0') {
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(valueA));
-    *(uint8_t *)(valueA + 0xb5) = 0;
-    Game_DataSymbolLoad(stackBytes_80,string_s_nActive_0054e6b0,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
+  if (*((char *)igi_ptr((uintptr_t)((valueA + 0xb5)))) != '\0') {
+    Task_GetName(((char *)igi_ptr((uintptr_t)((stackBytes_c0)))), ((Task *)igi_ptr((uintptr_t)((valueA)))));
+    *((uint8_t *)igi_ptr((uintptr_t)((valueA + 0xb5)))) = 0;
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_nActive_0054e6b0,stackBytes_c0);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
   }
   return;
 

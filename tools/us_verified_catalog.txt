@@ -153,3 +153,8 @@
 0x00427D40 RocketPod_ParseArgs src/weapon/RocketPod_ParseArgs.c
 0x00451050 HumanAI_FreeParam src/human/HumanAI_FreeParam.c
 0x004D64C0 Anim_GetId src/anim/Anim_GetId.c
+0x004FA5E0 GraphStream_WriteUInt src/graphstream/GraphStream_WriteUInt.c
+0x004FA6A0 GraphStream_WriteDouble src/graphstream/GraphStream_WriteDouble.c
+0x004FA6E0 GraphStream_WriteVec3d src/graphstream/GraphStream_WriteVec3d.c
+0x004FA560 GraphStream_WriteUShort src/graphstream/GraphStream_WriteUShort.c
+0x004FA5A0 GraphStream_WriteShort src/graphstream/GraphStream_WriteShort.c

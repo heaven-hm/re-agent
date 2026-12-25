@@ -2232,6 +2232,38 @@ def test_voice_unlink_links_neighbours_past_the_voice(h) -> None:
 
 
 # ---------------------------------------------------------------------------
+# graphstream
+# ---------------------------------------------------------------------------
+
+GRAPHSTREAM_WRITES = (
+    ("GraphStream_WriteUInt", (0x11223344,)),
+    ("GraphStream_WriteUShort", (0xBEEF,)),
+    ("GraphStream_WriteShort", (0xFFFE,)),
+    ("GraphStream_WriteDouble", (0x11223344, 0x3FF00000)),
+    ("GraphStream_WriteVec3d", ()),
+)
+
+
+def test_graphstream_write_family(h) -> None:
+    mem = {
+        0x009436C0: u32(0x0048F1B0),  # FileOps read  slot -> AppContext_IsDebugged
+        0x009436C4: u32(0x0048F1B0),  # FileOps write slot
+        0x009436C8: u32(0x0048F1B0),  # FileOps seek  slot
+        0x009436E4: u32(0x0048F1B0),  # FileOps flush slot
+        0x005C8BF8: u32(0),
+    }
+    for name, extra in GRAPHSTREAM_WRITES:
+        def setup(harness, extra=extra, name=name):
+            file_desc = harness.alloc(u32(0))
+            stream = harness.alloc(struct.pack("<II", 0, file_desc))
+            if name == "GraphStream_WriteVec3d":
+                return [stream, harness.alloc(bytes(range(1, 25)))]
+            return [stream, *extra]
+        res = h.check(name, setup=setup, mem=mem)
+        assert res.eax == 1
+
+
+# ---------------------------------------------------------------------------
 # coverage
 # ---------------------------------------------------------------------------
 
