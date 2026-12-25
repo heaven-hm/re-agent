@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 839 |
-| - oracle bucket | 839 |
+| VERIFIED (total) | 840 |
+| - oracle bucket | 840 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 839 |
+| VERIFIED | 840 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10144,6 +10144,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The symbols.tsv CFG gate row is FAIL (slot scan plus a rep movsd clone) and the tools/gate_fail_differential_evidence.txt row clears it as DIFFERENTIAL_VERIFIED; the decompiled body assigned pointer arithmetic (entryOffset = entryOffset + 1) and returned 0 where retail leaves the slot index in eax, so the body was rewritten to igi_ptr() indexing and returns the slot.
 
+### `ControlsMenu_GetKeyValue` @ `0x00423080`
+
+- Source: `src/menu/ControlsMenu_GetKeyValue.c`
+- Test: `tests/native/test_ControlsMenu_GetKeyValue.py::test_ControlsMenu_GetKeyValue_returns_the_configured_key`
+- Oracle provenance: Retail passes the address of its own argument slot as Config_GetKey's out-word and returns whatever that call wrote back into the slot; the C11 body allocates a four-byte guest scratch word for the same purpose. 00423080 mov ecx, dword ptr [esp + 4]; 00423084 lea eax, [esp + 4]; 00423088 push 0; 0042308a push eax; 0042308b push ecx; 0042308c call 0x406240; 00423091 mov eax, dword ptr [esp + 0x10]; 00423095 add esp, 0xc; 00423098 ret
+- Fixture provenance: tests/native/test_ControlsMenu_GetKeyValue.py seeds the key table at 0x005369B8 with the pattern u32(0x7000 + word) across 0x120 bytes and calls the native with indices 0, 2 and 7 (stride 9 dwords), asserting eax equals the word at the read offset.
+- Observables compared: eax (the key value Config_GetKey wrote to the out-word) versus retail, the seeded key table at 0x005369B8 versus retail
+- Side effects: Config_GetKey writes its out-word into a guest scratch slot for both sides
+- Test result: 3 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The third argument stays NULL, as the only caller passes NULL.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10246,7 +10258,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2242 retail-evidenced functions; only the entries
+1. Manually inspect the 2243 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
