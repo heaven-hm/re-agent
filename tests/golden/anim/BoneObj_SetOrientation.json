@@ -1,0 +1,136 @@
+{
+ "cases": [
+  {
+   "case_id": "test_BoneObj_SetOrientation-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "030000000700000011111111222222223333333344444444555555555a5a5a5a5a5a5a5a5a5a5a5a"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "1111111122222222333333334444444455555555"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "acd55256cb180edd067c8c841e0ccfac08322e06e5da186cef8cf9e1738e83bb",
+   "inputs": {
+    "args": [
+     11534336,
+     3,
+     7,
+     11534592
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "1111111122222222333333334444444455555555"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneObj_SetOrientation:0",
+    "test_node": "tests/native/test_BoneObj_SetOrientation.py::test_BoneObj_SetOrientation"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BoneObj_SetOrientation-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000001000000efbeadde000000000000807f0000c0ff000000805a5a5a5a5a5a5a5a5a5a5a5a"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "efbeadde000000000000807f0000c0ff00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "81345d088fd320be5e816f754b8e2c762ba9b85c5c4a403df2d51c6c206fd963",
+   "inputs": {
+    "args": [
+     11534336,
+     0,
+     1,
+     11534592
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "efbeadde000000000000807f0000c0ff00000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneObj_SetOrientation:1",
+    "test_node": "tests/native/test_BoneObj_SetOrientation.py::test_BoneObj_SetOrientation"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "32d5cf67f633f5148bcfb1a47f4e541d9b3dda6cf7a9a874652f2e274bb4f426",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T13:01:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c77cbae2b568e97040bf915172340858220060952e930b17663bd6cfc68ca954",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@0c5f40739"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5068688,
+  "arg_is_ptr": [
+   0,
+   3
+  ],
+  "module": "anim",
+  "nargs": 4,
+  "ret_mask": 0,
+  "signature": "void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2)",
+  "source": "src/anim/BoneObj_SetOrientation.c",
+  "symbol": "BoneObj_SetOrientation"
+ }
+}
