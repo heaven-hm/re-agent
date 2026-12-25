@@ -298489,6 +298489,123 @@
    "test_nodes": [
     "tests/native/test_HumanCamera_MovementControlInput.py::test_HumanCamera_MovementControlInput_adjusts_camera_distance_pitch_and_yaw"
    ]
+  },
+  {
+   "symbol": "PatrolPath_Find",
+   "address": "0x00453840",
+   "module": "patrolpath",
+   "source": "src/patrolpath/PatrolPath_Find.c",
+   "signature": "PatrolPath * PatrolPath_Find(int item_id)",
+   "return_type": "PatrolPath *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_PatrolPath_Find.py::test_PatrolPath_Find"
+   ],
+   "test_files": [
+    "tests/native/test_PatrolPath_Find.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_PatrolPath_Find.py::test_PatrolPath_Find": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_PatrolPath_Find.py"
+    ],
+    "watch": [
+     "tests/native/test_PatrolPath_Find.py"
+    ],
+    "direct_check": [
+     "tests/native/test_PatrolPath_Find.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00453840: PatrolPath_Find"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/patrolpath/PatrolPath_Find.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 pointer-shape slice",
+    "review_commit": "3624507bb",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_PatrolPath_Find.py::test_PatrolPath_Find",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x00453840: mov eax,[0x5bda70]; mov esi,[eax]; test esi,esi; je -> xor eax,eax; loop: push eax; call 0x453870 (PatrolPath_FromNode, eax-0x20); mov ecx,[eax+0x28]; cmp ecx,item_id; je -> return eax; mov eax,esi; mov esi,[esi]; test esi,esi; jne loop; return 0.",
+    "fixture_provenance": "A three-node list (NODE1->NODE2->NODE3, NODE3 next 0) seeded at 0x00B00120/0x00B00220/0x00B00320 with id words at node+8 (path+0x28) for the three nodes, the head pointer 0x00B00120 in global 0x005BDA70 and item ids 0x2A, 0x2B and 0x99; the watch covers the three nodes' first 0x10 bytes.",
+    "observables": [
+     "eax (the matched path address or null) versus retail",
+     "the three node blocks byte for byte"
+    ],
+    "side_effects": [
+     "none: the body only reads the node list"
+    ],
+    "test_result": "3 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded.",
+    "limitations": [
+     "The walk stops when a node's own next word is zero, so the last node is never matched; the third node exists only to keep the second node reachable."
+    ],
+    "notes": "The decompiled body stored the head as a host pointer (implicit-int-to-ptr-assign) and dereferenced the next node through it; the body now keeps guest addresses and translates each node through igi_ptr before calling PatrolPath_FromNode. The declared name-override locals are kept and the digest re-blessed for the bridge's rewritten form.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -300769,8 +300886,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 949,
-  "VERIFIED_oracle_bucket": 949,
+  "VERIFIED_total": 950,
+  "VERIFIED_oracle_bucket": 950,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -300778,7 +300895,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2605
+  "total_records": 2606
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -300792,7 +300909,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 949,
+  "VERIFIED": 950,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,

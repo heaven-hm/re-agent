@@ -14018,6 +14018,28 @@
    "test_node": "tests/native/test_PatrolPath_CountCommands.py::test_PatrolPath_CountCommands_two_commands",
    "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
+  "PatrolPath_Find": {
+   "accepted": true,
+   "fixture_provenance": "A three-node list (NODE1->NODE2->NODE3, NODE3 next 0) seeded at 0x00B00120/0x00B00220/0x00B00320 with id words at node+8 (path+0x28) for the three nodes, the head pointer 0x00B00120 in global 0x005BDA70 and item ids 0x2A, 0x2B and 0x99; the watch covers the three nodes' first 0x10 bytes.",
+   "limitations": [
+    "The walk stops when a node's own next word is zero, so the last node is never matched; the third node exists only to keep the second node reachable."
+   ],
+   "notes": "The decompiled body stored the head as a host pointer (implicit-int-to-ptr-assign) and dereferenced the next node through it; the body now keeps guest addresses and translates each node through igi_ptr before calling PatrolPath_FromNode. The declared name-override locals are kept and the digest re-blessed for the bridge's rewritten form.",
+   "observables": [
+    "eax (the matched path address or null) versus retail",
+    "the three node blocks byte for byte"
+   ],
+   "oracle_provenance": "US retail 0x00453840: mov eax,[0x5bda70]; mov esi,[eax]; test esi,esi; je -> xor eax,eax; loop: push eax; call 0x453870 (PatrolPath_FromNode, eax-0x20); mov ecx,[eax+0x28]; cmp ecx,item_id; je -> return eax; mov eax,esi; mov esi,[esi]; test esi,esi; jne loop; return 0.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 pointer-shape slice",
+   "side_effects": [
+    "none: the body only reads the node list"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_PatrolPath_Find.py::test_PatrolPath_Find",
+   "test_result": "3 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded."
+  },
   "PatrolRoute_Next": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_PatrolRoute_Next.py seeds a 0x20-byte route at 0x00B00000 with a holder at 0x00B05000, a command at 0x00B02000, a fallback at 0x00B03000, an owner at 0x00B04000 and a list at 0x00B06000, and covers all four return paths including the zero list word.",
