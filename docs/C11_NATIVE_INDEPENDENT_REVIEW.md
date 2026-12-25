@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1039 |
-| - oracle bucket | 1039 |
+| VERIFIED (total) | 1045 |
+| - oracle bucket | 1045 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1039 |
+| VERIFIED | 1045 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12544,6 +12544,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr1 = (uint32_t *)((int32_t)uintPtr1 + ...)).
 
+### `HumanView_SetWeaponTarget` @ `0x00464770`
+
+- Source: `src/human/HumanView_SetWeaponTarget.c`
+- Test: `tests/native/test_HumanView_SetWeaponTarget.py::test_HumanView_SetWeaponTarget_stores_the_weapon_target_angles`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00464770, executed in the Unicorn oracle.
+- Fixture provenance: HumanView block filled with 0xA5; two sets of four float arguments passed as IEEE bits.
+- Observables compared: four stored floats, shadow bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TransContext_ScaleSize` @ `0x00498040`
+
+- Source: `src/render/TransContext_ScaleSize.c`
+- Test: `tests/native/test_TransContext_ScaleSize.py::test_TransContext_ScaleSize_scales_the_size_by_the_global_factors_and_depth`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498040, executed in the Unicorn oracle.
+- Fixture provenance: A destination block, a two-float size pair, globals at 0x00BCAB28 (2.0, 0.5) and depth 2.0/4.0 as float bits.
+- Observables compared: two scaled floats, size and global bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `View_ScaleSize` @ `0x00470F70`
+
+- Source: `src/misc/View_ScaleSize.c`
+- Test: `tests/native/test_View_ScaleSize.py::test_View_ScaleSize_scales_the_size_by_the_context_and_depth`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470F70, executed in the Unicorn oracle.
+- Fixture provenance: A context block with scale floats at +0x48, a size pair, a destination and depth 2.0/4.0 as float bits.
+- Observables compared: two scaled floats, context and size bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Quat_SetAxisAngle` @ `0x004B4660`
+
+- Source: `src/misc/Quat_SetAxisAngle.c`
+- Test: `tests/native/test_Quat_SetAxisAngle.py::test_Quat_SetAxisAngle_builds_the_axis_angle_quaternion`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B4660, executed in the Unicorn oracle.
+- Fixture provenance: A quaternion block filled with 0xA5, axis (1,2,4) and angles 0.0 and 1.0 as float bits.
+- Observables compared: quaternion floats, axis bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetRotX` @ `0x004B3B60`
+
+- Source: `src/core/Matrix_SetRotX.c`
+- Test: `tests/native/test_Matrix_SetRotX.py::test_Matrix_SetRotX_builds_the_x_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3B60, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.
+- Observables compared: ten matrix dwords
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetRotY` @ `0x004B3BA0`
+
+- Source: `src/core/Matrix_SetRotY.c`
+- Test: `tests/native/test_Matrix_SetRotY.py::test_Matrix_SetRotY_builds_the_y_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3BA0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.
+- Observables compared: ten matrix dwords
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -12646,7 +12718,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2436 retail-evidenced functions; only the entries
+1. Manually inspect the 2442 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

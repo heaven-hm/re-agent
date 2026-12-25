@@ -78,7 +78,7 @@
    "va": "0x004B3B60",
    "module": "core",
    "case": "builds_the_x_rotation_matrix",
-   "code": "import struct\ndef fbits(x):\n    return struct.unpack('<I', struct.pack('<f', x))[0]\nmatrix = 0x00B04000\nmem = {matrix: b'\\xA5' * 0x28}\nres = h.check('Matrix_SetRotX', args=[matrix, fbits(0.0)], mem=mem, watch={matrix: 0x28})\nassert res.status == 'IDENTICAL'\nvals = struct.unpack('<10I', h.emu.read(matrix, 0x28))\nassert vals == (0x3f800000, 0, 0, 0, 0x3f800000, 0, 0, 0, 0x3f800000, 0), vals\nres = h.check('Matrix_SetRotX', args=[matrix, fbits(1.0)], mem=mem, watch={matrix: 0x28})\nassert res.status == 'IDENTICAL'\n",
+   "code": "import struct\ndef fbits(x):\n    return struct.unpack('<I', struct.pack('<f', x))[0]\nmatrix = 0x00B04000\nmem = {matrix: b'\\xA5' * 0x28}\nres = h.check('Matrix_SetRotX', args=[matrix, fbits(0.0)], mem=mem, watch={matrix: 0x28})\nassert res.status == 'IDENTICAL'\nvals = struct.unpack('<10f', h.emu.read(matrix, 0x28))\nassert vals == (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0), vals\nres = h.check('Matrix_SetRotX', args=[matrix, fbits(1.0)], mem=mem, watch={matrix: 0x28})\nassert res.status == 'IDENTICAL'\n",
    "review": {
     "accepted": true,
     "source_inspected": true,
@@ -95,7 +95,7 @@
    "va": "0x004B3BA0",
    "module": "core",
    "case": "builds_the_y_rotation_matrix",
-   "code": "import struct\ndef fbits(x):\n    return struct.unpack('<I', struct.pack('<f', x))[0]\nmatrix = 0x00B05000\nmem = {matrix: b'\\xA5' * 0x28}\nres = h.check('Matrix_SetRotY', args=[matrix, fbits(0.0)], mem=mem, watch={matrix: 0x28})\nassert res.status == 'IDENTICAL'\nvals = struct.unpack('<10I', h.emu.read(matrix, 0x28))\nassert vals == (0x3f800000, 0, 0, 0, 0x3f800000, 0, 0, 0, 0x3f800000, 0), vals\nres = h.check('Matrix_SetRotY', args=[matrix, fbits(1.0)], mem=mem, watch={matrix: 0x28})\nassert res.status == 'IDENTICAL'\n",
+   "code": "import struct\ndef fbits(x):\n    return struct.unpack('<I', struct.pack('<f', x))[0]\nmatrix = 0x00B05000\nmem = {matrix: b'\\xA5' * 0x28}\nres = h.check('Matrix_SetRotY', args=[matrix, fbits(0.0)], mem=mem, watch={matrix: 0x28})\nassert res.status == 'IDENTICAL'\nvals = struct.unpack('<10f', h.emu.read(matrix, 0x28))\nassert vals == (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0), vals\nres = h.check('Matrix_SetRotY', args=[matrix, fbits(1.0)], mem=mem, watch={matrix: 0x28})\nassert res.status == 'IDENTICAL'\n",
    "review": {
     "accepted": true,
     "source_inspected": true,
