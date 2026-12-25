@@ -122,7 +122,7 @@ Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
 | REVIEW_FAILED | **0** | 0.0% |
 | NOT_REVIEWED | **0** | 0.0% |
 
-*Counts read from the dispatch totals re-measured at `804cf723c merge of develop with wave2/gate-fail-8-proj32` and the review ledger's records; commit `b1e47c814`, 2026-12-25. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
+*Counts read from the dispatch totals re-measured at `804cf723c merge of develop with wave2/gate-fail-8-proj32` and the review ledger's records; commit `3532be241`, 2026-12-25. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
 
 <!-- status-table:end -->
 
