@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Param_Close-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3db870b6e60af12c3c7f5b84ec201fe96ebc657e7a8a19dbe42d6358353a9801",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Param_Close:0",
+    "test_node": "tests/native/test_Param_Close.py::test_Param_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c5c91aadba8ad84e7953474eedbd4f3d7a6cbf8f7675c0e0017322b3a1496424",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T10:19:17Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "daa30c0a8ec3cfce72bbef88c7dd83ac5907ee21efdb758e462ac3f8ce7a19ed",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@be0ed974b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5183680,
+  "arg_is_ptr": [],
+  "module": "script",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Param_Close(void)",
+  "source": "src/script/Param_Close.c",
+  "symbol": "Param_Close"
+ }
+}

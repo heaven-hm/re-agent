@@ -11,4 +11,4 @@ from tests.harness import u32
 
 
 def test_StatusScreen_GetPortraitNames(h) -> None:
-    h.check("StatusScreen_GetPortraitNames")
+    h.check("StatusScreen_GetPortraitNames", mem={0x00B00000: bytes(4)})

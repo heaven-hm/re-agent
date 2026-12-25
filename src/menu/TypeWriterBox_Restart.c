@@ -18,7 +18,7 @@
 void TypeWriterBox_Restart(TypeWriterBox * typeWriterBox)
 {
   rt_native_method_enter(0x0041A9F0u, "TypeWriterBox_Restart", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(typeWriterBox)));
-  uint32_t box = (uint32_t)igi_guest_addr((const void *)(typeWriterBox));
+  uint32_t box = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((typeWriterBox)))));
   uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(box + 8u));
   if (node != 0u && *(uint32_t *)igi_ptr((uintptr_t)node) != 0u) {
     do {

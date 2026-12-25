@@ -17,7 +17,8 @@
 
 void DynCubeObj_Init(void)
 {
-  globalData_0054875c = TaskType_New(string_DynCubeObj_00548760,0x68,globalData_00548638,0,0);
+  rt_native_method_enter(0x004E5370u, "DynCubeObj_Init", 0u);
+  globalData_0054875c = TaskType_New(string_DynCubeObj_00548760,0x68,globalData_00548638,0);
   globalData_0054875e = TaskEvent_Alloc(0x181);
   return;
 
