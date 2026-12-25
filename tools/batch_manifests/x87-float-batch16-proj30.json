@@ -1,0 +1,289 @@
+{
+ "name": "x87-float-batch16-proj30",
+ "rows": [
+  {
+   "function": "ParticleSystem_IsVisible",
+   "va": "0x00530F20",
+   "module": "fx",
+   "case": "identity_projection_accepts_a_point_inside_the_cone",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\npoint = 0x00B00000\nmem = {point: bytes(0x18)}\nfor addr, value in ((0x00BCAAE0, 1.0), (0x00BCAAE4, 0.0), (0x00BCAAE8, 0.0),\n                    (0x00BCAAEC, 0.0), (0x00BCAAF0, 1.0), (0x00BCAAF4, 0.0),\n                    (0x00BCAAF8, 0.0), (0x00BCAAFC, 0.0), (0x00BCAB00, 1.0),\n                    (0x00BCAB20, 0.5), (0x00BCAB24, 0.5)):\n    mem[addr] = struct.pack(\"<f\", value)\nmem[0x00BCAB08] = struct.pack(\"<3d\", 0.0, 0.0, 0.0)\nmem[point] = struct.pack(\"<3d\", 10.0, 20.0, 30.0)\nres = h.check(\"ParticleSystem_IsVisible\", args=[point, fb(5.0)], mem=mem)\nassert res.status == \"IDENTICAL\"\nassert res.oracle_eax == 1\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00530F20, executed in the Unicorn oracle.",
+    "fixture_provenance": "Camera basis at 0x00BCAAE0..0x00BCAB00 is the identity, the camera origin 0x00BCAB08 is zero and both corner ratios at 0x00BCAB20/24 are 0.5. The point (10,20,30) with radius 5 gives depth 35 and the X/Y offsets 10/20 stay inside 0.5*35 = 17.5, so retail reports visible.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "ParticleSystem_IsVisible",
+   "va": "0x00530F20",
+   "module": "fx",
+   "case": "wide_offset_fails_the_x_bound",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\npoint = 0x00B00000\nmem = {point: bytes(0x18)}\nfor addr, value in ((0x00BCAAE0, 1.0), (0x00BCAAE4, 0.0), (0x00BCAAE8, 0.0),\n                    (0x00BCAAEC, 0.0), (0x00BCAAF0, 1.0), (0x00BCAAF4, 0.0),\n                    (0x00BCAAF8, 0.0), (0x00BCAAFC, 0.0), (0x00BCAB00, 1.0),\n                    (0x00BCAB20, 0.5), (0x00BCAB24, 0.5)):\n    mem[addr] = struct.pack(\"<f\", value)\nmem[0x00BCAB08] = struct.pack(\"<3d\", 0.0, 0.0, 0.0)\nmem[point] = struct.pack(\"<3d\", 100.0, 0.0, 10.0)\nres = h.check(\"ParticleSystem_IsVisible\", args=[point, fb(1.0)], mem=mem)\nassert res.status == \"IDENTICAL\"\nassert res.oracle_eax == 0\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00530F20, executed in the Unicorn oracle.",
+    "fixture_provenance": "The same camera with the point at (100,0,10) and radius 1: the X offset 100 exceeds the 0.5*(10+1) limit, so retail rejects the point.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "ParticleSystem_IsVisible",
+   "va": "0x00530F20",
+   "module": "fx",
+   "case": "point_behind_the_camera_is_rejected",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\npoint = 0x00B00000\nmem = {point: bytes(0x18)}\nfor addr, value in ((0x00BCAAE0, 1.0), (0x00BCAAE4, 0.0), (0x00BCAAE8, 0.0),\n                    (0x00BCAAEC, 0.0), (0x00BCAAF0, 1.0), (0x00BCAAF4, 0.0),\n                    (0x00BCAAF8, 0.0), (0x00BCAAFC, 0.0), (0x00BCAB00, 1.0),\n                    (0x00BCAB20, 0.5), (0x00BCAB24, 0.5)):\n    mem[addr] = struct.pack(\"<f\", value)\nmem[0x00BCAB08] = struct.pack(\"<3d\", 0.0, 0.0, 0.0)\nmem[point] = struct.pack(\"<3d\", 0.0, 0.0, -10.0)\nres = h.check(\"ParticleSystem_IsVisible\", args=[point, fb(1.0)], mem=mem)\nassert res.status == \"IDENTICAL\"\nassert res.oracle_eax == 0\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00530F20, executed in the Unicorn oracle.",
+    "fixture_provenance": "The point sits behind the camera at (0,0,-10) so depth + radius is negative and retail returns 0 before the bound tests.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "SplinePath_GetTangent",
+   "va": "0x0051A370",
+   "module": "anim",
+   "case": "midpoint_blend_of_two_spline_nodes",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nout, path, node_a, node_b = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\nmem = {out: bytes(0x10), path: bytes(0x80), node_a: bytes(0x90), node_b: bytes(0x90)}\nmem[path + 0x68] = struct.pack(\"<I\", node_a)\nmem[path + 0x6C] = struct.pack(\"<I\", node_b)\nmem[node_a + 0x20] = struct.pack(\"<d\", 10.0)\nmem[node_a + 0x28] = struct.pack(\"<d\", 1.0)\nmem[node_a + 0x30] = struct.pack(\"<d\", -4.0)\nmem[node_a + 0x78] = struct.pack(\"<d\", 100.0)\nmem[node_a + 0x80] = struct.pack(\"<d\", 400.0)\nmem[node_a + 0x88] = struct.pack(\"<d\", 700.0)\nmem[node_b + 0x20] = struct.pack(\"<d\", 20.0)\nmem[node_b + 0x28] = struct.pack(\"<d\", 7.0)\nmem[node_b + 0x30] = struct.pack(\"<d\", 8.0)\nmem[node_b + 0x78] = struct.pack(\"<d\", 110.0)\nmem[node_b + 0x80] = struct.pack(\"<d\", 420.0)\nmem[node_b + 0x88] = struct.pack(\"<d\", 720.0)\nres = h.check(\"SplinePath_GetTangent\", args=[out, path, 0, fb(0.5)], mem=mem, watch={out: 0x10})\nassert res.status == \"IDENTICAL\"\ngot = struct.unpack(\"<3f\", h.emu.read(out, 0x0C))\nassert got == (-37.5, -196.0, -337.0)\nassert res.oracle_eax == out\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051A370, executed in the Unicorn oracle.",
+    "fixture_provenance": "Two spline nodes at 0x00B02000/0x00B03000 selected from path+0x68/+0x6C; t=0.5 makes the Hermite basis (-0.25, 1.5, -1.5, -0.25) so every node field (position, tangent, the +0x30 value and the three double dyads at +0x78/+0x80/+0x88) contributes to the stored tangent.",
+    "observables": [
+     "out+0x00..out+0x0B",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "SplinePath_GetTangent",
+   "va": "0x0051A370",
+   "module": "anim",
+   "case": "zero_parametrisation_takes_the_first_node_dyad",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nout, path, node_a, node_b = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\nmem = {out: bytes(0x10), path: bytes(0x80), node_a: bytes(0x90), node_b: bytes(0x90)}\nmem[path + 0x68] = struct.pack(\"<I\", node_a)\nmem[path + 0x6C] = struct.pack(\"<I\", node_b)\nmem[node_a + 0x20] = struct.pack(\"<d\", 10.0)\nmem[node_a + 0x28] = struct.pack(\"<d\", 1.0)\nmem[node_a + 0x30] = struct.pack(\"<d\", -4.0)\nmem[node_a + 0x78] = struct.pack(\"<d\", 100.0)\nmem[node_a + 0x80] = struct.pack(\"<d\", 400.0)\nmem[node_a + 0x88] = struct.pack(\"<d\", 700.0)\nmem[node_b + 0x20] = struct.pack(\"<d\", 20.0)\nmem[node_b + 0x28] = struct.pack(\"<d\", 7.0)\nmem[node_b + 0x30] = struct.pack(\"<d\", 8.0)\nmem[node_b + 0x78] = struct.pack(\"<d\", 110.0)\nmem[node_b + 0x80] = struct.pack(\"<d\", 420.0)\nmem[node_b + 0x88] = struct.pack(\"<d\", 720.0)\nres = h.check(\"SplinePath_GetTangent\", args=[out, path, 0, fb(0.0)], mem=mem, watch={out: 0x10})\nassert res.status == \"IDENTICAL\"\ngot = struct.unpack(\"<3f\", h.emu.read(out, 0x0C))\nassert got == (100.0, 400.0, 700.0)\nassert res.oracle_eax == out\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051A370, executed in the Unicorn oracle.",
+    "fixture_provenance": "The same two nodes at t=0: the basis reduces to (1, 0, 0, 0) so the output is exactly the first node's 0x78/0x80/0x88 doubles cast to float.",
+    "observables": [
+     "out+0x00..out+0x0B",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_BodyLeanRun",
+   "va": "0x0040DFC0",
+   "module": "human",
+   "case": "lean_moves_toward_zero_by_one_step",
+   "code": "import struct\nsm, human, view = 0x00B03000, 0x00B00000, 0x00B01000\nmem = {human: bytes(0x520), view: bytes(0x200)}\nmem[human + 0x4EC] = struct.pack(\"<I\", view)\nmem[0x0056E1F8] = struct.pack(\"<f\", 1.5)\nmem[0x0056E1FC] = struct.pack(\"<f\", 2.5)\nmem[0x0056E200] = struct.pack(\"<i\", 10)\nmem[human + 0x1B8] = struct.pack(\"<f\", 1.0)\nmem[human + 0x118] = struct.pack(\"<f\", 1.0)\nmem[view + 0x19C] = struct.pack(\"<f\", 0.5)\nmem[view + 0x1A8] = struct.pack(\"<f\", 0.25)\nres = h.check(\"HumanPlayer_BodyLeanRun\", args=[sm, human], mem=mem, watch={view: 0x200})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<f\", h.emu.read(view + 0x19C, 4))[0] == 0.25\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040DFC0, executed in the Unicorn oracle.",
+    "fixture_provenance": "View block at 0x00B01000 with lean 0.5 and step 0.25, lean input bit set at human+0x1B8, the +0x1B8 lean limit 1.5 at 0x0056E1F8 and the 10 rate divisor at 0x0056E200: the first section subtracts one step and lands at 0.25.",
+    "observables": [
+     "view+0x19C"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_BodyLeanRun",
+   "va": "0x0040DFC0",
+   "module": "human",
+   "case": "negative_lean_clamps_at_the_negative_limit",
+   "code": "import struct\nsm, human, view = 0x00B03000, 0x00B00000, 0x00B01000\nmem = {human: bytes(0x520), view: bytes(0x200)}\nmem[human + 0x4EC] = struct.pack(\"<I\", view)\nmem[0x0056E1F8] = struct.pack(\"<f\", 1.5)\nmem[0x0056E1FC] = struct.pack(\"<f\", 2.5)\nmem[0x0056E200] = struct.pack(\"<i\", 10)\nmem[human + 0x1B8] = struct.pack(\"<f\", 1.0)\nmem[human + 0x118] = struct.pack(\"<f\", 1.0)\nmem[view + 0x19C] = struct.pack(\"<f\", -1.45)\nmem[view + 0x1A8] = struct.pack(\"<f\", 0.25)\nres = h.check(\"HumanPlayer_BodyLeanRun\", args=[sm, human], mem=mem, watch={view: 0x200})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<f\", h.emu.read(view + 0x19C, 4))[0] == -1.5\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040DFC0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The same view with the lean at -1.45: subtracting the 0.25 step overshoots -1.5 and the clamp stores the negative limit instead.",
+    "observables": [
+     "view+0x19C"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_BodyLeanRun",
+   "va": "0x0040DFC0",
+   "module": "human",
+   "case": "pitch_section_recomputes_its_step_from_the_fov_divisor",
+   "code": "import struct\nsm, human, view = 0x00B03000, 0x00B00000, 0x00B01000\nmem = {human: bytes(0x520), view: bytes(0x200)}\nmem[human + 0x4EC] = struct.pack(\"<I\", view)\nmem[0x0056E1F8] = struct.pack(\"<f\", 1.5)\nmem[0x0056E1FC] = struct.pack(\"<f\", 2.5)\nmem[0x0056E200] = struct.pack(\"<i\", 10)\nmem[human + 0x33D] = b\"\\x01\"\nmem[human + 0x1C0] = struct.pack(\"<f\", 1.0)\nmem[human + 0x120] = struct.pack(\"<f\", 0.0)\nmem[view + 0x19C] = struct.pack(\"<f\", 0.0)\nmem[view + 0x1A4] = struct.pack(\"<f\", 1.0)\nmem[view + 0x1B0] = struct.pack(\"<f\", 0.0)\nres = h.check(\"HumanPlayer_BodyLeanRun\", args=[sm, human], mem=mem, watch={view: 0x200})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<f\", h.emu.read(view + 0x1A4, 4))[0] == 1.25\nassert struct.unpack(\"<f\", h.emu.read(view + 0x1B0, 4))[0] == 0.25\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040DFC0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Pitch branch enabled by human+0x33D and the +0x1C0 flag with the +0x120 input clear: the step at view+0x1B0 is recomputed as 2.5/10 = 0.25 and the pitch value 1.0 at view+0x1A4 rises by that step to 1.25.",
+    "observables": [
+     "view+0x1A4",
+     "view+0x1B0"
+    ]
+   }
+  },
+  {
+   "function": "BoneObj_AnimCollectEvents",
+   "va": "0x004D4DC0",
+   "module": "anim",
+   "case": "one_event_inside_the_time_window_is_recorded",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nevents, bone, inst, ctrl, track, arr = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B02100, 0x00B02200, 0x00B02300\nmem = {events: bytes(0x200), bone: struct.pack(\"<I\", 0xDEADBEEF), inst: bytes(0x40),\n       ctrl: bytes(0x40), track: bytes(0x20), arr: bytes(0x40)}\nmem[inst + 0x0C] = struct.pack(\"<I\", ctrl)\nmem[inst + 0x04] = struct.pack(\"<I\", 0x11223344)\nmem[ctrl + 0x10] = struct.pack(\"<I\", track)\nmem[track + 0x00] = struct.pack(\"<i\", 2)\nmem[track + 0x04] = struct.pack(\"<I\", arr)\narr0 = bytearray(0x18)\nstruct.pack_into(\"<6f\", arr0, 0, 1.5, 2.5, 1.0, 7.0, 8.0, 9.0)\nmem[arr] = bytes(arr0)\narr1 = bytearray(0x18)\nstruct.pack_into(\"<6f\", arr1, 0, 3.5, 4.5, 2.0, 1.0, 2.0, 3.0)\nmem[arr + 0x18] = bytes(arr1)\nres = h.check(\"BoneObj_AnimCollectEvents\", args=[events, 0, bone, inst, fb(0.5), fb(1.5)], mem=mem, watch={events: 0x200})\nassert res.status == \"IDENTICAL\"\nassert res.oracle_eax == 1\nrec = struct.unpack(\"<2I\", h.emu.read(events, 8))\nassert rec[0] == 0xDEADBEEF\nassert struct.unpack(\"<f\", h.emu.read(events + 4, 4))[0] == 1.5\nassert struct.unpack(\"<I\", h.emu.read(events + 8, 4))[0] == 0x11223344\nassert struct.unpack(\"<4f\", h.emu.read(events + 12, 16)) == (1.0, 7.0, 8.0, 9.0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4DC0, executed in the Unicorn oracle.",
+    "fixture_provenance": "An animation instance whose track at 0x00B02200 holds two 0x18-byte keys at times 1.0 and 2.0; the window from 0.5 to 1.5 selects the first key only, copying its six fields plus the bone value and the instance id into the event record at 0x00B00000, and the second key is past 1.5 so the loop stops with one event.",
+    "observables": [
+     "events+0x00..events+0x1B",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "BoneObj_AnimCollectEvents",
+   "va": "0x004D4DC0",
+   "module": "anim",
+   "case": "missing_instance_returns_the_incoming_count",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nevents, bone = 0x00B00000, 0x00B01000\nmem = {events: bytes(0x200), bone: struct.pack(\"<I\", 0xDEADBEEF)}\nres = h.check(\"BoneObj_AnimCollectEvents\", args=[events, 3, bone, 0, fb(0.5), fb(1.5)], mem=mem, watch={events: 0x200})\nassert res.status == \"IDENTICAL\"\nassert res.oracle_eax == 3\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4DC0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The instance pointer is NULL, so retail skips the whole scan and returns the incoming event count 3 without writing the event buffer.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "WaterMesh_SetEdgeFlags",
+   "va": "0x0052FBA0",
+   "module": "fx",
+   "case": "level_past_the_limit_clears_the_cell_flags",
+   "code": "import struct\nmesh = 0x00B00000\nbuf = bytearray(0x5000)\nstruct.pack_into(\"<I\", buf, 0x4ABC, 1)\nstruct.pack_into(\"<I\", buf, 0xC58 + 0xF0, 0xFFFFFFFF)\nmem = {mesh + i * 0x1000: bytes(buf[i * 0x1000:(i + 1) * 0x1000]) for i in range(5)}\ncell = mesh + 0xC58 + 0xF0\nres = h.check(\"WaterMesh_SetEdgeFlags\", args=[mesh, 0, 1, 1], mem=mem, watch={cell: 4, mesh + 0x4ABC: 4})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<I\", h.emu.read(cell, 4))[0] == 0\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052FBA0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The level count at mesh+0x4ABC is 1 and the requested level is 0, so level+1 <= count takes the early branch, which clears the flag word at mesh+0xC58+0xF0 (the cell offset (1+(1+0)*4)*0x30) from 0xFFFFFFFF to 0.",
+    "observables": [
+     "mesh+0xD48..mesh+0xD4B"
+    ]
+   }
+  },
+  {
+   "function": "WaterMesh_SetEdgeFlags",
+   "va": "0x0052FBA0",
+   "module": "fx",
+   "case": "active_cell_sets_every_edge_and_odd_edge_bits",
+   "code": "import struct\nmesh = 0x00B00000\nbuf = bytearray(0x5000)\nstruct.pack_into(\"<I\", buf, 0x4ABC, 4)\nfor base in (0xB98, 0xC38, 0xD28, 0xC98):\n    struct.pack_into(\"<I\", buf, base, 1)\nstruct.pack_into(\"<d\", buf, 0xB88, 0.0)\nstruct.pack_into(\"<I\", buf, 0xBB8, 100)\nstruct.pack_into(\"<d\", buf, 0xC20, 0.0)\nstruct.pack_into(\"<I\", buf, 0xC50, 100)\nstruct.pack_into(\"<d\", buf, 0xD10, 0.0)\nstruct.pack_into(\"<I\", buf, 0xD40, 100)\nstruct.pack_into(\"<d\", buf, 0xC80, 0.0)\nstruct.pack_into(\"<I\", buf, 0xCB0, 100)\nfor base, stride, marker in ((0x1188, 0x30, 0x20), (0xFD0, 0xC0, 0x28), (0xF48, 0x30, 0x20), (0xF40, 0xC0, 0x28)):\n    for i in range(4):\n        struct.pack_into(\"<d\", buf, base + i * stride, 10.0)\n        struct.pack_into(\"<I\", buf, base + i * stride + marker, 1)\nmem = {mesh + t * 0x1000: bytes(buf[t * 0x1000:(t + 1) * 0x1000]) for t in range(5)}\nres = h.check(\"WaterMesh_SetEdgeFlags\", args=[mesh, 0, 1, 1], mem=mem, watch={mesh + 0xD48: 4})\nassert res.status == \"IDENTICAL\"\ngot = struct.unpack(\"<I\", h.emu.read(mesh + 0xD48, 4))[0]\nassert got != 0\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052FBA0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Every neighbour marker is non-zero and each of the four direction scans sees a wave interval covering the cell extent, so all four edge blocks run: the interior X/Y blocks add their presence bits 0x10/0x4 and the four scans set the even/odd edge bits, which the differential compares against the flag word retail stores.",
+    "observables": [
+     "mesh+0xD48..mesh+0xD4B"
+    ]
+   }
+  },
+  {
+   "function": "Vec3_TriangleCoords",
+   "va": "0x004B2D90",
+   "module": "core",
+   "case": "point_inside_the_z_dominant_triangle",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\ns_out, t_out, point, edge1, edge2, normal = 0x00B00000, 0x00B00010, 0x00B00020, 0x00B00030, 0x00B00040, 0x00B00050\nmem = {s_out: bytes(8), t_out: bytes(8), point: struct.pack(\"<3f\", 1.0, 0.0, 0.0),\n        edge1: struct.pack(\"<3f\", 4.0, 0.0, 0.0), edge2: struct.pack(\"<3f\", 0.0, 4.0, 0.0), normal: struct.pack(\"<3f\", 0.0, 0.0, 1.0)}\nres = h.check(\"Vec3_TriangleCoords\", args=[s_out, t_out, point, edge1, edge2, normal], mem=mem, watch={s_out: 4, t_out: 4})\nassert res.status == \"IDENTICAL\"\ngot_s, got_t = struct.unpack(\"<2f\", h.emu.read(s_out, 4) + h.emu.read(t_out, 4))\nassert (got_s, got_t) == (0.25, 0.0)\nassert res.oracle_eax == 1\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2D90, executed in the Unicorn oracle.",
+    "fixture_provenance": "A Z-dominant normal selects the first basis pair: edge1 (4,0,0), edge2 (0,4,0) and the point (1,0,0) give the barycentric coordinates s=0.25, t=0 with s+t inside the unit band.",
+    "observables": [
+     "s_out",
+     "t_out",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Vec3_TriangleCoords",
+   "va": "0x004B2D90",
+   "module": "core",
+   "case": "point_on_the_triangle_hypotenuse",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\ns_out, t_out, point, edge1, edge2, normal = 0x00B00000, 0x00B00010, 0x00B00020, 0x00B00030, 0x00B00040, 0x00B00050\nmem = {s_out: bytes(8), t_out: bytes(8), point: struct.pack(\"<3f\", 1.0, 2.0, 0.0),\n        edge1: struct.pack(\"<3f\", 4.0, 0.0, 0.0), edge2: struct.pack(\"<3f\", 0.0, 4.0, 0.0), normal: struct.pack(\"<3f\", 0.0, 0.0, 1.0)}\nres = h.check(\"Vec3_TriangleCoords\", args=[s_out, t_out, point, edge1, edge2, normal], mem=mem, watch={s_out: 4, t_out: 4})\nassert res.status == \"IDENTICAL\"\ngot_s, got_t = struct.unpack(\"<2f\", h.emu.read(s_out, 4) + h.emu.read(t_out, 4))\nassert (got_s, got_t) == (0.25, 0.5)\nassert res.oracle_eax == 1\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2D90, executed in the Unicorn oracle.",
+    "fixture_provenance": "The same triangle with the point (1,2,0) gives s=0.25 and t=0.5, whose sum lands exactly on the upper bound and is still accepted.",
+    "observables": [
+     "s_out",
+     "t_out",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Vec3_TriangleCoords",
+   "va": "0x004B2D90",
+   "module": "core",
+   "case": "point_outside_the_sum_bound_is_rejected",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\ns_out, t_out, point, edge1, edge2, normal = 0x00B00000, 0x00B00010, 0x00B00020, 0x00B00030, 0x00B00040, 0x00B00050\nmem = {s_out: bytes(8), t_out: bytes(8), point: struct.pack(\"<3f\", 3.0, 3.0, 0.0),\n        edge1: struct.pack(\"<3f\", 4.0, 0.0, 0.0), edge2: struct.pack(\"<3f\", 0.0, 4.0, 0.0), normal: struct.pack(\"<3f\", 0.0, 0.0, 1.0)}\nres = h.check(\"Vec3_TriangleCoords\", args=[s_out, t_out, point, edge1, edge2, normal], mem=mem, watch={s_out: 4, t_out: 4})\nassert res.status == \"IDENTICAL\"\ngot_s, got_t = struct.unpack(\"<2f\", h.emu.read(s_out, 4) + h.emu.read(t_out, 4))\nassert (got_s, got_t) == (0.75, 0.75)\nassert res.oracle_eax == 0\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2D90, executed in the Unicorn oracle.",
+    "fixture_provenance": "The point (3,3,0) gives s=0.75, t=0.75 whose sum 1.5 is above the 1.00001 bound, so retail still stores both coordinates and returns 0.",
+    "observables": [
+     "s_out",
+     "t_out",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Vec3_TriangleCoords",
+   "va": "0x004B2D90",
+   "module": "core",
+   "case": "y_dominant_normal_uses_the_xz_edges",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\ns_out, t_out, point, edge1, edge2, normal = 0x00B00000, 0x00B00010, 0x00B00020, 0x00B00030, 0x00B00040, 0x00B00050\nmem = {s_out: bytes(8), t_out: bytes(8), point: struct.pack(\"<3f\", 0.0, 0.0, 4.0),\n        edge1: struct.pack(\"<3f\", 4.0, 0.0, 0.0), edge2: struct.pack(\"<3f\", 0.0, 0.0, 4.0), normal: struct.pack(\"<3f\", 0.0, 1.0, 0.0)}\nres = h.check(\"Vec3_TriangleCoords\", args=[s_out, t_out, point, edge1, edge2, normal], mem=mem, watch={s_out: 4, t_out: 4})\nassert res.status == \"IDENTICAL\"\ngot_s, got_t = struct.unpack(\"<2f\", h.emu.read(s_out, 4) + h.emu.read(t_out, 4))\nassert (got_s, got_t) == (0.0, 1.0)\nassert res.oracle_eax == 1\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2D90, executed in the Unicorn oracle.",
+    "fixture_provenance": "A Y-dominant normal takes the third branch, whose cross product uses the X/Z edge components: with edge1 (4,0,0), edge2 (0,0,4) and the point (0,0,4) the coordinates are s=0, t=1.",
+    "observables": [
+     "s_out",
+     "t_out",
+     "eax"
+    ]
+   }
+  }
+ ]
+}
