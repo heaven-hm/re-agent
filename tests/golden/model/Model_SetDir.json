@@ -1,7 +1,7 @@
 {
  "cases": [
   {
-   "case_id": "test_Model_SetDir_copies_the_directory_string_and_its_terminator-0",
+   "case_id": "test_Model_SetDir_copies_model_directory-0",
    "expected": {
     "eax": 0,
     "ebp": "uncompared",
@@ -12,35 +12,35 @@
     "mem": [
      {
       "addr": 10808684,
-      "bytes": "6d6f64656c735c6c6576656c315c676174652e696769005a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+      "bytes": "6d6f64656c735c746573745c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
      },
      {
-      "addr": 33554448,
-      "bytes": "6d6f64656c735c6c6576656c315c676174652e69676900ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      "addr": 11534336,
+      "bytes": "6d6f64656c735c746573745c00"
      }
     ],
     "status": "IDENTICAL",
     "x87": null
    },
-   "fixture_sha256": "c2ecb6be973db5be87acfc21a5d7db99e3a4ad6e88168c4bbd10c815208bc017",
+   "fixture_sha256": "826ddb6615ceeb4268c49a9a329a661ef0627216d4b9259ba87ed9ed6a458851",
    "inputs": {
     "args": [
-     33554448
+     11534336
     ],
     "mem": [
      {
       "addr": 10808684,
-      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
      },
      {
-      "addr": 33554448,
-      "bytes": "6d6f64656c735c6c6576656c315c676174652e69676900ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      "addr": 11534336,
+      "bytes": "6d6f64656c735c746573745c00"
      }
     ]
    },
    "provenance": {
     "fixture_id": "Model_SetDir:0",
-    "test_node": "tests/native/test_Model_SetDir.py::test_Model_SetDir_copies_the_directory_string_and_its_terminator"
+    "test_node": "tests/native/test_Model_SetDir.py::test_Model_SetDir_copies_model_directory"
    },
    "uncompared": {
     "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
@@ -51,17 +51,17 @@
    }
   }
  ],
- "content_hash": "9525dfff3b7f35ae779ed59184fb566d06fb15bde2830e36f80d6f8542552d37",
+ "content_hash": "7696cafb4cffe9bd96b1dffef2a5662574c27ec65dc8c20eb1b4e6576bafda95",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-25T13:30:08Z",
+  "at": "2026-12-25T09:10:51Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "da17d44d161622a65d2497396826c40efdbe598297c15be130b734e802ea8bbc",
+  "igi1_sha256": "3c36b41abf4af9a10df9896dc1ecb0648252c67769272bc603aa1921ec76fc4d",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@1ebe4bac0"
+  "tree": "HEAD@d89e28a7a"
  },
  "schema": "igi-golden-vector/1",
  "target": {

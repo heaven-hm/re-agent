@@ -1,0 +1,165 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Siren_RemoveSymbols_removes_its_symbols-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "1c020002"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "05b233a34d1ed6f3a62549da982baf38a4db45b6d4a65a8e2140673282178eab",
+   "inputs": {
+    "args": [
+     33554972
+    ],
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Siren_RemoveSymbols:0",
+    "test_node": "tests/native/test_Siren_RemoveSymbols.py::test_Siren_RemoveSymbols_removes_its_symbols"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Siren_RemoveSymbols_keeps_symbols_when_inactive-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "05b233a34d1ed6f3a62549da982baf38a4db45b6d4a65a8e2140673282178eab",
+   "inputs": {
+    "args": [
+     33554972
+    ],
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Siren_RemoveSymbols:1",
+    "test_node": "tests/native/test_Siren_RemoveSymbols.py::test_Siren_RemoveSymbols_keeps_symbols_when_inactive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a9922979c762ac26bed81e761b208e88c5435ebb266d45ba64cd7b0d30da406d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T11:49:35Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "051c8ecd6feb0f21d13189aa077771cb6f5bd94561267cc2b5df5ffe3d844823",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@07ff89b76"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4495120,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "world",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Siren_RemoveSymbols(Siren * siren)",
+  "source": "src/world/Siren_RemoveSymbols.c",
+  "symbol": "Siren_RemoveSymbols"
+ }
+}

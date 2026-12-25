@@ -109,20 +109,20 @@ Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
 | :------- | --------: | ----: |
 | Total recovered | **5,724** | 100% |
 | C11 source compiled | **5,724** | 100% |
-| ✅ Active direct-native C11 | **2,690** | 47.0% |
-| 🔄 Recompiled x86 fallback | **3,034** | 53.0% |
+| ✅ Active direct-native C11 | **2,722** | 47.6% |
+| 🔄 Recompiled x86 fallback | **3,002** | 52.4% |
 | Trampolines generated | **220** | 186 natives exercised |
 
 | Independent review | Records | Share of active |
 | :----------------- | ------: | --------------: |
-| VERIFIED | **1,055** | 39.2% |
+| VERIFIED | **1,087** | 39.9% |
 | ENTRY_POINT_BLOCKED | **1** | 0.0% |
-| INSUFFICIENT_EVIDENCE | **1,396** | 51.9% |
+| INSUFFICIENT_EVIDENCE | **1,396** | 51.3% |
 | BLOCKED | **0** | 0.0% |
 | REVIEW_FAILED | **0** | 0.0% |
 | NOT_REVIEWED | **0** | 0.0% |
 
-*Counts read from the dispatch totals re-measured at `1ebe4bac0 + wave2/gate-fail-7-proj32` and the review ledger's records; commit `85b85f61e`, 2026-12-25. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
+*Counts read from the dispatch totals re-measured at `f4ce6ba59 merge of develop with wave2/gate-fail-7-proj32` and the review ledger's records; commit `fc7f64688`, 2026-12-25. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
 
 <!-- status-table:end -->
 

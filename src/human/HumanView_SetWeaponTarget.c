@@ -17,15 +17,11 @@
 
 void HumanView_SetWeaponTarget(HumanView * humanView, float floatValue, float floatValue2, float floatValue3, float floatValue4)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
-  uint32_t pitch = (uint32_t)(floatValue);
-  uint32_t yaw = (uint32_t)(floatValue2);
-  uint32_t pitchSpeed = (uint32_t)(floatValue3);
-  uint32_t yawSpeed = (uint32_t)(floatValue4);
-  *(uint32_t *)(vector + 0x1dc) = yaw;
-  *(uint32_t *)(vector + 0x1d4) = pitchSpeed;
-  *(uint32_t *)(vector + 0x1d0) = pitch;
-  *(uint32_t *)(uintptr_t)(int64_t)((vector + 0x1e0)) = yawSpeed;
+  rt_native_method_enter(0x00464770u, "HumanView_SetWeaponTarget", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanView)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue2), (uint64_t)(uint32_t)(floatValue3), (uint64_t)(uint32_t)(floatValue4));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanView)))));
+  *(uint32_t *)igi_ptr((uintptr_t)(vector + 0x1dc)) = igi_float_bits(floatValue2);
+  *(uint32_t *)igi_ptr((uintptr_t)(vector + 0x1d4)) = igi_float_bits(floatValue3);
+  *(uint32_t *)igi_ptr((uintptr_t)(vector + 0x1d0)) = igi_float_bits(floatValue);
+  *(uint32_t *)igi_ptr((uintptr_t)(vector + 0x1e0)) = igi_float_bits(floatValue4);
   return;
-
 }
