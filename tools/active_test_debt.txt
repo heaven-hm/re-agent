@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	237
+ceiling_active_untested	234
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -36,11 +36,10 @@ GuardGenerator_Changed	no tests/native/test_GuardGenerator_Changed.py and no evi
 GuardGenerator_Close	no tests/native/test_GuardGenerator_Close.py and no evidence record; nothing compares this body against retail
 GuardTemplate_New	no tests/native/test_GuardTemplate_New.py and no evidence record; nothing compares this body against retail
 
-# anim: 10
+# anim: 9
 AnimCam_Run	no tests/native/test_AnimCam_Run.py and no evidence record; nothing compares this body against retail
 AnimSound_Fire	no tests/native/test_AnimSound_Fire.py and no evidence record; nothing compares this body against retail
 AnimTask_Close	no tests/native/test_AnimTask_Close.py and no evidence record; nothing compares this body against retail
-AnimTask_Seek	no tests/native/test_AnimTask_Seek.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 AnimTrigger_ParseConfigFile	no tests/native/test_AnimTrigger_ParseConfigFile.py and no evidence record; nothing compares this body against retail
 BoneMagicObj_Delete	no tests/native/test_BoneMagicObj_Delete.py and no evidence record; nothing compares this body against retail
 BoneMagicObj_ReadArgs	no tests/native/test_BoneMagicObj_ReadArgs.py and no evidence record; nothing compares this body against retail
@@ -151,7 +150,6 @@ HandiCamFilter_Delete	no tests/native/test_HandiCamFilter_Delete.py and no evide
 
 # human: 8
 HumanAIConfigItem_Update	no tests/native/test_HumanAIConfigItem_Update.py and no evidence record; nothing compares this body against retail
-HumanAI_FreeParam	no tests/native/test_HumanAI_FreeParam.py and no evidence record; nothing compares this body against retail
 HumanAI_InPose	no tests/native/test_HumanAI_InPose.py and no evidence record; nothing compares this body against retail
 HumanAI_UnregisterFunctions	no tests/native/test_HumanAI_UnregisterFunctions.py and no evidence record; nothing compares this body against retail
 HumanPlayer_LoadParameters	no tests/native/test_HumanPlayer_LoadParameters.py and no evidence record; nothing compares this body against retail
@@ -339,7 +337,6 @@ VirModel_Find	no tests/native/test_VirModel_Find.py and no evidence record; noth
 # weapon: 4
 GunHolder_Destroy	no tests/native/test_GunHolder_Destroy.py and no evidence record; nothing compares this body against retail
 Gunx2_Destroy	no tests/native/test_Gunx2_Destroy.py and no evidence record; nothing compares this body against retail
-RocketPod_ParseArgs	no tests/native/test_RocketPod_ParseArgs.py and no evidence record; nothing compares this body against retail
 WeaponAmmoPickup	no tests/native/test_WeaponAmmoPickup.py and no evidence record; nothing compares this body against retail
 
 # world: 13
