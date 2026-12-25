@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 855 |
-| - oracle bucket | 855 |
+| VERIFIED (total) | 858 |
+| - oracle bucket | 858 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 855 |
+| VERIFIED | 858 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10336,6 +10336,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side's own arena pointer in the compared parent buffer, which the block normalisation does not rebase.; Only the arena base is normalised: a block of the wrong offset, capacity or contents still fails the comparison.
 - Notes: 
 
+### `GraphStream_PeekByte` @ `0x004FAA10`
+
+- Source: `src/graphstream/GraphStream_PeekByte.c`
+- Test: `tests/native/test_GraphStream_PeekByte.py::test_GraphStream_PeekByte`
+- Oracle provenance: Retail flushes, reads one byte straight over its own argument slot, flushes again and seeks back one byte, returning that slot's low byte; the C11 body keeps that word in a four-byte guest scratch block seeded from the stream pointer. 004faa10 push esi; 004faa11 mov esi, dword ptr [esp + 8]; 004faa15 mov eax, dword ptr [esi + 4]; 004faa18 push eax; 004faa19 call 0x4b17c0; 004faa1e mov edx, dword ptr [esi + 4]; 004faa21 lea ecx, [esp + 0xc]; 004faa25 push 1; 004faa27 push ecx; 004faa28 push edx; 004faa29 call 0x4b16d0; 004faa2e mov eax, dword ptr [esi + 4]; 004faa31 push eax; 004faa32 call 0x4b17c0; 004faa37 mov ecx, dword ptr [esi + 4]; 004faa3a push 1; 004faa3c push -1; 004faa3e push ecx; 004faa3f call 0x4b1730; 004faa44 mov eax, dword ptr [esp + 0x28]; 004faa48 add esp, 0x20; 004faa4b and eax, 0xff; 004faa50 pop esi; 004faa51 ret
+- Fixture provenance: tests/native/test_GraphStream_PeekByte.py builds a GraphStream record {0, file} whose File record has index 0 and points the four FileOps table slots (0x009436C0/0x009436C4/0x009436C8/0x009436E4) at AppContext_IsDebugged, a side-effect-free in-image callee, so the byte stays untouched and eax is the stream pointer's low byte.
+- Observables compared: eax (the low byte of the read word) versus retail, the GraphStream record and the File record versus retail
+- Side effects: File_Flush/File_Read/File_Flush/File_Seek dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The FileOps handlers are a benign in-image callee, so the byte stays as the argument slot held.
+- Notes: 
+
+### `GraphStream_ReadInt` @ `0x004FA850`
+
+- Source: `src/graphstream/GraphStream_ReadInt.c`
+- Test: `tests/native/test_GraphStream_ReadInt.py::test_GraphStream_ReadInt`
+- Oracle provenance: Retail flushes, reads five bytes into a stack block (tag byte then the value) and stores the dword at block+1 into *intPtr, returning al = 1; the C11 body reads into a guest scratch block and stores from block+1. 004fa850 sub esp, 8; 004fa853 push esi; 004fa854 mov esi, dword ptr [esp + 0x10]; 004fa858 mov eax, dword ptr [esi + 4]; 004fa85b push eax; 004fa85c call 0x4b17c0; 004fa861 mov edx, dword ptr [esi + 4]; 004fa864 lea ecx, [esp + 8]; 004fa868 push 5; 004fa86a push ecx; 004fa86b push edx; 004fa86c call 0x4b16d0; 004fa871 mov eax, dword ptr [esp + 0x24]; 004fa875 mov ecx, dword ptr [esp + 0x15]; 004fa879 add esp, 0x10; 004fa87c mov dword ptr [eax], ecx; 004fa87e mov al, 1; 004fa880 pop esi; 004fa881 add esp, 8; 004fa884 ret
+- Fixture provenance: tests/native/test_GraphStream_ReadInt.py builds a GraphStream record {0, file} whose File record has index 0, seeds the out-word 0xDEADBEEF and points the FileOps table slots at AppContext_IsDebugged, so the read leaves the zeroed block alone and the out-word must become zero.
+- Observables compared: eax (= 1) versus retail, the out-word: seeded 0xDEADBEEF, retail writes the block's dword over it
+- Side effects: File_Flush/File_Read dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The FileOps handlers are a benign in-image callee, so the dword read is zero.
+- Notes: 
+
+### `GraphStream_WriteInt` @ `0x004FA620`
+
+- Source: `src/graphstream/GraphStream_WriteInt.c`
+- Test: `tests/native/test_GraphStream_WriteInt.py::test_GraphStream_WriteInt`
+- Oracle provenance: Retail flushes, builds a five byte record on its stack (tag 5 then the value little-endian), writes it through File_Write and returns al = 1; the C11 body builds the same record in a guest scratch block. 004fa620 sub esp, 8; 004fa623 mov eax, dword ptr [esp + 0x10]; 004fa627 push esi; 004fa628 mov esi, dword ptr [esp + 0x10]; 004fa62c mov byte ptr [esp + 4], 5; 004fa631 mov dword ptr [esp + 5], eax; 004fa635 mov ecx, dword ptr [esi + 4]; 004fa638 push ecx; 004fa639 call 0x4b17c0; 004fa63e mov eax, dword ptr [esi + 4]; 004fa641 lea edx, [esp + 8]; 004fa645 push 5; 004fa647 push edx; 004fa648 push eax; 004fa649 call 0x4b1700; 004fa64e add esp, 0x10; 004fa651 mov al, 1; 004fa653 pop esi; 004fa654 add esp, 8; 004fa657 ret
+- Fixture provenance: tests/native/test_GraphStream_WriteInt.py builds a GraphStream record {0, file} whose File record has index 0, passes 0x11223344 and points the FileOps table slots at AppContext_IsDebugged so the write path runs through guest File_Write dispatch without touching a platform handle.
+- Observables compared: eax (= 1) versus retail, both sides reach the File_Write dispatch and return without faulting
+- Side effects: File_Flush/File_Write dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The five byte record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10438,7 +10474,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2258 retail-evidenced functions; only the entries
+1. Manually inspect the 2261 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

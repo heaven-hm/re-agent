@@ -15,16 +15,24 @@
  */
 #include "graphstream.h"
 
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
+
 int GraphStream_PeekByte(GraphStream * graphStream)
 {
-  uint32_t text = (uint32_t)igi_guest_addr((const void *)(graphStream));
-  uint32_t uintValue1;
+  rt_native_method_enter(0x004FAA10u, "GraphStream_PeekByte", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStream)));
+  uint32_t stream = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStream)))));
+  uint32_t fileHandle = *((uint32_t *)igi_ptr((uintptr_t)(stream + 4)));
+  uint32_t byteSlot;
+  uint32_t readWord;
 
-  uintValue1 = text;
-  File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((text + 4)))));
-  File_Read((File *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((uintValue1 + 4))))), (void *)(uintptr_t)(&text), (int)(1));
-  File_Flush(*((uint32_t *)igi_ptr((uintptr_t)((uintValue1 + 4)))));
-  File_Seek((File *)(uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)((uintValue1 + 4))))), (int)(0xffffffff), (int)(1));
-  return (int)(text & 0xff);
-
+  /* Retail reads the byte straight over its own argument slot and returns that
+   * word's low byte, so the out-word starts as the stream pointer. */
+  byteSlot = scratch_alloc(4, 4);
+  *((uint32_t *)igi_ptr((uintptr_t)(byteSlot))) = stream;
+  File_Flush(((int32_t *)igi_ptr((uintptr_t)((fileHandle)))));
+  File_Read(((File *)igi_ptr((uintptr_t)((fileHandle)))), ((void *)igi_ptr((uintptr_t)((byteSlot)))), (int)(1));
+  File_Flush(((int32_t *)igi_ptr((uintptr_t)((fileHandle)))));
+  File_Seek(((File *)igi_ptr((uintptr_t)((fileHandle)))), (int)(0xffffffff), (int)(1));
+  readWord = *((uint32_t *)igi_ptr((uintptr_t)(byteSlot)));
+  return (int)(readWord & 0xff);
 }
