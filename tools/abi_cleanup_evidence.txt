@@ -899,3 +899,11 @@ PhysicsObjType_Find	0x004EE140	cdecl	jmp at 0x004EE188 -- the function returns t
 Asm_Unescape	0x004BB110	cdecl	jmp at 0x004BB147 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 WeaponConfigContainer_Create	0x00407B50	cdecl	ret at 0x00407B81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 SoundSysDefParent_Create	0x004E6000	cdecl	ret at 0x004E602C -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+MenuWindow_Draw	0x00424280	cdecl	c3 (`ret`) at 004242F4 -- cdecl return with no immediate; the callee pops no arguments
+MenuWindow_ForwardLoad	0x00424300	cdecl	c3 (`ret`) at 00424374 -- cdecl return with no immediate; the callee pops no arguments
+MenuWindow_ForwardSave	0x0041A120	cdecl	c3 (`ret`) at 0041A194 -- cdecl return with no immediate; the callee pops no arguments
+MenuWindow_ForwardUpdateText	0x00424380	cdecl	c3 (`ret`) at 004243F4 -- cdecl return with no immediate; the callee pops no arguments
+MenuItemTask_ForwardSyncEvent0	0x00505480	cdecl	c3 (`ret`) at 00505500 -- cdecl return with no immediate; the callee pops no arguments
+MenuItemTask_ForwardSyncEvent1	0x005053F0	cdecl	c3 (`ret`) at 00505470 -- cdecl return with no immediate; the callee pops no arguments
+MenuItemTask_ForwardList	0x00505510	cdecl	c3 (`ret`) at 00505590 -- cdecl return with no immediate; the callee pops no arguments
+SoundDefGroup_GetDuration	0x004EB9C0	cdecl	c3 (`ret`) at 004EBA40 -- cdecl return with no immediate; the callee pops no arguments
