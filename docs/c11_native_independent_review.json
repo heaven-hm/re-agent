@@ -318116,6 +318116,489 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "Body_AddForce",
+   "address": "0x004ECF50",
+   "module": "human",
+   "source": "src/human/Body_AddForce.c",
+   "signature": "void Body_AddForce(Body * body, BodyForce * bodyForce)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Body_AddForce.py::test_Body_AddForce_copies_the_force_record_into_the_slot_and_counts_it"
+   ],
+   "test_files": [
+    "tests/native/test_Body_AddForce.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Body_AddForce.py::test_Body_AddForce_copies_the_force_record_into_the_slot_and_counts_it": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Body_AddForce.py"
+    ],
+    "watch": [
+     "tests/native/test_Body_AddForce.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Body_AddForce.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Body_AddForce.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004ECF50: Body_AddForce"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/Body_AddForce.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "69fb03e8a",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Body_AddForce.py::test_Body_AddForce_copies_the_force_record_into_the_slot_and_counts_it",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The body 004ecf50 mov eax, dword ptr [esp + 4]; 004ecf54 push esi; 004ecf55 mov esi, dword ptr [esp + 0xc]; 004ecf59 push edi; 004ecf5a mov ecx, dword ptr [eax + 0x5c]; 004ecf5d mov edx, dword ptr [eax + 0x54]; 004ecf60 lea ecx, [ecx + ecx*2]; 004ecf63 lea edi, [edx + ecx*8]; 004ecf66 mov ecx, 6; 004ecf6b rep movsd dword ptr es:[edi], dword ptr [esi]; 004ecf6d mov ecx, dword ptr [eax + 0x5c]; 004ecf70 pop edi; 004ecf71 inc ecx; 004ecf72 pop esi; 004ecf73 mov dword ptr [eax + 0x5c], ecx; 004ecf76 ret",
+    "fixture_provenance": "tests/native/test_Body_AddForce.py seeds a 0x70-byte Body (matrix pointer at +0x54, force count 1 at +0x5c), a 0x18-byte force record and a 0x40-byte matrix table; the non-zero count puts the copy at the second 0x18-byte slot.",
+    "observables": [
+     "the six dwords copied into matrix slot 1 versus retail",
+     "the incremented force count at Body+0x5c versus retail",
+     "the untouched earlier matrix slot versus retail"
+    ],
+    "side_effects": [
+     "writes the matrix slot and increments the Body force count"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "One seeded Body at force slot 1 is swept."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Bone_Init",
+   "address": "0x004D2F80",
+   "module": "anim",
+   "source": "src/anim/Bone_Init.c",
+   "signature": "void Bone_Init(Bone * bone, Bone * bone2)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Bone_Init.py::test_Bone_Init_zeroes_the_bone_and_links_it_under_its_parent"
+   ],
+   "test_files": [
+    "tests/native/test_Bone_Init.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Bone_Init.py::test_Bone_Init_zeroes_the_bone_and_links_it_under_its_parent": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Bone_Init.py"
+    ],
+    "watch": [
+     "tests/native/test_Bone_Init.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Bone_Init.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Bone_Init.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D2F80: Bone_Init"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/Bone_Init.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "69fb03e8a",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Bone_Init.py::test_Bone_Init_zeroes_the_bone_and_links_it_under_its_parent",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The body 004d2f80 mov edx, dword ptr [esp + 4]; 004d2f84 push edi; 004d2f85 mov ecx, 0x21; 004d2f8a xor eax, eax; 004d2f8c mov edi, edx; 004d2f8e rep stosd dword ptr es:[edi], eax; 004d2f90 mov eax, dword ptr [esp + 0xc]; 004d2f94 mov dword ptr [edx + 0x78], 0; 004d2f9b mov dword ptr [edx + 0x74], eax; 004d2f9e pop edi; 004d2f9f mov ecx, dword ptr [eax + 0x78]; 004d2fa2 mov dword ptr [edx + 0x7c], ecx; 004d2fa5 mov dword ptr [eax + 0x78], edx; 004d2fa8 ret",
+    "fixture_provenance": "tests/native/test_Bone_Init.py seeds a 0x90-byte bone with 0x55 and a parent whose first child pointer at +0x78 is a non-zero sentinel; both regions are watched.",
+    "observables": [
+     "the zeroed 0x21 dwords of the bone versus retail",
+     "the parent/child links at +0x74, +0x78 and +0x7c versus retail"
+    ],
+    "side_effects": [
+     "zeroes the bone and links it into the parent's child list"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "One seeded bone and parent are swept."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "DynCubeNode_Init",
+   "address": "0x004C5C90",
+   "module": "object",
+   "source": "src/object/DynCubeNode_Init.c",
+   "signature": "uint32_t DynCubeNode_Init(uint32_t weight, uint32_t * result, uint32_t unk04, uint32_t unk00, uint32_t index)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_DynCubeNode_Init.py::test_DynCubeNode_Init_initialises_the_node_and_returns_the_node"
+   ],
+   "test_files": [
+    "tests/native/test_DynCubeNode_Init.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_DynCubeNode_Init.py::test_DynCubeNode_Init_initialises_the_node_and_returns_the_node": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_DynCubeNode_Init.py"
+    ],
+    "watch": [
+     "tests/native/test_DynCubeNode_Init.py"
+    ],
+    "direct_check": [
+     "tests/native/test_DynCubeNode_Init.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_DynCubeNode_Init.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004C5C90: DynCubeNode_Init"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/object/DynCubeNode_Init.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "69fb03e8a",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_DynCubeNode_Init.py::test_DynCubeNode_Init_initialises_the_node_and_returns_the_node",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The body 004c5c90 mov eax, dword ptr [esp + 8]; 004c5c94 mov edx, 0x8000; 004c5c99 xor ecx, ecx; 004c5c9b mov word ptr [eax + 0x38], dx; 004c5c9f mov word ptr [eax + 0x3a], dx; 004c5ca3 mov edx, dword ptr [esp + 0xc]; 004c5ca7 mov byte ptr [eax + 0x30], cl; 004c5caa mov dword ptr [eax + 4], edx; 004c5cad mov edx, dword ptr [esp + 0x10]; 004c5cb1 mov dword ptr [eax], edx; 004c5cb3 mov edx, dword ptr [esp + 0x14]; 004c5cb7 mov dword ptr [eax + 8], ecx; 004c5cba mov dword ptr [eax + 0xc], ecx; 004c5cbd mov dword ptr [eax + 0x10], ecx; 004c5cc0 mov dword ptr [eax + 0x14], ecx; 004c5cc3 mov dword ptr [eax + 0x18], ecx; 004c5cc6 mov dword ptr [eax + 0x1c], ecx; 004c5cc9 mov dword ptr [eax + 0x20], ecx; 004c5ccc mov dword ptr [eax + 0x24], ecx; 004c5ccf mov dword ptr [eax + 0x28], ecx; 004c5cd2 mov dword ptr [eax + 0x2c], ecx; 004c5cd5 mov dword ptr [eax + 0x34], edx; 004c5cd8 mov dword ptr [eax + 0x3c], ecx; 004c5cdb ret",
+    "fixture_provenance": "tests/native/test_DynCubeNode_Init.py seeds a 0x40-byte node with 0xEE and distinct scalar arguments (including a non-zero index) and watches the whole node.",
+    "observables": [
+     "every field written by the body versus retail",
+     "eax (0) versus retail"
+    ],
+    "side_effects": [
+     "initialises the node fields"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "One seeded node is swept."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SCamera_GetDetectInfo",
+   "address": "0x00442A30",
+   "module": "scamera",
+   "source": "src/scamera/SCamera_GetDetectInfo.c",
+   "signature": "void SCamera_GetDetectInfo(SCamera * sCamera, char * text)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SCamera_GetDetectInfo.py::test_SCamera_GetDetectInfo_publishes_the_mask_flags_and_six_dwords",
+    "tests/native/test_SCamera_GetDetectInfo.py::test_SCamera_GetDetectInfo_reports_a_hidden_camera"
+   ],
+   "test_files": [
+    "tests/native/test_SCamera_GetDetectInfo.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SCamera_GetDetectInfo.py::test_SCamera_GetDetectInfo_publishes_the_mask_flags_and_six_dwords": "handwritten",
+    "tests/native/test_SCamera_GetDetectInfo.py::test_SCamera_GetDetectInfo_reports_a_hidden_camera": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SCamera_GetDetectInfo.py"
+    ],
+    "watch": [
+     "tests/native/test_SCamera_GetDetectInfo.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SCamera_GetDetectInfo.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_SCamera_GetDetectInfo.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00442A30: SCamera_GetDetectInfo"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/scamera/SCamera_GetDetectInfo.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "69fb03e8a",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SCamera_GetDetectInfo.py::test_SCamera_GetDetectInfo_publishes_the_mask_flags_and_six_dwords",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "The body 00442a30 push ebx; 00442a31 push esi; 00442a32 push edi; 00442a33 call 0x443670; 00442a38 mov ecx, dword ptr [esp + 0x14]; 00442a3c mov edx, 1; 00442a41 mov dword ptr [ecx], eax; 00442a43 mov eax, dword ptr [esp + 0x10]; 00442a47 mov dword ptr [ecx + 0x20], edx; 00442a4a lea edi, [ecx + 8]; 00442a4d mov bl, byte ptr [eax + 0x170]; 00442a53 mov byte ptr [ecx + 0x25], dl; 00442a56 test bl, bl; 00442a58 sete bl; 00442a5b mov byte ptr [ecx + 0x24], bl; 00442a5e lea esi, [eax + 0x20]; 00442a61 mov ecx, 6; 00442a66 rep movsd dword ptr es:[edi], dword ptr [esi]; 00442a68 pop edi; 00442a69 pop esi; 00442a6a pop ebx; 00442a6b ret",
+    "fixture_provenance": "tests/native/test_SCamera_GetDetectInfo.py seeds a 0x180-byte camera, a 0x40-byte output buffer, the detect-mask global 0x0057C198 and both values of the hidden flag at +0x170.",
+    "observables": [
+     "the detect mask returned by SCamera_GetDetectMask and stored in the output versus retail",
+     "the two flag bytes and the six copied dwords versus retail"
+    ],
+    "side_effects": [
+     "calls SCamera_GetDetectMask and writes the caller's output"
+    ],
+    "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "Both values of the hidden flag are swept."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -320396,8 +320879,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1120,
-  "VERIFIED_oracle_bucket": 1120,
+  "VERIFIED_total": 1124,
+  "VERIFIED_oracle_bucket": 1124,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -320405,7 +320888,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2770
+  "total_records": 2774
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -320419,7 +320902,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1120,
+  "VERIFIED": 1124,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,

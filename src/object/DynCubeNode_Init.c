@@ -17,22 +17,19 @@
 
 uint32_t DynCubeNode_Init(uint32_t weight, uint32_t * result, uint32_t unk04, uint32_t unk00, uint32_t index)
 {
-  *(uint16_t *)(result + 0xe) = 0x8000;
-  *(uint16_t *)igi_ptr((uintptr_t)((intptr_t)result + 0x3a)) = 0x8000;
-  *(uint8_t *)(result + 0xc) = 0;
-  result[1] = unk04;
-  *result = unk00;
-  result[2] = 0;
-  result[3] = 0;
-  result[4] = 0;
-  result[5] = 0;
-  result[6] = 0;
-  result[7] = 0;
-  result[8] = 0;
-  result[9] = 0;
-  result[10] = 0;
-  result[0xb] = 0;
-  result[0xd] = index;
-  result[0xf] = 0;
-  return 0;
+  rt_native_method_enter(0x004C5C90u, "DynCubeNode_Init", 5u, (uint64_t)(uint32_t)(weight), (uint64_t)(uint32_t)igi_guest_addr((const void *)(result)), (uint64_t)(uint32_t)(unk04), (uint64_t)(uint32_t)(unk00), (uint64_t)(uint32_t)(index));
+  uint32_t node_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((result)))));
+  int32_t word_index;
+
+  *(uint16_t *)igi_ptr((uintptr_t)(node_address + 0x38)) = 0x8000;
+  *(uint16_t *)igi_ptr((uintptr_t)(node_address + 0x3a)) = 0x8000;
+  *(uint8_t *)igi_ptr((uintptr_t)(node_address + 0x30)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(node_address + 4)) = unk04;
+  *(uint32_t *)igi_ptr((uintptr_t)(node_address)) = unk00;
+  for (word_index = 0; word_index < 10; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(node_address + 8 + word_index * 4)) = 0;
+  }
+  *(uint32_t *)igi_ptr((uintptr_t)(node_address + 0x34)) = index;
+  *(uint32_t *)igi_ptr((uintptr_t)(node_address + 0x3c)) = 0;
+  return node_address;
 }
