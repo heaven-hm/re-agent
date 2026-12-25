@@ -27,15 +27,15 @@ PatrolPath * PatrolPath_Find(int item_id)
   /* Retail starts at the node address held in global 0x005BDA70 and walks `node = *(node)`
      while the next word is non-zero. PatrolPath_FromNode answers the path at node-0x20 and
      the first path whose id word at path+0x28 matches item_id is returned (else null). */
-  cursor_entry = (uint32_t *)(uintptr_t)(*(const uint32_t *)igi_ptr((uintptr_t)globalData_005bda70));
-  current_entry = (uint32_t *)(uintptr_t)globalData_005bda70;
+  cursor_entry = ((uint32_t *)igi_ptr((uintptr_t)((*(const uint32_t *)igi_ptr((uintptr_t)globalData_005bda70)))));
+  current_entry = ((uint32_t *)igi_ptr((uintptr_t)(globalData_005bda70)));
   while (cursor_entry != (uint32_t *)0x0) {
     next_entry = cursor_entry;
-    path_address = (int32_t)igi_guest_addr((const void *)PatrolPath_FromNode((Node *)igi_ptr((uintptr_t)(current_entry))));
+    path_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(PatrolPath_FromNode((Node *)igi_ptr((uintptr_t)(current_entry)))))));
     if (*(const int32_t *)igi_ptr((uintptr_t)(path_address + 0x28)) == wanted_id)
-      return (PatrolPath *)igi_guest_ptr((uint32_t)path_address);
-    cursor_entry = (uint32_t *)(uintptr_t)(*(const uint32_t *)igi_ptr((uintptr_t)(next_entry)));
+      return ((PatrolPath *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)path_address))));
+    cursor_entry = ((uint32_t *)igi_ptr((uintptr_t)((*(const uint32_t *)igi_ptr((uintptr_t)(next_entry))))));
     current_entry = next_entry;
   }
-  return (PatrolPath *)igi_guest_ptr((uint32_t)(0));
+  return ((PatrolPath *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 }

@@ -15,14 +15,14 @@
  */
 #include "camera.h"
 
-uint32_t Viewport_SetList(int32_t vector, int32_t index, int8_t enabled)
+void Viewport_SetList(int32_t vector, int32_t index, int8_t enabled)
 {
   rt_native_method_enter(0x004E8220u, "Viewport_SetList", 3u,
                          (uint64_t)(uint32_t)(vector),
                          (uint64_t)(uint32_t)(index),
                          (uint64_t)(uint32_t)(enabled));
   /* Retail stores only the low byte of the enabled slot at viewport + index + 0xB1
-     and leaves eax holding that byte's value. */
+     and returns without setting eax. */
   *((uint8_t *)igi_ptr((uintptr_t)(vector + index + 0xb1))) = (uint8_t)enabled;
-  return (uint32_t)(uint8_t)enabled;
+  return;
 }

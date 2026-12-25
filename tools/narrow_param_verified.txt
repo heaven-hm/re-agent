@@ -38,3 +38,5 @@
 0x004FA4E0 GraphStream_WriteUByte src/graphstream/GraphStream_WriteUByte.c  # mov al, byte [esp+0xc] -- the byteValue argument is read as one byte
 0x004FA560 GraphStream_WriteUShort src/graphstream/GraphStream_WriteUShort.c  # mov ax, word [esp+0xc] -- the uint16Value argument is read as one 16-bit word
 0x004FA5A0 GraphStream_WriteShort src/graphstream/GraphStream_WriteShort.c  # mov ax, word [esp+0xc] -- the int16Value argument is read as one 16-bit word
+0x004E8250 Viewport_SetDrawWorld src/camera/Viewport_SetDrawWorld.c  # movsx eax, byte [esp+8]; mov [ecx+0xC0], eax; ret -- the enabled argument is read as one signed byte
+0x004E8220 Viewport_SetList src/camera/Viewport_SetList.c  # mov al, byte [esp+0xC]; mov [edx+ecx+0xB1], al; ret -- the enabled argument is read as one byte
