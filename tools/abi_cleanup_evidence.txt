@@ -1016,3 +1016,6 @@ DynCubeObj_DeactivateHandler	0x004C5A10	cdecl	c3 (`ret`) at 004C5A9E -- cdecl re
 SCamera_WorldRemove	0x00443450	cdecl	c3 (`ret`) at 004434E4 -- cdecl return with no immediate; the callee pops no arguments
 Sector_WorldRemove	0x004DE800	cdecl	c3 (`ret`) at 004DE893 -- cdecl return with no immediate; the callee pops no arguments
 Grenade_MakeNoise	0x00476D40	cdecl	c3 at 0x00476D87 -- bare `ret`, caller pops the 4 argument(s)
+SortRender_Init	0x004B73C0	cdecl	c3 at 0x004B73DD -- `ret` with no immediate, cdecl (void SortRender_Init(void))
+BoneObj_NewParentSource	0x004D46E0	cdecl	c3 at 0x004D4704 -- `ret` with no immediate, cdecl (BlendSource * BoneObj_NewParentSource(Bone * bone2))
+BoneObj_NewOrientationSource	0x004D5700	cdecl	c3 at 0x004D5741 -- `ret` with no immediate, cdecl (BlendSource * BoneObj_NewOrientationSource(int intValue, int intValue2, const Quat * quat2))
