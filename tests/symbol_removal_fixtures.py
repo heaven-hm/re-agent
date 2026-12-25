@@ -23,6 +23,28 @@ TYPE_OFFSET = 0x1C
 TASK_NAME = "GuardGeneratorTask_-1"
 UNRELATED_SYMBOL = "unrelated_symbol"
 
+# The deactivate-event dispatch table: event * 0x180 + type selects a handler.
+HANDLER_TABLE = 0x00A96AE0
+EVENT_STRIDE = 0x180
+DEACTIVATE_EVENT_GLOBAL = 0x0054DDAC
+EXPLODE_OBJECT_TYPE_GLOBAL = 0x0054097C
+TERMINAL_TYPE_GLOBAL = 0x0053C680
+# AppContext_SethWnd records its single argument at 0x005C8BC4.
+HANDLER_RECORDER = 0x0048F0E0
+HANDLER_RECORDED = 0x005C8BC4
+HANDLER_SENTINEL = 0x0BADF00D
+
+
+def handler_dispatch_mem(type_global: int, type_value: int = 9, event_value: int = 5) -> dict:
+    """Seed the type/event getter globals and a real recorder in the handler slot."""
+    slot = HANDLER_TABLE + (type_value + event_value * EVENT_STRIDE) * 4
+    return {
+        type_global: struct.pack("<H", type_value),
+        DEACTIVATE_EVENT_GLOBAL: struct.pack("<I", event_value),
+        slot: struct.pack("<I", HANDLER_RECORDER),
+        HANDLER_RECORDED: struct.pack("<I", HANDLER_SENTINEL),
+    }
+
 
 def symbol_names(suffixes) -> tuple:
     return tuple(f"{TASK_NAME}.{suffix}" for suffix in suffixes)
