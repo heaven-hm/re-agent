@@ -18,7 +18,7 @@
 void Grid_Clear(Grid * grid)
 {
   rt_native_method_enter(0x004B7C40u, "Grid_Clear", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(grid)));
-  uint32_t group = (uint32_t)igi_guest_addr((const void *)(grid));
+  uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid)))));
   int16_t pixel_row_bytes = *(const int16_t *)igi_ptr((uintptr_t)(group + 6u));
   uint32_t pixel_buffer = *(const uint32_t *)igi_ptr((uintptr_t)(group + 0xcu));
   uint32_t pixel_bytes = (uint32_t)((int32_t)pixel_row_bytes * 2);

@@ -17,13 +17,14 @@
 
 void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2)
 {
+  rt_native_method_enter(0x004D5790u, "BoneObj_SetOrientation", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(orientData)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2), (uint64_t)(uint32_t)igi_guest_addr((const void *)(quat2)));
   rt_native_method_enter(0x004D5790u, "BoneObj_SetOrientation", 4u,
-                         (uint64_t)(uint32_t)igi_guest_addr((const void *)(orientData)),
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((orientData))))),
                          (uint64_t)(uint32_t)intValue,
                          (uint64_t)(uint32_t)intValue2,
-                         (uint64_t)(uint32_t)igi_guest_addr((const void *)(quat2)));
-  uint32_t target = (uint32_t)igi_guest_addr((const void *)(orientData));
-  uint32_t source = (uint32_t)igi_guest_addr((const void *)(quat2));
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((quat2))))));
+  uint32_t target = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((orientData)))));
+  uint32_t source = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((quat2)))));
   int32_t index;
 
   /* Retail stores the bone word at +0, the mode word at +4 and copies the five
