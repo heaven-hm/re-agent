@@ -17,4 +17,4 @@ def test_Sound_GetDurationEvent(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Sound_GetDurationEvent", setup=setup)
+    h.check("Sound_GetDurationEvent", setup=setup, mem={0x00B00000: bytes(4)})

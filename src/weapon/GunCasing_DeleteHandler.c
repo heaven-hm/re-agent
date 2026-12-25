@@ -17,10 +17,11 @@
 
 void GunCasing_DeleteHandler(GunCasing * gunCasing)
 {
+  rt_native_method_enter(0x004784F0u, "GunCasing_DeleteHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gunCasing)));
   uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gunCasing)))));
   uint32_t world;
 
-  world = Game_GetWorld(count,0);
+  world = Game_GetWorld();
   DynCube_ListRemove(((Terrain *)igi_ptr((uintptr_t)((((Terrain *)igi_ptr((uintptr_t)((world)))))))), ((DynCubeObj *)igi_ptr((uintptr_t)((gunCasing)))), (int)((int)0));
   return;
 

@@ -17,4 +17,4 @@ def test_Main_ParseHardcoreGermanCB(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Main_ParseHardcoreGermanCB", setup=setup)
+    h.check("Main_ParseHardcoreGermanCB", setup=setup, mem={0x00B00000: bytes(4)})
