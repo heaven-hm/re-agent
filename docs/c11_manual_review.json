@@ -25746,6 +25746,27 @@
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-25"
   },
+  "MenuFrame_Update": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the menu type global, the handler table entry at 0xA96AE0, and a 0x100-byte frame block; watches the full frame.",
+   "limitations": [
+    "Single menu type and handler."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (0xdc) versus retail",
+    "handler invocation effect at frame+0x94",
+    "cleared fields and dimensions"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuFrame_Update.py::test_MenuFrame_Update_updates_frame_through_handler",
+   "test_result": ""
+  },
   "Human_SendPosition": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Human_SendPosition.py seeds a 0x100-byte human (position dwords at +0x20..0x34, world id at +0xa0), a task list at globalData_0057baa0 (count 1, task pointer at slot 8), a task with its 16-bit type at +0x1c, the game event byte at 0x00539540, and the 0x00A96AE0 handler-table entry for (event & 0xff)*0x180 + type pointing at AppContext_SethWnd. Two cases change the event slot and type.",
