@@ -948,10 +948,10 @@ Task_FindChild	0x00401BE0	cdecl	c3 at 0x00401C02 -- bare `ret`, caller pops the 
 Screen_RequestMode	0x004E7540	cdecl	c3 at 0x004E754B -- bare `ret`, caller pops the 2 argument(s)
 Lzss_InitTree	0x00530470	cdecl	c3 at 0x005304A7 -- bare `ret`, caller pops the 2 argument(s)
 Lzss_ReplaceNode	0x00530580	cdecl	c3 at 0x005305EE -- bare `ret`, caller pops the 3 argument(s)
-<<<<<<< HEAD
-Gun_ReadZoomArg	0x004732F0	cdecl	c3 at 0x00473329 -- `ret` with no immediate, cdecl
-Binocular_ParseArg	0x00470CE0	cdecl	c3 at 0x00470D67 -- `ret` with no immediate, cdecl
-=======
 File_ParseMode	0x004B1620	cdecl	c3 at 0x004B1679 -- `ret` with no immediate, cdecl
 Regex_GetGroup	0x004B0A10	cdecl	c3 at 0x004B0A65 -- `ret` with no immediate, cdecl
->>>>>>> origin/develop
+Spas12_Create	0x00472CA0	cdecl	c3 at 0x00472CEF -- `ret` with no immediate, cdecl
+Weapon_GetType	0x00413C80	cdecl	c3 at 0x00413CBE -- `ret` with no immediate, cdecl
+Task_Broadcast	0x00401D80	cdecl	ret at 0x00401E3D -- plain ret, caller pops arguments
+Gun_ReadZoomArg	0x004732F0	cdecl	c3 at 0x00473329 -- `ret` with no immediate, cdecl
+Binocular_ParseArg	0x00470CE0	cdecl	c3 at 0x00470D67 -- `ret` with no immediate, cdecl
