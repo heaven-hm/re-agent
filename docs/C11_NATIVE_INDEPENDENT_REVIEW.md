@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1197 |
-| - oracle bucket | 1197 |
+| VERIFIED (total) | 1201 |
+| - oracle bucket | 1201 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1197 |
+| VERIFIED | 1201 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14392,6 +14392,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Guest scratch temporaries are exempt from the differential comparison.
 - Notes: The 88-byte SoundParams stack buffer moved to guest scratch; the result follows retail return behavior.
 
+### `AreaActivate_Contains` @ `0x005042B0`
+
+- Source: `src/world/AreaActivate_Contains.c`
+- Test: `tests/native/test_AreaActivate_Contains.py::test_AreaActivate_Contains_point_inside_the_box_extents`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005042B0, executed in the Unicorn oracle.
+- Fixture provenance: An AreaActivate at 0x00B00000 with its centre at +0x50 and an identity projection at +0x68 (+0x78, +0x88 on the diagonal) and unit extents at +0x90; the point (0.5, 0.25, -0.75) projects to itself and sits inside all six bounds, so retail returns 1 in AL.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `AmbientArea_Set` @ `0x0044C860`
+
+- Source: `src/ambientarea/AmbientArea_Set.c`
+- Test: `tests/native/test_AmbientArea_Set.py::test_AmbientArea_Set_copies_vectors_matrix_and_sound_name`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a 0x100-byte ambient area and distinct position, size, matrix and sound-name inputs; watches the whole area.
+- Observables compared: copied fields at +0x20, +0x38, +0x50 and +0x94, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single non-empty sound name.
+- Notes: 
+
+### `Scene_Select` @ `0x00497620`
+
+- Source: `src/render/Scene_Select.c`
+- Test: `tests/native/test_Scene_Select.py::test_Scene_Select_copies_scene_without_queueing`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a scene block with 0x13 dwords and the increment counter; watches the copy target and counter.
+- Observables compared: copied 0x13 dwords at 0x00bcaba0, counter increment
+- Side effects: none observed
+- Test result: 
+- Limitations: Non-queueing branch only.
+- Notes: 
+
+### `Graph_PreDelete` @ `0x004FADB0`
+
+- Source: `src/graph/Graph_PreDelete.c`
+- Test: `tests/native/test_Graph_PreDelete.py::test_Graph_PreDelete`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004FADB0: retail at 0x004FADB0 walks the graph list from 0x00A77248 looking for the node whose task reference names the graph (calling TaskRef_Remove, List_Remove and Mem_Free on a hit), then walks node_index up to the capacity at graph+0x58, fetching each node through Graph_GetNode and calling GraphLink_Free on each non-empty slot at node+0x13C.
+- Fixture provenance: tests/native/test_Graph_PreDelete.py seeds the graph type/size registry at 0x00A77228, an empty graph list head whose sentinel sits at 0x10200000, and a graph whose capacity is 1 with one node whose 0x40 link slots are empty, then repeats with capacity 0.
+- Observables compared: the whole graph block and the node array for byte for byte versus retail (they must be unchanged), the registry and list-head globals for byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the graph list scan and the node/link sweep run and leave every seeded region untouched when the graph is not listed and every link slot is empty
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the list cursors and the link slot were raw pointer locals).
+
 ### `Binocular_Unzoom` @ `0x00470840`
 
 - Source: `src/camera/Binocular_Unzoom.c`
@@ -14542,7 +14590,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2594 retail-evidenced functions; only the entries
+1. Manually inspect the 2598 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

@@ -45,6 +45,6 @@
   "active": 2832,
   "measured_head": "merge of develop 1d83098ad with indirect-call batch 22",
   "measured_at": "2026-12-26",
-  "source": "build/gen/src_dispatch.c from a configure of the merged head (g_src_compiled_total 5724, g_src_active_total 2832; includes Binocular_Unzoom, ComputerObject_Notify, Heli_RemoveFromWorld, MenuManager_CheckLanguage)"
+  "source": "build/gen/src_dispatch.c from a configure of that merge (g_src_compiled_total 5724, g_src_active_total 2832; includes Binocular_Unzoom, ComputerObject_Notify, Heli_RemoveFromWorld, MenuManager_CheckLanguage); the branch has since merged develop a430ae5ea without re-measuring"
  }
 }
