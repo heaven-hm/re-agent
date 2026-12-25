@@ -14,37 +14,34 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "misc.h"
-
 void * Mtp_FindChunk(const void * dataPtr, unsigned int uintValue, unsigned int * uintPtr)
 {
-  int32_t file = (int32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t itemId = (uint32_t)(uintValue);
-  uint32_t * size = (uint32_t *)igi_ptr((uintptr_t)(uintPtr));
-  uint32_t * uintPtr1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-
-  uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)((file + 4))));
-  uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)((file + 0xc))));
-  uintValue3 = *uintPtr1;
-  uintValue3 = (uintValue3 & 0xff0000 | uintValue3 >> 0x10) >> 8 | (uintValue3 & 0xff00 | uintValue3 << 0x10) << 8;
-  while( true ) {
-    if (itemId == uintValue3) {
-      if (size != (uint32_t *)0x0) {
-        uintValue2 = uintPtr1[1];
-        *size = (uintValue2 & 0xff0000 | uintValue2 >> 0x10) >> 8 | (uintValue2 & 0xff00 | uintValue2 << 0x10) << 8;
+  rt_native_method_enter(0x004CEAA0u, "Mtp_FindChunk", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)uintValue, (uint64_t)(uint32_t)igi_guest_addr((const void *)(uintPtr)));
+  uint32_t file_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(dataPtr)));
+  uint32_t item_id = (uint32_t)uintValue;
+  uint32_t raw_total = *(uint32_t *)igi_ptr((uintptr_t)(file_address + 4u));
+  uint32_t chunk_total = ((raw_total & 0xff0000u) | (raw_total >> 0x10)) >> 8 | ((raw_total & 0xff00u) | (raw_total << 0x10)) << 8;
+  uint32_t entry_offset = file_address + 0xcu;
+  uint32_t raw_id = *(uint32_t *)igi_ptr((uintptr_t)(entry_offset));
+  uint32_t entry_id = ((raw_id & 0xff0000u) | (raw_id >> 0x10)) >> 8 | ((raw_id & 0xff00u) | (raw_id << 0x10)) << 8;
+  for (;;) {
+    if (item_id == entry_id) {
+      if (uintPtr != (unsigned int *)0) {
+        uint32_t raw_size = *(uint32_t *)igi_ptr((uintptr_t)(entry_offset + 4u));
+        uint32_t chunk_size = ((raw_size & 0xff0000u) | (raw_size >> 0x10)) >> 8 | ((raw_size & 0xff00u) | (raw_size << 0x10)) << 8;
+        uint32_t size_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(uintPtr)));
+        *(uint32_t *)igi_ptr((uintptr_t)(size_address)) = chunk_size;
       }
-      return (void *)(uintPtr1 + 2);
+      return igi_ptr((uintptr_t)(entry_offset + 8u));
     }
-    uintValue3 = uintPtr1[1];
-    uintPtr1 = (uint32_t *)((int32_t)uintPtr1 +
-                     (((uintValue3 & 0xff0000 | uintValue3 >> 0x10) >> 8 |
-                      (uintValue3 & 0xff00 | uintValue3 << 0x10) << 8) + 3 & 0xfffffffc) + 8);
-    if ((uint32_t *)(((uintValue2 & 0xff0000 | uintValue2 >> 0x10) >> 8 | (uintValue2 << 0x10 | uintValue2 & 0xff00) << 8) +
-                 8 + file) <= uintPtr1) break;
-    uintValue3 = *uintPtr1;
-    uintValue3 = (uintValue3 & 0xff0000 | uintValue3 >> 0x10) >> 8 | (uintValue3 & 0xff00 | uintValue3 << 0x10) << 8;
+    uint32_t raw_next_size = *(uint32_t *)igi_ptr((uintptr_t)(entry_offset + 4u));
+    uint32_t next_size = ((raw_next_size & 0xff0000u) | (raw_next_size >> 0x10)) >> 8 | ((raw_next_size & 0xff00u) | (raw_next_size << 0x10)) << 8;
+    entry_offset = entry_offset + ((next_size + 3u) & 0xfffffffcu) + 8u;
+    if (chunk_total + 8u + file_address <= entry_offset) {
+      break;
+    }
+    uint32_t raw_entry = *(uint32_t *)igi_ptr((uintptr_t)(entry_offset));
+    entry_id = ((raw_entry & 0xff0000u) | (raw_entry >> 0x10)) >> 8 | ((raw_entry & 0xff00u) | (raw_entry << 0x10)) << 8;
   }
-  return (void *)((uint32_t *)0x0);
-
+  return (void *)0;
 }
