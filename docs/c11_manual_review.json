@@ -26169,6 +26169,40 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Str_ToInt.py::test_Str_ToInt_parses_decimal_and_hex_literals",
    "test_result": ""
+  },
+  "Quat_SetEuler": {
+   "accepted": true,
+   "fixture_provenance": "A 0x14-byte quaternion block seeded with 0xA5 and Euler angles 0.5, -0.25 and 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "four quaternion floats"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B45A0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Quat_SetEuler.py::test_Quat_SetEuler_builds_a_quaternion_from_euler_angles",
+   "test_result": ""
+  },
+  "Matrix_SetAxisAngle": {
+   "accepted": true,
+   "fixture_provenance": "A 0x28-byte matrix block seeded with 0xA5, axis (0.6, 0.8, 1.0) and angle 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "ten matrix floats"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B3EF0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Matrix_SetAxisAngle.py::test_Matrix_SetAxisAngle_builds_an_axis_angle_rotation_matrix",
+   "test_result": ""
   }
  },
  "reviewed_at": "2026-12-25",

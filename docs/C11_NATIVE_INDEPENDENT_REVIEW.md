@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1185 |
-| - oracle bucket | 1185 |
+| VERIFIED (total) | 1187 |
+| - oracle bucket | 1187 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1185 |
+| VERIFIED | 1187 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14296,6 +14296,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Quat_SetEuler` @ `0x004B45A0`
+
+- Source: `src/misc/Quat_SetEuler.c`
+- Test: `tests/native/test_Quat_SetEuler.py::test_Quat_SetEuler_builds_a_quaternion_from_euler_angles`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B45A0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x14-byte quaternion block seeded with 0xA5 and Euler angles 0.5, -0.25 and 1.0 as float bits.
+- Observables compared: four quaternion floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetAxisAngle` @ `0x004B3EF0`
+
+- Source: `src/core/Matrix_SetAxisAngle.c`
+- Test: `tests/native/test_Matrix_SetAxisAngle.py::test_Matrix_SetAxisAngle_builds_an_axis_angle_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B3EF0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block seeded with 0xA5, axis (0.6, 0.8, 1.0) and angle 1.0 as float bits.
+- Observables compared: ten matrix floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14398,7 +14422,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2582 retail-evidenced functions; only the entries
+1. Manually inspect the 2584 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

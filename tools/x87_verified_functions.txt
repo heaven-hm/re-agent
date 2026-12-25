@@ -239,3 +239,5 @@
 0x00414A60 Matrix_SetYAxis src/core/Matrix_SetYAxis.c  # x87: fld m32, fmul m32, fsubp, fsqrt, fdivr, fchs
 # --- unsupported-token batch 22 (2026-12-25) ---
 0x00488000 GuardGenerator_Spawn src/ai/GuardGenerator_Spawn.c  # unsupported-token: subpiece event pointer
+0x004B45A0 Quat_SetEuler src/misc/Quat_SetEuler.c  # x87: fld m32, fmul m32, fsin, fcos, fmul m32, fstp m32
+0x004B3EF0 Matrix_SetAxisAngle src/core/Matrix_SetAxisAngle.c  # x87: fld m32, fmul m32, fsin, fcos, fstp m32
