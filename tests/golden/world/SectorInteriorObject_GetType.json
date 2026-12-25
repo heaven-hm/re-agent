@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SectorInteriorObject_GetType-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539480,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0703884d699ae2c0f29c67fee998aa5aec696be637bd46c20c8b464376658634",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539480,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SectorInteriorObject_GetType:0",
+    "test_node": "tests/native/test_SectorInteriorObject_GetType.py::test_SectorInteriorObject_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SectorInteriorObject_GetType-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539480,
+      "bytes": "0100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "442763a88d9430a6611c968e96c4f7e8b970ff33cc5570bfbb644b152b45b699",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539480,
+      "bytes": "0100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SectorInteriorObject_GetType:1",
+    "test_node": "tests/native/test_SectorInteriorObject_GetType.py::test_SectorInteriorObject_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SectorInteriorObject_GetType-2",
+   "expected": {
+    "eax": 32767,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539480,
+      "bytes": "ff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6fa37baef615dee7a867e7d2bd678037f3d267c3dda2dcd05f62450ce9a9cc3b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539480,
+      "bytes": "ff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SectorInteriorObject_GetType:2",
+    "test_node": "tests/native/test_SectorInteriorObject_GetType.py::test_SectorInteriorObject_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SectorInteriorObject_GetType-3",
+   "expected": {
+    "eax": 32768,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539480,
+      "bytes": "0080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "35e1eb95f13ccc13af841cd9c2abdb6881c2f01412888f0c7a848dc6831cdbba",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539480,
+      "bytes": "0080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SectorInteriorObject_GetType:3",
+    "test_node": "tests/native/test_SectorInteriorObject_GetType.py::test_SectorInteriorObject_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SectorInteriorObject_GetType-4",
+   "expected": {
+    "eax": 65535,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539480,
+      "bytes": "ffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "57b549d6685c312a0f535a9091a44208986492475d04fc1daf06e2f5c7467d97",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539480,
+      "bytes": "ffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SectorInteriorObject_GetType:4",
+    "test_node": "tests/native/test_SectorInteriorObject_GetType.py::test_SectorInteriorObject_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "6fb3a879c36ed6c42f11b1bb34c9d43e7beed261804daad4bb048b001ff468a8",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:58:30Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5113904,
+  "arg_is_ptr": [],
+  "module": "world",
+  "nargs": 0,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/world/SectorInteriorObject_GetType.c",
+  "symbol": "SectorInteriorObject_GetType"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Human_GetPunchEvent-0",
+   "expected": {
+    "eax": 165,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5501719,
+      "bytes": "a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b214d40d143d4d90dcd7790ac930353a9521a5a44dff04b1f2539c771d0ca3c7",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5501719,
+      "bytes": "a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_GetPunchEvent:0",
+    "test_node": "tests/native/test_Human_GetPunchEvent.py::test_Human_GetPunchEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3096e13bb0650ea0db7c8fd27b04c26153e31fe10c9e480e8fbf8705746d0516",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:43:21Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4590656,
+  "arg_is_ptr": [],
+  "module": "human",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/human/Human_GetPunchEvent.c",
+  "symbol": "Human_GetPunchEvent"
+ }
+}

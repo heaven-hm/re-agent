@@ -168,3 +168,16 @@
 0x0042F8A0 Car_ReadKeys src/vehicle/Car_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
 0x00434A80 Plane_ReadKeys src/vehicle/Plane_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
 0x00432C10 Heli_ReadKeys src/vehicle/Heli_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
+# --- unsupported-token batch 18 (2026-12-25) ---
+0x00472CA0 Spas12_Create src/misc/Spas12_Create.c  # unsupported-token: indirect call via guest code pointer
+0x00413C80 Weapon_GetType src/weapon/Weapon_GetType.c  # unsupported-token: indirect call via guest code pointer
+# --- x87 float batch 18 fptan (2026-12-25) ---
+0x004732F0 Gun_ReadZoomArg src/weapon/Gun_ReadZoomArg.c  # x87: fild m32, fmul m32, fptan, fstp st, fstp m32
+0x00470CE0 Binocular_ParseArg src/camera/Binocular_ParseArg.c  # x87: fild m32, fmul m32, fptan, fstp st, fstp m32
+# --- x87 batch 13 proj30 (2026-12-25) ---
+0x0040F100 HumanPlayer_WeaponDryFireRun src/human/HumanPlayer_WeaponDryFireRun.c  # x87: fld m32, fcomp m32, fnstsw
+0x0040E3C0 HumanPlayer_BodyComputerRun src/human/HumanPlayer_BodyComputerRun.c  # x87: fld m32, fcomp m32, fnstsw
+0x0040CAE0 HumanPlayer_Use33Update src/human/HumanPlayer_Use33Update.c  # x87: fld m32, fcomp m32, fnstsw
+0x0045C9B0 Soldier_MountRun src/human/Soldier_MountRun.c  # x87: fld m32, fcomp m32, fnstsw
+0x0051B2C0 SplinePathGuide_ParamsChanged src/anim/SplinePathGuide_ParamsChanged.c  # x87: fld m32, fcomp m32, fnstsw, fst m32, fstp m32
+0x0044E860 AIFunction_IsEventBehind src/ai/AIFunction_IsEventBehind.c  # x87: fld m64, fsub m64, fld m32, fmul st, faddp, fcomp m64, fnstsw

@@ -17,51 +17,52 @@
 
 void SplinePathGuide_ParamsChanged(SplinePathGuide * splinePathGuide)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(splinePathGuide));
-  float floatValue1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-  int32_t byId;
+  rt_native_method_enter(0x0051B2C0u, "SplinePathGuide_ParamsChanged", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePathGuide)));
+  uint8_t * group = (uint8_t *)igi_ptr((uintptr_t)splinePathGuide);
+  __typeof__(1.0) pace;
+  __typeof__(1.0) zero = 0.0;
+  __typeof__(1.0) one = 1.0;
+  uint32_t flags;
+  uint32_t byId;
+  GuestCodePointer handler;
+  uint32_t arguments[2] = { 0u, 0u };
 
   _globalData_00a8375c = 0;
-  if (0.0 <= *(float *)(group + 0x40)) {
-    if (*(float *)(group + 0x40) <= 1.0) {
-      floatValue1 = *(float *)(group + 0x40);
-    }
-    else {
-      floatValue1 = 1.0;
-    }
+  pace = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(group + 0x40))));
+  if (!(pace >= zero)) {
+    pace = zero;
+  } else if (!(pace <= one)) {
+    pace = one;
   }
-  else {
-    floatValue1 = 0.0;
+  *((uint32_t *)igi_ptr((uintptr_t)(group + 0x40))) = igi_float_bits(pace);
+  if (pace > zero) {
+    SplinePathGuide_SetStart((SplinePathGuide *)igi_ptr((uintptr_t)splinePathGuide));
   }
-  *(float *)(group + 0x40) = floatValue1;
-  if (0.0 < floatValue1) {
-    SplinePathGuide_SetStart((SplinePathGuide *)(uintptr_t)(group));
+  flags = *((uint32_t *)igi_ptr((uintptr_t)(group + 0x2c)));
+  if (*((uint32_t *)igi_ptr((uintptr_t)(group + 0x34))) == 0u) {
+    flags = flags & 0xfffffffeu;
+  } else {
+    flags = flags | 1u;
   }
-  if (*(int32_t *)(group + 0x34) == 0) {
-    uintValue3 = *(uint32_t *)(group + 0x2c) & 0xfffffffe;
+  *((uint32_t *)igi_ptr((uintptr_t)(group + 0x2c))) = flags;
+  pace = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(group + 0x3c))));
+  if (!(pace > zero)) {
+    pace = zero;
   }
-  else {
-    uintValue3 = *(uint32_t *)(group + 0x2c) | 1;
+  *((uint32_t *)igi_ptr((uintptr_t)(group + 0x3c))) = igi_float_bits(pace);
+  if (*((int32_t *)igi_ptr((uintptr_t)(group + 0x24))) <= 0) {
+    return;
   }
-  *(uint32_t *)(group + 0x2c) = uintValue3;
-  if (*(float *)(group + 0x3c) <= 0.0) {
-    uintValue2 = 0;
+  byId = (uint32_t)Task_FindById((int)(*((int32_t *)igi_ptr((uintptr_t)(group + 0x24)))));
+  if (byId == 0u) {
+    return;
   }
-  else {
-    uintValue2 = *(uint32_t *)(group + 0x3c);
+  handler = igi_guest_code_pointer(0x00a96ae0u + ((uint32_t)*((uint8_t *)igi_ptr((uintptr_t)0x0054ed53u)) * 0x180u + (uint32_t)*((uint16_t *)igi_ptr((uintptr_t)(byId + 0x1c)))) * 4u);
+  if (handler == 0u) {
+    return;
   }
-  *(uint32_t *)(group + 0x3c) = uintValue2;
-  if (0 < *(int32_t *)(group + 0x24)) {
-    byId = Task_FindById((int)(*(int32_t *)(group + 0x24)));
-    if ((byId != 0) &&
-       ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054ed53 * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)] !=
-        (CodePointer *)0x0)) {
-      (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)globalData_0054ed53 * 0x180 + (uint32_t)*(uint16_t *)(byId + 0x1c)])
-                (byId,0);
-    }
-  }
+  arguments[0] = byId;
+  arguments[1] = 0u;
+  (void)igi_call_guest(handler, 2u, arguments);
   return;
-
 }

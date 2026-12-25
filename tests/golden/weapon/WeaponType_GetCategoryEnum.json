@@ -1,0 +1,267 @@
+{
+ "cases": [
+  {
+   "case_id": "test_WeaponType_GetCategoryEnum-0",
+   "expected": {
+    "eax": 5694024,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3b2d4f77539b5e1f47bd2652393bcb120d549e830d8b019fe5d37245e3f177a9",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetCategoryEnum:0",
+    "test_node": "tests/native/test_WeaponType_GetCategoryEnum.py::test_WeaponType_GetCategoryEnum"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetCategoryEnum-1",
+   "expected": {
+    "eax": 5694024,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1664e62103ae771d36cff850210145086293d6e5feb85d84ef632f3653c33084",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetCategoryEnum:1",
+    "test_node": "tests/native/test_WeaponType_GetCategoryEnum.py::test_WeaponType_GetCategoryEnum"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetCategoryEnum-2",
+   "expected": {
+    "eax": 5694024,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8b6f21cd063f65775045224380a9591b4dfdfb25bcf452c44703291f7fdb9140",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "00000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetCategoryEnum:2",
+    "test_node": "tests/native/test_WeaponType_GetCategoryEnum.py::test_WeaponType_GetCategoryEnum"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetCategoryEnum-3",
+   "expected": {
+    "eax": 5694024,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "49b774fe203e3b20d3faf0ff2ba9f9173f0ef8ae80a5ee2c92ce66594f2e3ec1",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "ffffff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetCategoryEnum:3",
+    "test_node": "tests/native/test_WeaponType_GetCategoryEnum.py::test_WeaponType_GetCategoryEnum"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetCategoryEnum-4",
+   "expected": {
+    "eax": 5694024,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5e20affcd6b8649963a575fdf9ddd0e59a1ec3f3ba29a315ccd5361726d03860",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetCategoryEnum:4",
+    "test_node": "tests/native/test_WeaponType_GetCategoryEnum.py::test_WeaponType_GetCategoryEnum"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetCategoryEnum-5",
+   "expected": {
+    "eax": 5694024,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "968d8151fc7f892a5295a1ed280c2aa3d13ee22254b1789623a282f7d9a54a7f",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5694024,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetCategoryEnum:5",
+    "test_node": "tests/native/test_WeaponType_GetCategoryEnum.py::test_WeaponType_GetCategoryEnum"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "e8ba0465bdfce2548902f442197c25eaac84572bfb3b0f43da5bf74318ab1af8",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:57:57Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4275632,
+  "arg_is_ptr": [],
+  "module": "weapon",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/weapon/WeaponType_GetCategoryEnum.c",
+  "symbol": "WeaponType_GetCategoryEnum"
+ }
+}

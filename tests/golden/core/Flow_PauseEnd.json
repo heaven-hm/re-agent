@@ -1,0 +1,219 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Flow_PauseEnd_nested-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5667960,
+      "bytes": "88776655"
+     },
+     {
+      "addr": 5667968,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 5667980,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004030201000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7b0b9dba1914034bf74273fcd9768657c6885def528a28f00ef7491a578e6686",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5667960,
+      "bytes": "88776655"
+     },
+     {
+      "addr": 5667968,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 5667980,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004030201000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Flow_PauseEnd:0",
+    "test_node": "tests/native/test_Flow_PauseEnd.py::test_Flow_PauseEnd_nested"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Flow_PauseEnd_nested-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5667960,
+      "bytes": "88776655"
+     },
+     {
+      "addr": 5667968,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 5667980,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004030201000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d940b2b57e6fa7abd341c76d101ac8d79ed6203553cf7ae0ef59808afdc7a5fe",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5667960,
+      "bytes": "88776655"
+     },
+     {
+      "addr": 5667968,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 5667980,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004030201000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Flow_PauseEnd:1",
+    "test_node": "tests/native/test_Flow_PauseEnd.py::test_Flow_PauseEnd_nested"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Flow_PauseEnd_nested-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5667960,
+      "bytes": "88776655"
+     },
+     {
+      "addr": 5667968,
+      "bytes": "feffff7f"
+     },
+     {
+      "addr": 5667980,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004030201000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "077a64800cdde76cb5d21c98cf8ec48a57440e8f5f18a5417aaf478f5a8564c0",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5667960,
+      "bytes": "88776655"
+     },
+     {
+      "addr": 5667968,
+      "bytes": "ffffff7f"
+     },
+     {
+      "addr": 5667980,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000004030201000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Flow_PauseEnd:2",
+    "test_node": "tests/native/test_Flow_PauseEnd.py::test_Flow_PauseEnd_nested"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f425ea3c657e47b2da220070c21559405d55ac4a301cb48515d029d5601ad10f",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:38:58Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4204784,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Flow_PauseEnd(void)",
+  "source": "src/core/Flow_PauseEnd.c",
+  "symbol": "Flow_PauseEnd"
+ }
+}

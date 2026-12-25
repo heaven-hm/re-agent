@@ -1,0 +1,769 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TaskType_GetMask-0",
+   "expected": {
+    "eax": 32769,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "92b0fcc8a7f77f91e7a7b2bbdc14245e32d2f151b98d8629bd7d858663d7cce4",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskType_GetMask:0",
+    "test_node": "tests/native/test_TaskType_GetMask.py::test_TaskType_GetMask"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskType_GetMask-1",
+   "expected": {
+    "eax": 32771,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2a7d96594c4a4c3ae1643939914c91443e9f494788a62aa4484c7a352e56e60f",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskType_GetMask:1",
+    "test_node": "tests/native/test_TaskType_GetMask.py::test_TaskType_GetMask"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskType_GetMask-2",
+   "expected": {
+    "eax": 32768,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0258da8f0241d10b8244c272726df57de3f347aebc10a77172000c8e98d1f6f4",
+   "inputs": {
+    "args": [
+     2
+    ],
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskType_GetMask:2",
+    "test_node": "tests/native/test_TaskType_GetMask.py::test_TaskType_GetMask"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskType_GetMask-3",
+   "expected": {
+    "eax": 32768,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6bf81cf2ef19c140231fe6f2e78c30a96544c4b23bcdc75466f98396c7f3ee6c",
+   "inputs": {
+    "args": [
+     4660
+    ],
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskType_GetMask:3",
+    "test_node": "tests/native/test_TaskType_GetMask.py::test_TaskType_GetMask"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskType_GetMask-4",
+   "expected": {
+    "eax": 32772,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8859b30a734ef71caa2f2487e4c0d2bf210275a76426c1961d3efe84206f85fd",
+   "inputs": {
+    "args": [
+     32767
+    ],
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskType_GetMask:4",
+    "test_node": "tests/native/test_TaskType_GetMask.py::test_TaskType_GetMask"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskType_GetMask-5",
+   "expected": {
+    "eax": 32768,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "76de1a1a3b7b880c440ada99e482162b699b1334085424be22d59615c483a249",
+   "inputs": {
+    "args": [
+     32768
+    ],
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskType_GetMask:5",
+    "test_node": "tests/native/test_TaskType_GetMask.py::test_TaskType_GetMask"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskType_GetMask-6",
+   "expected": {
+    "eax": 32768,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cd8b36955b192596d1929881cca3ea14be25b1e26650e53d40515fff854e90e9",
+   "inputs": {
+    "args": [
+     65535
+    ],
+    "mem": [
+     {
+      "addr": 5570340,
+      "bytes": "000102fffeff0507ffff03ffffffffff"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11102948,
+      "bytes": "0000dec0"
+     },
+     {
+      "addr": 11104484,
+      "bytes": "0100dec0"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "0400dec0"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "0a00dec0"
+     },
+     {
+      "addr": 11237084,
+      "bytes": "0200dec0"
+     },
+     {
+      "addr": 11243232,
+      "bytes": "0600dec0"
+     },
+     {
+      "addr": 11380444,
+      "bytes": "0a00dec0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskType_GetMask:6",
+    "test_node": "tests/native/test_TaskType_GetMask.py::test_TaskType_GetMask"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "54461734ca43338aea2fd695c5cad2909c1fba41cb3269ffd0cef589abe1c143",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:50:25Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4199648,
+  "arg_is_ptr": [],
+  "module": "qtask",
+  "nargs": 1,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/qtask/TaskType_GetMask.c",
+  "symbol": "TaskType_GetMask"
+ }
+}

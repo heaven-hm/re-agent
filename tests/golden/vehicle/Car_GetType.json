@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Car_GetType-0",
+   "expected": {
+    "eax": 26505,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5488040,
+      "bytes": "8967"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "917382d4f69fcbc810797ebe62d0efa8d92b47877a731e1aa8d0b5ef38a6ade7",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5488040,
+      "bytes": "8967"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Car_GetType:0",
+    "test_node": "tests/native/test_Car_GetType.py::test_Car_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "65259807a26d0cff81b92447e3f7b2a3e371c0d0339a4d132577f4cc599e0964",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:56:43Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4390336,
+  "arg_is_ptr": [],
+  "module": "vehicle",
+  "nargs": 0,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/vehicle/Car_GetType.c",
+  "symbol": "Car_GetType"
+ }
+}

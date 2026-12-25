@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Param_Int16-0",
+   "expected": {
+    "eax": 305419896,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10947704,
+      "bytes": "78563412"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "11ba95375ec148caf778ad9b5ee20e5c3ef03cc296b8ea4b5fdbde291e4059fc",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10947704,
+      "bytes": "78563412"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Param_Int16:0",
+    "test_node": "tests/native/test_Param_Int16.py::test_Param_Int16"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "8f4fad35c36e08de73e35978a9e277b47be4ff8b006462ef5ff37f4187076160",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:54:09Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5181360,
+  "arg_is_ptr": [],
+  "module": "script",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Param_Int16.c",
+  "symbol": "Param_Int16"
+ }
+}

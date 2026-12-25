@@ -1,0 +1,363 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Level_IsRunning-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d79f4c897a2474b4398b2fe9dc7b6ed53f15991bb1ac99c99fb33b980262e22e",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_IsRunning:0",
+    "test_node": "tests/native/test_Level_IsRunning.py::test_Level_IsRunning"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_IsRunning-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f125880c61f9bb56c67d120fd2c9fd808a0ca3afc04b65fadd8be18b14566895",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_IsRunning:1",
+    "test_node": "tests/native/test_Level_IsRunning.py::test_Level_IsRunning"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_IsRunning-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "01"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "274e914dccb326f26d638a7fe3d723b38846266d57dccb17dca7e320d669bb0a",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "01"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_IsRunning:2",
+    "test_node": "tests/native/test_Level_IsRunning.py::test_Level_IsRunning"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_IsRunning-3",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "01"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c50624d4a8b53dddfdcb1e307274e68ac19513ce075741fd64de66caa9def688",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "01"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_IsRunning:3",
+    "test_node": "tests/native/test_Level_IsRunning.py::test_Level_IsRunning"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_IsRunning-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "80"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f444cfc190d2cdb69aecd697dbdeef2fcf9fe6b3f930c55df576982adc006ad6",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "80"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_IsRunning:4",
+    "test_node": "tests/native/test_Level_IsRunning.py::test_Level_IsRunning"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_IsRunning-5",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "48850364738a2a8977e85ea65f4f3f804e618bd15ecc500171170d824bb8da59",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "00"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_IsRunning:5",
+    "test_node": "tests/native/test_Level_IsRunning.py::test_Level_IsRunning"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_IsRunning-6",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "ff"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ad5238779d3459216a478b8e0b7676d28f961c9b1d452a136fe85d5351f671eb",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10967229,
+      "bytes": "ff"
+     },
+     {
+      "addr": 10967230,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_IsRunning:6",
+    "test_node": "tests/native/test_Level_IsRunning.py::test_Level_IsRunning"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "68cdfdb544e52404c12acc367e6e402dece40e5a1c5fdb4faf7327cd865394a5",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:39:58Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5181792,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/Level_IsRunning.c",
+  "symbol": "Level_IsRunning"
+ }
+}

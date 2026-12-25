@@ -17,60 +17,45 @@
 
 void Offscreen_Blit(BlitPrim * blitPrim)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(blitPrim));
-  uint32_t row_width;
-  uint32_t width_remaining;
-  int32_t index;
-  uint32_t * destination;
-  uint32_t * source;
-  uint32_t * source_cursor;
-  uint32_t * destination_cursor;
-  int32_t rows_remaining;
-
-  width_remaining = *(uint32_t *)(param + 0x18);
-  if ((int32_t)width_remaining < 0) {
-    row_width = 0;
+  rt_native_method_enter(0x00498290u, "Offscreen_Blit", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(blitPrim)));
+  uint32_t prim_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((blitPrim)))));
+  uint32_t screen_width = *((uint32_t *)igi_ptr((uintptr_t)(0x00BCAAA0u)));
+  int32_t requested_width = *((int32_t *)igi_ptr((uintptr_t)(prim_address + 0x18u)));
+  int32_t copy_width;
+  if (requested_width < 0) {
+    copy_width = 0;
+  } else {
+    int32_t room_width = (int32_t)screen_width - *((int32_t *)igi_ptr((uintptr_t)(prim_address + 0x10u)));
+    copy_width = room_width < requested_width ? room_width : requested_width;
   }
-  else {
-    row_width = globalData_00bcaaa0 - *(int32_t *)(param + 0x10);
-    if ((int32_t)width_remaining <= (int32_t)row_width) {
-      row_width = width_remaining;
+  int32_t requested_height = *((int32_t *)igi_ptr((uintptr_t)(prim_address + 0x1cu)));
+  int32_t copy_height;
+  if (requested_height < 0) {
+    copy_height = 0;
+  } else {
+    int32_t room_height =
+        (int32_t)(*((uint32_t *)igi_ptr((uintptr_t)(0x00BCAAA4u)))) -
+        *((int32_t *)igi_ptr((uintptr_t)(prim_address + 0x14u)));
+    copy_height = room_height < requested_height ? room_height : requested_height;
+  }
+  uint32_t source_address = *((uint32_t *)igi_ptr((uintptr_t)(prim_address + 0x20u)));
+  uint32_t screen_base = *((uint32_t *)igi_ptr((uintptr_t)(0x00BCAAA8u)));
+  uint32_t destination_address =
+      screen_base +
+      ((uint32_t)(*((int32_t *)igi_ptr((uintptr_t)(prim_address + 0x14u)))) * screen_width +
+       (uint32_t)(*((int32_t *)igi_ptr((uintptr_t)(prim_address + 0x10u))))) *
+          4u;
+  int32_t source_pitch;
+  for (int32_t rows_remaining = copy_height; rows_remaining > 0;
+       rows_remaining = rows_remaining - 1) {
+    for (uint32_t byte_index = 0u; byte_index < (uint32_t)copy_width * 4u;
+         byte_index = byte_index + 1u) {
+      *((uint8_t *)igi_ptr((uintptr_t)(destination_address + byte_index))) =
+          *((uint8_t *)igi_ptr((uintptr_t)(source_address + byte_index)));
     }
-  }
-  index = *(int32_t *)(param + 0x1c);
-  if (index < 0) {
-    rows_remaining = 0;
-  }
-  else {
-    rows_remaining = globalData_00bcaaa4 - *(int32_t *)(param + 0x14);
-    if (index <= rows_remaining) {
-      rows_remaining = index;
-    }
-  }
-  source = *(uint32_t **)(param + 0x20);
-  destination = (uint32_t *)
-           (globalData_00bcaaa8 + (*(int32_t *)(param + 0x14) * globalData_00bcaaa0 + *(int32_t *)(param + 0x10)) * 4)
-  ;
-  if (0 < rows_remaining) {
-    do {
-      source_cursor = source;
-      destination_cursor = destination;
-      for (width_remaining = row_width & 0x3fffffff; width_remaining != 0; width_remaining = width_remaining - 1) {
-        *destination_cursor = *source_cursor;
-        source_cursor = source_cursor + 1;
-        destination_cursor = destination_cursor + 1;
-      }
-      for (index = 0; index != 0; index = index + -1) {
-        *(uint8_t *)destination_cursor = *(uint8_t *)source_cursor;
-        source_cursor = (uint32_t *)((int32_t)source_cursor + 1);
-        destination_cursor = (uint32_t *)((int32_t)destination_cursor + 1);
-      }
-      destination = destination + globalData_00bcaaa0;
-      source = source + ((int32_t)(*(int32_t *)(param + 0xc) + (*(int32_t *)(param + 0xc) >> 0x1f & 3U)) >>
-                        2);
-      rows_remaining = rows_remaining + -1;
-    } while (rows_remaining != 0);
+    destination_address = destination_address + screen_width * 4u;
+    source_pitch = *((int32_t *)igi_ptr((uintptr_t)(prim_address + 0xcu)));
+    source_address = source_address + (uint32_t)((source_pitch / 4) * 4);
   }
   return;
-
 }

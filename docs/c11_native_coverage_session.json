@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2614,
-  "measured_head": "merge of develop 9ba881a3c with the QCube activation",
+  "active": 2664,
+  "measured_head": "120e872b0 merge of develop with wave2/gate-fail-6-proj32",
   "measured_at": "2026-12-25",
-  "source": "build/gen/src_dispatch.c from the base configure plus the three QCube/ComputerObject activations"
+  "source": "build/gen/src_dispatch.c from a configure of wave2/gate-fail-6-proj32 after merging origin/develop 120e872b0 (g_src_compiled_total 5724, g_src_active_total 2664; the six gate-fail batch-6 natives included)"
  }
 }

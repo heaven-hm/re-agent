@@ -475,6 +475,32 @@ class TestFloatParameterMarshalling(unittest.TestCase):
         ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
         self.assertTrue(ok, got)
 
+@unittest.skipIf(bridge is None, "gen_src_bridge dependencies (capstone) not installed")
+class TestDroppedIgnoredCallArguments(unittest.TestCase):
+    SIGS = {"Game_GetWorld": (0x00416920, "uint32_t", [], None)}
+
+    def test_pure_trailing_arguments_are_dropped(self) -> None:
+        body = "  world = Game_GetWorld(localVar, 3);\n"
+        self.assertEqual(
+            bridge.drop_ignored_call_args(body, self.SIGS),
+            "  world = Game_GetWorld();\n",
+        )
+
+    def test_an_argument_with_an_effect_is_kept(self) -> None:
+        body = "  world = Game_GetWorld(Human_GetList(), 1);\n"
+        self.assertEqual(bridge.drop_ignored_call_args(body, self.SIGS), body)
+
+    def test_a_callee_that_declares_the_arguments_keeps_them(self) -> None:
+        sigs = {"Task_New": (0x004012A0, "int32_t", [("void *", "parent"), ("int", "type")], None)}
+        body = "  task = Task_New(parent, type);\n"
+        self.assertEqual(bridge.drop_ignored_call_args(body, sigs), body)
+
+    def test_the_drop_is_refused_unless_the_caller_is_registered(self) -> None:
+        body = "  world = Game_GetWorld(localVar);\n"
+        self.assertEqual(
+            bridge.drop_ignored_call_args(body, self.SIGS, False), body
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

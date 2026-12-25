@@ -1,0 +1,377 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Sky_SetTint-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5e1be9a4ca46abe6e46ee34d18d98959f5f6c286a9c799165b80e537d0338ca6",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sky_SetTint:0",
+    "test_node": "tests/native/test_Sky_SetTint.py::test_Sky_SetTint"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Sky_SetTint-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5e1be9a4ca46abe6e46ee34d18d98959f5f6c286a9c799165b80e537d0338ca6",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sky_SetTint:1",
+    "test_node": "tests/native/test_Sky_SetTint.py::test_Sky_SetTint"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Sky_SetTint-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "03000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5e1be9a4ca46abe6e46ee34d18d98959f5f6c286a9c799165b80e537d0338ca6",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sky_SetTint:2",
+    "test_node": "tests/native/test_Sky_SetTint.py::test_Sky_SetTint"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Sky_SetTint-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "ffffff7f"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "00000080"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5e1be9a4ca46abe6e46ee34d18d98959f5f6c286a9c799165b80e537d0338ca6",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sky_SetTint:3",
+    "test_node": "tests/native/test_Sky_SetTint.py::test_Sky_SetTint"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Sky_SetTint-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "000080bf"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5e1be9a4ca46abe6e46ee34d18d98959f5f6c286a9c799165b80e537d0338ca6",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sky_SetTint:4",
+    "test_node": "tests/native/test_Sky_SetTint.py::test_Sky_SetTint"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Sky_SetTint-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "0080ff00"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "80ff0000"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "ff008000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5e1be9a4ca46abe6e46ee34d18d98959f5f6c286a9c799165b80e537d0338ca6",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5568288,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568292,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 5568296,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sky_SetTint:5",
+    "test_node": "tests/native/test_Sky_SetTint.py::test_Sky_SetTint"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ab278c452e8a08add5b5968269e1effb5685e78e4e69d0d35f92d315dcb29df5",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:42:05Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5428224,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "fx",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Sky_SetTint(const uint32_t * uintPtr)",
+  "source": "src/fx/Sky_SetTint.c",
+  "symbol": "Sky_SetTint"
+ }
+}

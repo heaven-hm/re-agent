@@ -1,0 +1,115 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Direct3D_AddCallback_returns_the_slot_it_fills-0",
+   "expected": {
+    "eax": 12365104,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "0000000300004900010000030100490000010003115149000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "216b21f0359ea65dd2687e20d750c4489105a5a78ffae5bb909f84d381c12eac",
+   "inputs": {
+    "args": [
+     4804881,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "0000000300004900010000030100490000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Direct3D_AddCallback:0",
+    "test_node": "tests/native/test_Direct3D_AddCallback.py::test_Direct3D_AddCallback_returns_the_slot_it_fills"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Direct3D_AddCallback_returns_slot_zero_when_the_pool_is_empty-1",
+   "expected": {
+    "eax": 12365088,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "0001000311514900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "43f62c56ea4eace9c976f82fa1a274f26ff670196d14e10c1445cdc10b96a067",
+   "inputs": {
+    "args": [
+     4804881,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Direct3D_AddCallback:1",
+    "test_node": "tests/native/test_Direct3D_AddCallback.py::test_Direct3D_AddCallback_returns_slot_zero_when_the_pool_is_empty"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3c52b4f4e608da8f4a35cbf94aacd48131249891d482d2920aaf41f3448eaa92",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:40:36Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4805008,
+  "arg_is_ptr": [
+   1
+  ],
+  "module": "d3d",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/d3d/Direct3D_AddCallback.c",
+  "symbol": "Direct3D_AddCallback"
+ }
+}

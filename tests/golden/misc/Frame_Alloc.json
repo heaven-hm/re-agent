@@ -1,0 +1,527 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Frame_Alloc-0",
+   "expected": {
+    "eax": 6832408,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "18416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "836b30f525d22351b81ef7931a4e755323d67bbb9a5114cd250ac3345679d2fe",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "18416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Frame_Alloc:0",
+    "test_node": "tests/native/test_Frame_Alloc.py::test_Frame_Alloc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Frame_Alloc-1",
+   "expected": {
+    "eax": 6832408,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "28416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "10000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dcd61a11ca6fd17e31de80aeee1542b9000046e3f651fc57955c63a6142b335a",
+   "inputs": {
+    "args": [
+     16
+    ],
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "18416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Frame_Alloc:1",
+    "test_node": "tests/native/test_Frame_Alloc.py::test_Frame_Alloc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Frame_Alloc-2",
+   "expected": {
+    "eax": 6832408,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "28416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "00010000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c1e66a6e7ad90db6ee5c79fb04019f1742719c40aa9c1292711e9557a76a8be1",
+   "inputs": {
+    "args": [
+     16
+    ],
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "18416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "00010000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Frame_Alloc:2",
+    "test_node": "tests/native/test_Frame_Alloc.py::test_Frame_Alloc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Frame_Alloc-3",
+   "expected": {
+    "eax": 6832640,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "00436800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "e8010000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d5a9cf106a82f8dab5dfb1243069b2443d726835219f42cece026bc02091d66a",
+   "inputs": {
+    "args": [
+     256
+    ],
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "00426800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Frame_Alloc:3",
+    "test_node": "tests/native/test_Frame_Alloc.py::test_Frame_Alloc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Frame_Alloc-4",
+   "expected": {
+    "eax": 6832400,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "10426800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "f8000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b3bf7db0312f9bce3cbfeee25fb4158bf92ca1398ef4c7c4e7b00ab516db437e",
+   "inputs": {
+    "args": [
+     256
+    ],
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "10416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Frame_Alloc:4",
+    "test_node": "tests/native/test_Frame_Alloc.py::test_Frame_Alloc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Frame_Alloc-5",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "e8be97ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "05c3aa82460700e924adf404adeb1f57a911db0585e87fe205476db43c73ccbe",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Frame_Alloc:5",
+    "test_node": "tests/native/test_Frame_Alloc.py::test_Frame_Alloc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Frame_Alloc-6",
+   "expected": {
+    "eax": 6832408,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "1c416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5396069dd5c61196d7d02d1aa996d3cec9c80c53f88fd5f6bb477f71a7f04d10",
+   "inputs": {
+    "args": [
+     4
+    ],
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "18416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Frame_Alloc:6",
+    "test_node": "tests/native/test_Frame_Alloc.py::test_Frame_Alloc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Frame_Alloc-7",
+   "expected": {
+    "eax": 6832408,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "17416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3caff453e4ed555c1597f811ea3e223d8cc761354fb135ac664e77692b8a3bd8",
+   "inputs": {
+    "args": [
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "18416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Frame_Alloc:7",
+    "test_node": "tests/native/test_Frame_Alloc.py::test_Frame_Alloc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Frame_Alloc-8",
+   "expected": {
+    "eax": 6832640,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "00416800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "e8ffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ece64bc9150dfa2485aa8cc70ce912f9427dd0b787af2a5834510311e2f7f020",
+   "inputs": {
+    "args": [
+     -256
+    ],
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "00426800"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Frame_Alloc:8",
+    "test_node": "tests/native/test_Frame_Alloc.py::test_Frame_Alloc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Frame_Alloc-9",
+   "expected": {
+    "eax": 2147483392,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "00010080"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "e8bf977f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8aa0d487f393f4eca43e7facf76be8d7317576e29dcec8f163cb6b37143115f3",
+   "inputs": {
+    "args": [
+     512
+    ],
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "00ffff7f"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "34120000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Frame_Alloc:9",
+    "test_node": "tests/native/test_Frame_Alloc.py::test_Frame_Alloc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c901e086b84e075ab4d8aa01ff5be46dc319e8e6651e78bddde6d4a73b3247ab",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:47:34Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4814848,
+  "arg_is_ptr": [],
+  "module": "misc",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/Frame_Alloc.c",
+  "symbol": "Frame_Alloc"
+ }
+}
