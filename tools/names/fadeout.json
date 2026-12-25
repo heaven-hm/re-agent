@@ -112,36 +112,18 @@
       "locals": [
         {
           "index": 0,
-          "original": "filePtr",
-          "type": "int32_t",
-          "name": "fade_object"
+          "original": "fadeAddress",
+          "type": "uint32_t",
+          "name": "fadeAddress"
         },
         {
           "index": 1,
-          "original": "localVar_18",
+          "original": "rect",
           "type": "uint32_t",
-          "name": "rect_x1"
-        },
-        {
-          "index": 2,
-          "original": "localVar_14",
-          "type": "uint32_t",
-          "name": "rect_y1"
-        },
-        {
-          "index": 3,
-          "original": "localVar_10",
-          "type": "uint32_t",
-          "name": "rect_x2"
-        },
-        {
-          "index": 4,
-          "original": "localVar_c",
-          "type": "uint32_t",
-          "name": "rect_y2"
+          "name": "rect"
         }
       ],
-      "body_digest": "2377404f7e495094a1679c0c766e81630a3b1cdb315496458fd2ebb2ae4807df"
+      "body_digest": "d78e624f8b87b4ba91c7f63b5523eb8e4c2b4d2ac2a119fe14d23304aaa7af98"
     }
   }
 }
