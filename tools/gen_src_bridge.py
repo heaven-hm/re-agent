@@ -842,7 +842,10 @@ def drop_ignored_call_args(body: str, callee_sigs: dict,
             extra = [body[start:end] for start, end in spans[len(params):]]
             if not all(call_arg_is_pure(argument) for argument in extra):
                 continue
-            cut_from = spans[len(params)][0] - 1 if params else open_idx + 1
+            cut_from = spans[len(params)][0]
+            if params:
+                while cut_from > open_idx and body[cut_from] != ",":
+                    cut_from -= 1
             body = body[:cut_from] + body[spans[-1][1]:]
             changed = True
             break

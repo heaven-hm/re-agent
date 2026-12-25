@@ -495,6 +495,15 @@ class TestDroppedIgnoredCallArguments(unittest.TestCase):
         body = "  task = Task_New(parent, type);\n"
         self.assertEqual(bridge.drop_ignored_call_args(body, sigs), body)
 
+    def test_a_multiline_argument_list_keeps_a_valid_call(self) -> None:
+        sigs = {"Game_DataSymbolLoad": (0x004A53B3, "void",
+                                       [("void *", "path"), ("void *", "fmt"), ("void *", "name")], None)}
+        body = "  Game_DataSymbolLoad(buffer, format_string, name,\n                     extra_res);\n"
+        self.assertEqual(
+            bridge.drop_ignored_call_args(body, sigs),
+            "  Game_DataSymbolLoad(buffer, format_string, name);\n",
+        )
+
     def test_the_drop_is_refused_unless_the_caller_is_registered(self) -> None:
         body = "  world = Game_GetWorld(localVar);\n"
         self.assertEqual(
