@@ -17,14 +17,15 @@
 
 void Display_Snapshot(void * dataPtr)
 {
-  uint32_t dest = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint8_t localVar_10 [4];
+  rt_native_method_enter(0x00491D80u, "Display_Snapshot", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t dest = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint8_t * renderNode = igi_guest_ptr(scratch_alloc(16u, 4u));
   uint32_t snapshotPrim;
-  uint32_t localVar_4;
 
   snapshotPrim = Display_GetSnapshotPrim();
-  localVar_4 = dest;
-  Primitive_Draw((RenderNode *)(uintptr_t)(localVar_10));
+  *((uint32_t *)igi_ptr((uintptr_t)((renderNode + 4)))) = snapshotPrim;
+  *((uint32_t *)igi_ptr((uintptr_t)((renderNode + 0xc)))) = dest;
+  Primitive_Draw(((RenderNode *)igi_ptr((uintptr_t)((renderNode)))));
   return;
 
 }

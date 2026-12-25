@@ -1,7 +1,7 @@
 {
  "cases": [
   {
-   "case_id": "test_BoneObj_LerpVec_lerps_the_three_component_vector-0",
+   "case_id": "test_BoneObj_LerpVec_half_blend_between_two_vectors-0",
    "expected": {
     "eax": 0,
     "ebp": "uncompared",
@@ -11,47 +11,47 @@
     "esp_delta": "uncompared",
     "mem": [
      {
-      "addr": 11563008,
-      "bytes": "000080400000004100004041"
+      "addr": 11534336,
+      "bytes": "00002040000080400000b04000000000"
      },
      {
-      "addr": 11563520,
-      "bytes": "000020410000a0410000f041"
+      "addr": 11534592,
+      "bytes": "000080400000c04000000041"
      },
      {
-      "addr": 11564032,
-      "bytes": "00000040000080400000c040"
+      "addr": 11534848,
+      "bytes": "0000803f0000004000004040"
      }
     ],
     "status": "IDENTICAL",
     "x87": null
    },
-   "fixture_sha256": "e24e6f64f3e5fdf76558c1a05fb2869b7fa431b2c65a08017e0ef6beead81925",
+   "fixture_sha256": "323a5494e133cba1cf385dae9f787864cbb8abe06c2606d28ca652ebf856b2b3",
    "inputs": {
     "args": [
-     11563008,
-     11563520,
-     11564032,
-     1048576000
+     11534336,
+     11534592,
+     11534848,
+     1056964608
     ],
     "mem": [
      {
-      "addr": 11563008,
-      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5"
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000"
      },
      {
-      "addr": 11563520,
-      "bytes": "000020410000a0410000f041"
+      "addr": 11534592,
+      "bytes": "000080400000c04000000041"
      },
      {
-      "addr": 11564032,
-      "bytes": "00000040000080400000c040"
+      "addr": 11534848,
+      "bytes": "0000803f0000004000004040"
      }
     ]
    },
    "provenance": {
     "fixture_id": "BoneObj_LerpVec:0",
-    "test_node": "tests/native/test_BoneObj_LerpVec.py::test_BoneObj_LerpVec_lerps_the_three_component_vector"
+    "test_node": "tests/native/test_BoneObj_LerpVec.py::test_BoneObj_LerpVec_half_blend_between_two_vectors"
    },
    "uncompared": {
     "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
@@ -62,7 +62,7 @@
    }
   },
   {
-   "case_id": "test_BoneObj_LerpVec_lerps_the_three_component_vector-1",
+   "case_id": "test_BoneObj_LerpVec_negative_blend_extrapolates_past_the_from_vector-1",
    "expected": {
     "eax": 0,
     "ebp": "uncompared",
@@ -72,47 +72,47 @@
     "esp_delta": "uncompared",
     "mem": [
      {
-      "addr": 11563008,
-      "bytes": "0000c0400000404100009041"
+      "addr": 11534336,
+      "bytes": "0000803e0000803f0000e03f00000000"
      },
      {
-      "addr": 11563520,
-      "bytes": "000020410000a0410000f041"
+      "addr": 11534592,
+      "bytes": "000080400000c04000000041"
      },
      {
-      "addr": 11564032,
-      "bytes": "00000040000080400000c040"
+      "addr": 11534848,
+      "bytes": "0000803f0000004000004040"
      }
     ],
     "status": "IDENTICAL",
     "x87": null
    },
-   "fixture_sha256": "86478a4ff0ab049d331ce110f8dd244938a9fa95cec51f5c317a07218ab1cff6",
+   "fixture_sha256": "faf459e9802fbe21efe2e83f92b04f76adb619a1a9a2c4ff464029594b81d2d9",
    "inputs": {
     "args": [
-     11563008,
-     11563520,
-     11564032,
-     1056964608
+     11534336,
+     11534592,
+     11534848,
+     3196059648
     ],
     "mem": [
      {
-      "addr": 11563008,
-      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5"
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000"
      },
      {
-      "addr": 11563520,
-      "bytes": "000020410000a0410000f041"
+      "addr": 11534592,
+      "bytes": "000080400000c04000000041"
      },
      {
-      "addr": 11564032,
-      "bytes": "00000040000080400000c040"
+      "addr": 11534848,
+      "bytes": "0000803f0000004000004040"
      }
     ]
    },
    "provenance": {
     "fixture_id": "BoneObj_LerpVec:1",
-    "test_node": "tests/native/test_BoneObj_LerpVec.py::test_BoneObj_LerpVec_lerps_the_three_component_vector"
+    "test_node": "tests/native/test_BoneObj_LerpVec.py::test_BoneObj_LerpVec_negative_blend_extrapolates_past_the_from_vector"
    },
    "uncompared": {
     "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
@@ -123,17 +123,17 @@
    }
   }
  ],
- "content_hash": "a0c48e49bf008e0a7b2756d7d264821e0745ab26630473a88738a2401b1299ea",
+ "content_hash": "fd460e7675f3db57cab7caf72f13b50daebe6cc3cf8f873c09b082c048db29d6",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-25T13:22:15Z",
+  "at": "2026-12-25T13:38:25Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "14a110b2149f1cd2dc104804b04d1b37832cc89c74adbc9947dd5f5faef2a088",
+  "igi1_sha256": "e85a8e6b871bfbb112c93d13b1942bad8682d274305fcf462c05ec5f1ec81300",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@ac0494fab"
+  "tree": "HEAD@198ff67e3"
  },
  "schema": "igi-golden-vector/1",
  "target": {
