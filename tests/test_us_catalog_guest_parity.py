@@ -155,7 +155,7 @@ EVIDENCE_BATCH_NAMES = [
 
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
-    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval', 'HitZone_ClearHit', 'Regex_Push', 'Regex_Pop', 'MenuManager_SetFocus', 'SectorObject_MatchLightmaps', 'Particle2D_Remove', 'SlideBar_SetRange', 'GlobalLightKeyframe_Delete', 'TransparencyList_Start', 'Script_GetArgInt', 'AnimData_ArgCount', 'RocketPod_ParseArgs', 'HumanAI_FreeParam', 'Anim_GetId'}
+    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval', 'HitZone_ClearHit', 'Regex_Push', 'Regex_Pop', 'MenuManager_SetFocus', 'SectorObject_MatchLightmaps', 'Particle2D_Remove', 'SlideBar_SetRange', 'GlobalLightKeyframe_Delete', 'TransparencyList_Start', 'Script_GetArgInt', 'AnimData_ArgCount', 'RocketPod_ParseArgs', 'HumanAI_FreeParam', 'Anim_GetId', 'Script_GetArgString', 'Missile_ReadModelArg', 'MenuWindow_Changed', 'MenuManager_RefreshScreen'}
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
@@ -909,3 +909,32 @@ def test_anim_get_id_guest_parity(emu: Emu) -> None:
     emu.u32(obj + 8, table); emu.u32(table + 4, 0x30000); emu.u32(table + 0x80, node)
     emu.u32(node + 0x24, 1); emu.u32(node + 0x28, ptr); emu.u32(ptr + 0x10, inst); emu.u32(inst + 4, 0x99)
     _assert_guest_identical(emu, "Anim_GetId", [obj, 0])
+
+
+def test_script_get_arg_string_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    args = emu.alloc(0x20); arr = emu.alloc(0x20); expr = emu.alloc(0x20); txt = emu.alloc(0x10); buf = emu.alloc(0x20)
+    emu.u32(args + 8, arr); emu.u32(arr, expr)
+    emu.write(expr, b"\x02\x00" + bytes(6) + struct.pack("<I", txt)); emu.write(txt, b"name\0")
+    _assert_guest_identical(emu, "Script_GetArgString", [args, 0, buf, 0x10])
+
+
+def test_missile_read_model_arg_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    msg = emu.alloc(0x20); args = emu.alloc(0x20); arr = emu.alloc(0x20); expr = emu.alloc(0x20); txt = emu.alloc(0x10); buf = emu.alloc(0x20)
+    emu.u32(msg, buf); emu.u32(msg + 4, args)
+    emu.u32(args + 8, arr); emu.u32(arr, expr)
+    emu.write(expr, b"\x02\x00" + bytes(6) + struct.pack("<I", txt)); emu.write(txt, b"model\0")
+    _assert_guest_identical(emu, "Missile_ReadModelArg", [0, msg])
+
+
+def test_menu_window_changed_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    menu = emu.alloc(0x50)
+    _assert_guest_identical(emu, "MenuWindow_Changed", [menu, 0])
+
+
+def test_menu_manager_refresh_screen_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    menu = emu.alloc(0x40)
+    _assert_guest_identical(emu, "MenuManager_RefreshScreen", [menu])

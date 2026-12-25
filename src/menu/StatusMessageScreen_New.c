@@ -17,13 +17,15 @@
 
 StatusMessageScreen * StatusMessageScreen_New(void * dataPtr)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint16_t extraOutVar;
-  uint32_t uintValue1;
+  rt_native_method_enter(0x00486620u, "StatusMessageScreen_New", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  int32_t new_task;
 
+  /* Retail reads the type with `mov ax, word ptr [0x540b08]`, pushes the whole
+     register to Task_New and returns its eax across Mem_PopMode; Task_Alloc masks
+     the type with `and eax, 0xffff`. */
   Mem_PushMode(1);
-  uintValue1 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00540b08) & 0xFFFFULL))),0);
+  new_task = Task_New(parent, globalData_00540b08, 0);
   Mem_PopMode();
-  return (StatusMessageScreen *)igi_guest_ptr((uint32_t)(uintValue1));
-
+  return ((StatusMessageScreen *)igi_ptr((uintptr_t)(new_task)));
 }

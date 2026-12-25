@@ -17,6 +17,6 @@
 
 uint32_t ComputerObject_Create(void)
 {
-  QCube_AddCallback(ComputerObject_Notify);
-  return 0;
+  rt_native_method_enter(0x004678F0u, "ComputerObject_Create", 0u);
+  return QCube_AddCallback(0x00467900u);
 }

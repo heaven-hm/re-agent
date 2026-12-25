@@ -17,28 +17,26 @@
 
 uint32_t QCube_RemoveCallback(int32_t param1)
 {
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x004D2BD0u, "QCube_RemoveCallback", 1u, (uint64_t)(uint32_t)(param1));
+  uint32_t previous = 0;
+  uint32_t current = globalData_00a538e4;
 
-  uintPtr1 = (uint32_t *)0x0;
-  uintPtr2 = globalData_00a538e4;
-  while( true ) {
-    if (uintPtr2 == (uint32_t *)0x0) {
-      Error_Show((const char *)(uintptr_t)(string_Callback_not_found_00548500));
-      do {
-                    // WARNING: Do nothing block with infinite loop
-      } while( true );
+  while (1) {
+    if (current == 0) {
+      Error_Show(((const char *)igi_ptr((uintptr_t)((string_Callback_not_found_00548500)))));
+      for (;;) {
+      }
     }
-    if (uintPtr2[1] == param1) break;
-    uintPtr1 = uintPtr2;
-    uintPtr2 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
+    if (*(uint32_t *)igi_ptr((uintptr_t)(current + 4)) == (uint32_t)param1) break;
+    previous = current;
+    current = *(uint32_t *)igi_ptr((uintptr_t)current);
   }
-  if (uintPtr1 == (uint32_t *)0x0) {
-    globalData_00a538e4 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr2)));
-    uintPtr2[1] = 0;
-    return 0;
+  if (previous == 0) {
+    globalData_00a538e4 = *(uint32_t *)igi_ptr((uintptr_t)current);
+    *(uint32_t *)igi_ptr((uintptr_t)(current + 4)) = 0;
+    return current;
   }
-  *uintPtr1 = *uintPtr2;
-  uintPtr2[1] = 0;
-  return 0;
+  *(uint32_t *)igi_ptr((uintptr_t)previous) = *(uint32_t *)igi_ptr((uintptr_t)current);
+  *(uint32_t *)igi_ptr((uintptr_t)(current + 4)) = 0;
+  return current;
 }
