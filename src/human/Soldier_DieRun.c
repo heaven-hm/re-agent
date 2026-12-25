@@ -15,16 +15,27 @@
  */
 #include "human.h"
 
-void Soldier_DieRun(HumanSM * humanStateMachine, Human * human2)
+void Soldier_DieRun(HumanSM * soldierStateMachine, Human * soldier)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanStateMachine));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
-  *(double *)(human + 0x20) = *(double *)(human + 0xd38) + *(double *)(human + 0x20);
-  *(double *)(human + 0x28) = *(double *)(human + 0xd40) + *(double *)(human + 0x28);
-  *(double *)(human + 0x30) = *(double *)(human + 0xd48) + *(double *)(human + 0x30);
-  if ((*(uint8_t *)(stateMachine + 8) & 1) != 0) {
-    *(CodePointer **)(stateMachine + 0x14) = Human_DeadRun;
+  rt_native_method_enter(0x0045C700u, "Soldier_DieRun", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soldierStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(soldier)));
+  uint8_t * stateMachine = (uint8_t *)igi_ptr((uintptr_t)soldierStateMachine);
+  uint8_t * human = (uint8_t *)igi_ptr((uintptr_t)soldier);
+  union { __typeof__(1.0) value; uint64_t bits; } position, delta;
+
+  position.bits = *((uint64_t *)igi_ptr((uintptr_t)(human + 0x20)));
+  delta.bits = *((uint64_t *)igi_ptr((uintptr_t)(human + 0xd38)));
+  position.value = position.value + delta.value;
+  *((uint64_t *)igi_ptr((uintptr_t)(human + 0x20))) = position.bits;
+  position.bits = *((uint64_t *)igi_ptr((uintptr_t)(human + 0x28)));
+  delta.bits = *((uint64_t *)igi_ptr((uintptr_t)(human + 0xd40)));
+  position.value = position.value + delta.value;
+  *((uint64_t *)igi_ptr((uintptr_t)(human + 0x28))) = position.bits;
+  position.bits = *((uint64_t *)igi_ptr((uintptr_t)(human + 0x30)));
+  delta.bits = *((uint64_t *)igi_ptr((uintptr_t)(human + 0xd48)));
+  position.value = position.value + delta.value;
+  *((uint64_t *)igi_ptr((uintptr_t)(human + 0x30))) = position.bits;
+  if ((*((uint8_t *)igi_ptr((uintptr_t)(stateMachine + 0x08))) & 1u) != 0u) {
+    *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x14))) = 0x0045c740u;
   }
   return;
-
 }

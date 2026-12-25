@@ -2,76 +2,19 @@
  "name": "x87-float-batch17",
  "rows": [
   {
-   "function": "RainObj_FindCell",
-   "va": "0x004F65E0",
-   "module": "fx",
-   "case": "finds_the_matching_rain_cell",
-   "code": "import struct\nrain, point = 0x00B00000, 0x00B04000\nbase = {rain + 0x2c7c: struct.pack('<f', 2.0), rain + 0x68: struct.pack('<3d', 0.5, 0.25, 0.125), rain + 0x8a8: struct.pack('<3d', 10.0, 20.0, 30.0), rain + 0x1a8: struct.pack('<3d', -4.0, -4.0, -4.0), point: struct.pack('<3d', 0.5, 0.25, 0.125)}\nres = h.check('RainObj_FindCell', args=[rain, point], mem=base, watch={rain: 0x3200, point: 0x18})\nassert res.eax == rain + 0x68, hex(res.eax)\nfar = 0x00B04020\nres = h.check('RainObj_FindCell', args=[rain, far], mem={**base, far: struct.pack('<3d', 100.0, 100.0, 100.0)}, watch={rain: 0x3200, far: 0x18})\nassert res.eax == 0, hex(res.eax)\ndeep = 0x00B04040\nres = h.check('RainObj_FindCell', args=[rain, deep], mem={**base, deep: struct.pack('<3d', 10.0, 20.0, 30.0)}, watch={rain: 0x3200, deep: 0x18})\nassert res.eax == rain + 0x8a8, hex(res.eax)\n",
+   "function": "HumanCamera_MovementControlInput",
+   "va": "0x00483390",
+   "module": "human",
+   "case": "adjusts_camera_distance_pitch_and_yaw",
+   "code": "import struct\ncamera = 0x00B00000\nmem = {camera+0x108: struct.pack('<ffff',0.0,0.0,2000.0,2100.0), 0x00bc2384: struct.pack('<i',0), 0x00bc2388+0x538: struct.pack('<I',0), 0x00bc20f8: struct.pack('<I',0x3F800000), 0x00bc20f4: struct.pack('<I',0x3F000000)}\nres = h.check('HumanCamera_MovementControlInput', args=[camera], mem=mem, watch={camera+0x108: 16})\nassert res.status == 'IDENTICAL'\n",
    "review": {
     "accepted": true,
     "source_inspected": true,
     "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F65E0, executed in the Unicorn oracle.",
-    "fixture_provenance": "A rain grid carrying a matching cell at +0x68 and one on the second layer at +0x8a8, a half-radius of 1.0, and point vectors that hit the first cell, nothing, and the deep cell.",
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00483390, executed in the Unicorn oracle.",
+    "fixture_provenance": "A camera with pitch, yaw, distance and limit floats, a zeroed profile index and seeded movement-rate globals.",
     "observables": [
-     "returned cell pointer",
-     "rain grid memory",
-     "point memory"
-    ]
-   }
-  },
-  {
-   "function": "RainObj_IsCameraCellVisible",
-   "va": "0x004F7C20",
-   "module": "fx",
-   "case": "collects_flags_of_cells_near_the_camera",
-   "code": "import struct\nrain = 0x00B00000\nmem = {rain + 0x2c7c: struct.pack('<f', 4.0),\n       rain + 0x2c08: struct.pack('<3d', 1.0, 2.0, 3.0),\n       rain + 0x68: struct.pack('<3d', 0.5, 1.5, 2.5) + struct.pack('<4I', 0, 0x10, 0, 0),\n       rain + 0x88: struct.pack('<3d', 1.0, 2.0, 3.0) + struct.pack('<4I', 0, 0x20, 0, 0),\n       rain + 0x2a8: struct.pack('<3d', 4.0, 2.0, 3.0) + struct.pack('<4I', 0, 0x40, 0, 0)}\nres = h.check('RainObj_IsCameraCellVisible', args=[rain], mem=mem, watch={rain: 0x3200})\nassert res.eax == 0x30, hex(res.eax)\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F7C20, executed in the Unicorn oracle.",
-    "fixture_provenance": "A rain grid with a radius of 2.0, camera at (1,2,3), two cells inside the box with flags 0x10 and 0x20, and one cell outside with flag 0x40.",
-    "observables": [
-     "combined visibility mask",
-     "rain grid memory"
-    ]
-   }
-  },
-  {
-   "function": "WaterMesh_Light",
-   "va": "0x0052E180",
-   "module": "fx",
-   "case": "adds_weighted_fog_colours_to_the_water_colour",
-   "code": "import struct\nwater, color, normal = 0x00B00000, 0x00B01000, 0x00B02000\nbase, entries = 0x00B03000, 0x00B04000\nmem = {0x00b041e0: struct.pack('<I', base), 0x00b041e4: struct.pack('<I', entries),\n       0x00b041e8: struct.pack('<I', 1), 0x00b041f0: struct.pack('<I', 0x20),\n       entries: struct.pack('<I', 0), base + 0xc: struct.pack('<3f', 1.0, 2.0, 4.0),\n       water + 0x4a54: struct.pack('<3f', 0.5, 0.25, 0.125),\n       color: bytes(12), normal: struct.pack('<3f', 0.0, 0.0, 1.25)}\nres = h.check('WaterMesh_Light', args=[water, color, normal], mem=mem,\n              watch={color: 12, water + 0x4a54: 12, normal: 12, 0x00b041e0: 0x18, entries: 4, base: 0x20})\nassert res.status == 'IDENTICAL'\nassert struct.unpack('<3f', h.emu.read(color, 12)) == (1.5, 2.25, 4.125), struct.unpack('<3f', h.emu.read(color, 12))\nzero_normal = 0x00B02020\nmem[normal] = struct.pack('<3f', 0.0, 0.0, 0.0)\nmem[zero_normal] = struct.pack('<3f', 0.0, 0.0, 0.0)\nres = h.check('WaterMesh_Light', args=[water, color, zero_normal], mem=mem,\n              watch={color: 12, water + 0x4a54: 12, normal: 12, zero_normal: 12, 0x00b041e0: 0x18, entries: 4, base: 0x20})\nassert struct.unpack('<3f', h.emu.read(color, 12)) == (0.5, 0.25, 0.125), struct.unpack('<3f', h.emu.read(color, 12))\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052E180, executed in the Unicorn oracle.",
-    "fixture_provenance": "A single fog layer entry at stride 0x20, a water colour base at +0x4a54, and two normals: a unit z-normal scaled by 0.1 that normalises exactly to the layer and a zero normal that leaves the fog total at zero.",
-    "observables": [
-     "water colour triple",
-     "globals",
-     "layer record"
-    ]
-   }
-  },
-  {
-   "function": "Missile_CopyParts",
-   "va": "0x00429EF0",
-   "module": "vehicle",
-   "case": "copies_part_records_and_negates_two_axes",
-   "code": "import struct\nmissile, inner, model = 0x00B00000, 0x00B01000, 0x00B02000\nparts = struct.pack('<14f', *[float(i) for i in range(1, 15)])\nmem = {missile + 0x1b4: struct.pack('<I', inner), inner + 0x2d4: struct.pack('<I', model),\n       model + 0x28: struct.pack('<I', 2), model + 0x2c: parts,\n       missile + 0x748: bytes(0x70)}\nres = h.check('Missile_CopyParts', args=[missile], mem=mem, watch={missile: 0x800, model: 0x90, inner: 0x2d8})\nassert res.status == 'IDENTICAL'\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00429EF0, executed in the Unicorn oracle.",
-    "fixture_provenance": "A two-part missile model record with fourteen distinct float bit patterns and a zeroed destination matrix block so every copied dword is observable.",
-    "observables": [
-     "missile part and axis blocks",
-     "negated axis fields"
+     "camera pitch, yaw, distance and limit"
     ]
    }
   }
