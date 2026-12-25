@@ -22721,6 +22721,30 @@
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
    "reviewed_at": "2026-12-25"
+  },
+  "Mtp_FindChunk": {
+   "test_node": "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004CEAA0: retail walks the chunks from offset 0xC, byte-swapping the id and size dwords, and returns the pointer to the chunk payload (chunk + 8) while storing the plain size in *uintPtr when the id matches; the walk stops with NULL once the cursor passes the declared file size. The decompiled body advanced a raw pointer (uintPtr1 = (uint32_t *)((int32_t)uintPtr1 + ...)) and was rewritten to a guest-address cursor with igi_ptr().",
+   "fixture_provenance": "tests/native/test_Mtp_FindChunk.py builds a two-chunk MTP file (declared size at +4, chunks from +0xC with byte-swapped id and size and padded payload) and sweeps a hit on each chunk, a miss and a NULL size pointer.",
+   "observables": [
+    "the return (eax, the chunk payload pointer or NULL) versus retail",
+    "the size dword the call stores in *uintPtr versus retail",
+    "the seeded file bytes for byte versus retail"
+   ],
+   "side_effects": [
+    "the size output dword is written when the chunk matches and a size pointer was given"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr1 = (uint32_t *)((int32_t)uintPtr1 + ...)).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",

@@ -306587,6 +306587,122 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "Mtp_FindChunk",
+   "address": "0x004CEAA0",
+   "module": "misc",
+   "source": "src/misc/Mtp_FindChunk.c",
+   "signature": "void * Mtp_FindChunk(const void * dataPtr, unsigned int uintValue, unsigned int * uintPtr)",
+   "return_type": "void *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk"
+   ],
+   "test_files": [
+    "tests/native/test_Mtp_FindChunk.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Mtp_FindChunk.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Mtp_FindChunk.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 6,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 6,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 6
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004CEAA0: Mtp_FindChunk"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/Mtp_FindChunk.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 6"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 6"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004CEAA0: retail walks the chunks from offset 0xC, byte-swapping the id and size dwords, and returns the pointer to the chunk payload (chunk + 8) while storing the plain size in *uintPtr when the id matches; the walk stops with NULL once the cursor passes the declared file size. The decompiled body advanced a raw pointer (uintPtr1 = (uint32_t *)((int32_t)uintPtr1 + ...)) and was rewritten to a guest-address cursor with igi_ptr().",
+    "fixture_provenance": "tests/native/test_Mtp_FindChunk.py builds a two-chunk MTP file (declared size at +4, chunks from +0xC with byte-swapped id and size and padded payload) and sweeps a hit on each chunk, a miss and a NULL size pointer.",
+    "observables": [
+     "the return (eax, the chunk payload pointer or NULL) versus retail",
+     "the size dword the call stores in *uintPtr versus retail",
+     "the seeded file bytes for byte versus retail"
+    ],
+    "side_effects": [
+     "the size output dword is written when the chunk matches and a size pointer was given"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr1 = (uint32_t *)((int32_t)uintPtr1 + ...)).",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -308867,8 +308983,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1017,
-  "VERIFIED_oracle_bucket": 1017,
+  "VERIFIED_total": 1018,
+  "VERIFIED_oracle_bucket": 1018,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -308876,7 +308992,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2673
+  "total_records": 2674
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -308890,7 +309006,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1017,
+  "VERIFIED": 1018,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,

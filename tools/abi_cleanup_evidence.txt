@@ -984,3 +984,4 @@ AIFunction_IsEventBehind	0x0044E860	cdecl	c3 at 0x0044E92F -- `ret` with no imme
 LocalDevice_Seek	0x0050A4D0	cdecl	c3 at 0x0050A501 -- bare `ret`, caller pops the 4 argument(s)
 AIDetector_Init	0x004896C0	cdecl	ret at 0x0048974D -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 VertexLights_Free	0x00523670	cdecl	ret at 0x005236BC -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Mtp_FindChunk	0x004CEAA0	cdecl	ret at 0x004CEB98 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
