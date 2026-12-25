@@ -5,7 +5,7 @@
  * Module    : fx
  * Signature : void ParticleSystem_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Naming    : name-agrees
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,14 +17,19 @@
 
 void ParticleSystem_Init(void)
 {
-  uint32_t uintValue1;
-  uint16_t extraOutVar;
+  rt_native_method_enter(0x00530C80u, "ParticleSystem_Init", 0u);
+  uint32_t type;
 
-  uintValue1 = TaskType_New(string_ParticleSystemDynCubeObj_0054f7b4,0xb8,globalData_0054875c,0,0);
-  globalData_0054f7b0 = (uint16_t)uintValue1;
-  TaskType_SetHandler(uintValue1,4,ParticleSystem_Draw);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f7b0) & 0xFFFFULL))),2,ParticleSystem_Delete);
-  Random_Init((Random *)(uintptr_t)(&globalData_00a845f8));
+  /* Retail loads the parent from the word at 0x54875C, registers the task type
+     with pool count 0 and installs two handler slots; the decompiled body built
+     the second slot's type from an uninitialised host local << 16 OR
+     global&0xffff and passed bare callbacks. It then initialises a Random at
+     0x00A845F8. */
+  type = TaskType_New(string_ParticleSystemDynCubeObj_0054f7b4,0xb8,globalData_0054875c,0);
+  globalData_0054f7b0 = (uint16_t)type;
+  TaskType_SetHandler(type,4,(uint32_t)igi_guest_function("ParticleSystem_Draw"));
+  TaskType_SetHandler2(globalData_0054f7b0,2,(uint32_t)igi_guest_function("ParticleSystem_Delete"));
+  Random_Init((Random *)igi_ptr((uintptr_t)(0x00A845F8u)));
   return;
 
 }
