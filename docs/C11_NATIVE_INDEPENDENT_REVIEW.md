@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1021 |
-| - oracle bucket | 1021 |
+| VERIFIED (total) | 1023 |
+| - oracle bucket | 1023 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1021 |
+| VERIFIED | 1023 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12328,6 +12328,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the unknown-origin path is compared: the CRT path needs a live FILE record.
 - Notes: 
 
+### `AIDetector_Init` @ `0x004896C0`
+
+- Source: `src/ai/AIDetector_Init.c`
+- Test: `tests/native/test_AIDetector_Init.py::test_AIDetector_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004896C0: retail writes the id at +0, the view and sight intervals scaled by 4 with the signed remainder handled at +4 and +8, the previous counter at +0xC, the mask at +0x14 and the flags at +0x10, bumps the counter modulo 4 (the signed remainder fixed up to 0..3), writes four self-referential links at +0x18/+0x1C/+0x20/+0x24/+0x28/+0x2C, zeroes 0xC0 bytes from +0x5A at stride 0x30 and leaves the past-the-end cursor (data + 0x245A) in eax.
+- Fixture provenance: tests/native/test_AIDetector_Init.py seeds the rolling detector counter at 0x005C8B08 and a 0x2500-byte 0xEE-filled detector block, and sweeps four argument sets (id, flags, mask, view interval, sight interval).
+- Observables compared: the detector block and the counter for byte for byte versus retail, the return (eax, the final cursor data + 0x5A + 0xC0 * 0x30) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the detector block is filled and its 0xC0-entry table is cleared; the global counter is incremented modulo 4
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr1 = (uint8_t *)((int32_t)data + 0x5a)); the clear loop now indexes the block and the body returns the cursor retail leaves in eax instead of 0.
+
+### `VertexLights_Free` @ `0x00523670`
+
+- Source: `src/fx/VertexLights_Free.c`
+- Test: `tests/native/test_VertexLights_Free.py::test_VertexLights_Free`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00523670: retail walks the volume from its dword count, each entry three dwords, and for a non-zero first dword frees the two pointers through Mem_Free and clears them, then frees the volume block itself; the decompiled pointer walk (ptrVal1 = volume + 1) was rewritten to entry indices.
+- Fixture provenance: tests/native/test_VertexLights_Free.py builds real Mem_Alloc-shaped blocks for the volume and its entries (linked into the US allocator list) and sweeps an empty volume, one fully populated entry and a volume whose first entry is zeroed.
+- Observables compared: the volume block for byte for byte versus retail, the Mem allocator list and count versus retail, the return (eax) versus retail
+- Side effects: Mem_Free unlinks each freed block from the allocator list and the two pointers in an entry are cleared
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal1 = volume + 1); crt_free (0x004A6A50, the imported HeapFree) is faked on both sides so the list walk is what is compared.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -12430,7 +12454,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2418 retail-evidenced functions; only the entries
+1. Manually inspect the 2420 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
