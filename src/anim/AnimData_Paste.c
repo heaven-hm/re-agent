@@ -17,27 +17,19 @@
 
 void AnimData_Paste(AnimTask * animTask, AnimData ** animDataPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(animTask));
-  uint32_t * input = (uint32_t *)igi_ptr((uintptr_t)(animDataPtr));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
+  rt_native_method_enter(0x004F3670u, "AnimData_Paste", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(animTask)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(animDataPtr)));
+  uint32_t task = igi_addr(((const void *)igi_ptr((uintptr_t)((animTask)))));
+  uint32_t input = *(const uint32_t *)igi_ptr((uintptr_t)(animDataPtr));
+  uint32_t index;
 
-  input = ((uint32_t *)igi_ptr((uintptr_t)(*input)));
-  *((uint32_t *)igi_ptr((uintptr_t)((task + 0x20150)))) = *input;
-  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0x6c))));
-  uintPtr2 = input;
-  for (intValue1 = 0x22; uintPtr2 = uintPtr2 + 1, intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr3 = *uintPtr2;
-    uintPtr3 = uintPtr3 + 1;
+  *(uint32_t *)igi_ptr((uintptr_t)(task + 0x20150)) = *(const uint32_t *)igi_ptr((uintptr_t)input);
+  for (index = 0; index != 0x22; index = index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(task + 0x6c + index * 4)) =
+        *(const uint32_t *)igi_ptr((uintptr_t)(input + 4 + index * 4));
   }
-  uintPtr2 = input + 0x23;
-  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((task + 0xf4))));
-  for (intValue1 = 0x8000; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr3 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr3 = uintPtr3 + 1;
+  for (index = 0; index != 0x8000; index = index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(task + 0xf4 + index * 4)) =
+        *(const uint32_t *)igi_ptr((uintptr_t)(input + 0x8c + index * 4));
   }
   return;
-
 }

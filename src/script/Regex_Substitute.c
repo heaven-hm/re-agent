@@ -17,46 +17,46 @@
 
 void Regex_Substitute(char * text, int intValue, const char * text2, const char * src)
 {
+  rt_native_method_enter(0x004B0A80u, "Regex_Substitute", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
   char * out = (char *)igi_ptr((uintptr_t)(text));
   int32_t size = (int32_t)(intValue);
   char * tmpl = (char *)igi_ptr((uintptr_t)(text2));
-  uint32_t source = (uint32_t)igi_guest_addr((const void *)(src));
-  char charValue1;
-  int32_t intValue2;
-  uint32_t uintValue3;
-  char * charPtr4;
+  uint32_t source = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((src)))));
+  char value;
+  int32_t out_length = 0;
+  uint32_t template_index = 0;
+  uint32_t remaining;
+  uint32_t scan;
 
-  intValue2 = 0;
   if (size + -1 < 1) {
     *out = '\0';
     return;
   }
   do {
-    charValue1 = *tmpl;
-    if (charValue1 == '\0') break;
-    if (charValue1 == '/') {
-      charValue1 = tmpl[1];
-      tmpl = tmpl + 1;
-      if ((charValue1 < '0') || ('9' < charValue1)) goto label_004b0ad9;
-      Regex_GetGroup((char *)(uintptr_t)(out + intValue2), (int)(size - intValue2), (const char *)(uintptr_t)(source), (int)(charValue1 + -0x30));
-      uintValue3 = 0xffffffff;
-      charPtr4 = out;
+    value = tmpl[template_index];
+    if (value == '\0') break;
+    if (value == '/') {
+      value = tmpl[template_index + 1];
+      template_index = template_index + 1;
+      if ((value < '0') || ('9' < value)) goto literal;
+      Regex_GetGroup(((void *)igi_ptr((uintptr_t)(out + out_length))), size - out_length, ((const char *)igi_ptr((uintptr_t)((source)))), value + -0x30);
+      remaining = 0xffffffff;
+      scan = 0;
       do {
-        if (uintValue3 == 0) break;
-        uintValue3 = uintValue3 - 1;
-        charValue1 = *charPtr4;
-        charPtr4 = charPtr4 + 1;
-      } while (charValue1 != '\0');
-      intValue2 = ~uintValue3 - 1;
+        if (remaining == 0) break;
+        remaining = remaining - 1;
+        value = out[scan];
+        scan = scan + 1;
+      } while (value != '\0');
+      out_length = ~remaining - 1;
     }
     else {
-label_004b0ad9:
-      out[intValue2] = charValue1;
-      intValue2 = intValue2 + 1;
+literal:
+      out[out_length] = value;
+      out_length = out_length + 1;
     }
-    tmpl = tmpl + 1;
-  } while (intValue2 < size + -1);
-  out[intValue2] = '\0';
+    template_index = template_index + 1;
+  } while (out_length < size + -1);
+  out[out_length] = '\0';
   return;
-
 }

@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2753,
-  "measured_head": "86f6a5c5c",
+  "active": 2785,
+  "measured_head": "804cf723c merge of develop with wave2/gate-fail-8-proj32",
   "measured_at": "2026-12-25",
-  "source": "build/gen/src_dispatch.c from a configure of swarm2700/indirect-call-batch20 at 86f6a5c5c (g_src_compiled_total, g_src_active_total)"
+  "source": "build/gen/src_dispatch.c from a configure of wave2/gate-fail-8-proj32 after merging origin/develop 804cf723c (g_src_compiled_total 5724, g_src_active_total 2785; the five gate-fail batch-8 natives included)"
  }
 }

@@ -17,8 +17,11 @@
 
 void PointLightObj_Push(PointLightObj * pointLightObj)
 {
-  int32_t length = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pointLightObj)))));
-  Light_PushPoint((const Vec3d *)(uintptr_t)(length + 0x20), (const Vec3f *)(uintptr_t)(length + 0x68), (float)(*((uint32_t *)igi_ptr((uintptr_t)((length + 0x74))))));
-  return;
+  rt_native_method_enter(0x00531200u, "PointLightObj_Push", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(pointLightObj)));
+  uint8_t * light = (uint8_t *)igi_ptr((uintptr_t)pointLightObj);
 
+  /* Retail forwards (self+0x20 as a Vec3d, self+0x68 as a Vec3f, the float at
+   * self+0x74) straight to the active Light_PushPoint at 0x004DA8D0. */
+  Light_PushPoint((const Vec3d *)igi_ptr((uintptr_t)(light + 0x20)), (const Vec3f *)igi_ptr((uintptr_t)(light + 0x68)), igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(light + 0x74)))));
+  return;
 }
