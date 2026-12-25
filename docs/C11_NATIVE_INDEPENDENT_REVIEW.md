@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1034 |
-| - oracle bucket | 1034 |
+| VERIFIED (total) | 1038 |
+| - oracle bucket | 1038 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1034 |
+| VERIFIED | 1038 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12424,6 +12424,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The register-ops callee's global effects are compared through the oracle diff.
 - Notes: 
 
+### `HazeLayer_Open` @ `0x004DA1D0`
+
+- Source: `src/fx/HazeLayer_Open.c`
+- Test: `tests/native/test_HazeLayer_Open.py::test_HazeLayer_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004DA1D0 loads the parent from the word at 0x548638, calls TaskType_New(name 0x54866c, size 0x90, parent, 0) and stores the type at 0xA5E304, then registers slots 0x11 (0x4da240 HazeLayer_Push), 0x12 (0x4da2a0 HazeLayer_Pop), 4 (0x4da270 HazeLayer_Enter) and 5 (0x4da2c0 HazeLayer_Leave) through TaskType_SetHandler (0x401400). The decompiled body built each slot type from extraOutVar<<16 | global&0xffff and passed bare names; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_HazeLayer_Open.py seeds the parent type global 0x00548638 to 0x0181, then compares the type global 0x00A5E304, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 0x11, 0x12, 4 and 5.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `CameraControl_Init` @ `0x004E7C50`
+
+- Source: `src/camera/CameraControl_Init.c`
+- Test: `tests/native/test_CameraControl_Init.py::test_CameraControl_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004E7C50 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent and 0x2c and the name 0x54d978 to Task_New_type (0x401900) with pool_count 0 (leftover stack word), stores the returned type at 0x54d974, then registers slot 1 (0x4e7c90 CameraControl_Run) and slot 2 (0x4d3710 Task_Nothing) through TaskType_SetHandler2. The decompiled body built the type from extraOutVar<<16 | global&0xffff and passed bare names; the body now passes the 16-bit global, pool_count 0 and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_CameraControl_Init.py seeds the root type global 0x0054F928 to 0x0181 (root path, type index 0), then compares the type global 0x0054D974, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 1 and 2.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `FlashTask_Init` @ `0x00530A80`
+
+- Source: `src/misc/FlashTask_Init.c`
+- Test: `tests/native/test_FlashTask_Init.py::test_FlashTask_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00530A80 pushes 0,2 and calls Task_GetRootType, then TaskType_New(name 0x54f7a4, size 0x88, parent from 0x54f7a0 context) with the fourth argument read from the leftover stack word 2 (so a two-entry pool), stores the type at 0x54f7a0, registers slot 2 (0x530c40 FlashTask_Delete) and slot 1 (0x530ad0 FlashTask_LoadParameters) via TaskType_SetHandler2 and sets byte 0x00A845EC to 1. The decompiled body built the type from extraOutVar and dropped the pool count; the body now passes pool_count 2 and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_FlashTask_Init.py seeds the root type global 0x0054F928 to 0x0181 and compares the type global 0x0054F7A0, the flash flag, the deterministic type-entry fields (name, size, parent, pool scalar parameters, flags, mask) and the handler rows/flags for slots 1 and 2. The two pool pointers name each side own arena and are not compared.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `FreeCamera_Init` @ `0x005310E0`
+
+- Source: `src/misc/FreeCamera_Init.c`
+- Test: `tests/native/test_FreeCamera_Init.py::test_FreeCamera_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 005310E0 pushes 0,0 and calls Task_GetRootType, pushes the parent and 0x90 and the name 0x54f7d4 to TaskType_New (0x401900) with pool_count 0, stores the type at 0x54f7d0, then registers slot 1 (0x531130 FreeCamera_Run) and slot 2 (0x4d3710 Task_Nothing) through TaskType_SetHandler2. The decompiled body built the type from extraOutVar<<16 | global&0xffff and passed bare names; the body now loads 0x0054F7D0 and resolves callbacks with igi_guest_function.
+- Fixture provenance: tests/native/test_FreeCamera_Init.py seeds the root type global 0x0054F928 to 0x0181, then compares the type global 0x0054F7D0, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 1 and 2.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
 ### `SkyDome_SetAngle` @ `0x0052D350`
 
 - Source: `src/fx/SkyDome_SetAngle.c`
@@ -12586,7 +12634,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2431 retail-evidenced functions; only the entries
+1. Manually inspect the 2435 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
