@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 848 |
-| - oracle bucket | 848 |
+| VERIFIED (total) | 872 |
+| - oracle bucket | 872 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 848 |
+| VERIFIED | 872 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10240,6 +10240,294 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Lexer_Init` @ `0x004C0200`
+
+- Source: `src/script/Lexer_Init.c`
+- Test: `tests/native/test_Lexer_Init.py::test_Lexer_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004C0200: `mov eax,[esp+4]` (the lexer header), `mov ecx,[esp+8]` (reader) -> `[eax]`, `mov edx,[esp+0xc]` (buffer) -> `[eax+0x1c]`, `mov ecx,[esp+0x10]` (size) -> `[eax+0x2c]`, `lea ecx,[eax+0xc]`, `lea edx,[eax+8]`, `[eax+0x10]=edx`, `[edx]=ecx`, `[ecx]=0`, `ret` at 0x004C0229 with eax = the header pointer.
+- Fixture provenance: tests/native/test_Lexer_Init.py seeds a sentinel-filled 16-word header and sweeps reader/buffer/size boundary values, comparing eax and the whole header.
+- Observables compared: the header words retail writes (reader, buffer, size, the two cursor pointers and the zeroed cursor) and every untouched word, eax (the returned header pointer) versus retail
+- Side effects: writes seven words of the caller's lexer header; no callee is invoked
+- Test result: passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Lexer_Init.py.
+- Limitations: none recorded
+- Notes: host-width-type fix: the header base is taken with igi_guest_addr on the caller's pointer, and the body returns that pointer (retail leaves it in eax) instead of 0.
+
+### `Keyboard_WinProcCB` @ `0x00490120`
+
+- Source: `src/keyboard/Keyboard_WinProcCB.c`
+- Test: `tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00490120: it calls Keyboard_VKToDIK (0x00490190) with wparam/lparam, then sets the byte at 0x00C28E80 + scan code to 0x80 for WM_KEYDOWN (0x100) / WM_SYSKEYDOWN (0x104) and to 0 for WM_KEYUP (0x101) / WM_SYSKEYUP (0x105), returning 1 (rets at 0x00490153 and 0x00490172).
+- Fixture provenance: tests/native/test_Keyboard_WinProcCB.py seeds the scancode table at 0x00C28E80 with 0x5A sentinels and drives messages 0x100/0x104/0x101/0x105 with virtual key 0x41 and scan code 0x1E, comparing the written byte and the return value.
+- Observables compared: the scancode table byte written for each key message versus retail, eax (1) versus retail
+- Side effects: writes one byte of the scancode table through the guest pointer; calls Keyboard_VKToDIK natively
+- Test result: passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Keyboard_WinProcCB.py.
+- Limitations: none recorded
+- Notes: host-width-type fix: the table base was taken as (int32_t)&globalData_00c28e80, a truncated host pointer; the body now writes through igi_ptr at the guest address 0x00C28E80 + scan code.
+
+### `RocketPod_ParseArgs` @ `0x00427D40`
+
+- Source: `src/weapon/RocketPod_ParseArgs.c`
+- Test: `tests/native/test_RocketPod_ParseArgs.py::test_RocketPod_ParseArgs_stores_scaled_expression_value`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a part argument buffer pointing at an output dword and a ScriptArgs expression returning 7; watches the scaled output.
+- Observables compared: scaled output dword, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single expression path.
+- Notes: 
+
+### `HumanAI_FreeParam` @ `0x00451050`
+
+- Source: `src/human/HumanAI_FreeParam.c`
+- Test: `tests/native/test_HumanAI_FreeParam.py::test_HumanAI_FreeParam_returns_param_node_to_ai_list`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds an AI state with an empty tail list and a zeroed parameter node; watches the list and node links.
+- Observables compared: returned node links, list tail pointers, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Empty list insertion only.
+- Notes: 
+
+### `Anim_GetId` @ `0x004D64C0`
+
+- Source: `src/anim/Anim_GetId.c`
+- Test: `tests/native/test_Anim_GetId.py::test_Anim_GetId_reads_id_from_flagged_instance`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a BoneObj track table entry flagged 0x30000 with a target instance pointer and a non-zero id at instance+4.
+- Observables compared: return value, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Track 0 with a directly-flagged instance node only.
+- Notes: 
+
+### `AreaActivate_Run` @ `0x005048A0`
+
+- Source: `src/world/AreaActivate_Run.c`
+- Test: `tests/native/test_AreaActivate_Run.py::test_AreaActivate_Run_calls_list_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005048A0: 5048a0: 83 ec 08                     	sub	esp, 0x8; 5048a3: 53                           	push	ebx; 5048a4: 55                           	push	ebp; 5048a5: 56                           	push	esi; 5048a6: 8b 74 24 18                  	mov	esi, dword ptr [esp + 0x18]; 5048aa: 33 ed                        	xor	ebp, ebp; 5048ac: 57                           	push	edi; 5048ad: 89 ae a8 00 00 00            	mov	dword ptr [esi + 0xa8], ebp; 5048b3: 89 74 24 10                  	mov	dword ptr [esp + 0x10], esi; 5048b7: 89 6c 24 14                  	mov	dword ptr [esp + 0x14], ebp; 5048bb: 33 db                        	xor	ebx, ebx; 5048bd: bf 48 a6 a7 00               	mov	edi, 0xa7a648; 5048c2: b8 01 00 00 00               	mov	eax, 0x1; 5048c7: 8b cb                        	mov	ecx, ebx; 5048c9: d3 e0                        	shl	eax, cl; 5048cb: 85 86 ac 00 00 00            	test	dword ptr [esi + 0xac], eax; 5048d1: 74 20                        	je	0x5048f3 <.text+0x1038f3>; 5048d3: 8d 4c 24 10                  	lea	ecx, [esp + 0x10]; 5048d7: 51                           	push	ecx; 5048d8: ff 17                        	call	dword ptr [edi]; 5048da: 8b 54 24 18                  	mov	edx, dword ptr [esp + 0x18]; 5048de: 8b 86 a8 00 00 00            	mov	eax, dword ptr [esi + 0xa8]; 5048e4: 83 c4 04                     	add	esp, 0x4; 5048e7: 03 c2                        	add	eax, edx; 5048e9: 89 86 a8 00 00 00            	mov	dword ptr [esi + 0xa8], eax; 5048ef: 89 6c 24 14                  	mov	dword ptr [esp + 0x14], ebp; 5048f3: 83 c7 0c                     	add	edi, 0xc; 5048f6: 43                           	inc	ebx; 5048f7: 81 ff bc a7 a7 00            	cmp	edi, 0xa7a7bc; 5048fd: 7c c3                        	jl	0x5048c2 <.text+0x1038c2>; 5048ff: 8b 4e 08                     	mov	ecx, dword ptr [esi + 0x8]; 504902: 39 29                        	cmp	dword ptr [ecx], ebp; 504904: 74 59                        	je	0x50495f <.text+0x10395f>; 504906: 3b cd                        	cmp	ecx, ebp; 504908: 74 55                        	je	0x50495f <.text+0x10395f>; 50490a: 8b 15 e0 a7 af 00            	mov	edx, dword ptr [0xafa7e0]; 504910: 8b 31                        	mov	esi, dword ptr [ecx]; 504912: 3b f5                        	cmp	esi, ebp; 504914: 74 0a                        	je	0x504920 <.text+0x103920>; 504916: 8b 06                        	mov	eax, dword ptr [esi]; 504918: f7 d8                        	neg	eax; 50491a: 1b c0                        	sbb	eax, eax; 50491c: 23 c6                        	and	eax, esi; 50491e: eb 02                        	jmp	0x504922 <.text+0x103922>; 504920: 33 c0                        	xor	eax, eax; 504922: 89 04 95 e0 a6 af 00         	mov	dword ptr [4*edx + 0xafa6e0], eax; 504929: 42                           	inc	edx; 50492a: 33 c0                        	xor	eax, eax; 50492c: 89 15 e0 a7 af 00            	mov	dword ptr [0xafa7e0], edx; 504932: 66 8b 41 1c                  	mov	ax, word ptr [ecx + 0x1c]; 504936: 8b 04 85 e0 70 a9 00         	mov	eax, dword ptr [4*eax + 0xa970e0]; 50493d: 3b c5                        	cmp	eax, ebp; 50493f: 74 0c                        	je	0x50494d <.text+0x10394d>; 504941: 51                           	push	ecx; 504942: ff d0                        	call	eax; 504944: 8b 15 e0 a7 af 00            	mov	edx, dword ptr [0xafa7e0]; 50494a: 83 c4 04                     	add	esp, 0x4; 50494d: 8b 0c 95 dc a6 af 00         	mov	ecx, dword ptr [4*edx + 0xafa6dc]; 504954: 4a                           	dec	edx; 504955: 3b cd                        	cmp	ecx, ebp; 504957: 89 15 e0 a7 af 00            	mov	dword ptr [0xafa7e0], edx; 50495d: 75 b1                        	jne	0x504910 <.text+0x103910>; 50495f: 5f                           	pop	edi; 504960: 5e                           	pop	esi; 504961: 5d                           	pop	ebp; 504962: 5b                           	pop	ebx; 504963: 83 c4 08                     	add	esp, 0x8; 504966: c3                           	ret; 504967: 90                           	nop; 504968: 90                           	nop; 504969: 90                           	nop; 50496a: 90                           	nop; 50496b: 90                           	nop; 50496c: 90                           	nop; 50496d: 90                           	nop; 50496e: 90                           	nop; 50496f: 90                           	nop.
+- Fixture provenance: Seeds an area whose +8 points to a list-head cell with event index 7 and a terminal node, with the 0x00A970E0 handler slot faked and the activation flag word at +0xAC left clear. A second case makes the list head terminal only.
+- Observables compared: the list handler receives the list-head pointer; the empty-list case makes no handler call.
+- Side effects: uses scratch_alloc for the activation callback pointer, walks the 0x00A7A648 flag table, then walks the object+8 list through the 0x00A970E0 table with the 0x00AFA6E0 depth stack.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SortRender_Add` @ `0x004B72E0`
+
+- Source: `src/sortrender/SortRender_Add.c`
+- Test: `tests/native/test_SortRender_Add.py::test_SortRender_Add`
+- Oracle provenance: US retail 0x004B72E0: mov edx,[0xa43e50]; mov ecx,[edx]; lea eax,[ecx+ecx*2]; inc ecx; mov [edx],ecx; mov ecx,[0xa43e54]; lea eax,[edx+eax*4+8]; lea edx,[ecx+0x943e4c]; mov [eax+4],edx; add [0xa43e54],param2; mov [eax],param1; mov [eax+8],param3; mov eax,[eax+4]; ret.
+- Fixture provenance: Two cases seed the table pointer at 0x00A43E50 with a guest buffer (count 0 and count 2, tail filled 0xA5) and the running offset at 0x00A43E54 (0 and 5), pass (param1, param2, param3), and watch the whole 0x40-byte table plus the offset dword.
+- Observables compared: eax (the appended entry's id word) versus retail, the table head count and the appended three-dword entry, the running offset at 0x00A43E54
+- Side effects: appends a three-dword entry to the sort-render list at 0x00A43E50 and advances the byte offset at 0x00A43E54
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head; golden vector recorded.
+- Limitations: none recorded
+- Notes: The decompiled body used pointer arithmetic (p + count*3 + 2 and p[1]) that the bridge flagged as a local-stack-array; the rewritten body computes the entry from the guest address directly and keeps the retail order (id word read before the offset grows).
+
+### `AmbientArea_New` @ `0x0044C830`
+
+- Source: `src/ambientarea/AmbientArea_New.c`
+- Test: `tests/native/test_AmbientArea_New.py::test_AmbientArea_New_returns_the_task_it_allocated`
+- Oracle provenance: Retail pushes 1 and calls Mem_PushMode (0044C831), loads the task type with mov ax, word ptr [0x57c734] (0044C838), pushes 0 and that register and the dataPtr argument to Task_New (0044C842-0044C846), keeps its eax across Mem_PopMode and returns it. The decompiled body passed an uninitialised host local as the type and returned the raw allocated value; the body now passes the 16-bit global and returns Task_New's result.
+- Fixture provenance: tests/native/test_AmbientArea_New.py seeds the task type global at 0x0057C734, a plain (unpooled) type-table entry at 0x00AF5EE4 + type*0x30 with size 0x40, and calls the native with a zero parent. The fixture declares normalise_heap_ptr=0x20: eax is compared as its offset from each arena's first payload and the returned 0x20-byte task block by capacity and contents with in-arena pointers rebased to their offset.
+- Observables compared: eax (the allocated task block) compared as its offset in each side's heap arena versus retail, the task block at eax: its capacity and its first 0x20 bytes with in-arena pointers rebased to their offset versus retail, the seeded type global at 0x0057C734 and the type-table entry at 0x00AF5EE4 + type*0x30 versus retail
+- Side effects: Mem_PushMode/Mem_PopMode round-trip and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side's own arena pointer in the compared parent buffer, which the block normalisation does not rebase.; Only the arena base is normalised: a block of the wrong offset, capacity or contents still fails the comparison.
+- Notes: 
+
+### `GraphStream_PeekByte` @ `0x004FAA10`
+
+- Source: `src/graphstream/GraphStream_PeekByte.c`
+- Test: `tests/native/test_GraphStream_PeekByte.py::test_GraphStream_PeekByte`
+- Oracle provenance: Retail flushes, reads one byte straight over its own argument slot, flushes again and seeks back one byte, returning that slot's low byte; the C11 body keeps that word in a four-byte guest scratch block seeded from the stream pointer. 004faa10 push esi; 004faa11 mov esi, dword ptr [esp + 8]; 004faa15 mov eax, dword ptr [esi + 4]; 004faa18 push eax; 004faa19 call 0x4b17c0; 004faa1e mov edx, dword ptr [esi + 4]; 004faa21 lea ecx, [esp + 0xc]; 004faa25 push 1; 004faa27 push ecx; 004faa28 push edx; 004faa29 call 0x4b16d0; 004faa2e mov eax, dword ptr [esi + 4]; 004faa31 push eax; 004faa32 call 0x4b17c0; 004faa37 mov ecx, dword ptr [esi + 4]; 004faa3a push 1; 004faa3c push -1; 004faa3e push ecx; 004faa3f call 0x4b1730; 004faa44 mov eax, dword ptr [esp + 0x28]; 004faa48 add esp, 0x20; 004faa4b and eax, 0xff; 004faa50 pop esi; 004faa51 ret
+- Fixture provenance: tests/native/test_GraphStream_PeekByte.py builds a GraphStream record {0, file} whose File record has index 0 and points the four FileOps table slots (0x009436C0/0x009436C4/0x009436C8/0x009436E4) at AppContext_IsDebugged, a side-effect-free in-image callee, so the byte stays untouched and eax is the stream pointer's low byte.
+- Observables compared: eax (the low byte of the read word) versus retail, the GraphStream record and the File record versus retail
+- Side effects: File_Flush/File_Read/File_Flush/File_Seek dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The FileOps handlers are a benign in-image callee, so the byte stays as the argument slot held.
+- Notes: 
+
+### `GraphStream_ReadInt` @ `0x004FA850`
+
+- Source: `src/graphstream/GraphStream_ReadInt.c`
+- Test: `tests/native/test_GraphStream_ReadInt.py::test_GraphStream_ReadInt`
+- Oracle provenance: Retail flushes, reads five bytes into a stack block (tag byte then the value) and stores the dword at block+1 into *intPtr, returning al = 1; the C11 body reads into a guest scratch block and stores from block+1. 004fa850 sub esp, 8; 004fa853 push esi; 004fa854 mov esi, dword ptr [esp + 0x10]; 004fa858 mov eax, dword ptr [esi + 4]; 004fa85b push eax; 004fa85c call 0x4b17c0; 004fa861 mov edx, dword ptr [esi + 4]; 004fa864 lea ecx, [esp + 8]; 004fa868 push 5; 004fa86a push ecx; 004fa86b push edx; 004fa86c call 0x4b16d0; 004fa871 mov eax, dword ptr [esp + 0x24]; 004fa875 mov ecx, dword ptr [esp + 0x15]; 004fa879 add esp, 0x10; 004fa87c mov dword ptr [eax], ecx; 004fa87e mov al, 1; 004fa880 pop esi; 004fa881 add esp, 8; 004fa884 ret
+- Fixture provenance: tests/native/test_GraphStream_ReadInt.py builds a GraphStream record {0, file} whose File record has index 0, seeds the out-word 0xDEADBEEF and points the FileOps table slots at AppContext_IsDebugged, so the read leaves the zeroed block alone and the out-word must become zero.
+- Observables compared: eax (= 1) versus retail, the out-word: seeded 0xDEADBEEF, retail writes the block's dword over it
+- Side effects: File_Flush/File_Read dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The FileOps handlers are a benign in-image callee, so the dword read is zero.
+- Notes: 
+
+### `GraphStream_WriteInt` @ `0x004FA620`
+
+- Source: `src/graphstream/GraphStream_WriteInt.c`
+- Test: `tests/native/test_GraphStream_WriteInt.py::test_GraphStream_WriteInt`
+- Oracle provenance: Retail flushes, builds a five byte record on its stack (tag 5 then the value little-endian), writes it through File_Write and returns al = 1; the C11 body builds the same record in a guest scratch block. 004fa620 sub esp, 8; 004fa623 mov eax, dword ptr [esp + 0x10]; 004fa627 push esi; 004fa628 mov esi, dword ptr [esp + 0x10]; 004fa62c mov byte ptr [esp + 4], 5; 004fa631 mov dword ptr [esp + 5], eax; 004fa635 mov ecx, dword ptr [esi + 4]; 004fa638 push ecx; 004fa639 call 0x4b17c0; 004fa63e mov eax, dword ptr [esi + 4]; 004fa641 lea edx, [esp + 8]; 004fa645 push 5; 004fa647 push edx; 004fa648 push eax; 004fa649 call 0x4b1700; 004fa64e add esp, 0x10; 004fa651 mov al, 1; 004fa653 pop esi; 004fa654 add esp, 8; 004fa657 ret
+- Fixture provenance: tests/native/test_GraphStream_WriteInt.py builds a GraphStream record {0, file} whose File record has index 0, passes 0x11223344 and points the FileOps table slots at AppContext_IsDebugged so the write path runs through guest File_Write dispatch without touching a platform handle.
+- Observables compared: eax (= 1) versus retail, both sides reach the File_Write dispatch and return without faulting
+- Side effects: File_Flush/File_Write dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The five byte record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are.
+- Notes: 
+
+### `OffscreenBuffer_AllocPalette` @ `0x0050BE90`
+
+- Source: `src/render/OffscreenBuffer_AllocPalette.c`
+- Test: `tests/native/test_OffscreenBuffer_AllocPalette.py::test_OffscreenBuffer_AllocPalette_busy_clear_low_pattern`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0050BE90: reads context = [descriptor], spins on byte [0x00A7CEC8] until zero, sets it to 1, writes 1 at context+4 and 0x00BC7A00 at context+8, copies 0x100 dwords from [descriptor+8] to 0x00BC8A00, then packs 0x100 16-bit entries from the 0x00BC8A01 cursor to 0x00BC7A00 and returns.
+- Fixture provenance: tests/native/test_OffscreenBuffer_AllocPalette.py seeds a descriptor at 0x00B00000 holding the context pointer 0x00B01000 and a 0x100-dword palette source at 0x00B02000 (two different byte patterns), the busy byte at 0x00A7CEC8 set to 0, the copied palette area 0x00BC8A00 and the packed area 0x00BC7A00.
+- Observables compared: the descriptor/context blocks, the busy byte, the 0x400-byte copy at 0x00BC8A00 and the 0x200-byte packed area at 0x00BC7A00 versus retail, byte for byte, the return value and eflags (not compared by the differential harness)
+- Side effects: sets the busy byte at 0x00A7CEC8, writes context+4/+8, copies the palette block and writes the packed palette
+- Test result: passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: The busy byte is only exercised in its clear state: a non-zero snapshot spins forever in retail and is not compared.
+- Notes: All three pointer levels (descriptor, context, source palette) are 32-bit guest addresses; the copy and the 16-bit packing stores go through igi_ptr, so no slot is dereferenced at host pointer width.
+
+### `HumanAI_InitEvents` @ `0x0044F380`
+
+- Source: `src/human/HumanAI_InitEvents.c`
+- Test: `tests/native/test_HumanAI_InitEvents.py::test_HumanAI_InitEvents_garbage_block`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0044F380: links the list at ai+0x810 to ai+0x814, zeroes 24 event records (0xC stride from ai+0x6F0, self links at +0 and +8, zero at +4), zeroes the 24 count dwords from ai+0x87C and the flag bytes ai+0x8E4..+0x8FB, appends 32 nodes (0x30 stride from ai+0xF0) through List_AddTail and clears ai+0x8E0.
+- Fixture provenance: tests/native/test_HumanAI_InitEvents.py seeds a 0x900-byte HumanAI block at 0x00C00000, once zeroed and once filled with a non-zero byte pattern so every store is observable.
+- Observables compared: the whole 0x900-byte HumanAI block versus retail, byte for byte, the List_AddTail call placement against retail's 0x004AF8F0 effects
+- Side effects: rewrites the event slots, counts, flag bytes, the free list and the pending-event node chain
+- Test result: passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Only the 0x20 pending-event list is seeded; the 24 event slots and their counts start as fixture bytes, which both runs overwrite.
+- Notes: ai, the free list at ai+0x810 and the 32 pending-event nodes are 32-bit guest addresses; every write, including the List_AddTail call's list and node arguments, goes through igi_ptr.
+
+### `HumanAI_NewEvent` @ `0x00450520`
+
+- Source: `src/human/HumanAI_NewEvent.c`
+- Test: `tests/native/test_HumanAI_NewEvent.py::test_HumanAI_NewEvent_full_message`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450520: returns 0 when the event node link is 0, unlinks the node with List_Remove, stores message[0]/message[4] at event+8/+0xC, copies six dwords from message+0x10 into event+0x10 when present, writes TaskRef_Add(message+0x18) at event+0x2C and TaskRef_Add(message+0x14) at event+0x28 (0 when absent), bumps ai+0x8E0 and returns the event.
+- Fixture provenance: tests/native/test_HumanAI_NewEvent.py seeds the HumanAI block at 0x00C00000 with the pending-event pointer at +0x810 and a counter at +0x8E0, an event node at 0x00B00000 with valid list links, a message at 0x00B01000 (with and without the six-dword payload, owner and target task), and the TaskRef arena globals for the two TaskRef_Add calls.
+- Observables compared: the event node (0x40 bytes), the message and payload blocks, both task ref-count cells, the arena globals, the arena slots and index cells versus retail, eax (the event pointer, or 0 on the unlinked-guard case)
+- Side effects: mutates the event node, registers two task references, bumps the event counter
+- Test result: passed at 24a2410cd: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: The null pending-event pointer path is left out because retail dereferences [ebx] before testing ebx.
+- Notes: The event node, the payload block and both task pointers are translated through igi_ptr with 32-bit addresses; TaskRef_Add results are returned as guest slot addresses.
+
+### `Level_ClearTaskIdTree` @ `0x004F1110`
+
+- Source: `src/core/Level_ClearTaskIdTree.c`
+- Test: `tests/native/test_Level_ClearTaskIdTree.py::test_Level_ClearTaskIdTree_clears_root_and_first_child`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F1110: calls Task_GetId on the task and clears the returned slot when it is not -1, then takes the first child pointer at task+8 and, while it is non-null and its own +0 link is non-zero, recurses into it and follows that link.
+- Fixture provenance: tests/native/test_Level_ClearTaskIdTree.py seeds the task-id table at 0x00A71890 with TaskRef arena slot cells (0x00B42030..0x00B42070), the arena globals with count 2 (or 1) and slot positions, and task records at 0x00B00000/0x00B01000 whose child pointer at +8 is the first child.
+- Observables compared: the 16 KB task table, the arena globals, the map cells, the task records and the cleared table cells versus retail
+- Side effects: clears the task-id table cells and decrements the task reference counts through TaskRef_Remove
+- Test result: passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Level_ClearTaskId is the existing src body; the fixture keeps both removal paths on the no-swap arm so the pair stays comparable.
+- Notes: The task, child, child-list and table addresses are 32-bit guest addresses throughout; the recursive call itself passes an igi_ptr guest pointer.
+
+### `FlatWater_Create` @ `0x0051D840`
+
+- Source: `src/flatwater/FlatWater_Create.c`
+- Test: `tests/native/test_FlatWater_Create.py::test_FlatWater_Create_existing_head`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051D840: stores the terrain at water+0x68, clears +0x70, writes 0x3F555550 at +0x7C, 0x46EA6000 at +0x78, 0x40140000 at +0x74 and zeroes +0x80/+0x84/+0x88, calls DynCube_ListAdd(terrain, water, -1), stores 0x00BA2000 at terrain+0xDFC and copies water+0x70 into 0x00BA2000 and water+0x74 into 0x00BA2004.
+- Fixture provenance: tests/native/test_FlatWater_Create.py seeds the terrain global 0x00A44344, a 0xF00-byte terrain block at 0x00C10000 (with and without a list-0 head), the flat-water object at 0x00C00000, a 0x60-byte head object at 0x00C20000 and the 8-byte scratch block 0x00BA2000.
+- Observables compared: the water object (0x100 bytes), the terrain block, the head object, the scratch block and the terrain global versus retail, the DynCube_ListAdd call placement against retail's 0x004C6890 effects
+- Side effects: stamps the water object, links it into terrain list 0 (updating the previous head's prev link) and writes the terrain scratch block
+- Test result: passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Uses a seeded terrain and a stub list head rather than a live Terrain.
+- Notes: The terrain, water object and the 0x00BA2000 scratch block are written through 32-bit guest addresses with igi_ptr; DynCube_ListAdd receives guest pointers from igi_ptr.
+
+### `HumanCamera_ThirdPersonControlInput` @ `0x00482C30`
+
+- Source: `src/human/HumanCamera_ThirdPersonControlInput.c`
+- Test: `tests/native/test_HumanCamera_ThirdPersonControlInput.py::test_HumanCamera_ThirdPersonControlInput_clamps_camera_distance_and_pitch`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00482C30, executed in the Unicorn oracle.
+- Fixture provenance: A camera with out-of-range pitch and distance and a mid-range yaw, with no cheat keys down.
+- Observables compared: clamped camera angles and distance
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Dirlight_AddVertexLight` @ `0x00526150`
+
+- Source: `src/render/Dirlight_AddVertexLight.c`
+- Test: `tests/native/test_Dirlight_AddVertexLight.py::test_Dirlight_AddVertexLight_adds_weighted_light_to_two_vertices`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00526150, executed in the Unicorn oracle.
+- Fixture provenance: One light entry with weight, target vertex index and two destination vertex buffers, with a seeded color and model factor.
+- Observables compared: two vertex color buffers
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ConditionalSound_Create` @ `0x00425050`
+
+- Source: `src/sound/ConditionalSound_Create.c`
+- Test: `tests/native/test_ConditionalSound_Create.py::test_ConditionalSound_Create_initialises_the_embedded_string_and_fields`
+- Oracle provenance: The body 00425050 push esi; 00425051 mov esi, dword ptr [esp + 8]; 00425055 lea eax, [esi + 0x20]; 00425058 push eax; 00425059 call 0x4f1320; 0042505e xor eax, eax; 00425060 add esp, 4; 00425063 mov dword ptr [esi + 0x90], eax; 00425069 mov dword ptr [esi + 0x98], eax; 0042506f mov dword ptr [esi + 0xa0], eax; 00425075 mov dword ptr [esi + 0x94], eax; 0042507b mov dword ptr [esi + 0x9c], eax; 00425081 mov dword ptr [esi + 0xa4], eax; 00425087 mov byte ptr [esi + 0x70], al; 0042508a mov byte ptr [esi + 0xa8], al; 00425090 mov byte ptr [esi + 0xa9], al; 00425096 mov byte ptr [esi + 0xb0], al; 0042509c mov byte ptr [esi + 0xb1], al; 004250a2 mov byte ptr [esi + 0xb2], al; 004250a8 mov byte ptr [esi + 0xb4], al; 004250ae mov byte ptr [esi + 0xb3], al; 004250b4 mov dword ptr [esi + 0xac], 0xffffffff; 004250be mov dword ptr [esi + 0x120], eax; 004250c4 mov byte ptr [esi + 0x124], al; 004250ca pop esi; 004250cb ret
+- Fixture provenance: tests/native/test_ConditionalSound_Create.py seeds a 0x140-byte conditional sound with 0xFF and watches the whole region; VarString_Init initialises the embedded string at +0x20.
+- Observables compared: the embedded string initialised at +0x20 versus retail, every cleared dword and byte and the -1 at +0xac versus retail, every other byte of the watched 0x140-byte conditional sound versus retail
+- Side effects: initialises the embedded VarString and writes the default fields
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `Sound_SetListener` @ `0x00496E00`
+
+- Source: `src/sound/Sound_SetListener.c`
+- Test: `tests/native/test_Sound_SetListener.py::test_Sound_SetListener_copies_the_matrix_position_and_velocity`
+- Oracle provenance: The body 00496e00 push esi; 00496e01 mov esi, dword ptr [esp + 8]; 00496e05 push edi; 00496e06 mov ecx, 0xa; 00496e0b mov edi, 0x5ca160; 00496e10 rep movsd dword ptr es:[edi], dword ptr [esi]; 00496e12 mov esi, dword ptr [esp + 0x10]; 00496e16 mov ecx, 6; 00496e1b mov edi, 0x5ca138; 00496e20 rep movsd dword ptr es:[edi], dword ptr [esi]; 00496e22 mov esi, dword ptr [esp + 0x14]; 00496e26 mov ecx, 6; 00496e2b mov edi, 0x676ab8; 00496e30 rep movsd dword ptr es:[edi], dword ptr [esi]; 00496e32 pop edi; 00496e33 pop esi; 00496e34 ret
+- Fixture provenance: tests/native/test_Sound_SetListener.py seeds a 40-byte matrix, a 24-byte position and a 24-byte velocity, pre-fills the three destination globals with 0xFF and watches them.
+- Observables compared: the three destination globals versus retail, eax and the faked-call log versus retail
+- Side effects: writes the three listener globals
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded triple is swept.
+- Notes: 
+
+### `StationaryGun_GetMuzzle` @ `0x00475310`
+
+- Source: `src/world/StationaryGun_GetMuzzle.c`
+- Test: `tests/native/test_StationaryGun_GetMuzzle.py::test_StationaryGun_GetMuzzle_copies_the_muzzle_and_matrix`
+- Oracle provenance: The body 00475310 mov eax, dword ptr [esp + 4]; 00475314 push esi; 00475315 push edi; 00475316 mov edi, dword ptr [esp + 0x14]; 0047531a lea esi, [eax + 0x188]; 00475320 mov ecx, 0xa; 00475325 rep movsd dword ptr es:[edi], dword ptr [esi]; 00475327 mov edi, dword ptr [esp + 0x10]; 0047532b lea esi, [eax + 0x170]; 00475331 mov ecx, 6; 00475336 rep movsd dword ptr es:[edi], dword ptr [esi]; 00475338 pop edi; 00475339 pop esi; 0047533a ret
+- Fixture provenance: tests/native/test_StationaryGun_GetMuzzle.py seeds a 0x200-byte gun with a byte pattern and 0xFF-filled 24-byte position and 40-byte matrix buffers, and watches both outputs.
+- Observables compared: the 40-byte output matrix and the 24-byte output position versus retail
+- Side effects: writes the caller's position and matrix buffers
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded gun and output buffers are swept.
+- Notes: 
+
+### `RenderMode_Select` @ `0x004B0F30`
+
+- Source: `src/render/RenderMode_Select.c`
+- Test: `tests/native/test_RenderMode_Select.py::test_RenderMode_Select_copies_the_selected_mode_table`
+- Oracle provenance: The body 004b0f30 mov eax, dword ptr [esp + 4]; 004b0f34 mov ecx, dword ptr [0xa94a64]; 004b0f3a cmp eax, ecx; 004b0f3c je 0x4b0f61; 004b0f3e mov ecx, eax; 004b0f40 push esi; 004b0f41 shl ecx, 6; 004b0f44 add ecx, eax; 004b0f46 push edi; 004b0f47 mov edi, 0xa94e80; 004b0f4c mov dword ptr [0xa94a64], eax; 004b0f51 lea esi, [ecx*8 + 0xa950a0]; 004b0f58 mov ecx, 0x82; 004b0f5d rep movsd dword ptr es:[edi], dword ptr [esi]; 004b0f5f pop edi; 004b0f60 pop esi; 004b0f61 ret
+- Fixture provenance: tests/native/test_RenderMode_Select.py seeds the current-mode global and the two 0x82-word mode tables, and sweeps a changed mode (copies) and the same mode (leaves the copy alone).
+- Observables compared: the current-mode global and the copied mode table versus retail, the two cases (changed mode copies, same mode leaves the copy untouched)
+- Side effects: writes the current-mode global and the active mode table
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Two mode states (changed, unchanged) are swept at index 1.
+- Notes: 
+
+### `Haze_GetVisible` @ `0x004DA180`
+
+- Source: `src/fx/Haze_GetVisible.c`
+- Test: `tests/native/test_Haze_GetVisible.py::test_Haze_GetVisible_copies_the_layer_list_and_advances_the_cursor`
+- Oracle provenance: The body 004da180 mov eax, dword ptr [0xa5e300]; 004da185 mov ecx, dword ptr [esp + 4]; 004da189 push esi; 004da18a push edi; 004da18b lea edi, [eax*4 + 0xa546bc]; 004da192 mov eax, dword ptr [esp + 0x10]; 004da196 mov dword ptr [ecx], edi; 004da198 mov ecx, dword ptr [0xa5e2fc]; 004da19e mov esi, 0xa54694; 004da1a3 rep movsd dword ptr es:[edi], dword ptr [esi]; 004da1a5 mov edx, dword ptr [0xa5e2fc]; 004da1ab pop edi; 004da1ac mov dword ptr [eax], edx; 004da1ae mov ecx, dword ptr [0xa5e2fc]; 004da1b4 mov eax, dword ptr [0xa5e300]; 004da1b9 pop esi; 004da1ba add eax, ecx; 004da1bc mov dword ptr [0xa5e300], eax; 004da1c1 ret
+- Fixture provenance: tests/native/test_Haze_GetVisible.py seeds the cursor, layer count and two source layers, with 0xFF in the destination region and the two output words, and watches all of them.
+- Observables compared: the published list pointer, count and destination layer words versus retail, the advanced cursor global versus retail
+- Side effects: writes the caller outputs, the destination layer list and the cursor global
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: A two-layer list at cursor 0 is swept.
+- Notes: 
+
+### `Controller_Setup` @ `0x00507E90`
+
+- Source: `src/misc/Controller_Setup.c`
+- Test: `tests/native/test_Controller_Setup.py::test_Controller_Setup_writes_the_header_and_clears_the_tables`
+- Oracle provenance: The body 00507e90 mov edx, dword ptr [esp + 4]; 00507e94 mov eax, dword ptr [esp + 8]; 00507e98 push edi; 00507e99 mov ecx, 0x10; 00507e9e mov dword ptr [edx], eax; 00507ea0 xor eax, eax; 00507ea2 lea edi, [edx + 0x20]; 00507ea5 mov dword ptr [edx + 4], eax; 00507ea8 mov dword ptr [edx + 8], eax; 00507eab mov dword ptr [edx + 0xc], eax; 00507eae mov dword ptr [edx + 0x10], eax; 00507eb1 mov dword ptr [edx + 0x18], eax; 00507eb4 mov dword ptr [edx + 0x1c], eax; 00507eb7 mov dword ptr [edx + 0x14], eax; 00507eba rep stosd dword ptr es:[edi], eax; 00507ebc pop edi; 00507ebd ret
+- Fixture provenance: tests/native/test_Controller_Setup.py seeds an 0x80-byte controller with 0xFF and watches the whole region; the header write and both cleared tables are asserted after the call.
+- Observables compared: eax (0) versus retail, the stored header value and the cleared dwords versus retail
+- Side effects: writes the controller header and clears two tables
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded controller is swept.
+- Notes: 
+
 ### `LevelTimer_Unregister` @ `0x0051BD40`
 
 - Source: `src/core/LevelTimer_Unregister.c`
@@ -10354,7 +10642,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2251 retail-evidenced functions; only the entries
+1. Manually inspect the 2275 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

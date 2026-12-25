@@ -88,6 +88,9 @@ class _ScratchHeap:
         self._uc = uc
         self._mapped = False
         self._next = SCRATCH_HEAP_BASE
+        # (address, capacity) of every block handed out, in allocation order, so a
+        # caller can read back a block this heap gave the retail code.
+        self.allocations: list[tuple[int, int]] = []
 
     def alloc(self, size: int) -> int:
         want = max(int(size), 16)
@@ -103,6 +106,7 @@ class _ScratchHeap:
         addr = self._next
         self._next += want
         self._uc.mem_write(addr, bytes(want))
+        self.allocations.append((addr, want))
         return addr
 
     def free(self, addr: int) -> None:
@@ -208,7 +212,8 @@ class UnicornOracle:
             pages_out: dict[int, bytes] | None = None,
             import_stubs: dict[int, ImportStub] | None = None,
             blocks_out: set[int] | None = None,
-            max_insns: int | None = None) -> tuple[OracleResult, dict[int, bytes]]:
+            max_insns: int | None = None,
+            scratch_out: dict[int, bytes] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
         """Run the retail function and return its result and post-call buffers.
 
         ``pages_out`` (optional) receives every page the oracle mapped around the
@@ -225,9 +230,14 @@ class UnicornOracle:
 
         ``blocks_out`` (optional) receives every basic-block address the retail
         execution started, for measuring test coverage against the retail CFG.
+
+        ``scratch_out`` (optional) receives ``{block_address: bytes}`` for every block the
+        stubbed allocator handed the retail code, as its contents at return. ``pages_out``
+        only carries the caller's buffer windows, so a fixture that compares an allocated
+        block directly reads it from here.
         """
         res = self._run_impl(addr, args, buffers, ret_mask, fakes, pages_out, import_stubs,
-                             blocks_out, max_insns)
+                             blocks_out, max_insns, scratch_out)
         try:
             from tests import coverage_registry
             coverage_registry.record_oracle_addr(addr, res[0].status, res[0].detail)
@@ -241,7 +251,8 @@ class UnicornOracle:
                   pages_out: dict[int, bytes] | None = None,
                   import_stubs: dict[int, ImportStub] | None = None,
                   blocks_out: set[int] | None = None,
-                  max_insns: int | None = None) -> tuple[OracleResult, dict[int, bytes]]:
+                  max_insns: int | None = None,
+                  scratch_out: dict[int, bytes] | None = None) -> tuple[OracleResult, dict[int, bytes]]:
         """fakes: {callee_addr: (nargs, pop_bytes, return_value)}; each call is logged
         and skipped, mirroring igi1's FAKE command."""
         fakes = fakes or {}
@@ -426,4 +437,7 @@ class UnicornOracle:
                 for page in range(lo, hi, PAGE):
                     if page in mapped:
                         pages_out[page] = bytes(uc.mem_read(page, PAGE))
+        if scratch_out is not None:
+            for block_address, block_size in scratch.allocations:
+                scratch_out[block_address] = bytes(uc.mem_read(block_address, block_size))
         return res, out
