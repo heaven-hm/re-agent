@@ -8000,6 +8000,28 @@
    "test_node": "tests/native/test_GlowTask_Draw.py::test_GlowTask_Draw_delegates_to_Glow_QueueAll",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
   },
+  "GlowTask_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_GlowTask_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw event global 0x005488C8 to slot 7, then compares the type global 0x0054DA50, the deterministic type-table fields at 0x00AF5EE0, and the handler rows/flags for slots 7 and 2.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "oracle_provenance": "Retail 004E9480 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x20 and name 0x54da54 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54da50, then pushes callback 0x4e94d0 (GlowTask_Draw), calls the no-argument Screen_GetDrawEvent (0x4E7530) for the slot and calls TaskType_SetHandler2 (0x401530) with type, slot and the pushed callback; slot 2 is registered with 0x4d3710 (Task_Nothing). The decompiled body dropped the callback argument and built the second slot type from extraOutVar<<16 | global&0xffff; the body now passes the 16-bit global and igi_guest_function callbacks.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "0b214b079",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_GlowTask_Init.py::test_GlowTask_Init_registers_its_task_type_and_handlers",
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+  },
   "Glow_QueueAll": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Glow_QueueAll.py seeds the counter 0x00A800EC, the shared context word 0x00A7DC60, two 0x1c-stride table records at 0x00AFA840, the frame arena cursor 0x006E5B98 and peak 0x006E5BA0, the queue pointer 0x00BCABE4 and queue head 0x00BC0000, and watches the frame arena, the queue head and the globals for count 0, 1 and 2.",
@@ -15453,6 +15475,28 @@
    "test_node": "tests/native/test_Particle2D_Translate.py::test_Particle2D_Translate_translates_each_particle",
    "test_result": ""
   },
+  "ParticleSystem_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ParticleSystem_Init.py seeds the parent type global 0x0054875C to 0x0181, then compares the type global 0x0054F7B0, the deterministic type-table fields at 0x00AF5EE0, the handler rows/flags for slots 4 and 2 and the Random state written at 0x00A845F8.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "oracle_provenance": "Retail 00530C80 loads the parent word from 0x54875C, pushes 0,0,parent,0xb8,0x54f7b4 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54f7b0, registers slot 4 (0x530cd0 ParticleSystem_Draw) through TaskType_SetHandler (0x401400) and slot 2 (0x531090 ParticleSystem_Delete) through TaskType_SetHandler2 (0x401530), then calls Random_Init (0x4B4720) on 0x00A845F8. The decompiled body built the second slot type from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "0b214b079",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ParticleSystem_Init.py::test_ParticleSystem_Init_registers_its_task_type_and_handlers",
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+  },
   "Path_GetDir": {
    "accepted": true,
    "fixture_provenance": "Two cases: one with a path containing a separator, asserting eax is out and the 11 bytes at out read `maps\\level1`; one with no separator, asserting eax is out and out[0] is NUL. The implementation lane corrected its own earlier reading here (it had said the separator is kept), and the differential is what disagreed.",
@@ -19897,6 +19941,28 @@
    "test_node": "tests/native/test_SoundSysMicrophone_GetPos.py::test_SoundSysMicrophone_GetPos_returns_position_pointer",
    "test_result": ""
   },
+  "SoundSysMicrophone_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_SoundSysMicrophone_Init.py seeds the root type global 0x0054F928 to 0x0181 and an empty task-event table at 0x0054F930, then compares the type global 0x0054DB68, the allocated event index byte 0x0054DB6A, the deterministic type-table fields at 0x00AF5EE0, the event-table slot at 0x0054F9F0 and the handler rows/flags for slots 0, 1 and 2.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "oracle_provenance": "Retail 004EBC60 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x68 and name 0x54db6c to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the type at 0x54db68, calls TaskEvent_Alloc (0x4017C0) with 0 and stores the byte result at 0x54db6a, then registers slot 0 (0x4d3710 Task_Nothing) through TaskType_SetHandler (0x401400), slot 1 (0x4ebcd0 SoundSysMicrophone_Run) and slot 2 (0x4d3710) through TaskType_SetHandler2 (0x401530). The decompiled body built two slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "0b214b079",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SoundSysMicrophone_Init.py::test_SoundSysMicrophone_Init_registers_its_task_type_and_handlers",
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+  },
   "SoundSysMicrophone_New": {
    "accepted": true,
    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
@@ -21793,6 +21859,28 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_TerrDraw_Init.py::test_TerrDraw_Init_registers_callbacks_and_fills_the_table",
    "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: table end cut by one record and the entry stride 0xc -> 0x10, both as DiffResult comparisons."
+  },
+  "TerraDraw_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_TerraDraw_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw event global 0x005488C8 to slot 7, then compares the type global 0x0054D9A0, the deterministic type-table fields at 0x00AF5EE0, and the handler rows/flags for slots 7 and 2.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "oracle_provenance": "Retail 004E82C0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x24 and name 0x54d9a4 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54d9a0, then pushes callback 0x4e8310 (TerraDraw_Draw), calls the no-argument Screen_GetDrawEvent (0x4E7530) for the slot and calls TaskType_SetHandler2 (0x401530) with type, slot and the pushed callback; slot 2 is registered with 0x4d3710 (Task_Nothing). The decompiled body dropped the callback argument and built the second slot type from extraOutVar<<16 | global&0xffff; the body now passes the 16-bit global and igi_guest_function callbacks.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "0b214b079",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_TerraDraw_Init.py::test_TerraDraw_Init_registers_its_task_type_and_handlers",
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
   },
   "TerrainLightMap_SetDrawInfo": {
    "accepted": true,
