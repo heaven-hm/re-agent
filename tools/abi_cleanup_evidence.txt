@@ -1016,6 +1016,38 @@ DynCubeObj_DeactivateHandler	0x004C5A10	cdecl	c3 (`ret`) at 004C5A9E -- cdecl re
 SCamera_WorldRemove	0x00443450	cdecl	c3 (`ret`) at 004434E4 -- cdecl return with no immediate; the callee pops no arguments
 Sector_WorldRemove	0x004DE800	cdecl	c3 (`ret`) at 004DE893 -- cdecl return with no immediate; the callee pops no arguments
 Grenade_MakeNoise	0x00476D40	cdecl	c3 at 0x00476D87 -- bare `ret`, caller pops the 4 argument(s)
+DynCubeObj_Init	0x004E5370	cdecl	c3 at the end of the body -- `ret` with no immediate, cdecl (void DynCubeObj_Init(void))
+Lod_SendChanged	0x004EDCC0	cdecl	c3 at 0x004EDCDF -- `ret` with no immediate, cdecl (void Lod_SendChanged(void))
+GunCasing_DeleteHandler	0x004784F0	cdecl	c3 at 0x00478505 after `add esp,0xc` -- `ret` with no immediate, cdecl (void GunCasing_DeleteHandler(GunCasing * gunCasing))
+HumanView_SetWeaponTarget	0x00464770	cdecl	c3 at 0x0046479C -- `ret` with no immediate, cdecl
+TransContext_ScaleSize	0x00498040	cdecl	c3 at 0x0049806E -- `ret` with no immediate, cdecl
+View_ScaleSize	0x00470F70	cdecl	c3 at 0x00470F9C -- `ret` with no immediate, cdecl
+Quat_SetAxisAngle	0x004B4660	cdecl	c3 at 0x004B4696 -- `ret` with no immediate, cdecl
+Matrix_SetRotX	0x004B3B60	cdecl	c3 at 0x004B3B9F -- `ret` with no immediate, cdecl
+Matrix_SetRotY	0x004B3BA0	cdecl	c3 at 0x004B3BDB -- `ret` with no immediate, cdecl
+GlowTask_Init	0x004E9480	cdecl	c3 at 0x004E94CD -- bare ret, the caller pops the leftover words (void GlowTask_Init(void))
+TerraDraw_Init	0x004E82C0	cdecl	c3 at 0x004E830D -- bare ret, the caller pops the leftover words (void TerraDraw_Init(void))
+ParticleSystem_Init	0x00530C80	cdecl	c3 at 0x00530CCE -- bare ret, the caller pops the leftover words (void ParticleSystem_Init(void))
+SoundSysMicrophone_Init	0x004EBC60	cdecl	c3 at 0x004EBCC6 -- bare ret, the caller pops the leftover words (void SoundSysMicrophone_Init(void))
+AlarmControl_Deactivate	0x00440B20	cdecl	c3 at 0x00440BDC -- plain ret, caller cleans the one argument
+Elevator_Deactivate	0x0043E0A0	cdecl	c3 at 0x0043E1E6 -- plain ret, caller cleans the one argument
+Generator_Deactivate	0x0043B790	cdecl	c3 at 0x0043B827 -- plain ret, caller cleans the one argument
+GenericTBA_RemoveSymbols	0x004483F0	cdecl	c3 at 0x004484EE -- plain ret, caller cleans the one argument
+Radio_Deactivate	0x0043B250	cdecl	c3 at 0x0043B2C9 -- plain ret, caller cleans the one argument
+SCameraControl_RemoveSymbols	0x00440F30	cdecl	c3 at 0x00440FA9 -- plain ret, caller cleans the one argument
+Siren_RemoveSymbols	0x00449710	cdecl	c3 at 0x004497A7 -- plain ret, caller cleans the one argument
+Terminal_RemoveSymbols	0x00443B80	cdecl	c3 at 0x00443C7E -- plain ret, caller cleans the one argument
+Graph_GetNodePos	0x004F9770	cdecl	c3 at 0x004F9852 -- `ret` with no immediate, cdecl
+Graph_GetWorldPos	0x004F92E0	cdecl	c3 at 0x004F9390 -- `ret` with no immediate, cdecl
+Graph_SetWorldPos	0x004F93B0	cdecl	c3 at 0x004F9449 -- `ret` with no immediate, cdecl
+Human_GetBonePos	0x0048A340	cdecl	c3 at 0x0048A438 -- `ret` with no immediate, cdecl
+Smoke_Move	0x00437AD0	cdecl	c3 at 0x00437B81 -- `ret` with no immediate, cdecl
+FlatWater_ParamsChanged	0x0051D8F0	cdecl	c3 at 0x0051DA5D -- `ret` with no immediate, cdecl
+Device_SetName	0x004B1290	cdecl	c3 at 0x004B12CC -- `ret` with no immediate, cdecl (void Device_SetName(int device_index, const char * text))
+Model_SetDir	0x004CFBD0	cdecl	c3 at 0x004CFBF8 -- `ret` with no immediate, cdecl (void Model_SetDir(const char * dir))
+Model_SetAnimDir	0x004CFC00	cdecl	c3 at 0x004CFC28 -- `ret` with no immediate, cdecl (void Model_SetAnimDir(const char * dir))
+Light_PushPoint	0x004DA8D0	cdecl	c3 at 0x004DA947 -- `ret` with no immediate, cdecl (void Light_PushPoint(const Vec3d * position_in, const Vec3f * color_in, float range_in))
+Path_StripExtension	0x004B1F30	cdecl	c3 at 0x004B1F97 -- `ret` with no immediate, cdecl
 SortRender_Init	0x004B73C0	cdecl	c3 at 0x004B73DD -- `ret` with no immediate, cdecl (void SortRender_Init(void))
 BoneObj_NewParentSource	0x004D46E0	cdecl	c3 at 0x004D4704 -- `ret` with no immediate, cdecl (BlendSource * BoneObj_NewParentSource(Bone * bone2))
 BoneObj_NewOrientationSource	0x004D5700	cdecl	c3 at 0x004D5741 -- `ret` with no immediate, cdecl (BlendSource * BoneObj_NewOrientationSource(int intValue, int intValue2, const Quat * quat2))

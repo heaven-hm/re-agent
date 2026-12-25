@@ -17,23 +17,20 @@
 
 void Matrix_SetRotY(Matrix * matrix2, float floatValue)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(matrix2));
-  double valueA = (double)(floatValue);
-  long double floatValue1;
-  long double floatValue2;
+  rt_native_method_enter(0x004B3BA0u, "Matrix_SetRotY", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(matrix2)), (uint64_t)(uint32_t)(floatValue));
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrix2));
+  __typeof__(1.0) sine = (__typeof__(1.0))fsin((__typeof__(1.0))floatValue);
+  __typeof__(1.0) cosine = (__typeof__(1.0))fcos((__typeof__(1.0))floatValue);
 
-  floatValue1 = (long double)fsin((long double)valueA);
-  matrix[1] = 0.0;
-  matrix[3] = 0.0;
-  matrix[4] = 1.0;
-  matrix[5] = 0.0;
-  matrix[7] = 0.0;
-  matrix[9] = 0.0;
-  floatValue2 = (long double)fcos((long double)valueA);
-  *matrix = (float)floatValue2;
-  matrix[2] = (float)floatValue1;
-  matrix[6] = (float)-floatValue1;
-  matrix[8] = (float)floatValue2;
+  matrix[0] = igi_float_bits((__typeof__(1.0f))cosine);
+  matrix[1] = 0;
+  matrix[2] = igi_float_bits((__typeof__(1.0f))sine);
+  matrix[3] = 0;
+  matrix[4] = 0x3f800000u;
+  matrix[5] = 0;
+  matrix[6] = igi_float_bits((__typeof__(1.0f))(-sine));
+  matrix[7] = 0;
+  matrix[8] = igi_float_bits((__typeof__(1.0f))cosine);
+  matrix[9] = 0;
   return;
-
 }

@@ -1,0 +1,165 @@
+{
+ "cases": [
+  {
+   "case_id": "test_GenericTBA_RemoveSymbols_removes_its_symbols-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "5c040002"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "f5aeb5f84c1fb823a7f0c5fd9ecf8435eac135f3790d4e6dda8443feceb986d2",
+   "inputs": {
+    "args": [
+     33555548
+    ],
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GenericTBA_RemoveSymbols:0",
+    "test_node": "tests/native/test_GenericTBA_RemoveSymbols.py::test_GenericTBA_RemoveSymbols_removes_its_symbols"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GenericTBA_RemoveSymbols_keeps_symbols_when_inactive-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "f5aeb5f84c1fb823a7f0c5fd9ecf8435eac135f3790d4e6dda8443feceb986d2",
+   "inputs": {
+    "args": [
+     33555548
+    ],
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GenericTBA_RemoveSymbols:1",
+    "test_node": "tests/native/test_GenericTBA_RemoveSymbols.py::test_GenericTBA_RemoveSymbols_keeps_symbols_when_inactive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4741df23af908b64942237ab1dd7b71189602319dcd00196f165e95511a15e3e",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T11:49:41Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "051c8ecd6feb0f21d13189aa077771cb6f5bd94561267cc2b5df5ffe3d844823",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@07ff89b76"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4490224,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "object",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void GenericTBA_RemoveSymbols(GenericTBA * genericTBA)",
+  "source": "src/object/GenericTBA_RemoveSymbols.c",
+  "symbol": "GenericTBA_RemoveSymbols"
+ }
+}

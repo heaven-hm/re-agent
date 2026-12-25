@@ -17,34 +17,14 @@
 
 void Model_SetDir(const char * dir)
 {
-  char * path_cursor = (char *)igi_ptr((uintptr_t)(dir));
-  char path_char;
-  uint32_t path_length;
-  uint32_t dword_count;
-  char * path_source;
-  char * path_target;
+  rt_native_method_enter(0x004CFBD0u, "Model_SetDir", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dir)));
+  const char * path = (const char *)igi_ptr((uintptr_t)(dir));
+  char * destination = (char *)&globalData_00a4ed6c;
+  uint32_t index;
 
-  path_length = 0xffffffff;
-  do {
-    path_source = path_cursor;
-    if (path_length == 0) break;
-    path_length = path_length - 1;
-    path_source = path_cursor + 1;
-    path_char = *path_cursor;
-    path_cursor = path_source;
-  } while (path_char != '\0');
-  path_length = ~path_length;
-  path_source = path_source - path_length;
-  path_target = (char *)&globalData_00a4ed6c;
-  for (dword_count = path_length >> 2; dword_count != 0; dword_count = dword_count - 1) {
-    *(uint32_t *)path_target = *(uint32_t *)path_source;
-    path_source = path_source + 4;
-    path_target = path_target + 4;
-  }
-  for (path_length = path_length & 3; path_length != 0; path_length = path_length - 1) {
-    *path_target = *path_source;
-    path_source = path_source + 1;
-    path_target = path_target + 1;
+  for (index = 0; ; index = index + 1) {
+    destination[index] = path[index];
+    if (path[index] == '\0') break;
   }
   return;
 
