@@ -1006,3 +1006,9 @@ HumanView_SetWeaponAngles	0x004647A0	cdecl	c3 at 0x004647C8 -- `ret` with no imm
 ComputerButtonItem_SetPos	0x0046B7D0	cdecl	c3 at 0x0046B7EC -- `ret` with no immediate, cdecl
 Rain_SetAlpha	0x00499FA0	cdecl	c3 at 0x00499FCC -- `ret` with no immediate, cdecl
 Mtp_FindChunk	0x004CEAA0	cdecl	ret at 0x004CEB98 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+HumanView_SetWeaponTarget	0x00464770	cdecl	c3 at 0x0046479C -- `ret` with no immediate, cdecl
+TransContext_ScaleSize	0x00498040	cdecl	c3 at 0x0049806E -- `ret` with no immediate, cdecl
+View_ScaleSize	0x00470F70	cdecl	c3 at 0x00470F9C -- `ret` with no immediate, cdecl
+Quat_SetAxisAngle	0x004B4660	cdecl	c3 at 0x004B4696 -- `ret` with no immediate, cdecl
+Matrix_SetRotX	0x004B3B60	cdecl	c3 at 0x004B3B9F -- `ret` with no immediate, cdecl
+Matrix_SetRotY	0x004B3BA0	cdecl	c3 at 0x004B3BDB -- `ret` with no immediate, cdecl
