@@ -4,10 +4,10 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 231,
+  "without_dedicated_test_file": 218,
   "classes": {
-   "PARTIALLY_TESTED": 1100,
-   "NO_TEST": 2
+   "PARTIALLY_TESTED": 1101,
+   "NO_TEST": 1
   }
  },
  "targets": [
@@ -37,7 +37,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_ai.py"
+   "retail_oracle_tests": "tests/native/test_AIDetection_Add.py"
   },
   {
    "name": "AIDetection_Remove",
@@ -1122,21 +1122,21 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_ComputerLog_OnScroll.py"
+   "retail_oracle_tests": "tests/igire/compmap_log_test.py"
   },
   {
    "name": "ComputerLog_OnTab",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_ComputerLog_OnTab.py"
+   "retail_oracle_tests": "tests/igire/compmap_log_test.py"
   },
   {
    "name": "ComputerLog_Shutdown",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_ComputerLog_Shutdown.py"
+   "retail_oracle_tests": "tests/igire/compmap_log_test.py"
   },
   {
    "name": "ComputerMap_Get",
@@ -2445,7 +2445,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_core.py"
+   "retail_oracle_tests": "tests/native/test_Flow_New.py"
   },
   {
    "name": "FreeCamera_Shutdown",
@@ -2550,7 +2550,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_core.py"
+   "retail_oracle_tests": "tests/native/test_Game_New.py"
   },
   {
    "name": "Game_ParseLevelArg",
@@ -2736,10 +2736,10 @@
   },
   {
    "name": "GraphStream_ReadBlob",
-   "classification": "NO_TEST",
+   "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": null
+   "retail_oracle_tests": "tests/native/test_GraphStream_ReadBlob.py"
   },
   {
    "name": "GraphStream_WriteBlob",
@@ -5581,7 +5581,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_misc.py"
+   "retail_oracle_tests": "tests/native/test_Random_Int.py"
   },
   {
    "name": "Random_Seed",
@@ -6197,7 +6197,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_sound.py"
+   "retail_oracle_tests": "tests/native/test_SoundDefSound_Delete.py"
   },
   {
    "name": "SoundDefSound_GetName",
@@ -6232,7 +6232,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_sound.py"
+   "retail_oracle_tests": "tests/native/test_SoundDefTriggerOnce_Delete.py"
   },
   {
    "name": "SoundDefTriggerOnce_GetName",
@@ -6358,7 +6358,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_sound.py"
+   "retail_oracle_tests": "tests/native/test_SoundSys_NewController.py"
   },
   {
    "name": "SoundSys_NewDef",
@@ -6372,7 +6372,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_sound.py"
+   "retail_oracle_tests": "tests/native/test_Sound_AddTask.py"
   },
   {
    "name": "Sound_GetDurationEvent",

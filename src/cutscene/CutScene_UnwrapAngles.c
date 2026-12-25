@@ -5,7 +5,7 @@
  * Module    : cutscene
  * Signature : void CutScene_UnwrapAngles(CutKey * cutKey, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,71 +17,52 @@
 
 void CutScene_UnwrapAngles(CutKey * cutKey, int intValue)
 {
-  int32_t * keys = (int32_t *)igi_ptr((uintptr_t)(cutKey));
-  int32_t count = (int32_t)(intValue);
-  float floatValue1;
-  int32_t intValue2;
-  int32_t * ptrVal3;
-  float localVar_8;
-  float localVar_4;
+  rt_native_method_enter(0x004F4940u, "CutScene_UnwrapAngles", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cutKey)), (uint64_t)(uint32_t)(intValue));
+  uint8_t * keys = (uint8_t *)igi_ptr((uintptr_t)cutKey);
+  int32_t count = (int32_t)intValue;
+  uint8_t * key;
+  int32_t keyIndex;
+  __typeof__(1.0) previousX;
+  __typeof__(1.0) previousY;
+  __typeof__(1.0) previousZ;
+  __typeof__(1.0) angle;
 
-  intValue2 = *keys;
-  localVar_8 = *(float *)(intValue2 + 0x40);
-  localVar_4 = *(float *)(intValue2 + 0x44);
-  if (1 < count) {
-    count = count + -1;
-    ptrVal3 = keys;
-    keys = (int32_t *)(uintptr_t)(int64_t)(*(float *)(intValue2 + 0x3c));
-    do {
-      ptrVal3 = ptrVal3 + 2;
-      intValue2 = *ptrVal3;
-      floatValue1 = *(float *)(intValue2 + 0x3c);
-      while (3.1415927 < floatValue1 - igi_pointer_float(keys)) {
-        *(float *)(intValue2 + 0x3c) = *(float *)(intValue2 + 0x3c) - 6.2831855;
-        intValue2 = *ptrVal3;
-        floatValue1 = *(float *)(intValue2 + 0x3c);
-      }
-      intValue2 = *ptrVal3;
-      floatValue1 = *(float *)(intValue2 + 0x3c);
-      while (floatValue1 - igi_pointer_float(keys) < -3.1415927) {
-        *(float *)(intValue2 + 0x3c) = *(float *)(intValue2 + 0x3c) + 6.2831855;
-        intValue2 = *ptrVal3;
-        floatValue1 = *(float *)(intValue2 + 0x3c);
-      }
-      intValue2 = *ptrVal3;
-      keys = *(int32_t **)(intValue2 + 0x3c);
-      floatValue1 = *(float *)(intValue2 + 0x40);
-      while (3.1415927 < floatValue1 - localVar_8) {
-        *(float *)(intValue2 + 0x40) = *(float *)(intValue2 + 0x40) - 6.2831855;
-        intValue2 = *ptrVal3;
-        floatValue1 = *(float *)(intValue2 + 0x40);
-      }
-      intValue2 = *ptrVal3;
-      floatValue1 = *(float *)(intValue2 + 0x40);
-      while (floatValue1 - localVar_8 < -3.1415927) {
-        *(float *)(intValue2 + 0x40) = *(float *)(intValue2 + 0x40) + 6.2831855;
-        intValue2 = *ptrVal3;
-        floatValue1 = *(float *)(intValue2 + 0x40);
-      }
-      intValue2 = *ptrVal3;
-      localVar_8 = *(float *)(intValue2 + 0x40);
-      floatValue1 = *(float *)(intValue2 + 0x44);
-      while (3.1415927 < floatValue1 - localVar_4) {
-        *(float *)(intValue2 + 0x44) = *(float *)(intValue2 + 0x44) - 6.2831855;
-        intValue2 = *ptrVal3;
-        floatValue1 = *(float *)(intValue2 + 0x44);
-      }
-      intValue2 = *ptrVal3;
-      floatValue1 = *(float *)(intValue2 + 0x44);
-      while (floatValue1 - localVar_4 < -3.1415927) {
-        *(float *)(intValue2 + 0x44) = *(float *)(intValue2 + 0x44) + 6.2831855;
-        intValue2 = *ptrVal3;
-        floatValue1 = *(float *)(intValue2 + 0x44);
-      }
-      count = count + -1;
-      localVar_4 = *(float *)(*ptrVal3 + 0x44);
-    } while (count != 0);
+  key = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)keys))));
+  previousX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x3C))));
+  previousY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x40))));
+  previousZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x44))));
+  for (keyIndex = 1; keyIndex < count; keyIndex++) {
+    key = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(keys + keyIndex * 8)))));
+    angle = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x3C))));
+    while ((angle - previousX) > 3.1415926535897944) {
+      *((uint32_t *)igi_ptr((uintptr_t)(key + 0x3C))) = igi_float_bits(angle - 6.2831854820251465);
+      angle = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x3C))));
+    }
+    while ((angle - previousX) < -3.1415926535897944) {
+      *((uint32_t *)igi_ptr((uintptr_t)(key + 0x3C))) = igi_float_bits(angle + 6.2831854820251465);
+      angle = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x3C))));
+    }
+    previousX = angle;
+    angle = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x40))));
+    while ((angle - previousY) > 3.1415926535897944) {
+      *((uint32_t *)igi_ptr((uintptr_t)(key + 0x40))) = igi_float_bits(angle - 6.2831854820251465);
+      angle = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x40))));
+    }
+    while ((angle - previousY) < -3.1415926535897944) {
+      *((uint32_t *)igi_ptr((uintptr_t)(key + 0x40))) = igi_float_bits(angle + 6.2831854820251465);
+      angle = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x40))));
+    }
+    previousY = angle;
+    angle = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x44))));
+    while ((angle - previousZ) > 3.1415926535897944) {
+      *((uint32_t *)igi_ptr((uintptr_t)(key + 0x44))) = igi_float_bits(angle - 6.2831854820251465);
+      angle = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x44))));
+    }
+    while ((angle - previousZ) < -3.1415926535897944) {
+      *((uint32_t *)igi_ptr((uintptr_t)(key + 0x44))) = igi_float_bits(angle + 6.2831854820251465);
+      angle = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(key + 0x44))));
+    }
+    previousZ = angle;
   }
   return;
-
 }

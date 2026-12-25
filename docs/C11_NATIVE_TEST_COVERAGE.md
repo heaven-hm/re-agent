@@ -61,8 +61,8 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 2484 entries) | 1087 |
-| review ledger `summary` block | 1087 |
+| review ledger records (`functions[]`, 2510 entries) | 1113 |
+| review ledger `summary` block | 1113 |
 | this page, as last committed | 10 |
 | the page published on `origin/develop` | 10 |
 

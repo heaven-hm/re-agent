@@ -17,12 +17,16 @@
 
 void Body_SetBox(Body * body, float floatValue, float floatValue2, float floatValue3, float floatValue4)
 {
-  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(body));
-  double mass = (double)(floatValue);
-  double coordX = (double)(floatValue2);
-  double coordY = (double)(floatValue3);
-  double coordZ = (double)(floatValue4);
-  Body_SetMass((Body *)(uintptr_t)(valueB), (float)(mass), (float)((coordZ * coordZ + coordY * coordY) * mass * 0.083333336), (float)((coordZ * coordZ + coordX * coordX) * mass * 0.083333336), (float)((coordY * coordY + coordX * coordX) * mass * 0.083333336));
-  return;
+  rt_native_method_enter(0x004ECED0u, "Body_SetBox", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(body)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue2), (uint64_t)(uint32_t)(floatValue3), (uint64_t)(uint32_t)(floatValue4));
+  __typeof__(1.0) mass = (__typeof__(1.0))floatValue;
+  __typeof__(1.0) x = (__typeof__(1.0))floatValue2;
+  __typeof__(1.0) y = (__typeof__(1.0))floatValue3;
+  __typeof__(1.0) z = (__typeof__(1.0))floatValue4;
+  __typeof__(1.0) twelfth = (__typeof__(1.0))igi_bits_float(0x3daaaaabu);
 
+  Body_SetMass((Body *)igi_ptr((uintptr_t)(body)), floatValue,
+               (__typeof__(1.0f))((z * z + y * y) * mass * twelfth),
+               (__typeof__(1.0f))((z * z + x * x) * mass * twelfth),
+               (__typeof__(1.0f))((y * y + x * x) * mass * twelfth));
+  return;
 }

@@ -3,7 +3,7 @@
  *
  * Name      : TaskType_New
  * Module    : qtask
- * Signature : uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t pool_count)
+ * Signature : uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t pool_count, uint32_t reserved)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-verified-callgraph (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,11 @@
  */
 #include "qtask.h"
 
-uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t pool_count)
+uint32_t TaskType_New(uint32_t name, uint32_t size, uint32_t parent, int32_t pool_count, uint32_t reserved)
 {
-  rt_native_method_enter(0x00401900u, "TaskType_New", 4u, (uint64_t)(uint32_t)(name), (uint64_t)(uint32_t)(size), (uint64_t)(uint32_t)(parent), (uint64_t)(uint32_t)(pool_count));
+  rt_native_method_enter(0x00401900u, "TaskType_New", 5u, (uint64_t)(uint32_t)(name), (uint64_t)(uint32_t)(size), (uint64_t)(uint32_t)(parent), (uint64_t)(uint32_t)(pool_count), (uint64_t)(uint32_t)(reserved));
+  (void)reserved;
+  rt_native_method_enter(0x00401900u, "TaskType_New", 5u, (uint64_t)(uint32_t)(name), (uint64_t)(uint32_t)(size), (uint64_t)(uint32_t)(parent), (uint64_t)(uint32_t)(pool_count), (uint64_t)(uint32_t)(reserved));
   uint32_t uintValue1;
   char * charPtr2;
   uint32_t * uintPtr3;
