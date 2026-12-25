@@ -1,0 +1,179 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Grid_UpdateRow_fixed_width_row-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000200000060000002d0000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000900000020000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554576,
+      "bytes": "000000000000000000000000050000000300000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554640,
+      "bytes": "00000a00000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ef0a4f03b49c8f8f747e9b0f429572a39aa6727ef88dc214265aa1fcaf69dc79",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000200000060000002d0000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000900000020000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554576,
+      "bytes": "000000000000000000000000050000000300000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554640,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Grid_UpdateRow:0",
+    "test_node": "tests/native/test_Grid_UpdateRow.py::test_Grid_UpdateRow_fixed_width_row"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Grid_UpdateRow_advance_row-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "010000000200000060000002d0000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000900000020000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554576,
+      "bytes": "000000000000000000000000050000000300000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554640,
+      "bytes": "00000600000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d53441290cc61a480527bc7ec305be4af2ebbbc2b53b3cd3331ac54623cc679a",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "010000000200000060000002d0000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000900000020000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554576,
+      "bytes": "000000000000000000000000050000000300000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554640,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554672,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Grid_UpdateRow:1",
+    "test_node": "tests/native/test_Grid_UpdateRow.py::test_Grid_UpdateRow_advance_row"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0ccfc25db1377ebee485d805f5d3a32ba178ff8cb38aa098d7eea57ef330ffda",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T19:08:25Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "aaa661e20f909de082c0c41057d3f17e22bddcaedb0394243f38cadfda4887f2",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@417045a3d"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4945712,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "render",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Grid_UpdateRow(Grid * grid, int intValue)",
+  "source": "src/render/Grid_UpdateRow.c",
+  "symbol": "Grid_UpdateRow"
+ }
+}

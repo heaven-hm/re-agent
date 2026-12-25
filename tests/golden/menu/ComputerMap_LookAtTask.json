@@ -1,0 +1,101 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ComputerMap_LookAtTask_dispatches_and_looks_at_the_map-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020472,
+      "bytes": "0000000000202cc10000000000203cc100000000001845c1"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0071b300"
+     },
+     {
+      "addr": 11113732,
+      "bytes": "e0f04800"
+     },
+     {
+      "addr": 11759616,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000803f000000000000000000000040000000000000000000004040000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11759872,
+      "bytes": "00000000000000000000000000000000000000000000000000000000090000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1f0164250360d4d1c3137e29f5dfd6809e2f5d7118b0314c0696df92c667ae37",
+   "inputs": {
+    "args": [
+     11759616,
+     11759872
+    ],
+    "mem": [
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11113732,
+      "bytes": "e0f04800"
+     },
+     {
+      "addr": 11759616,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000803f000000000000000000000040000000000000000000004040000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11759872,
+      "bytes": "00000000000000000000000000000000000000000000000000000000090000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_LookAtTask:0",
+    "test_node": "tests/native/test_ComputerMap_LookAtTask.py::test_ComputerMap_LookAtTask_dispatches_and_looks_at_the_map"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "6a98bf9b98a163c8d644e4a63471df9e68a2e85651577f652187b9570f1a622a",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T15:15:41Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "2fb0d6b73b8407cd4323899d6a1a157c60884507915f8c8b17d6a76c6d74d9f8",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c4a86ed09"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4627648,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "menu",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void ComputerMap_LookAtTask(ComputerMap * computerMap, Task * task2)",
+  "source": "src/menu/ComputerMap_LookAtTask.c",
+  "symbol": "ComputerMap_LookAtTask"
+ }
+}
