@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 885 |
-| - oracle bucket | 885 |
+| VERIFIED (total) | 890 |
+| - oracle bucket | 890 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 885 |
+| VERIFIED | 890 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10648,49 +10648,109 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The decompiled body called Path_CopyNoDevice and then returned a NULL pointer constant, which the bridge refused as misdecompiled-ret-eax; retail leaves the callee return value in eax, so the body now returns it.
 
-### `RainObj_FindCell` @ `0x004F65E0`
+### `AIFunction_GetAlarmTriggerID` @ `0x0044E3F0`
 
-- Source: `src/fx/RainObj_FindCell.c`
-- Test: `tests/native/test_RainObj_FindCell.py::test_RainObj_FindCell_finds_the_matching_rain_cell`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F65E0, executed in the Unicorn oracle.
-- Fixture provenance: A rain grid carrying a matching cell at +0x68 and one on the second layer at +0x8a8, a half-radius of 1.0, and point vectors that hit the first cell, nothing, and the deep cell.
-- Observables compared: returned cell pointer, rain grid memory, point memory
+- Source: `src/ai/AIFunction_GetAlarmTriggerID.c`
+- Test: `tests/native/test_AIFunction_GetAlarmTriggerID.py::test_AIFunction_GetAlarmTriggerID_script_value_from_negative_trigger_id`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E3F0, executed in the Unicorn oracle.
+- Fixture provenance: The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC0 holds 7; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.
+- Observables compared: out+0x00..out+0x17, eax
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded
 - Notes: 
 
-### `RainObj_IsCameraCellVisible` @ `0x004F7C20`
+### `AIFunction_GetAlarmControlID` @ `0x0044E430`
 
-- Source: `src/fx/RainObj_IsCameraCellVisible.c`
-- Test: `tests/native/test_RainObj_IsCameraCellVisible.py::test_RainObj_IsCameraCellVisible_collects_flags_of_cells_near_the_camera`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F7C20, executed in the Unicorn oracle.
-- Fixture provenance: A rain grid with a radius of 2.0, camera at (1,2,3), two cells inside the box with flags 0x10 and 0x20, and one cell outside with flag 0x40.
-- Observables compared: combined visibility mask, rain grid memory
+- Source: `src/ai/AIFunction_GetAlarmControlID.c`
+- Test: `tests/native/test_AIFunction_GetAlarmControlID.py::test_AIFunction_GetAlarmControlID_script_value_from_control_id`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E430, executed in the Unicorn oracle.
+- Fixture provenance: The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC4 holds 11; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.
+- Observables compared: out+0x00..out+0x17, eax
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded
 - Notes: 
 
-### `WaterMesh_Light` @ `0x0052E180`
+### `AIFunction_GetAlarmAccess` @ `0x0044E470`
 
-- Source: `src/fx/WaterMesh_Light.c`
-- Test: `tests/native/test_WaterMesh_Light.py::test_WaterMesh_Light_adds_weighted_fog_colours_to_the_water_colour`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052E180, executed in the Unicorn oracle.
-- Fixture provenance: A single fog layer entry at stride 0x20, a water colour base at +0x4a54, and two normals: a unit z-normal scaled by 0.1 that normalises exactly to the layer and a zero normal that leaves the fog total at zero.
-- Observables compared: water colour triple, globals, layer record
+- Source: `src/ai/AIFunction_GetAlarmAccess.c`
+- Test: `tests/native/test_AIFunction_GetAlarmAccess.py::test_AIFunction_GetAlarmAccess_script_value_from_alarm_access`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E470, executed in the Unicorn oracle.
+- Fixture provenance: The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3ACC holds 3; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.
+- Observables compared: out+0x00..out+0x17, eax
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded
 - Notes: 
 
-### `Missile_CopyParts` @ `0x00429EF0`
+### `AIFunction_GetGunnerID` @ `0x0044E4B0`
 
-- Source: `src/vehicle/Missile_CopyParts.c`
-- Test: `tests/native/test_Missile_CopyParts.py::test_Missile_CopyParts_copies_part_records_and_negates_two_axes`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00429EF0, executed in the Unicorn oracle.
-- Fixture provenance: A two-part missile model record with fourteen distinct float bit patterns and a zeroed destination matrix block so every copied dword is observable.
-- Observables compared: missile part and axis blocks, negated axis fields
+- Source: `src/ai/AIFunction_GetGunnerID.c`
+- Test: `tests/native/test_AIFunction_GetGunnerID.py::test_AIFunction_GetGunnerID_script_value_from_gunner_id`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E4B0, executed in the Unicorn oracle.
+- Fixture provenance: The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC8 holds 5; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.
+- Observables compared: out+0x00..out+0x17, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Vec3d_Cross` @ `0x004B3190`
+
+- Source: `src/core/Vec3d_Cross.c`
+- Test: `tests/native/test_Vec3d_Cross.py::test_Vec3d_Cross_cross_product_of_binary_fractions`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3190, executed in the Unicorn oracle.
+- Fixture provenance: Two double triples (1,2,3) and (4,5,6); retail computes the cross product in x87 (fld/fmul/fsubp/fchs) and copies the three doubles to the out vector through a six-dword rep movsd.
+- Observables compared: out+0x00..out+0x17, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Mesh3D_GetModelVertex` @ `0x004D09E0`
+
+- Source: `src/render/Mesh3D_GetModelVertex.c`
+- Test: `tests/native/test_Mesh3D_GetModelVertex.py::test_Mesh3D_GetModelVertex_scales_first_model_vertex`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D09E0, executed in the Unicorn oracle.
+- Fixture provenance: A registered 'crate' VirModel record whose pointer chain reaches a vertex array; index 1 selects the second vertex (1,2,3) and the mesh scales at +0x98 (1,2,3) multiply it.
+- Observables compared: out+0x00..out+0x0b, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ModelLODSettings_Changed` @ `0x004EDB60`
+
+- Source: `src/render/ModelLODSettings_Changed.c`
+- Test: `tests/native/test_ModelLODSettings_Changed.py::test_ModelLODSettings_Changed_clamps_lod_falloff_and_scales_model`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EDB60, executed in the Unicorn oracle.
+- Fixture provenance: Five LOD distances [2.0,1.5,3.0,0.5,0.25] whose out-of-order entries retail clamps to the previous value, then the 'crate' model found by name receives the scaled distances at +0x28.
+- Observables compared: settings+0x30..0x43, 0x00a443a0..0x00a443e7
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Scene_SetRect` @ `0x00497680`
+
+- Source: `src/render/Scene_SetRect.c`
+- Test: `tests/native/test_Scene_SetRect.py::test_Scene_SetRect_negative_rect_bounds`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00497680, executed in the Unicorn oracle.
+- Fixture provenance: A clip-window primitive id at 0x00542340 and a rect (10,20,30,40); retail copies the rect into the scene at +0x18, halves its size into +0x28/+0x2c and forwards the bounds to Scene_SetBounds.
+- Observables compared: scene+0x10..scene+0x3f, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Contact_Classify` @ `0x004FC870`
+
+- Source: `src/physics/Contact_Classify.c`
+- Test: `tests/native/test_Contact_Classify.py::test_Contact_Classify_approaching_contact`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC870, executed in the Unicorn oracle.
+- Fixture provenance: A body moving at (2,0,0) with no rotation and a unit normal (1,0,0): the point velocity dot normal is 2.0, above the 1.0 threshold, so retail stores the dot and returns 0.
+- Observables compared: dot+0x00, eax
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded
@@ -10798,7 +10858,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2288 retail-evidenced functions; only the entries
+1. Manually inspect the 2293 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

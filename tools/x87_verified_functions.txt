@@ -140,6 +140,16 @@
 0x00411240 HumanPlayer_UpdateEarRinging src/human/HumanPlayer_UpdateEarRinging.c  # x87: fld m32, fsub m32, fcom m32, fst m32, fnstsw, fcomp m32
 0x00482C30 HumanCamera_ThirdPersonControlInput src/human/HumanCamera_ThirdPersonControlInput.c  # x87: fld m32, fadd/fsub m32, fcomp m32, fstp m32
 0x00526150 Dirlight_AddVertexLight src/render/Dirlight_AddVertexLight.c  # x87: fld m32, fmul m32, faddp, fstp m32
+# --- x87 batch 11 (2026-12-25) ---
+0x0044E3F0 AIFunction_GetAlarmTriggerID src/ai/AIFunction_GetAlarmTriggerID.c  # x87: fild m32, fstp m64
+0x0044E430 AIFunction_GetAlarmControlID src/ai/AIFunction_GetAlarmControlID.c  # x87: fild m32, fstp m64
+0x0044E470 AIFunction_GetAlarmAccess src/ai/AIFunction_GetAlarmAccess.c  # x87: fild m32, fstp m64
+0x0044E4B0 AIFunction_GetGunnerID src/ai/AIFunction_GetGunnerID.c  # x87: fild m32, fstp m64
+0x004B3190 Vec3d_Cross src/core/Vec3d_Cross.c  # x87: fld m64, fmul m64, fsubp, fchs, fstp m64
+0x004D09E0 Mesh3D_GetModelVertex src/render/Mesh3D_GetModelVertex.c  # x87: fld m32, fmul m32, fstp m32
+0x004EDB60 ModelLODSettings_Changed src/render/ModelLODSettings_Changed.c  # x87: fld m32, fcomp m32, fnstsw, fmul m32, fstp m32
+0x00497680 Scene_SetRect src/render/Scene_SetRect.c  # x87: fld m32, fmul m32, fstp m32, fadd m32
+0x004FC870 Contact_Classify src/physics/Contact_Classify.c  # x87: fld m32, fmul m32, faddp, fld st, fstp m32, fcom m32, fnstsw, fcomp m32
 # --- x87 float batch 17 (2026-12-25) ---
 0x004F65E0 RainObj_FindCell src/fx/RainObj_FindCell.c  # x87: fld m32, fmul m32, fstp m32, fld m64, fsub m64, fabs, fcompp, fnstsw
 0x004F7C20 RainObj_IsCameraCellVisible src/fx/RainObj_IsCameraCellVisible.c  # x87: fld m32, fmul m32, fstp m32, fabs, fcompp, fnstsw
