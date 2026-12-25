@@ -16509,6 +16509,27 @@
    "test_node": "tests/native/test_QObj_Close.py::test_QObj_Close",
    "test_result": "3 cases pass; oracle_verified (diff_identical=3, oracle_ok=3) on the from-scratch build of this branch. Two mutants killed: freeing index 8 instead of 7 (event slot 7 used flag stays 1 at 0x0054F95C) and writing 0x0180 instead of 0x0181 to 0x00548638; both re-read on disk with the native still active."
   },
+  "QObj_Open": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the QObj task-type result global 0x00548638 and guards it against zeroed state.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "QObj_Open writes the newly allocated task type through 0x00548638 and 0x0054863a; both retail and C11 executions are compared."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D9730: US retail 0x004D9730 QObj_Open: calls TaskEvent_Set four times, TaskEvent_Alloc, Task_GetRootType, then TaskType_New with five arguments..",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "initializes four QObj task events, allocates the event object, creates the QObj task type with five stack arguments, and stores it globally."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_QObj_Open.py::test_QObj_Open",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
   "QObj_SetRenderData": {
    "accepted": true,
    "fixture_provenance": "Two cases with distinct non-zero data words (0x03000010, 0x03000020) on an allocated object seeded with 0xFFFFFFFF, asserting masked eax and the +0x48 store. The committed body was a stub that neither stored nor returned the value, so both the store and the return are new behaviour.",

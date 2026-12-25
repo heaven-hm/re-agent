@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1093 |
-| - oracle bucket | 1093 |
+| VERIFIED (total) | 1094 |
+| - oracle bucket | 1094 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1093 |
+| VERIFIED | 1094 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13120,6 +13120,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One append after one existing row.
 - Notes: 
 
+### `QObj_Open` @ `0x004D9730`
+
+- Source: `src/misc/QObj_Open.c`
+- Test: `tests/native/test_QObj_Open.py::test_QObj_Open`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D9730: US retail 0x004D9730 QObj_Open: calls TaskEvent_Set four times, TaskEvent_Alloc, Task_GetRootType, then TaskType_New with five arguments..
+- Fixture provenance: Seeds the QObj task-type result global 0x00548638 and guards it against zeroed state.
+- Observables compared: QObj_Open writes the newly allocated task type through 0x00548638 and 0x0054863a; both retail and C11 executions are compared.
+- Side effects: initializes four QObj task events, allocates the event object, creates the QObj task type with five stack arguments, and stores it globally.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ### `CarAI_IsNear` @ `0x004260C0`
 
 - Source: `src/vehicle/CarAI_IsNear.c`
@@ -13294,7 +13306,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2490 retail-evidenced functions; only the entries
+1. Manually inspect the 2491 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
