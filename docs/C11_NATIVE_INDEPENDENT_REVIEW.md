@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 944 |
-| - oracle bucket | 944 |
+| VERIFIED (total) | 948 |
+| - oracle bucket | 948 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 944 |
+| VERIFIED | 948 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11308,6 +11308,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: float-param marshalling rule: the trampoline bit-copies the 4-byte stack slot into a host float and the body stores the slot bits through a union of __typeof__(floatValue) and uint32_t; the decompiled `(uint32_t)(floatValue)` converted the value to an integer and was DIFFERENT against retail (mem@00B4002CASrc=00000001, retail=3F800000) until the body was rewritten.
 
+### `MoveRigidObj_Deactivate` @ `0x0051F9E0`
+
+- Source: `src/physics/MoveRigidObj_Deactivate.c`
+- Test: `tests/native/test_MoveRigidObj_Deactivate.py::test_MoveRigidObj_Deactivate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051f9e0: 0051f9e0 sub esp, 0xc0; 0051f9e6 lea eax, [esp]; 0051f9ea push esi; 0051f9eb mov esi, dword ptr [esp + 0xc8]; 0051f9f2 push esi; 0051f9f3 push eax; 0051f9f4 call 0x4f1270; 0051f9f9 lea ecx, [esp + 0xc]; 0051f9fd lea edx, [esp + 0x4c]; 0051fa01 push ecx; 0051fa02 push 0x53b6e4; 0051fa07 push edx; 0051fa08 mov byte ptr [esi + 0x204], 0; 0051fa0f call 0x4a53b3; 0051fa14 lea eax, [esp + 0x58]; 0051fa18 push eax; 0051fa19 call 0x4b80a0; 0051fa1e add esp, 0x18; 0051fa21 mov byte ptr [esi + 0x204], 0; 0051fa28 pop esi; 0051fa29 add esp, 0xc0; 0051fa2f ret. The rewritten body backs the pseudo stack buffers with guest scratch_alloc so the callees write guest addresses.
+- Fixture provenance: tests/native/test_MoveRigidObj_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.vValue and one unrelated symbol, a Mem-block task whose +0x204 byte starts at 1 and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the byte ends at 0 and only the unrelated symbol remains.
+- Observables compared: eax (void return) versus retail, the byte at task+0x204, the seeded script symbol removed and the unrelated symbol kept
+- Side effects: Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers, Script_RemoveSymbol removes GuardGeneratorTask_-1.vValue from the seeded table
+- Test result: Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: emptying the body reddened the case, and skipping the Script_RemoveSymbol call reddened it again; both mutants were confirmed on disk and in the dispatch table (active 2579) before the run.
+- Limitations: A single seeded state per path is compared; other field values are not swept.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: 
+
+### `NoiseQTask_Unregister` @ `0x00520350`
+
+- Source: `src/noiseqtask/NoiseQTask_Unregister.c`
+- Test: `tests/native/test_NoiseQTask_Unregister.py::test_NoiseQTask_Unregister`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00520350: 00520350 sub esp, 0xc0; 00520356 lea eax, [esp]; 0052035a push esi; 0052035b mov esi, dword ptr [esp + 0xc8]; 00520362 push esi; 00520363 push eax; 00520364 call 0x4f1270; 00520369 lea ecx, [esp + 0xc]; 0052036d lea edx, [esp + 0x4c]; 00520371 push ecx; 00520372 push 0x53b6e4; 00520377 push edx; 00520378 mov byte ptr [esi + 0x128], 0; 0052037f call 0x4a53b3; 00520384 lea eax, [esp + 0x58]; 00520388 push eax; 00520389 call 0x4b80a0; 0052038e add esp, 0x18; 00520391 mov byte ptr [esi + 0x128], 0; 00520398 pop esi; 00520399 add esp, 0xc0; 0052039f ret. The rewritten body backs the pseudo stack buffers with guest scratch_alloc so the callees write guest addresses.
+- Fixture provenance: tests/native/test_NoiseQTask_Unregister.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.vValue and one unrelated symbol, a Mem-block task whose +0x128 byte starts at 1 and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the byte ends at 0 and only the unrelated symbol remains.
+- Observables compared: eax (void return) versus retail, the byte at task+0x128, the seeded script symbol removed and the unrelated symbol kept
+- Side effects: Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers, Script_RemoveSymbol removes GuardGeneratorTask_-1.vValue from the seeded table
+- Test result: Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: emptying the body reddened the case, and skipping the Script_RemoveSymbol call reddened it again; both mutants were confirmed on disk and in the dispatch table (active 2579) before the run.
+- Limitations: A single seeded state per path is compared; other field values are not swept.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: 
+
+### `LevelFlow_Deactivate` @ `0x004890F0`
+
+- Source: `src/core/LevelFlow_Deactivate.c`
+- Test: `tests/native/test_LevelFlow_Deactivate.py::test_LevelFlow_Deactivate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004890f0: 004890f0 sub esp, 0xc0; 004890f6 lea eax, [esp]; 004890fa push esi; 004890fb mov esi, dword ptr [esp + 0xc8]; 00489102 push esi; 00489103 push eax; 00489104 call 0x4f1270; 00489109 lea ecx, [esp + 0xc]; 0048910d lea edx, [esp + 0x4c]; 00489111 push ecx; 00489112 push 0x54126c; 00489117 push edx; 00489118 mov byte ptr [esi + 0x78], 0; 0048911c call 0x4a53b3; 00489121 lea eax, [esp + 0x58]; 00489125 push eax; 00489126 call 0x4b80a0; 0048912b lea ecx, [esp + 0x1c]; 0048912f lea edx, [esp + 0x5c]; 00489133 push ecx; 00489134 push 0x541260; 00489139 push edx; 0048913a call 0x4a53b3; 0048913f lea eax, [esp + 0x68]; 00489143 push eax; 00489144 call 0x4b80a0; 00489149 lea ecx, [esp + 0x2c]; 0048914d lea edx, [esp + 0x6c]; 00489151 push ecx; 00489152 push 0x541254; 00489157 push edx; 00489158 call 0x4a53b3; 0048915d lea eax, [esp + 0x78]; 00489161 push eax; 00489162 call 0x4b80a0; 00489167 lea ecx, [esp + 0x3c]; 0048916b lea edx, [esp + 0x7c]; 0048916f push ecx; 00489170 push 0x541244; 00489175 push edx; 00489176 call 0x4a53b3; 0048917b add esp, 0x44; 0048917e lea eax, [esp + 0x44]; 00489182 push eax; 00489183 call 0x4b80a0; 00489188 push 0x541234; 0048918d call 0x4b80a0; 00489192 push 0x541224; 00489197 call 0x4b80a0; 0048919c push 0x541214; 004891a1 call 0x4b80a0; 004891a6 push 0x541204; 004891ab call 0x4b80a0; 004891b0 push 0x5411f4; 004891b5 call 0x4b80a0; 004891ba push 0x5411e4; 004891bf call 0x4b80a0; 004891c4 push 0x5411d4; 004891c9 call 0x4b80a0; 004891ce push 0x5411c4; 004891d3 call 0x4b80a0; 004891d8 push 0x5411b4; 004891dd call 0x4b80a0; 004891e2 push 0x5411a4; 004891e7 call 0x4b80a0; 004891ec add esp, 0x2c; 004891ef mov byte ptr [esi + 0x78], 0; 004891f3 pop esi; 004891f4 add esp, 0xc0; 004891fa ret. The rewritten body backs the pseudo stack buffers with guest scratch_alloc so the callees write guest addresses.
+- Fixture provenance: tests/native/test_LevelFlow_Deactivate.py seeds a Mem-block script symbol table with the four GuardGeneratorTask_-1 task symbols plus the ten fixed Key0..Key9 .isPressed symbols and one unrelated symbol, a Mem-block task whose +0x78 byte starts at 1 and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the byte ends at 0 and only the unrelated symbol remains.
+- Observables compared: eax (void return) versus retail, the byte at task+0x78, the fourteen seeded script symbols removed and the unrelated symbol kept
+- Side effects: Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers, Script_RemoveSymbol removes the task and fixed Key strings from the seeded table
+- Test result: Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: emptying the body reddened the case, and skipping the first Key0 removal reddened it again; both mutants were confirmed on disk and in the dispatch table (active 2579) before the run.
+- Limitations: A single seeded state per path is compared; other field values are not swept.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: 
+
+### `MenuScreen_Activate` @ `0x00422190`
+
+- Source: `src/menu/MenuScreen_Activate.c`
+- Test: `tests/native/test_MenuScreen_Activate.py::test_MenuScreen_Activate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00422190: 00422190 sub esp, 0x100; 00422196 push esi; 00422197 mov esi, dword ptr [esp + 0x108]; 0042219e mov eax, dword ptr [esi + 0x1a0]; 004221a4 test eax, eax; 004221a6 jne 0x4221eb; 004221a8 lea eax, [esp + 4]; 004221ac push esi; 004221ad push eax; 004221ae mov dword ptr [esi + 0x1a0], 1; 004221b8 call 0x4f1270; 004221bd lea ecx, [esp + 0xc]; 004221c1 lea edx, [esp + 0x8c]; 004221c8 push ecx; 004221c9 push 0x53b828; 004221ce push edx; 004221cf call 0x4a53b3; 004221d4 add esi, 0x19c; 004221da lea eax, [esp + 0x98]; 004221e1 push esi; 004221e2 push eax; 004221e3 call 0x4b7fa0; 004221e8 add esp, 0x1c; 004221eb pop esi; 004221ec add esp, 0x100; 004221f2 ret. The rewritten body backs the pseudo stack buffers with guest scratch_alloc so the callees write guest addresses.
+- Fixture provenance: tests/native/test_MenuScreen_Activate.py seeds an object whose +0x1a0 word is 1 for the already-activated h.check against the Unicorn oracle, and for the activation path seeds a zeroed object plus the task-type name and an empty one-bucket symbol table for the same-process Emu.diff (the registering branch allocates through Mem_Alloc). The test asserts the +0x1a0 word ends at 1.
+- Observables compared: eax (void return) versus retail, the word at object+0x1a0, the registered symbol node and object+0x19c value in the same-process diff
+- Side effects: Task_GetName and Game_DataSymbolLoad write the chosen guest scratch buffers, Script_RegisterInt2 allocates the symbol node and binds it to menuScreen+0x19c
+- Test result: Both dedicated cases green against the US retail oracle and same-process guest diff at the batch head. Mutation evidence: emptying the body reddened the activation case and making the activation guard unconditional reddened the already-activated case; both mutants were confirmed on disk and in the dispatch table (active 2579) before the run.
+- Limitations: A single seeded state per path is compared; other field values are not swept.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: 
+
 ### `MenuWindow_Draw` @ `0x00424280`
 
 - Source: `src/menu/MenuWindow_Draw.c`
@@ -11506,7 +11554,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2347 retail-evidenced functions; only the entries
+1. Manually inspect the 2351 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
