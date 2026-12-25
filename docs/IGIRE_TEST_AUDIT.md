@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch15` at `e90414c48` - e90414c48 Activate Task_Broadcast native with differential coverage
-**Integration base:** `origin/develop` at `2aec8e9b0` (merge-base `b0db37304`)
+**Branch:** branch `swarm2700/indirect-call-batch15` at `8e03c5fb0` - 8e03c5fb0 Activate Task_Broadcast native with differential coverage
+**Integration base:** `origin/develop` at `b674007c9` (merge-base `2aec8e9b0`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -14,10 +14,10 @@
 | Active C11 natives | 2606 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 404 (404 names, 404 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2610 | tree |
+| `tests/native/test_*.py` files | 2614 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 99 | tree |
-| Test modules reaching the retail oracle | 2588 of 2769 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2592 of 2773 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -62,39 +62,22 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-29 test files exist on the integration base and are absent from this branch: **14** per-function native tests and **15** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+12 test files exist on the integration base and are absent from this branch: **9** per-function native tests and **3** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/camera/BinocularOverlay_New.json` | test module | 7ed86a7c0 Record the four constructor activations as VERIFIED with golden vectors |
-| `tests/golden/fadeout/FadeOut_SetRect.json` | test module | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/golden/human/SoldierFemale_DieUpdate.json` | test module | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/golden/human/SoldierPistol_DieUpdate.json` | test module | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/golden/human/SoldierRPG_DieUpdate.json` | test module | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/golden/human/Soldier_DieRun.json` | test module | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/golden/menu/ComputerObject_Create.json` | test module | 3bfe04bc9 Record QCube callback golden vectors at the merged tree |
-| `tests/golden/menu/ComputerObject_Delete.json` | test module | 3bfe04bc9 Record QCube callback golden vectors at the merged tree |
-| `tests/golden/menu/Computer_New.json` | test module | 7ed86a7c0 Record the four constructor activations as VERIFIED with golden vectors |
-| `tests/golden/menu/MenuManager_RefreshScreen.json` | test module | e3f469771 Activate four family-seed natives with string and menu fixtures |
-| `tests/golden/menu/MenuWindow_Changed.json` | test module | e3f469771 Activate four family-seed natives with string and menu fixtures |
-| `tests/golden/menu/StatusMessageScreen_New.json` | test module | 7ed86a7c0 Record the four constructor activations as VERIFIED with golden vectors |
-| `tests/golden/object/QCube_RemoveCallback.json` | test module | 3bfe04bc9 Record QCube callback golden vectors at the merged tree |
-| `tests/golden/render/PolyList_Render.json` | test module | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/golden/vehicle/Missile_ReadModelArg.json` | test module | e3f469771 Activate four family-seed natives with string and menu fixtures |
-| `tests/native/test_BinocularOverlay_New.py` | per-function test | 9ebeabb90 Activate four task constructors with allocator-parity differential |
-| `tests/native/test_ComputerObject_Create.py` | per-function test | 98522618c Activate QCube_RemoveCallback and ComputerObject callbacks |
-| `tests/native/test_ComputerObject_Delete.py` | per-function test | 98522618c Activate QCube_RemoveCallback and ComputerObject callbacks |
-| `tests/native/test_Computer_New.py` | per-function test | 9ebeabb90 Activate four task constructors with allocator-parity differential |
-| `tests/native/test_FadeOut_SetRect.py` | per-function test | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/native/test_HumanView_New.py` | per-function test | 9ebeabb90 Activate four task constructors with allocator-parity differential |
-| `tests/native/test_Missile_ReadModelArg.py` | per-function test | e3f469771 Activate four family-seed natives with string and menu fixtures |
-| `tests/native/test_PolyList_Render.py` | per-function test | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/native/test_QCube_RemoveCallback.py` | per-function test | 98522618c Activate QCube_RemoveCallback and ComputerObject callbacks |
-| `tests/native/test_SoldierFemale_DieUpdate.py` | per-function test | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/native/test_SoldierPistol_DieUpdate.py` | per-function test | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/native/test_SoldierRPG_DieUpdate.py` | per-function test | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/native/test_Soldier_DieRun.py` | per-function test | a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives |
-| `tests/native/test_StatusMessageScreen_New.py` | per-function test | 9ebeabb90 Activate four task constructors with allocator-parity differential |
+| `tests/golden/lzss/Lzss_InitTree.json` | test module | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
+| `tests/golden/lzss/Lzss_ReplaceNode.json` | test module | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
+| `tests/golden/qtask/Task_FindChild.json` | test module | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
+| `tests/native/test_Direct3DRender_CopyUV.py` | per-function test | d0eef8573 test(d3d): add Direct3DRender_CopyUV dedicated differential test |
+| `tests/native/test_Direct3DRender_DeinitModels.py` | per-function test | 213294799 Activate D3DQVertex_SetTextureStates and Direct3DRender_DeinitModels |
+| `tests/native/test_Direct3DRender_InitModels.py` | per-function test | ff217d652 test(igire): add dedicated tests for 736 remaining active natives |
+| `tests/native/test_Direct3DRender_Shutdown.py` | per-function test | c532e32e5 test(igire): add seeded-pointer tests for 68 more active natives |
+| `tests/native/test_Direct3DRender_UnloadModel.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
+| `tests/native/test_Lzss_InitTree.py` | per-function test | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
+| `tests/native/test_Lzss_ReplaceNode.py` | per-function test | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
+| `tests/native/test_Screen_RequestMode.py` | per-function test | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
+| `tests/native/test_Task_FindChild.py` | per-function test | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
 
 ## Test modules in this tree
 
@@ -102,8 +85,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 99 | 99 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2610 | 2610 | 2486 |
-| **total** | **2769** | **2769** | **2588** |
+| `native` | 2614 | 2614 | 2490 |
+| **total** | **2773** | **2773** | **2592** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -1493,7 +1476,9 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Lzss_ContractNode.py` | 2 | 2 | yes |
 | `tests/native/test_Lzss_Decompress.py` | 1 | 1 | yes |
 | `tests/native/test_Lzss_FindNextNode.py` | 2 | 2 | yes |
+| `tests/native/test_Lzss_InitTree.py` | 1 | 1 | yes |
 | `tests/native/test_Lzss_Register.py` | 1 | 2 | yes |
+| `tests/native/test_Lzss_ReplaceNode.py` | 1 | 1 | yes |
 | `tests/native/test_M16A2_Close.py` | 1 | 1 | yes |
 | `tests/native/test_M16A2_Config.py` | 1 | 1 | no |
 | `tests/native/test_M16A2_GetDataSize.py` | 1 | 1 | yes |
@@ -2062,6 +2047,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Screen_GetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_Screen_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Screen_New.py` | 1 | 1 | yes |
+| `tests/native/test_Screen_RequestMode.py` | 2 | 2 | yes |
 | `tests/native/test_Screen_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_ScriptInit.py` | 1 | 1 | yes |
 | `tests/native/test_Script_AllocRefs.py` | 1 | 1 | yes |
@@ -2441,6 +2427,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Task_FalseHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Task_FindAncestor.py` | 1 | 1 | yes |
 | `tests/native/test_Task_FindById.py` | 1 | 1 | yes |
+| `tests/native/test_Task_FindChild.py` | 2 | 2 | yes |
 | `tests/native/test_Task_FindLastChild.py` | 2 | 2 | yes |
 | `tests/native/test_Task_FindNext.py` | 2 | 2 | yes |
 | `tests/native/test_Task_FindPrev.py` | 2 | 2 | yes |

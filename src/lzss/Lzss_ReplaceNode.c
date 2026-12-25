@@ -17,29 +17,31 @@
 
 void Lzss_ReplaceNode(LzssNode * lzssNode, short int16Value, short int16Value2)
 {
-  int32_t tree = (int32_t)igi_guest_addr((const void *)(lzssNode));
+  rt_native_method_enter(0x00530580u, "Lzss_ReplaceNode", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lzssNode)), (uint64_t)(uint32_t)(int16Value), (uint64_t)(uint32_t)(int16Value2));
+  int32_t tree = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lzssNode)))));
   int32_t old = (int32_t)(int16Value);
   int32_t new = (int32_t)(int16Value2);
-  uint32_t * uintPtr1;
-  int32_t intValue2;
-  uint32_t * uintPtr3;
-  int32_t intValue4;
+  int32_t oldNode;
+  int32_t newNode;
+  int32_t sibling;
+  int32_t link;
 
-  uintPtr1 = (uint32_t *)(tree + old * 6);
-  intValue4 = (int32_t)*(int16_t *)(tree + old * 6);
-  intValue2 = tree + intValue4 * 6;
-  if (*(int16_t *)(tree + 2 + intValue4 * 6) == old) {
-    *(int16_t *)(intValue2 + 2) = new;
+  /* Each node is three 16-bit fields: sibling index, then the parent's +2 and +4 links. */
+  oldNode = tree + old * 6;
+  sibling = tree + (int32_t)*(int16_t *)igi_ptr((uintptr_t)(oldNode)) * 6;
+  if (*(int16_t *)igi_ptr((uintptr_t)(sibling + 2)) == old) {
+    *(int16_t *)igi_ptr((uintptr_t)(sibling + 2)) = new;
   }
   else {
-    *(int16_t *)(intValue2 + 4) = new;
+    *(int16_t *)igi_ptr((uintptr_t)(sibling + 4)) = new;
   }
-  uintPtr3 = (uint32_t *)(tree + new * 6);
-  *uintPtr3 = *uintPtr1;
-  *(uint16_t *)(uintPtr3 + 1) = *(uint16_t *)(uintPtr1 + 1);
-  *(int16_t *)igi_ptr((uintptr_t)(tree + *(int16_t *)((intptr_t)uintPtr3 + 2) * 6)) = new;
-  *(int16_t *)(tree + *(int16_t *)(uintPtr3 + 1) * 6) = new;
-  *(uint16_t *)uintPtr1 = 0;
+  newNode = tree + new * 6;
+  *(uint32_t *)igi_ptr((uintptr_t)(newNode)) = *(uint32_t *)igi_ptr((uintptr_t)(oldNode));
+  *(uint16_t *)igi_ptr((uintptr_t)(newNode + 4)) = *(uint16_t *)igi_ptr((uintptr_t)(oldNode + 4));
+  link = (int32_t)*(int16_t *)igi_ptr((uintptr_t)(newNode + 2));
+  *(int16_t *)igi_ptr((uintptr_t)(tree + link * 6)) = new;
+  link = (int32_t)*(int16_t *)igi_ptr((uintptr_t)(newNode + 4));
+  *(int16_t *)igi_ptr((uintptr_t)(tree + link * 6)) = new;
+  *(uint16_t *)igi_ptr((uintptr_t)(oldNode)) = 0;
   return;
-
 }

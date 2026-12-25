@@ -17,23 +17,23 @@
 
 void Lzss_InitTree(LzssNode * lzssNode, short int16Value)
 {
-  uint32_t * tree = (uint32_t *)igi_ptr((uintptr_t)(lzssNode));
+  rt_native_method_enter(0x00530470u, "Lzss_InitTree", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lzssNode)), (uint64_t)(uint32_t)(int16Value));
+  uint32_t tree = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lzssNode)))));
   int32_t result = (int32_t)(int16Value);
-  uint16_t * uintPtr1;
   int32_t intValue2;
-  uint32_t * uintPtr3;
+  uint32_t cursor;
 
-  uintPtr3 = tree;
+  /* Retail clears 0xc01 dwords plus one word, writes the root index word at
+   * +0x3004 and marks the node at index `result` (6 bytes each) as a 0x800 leaf. */
+  cursor = tree;
   for (intValue2 = 0xc01; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr3 = 0;
-    uintPtr3 = uintPtr3 + 1;
+    *((uint32_t *)igi_ptr((uintptr_t)(cursor))) = 0;
+    cursor = cursor + 4;
   }
-  *(uint16_t *)uintPtr3 = 0;
-  *(int16_t *)(tree + 0xc01) = result;
-  uintPtr1 = (uint16_t *)((int32_t)tree + result * 6);
-  *uintPtr1 = 0x800;
-  uintPtr1[2] = 0;
-  uintPtr1[1] = 0;
+  *((uint16_t *)igi_ptr((uintptr_t)(cursor))) = 0;
+  *((int16_t *)igi_ptr((uintptr_t)(tree + 0xc01 * 4))) = (int16_t)(result);
+  *((uint16_t *)igi_ptr((uintptr_t)(tree + result * 6))) = 0x800;
+  *((uint16_t *)igi_ptr((uintptr_t)(tree + result * 6 + 4))) = 0;
+  *((uint16_t *)igi_ptr((uintptr_t)(tree + result * 6 + 2))) = 0;
   return;
-
 }
