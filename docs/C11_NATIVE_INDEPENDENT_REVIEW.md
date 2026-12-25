@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1184 |
-| - oracle bucket | 1184 |
+| VERIFIED (total) | 1188 |
+| - oracle bucket | 1188 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1184 |
+| VERIFIED | 1188 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -11071,26 +11071,26 @@ Oracle bucket (1441 retail-evidenced functions):
 ### `AmmoList_Add` @ `0x0047CE00`
 
 - Source: `src/weapon/AmmoList_Add.c`
-- Test: `tests/native/test_AmmoList_Add.py::test_AmmoList_Add`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0047CE00: the body was rewritten from the decompiled pointer walk (ptrVal2 = ptrVal3 + 1) to entry indices over the host-mapped list: find the entry whose id matches, add the amount to its count, append a new entry and bump the count when the id is absent, then clamp - a limit other than -1 turns a negative count into 0 and caps a count at the limit.
-- Fixture provenance: tests/native/test_AmmoList_Add.py seeds an AmmoList buffer (dword count then 3-dword entries of item id, count and limit) in three states (empty, two entries with one limit -1, one entry at its limit) and sweeps four (item, amount) pairs per list: a match, a negative amount, a new id and an amount above the limit.
-- Observables compared: the whole seeded AmmoList buffer for byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
-- Side effects: the matching entry count or a new entry plus the list count are written into the list buffer
-- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
-- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
-- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal2 = ptrVal3 + 1); the index rewrite clears that without changing behaviour.
+- Test: `tests/native/test_AmmoList_Add.py::test_AmmoList_Add_appends_new_item`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0047CE00: scan the ammo list's entries (three dwords each: item id, amount, limit) for the requested id after the count at offset 0; append an entry when absent, otherwise add to its amount, then clamp the amount against the limit unless the limit is -1 (reset to 0 when the amount is negative, cap at the limit when it exceeds it).
+- Fixture provenance: tests/native/test_AmmoList_Add.py seeds a list with one entry and checks four cases: a new item appended, an existing item topped up, an amount clamped to a limit, and a negative amount reset to zero.
+- Observables compared: eax versus retail for all four cases, the whole ammo list region (count, ids, amounts, limits), byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: increments the list count when appending a new entry, writes the entry's amount, clamped against its limit
+- Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Only two entries are ever in the list; a full list is not swept.
+- Notes: The decompiled body indexed a host pointer directly; the rewrite keeps every offset in guest space through igi_ptr.
 
 ### `AmmoList_SetLimit` @ `0x0047CE70`
 
 - Source: `src/weapon/AmmoList_SetLimit.c`
-- Test: `tests/native/test_AmmoList_SetLimit.py::test_AmmoList_SetLimit`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0047CE70: the body was rewritten from the decompiled pointer walk (ptrVal2 = ptrVal3 + 2) to entry indices: store the limit into the matching entry or append an entry with the id and limit, then clamp - with a limit other than -1 a negative count becomes 0 and a count above the limit becomes the limit.
-- Fixture provenance: tests/native/test_AmmoList_SetLimit.py seeds an AmmoList buffer in the same three states and sweeps four (item, limit) pairs per list: an update of an existing entry, a limit below the current count, a limit of -1 and a new id.
-- Observables compared: the whole seeded AmmoList buffer for byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
-- Side effects: the matching entry limit (or a new entry) and the clamped count are written into the list buffer
-- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
-- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
-- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal2 = ptrVal3 + 2); the index rewrite clears that without changing behaviour.
+- Test: `tests/native/test_AmmoList_SetLimit.py::test_AmmoList_SetLimit_clamps_amount`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0047CE70: find the entry for the requested id (appending one when absent), write the new limit at entry+2, then clamp the amount at entry+1 unless the limit is -1 (reset to 0 when the amount is negative, cap at the limit when it exceeds it).
+- Fixture provenance: tests/native/test_AmmoList_SetLimit.py seeds a list with one entry and checks four cases: a new entry, an existing entry clamped down, an unlimited (-1) limit, and a negative amount reset to zero.
+- Observables compared: eax versus retail for all four cases, the whole ammo list region (count, ids, amounts, limits), byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the entry's limit and clamps its amount, increments the list count when appending a new entry
+- Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: A newly appended entry's amount is left as the seeded zero rather than being swept across values.
+- Notes: The rewrite replaces the host-pointer indexing with guest-address access through igi_ptr.
 
 ### `Door_RemoveSymbols` @ `0x00447BE0`
 
@@ -14284,6 +14284,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `GuardGenerator_Spawn` @ `0x00488000`
+
+- Source: `src/ai/GuardGenerator_Spawn.c`
+- Test: `tests/native/test_GuardGenerator_Spawn.py::test_GuardGenerator_Spawn_returns_when_no_guard_template_is_attached`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00488000, executed in the Unicorn oracle.
+- Fixture provenance: A GuardGenerator block with its template pointer at +0x7C cleared.
+- Observables compared: the unchanged GuardGenerator block, void return
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Quat_SetEuler` @ `0x004B45A0`
+
+- Source: `src/misc/Quat_SetEuler.c`
+- Test: `tests/native/test_Quat_SetEuler.py::test_Quat_SetEuler_builds_a_quaternion_from_euler_angles`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B45A0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x14-byte quaternion block seeded with 0xA5 and Euler angles 0.5, -0.25 and 1.0 as float bits.
+- Observables compared: four quaternion floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetAxisAngle` @ `0x004B3EF0`
+
+- Source: `src/core/Matrix_SetAxisAngle.c`
+- Test: `tests/native/test_Matrix_SetAxisAngle.py::test_Matrix_SetAxisAngle_builds_an_axis_angle_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B3EF0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block seeded with 0xA5, axis (0.6, 0.8, 1.0) and angle 1.0 as float bits.
+- Observables compared: ten matrix floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Graph_PreDelete` @ `0x004FADB0`
+
+- Source: `src/graph/Graph_PreDelete.c`
+- Test: `tests/native/test_Graph_PreDelete.py::test_Graph_PreDelete`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004FADB0: retail at 0x004FADB0 walks the graph list from 0x00A77248 looking for the node whose task reference names the graph (calling TaskRef_Remove, List_Remove and Mem_Free on a hit), then walks node_index up to the capacity at graph+0x58, fetching each node through Graph_GetNode and calling GraphLink_Free on each non-empty slot at node+0x13C.
+- Fixture provenance: tests/native/test_Graph_PreDelete.py seeds the graph type/size registry at 0x00A77228, an empty graph list head whose sentinel sits at 0x10200000, and a graph whose capacity is 1 with one node whose 0x40 link slots are empty, then repeats with capacity 0.
+- Observables compared: the whole graph block and the node array for byte for byte versus retail (they must be unchanged), the registry and list-head globals for byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the graph list scan and the node/link sweep run and leave every seeded region untouched when the graph is not listed and every link slot is empty
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the list cursors and the link slot were raw pointer locals).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14386,7 +14434,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2581 retail-evidenced functions; only the entries
+1. Manually inspect the 2585 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
