@@ -23216,6 +23216,174 @@
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
    "reviewed_at": "2026-12-25"
+  },
+  "ToggleBox_Save": {
+   "test_node": "tests/native/test_ToggleBox_Save.py::test_ToggleBox_Save_forwards_the_list_with_one_argument",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0041E500: .",
+   "fixture_provenance": "Seeds MenuWindow_GetSaveEvent at 0x0053B918 with a non-zero event byte, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.",
+   "observables": [
+    "the handler receives the list-head pointer alone; the empty list calls nothing."
+   ],
+   "side_effects": [
+    "checks VarString_HasExpr on the control +0xfc, evaluates through MenuExpr_Eval when set, then walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with one argument."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
+  },
+  "Human_AIEventHandler": {
+   "test_node": "tests/native/test_Human_AIEventHandler.py::test_Human_AIEventHandler_forwards_when_the_human_differs",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0045FDA0: .",
+   "fixture_provenance": "Seeds HumanAI_GetEventSlot at 0x0053C922 with a non-0xFF event byte, the 0x00A96AE0 handler slot, a head/node list and a message whose +0x14/+0x18 slots do not match the human; further cases match both slots (skip) and leave the list empty.",
+   "observables": [
+    "the handler receives the list-head pointer and the message pointer; a message whose two slots both equal the human calls nothing."
+   ],
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments only when the human differs from message+0x14 or message+0x18."
+   ],
+   "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
+  },
+  "Vehicle_Activate": {
+   "test_node": "tests/native/test_Vehicle_Activate.py::test_Vehicle_Activate_dispatches_the_object_and_the_carrier_list",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F43E0: .",
+   "fixture_provenance": "Seeds World_GetEvent0 at 0x00548176, RigidDynCubeObj_GetType at 0x00547F42, the 0x00A96AE0 slots for the vehicle dispatch and the carrier walk, a carrier at vehicle+0xe8 and a head/node list; a second case omits the carrier.",
+   "observables": [
+    "the vehicle itself is dispatched with the message pointer, the activation byte +0x745 becomes 1, and the carrier list walk passes the list head and the message pointer."
+   ],
+   "side_effects": [
+    "stores the +0x745 byte, dispatches the vehicle through the 0x00A96AE0 table at event0*0x180 + type, reads the carrier head at [vehicle+0xe8]+8, then walks it with the same handler table."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
+  },
+  "Vehicle_Deactivate": {
+   "test_node": "tests/native/test_Vehicle_Deactivate.py::test_Vehicle_Deactivate_dispatches_the_object_and_the_carrier_list",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F44A0: .",
+   "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177, RigidDynCubeObj_GetType at 0x00547F42, the 0x00A96AE0 slots for the carrier walk and the vehicle dispatch, a carrier at vehicle+0xe8 and a head/node list; a second case omits the carrier.",
+   "observables": [
+    "the carrier list walk passes the list head and the message pointer, then the vehicle itself is dispatched with the message pointer; the activation byte +0x745 becomes 0."
+   ],
+   "side_effects": [
+    "clears the +0x745 byte, reads the carrier head at [vehicle+0xe8]+8 and walks it through the 0x00A96AE0 table with event 1, then dispatches the vehicle at event1*0x180 + type."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
+  },
+  "ExplodeObject_LeaveWorldHandler": {
+   "test_node": "tests/native/test_ExplodeObject_LeaveWorldHandler.py::test_ExplodeObject_LeaveWorldHandler_forwards_then_removes_the_object",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004824C0: .",
+   "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.",
+   "observables": [
+    "the handler receives the list-head pointer and the caller data pointer; the object is removed from the world afterwards and its +0x234 byte is cleared."
+   ],
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs Sector_RemoveObject, DynCube_Remove(*dataPtr, object) and clears the +0x234 byte."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
+  },
+  "DynCubeObj_DeactivateHandler": {
+   "test_node": "tests/native/test_DynCubeObj_DeactivateHandler.py::test_DynCubeObj_DeactivateHandler_forwards_then_removes_the_object",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C5A10: .",
+   "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.",
+   "observables": [
+    "the handler receives the list-head pointer and the caller data pointer; the object is removed from the world afterwards."
+   ],
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs DynCube_Remove(*dataPtr, task)."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
+  },
+  "SCamera_WorldRemove": {
+   "test_node": "tests/native/test_SCamera_WorldRemove.py::test_SCamera_WorldRemove_forwards_then_removes_the_object",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00443450: .",
+   "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.",
+   "observables": [
+    "the handler receives the list-head pointer and the caller data pointer; the object is removed from the sector and the world afterwards."
+   ],
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs Sector_RemoveObject and DynCube_Remove(*dataPtr, object)."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
+  },
+  "Sector_WorldRemove": {
+   "test_node": "tests/native/test_Sector_WorldRemove.py::test_Sector_WorldRemove_forwards_then_removes_the_object",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DE800: .",
+   "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a carrier at sector+0xe8 holding the list head at carrier+8, and a head/node list; a second case leaves the list empty.",
+   "observables": [
+    "the handler receives the list-head pointer and the caller data pointer; the sector objects are removed first and the empty list calls nothing."
+   ],
+   "side_effects": [
+    "runs Sector_RemoveAllObjects, then walks the carrier+8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",

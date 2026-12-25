@@ -15,39 +15,31 @@
  */
 #include "menu.h"
 
-void ToggleBox_Save(ToggleBox * toggleBox)
+void ToggleBox_Save(ToggleBox * obj)
 {
-  int32_t textBox = (int32_t)igi_guest_addr((const void *)(toggleBox));
-  int32_t * ptrVal1;
-  char expr;
-  uint32_t uintValue3;
-  int32_t saveEvent;
-  uint32_t * uintPtr5;
-
-  expr = VarString_HasExpr((VarString *)(uintptr_t)(textBox + 0xfc));
-  if (expr != '\0') {
-    MenuExpr_Eval(textBox + 0xfc,textBox);
-  }
-  uintPtr5 = *(uint32_t **)(textBox + 8);
-  if ((*uintPtr5 != 0) && (uintPtr5 != (uint32_t *)0x0)) {
+  rt_native_method_enter(0x0041E500u, "ToggleBox_Save", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(obj)));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(obj));
+  if (VarString_HasExpr((VarString *)igi_ptr((uintptr_t)(task + 0xFCu))) != 0)
+    (void)MenuExpr_Eval((int32_t)(task + 0xFCu));
+  uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(task + 8u));
+  if (node != 0u && *(uint32_t *)igi_ptr((uintptr_t)node) != 0u) {
     do {
-      ptrVal1 = (int32_t *)*uintPtr5;
-      if (ptrVal1 == (int32_t *)0x0) {
-        uintValue3 = 0;
+      uint32_t first = *(uint32_t *)igi_ptr((uintptr_t)node);
+      uint32_t value = 0u;
+      if (first != 0u && *(uint32_t *)igi_ptr((uintptr_t)first) != 0u)
+        value = first;
+      *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6E0u + globalData_00afa7e0 * 4u)) = value;
+      globalData_00afa7e0 = globalData_00afa7e0 + 1u;
+      uint32_t event_id = MenuWindow_GetSaveEvent();
+      uint32_t event_slot = event_id * 0x180u + (uint32_t)(uint16_t)*(uint32_t *)igi_ptr((uintptr_t)(node + 0x1cu));
+      GuestCodePointer handler = igi_guest_code_pointer(0x00A96AE0u + event_slot * 4u);
+      if (handler != 0u) {
+        uint32_t arguments[2] = { node, 0u };
+        (void)igi_call_guest(handler, 1u, arguments);
       }
-      else {
-        uintValue3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
-      }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue3;
-      globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      saveEvent = MenuWindow_GetSaveEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[saveEvent * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[saveEvent * 0x180 + (uint32_t)(uint16_t)uintPtr5[7]])(uintPtr5);
-      }
-      globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uintPtr5 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uintPtr5 != (uint32_t *)0x0);
+      globalData_00afa7e0 = globalData_00afa7e0 - 1u;
+      node = *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6E0u + globalData_00afa7e0 * 4u));
+    } while (node != 0u);
   }
   return;
-
 }

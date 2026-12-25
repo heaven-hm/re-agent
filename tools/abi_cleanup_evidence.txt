@@ -1007,3 +1007,11 @@ HumanView_SetWeaponAngles	0x004647A0	cdecl	c3 at 0x004647C8 -- `ret` with no imm
 ComputerButtonItem_SetPos	0x0046B7D0	cdecl	c3 at 0x0046B7EC -- `ret` with no immediate, cdecl
 Rain_SetAlpha	0x00499FA0	cdecl	c3 at 0x00499FCC -- `ret` with no immediate, cdecl
 Mtp_FindChunk	0x004CEAA0	cdecl	ret at 0x004CEB98 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+ToggleBox_Save	0x0041E500	cdecl	c3 (`ret`) at 0041E593 -- cdecl return with no immediate; the callee pops no arguments
+Human_AIEventHandler	0x0045FDA0	cdecl	c3 (`ret`) at 0045FE2A -- cdecl return with no immediate; the callee pops no arguments
+Vehicle_Activate	0x004F43E0	cdecl	c3 (`ret`) at 004F449B -- cdecl return with no immediate; the callee pops no arguments
+Vehicle_Deactivate	0x004F44A0	cdecl	c3 (`ret`) at 004F455F -- cdecl return with no immediate; the callee pops no arguments
+ExplodeObject_LeaveWorldHandler	0x004824C0	cdecl	c3 (`ret`) at 0048255B -- cdecl return with no immediate; the callee pops no arguments
+DynCubeObj_DeactivateHandler	0x004C5A10	cdecl	c3 (`ret`) at 004C5A9E -- cdecl return with no immediate; the callee pops no arguments
+SCamera_WorldRemove	0x00443450	cdecl	c3 (`ret`) at 004434E4 -- cdecl return with no immediate; the callee pops no arguments
+Sector_WorldRemove	0x004DE800	cdecl	c3 (`ret`) at 004DE893 -- cdecl return with no immediate; the callee pops no arguments
