@@ -20829,6 +20829,54 @@
    "source_inspected": true,
    "test_node": "tests/native/test_MenuScreen_Deactivate.py::test_MenuScreen_Deactivate_removes_its_symbols",
    "test_result": "Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: emptying the body reddened the active case; for guard-bearing handlers replacing the activation guard with if (1) reddened the inactive case, and for the unconditional SmoothQTask_Deactivate a duplicate-symbol mutant reddened the case; every mutant was confirmed on disk and in the dispatch table (active 2572) before the run."
+  },
+  "PhysicsObjType_Find": {
+   "test_node": "tests/native/test_PhysicsObjType_Find.py::test_PhysicsObjType_Find",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004EE140: walks the table from index 0 to the count (re-reading the count each iteration), comparing the entry name with the lookup two bytes at a time and returning the first equal entry; the decompiled body advanced raw byte pointers (bytePtr3 = bytePtr3 + 2) and was rewritten to guest addresses with igi_ptr() and a byte offset.",
+   "fixture_provenance": "tests/native/test_PhysicsObjType_Find.py seeds the physics-object-type table (count at 0x00A5EFD8, two entries at 0x00A5EFE0 + index * 0x2D8 with the name at +0x138 set to default and box) and sweeps five lookups: each name, a miss, a longer name and an empty name.",
+   "observables": [
+    "the return (eax, the matching entry pointer or NULL) versus retail",
+    "the seeded table and lookup bytes for byte versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "none: the function only reads the table and the lookup string"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (bytePtr3 = bytePtr3 + 2).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
+  },
+  "WeaponType_FindByKey": {
+   "test_node": "tests/native/test_WeaponType_FindByKey.py::test_WeaponType_FindByKey",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00413C00: walks the table from index 0 to the count, comparing the entry key with the lookup two bytes at a time and returning the first equal entry; the decompiled body advanced raw byte pointers (bytePtr4 = bytePtr4 + 2) and was rewritten to guest addresses with igi_ptr() and a byte offset.",
+   "fixture_provenance": "tests/native/test_WeaponType_FindByKey.py seeds the weapon-type table (count at 0x0057B18C, two entries at 0x56E258 + index * 0x6E8 with the key at +0x61C set to AK47 and M16) and sweeps five lookups: each key, a miss, a longer key and an empty key.",
+   "observables": [
+    "the return (eax, the matching entry pointer or NULL) versus retail",
+    "the seeded table and lookup bytes for byte versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "none: the function only reads the table and the lookup string"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (bytePtr4 = bytePtr4 + 2).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",
