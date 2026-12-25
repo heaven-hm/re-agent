@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1017 |
-| - oracle bucket | 1017 |
+| VERIFIED (total) | 1019 |
+| - oracle bucket | 1019 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1017 |
+| VERIFIED | 1019 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -12280,6 +12280,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal1 = volume + 1); crt_free (0x004A6A50, the imported HeapFree) is faked on both sides so the list walk is what is compared.
 
+### `Display_Snapshot` @ `0x00491D80`
+
+- Source: `src/display/Display_Snapshot.c`
+- Test: `tests/native/test_Display_Snapshot.py::test_Display_Snapshot_builds_render_node_and_calls_primitive_draw`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00491d80: 00491d80 sub esp, 0x10; 00491d83 call 0x491dd0; 00491d88 mov dword ptr [esp + 4], eax; 00491d8c mov eax, dword ptr [esp + 0x14]; 00491d90 lea ecx, [esp]; 00491d94 mov dword ptr [esp + 0xc], eax; 00491d98 push ecx; 00491d99 call 0x497860; 00491d9e add esp, 0x14; 00491da1 ret. The rewritten body backs the removed mixed stack array/scalar locals with guest scratch_alloc so the callees see guest addresses.
+- Fixture provenance: tests/native/test_Display_Snapshot.py seeds globalData_0054233c (the snapshot primitive id) at 0x0054233C, passes destination 0x00B21000, and fakes Primitive_Draw (0x00497860) with no argument capture so the dispatch table is not dereferenced. The h.check case compares the snapshot global and the boundary effects against the US retail oracle.
+- Observables compared: eax (void return) versus retail, globalData_0054233c unchanged, the call to Primitive_Draw issued on both sides
+- Side effects: Primitive_Draw is faked in the fixture; the native writes the RenderNode into guest scratch memory
+- Test result: Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: removing the Primitive_Draw call reddened the case; the mutant was confirmed on disk and in the dispatch table (active 2660) before the run.
+- Limitations: Primitive_Draw is faked with no argument capture, so the RenderNode stores (node+4 snapshot primitive, node+0xc destination) are not directly compared through the faked call: the node pointer is guest scratch on our side and a stack pointer in the oracle.; One destination argument is compared.
+- Notes: 
+
+### `HumanAI_SendSimple` @ `0x00450D80`
+
+- Source: `src/human/HumanAI_SendSimple.c`
+- Test: `tests/native/test_HumanAI_SendSimple.py::test_HumanAI_SendSimple_builds_message_and_calls_humanai_send`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450d80: 00450d80 sub esp, 0x1c; 00450d83 mov eax, dword ptr [esp + 0x24]; 00450d87 mov ecx, dword ptr [esp + 0x28]; 00450d8b mov dword ptr [esp], eax; 00450d8f xor eax, eax; 00450d91 mov dword ptr [esp + 0x18], eax; 00450d95 mov dword ptr [esp + 0x14], eax; 00450d99 mov dword ptr [esp + 0x10], eax; 00450d9d mov eax, dword ptr [esp + 0x20]; 00450da1 lea edx, [esp]; 00450da5 mov dword ptr [esp + 8], ecx; 00450da9 push edx; 00450daa push eax; 00450dab call 0x450d50; 00450db0 add esp, 0x24; 00450db3 ret. The rewritten body backs the removed mixed stack array/scalar locals with guest scratch_alloc so the callees see guest addresses.
+- Fixture provenance: tests/native/test_HumanAI_SendSimple.py seeds a 0x40-byte Task at 0x00B21000 with message type 2 at +0x1c, event slot 0x0053C922 = 0, and the event dispatch entry at 0x00A96AE8 to DiscardTerrain_Visit (0x0052C0B0), which sets 0x00B12BB8 to 1. The h.check case compares the task and dispatch regions and the handler's global write against the US retail oracle. HumanAI_Send executes a real handler on both sides rather than being faked, because fakes only replace guest-dispatch calls.
+- Observables compared: eax held by tools/ret_mask_holds.txt (body returns the callee residual eax), Task region unchanged, event dispatch table unchanged, DiscardTerrain_Visit global 0x00B12BB8 becomes 1
+- Side effects: HumanAI_Send dispatches through the event table to DiscardTerrain_Visit, which writes globalData_00b12bb8 = 1
+- Test result: Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: removing the HumanAI_Send call reddened the case with mem@00B12BB8(src=00000000,retail=00000001); the mutant was confirmed on disk and in the dispatch table (active 2660) before the run.
+- Limitations: The AIMessage contents built in guest scratch are not directly compared: the message pointer is guest scratch on our side and a stack pointer in the oracle, so the dispatched handler sees the pointer but the contents are only implied by the matching handler side effect.; eax is masked by the recorded ret-mask hold because retail returns the callee residual eax and no caller reads it.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -12382,7 +12406,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2420 retail-evidenced functions; only the entries
+1. Manually inspect the 2422 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
