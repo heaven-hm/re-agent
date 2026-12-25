@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 836 |
-| - oracle bucket | 836 |
+| VERIFIED (total) | 837 |
+| - oracle bucket | 837 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 836 |
+| VERIFIED | 837 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10108,6 +10108,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The pending array is seeded with dummy dwords; no real Light objects are involved.
 - Notes: The decompiled body returned a literal 0; retail leaves eax from `lea eax,[eax*4+0xb01a00]`, so the body now returns that base address. Gate-fail row cleared through tools/gate_fail_differential_evidence.txt.
 
+### `Wildcard_Find` @ `0x004B09C0`
+
+- Source: `src/misc/Wildcard_Find.c`
+- Test: `tests/native/test_Wildcard_Find.py::test_Wildcard_Find`
+- Oracle provenance: US retail 0x004B09C0: `mov eax,[esp+0x10]` / `sub esp,0x200` / `lea ecx,[esp]` / push eax / push ecx / call 0x4b08f0 (Wildcard_ToRegex) / then six pushes from the stack frame and call 0x4b0850 (Regex_Find) / `add esp,0x220` / `ret`; the result is whatever Regex_Find leaves in eax.
+- Fixture provenance: Four cases pass start/end/group out pointers, a wildcard and a text string (s_*.txt vs s_abc.txt, *.txt vs readme.doc, GO*.txt vs goabc.TXT with nocase=1, a?c vs abc) and watch the three out pointers.
+- Observables compared: eax (the Regex_Find result) versus retail, the regex text built from the wildcard through the scratch buffer, the start/end/group out pointers
+- Side effects: c, o, m, p, i, l, e, s,  , t, h, e,  , w, i, l, d, c, a, r, d,  , i, n, t, o,  , t, h, e,  , r, e, g, e, x,  , e, n, g, i, n, e, ', s,  , g, l, o, b, a, l, s,  , a, n, d,  , r, u, n, s,  , t, h, e,  , m, a, t, c, h
+- Test result: 4 dedicated cases passed against the retail oracle; golden vector recorded.
+- Limitations: The wildcard buffer lives in guest scratch (the private scratch range is exempt from the differential).
+- Notes: Local stack array (512-byte frame buffer) replaced by scratch_alloc; the decompiled body returned a literal 0 where retail returns Regex_Find's eax.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10210,7 +10222,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2239 retail-evidenced functions; only the entries
+1. Manually inspect the 2240 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

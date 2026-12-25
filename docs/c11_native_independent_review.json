@@ -284945,6 +284945,122 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "Wildcard_Find",
+   "address": "0x004B09C0",
+   "module": "misc",
+   "source": "src/misc/Wildcard_Find.c",
+   "signature": "int Wildcard_Find(int * intPtr, int * intPtr2, int * intPtr3, const char * text2, const char * str, int intValue)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Wildcard_Find.py::test_Wildcard_Find"
+   ],
+   "test_files": [
+    "tests/native/test_Wildcard_Find.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Wildcard_Find.py::test_Wildcard_Find": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Wildcard_Find.py"
+    ],
+    "watch": [
+     "tests/native/test_Wildcard_Find.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Wildcard_Find.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004B09C0: Wildcard_Find"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/Wildcard_Find.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 local-stack-array slice",
+    "review_commit": "1c28c69f0",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Wildcard_Find.py::test_Wildcard_Find",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail 0x004B09C0: `mov eax,[esp+0x10]` / `sub esp,0x200` / `lea ecx,[esp]` / push eax / push ecx / call 0x4b08f0 (Wildcard_ToRegex) / then six pushes from the stack frame and call 0x4b0850 (Regex_Find) / `add esp,0x220` / `ret`; the result is whatever Regex_Find leaves in eax.",
+    "fixture_provenance": "Four cases pass start/end/group out pointers, a wildcard and a text string (s_*.txt vs s_abc.txt, *.txt vs readme.doc, GO*.txt vs goabc.TXT with nocase=1, a?c vs abc) and watch the three out pointers.",
+    "observables": [
+     "eax (the Regex_Find result) versus retail",
+     "the regex text built from the wildcard through the scratch buffer",
+     "the start/end/group out pointers"
+    ],
+    "side_effects": "compiles the wildcard into the regex engine's globals and runs the match",
+    "test_result": "4 dedicated cases passed against the retail oracle; golden vector recorded.",
+    "limitations": [
+     "The wildcard buffer lives in guest scratch (the private scratch range is exempt from the differential)."
+    ],
+    "notes": "Local stack array (512-byte frame buffer) replaced by scratch_alloc; the decompiled body returned a literal 0 where retail returns Regex_Find's eax.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -287225,8 +287341,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 836,
-  "VERIFIED_oracle_bucket": 836,
+  "VERIFIED_total": 837,
+  "VERIFIED_oracle_bucket": 837,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -287234,7 +287350,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2492
+  "total_records": 2493
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -287248,7 +287364,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 836,
+  "VERIFIED": 837,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,

@@ -15,18 +15,32 @@
  */
 #include "misc.h"
 
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
+
 int Wildcard_Find(int * intPtr, int * intPtr2, int * intPtr3, const char * text2, const char * str, int intValue)
 {
-  uint32_t start = (uint32_t)igi_guest_addr((const void *)(intPtr));
-  uint32_t end = (uint32_t)igi_guest_addr((const void *)(intPtr2));
-  uint32_t groups = (uint32_t)igi_guest_addr((const void *)(intPtr3));
-  uint32_t wildcard = (uint32_t)igi_guest_addr((const void *)(text2));
-  uint32_t text = (uint32_t)igi_guest_addr((const void *)(str));
+  rt_native_method_enter(0x004B09C0u, "Wildcard_Find", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(str)), (uint64_t)(uint32_t)(intValue));
+  rt_native_method_enter(0x004B09C0u, "Wildcard_Find", 6u,
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr))))),
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr2))))),
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr3))))),
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text2))))),
+                         (uint64_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((str))))),
+                         (uint64_t)(uint32_t)(intValue));
+  uint32_t start = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr)))));
+  uint32_t end = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr2)))));
+  uint32_t groups = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((intPtr3)))));
+  uint32_t wildcard = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text2)))));
+  uint32_t text = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((str)))));
   uint32_t nocase = (uint32_t)(intValue);
-  uint8_t localVar_200 [512];
+  uint32_t regexBuffer;
 
-  Wildcard_ToRegex((char *)(uintptr_t)(localVar_200), (const char *)(uintptr_t)(wildcard));
-  Regex_Find((int *)(uintptr_t)(start), (int *)(uintptr_t)(end), (int *)(uintptr_t)(groups), (const char *)(uintptr_t)(localVar_200), (const char *)(uintptr_t)(text), (int)(nocase));
-  return (int)(0);
-
+  /* Retail builds the regex text in a 512-byte local frame buffer (`sub esp,0x200`);
+     Wildcard_ToRegex fills it and Regex_Find reads it, so the buffer lives in guest scratch. */
+  regexBuffer = scratch_alloc(512, 4);
+  Wildcard_ToRegex((char *)igi_ptr((uintptr_t)regexBuffer), (const char *)igi_ptr((uintptr_t)wildcard));
+  /* Retail returns whatever Regex_Find leaves in eax; the decompiled body discarded it. */
+  return Regex_Find((int *)igi_ptr((uintptr_t)start), (int *)igi_ptr((uintptr_t)end),
+                    (int *)igi_ptr((uintptr_t)groups), (const char *)igi_ptr((uintptr_t)regexBuffer),
+                    (const char *)igi_ptr((uintptr_t)text), (int)(nocase));
 }

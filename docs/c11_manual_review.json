@@ -18709,6 +18709,27 @@
       "notes": "The float parameter is uint32_t decay_bits (the value is stored as dwords); gate-fail row cleared through tools/gate_fail_differential_evidence.txt.",
       "accepted": true,
       "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 gate-fail slice"
+    },
+    "Wildcard_Find": {
+      "reviewed_at": "2026-12-25",
+      "accepted": true,
+      "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 local-stack-array slice",
+      "test_node": "tests/native/test_Wildcard_Find.py::test_Wildcard_Find",
+      "source_inspected": true,
+      "retail_disassembly_inspected": true,
+      "oracle_provenance": "US retail 0x004B09C0: `mov eax,[esp+0x10]` / `sub esp,0x200` / `lea ecx,[esp]` / push eax / push ecx / call 0x4b08f0 (Wildcard_ToRegex) / then six pushes from the stack frame and call 0x4b0850 (Regex_Find) / `add esp,0x220` / `ret`; the result is whatever Regex_Find leaves in eax.",
+      "fixture_provenance": "Four cases pass start/end/group out pointers, a wildcard and a text string (s_*.txt vs s_abc.txt, *.txt vs readme.doc, GO*.txt vs goabc.TXT with nocase=1, a?c vs abc) and watch the three out pointers.",
+      "observables": [
+        "eax (the Regex_Find result) versus retail",
+        "the regex text built from the wildcard through the scratch buffer",
+        "the start/end/group out pointers"
+      ],
+      "side_effects": "compiles the wildcard into the regex engine's globals and runs the match",
+      "test_result": "4 dedicated cases passed against the retail oracle; golden vector recorded.",
+      "limitations": [
+        "The wildcard buffer lives in guest scratch (the private scratch range is exempt from the differential)."
+      ],
+      "notes": "Local stack array (512-byte frame buffer) replaced by scratch_alloc; the decompiled body returned a literal 0 where retail returns Regex_Find's eax."
     }
   },
   "reviewed_at": "2026-12-25",
