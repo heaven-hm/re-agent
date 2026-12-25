@@ -42,8 +42,8 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2584,
-  "measured_head": "merge of develop ca0399103 with x87 batch 12 proj30",
+  "active": 2588,
+  "measured_head": "merge of develop 847b86861 with x87 batch 12 proj30",
   "measured_at": "2026-12-25",
   "source": "build/gen/src_dispatch.c from a configure of the merged head (FadeOut_SetRect, Soldier_DieRun, SoldierFemale_DieUpdate, SoldierPistol_DieUpdate, SoldierRPG_DieUpdate and PolyList_Render activated)"
  }

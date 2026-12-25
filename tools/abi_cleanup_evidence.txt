@@ -900,6 +900,10 @@ Asm_Unescape	0x004BB110	cdecl	jmp at 0x004BB147 -- the function returns through 
 WeaponConfigContainer_Create	0x00407B50	cdecl	ret at 0x00407B81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 SoundSysDefParent_Create	0x004E6000	cdecl	ret at 0x004E602C -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 Anim_SetTime	0x004D65B0	cdecl	c3 at 0x004D65C9 -- `ret` with no immediate, cdecl (void Anim_SetTime(BoneObj * boneObj, int intValue, float floatValue))
+MoveRigidObj_Deactivate	0x0051F9E0	cdecl	c3 at 0x0051FA2F -- `ret` with no immediate, cdecl (void MoveRigidObj_Deactivate(MoveRigidObj * moveRigidObj))
+NoiseQTask_Unregister	0x00520350	cdecl	c3 at 0x0052039F -- `ret` with no immediate, cdecl (void NoiseQTask_Unregister(NoiseQTask * noiseQTask))
+LevelFlow_Deactivate	0x004890F0	cdecl	c3 at 0x004891FA -- `ret` with no immediate, cdecl (void LevelFlow_Deactivate(LevelFlow * levelFlow))
+MenuScreen_Activate	0x00422190	cdecl	c3 at 0x004221F2 -- `ret` with no immediate, cdecl (void MenuScreen_Activate(MenuScreen * menuScreen))
 FadeOut_SetRect	0x004E90C0	cdecl	c3 at 0x004E9100 -- `ret` with no immediate, cdecl
 Soldier_DieRun	0x0045C700	cdecl	c3 at 0x0045C739 -- `ret` with no immediate, cdecl
 SoldierRPG_DieUpdate	0x00456920	cdecl	c3 at 0x00456959 -- `ret` with no immediate, cdecl
