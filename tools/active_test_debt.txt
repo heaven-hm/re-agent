@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	226
+ceiling_active_untested	223
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -278,15 +278,13 @@ SymbolTable_Destroy	no tests/native/test_SymbolTable_Destroy.py and no evidence 
 # sortrender: 1
 SortRender_Submit	no tests/native/test_SortRender_Submit.py and no evidence record; nothing compares this body against retail
 
-# sound: 12
+# sound: 10
 ConditionalContainer_Changed	no tests/native/test_ConditionalContainer_Changed.py and no evidence record; nothing compares this body against retail
 ConditionalContainer_Close	no tests/native/test_ConditionalContainer_Close.py and no evidence record; nothing compares this body against retail
 ConditionalSound_Changed	no tests/native/test_ConditionalSound_Changed.py and no evidence record; nothing compares this body against retail
 ConditionalSound_Close	no tests/native/test_ConditionalSound_Close.py and no evidence record; nothing compares this body against retail
 ConditionalSound_Play	no tests/native/test_ConditionalSound_Play.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 EnvironmentSound_Changed	no tests/native/test_EnvironmentSound_Changed.py and no evidence record; nothing compares this body against retail
-SoundDefSound_Delete	no tests/native/test_SoundDefSound_Delete.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
-SoundDefTriggerOnce_Delete	no tests/native/test_SoundDefTriggerOnce_Delete.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 SoundManager_Close	no tests/native/test_SoundManager_Close.py and no evidence record; nothing compares this body against retail
 SoundParams_New	no tests/native/test_SoundParams_New.py and no evidence record; nothing compares this body against retail
 SoundSys_NewController	no tests/native/test_SoundSys_NewController.py and no evidence record; nothing compares this body against retail
@@ -331,7 +329,7 @@ GunHolder_Destroy	no tests/native/test_GunHolder_Destroy.py and no evidence reco
 Gunx2_Destroy	no tests/native/test_Gunx2_Destroy.py and no evidence record; nothing compares this body against retail
 WeaponAmmoPickup	no tests/native/test_WeaponAmmoPickup.py and no evidence record; nothing compares this body against retail
 
-# world: 13
+# world: 12
 AlarmLight_Hit	no tests/native/test_AlarmLight_Hit.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 Cabinet_DrawIcon	no tests/native/test_Cabinet_DrawIcon.py and no evidence record; nothing compares this body against retail
 Door_DrawIcon	no tests/native/test_Door_DrawIcon.py and no evidence record; nothing compares this body against retail
@@ -343,5 +341,4 @@ Sector_MoveObject	no tests/native/test_Sector_MoveObject.py and no evidence reco
 Siren_Close	no tests/native/test_Siren_Close.py and no evidence record; nothing compares this body against retail
 StationaryGun_DeleteHandler	no tests/native/test_StationaryGun_DeleteHandler.py and no evidence record; nothing compares this body against retail
 StationaryGun_Event6	no tests/native/test_StationaryGun_Event6.py and no evidence record; nothing compares this body against retail
-StationaryGun_Release	no tests/native/test_StationaryGun_Release.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 Switch_DrawIcon	no tests/native/test_Switch_DrawIcon.py and no evidence record; nothing compares this body against retail
