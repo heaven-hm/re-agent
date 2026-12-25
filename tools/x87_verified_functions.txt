@@ -223,3 +223,10 @@
 0x004B2D90 Vec3_TriangleCoords src/core/Vec3_TriangleCoords.c  # x87: fld m32, fmul m32, fsub m32, fdiv m32, fcomp m32, fchs
 # --- unsupported-token batch 21 (2026-12-25) ---
 0x004201E0 SlideBar_NewVertical src/menu/SlideBar_NewVertical.c  # unsupported-token: subpiece string copy
+# --- x87 batch 17 proj30 (2026-12-25) ---
+0x0045C0C0 Soldier_FireRun src/human/Soldier_FireRun.c  # x87: fld m32, fcomp m32
+0x00458EB0 SoldierPistol_State22Update src/human/SoldierPistol_State22Update.c  # x87: fld m32, fcomp m32
+0x00409C90 HumanState_Update10 src/human/HumanState_Update10.c  # x87: fld m32, fcomp m32
+0x0045F580 Human_LinesHitBounds src/human/Human_LinesHitBounds.c  # x87: fld m64, fsub m64, fld m32, fmul st, fsub m32, fcomp m32
+0x004D4840 BoneObj_AnimPositionCB src/anim/BoneObj_AnimPositionCB.c  # x87: fld m32, fcomp m32, fadd m32, fsub m32, fmul m32
+0x00409E80 HumanState_Update11 src/human/HumanState_Update11.c  # x87: fld m32, fcomp m32
