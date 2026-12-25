@@ -196,3 +196,9 @@
 0x004B4660 Quat_SetAxisAngle src/misc/Quat_SetAxisAngle.c  # x87: fld m32, fmul m32, fsin, fmul m32, fstp m32, fcos, fstp m32
 0x004B3B60 Matrix_SetRotX src/core/Matrix_SetRotX.c  # x87: fld m32, fsin, fcos, fstp m32, fchs
 0x004B3BA0 Matrix_SetRotY src/core/Matrix_SetRotY.c  # x87: fld m32, fsin, fcos, fstp m32, fchs
+# --- x87 float batch 21 (2026-12-25) ---
+0X004B3BE0 Matrix_SetRotZ src/core/Matrix_SetRotZ.c  # x87: fld m32, fsin, fcos, fstp m32, fchs
+0X004192E0 BackgroundFX_SetTransform src/fx/BackgroundFX_SetTransform.c  # x87: fld m32, fmul m32, fcos, fsin, fstp m32
+0X004D3160 BoneObj_LerpVec src/anim/BoneObj_LerpVec.c  # x87: fld m32, fsub m32, fmul m32, fadd m32, fstp m32
+0x004EC5E0 Body_SetMass src/human/Body_SetMass.c  # x87: fld m32, fdiv m32, fstp m32
+0x004ECED0 Body_SetBox src/human/Body_SetBox.c  # x87: fld m32, fmul m32, fadd, fstp m32

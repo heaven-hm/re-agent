@@ -17,22 +17,17 @@
 
 void BoneObj_LerpVec(float * floatPtr, const float * floatPtr2, const float * floatPtr3, float floatValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  float * valueA = (float *)igi_ptr((uintptr_t)(floatPtr2));
-  float * valueB = (float *)igi_ptr((uintptr_t)(floatPtr3));
-  double timeValue = (double)(floatValue);
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
+  rt_native_method_enter(0x004D3160u, "BoneObj_LerpVec", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr3)), (uint64_t)(uint32_t)(floatValue));
+  uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
+  uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(floatPtr2));
+  uint32_t * valueB = (uint32_t *)igi_ptr((uintptr_t)(floatPtr3));
+  __typeof__(1.0) time = (__typeof__(1.0))floatValue;
+  __typeof__(1.0) baseX = (__typeof__(1.0))igi_bits_float(valueB[0]);
+  __typeof__(1.0) baseY = (__typeof__(1.0))igi_bits_float(valueB[1]);
+  __typeof__(1.0) baseZ = (__typeof__(1.0))igi_bits_float(valueB[2]);
 
-  floatValue1 = valueA[1];
-  floatValue2 = valueB[1];
-  floatValue3 = valueA[2];
-  floatValue4 = valueB[2];
-  *out = (*valueA - *valueB) * timeValue + *valueB;
-  out[1] = (floatValue1 - floatValue2) * timeValue + valueB[1];
-  out[2] = (floatValue3 - floatValue4) * timeValue + valueB[2];
+  destination[0] = igi_float_bits((__typeof__(1.0f))(((__typeof__(1.0))igi_bits_float(valueA[0]) - baseX) * time + baseX));
+  destination[1] = igi_float_bits((__typeof__(1.0f))(((__typeof__(1.0))igi_bits_float(valueA[1]) - baseY) * time + baseY));
+  destination[2] = igi_float_bits((__typeof__(1.0f))(((__typeof__(1.0))igi_bits_float(valueA[2]) - baseZ) * time + baseZ));
   return;
-
 }
