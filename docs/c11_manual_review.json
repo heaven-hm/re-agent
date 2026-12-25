@@ -3168,6 +3168,25 @@
    "test_node": "tests/native/test_BoneObj_SetFrameRate.py::test_BoneObj_SetFrameRate",
    "test_result": "6 dedicated cases passed against the retail oracle; golden vector recorded."
   },
+  "BoneObj_SetOrientation": {
+   "accepted": true,
+   "fixture_provenance": "Two cases pass an OrientData block pre-filled 0x5A and a 5-dword quaternion (bone/mode 3/7 and 0/1, quats 0x11111111.. and 0xDEADBEEF/0/0x7F800000/0xFFC00000/0x80000000), watching the 0x28-byte out block.",
+   "limitations": [],
+   "notes": "Gate-fail row cleared with a recorded retail differential; the decompiled body built host pointers from the guest address (implicit-int-to-ptr-assign) and was rewritten with guest addresses plus explicit igi_ptr stores.",
+   "observables": [
+    "the 0x28-byte OrientData block (bone, mode, five quaternion dwords)"
+   ],
+   "oracle_provenance": "US retail 0x004D5790: mov eax,[esp+4]; mov ecx,[esp+8]; mov edx,[esp+0xc]; push esi; mov esi,[esp+0x14]; push edi; mov [eax],ecx; lea edi,[eax+8]; mov ecx,5; mov [eax+4],edx; rep movsd; pop edi; pop esi; ret -- eax is left untouched.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 gate-fail slice",
+   "side_effects": [
+    "writes the 0x1c-byte OrientData record"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BoneObj_SetOrientation.py::test_BoneObj_SetOrientation",
+   "test_result": "2 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded."
+  },
   "BoneObj_SetRoot": {
    "accepted": true,
    "fixture_provenance": "Two cases pass distinct non-zero pairs (0x03000010/0x03000040 and 0x04000010/0x04000080) so first-vs-second argument is distinguishable; the test asserts masked eax and both slot writes (0xA538EC, 0xA538E8).",
@@ -8618,6 +8637,28 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Grenade_MakeNoise.py::test_Grenade_MakeNoise_broadcasts_to_an_empty_human_list",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+  },
+  "Grid_Clear": {
+   "accepted": true,
+   "fixture_provenance": "Three cases seed a 0x50-byte grid header (int16 columns at +4, int16 rows at +6, pixel buffer pointer at +0xC) and a 0x40-byte pixel buffer, both pre-filled 0xA5, with (columns, rows) 5/3, 1/1 and 7/4; the watch covers the header block and the pixel buffer.",
+   "limitations": [
+    "Only non-negative sizes are exercised: retail sign-extends both words, so a negative word would drive a huge rep stos on both sides."
+   ],
+   "notes": "Gate-fail row cleared with a recorded retail differential; the body was rewritten with guest addresses (the recovered pointer-to-pointer read was a guest-read-width refusal, and a comment wording that read as a nested deref was reworded).",
+   "observables": [
+    "the pointer-buffer fill of rows*2 bytes",
+    "the inline fill of columns*rows bytes at grid+0x10"
+   ],
+   "oracle_provenance": "US retail 0x004B7C40: mov edx,[esp+4]; push esi; push edi; xor eax,eax; movsx ecx,word [edx+6]; mov edi,[edx+0xc]; shl ecx,1; mov esi,ecx; shr ecx,2; rep stosd; mov ecx,esi; and ecx,3; rep stosb; movsx ecx,word [edx+4]; movsx eax,word [edx+6]; imul ecx,eax; lea edi,[edx+0x10]; mov edx,ecx; xor eax,eax; shr ecx,2; rep stosd; mov ecx,edx; and ecx,3; rep stosb; pop edi; pop esi; ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 gate-fail slice",
+   "side_effects": [
+    "zeroes the pixel buffer and the inline block at grid+0x10"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Grid_Clear.py::test_Grid_Clear",
+   "test_result": "3 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded."
   },
   "Grid_Height": {
    "accepted": true,

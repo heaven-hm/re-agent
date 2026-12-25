@@ -20,16 +20,15 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	229
+ceiling_active_untested	226
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
 AddAmmo_Run	no tests/native/test_AddAmmo_Run.py and no evidence record; nothing compares this body against retail
 
-# ai: 7
+# ai: 6
 AIActivate_Check	no tests/native/test_AIActivate_Check.py and no evidence record; nothing compares this body against retail
 AIClaim_Release	no tests/native/test_AIClaim_Release.py and no evidence record; nothing compares this body against retail
-AIDetection_Add	no tests/native/test_AIDetection_Add.py and no evidence record; nothing compares this body against retail
 AIDetection_Shutdown	no tests/native/test_AIDetection_Shutdown.py and no evidence record; nothing compares this body against retail
 GuardGenerator_Changed	no tests/native/test_GuardGenerator_Changed.py and no evidence record; nothing compares this body against retail
 GuardGenerator_Close	no tests/native/test_GuardGenerator_Close.py and no evidence record; nothing compares this body against retail
@@ -191,7 +190,7 @@ Text_Delete	no tests/native/test_Text_Delete.py and no evidence record; nothing 
 Text_Load	no tests/native/test_Text_Load.py and no evidence record; nothing compares this body against retail
 Text_SetString	no tests/native/test_Text_SetString.py and no evidence record; nothing compares this body against retail
 
-# misc: 18
+# misc: 17
 EditHazeLayer_Delete	no tests/native/test_EditHazeLayer_Delete.py and no evidence record; nothing compares this body against retail
 FadeOutEnd_Draw	no tests/native/test_FadeOutEnd_Draw.py and no evidence record; nothing compares this body against retail
 FadeOutEnd_New	no tests/native/test_FadeOutEnd_New.py and no evidence record; nothing compares this body against retail
@@ -205,7 +204,6 @@ PointLightObj_Delete	no tests/native/test_PointLightObj_Delete.py and no evidenc
 Pool_Free	no tests/native/test_Pool_Free.py and no evidence record; nothing compares this body against retail
 Pool_Init	no tests/native/test_Pool_Init.py and no evidence record; nothing compares this body against retail
 PtrList_New	no tests/native/test_PtrList_New.py and no evidence record; nothing compares this body against retail
-Random_Int	no tests/native/test_Random_Int.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 Shadow_Delete	no tests/native/test_Shadow_Delete.py and no evidence record; nothing compares this body against retail
 TerraDrawTask_New	no tests/native/test_TerraDrawTask_New.py and no evidence record; nothing compares this body against retail
 TerraDraw_Draw	no tests/native/test_TerraDraw_Draw.py and no evidence record; nothing compares this body against retail
@@ -280,7 +278,7 @@ SymbolTable_Destroy	no tests/native/test_SymbolTable_Destroy.py and no evidence 
 # sortrender: 1
 SortRender_Submit	no tests/native/test_SortRender_Submit.py and no evidence record; nothing compares this body against retail
 
-# sound: 13
+# sound: 12
 ConditionalContainer_Changed	no tests/native/test_ConditionalContainer_Changed.py and no evidence record; nothing compares this body against retail
 ConditionalContainer_Close	no tests/native/test_ConditionalContainer_Close.py and no evidence record; nothing compares this body against retail
 ConditionalSound_Changed	no tests/native/test_ConditionalSound_Changed.py and no evidence record; nothing compares this body against retail
@@ -293,7 +291,6 @@ SoundManager_Close	no tests/native/test_SoundManager_Close.py and no evidence re
 SoundParams_New	no tests/native/test_SoundParams_New.py and no evidence record; nothing compares this body against retail
 SoundSys_NewController	no tests/native/test_SoundSys_NewController.py and no evidence record; nothing compares this body against retail
 SoundSys_NewDef	no tests/native/test_SoundSys_NewDef.py and no evidence record; nothing compares this body against retail
-Sound_AddTask	no tests/native/test_Sound_AddTask.py and no evidence record; nothing compares this body against retail
 
 # sublevel: 2
 SubLevel_Close	no tests/native/test_SubLevel_Close.py and no evidence record; nothing compares this body against retail
