@@ -324982,6 +324982,678 @@
    ]
   },
   {
+   "symbol": "BitStream_ReadBit",
+   "address": "0x005308B0",
+   "module": "misc",
+   "source": "src/misc/BitStream_ReadBit.c",
+   "signature": "int BitStream_ReadBit(BitStream * bitStream)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BitStream_ReadBit.py::test_BitStream_ReadBit_reads_the_buffered_mask_bit_and_wraps"
+   ],
+   "test_files": [
+    "tests/native/test_BitStream_ReadBit.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_BitStream_ReadBit.py::test_BitStream_ReadBit_reads_the_buffered_mask_bit_and_wraps": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_BitStream_ReadBit.py"
+    ],
+    "direct_check": [
+     "tests/native/test_BitStream_ReadBit.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 005308B0: BitStream_ReadBit"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/BitStream_ReadBit.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "804cf723c",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_BitStream_ReadBit.py::test_BitStream_ReadBit_reads_the_buffered_mask_bit_and_wraps",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005308B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "BitStream reader state {cursor, mask, byte} seeded at every mask position; byte buffer seeded to exercise reload and no-reload paths.",
+    "observables": [
+     "eax",
+     "stream state",
+     "cursor byte buffer"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "BitStream_ReadBits",
+   "address": "0x005308F0",
+   "module": "misc",
+   "source": "src/misc/BitStream_ReadBits.c",
+   "signature": "uint32_t BitStream_ReadBits(BitStream * bitStream, int intValue)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BitStream_ReadBits.py::test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries"
+   ],
+   "test_files": [
+    "tests/native/test_BitStream_ReadBits.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_BitStream_ReadBits.py::test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_BitStream_ReadBits.py"
+    ],
+    "direct_check": [
+     "tests/native/test_BitStream_ReadBits.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 005308F0: BitStream_ReadBits"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/BitStream_ReadBits.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "804cf723c",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_BitStream_ReadBits.py::test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005308F0, executed in the Unicorn oracle.",
+    "fixture_provenance": "BitStream reader state seeded with fixed data bytes; counts 0, 1, 3 and 8 cover the zero-bit early return and byte refills.",
+    "observables": [
+     "eax",
+     "stream state",
+     "cursor byte buffer"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "BitStream_WriteBits",
+   "address": "0x00530850",
+   "module": "misc",
+   "source": "src/misc/BitStream_WriteBits.c",
+   "signature": "void BitStream_WriteBits(BitStream * bitStream, uint32_t uintValue, int intValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BitStream_WriteBits.py::test_BitStream_WriteBits_writes_bits_and_flushes_a_full_byte"
+   ],
+   "test_files": [
+    "tests/native/test_BitStream_WriteBits.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_BitStream_WriteBits.py::test_BitStream_WriteBits_writes_bits_and_flushes_a_full_byte": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_BitStream_WriteBits.py"
+    ],
+    "direct_check": [
+     "tests/native/test_BitStream_WriteBits.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_BitStream_WriteBits.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00530850: BitStream_WriteBits"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/BitStream_WriteBits.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "804cf723c",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_BitStream_WriteBits.py::test_BitStream_WriteBits_writes_bits_and_flushes_a_full_byte",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00530850, executed in the Unicorn oracle.",
+    "fixture_provenance": "BitStream writer state with an eight-bit write that flushes one full byte into the guest cursor buffer.",
+    "observables": [
+     "eax",
+     "guest output bytes",
+     "writer state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "D3DTex_GetTextureSize",
+   "address": "0x0050A830",
+   "module": "core",
+   "source": "src/core/D3DTex_GetTextureSize.c",
+   "signature": "void D3DTex_GetTextureSize(TexSize * texSize)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_D3DTex_GetTextureSize.py::test_D3DTex_GetTextureSize_clamps_and_computes_texture_sizes"
+   ],
+   "test_files": [
+    "tests/native/test_D3DTex_GetTextureSize.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_D3DTex_GetTextureSize.py::test_D3DTex_GetTextureSize_clamps_and_computes_texture_sizes": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_D3DTex_GetTextureSize.py"
+    ],
+    "watch": [
+     "tests/native/test_D3DTex_GetTextureSize.py"
+    ],
+    "direct_check": [
+     "tests/native/test_D3DTex_GetTextureSize.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0050A830: D3DTex_GetTextureSize"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/D3DTex_GetTextureSize.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "804cf723c",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_D3DTex_GetTextureSize.py::test_D3DTex_GetTextureSize_clamps_and_computes_texture_sizes",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0050A830, executed in the Unicorn oracle.",
+    "fixture_provenance": "TexSize input words with min/max texture globals seeded across clamp, compute and ratio branches.",
+    "observables": [
+     "guest TexSize output words",
+     "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Str_ToInt",
+   "address": "0x00517510",
+   "module": "misc",
+   "source": "src/misc/Str_ToInt.c",
+   "signature": "int32_t Str_ToInt(char * text)",
+   "return_type": "int32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Str_ToInt.py::test_Str_ToInt_parses_decimal_and_hex_literals"
+   ],
+   "test_files": [
+    "tests/native/test_Str_ToInt.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Str_ToInt.py::test_Str_ToInt_parses_decimal_and_hex_literals": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Str_ToInt.py"
+    ],
+    "watch": [
+     "tests/native/test_Str_ToInt.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Str_ToInt.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00517510: Str_ToInt"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/Str_ToInt.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "804cf723c",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_Str_ToInt.py::test_Str_ToInt_parses_decimal_and_hex_literals",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00517510, executed in the Unicorn oracle.",
+    "fixture_provenance": "Four decimal and hexadecimal string forms in guest memory, covering the 0x/$ prefix branches and Crt_AsciiToInt fallback.",
+    "observables": [
+     "eax",
+     "input text bytes"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ControlsMenu_FindKey",
+   "address": "0x00423860",
+   "module": "menu",
+   "source": "src/menu/ControlsMenu_FindKey.c",
+   "signature": "int ControlsMenu_FindKey(int intValue, int intValue3)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ControlsMenu_FindKey.py::test_ControlsMenu_FindKey_finds_a_key_binding_by_scancode"
+   ],
+   "test_files": [
+    "tests/native/test_ControlsMenu_FindKey.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ControlsMenu_FindKey.py::test_ControlsMenu_FindKey_finds_a_key_binding_by_scancode": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ControlsMenu_FindKey.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ControlsMenu_FindKey.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00423860: ControlsMenu_FindKey"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ControlsMenu_FindKey.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "804cf723c",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_ControlsMenu_FindKey.py::test_ControlsMenu_FindKey_finds_a_key_binding_by_scancode",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00423860, executed in the Unicorn oracle.",
+    "fixture_provenance": "Config key table at 0x005369B8 seeded with stride 9 dwords; a matching binding at indices 0 and 3, and a no-match scan.",
+    "observables": [
+     "eax",
+     "guest key table"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "GuardGenerator_Spawn",
    "address": "0x00488000",
    "module": "ai",
@@ -327373,8 +328045,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1179,
-  "VERIFIED_oracle_bucket": 1179,
+  "VERIFIED_total": 1185,
+  "VERIFIED_oracle_bucket": 1185,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -327382,7 +328054,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2829
+  "total_records": 2835
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -327396,7 +328068,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1179,
+  "VERIFIED": 1185,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,
