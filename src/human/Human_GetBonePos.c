@@ -5,7 +5,7 @@
  * Module    : human
  * Signature : Vec3f * Human_GetBonePos(Vec3f * vec3F, Human * human2, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,39 +17,34 @@
 
 Vec3f * Human_GetBonePos(Vec3f * vec3F, Human * human2, int intValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(vec3F));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
-  int32_t bone = (int32_t)(intValue);
-  float * floatPtr1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float floatValue11;
-  float floatValue12;
+  rt_native_method_enter(0x0048A340u, "Human_GetBonePos", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3F)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)), (uint64_t)(uint32_t)(intValue));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)vec3F);
+  uint8_t * human = (uint8_t *)igi_ptr((uintptr_t)human2);
+  uint8_t * bone = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x70)))));
+  __typeof__(1.0) boneX;
+  __typeof__(1.0) boneY;
+  __typeof__(1.0) boneZ;
+  __typeof__(1.0) resultX;
+  __typeof__(1.0) resultY;
+  __typeof__(1.0) resultZ;
 
-  floatPtr1 = (float *)(*(int32_t *)(human + 0x70) + 0x18 + bone * 0x84);
-  floatValue10 = *floatPtr1;
-  floatValue11 = floatPtr1[1];
-  floatValue12 = floatPtr1[2];
-  floatValue2 = *(float *)(human + 0x94);
-  floatValue3 = *(float *)(human + 0x88);
-  floatValue4 = *(float *)(human + 0x7c);
-  floatValue5 = *(float *)(human + 0x98);
-  floatValue6 = *(float *)(human + 0x8c);
-  floatValue7 = *(float *)(human + 0x80);
-  floatValue8 = *(float *)(human + 0x518);
-  floatValue9 = *(float *)(human + 0x51c);
-  *out = floatValue10 * *(float *)(human + 0x78) +
-             floatValue11 * *(float *)(human + 0x84) + floatValue12 * *(float *)(human + 0x90) +
-             *(float *)(human + 0x514);
-  out[1] = floatValue10 * floatValue4 + floatValue11 * floatValue3 + floatValue12 * floatValue2 + floatValue8;
-  out[2] = floatValue10 * floatValue7 + floatValue11 * floatValue6 + floatValue12 * floatValue5 + floatValue9;
-  return (Vec3f *)igi_guest_ptr((uint32_t)(0));
-
+  boneX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(bone + 0x18 + intValue * 0x84 + 0x00))));
+  boneY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(bone + 0x18 + intValue * 0x84 + 0x04))));
+  boneZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(bone + 0x18 + intValue * 0x84 + 0x08))));
+  resultX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x90)))) * boneZ
+          + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x84)))) * boneY;
+  resultX = resultX + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x78)))) * boneX;
+  resultY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x94)))) * boneZ
+          + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x88)))) * boneY;
+  resultY = resultY + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x7C)))) * boneX;
+  resultZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x98)))) * boneZ
+          + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x8C)))) * boneY;
+  resultZ = resultZ + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x80)))) * boneX;
+  resultX = resultX + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x514))));
+  resultY = resultY + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x518))));
+  resultZ = resultZ + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x51C))));
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x00))) = igi_float_bits(resultX);
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x04))) = igi_float_bits(resultY);
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x08))) = igi_float_bits(resultZ);
+  return ((Vec3f *)igi_ptr((uintptr_t)(out)));
 }
