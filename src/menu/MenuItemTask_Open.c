@@ -17,6 +17,7 @@
 
 void MenuItemTask_Open(void)
 {
+  rt_native_method_enter(0x00504E10u, "MenuItemTask_Open", 0u);
   uint32_t rootType;
 
   /* Retail builds the task type from Task_GetRootType() with pool_count 0 and stores it at
