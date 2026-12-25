@@ -1,48 +1,41 @@
 {
  "schema": 1,
- "rule": "float/double scalar parameter marshalling: a scalar float or double parameter is passed by value in its 4- or 8-byte stack slot (caller-cleaned) and the trampoline bit-copies the slot into the host value; a body that instead casts the parameter to an integer is refused as float-param-converted-to-int",
- "branch": "bridge/float-param-marshal",
+ "rule": "call-arity drop: a caller named in tools/call_arity_drop_verified.txt may drop the pure trailing arguments a callee with fewer declared parameters never reads (retail pushes them for a cdecl callee and cleans them itself)",
+ "branch": "bridge/call-arity-drop",
  "activating": true,
- "measured_with": "standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, base and head, on the same tree; the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json",
+ "measured_with": "standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, same tree, before and after; the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json",
  "measurement": {
-  "commit": "484807ef4",
-  "active_before": 2539,
-  "active_after": 2540,
-  "delta": 1,
-  "unsafe_param_type_before": 15,
-  "unsafe_param_type_after": 2,
-  "float_param_converted_to_int_after": 12,
-  "uses_float_double_after": 29,
-  "conclusion": "with the converted-to-int guard the rule activates one native (Anim_SetTime, 0x004D65B0) whose recovered body stores the slot bits; HandiCamFilter_New would activate without the guard but its body converted the float to an integer, which retail does not do, so it is refused instead. The thirteen rows that left unsafe-param-type were either activated (one), re-bucketed as float-param-converted-to-int (twelve) or stopped at another safety stage."
+  "commit": "ca0399103",
+  "active_before": 2578,
+  "active_after": 2580,
+  "delta": 2,
+  "unsafe_callee_abi_before": 74,
+  "unsafe_callee_abi_after": 72,
+  "call_arity_mismatch_before": 55,
+  "call_arity_mismatch_after": 53,
+  "conclusion": "with the register holding two callers the rule activates exactly those two (Script_GetArgLine, GraphNode_ParamsChanged); an unrestricted run of the same rule measured 2578 -> 2600 (+22) before the register was introduced, and those twenty callers stay refused until each one has its own differential test and register row"
  },
  "measurements": [
   {
-   "run": "rule only, no guard",
-   "active_before": 2539,
-   "active_after": 2541,
-   "delta": 2,
-   "unsafe_param_type_before": 15,
-   "unsafe_param_type_after": 2,
-   "uses_float_double_after": 33,
-   "activated": [
-    "Anim_SetTime",
-    "HandiCamFilter_New"
-   ],
-   "note": "both activations were measured DIFFERENT against retail: the recovered bodies did (uint32_t)(floatValue), converting the IEEE value to an integer instead of storing the slot bits"
+   "run": "rule without a register (all callers)",
+   "active_before": 2578,
+   "active_after": 2600,
+   "delta": 22,
+   "note": "measured to size the bucket only; the register gates each activation on its own test"
   },
   {
-   "run": "rule with the float-param-converted-to-int guard",
-   "active_before": 2539,
-   "active_after": 2540,
-   "delta": 1,
-   "float_param_converted_to_int_after": 12,
+   "run": "rule with the register holding two callers",
+   "active_before": 2578,
+   "active_after": 2580,
+   "delta": 2,
    "activated": [
-    "Anim_SetTime"
+    "Script_GetArgLine",
+    "GraphNode_ParamsChanged"
    ],
-   "note": "Anim_SetTime's body was rewritten to bit-copy its float parameter through a union; its differential is IDENTICAL in tests/native/test_Anim_SetTime.py"
+   "note": "both differential-identical to retail; their tests are the register's evidence"
   }
  ],
- "rejected_by_this_rule": 12,
+ "rejected_by_this_rule": 53,
  "records": {
   "AppMain_WinMain": {
    "address": "0x0048F530",
@@ -400,6 +393,20 @@
    "rule": "float/double scalar parameter marshalling (bit-copy of the 4-byte stack slot into a host float) plus a body rewrite that stores the slot bits instead of converting them to an integer",
    "measured": "activated by this rule change only: 2539 -> 2540 active (+1), unsafe-param-type 15 -> 2, with the guard for float-param-converted-to-int holding 12 rows out; standalone bridge runs on IGI.EXE at 484807ef4",
    "test": "tests/native/test_Anim_SetTime.py"
+  },
+  "Script_GetArgLine": {
+   "address": "0x004B8AD0",
+   "reason": "unsafe-callee-abi:call-arity-mismatch",
+   "rule": "call-arity drop: pure trailing call arguments a shorter callee never reads are dropped at the call site",
+   "measured": "activated by this rule change with its register row: 2578 -> 2580 active (+2) on the same tree, standalone bridge runs at ca0399103; the unrestricted rule measured +22",
+   "test": "tests/native/test_Script_GetArgLine.py"
+  },
+  "GraphNode_ParamsChanged": {
+   "address": "0x00518890",
+   "reason": "unsafe-callee-abi:call-arity-mismatch",
+   "rule": "call-arity drop: pure trailing call arguments a shorter callee never reads are dropped at the call site",
+   "measured": "activated by this rule change with its register row: 2578 -> 2580 active (+2) on the same tree, standalone bridge runs at ca0399103; the unrestricted rule measured +22",
+   "test": "tests/native/test_GraphNode_ParamsChanged.py"
   }
  },
  "rule_changes": [
@@ -642,6 +649,19 @@
     "unsafe_param_type_after": 2,
     "float_param_converted_to_int_after": 12,
     "conclusion": "one native activates with a body that stores the float slot bits (Anim_SetTime); the twelve bodies that converted their float parameter to an integer are refused rather than activated"
+   }
+  },
+  {
+   "rule": "call-arity drop: a caller named in tools/call_arity_drop_verified.txt may drop the pure trailing arguments a callee with fewer declared parameters never reads (retail pushes them for a cdecl callee and cleans them itself)",
+   "branch": "bridge/call-arity-drop",
+   "activating": true,
+   "measured_with": "standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, same tree, before and after; the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json",
+   "measurement": {
+    "commit": "ca0399103",
+    "active_before": 2578,
+    "active_after": 2580,
+    "delta": 2,
+    "conclusion": "the register gates the rule per caller; two callers carry a differential test and a register row"
    }
   }
  ]

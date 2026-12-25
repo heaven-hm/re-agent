@@ -296942,6 +296942,242 @@
    "test_nodes": [
     "tests/native/test_Anim_SetTime.py::test_Anim_SetTime"
    ]
+  },
+  {
+   "address": "0x004B8AD0",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Script_GetArgLine.py"
+    ],
+    "mem": [
+     "tests/native/test_Script_GetArgLine.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Script_GetArgLine.py"
+    ],
+    "watch": [
+     "tests/native/test_Script_GetArgLine.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "6cf277dd8",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Script_GetArgLine.py::test_Script_GetArgLine",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B8AD0: `mov eax,[esp+4]` (ScriptArgs), `mov ecx,[eax+4]`, `test ecx,ecx`; non-zero branches to `push ecx` / `push eax` / `call 0x4BD070` (Qvm_GetArgLine, `xor eax,eax; ret`) / `add esp,8` / `ret`; zero branches to `mov edx,[eax+8]` / `mov eax,[esp+8]` (index) / `mov ecx,[edx+eax*4]` / `mov eax,[ecx+0x24]` / `ret`.",
+    "fixture_provenance": "tests/native/test_Script_GetArgLine.py seeds a ScriptArgs with args+4 = 0 and a two-level argument table whose entry carries 0x00123456 at +0x24, then a second case with args+4 = 1 (the Qvm_GetArgLine path).",
+    "observables": [
+     "eax (the argument line value) versus retail in both branches",
+     "the seeded ScriptArgs and argument table left untouched"
+    ],
+    "side_effects": [
+     "no memory writes; calls Qvm_GetArgLine() natively in the non-zero branch"
+    ],
+    "test_result": "passes at the submitted head: 2 differential case(s) IDENTICAL against retail in tests/native/test_Script_GetArgLine.py.",
+    "limitations": [],
+    "notes": "call-arity rule: Qvm_GetArgLine is declared (void) and its retail bytes read no stack slot, but the caller pushes two words for it and cleans them. The trailing pure arguments are dropped at the call site (tools/call_arity_drop_verified.txt row 0x004B8AD0).",
+    "accepted": true
+   },
+   "module": "script",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "int",
+   "signature": "int Script_GetArgLine(ScriptArgs * scriptArgs, int intValue)",
+   "source": "src/script/Script_GetArgLine.c",
+   "status": "VERIFIED",
+   "symbol": "Script_GetArgLine",
+   "test_files": [
+    "tests/native/test_Script_GetArgLine.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Script_GetArgLine.py::test_Script_GetArgLine": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Script_GetArgLine.py::test_Script_GetArgLine"
+   ]
+  },
+  {
+   "address": "0x00518890",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_GraphNode_ParamsChanged.py"
+    ],
+    "mem": [
+     "tests/native/test_GraphNode_ParamsChanged.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_GraphNode_ParamsChanged.py"
+    ],
+    "watch": [
+     "tests/native/test_GraphNode_ParamsChanged.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "6cf277dd8",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_GraphNode_ParamsChanged.py::test_GraphNode_ParamsChanged",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00518890: `push esi` / `mov esi,[esp+8]` (the task) / `mov eax,[esi+0x38]` (node index) / `mov ecx,[esi+0x14]` (graph) / `push eax` / `push ecx` / `call 0x4F9720` (Graph_GetNode) / `push eax` / `push esi` / `call 0x4D3710` (Task_Nothing, `xor eax,eax; ret`) / `add esp,0x10` / `pop esi` / `ret`.",
+    "fixture_provenance": "tests/native/test_GraphNode_ParamsChanged.py seeds a task with graph 0x00B71000 at +0x14 and node index 4 at +0x38 over a zeroed Graph, so Graph_GetNode reports no node and Task_Nothing returns.",
+    "observables": [
+     "the task and Graph memory left untouched",
+     "return (void) and the callee chain versus retail"
+    ],
+    "side_effects": [
+     "calls Graph_GetNode and Task_Nothing natively; no memory writes"
+    ],
+    "test_result": "passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_GraphNode_ParamsChanged.py.",
+    "limitations": [],
+    "notes": "call-arity rule: Task_Nothing is declared (void) and reads no stack slot; retail pushes two words before the call and cleans 0x10 bytes after. The trailing pure arguments are dropped at the call site (tools/call_arity_drop_verified.txt row 0x00518890).",
+    "accepted": true
+   },
+   "module": "graphnode",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "void",
+   "signature": "void GraphNode_ParamsChanged(GraphNodeTask * graphNodeTask)",
+   "source": "src/graphnode/GraphNode_ParamsChanged.c",
+   "status": "VERIFIED",
+   "symbol": "GraphNode_ParamsChanged",
+   "test_files": [
+    "tests/native/test_GraphNode_ParamsChanged.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GraphNode_ParamsChanged.py::test_GraphNode_ParamsChanged": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_GraphNode_ParamsChanged.py::test_GraphNode_ParamsChanged"
+   ]
   }
  ],
  "harness": [
@@ -299222,8 +299458,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 936,
-  "VERIFIED_oracle_bucket": 936,
+  "VERIFIED_total": 938,
+  "VERIFIED_oracle_bucket": 938,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -299231,7 +299467,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2592
+  "total_records": 2594
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -299245,7 +299481,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 936,
+  "VERIFIED": 938,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
