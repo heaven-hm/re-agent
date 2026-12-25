@@ -72,9 +72,9 @@ void ComputerMap_Create(ComputerMap * computerMap)
   Camera_Set(camera,&globalData_005bdd78,map + 0x20,*(uint32_t *)(map + 0x70),0x3f800000,
                      0x43960000,frame);
   camera = Computer_GetView();
-  Viewport_SetDrawWorld(camera, 1);
+  Viewport_SetDrawWorld(camera);
   camera = Computer_GetView();
-  Viewport_SetList(camera, 0, 1);
+  Viewport_SetList(camera);
   *(uint32_t *)(map + 0x80) = 0;
   *(uint32_t *)(map + 0x84) = 0;
   camera = ComputerObject_New((void *)(uintptr_t)(map));

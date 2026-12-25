@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_SetList
  * Module    : camera
- * Signature : uint32_t Viewport_SetList(int32_t vector, int32_t index, uint8_t enabled)
+ * Signature : uint32_t Viewport_SetList(int32_t vector, int32_t index, uint32_t enabled)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,9 +15,8 @@
  */
 #include "camera.h"
 
-uint32_t Viewport_SetList(int32_t vector, int32_t index, uint8_t enabled)
+uint32_t Viewport_SetList(int32_t vector, int32_t index, uint32_t enabled)
 {
-  rt_native_method_enter(0x004E8220u, "Viewport_SetList", 3u, (uint64_t)(uint32_t)(vector), (uint64_t)(uint32_t)(index), (uint64_t)(uint32_t)(enabled));
   *((uint8_t *)igi_ptr((uintptr_t)((vector + 0xb1 + index)))) = enabled;
-  return (uint32_t)enabled;
+  return 0;
 }

@@ -96,9 +96,9 @@ uint16_t Viewport_GetType();
 void Viewport_Init(void);
 Viewport * Viewport_New(void * dataPtr, float floatValue, float floatValue2, float floatValue3, float floatValue4, void * dataPtr2, Camera * camera2, int intValue, int intValue3, int intValue4, int intValue5, float floatValue5);
 void Viewport_ResetFrame(void);
-uint32_t Viewport_SetDrawWorld(int32_t vector, int8_t enabled);
+uint32_t Viewport_SetDrawWorld();
 void Viewport_SetFog(Viewport * view, int enabled);
-uint32_t Viewport_SetList(int32_t vector, int32_t index, uint8_t enabled);
+uint32_t Viewport_SetList();
 void Viewport_Shutdown(void);
 #ifdef __cplusplus
 }
