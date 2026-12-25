@@ -412,5 +412,69 @@ class TestStackFramePseudoLocals(unittest.TestCase):
             )
 
 
+@unittest.skipIf(bridge is None, "gen_src_bridge dependencies (capstone) not installed")
+class TestFloatParameterMarshalling(unittest.TestCase):
+    ROW = {"gate": "PASS", "verification": "callgraph",
+           "signature": "void f(void * boneObj, int intValue, float floatValue)"}
+    RET = "void"
+    PARAMS = [("void *", "boneObj"), ("int", "intValue"), ("float", "floatValue")]
+
+    def check(self, body: str, reason: str):
+        ev = {}
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, ev)
+        self.assertFalse(ok, body)
+        self.assertEqual(got, reason)
+        return ev
+
+    def test_scalar_float_and_double_parameters_are_accepted(self) -> None:
+        for ctype in ("float", "double", "const float", "volatile double"):
+            self.assertTrue(bridge.is_safe_param_ctype(ctype), ctype)
+        for ctype in ("long double",):
+            self.assertFalse(bridge.is_safe_param_ctype(ctype), ctype)
+
+    def test_a_float_return_type_is_still_rejected(self) -> None:
+        ok, got = bridge.src_body_is_safe(
+            self.ROW, "float", self.PARAMS, "{\n  return 0;\n}", {}
+        )
+        self.assertFalse(ok)
+        self.assertEqual(got, "unsafe-ret-type")
+
+    def test_a_body_that_stores_the_slot_bits_is_accepted(self) -> None:
+        body = (
+            "{\n"
+            "  union { __typeof__(floatValue) value; uint32_t bits; } time;\n"
+            "  time.value = floatValue;\n"
+            "  *((uint32_t *)igi_ptr((uintptr_t)(boneObj + 0x2c))) = time.bits;\n"
+            "  return;\n}"
+        )
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+    def test_a_body_that_converts_its_float_parameter_to_an_integer_is_rejected(self) -> None:
+        """The decompiler's `(uint32_t)(floatValue)` loses the IEEE slot bits.
+
+        Retail stores the bits the caller passed; a recovered body that converts the
+        value to an integer is a misdecompilation the marshalling rule does not honour.
+        """
+        body = (
+            "{\n"
+            "  uint32_t time = (uint32_t)(floatValue);\n"
+            "  *((uint32_t *)igi_ptr((uintptr_t)(boneObj + 0x2c))) = time;\n"
+            "  return;\n}"
+        )
+        ev = self.check(body, "float-param-converted-to-int")
+        self.assertEqual(ev.get("detail"), "floatValue")
+
+    def test_an_integer_parameter_cast_is_not_this_rule(self) -> None:
+        body = (
+            "{\n"
+            "  uint32_t track = (uint32_t)(intValue);\n"
+            "  *((uint32_t *)igi_ptr((uintptr_t)(boneObj + 0x8))) = track;\n"
+            "  return;\n}"
+        )
+        ok, got = bridge.src_body_is_safe(self.ROW, self.RET, self.PARAMS, body, {})
+        self.assertTrue(ok, got)
+
+
 if __name__ == "__main__":
     unittest.main()
