@@ -1,0 +1,401 @@
+{
+ "cases": [
+  {
+   "case_id": "test_VertexLights_Free-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "e3b641a7486bb47740365bb6452c4aaa0b94559cdca4b1d0a5fa5b6ead5ac222",
+   "inputs": {
+    "args": [
+     33554476
+    ],
+    "mem": [
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "100000020000000010000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "f460a900f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "VertexLights_Free:0",
+    "test_node": "tests/native/test_VertexLights_Free.py::test_VertexLights_Free"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_VertexLights_Free-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "0100000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000023000000010000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554600,
+      "bytes": "bc0000023000000010000000"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "a0000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "a422331d313d5b142e31bae5a59db9d88bf86ef3b1027c1145bdc2e6c657873e",
+   "inputs": {
+    "args": [
+     33554476
+    ],
+    "mem": [
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "1000000200000000a0000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "010000007c000002bc0000020000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "a000000210000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000023000000010000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "f460a90060000002"
+     },
+     {
+      "addr": 33554600,
+      "bytes": "bc0000023000000010000000"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "a0000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "VertexLights_Free:1",
+    "test_node": "tests/native/test_VertexLights_Free.py::test_VertexLights_Free"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_VertexLights_Free-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "f460a90000000000f060a900"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "0200000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000023000000010000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 33554600,
+      "bytes": "bc0000023000000010000000"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "a0000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "b6bac8d214185fe97a237304574722dfc071b56ecf65d820fd681a663edc0af5",
+   "inputs": {
+    "args": [
+     33554476
+    ],
+    "mem": [
+     {
+      "addr": 9708284,
+      "bytes": "01"
+     },
+     {
+      "addr": 9708288,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11100400,
+      "bytes": "1000000200000000a0000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002f060a900"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "2c0000024000000020000000"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "020000000000000000000000000000007c000002bc0000020000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "a000000210000002"
+     },
+     {
+      "addr": 33554536,
+      "bytes": "7c0000023000000010000000"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "f460a90060000002"
+     },
+     {
+      "addr": 33554600,
+      "bytes": "bc0000023000000010000000"
+     },
+     {
+      "addr": 33554616,
+      "bytes": "a0000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "VertexLights_Free:2",
+    "test_node": "tests/native/test_VertexLights_Free.py::test_VertexLights_Free"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "bccf32a708f589bd090ac5a191e021ef0be1a9c64302cea1aa4e0386cc8ec38a",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T09:09:32Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "8ab5576bf9d558e97c09bf0025339d1fc6bc7af08ab19168de1ef8b7b5bb7bbf",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5387888,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "fx",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void VertexLights_Free(VertexLights * vertexLights)",
+  "source": "src/fx/VertexLights_Free.c",
+  "symbol": "VertexLights_Free"
+ }
+}
