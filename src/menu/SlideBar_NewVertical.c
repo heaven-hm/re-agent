@@ -17,19 +17,17 @@
 
 SlideBar * SlideBar_NewVertical(void * dataPtr, void * dataPtr2)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t menu = (uint32_t)igi_guest_addr((const void *)(dataPtr2));
-  uint16_t uintValue1;
-  int32_t intValue2;
+  rt_native_method_enter(0x004201E0u, "SlideBar_NewVertical", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr2)));
+  uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t menu = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr2)))));
+  int32_t new_task = Task_New((int32_t)parent, (uint32_t)globalData_0053b6bc, menu);
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(new_task))));
 
-  intValue2 = Task_New(parent,globalData_0053b6bc,menu);
-  *(uint32_t *)(intValue2 + 0x54) = igi_subpiece32((const void *)&(string_slidevert_0053b6f0), 0);
-  *(uint32_t *)(intValue2 + 0x58) = igi_subpiece32((const void *)&(string_slidevert_0053b6f0), 4);
-  uintValue1 = igi_subpiece16((const void *)&(string_slidevert_0053b6f0), 8);
-  *(uint8_t *)(intValue2 + 0xb4) = 0;
-  *(uint32_t *)(intValue2 + 0xac) = 0x32;
-  *(uint16_t *)(intValue2 + 0x5c) = uintValue1;
-  *(uint32_t *)(intValue2 + 0x248) = 3;
-  return (SlideBar *)igi_guest_ptr((uint32_t)(0));
-
+  *(uint32_t *)igi_ptr((uintptr_t)(task + 0x54u)) = *(uint32_t *)igi_ptr((uintptr_t)0x0053b6f0u);
+  *(uint32_t *)igi_ptr((uintptr_t)(task + 0x58u)) = *(uint32_t *)igi_ptr((uintptr_t)0x0053b6f4u);
+  *(uint16_t *)igi_ptr((uintptr_t)(task + 0x5cu)) = *(uint16_t *)igi_ptr((uintptr_t)0x0053b6f8u);
+  *(uint8_t *)igi_ptr((uintptr_t)(task + 0xb4u)) = 0u;
+  *(uint32_t *)igi_ptr((uintptr_t)(task + 0xacu)) = 0x32u;
+  *(uint32_t *)igi_ptr((uintptr_t)(task + 0x248u)) = 3u;
+  return ((SlideBar *)igi_ptr((uintptr_t)(igi_guest_ptr(task))));
 }
