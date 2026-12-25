@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1108 |
-| - oracle bucket | 1108 |
+| VERIFIED (total) | 1109 |
+| - oracle bucket | 1109 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1108 |
+| VERIFIED | 1109 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13372,6 +13372,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `CamTask_Init` @ `0x00530220`
+
+- Source: `src/camera/CamTask_Init.c`
+- Test: `tests/native/test_CamTask_Init.py::test_CamTask_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00530220: US retail 0x00530220 CamTask_Init: calls Task_GetRootType, then TaskType_New with five stack arguments and stores the result..
+- Fixture provenance: Seeds the CamTask result global 0x0054F768 and guards it against zeroed state.
+- Observables compared: CamTask_Init writes the new task type through 0x0054F768; retail and C11 executions are compared.
+- Side effects: resolves the root task type and creates the camera task type with five stack arguments.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13474,7 +13486,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2505 retail-evidenced functions; only the entries
+1. Manually inspect the 2506 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

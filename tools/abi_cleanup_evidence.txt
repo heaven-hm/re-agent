@@ -1075,3 +1075,4 @@ Matrix_SetRotZ	0x004B3BE0	cdecl	c3 at 0x004B3BFF -- `ret` with no immediate, cde
 BackgroundFX_SetTransform	0x004192E0	cdecl	c3 at 0x00419319 -- `ret` with no immediate, cdecl
 Body_SetMass	0x004EC5E0	cdecl	c3 at 0x004EC625 -- `ret` with no immediate, cdecl
 Body_SetBox	0x004ECED0	cdecl	c3 at 0x004ECF42 -- `ret` with no immediate, cdecl
+CamTask_Init	0x00530220	cdecl	ret with no immediate -- caller pops arguments
