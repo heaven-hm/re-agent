@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 887 |
-| - oracle bucket | 887 |
+| VERIFIED (total) | 897 |
+| - oracle bucket | 897 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 887 |
+| VERIFIED | 897 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10636,6 +10636,126 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Path_SkipDevice` @ `0x004B1E70`
+
+- Source: `src/misc/Path_SkipDevice.c`
+- Test: `tests/native/test_Path_SkipDevice.py::test_Path_SkipDevice`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B1E70: mov eax,[esp+4]; push eax; push 0; push 0; call 0x4b1e00 (Path_CopyNoDevice); add esp,0xc; ret -- the callee returns the text itself when it has no device separator and the text after the first colon otherwise, and that pointer is left in eax.
+- Fixture provenance: tests/native/test_Path_SkipDevice.py seeds six texts ("", "level.dat", "C:\levels\level.dat", "a:b", "device:", "no-device") with a 0xCC tail and sweeps them.
+- Observables compared: the return (eax, the pointer Path_CopyNoDevice returns) versus retail, the seeded text bytes for byte versus retail (the callee copies nothing when the destination is NULL), eflags after the call (not compared by the harness)
+- Side effects: none: the destination buffer is NULL, so only the returned pointer is observable
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The decompiled body called Path_CopyNoDevice and then returned a NULL pointer constant, which the bridge refused as misdecompiled-ret-eax; retail leaves the callee return value in eax, so the body now returns it.
+
+### `AIFunction_GetAlarmTriggerID` @ `0x0044E3F0`
+
+- Source: `src/ai/AIFunction_GetAlarmTriggerID.c`
+- Test: `tests/native/test_AIFunction_GetAlarmTriggerID.py::test_AIFunction_GetAlarmTriggerID_script_value_from_negative_trigger_id`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E3F0, executed in the Unicorn oracle.
+- Fixture provenance: The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC0 holds 7; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.
+- Observables compared: out+0x00..out+0x17, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `AIFunction_GetAlarmControlID` @ `0x0044E430`
+
+- Source: `src/ai/AIFunction_GetAlarmControlID.c`
+- Test: `tests/native/test_AIFunction_GetAlarmControlID.py::test_AIFunction_GetAlarmControlID_script_value_from_control_id`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E430, executed in the Unicorn oracle.
+- Fixture provenance: The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC4 holds 11; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.
+- Observables compared: out+0x00..out+0x17, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `AIFunction_GetAlarmAccess` @ `0x0044E470`
+
+- Source: `src/ai/AIFunction_GetAlarmAccess.c`
+- Test: `tests/native/test_AIFunction_GetAlarmAccess.py::test_AIFunction_GetAlarmAccess_script_value_from_alarm_access`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E470, executed in the Unicorn oracle.
+- Fixture provenance: The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3ACC holds 3; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.
+- Observables compared: out+0x00..out+0x17, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `AIFunction_GetGunnerID` @ `0x0044E4B0`
+
+- Source: `src/ai/AIFunction_GetGunnerID.c`
+- Test: `tests/native/test_AIFunction_GetGunnerID.py::test_AIFunction_GetGunnerID_script_value_from_gunner_id`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E4B0, executed in the Unicorn oracle.
+- Fixture provenance: The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC8 holds 5; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.
+- Observables compared: out+0x00..out+0x17, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Vec3d_Cross` @ `0x004B3190`
+
+- Source: `src/core/Vec3d_Cross.c`
+- Test: `tests/native/test_Vec3d_Cross.py::test_Vec3d_Cross_cross_product_of_binary_fractions`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3190, executed in the Unicorn oracle.
+- Fixture provenance: Two double triples (1,2,3) and (4,5,6); retail computes the cross product in x87 (fld/fmul/fsubp/fchs) and copies the three doubles to the out vector through a six-dword rep movsd.
+- Observables compared: out+0x00..out+0x17, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Mesh3D_GetModelVertex` @ `0x004D09E0`
+
+- Source: `src/render/Mesh3D_GetModelVertex.c`
+- Test: `tests/native/test_Mesh3D_GetModelVertex.py::test_Mesh3D_GetModelVertex_scales_first_model_vertex`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D09E0, executed in the Unicorn oracle.
+- Fixture provenance: A registered 'crate' VirModel record whose pointer chain reaches a vertex array; index 1 selects the second vertex (1,2,3) and the mesh scales at +0x98 (1,2,3) multiply it.
+- Observables compared: out+0x00..out+0x0b, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ModelLODSettings_Changed` @ `0x004EDB60`
+
+- Source: `src/render/ModelLODSettings_Changed.c`
+- Test: `tests/native/test_ModelLODSettings_Changed.py::test_ModelLODSettings_Changed_clamps_lod_falloff_and_scales_model`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EDB60, executed in the Unicorn oracle.
+- Fixture provenance: Five LOD distances [2.0,1.5,3.0,0.5,0.25] whose out-of-order entries retail clamps to the previous value, then the 'crate' model found by name receives the scaled distances at +0x28.
+- Observables compared: settings+0x30..0x43, 0x00a443a0..0x00a443e7
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Scene_SetRect` @ `0x00497680`
+
+- Source: `src/render/Scene_SetRect.c`
+- Test: `tests/native/test_Scene_SetRect.py::test_Scene_SetRect_negative_rect_bounds`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00497680, executed in the Unicorn oracle.
+- Fixture provenance: A clip-window primitive id at 0x00542340 and a rect (10,20,30,40); retail copies the rect into the scene at +0x18, halves its size into +0x28/+0x2c and forwards the bounds to Scene_SetBounds.
+- Observables compared: scene+0x10..scene+0x3f, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Contact_Classify` @ `0x004FC870`
+
+- Source: `src/physics/Contact_Classify.c`
+- Test: `tests/native/test_Contact_Classify.py::test_Contact_Classify_approaching_contact`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC870, executed in the Unicorn oracle.
+- Fixture provenance: A body moving at (2,0,0) with no rotation and a unit normal (1,0,0): the point velocity dot normal is 2.0, above the 1.0 threshold, so retail stores the dot and returns 0.
+- Observables compared: dot+0x00, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `GraphStream_ReadVec3d` @ `0x004FA910`
 
 - Source: `src/graphstream/GraphStream_ReadVec3d.c`
@@ -10822,7 +10942,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2290 retail-evidenced functions; only the entries
+1. Manually inspect the 2300 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

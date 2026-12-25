@@ -1,0 +1,145 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AIFunction_GetAlarmAccess_script_value_from_alarm_access-0",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11549388,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "03000000000000000000000000000840747c560000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "30e39d5607641f379e4cc13ae1bf6fc21898a3704734f29ffa0f48fd003e2e2d",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11549388,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIFunction_GetAlarmAccess:0",
+    "test_node": "tests/native/test_AIFunction_GetAlarmAccess.py::test_AIFunction_GetAlarmAccess_script_value_from_alarm_access"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIFunction_GetAlarmAccess_script_value_from_negative_alarm_access-1",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11549388,
+      "bytes": "6eefffff"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "6eefffff00000000000000000092b0c0747c560000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8d7fe168b382ef8b9af08770b8f612c5c1b2fc1806bc9ee4f5aecff6622801c8",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11549388,
+      "bytes": "6eefffff"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIFunction_GetAlarmAccess:1",
+    "test_node": "tests/native/test_AIFunction_GetAlarmAccess.py::test_AIFunction_GetAlarmAccess_script_value_from_negative_alarm_access"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "1032752baf2c5db5eb3d1ea8b1299886858943dcd89dda10aeef435787308a5f",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:20:49Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "073eaf1e3cb436ae54146223bdf4e16921526315b866ac3f12d32fc5ed692116",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@76625bdc9"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4514928,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "ai",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/ai/AIFunction_GetAlarmAccess.c",
+  "symbol": "AIFunction_GetAlarmAccess"
+ }
+}
