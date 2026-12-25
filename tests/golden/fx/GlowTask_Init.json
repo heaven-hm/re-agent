@@ -1,0 +1,111 @@
+{
+ "cases": [
+  {
+   "case_id": "test_GlowTask_Init_registers_its_task_type_and_handlers-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 5560912,
+      "bytes": "0000"
+     },
+     {
+      "addr": 5568808,
+      "bytes": "8101"
+     },
+     {
+      "addr": 5571124,
+      "bytes": "01"
+     },
+     {
+      "addr": 5573044,
+      "bytes": "01"
+     },
+     {
+      "addr": 11106016,
+      "bytes": "10374d00"
+     },
+     {
+      "addr": 11113696,
+      "bytes": "d0944e00"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "54da54002000000081010000"
+     },
+     {
+      "addr": 11493108,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11493124,
+      "bytes": "0001"
+     },
+     {
+      "addr": 11493128,
+      "bytes": "0080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "070c2d413c8766f87b1552a06ec24edac78dbf80fbcd4c0eeebc49a04c146bcd",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 5568808,
+      "bytes": "8101"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GlowTask_Init:0",
+    "test_node": "tests/native/test_GlowTask_Init.py::test_GlowTask_Init_registers_its_task_type_and_handlers"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0796777b67905fc7c49635cfd3b1feb53454df9778344493e59e3ba08da7ea89",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T11:48:52Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "e67e2b0e55f56dd824c3cf5c05b1470b3bc617ef6f0104357ad702fe67c60eac",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@0b214b079"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5149824,
+  "arg_is_ptr": [],
+  "module": "fx",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void GlowTask_Init(void)",
+  "source": "src/fx/GlowTask_Init.c",
+  "symbol": "GlowTask_Init"
+ }
+}

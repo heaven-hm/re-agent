@@ -1,0 +1,210 @@
+{
+ "name": "x87-float-batch14-proj30",
+ "rows": [
+  {
+   "function": "Graph_GetNodePos",
+   "va": "0x004F9770",
+   "module": "graph",
+   "case": "rotated_node_offset_reaches_matrix_origin",
+   "code": "import struct\nout, node, holder, matrix = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\nmem = {\n    node + 0x08: struct.pack(\"<3d\", 1.0, 2.0, 3.0),\n    node + 0x134: struct.pack(\"<I\", holder),\n    holder + 0x14: struct.pack(\"<I\", matrix),\n    holder + 0x20: struct.pack(\"<3d\", 10.0, 20.0, 30.0),\n    holder + 0x64: b\"\\x01\",\n    matrix + 0x20: struct.pack(\"<3d\", 100.0, 200.0, 300.0),\n    matrix + 0x70: struct.pack(\"<3f\", 1.0, 0.0, 0.0),\n    matrix + 0x7c: struct.pack(\"<3f\", 0.0, 1.0, 0.0),\n    matrix + 0x88: struct.pack(\"<3f\", 0.0, 0.0, 1.0),\n    out: bytes(0x18),\n}\nres = h.check(\"Graph_GetNodePos\", args=[out, node], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3d\", h.emu.read(out, 0x18)) == (111.0, 222.0, 333.0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F9770, executed in the Unicorn oracle.",
+    "fixture_provenance": "Node at (1,2,3) with a holder whose rotation block is the identity and whose origin is (10,20,30) at holder+0x20; the holder's +0x64 flag is set so retail takes the rotation path and adds the matrix origin (100,200,300) at matrix+0x20.",
+    "observables": [
+     "out+0x00..out+0x17"
+    ]
+   }
+  },
+  {
+   "function": "Graph_GetNodePos",
+   "va": "0x004F9770",
+   "module": "graph",
+   "case": "rops_and_translates_with_a_quarter_turn",
+   "code": "import struct\nout, node, holder, matrix = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\nmem = {\n    node + 0x08: struct.pack(\"<3d\", 1.0, 2.0, 3.0),\n    node + 0x134: struct.pack(\"<I\", holder),\n    holder + 0x14: struct.pack(\"<I\", matrix),\n    holder + 0x20: struct.pack(\"<3d\", 10.0, 20.0, 30.0),\n    holder + 0x64: b\"\\x01\",\n    matrix + 0x20: struct.pack(\"<3d\", 100.0, 200.0, 300.0),\n    matrix + 0x70: struct.pack(\"<3f\", 0.0, 1.0, 0.0),\n    matrix + 0x7c: struct.pack(\"<3f\", -1.0, 0.0, 0.0),\n    matrix + 0x88: struct.pack(\"<3f\", 0.0, 0.0, 1.0),\n    out: bytes(0x18),\n}\nres = h.check(\"Graph_GetNodePos\", args=[out, node], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3d\", h.emu.read(out, 0x18)) == (122.0, 189.0, 333.0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F9770, executed in the Unicorn oracle.",
+    "fixture_provenance": "The same node and holder with a quarter-turn rotation block at matrix+0x70; the rotated offset (11,22,33) becomes (-22,11,33) and the matrix origin (100,200,300) is added, so every rotation element is observable.",
+    "observables": [
+     "out+0x00..out+0x17"
+    ]
+   }
+  },
+  {
+   "function": "Graph_GetNodePos",
+   "va": "0x004F9770",
+   "module": "graph",
+   "case": "unrotated_holder_only_translates",
+   "code": "import struct\nout, node, holder = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {\n    node + 0x08: struct.pack(\"<3d\", 1.0, 2.0, 3.0),\n    node + 0x134: struct.pack(\"<I\", holder),\n    holder + 0x20: struct.pack(\"<3d\", 10.0, 20.0, 30.0),\n    holder + 0x64: b\"\\x00\",\n    out: bytes(0x18),\n}\nres = h.check(\"Graph_GetNodePos\", args=[out, node], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3d\", h.emu.read(out, 0x18)) == (11.0, 22.0, 33.0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F9770, executed in the Unicorn oracle.",
+    "fixture_provenance": "holder+0x64 is clear, so retail copies the node position and adds the holder origin without touching the matrix.",
+    "observables": [
+     "out+0x00..out+0x17"
+    ]
+   }
+  },
+  {
+   "function": "Graph_GetWorldPos",
+   "va": "0x004F92E0",
+   "module": "graph",
+   "case": "rotated_group_origin_reaches_the_matrix_origin",
+   "code": "import struct\nout, group, matrix = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {\n    group + 0x14: struct.pack(\"<I\", matrix),\n    group + 0x20: struct.pack(\"<3d\", 10.0, 20.0, 30.0),\n    group + 0x64: b\"\\x01\",\n    matrix + 0x20: struct.pack(\"<3d\", 100.0, 200.0, 300.0),\n    matrix + 0x70: struct.pack(\"<3f\", 1.0, 0.0, 0.0),\n    matrix + 0x7c: struct.pack(\"<3f\", 0.0, 1.0, 0.0),\n    matrix + 0x88: struct.pack(\"<3f\", 0.0, 0.0, 1.0),\n    out: bytes(0x18),\n}\nres = h.check(\"Graph_GetWorldPos\", args=[out, group], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3d\", h.emu.read(out, 0x18)) == (110.0, 220.0, 330.0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F92E0, executed in the Unicorn oracle.",
+    "fixture_provenance": "group+0x64 set so retail rotates the group origin (10,20,30) by the identity block at matrix+0x70 and adds the matrix origin (100,200,300).",
+    "observables": [
+     "out+0x00..out+0x17"
+    ]
+   }
+  },
+  {
+   "function": "Graph_GetWorldPos",
+   "va": "0x004F92E0",
+   "module": "graph",
+   "case": "plain_group_origin_is_copied",
+   "code": "import struct\nout, group = 0x00B00000, 0x00B01000\nmem = {\n    group + 0x20: struct.pack(\"<3d\", 10.0, 20.0, 30.0),\n    group + 0x64: b\"\\x00\",\n    out: bytes(0x18),\n}\nres = h.check(\"Graph_GetWorldPos\", args=[out, group], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3d\", h.emu.read(out, 0x18)) == (10.0, 20.0, 30.0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F92E0, executed in the Unicorn oracle.",
+    "fixture_provenance": "group+0x64 clear so retail copies the six dwords at group+0x20 and returns.",
+    "observables": [
+     "out+0x00..out+0x17"
+    ]
+   }
+  },
+  {
+   "function": "Graph_SetWorldPos",
+   "va": "0x004F93B0",
+   "module": "graph",
+   "case": "unrotated_stores_the_position",
+   "code": "import struct\ngroup, pos = 0x00B00000, 0x00B01000\nmem = {\n    group + 0x64: b\"\\x00\",\n    pos: struct.pack(\"<3d\", 1.0, 2.0, 3.0),\n    group + 0x20: bytes(0x18),\n}\nres = h.check(\"Graph_SetWorldPos\", args=[group, pos], mem=mem, watch={group + 0x20: 0x18})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3d\", h.emu.read(group + 0x20, 0x18)) == (1.0, 2.0, 3.0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F93B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "group+0x64 clear so retail copies the six dwords of pos to group+0x20.",
+    "observables": [
+     "group+0x20..group+0x37"
+    ]
+   }
+  },
+  {
+   "function": "Graph_SetWorldPos",
+   "va": "0x004F93B0",
+   "module": "graph",
+   "case": "rotated_position_relative_to_the_matrix",
+   "code": "import struct\ngroup, pos, matrix = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {\n    group + 0x14: struct.pack(\"<I\", matrix),\n    group + 0x64: b\"\\x01\",\n    matrix + 0x20: struct.pack(\"<3d\", 100.0, 200.0, 300.0),\n    matrix + 0x70: struct.pack(\"<3f\", 0.0, 1.0, 0.0),\n    matrix + 0x7c: struct.pack(\"<3f\", -1.0, 0.0, 0.0),\n    matrix + 0x88: struct.pack(\"<3f\", 0.0, 0.0, 1.0),\n    pos: struct.pack(\"<3d\", 101.0, 202.0, 303.0),\n    group + 0x20: bytes(0x18),\n}\nres = h.check(\"Graph_SetWorldPos\", args=[group, pos], mem=mem, watch={group + 0x20: 0x18})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3d\", h.emu.read(group + 0x20, 0x18)) == (-2.0, 1.0, 3.0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F93B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "pos minus the matrix origin is (1,2,3); the transposed quarter-turn block at matrix+0x70 maps it to (-2,1,3), which group+0x20 receives.",
+    "observables": [
+     "group+0x20..group+0x37"
+    ]
+   }
+  },
+  {
+   "function": "Human_GetBonePos",
+   "va": "0x0048A340",
+   "module": "human",
+   "case": "identity_bone_transform_adds_the_position",
+   "code": "import struct\nout, human, bones = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {\n    human + 0x70: struct.pack(\"<I\", bones),\n    bones + 0x18: struct.pack(\"<3f\", 2.0, 4.0, 8.0),\n    human + 0x78: struct.pack(\"<3f\", 1.0, 0.0, 0.0),\n    human + 0x84: struct.pack(\"<3f\", 0.0, 1.0, 0.0),\n    human + 0x90: struct.pack(\"<3f\", 0.0, 0.0, 1.0),\n    human + 0x514: struct.pack(\"<3f\", 0.5, 1.5, 2.5),\n    out: bytes(0x0c),\n}\nres = h.check(\"Human_GetBonePos\", args=[out, human, 0], mem=mem, watch={out: 0x0c})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3f\", h.emu.read(out, 0x0c)) == (2.5, 5.5, 10.5)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0048A340, executed in the Unicorn oracle.",
+    "fixture_provenance": "Bone 0 of the model at human+0x70 sits at (2,4,8); the identity rotation block at human+0x78/+0x84/+0x90 keeps it and the human position at +0x514 adds (0.5,1.5,2.5).",
+    "observables": [
+     "out+0x00..out+0x0b"
+    ]
+   }
+  },
+  {
+   "function": "Human_GetBonePos",
+   "va": "0x0048A340",
+   "module": "human",
+   "case": "second_bone_is_rotated_before_translation",
+   "code": "import struct\nout, human, bones = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {\n    human + 0x70: struct.pack(\"<I\", bones),\n    bones + 0x9c: struct.pack(\"<3f\", 1.0, 2.0, 3.0),\n    human + 0x78: struct.pack(\"<3f\", 0.0, 1.0, 0.0),\n    human + 0x84: struct.pack(\"<3f\", -1.0, 0.0, 0.0),\n    human + 0x90: struct.pack(\"<3f\", 0.0, 0.0, 1.0),\n    human + 0x514: struct.pack(\"<3f\", 0.5, 1.5, 2.5),\n    out: bytes(0x0c),\n}\nres = h.check(\"Human_GetBonePos\", args=[out, human, 1], mem=mem, watch={out: 0x0c})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3f\", h.emu.read(out, 0x0c)) == (-1.5, 2.5, 5.5)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0048A340, executed in the Unicorn oracle.",
+    "fixture_provenance": "Bone index 1 reads bones+0x18+0x84 = human's bones+0x9c at (1,2,3); the quarter-turn block maps it to (-2,1,3) and the position (0.5,1.5,2.5) is added. A non-zero index is used so the bone stride is observable.",
+    "observables": [
+     "out+0x00..out+0x0b"
+    ]
+   }
+  },
+  {
+   "function": "Smoke_Move",
+   "va": "0x00437AD0",
+   "module": "fx",
+   "case": "matrix_product_then_delta",
+   "code": "import struct\nsmoke, arg, delta, factors = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\nmem = {\n    smoke + 0x130: struct.pack(\"<3d\", 2.0, 3.0, 5.0),\n    smoke + 0x40: struct.pack(\"<3d\", 0.0, 0.0, 0.0),\n    arg + 0x00: struct.pack(\"<I\", delta),\n    arg + 0x04: struct.pack(\"<I\", factors),\n    delta: struct.pack(\"<3d\", 10.0, 20.0, 30.0),\n    factors: struct.pack(\"<9f\", 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0),\n}\nres = h.check(\"Smoke_Move\", args=[smoke, arg], mem=mem, watch={smoke + 0x40: 0x18})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3d\", h.emu.read(smoke + 0x40, 0x18)) == (12.0, 23.0, 35.0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00437AD0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The factor matrix at the MoveArg's +4 slot is the identity, so the smoke axes at smoke+0x130 (2,3,5) pass through unchanged and the delta at the +0 slot (10,20,30) is added into smoke+0x40.",
+    "observables": [
+     "smoke+0x40..smoke+0x57"
+    ]
+   }
+  },
+  {
+   "function": "Smoke_Move",
+   "va": "0x00437AD0",
+   "module": "fx",
+   "case": "rotated_axes_from_the_factor_matrix",
+   "code": "import struct\nsmoke, arg, delta, factors = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\nmem = {\n    smoke + 0x130: struct.pack(\"<3d\", 2.0, 3.0, 5.0),\n    smoke + 0x40: struct.pack(\"<3d\", 1.0, 1.0, 1.0),\n    arg + 0x00: struct.pack(\"<I\", delta),\n    arg + 0x04: struct.pack(\"<I\", factors),\n    delta: struct.pack(\"<3d\", 100.0, 200.0, 300.0),\n    factors: struct.pack(\"<9f\", 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 2.0),\n}\nres = h.check(\"Smoke_Move\", args=[smoke, arg], mem=mem, watch={smoke + 0x40: 0x18})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3d\", h.emu.read(smoke + 0x40, 0x18)) == (103.0, 198.0, 310.0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00437AD0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A non-identity factor matrix at the +4 slot turns the axes (2,3,5) into (-3,2,10) and the delta (100,200,300) is added, so every factor and axis is observable and the idempotent triangle multiply is exercised.",
+    "observables": [
+     "smoke+0x40..smoke+0x57"
+    ]
+   }
+  },
+  {
+   "function": "FlatWater_ParamsChanged",
+   "va": "0x0051D8F0",
+   "module": "flatwater",
+   "case": "averages_two_typed_children_and_clamps",
+   "code": "import struct\nwater, head, child1, child2, child3 = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000\nmem = {\n    0x00BA2018: struct.pack(\"<H\", 7),\n    water + 0x08: struct.pack(\"<I\", head),\n    head: struct.pack(\"<I\", child1),\n    child1: struct.pack(\"<I\", child2),\n    child1 + 0x1c: struct.pack(\"<H\", 7),\n    child1 + 0x260: struct.pack(\"<3f\", 1.0, 2.0, 3.0),\n    child2: struct.pack(\"<I\", child3),\n    child2 + 0x1c: struct.pack(\"<H\", 7),\n    child2 + 0x260: struct.pack(\"<3f\", 3.0, 2.0, 1.0),\n    child3: struct.pack(\"<I\", 0),\n    water + 0x70: struct.pack(\"<2I\", 11, 22),\n    water + 0x80: struct.pack(\"<3f\", -1.0, 2.0, 0.25),\n}\nres = h.check(\"FlatWater_ParamsChanged\", args=[water], mem=mem, watch={0x00BA2000: 0x14, water + 0x80: 0x0c})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3f\", h.emu.read(0x00BA2008, 0x0c)) == (2.0, 2.0, 2.0)\nassert struct.unpack(\"<3f\", h.emu.read(water + 0x80, 0x0c)) == (0.0, 1.0, 0.25)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051D8F0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Task 0xBA2018 selects type 7; the child chain head -> child1 -> child2 -> child3 makes Task_FindChild and Task_FindNext visit child1 and child2, whose sums (4,4,4) are divided by the count 2 into 0xBA2008..0xBA2010; the three weights at water+0x80 are clamped: -1.0 to 0.0, 2.0 to 1.0, 0.25 unchanged.",
+    "observables": [
+     "0x00BA2000..0x00BA2013",
+     "water+0x80..water+0x8b"
+    ]
+   }
+  }
+ ]
+}

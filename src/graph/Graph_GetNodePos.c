@@ -17,62 +17,40 @@
 
 void Graph_GetNodePos(Vec3d * vec3D, GraphNode * graphNode)
 {
-  double * out = (double *)igi_ptr((uintptr_t)(vec3D));
-  int32_t node = (int32_t)igi_guest_addr((const void *)(graphNode));
-  double doubleValue1;
-  int32_t intValue2;
-  int32_t intValue3;
-  double * doublePtr4;
-  uint32_t * uintPtr5;
-  double * doublePtr6;
-  double localVar_20;
-  double localVar_18;
-  double localVar_10;
+  rt_native_method_enter(0x004F9770u, "Graph_GetNodePos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphNode)));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)vec3D);
+  uint8_t * node = (uint8_t *)igi_ptr((uintptr_t)graphNode);
+  uint8_t * holder = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(node + 0x134)))));
+  __typeof__(1.0) x;
+  __typeof__(1.0) y;
+  __typeof__(1.0) z;
+  __typeof__(1.0) row0;
+  __typeof__(1.0) row1;
+  __typeof__(1.0) row2;
 
-  if (*(char *)(*(int32_t *)(node + 0x134) + 100) == '\0') {
-    uintPtr5 = (uint32_t *)(node + 8);
-    doublePtr4 = out;
-    for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
-      *(uint32_t *)doublePtr4 = *uintPtr5;
-      uintPtr5 = uintPtr5 + 1;
-      doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
-    }
-    *out = *(double *)(*(int32_t *)(node + 0x134) + 0x20) + *out;
-    out[1] = *(double *)(*(int32_t *)(node + 0x134) + 0x28) + out[1];
-    out[2] = *(double *)(*(int32_t *)(node + 0x134) + 0x30) + out[2];
-    return;
+  x = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(node + 0x08)));
+  y = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(node + 0x10)));
+  z = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(node + 0x18)));
+  x = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(holder + 0x20))) + x;
+  y = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(holder + 0x28))) + y;
+  z = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(holder + 0x30))) + z;
+  if (*((uint8_t *)igi_ptr((uintptr_t)(holder + 0x64))) != 0u) {
+    uint8_t * matrix = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(holder + 0x14)))));
+    row0 = ((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x78)))) * z
+          + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x74)))) * y)
+          + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x70)))) * x;
+    row1 = ((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x84)))) * z
+          + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x80)))) * y)
+          + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x7C)))) * x;
+    row2 = ((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x90)))) * z
+          + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x8C)))) * y)
+          + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x88)))) * x;
+    x = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(matrix + 0x20))) + row0;
+    y = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(matrix + 0x28))) + row1;
+    z = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(matrix + 0x30))) + row2;
   }
-  intValue3 = *(int32_t *)(*(int32_t *)(node + 0x134) + 0x14);
-  uintPtr5 = (uint32_t *)(node + 8);
-  doublePtr4 = out;
-  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *(uint32_t *)doublePtr4 = *uintPtr5;
-    uintPtr5 = uintPtr5 + 1;
-    doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
-  }
-  *out = *(double *)(*(int32_t *)(node + 0x134) + 0x20) + *out;
-  out[1] = *(double *)(*(int32_t *)(node + 0x134) + 0x28) + out[1];
-  doubleValue1 = *(double *)(*(int32_t *)(node + 0x134) + 0x30) + out[2];
-  out[2] = doubleValue1;
-  localVar_20 = (double)*(float *)(intValue3 + 0x70) * *out +
-             (double)*(float *)(intValue3 + 0x74) * out[1] +
-             (double)*(float *)(intValue3 + 0x78) * doubleValue1;
-  localVar_18 = (double)*(float *)(intValue3 + 0x7c) * *out +
-             (double)*(float *)(intValue3 + 0x80) * out[1] +
-             (double)*(float *)(intValue3 + 0x84) * doubleValue1;
-  localVar_10 = (double)*(float *)(intValue3 + 0x88) * *out +
-             (double)*(float *)(intValue3 + 0x8c) * out[1] +
-             (double)*(float *)(intValue3 + 0x90) * doubleValue1;
-  doublePtr4 = &localVar_20;
-  doublePtr6 = out;
-  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *(uint32_t *)doublePtr6 = *(uint32_t *)doublePtr4;
-    doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
-    doublePtr6 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr6 + 4));
-  }
-  *out = *(double *)(intValue3 + 0x20) + *out;
-  out[1] = *(double *)(intValue3 + 0x28) + out[1];
-  out[2] = *(double *)(intValue3 + 0x30) + out[2];
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(out + 0x00))) = x;
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(out + 0x08))) = y;
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(out + 0x10))) = z;
   return;
-
 }
