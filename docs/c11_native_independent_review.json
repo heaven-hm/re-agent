@@ -321058,6 +321058,123 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "Regex_Substitute",
+   "address": "0x004B0A80",
+   "module": "script",
+   "source": "src/script/Regex_Substitute.c",
+   "signature": "void Regex_Substitute(char * text, int intValue, const char * text2, const char * src)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Regex_Substitute.py::test_Regex_Substitute"
+   ],
+   "test_files": [
+    "tests/native/test_Regex_Substitute.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Regex_Substitute.py::test_Regex_Substitute": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Regex_Substitute.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Regex_Substitute.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004B0A80: Regex_Substitute"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/Regex_Substitute.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Regex_Substitute.py::test_Regex_Substitute",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B0A80: retail at 0x004B0A80 walks the template byte by byte, copies literals into the output, and for a `/` followed by a digit calls Regex_GetGroup at 0x004B0A10 with the output tail, the remaining size, the source and the digit - 0x30, then re-measures the output length with a repne scasb scan before continuing.",
+    "fixture_provenance": "tests/native/test_Regex_Substitute.py seeds the capture-group state at 0x009422E0 (a table of start/length dwords plus the group count at 0x009422E4), a template, a source string and an output buffer, and sweeps five shapes.",
+    "observables": [
+     "the whole output buffer for byte for byte versus retail",
+     "the capture-group globals and the source string for byte for byte versus retail (they must be unchanged)",
+     "the return (eax) versus retail",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "the substituted text lands in the output buffer for a matched digit, an out-of-range group yields an empty group, a slash without a digit stays literal, and a buffer of size 1 yields an empty string"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [

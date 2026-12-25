@@ -25325,6 +25325,31 @@
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
    "reviewed_at": "2026-12-25"
+  },
+  "Regex_Substitute": {
+   "test_node": "tests/native/test_Regex_Substitute.py::test_Regex_Substitute",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B0A80: retail at 0x004B0A80 walks the template byte by byte, copies literals into the output, and for a `/` followed by a digit calls Regex_GetGroup at 0x004B0A10 with the output tail, the remaining size, the source and the digit - 0x30, then re-measures the output length with a repne scasb scan before continuing.",
+   "fixture_provenance": "tests/native/test_Regex_Substitute.py seeds the capture-group state at 0x009422E0 (a table of start/length dwords plus the group count at 0x009422E4), a template, a source string and an output buffer, and sweeps five shapes.",
+   "observables": [
+    "the whole output buffer for byte for byte versus retail",
+    "the capture-group globals and the source string for byte for byte versus retail (they must be unchanged)",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "the substituted text lands in the output buffer for a matched digit, an out-of-range group yields an empty group, a slash without a digit stays literal, and a buffer of size 1 yields an empty string"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
+   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",
