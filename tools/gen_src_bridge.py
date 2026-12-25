@@ -139,6 +139,49 @@ def is_safe_scalar_or_ptr_ctype(ctype: str, allow_void: bool = False) -> bool:
     return canonical_scalar_ctype(t) is not None or t in SAFE_PTR_TYPEDEFS
 
 
+def is_safe_param_ctype(ctype: str) -> bool:
+    """A parameter type the bridge can marshal from its guest stack slot.
+
+    `float` and `double` are passed by value in their normal stack slots (4 and 8
+    bytes, caller-cleaned); the trampoline moves the slot bits into the host float or
+    double with a bit copy, so the C body sees the retail IEEE value without the host
+    ABI having to agree on an FP register. Returns keep the stricter scalar-or-pointer
+    rule: a float returned in st(0) is x87, not an integer register.
+    """
+    if is_safe_scalar_or_ptr_ctype(ctype, allow_void=False):
+        return True
+    t = re.sub(r"\b(?:const|volatile)\b", " ", ctype)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t in ("float", "double")
+
+
+def is_float_param_ctype(ctype: str) -> bool:
+    t = re.sub(r"\b(?:const|volatile)\b", " ", ctype)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t in ("float", "double")
+
+
+def float_param_converted_to_int(params: list[tuple[str, str]], body: str) -> str | None:
+    """A float/double parameter the body casts to an integer, or None.
+
+    Retail passes the scalar in its stack slot and the caller's bits are what gets
+    stored; a recovered body that reads `(uint32_t)(floatValue)` converts the IEEE
+    value to an integer and loses the bits, so it is a misdecompilation rather than
+    something the marshalling rule can honour.
+    """
+    for ptype, pname in params:
+        if not pname or not is_float_param_ctype(ptype):
+            continue
+        cast = re.search(
+            r"\(\s*(?:u?int(?:8|16|32|64)_t|int|unsigned|long|short|char)\s*\)\s*\(\s*"
+            + re.escape(pname) + r"\s*\)",
+            body,
+        )
+        if cast is not None:
+            return pname
+    return None
+
+
 def canonical_abi_ctype(ctype: str) -> str:
     t = re.sub(r"\b(?:const|volatile)\b", " ", ctype)
     t = re.sub(r"\s+", " ", t).strip()
@@ -146,6 +189,8 @@ def canonical_abi_ctype(ctype: str) -> str:
         return "void"
     if is_pointer_ctype(t):
         return "uintptr_t"
+    if t in ("float", "double"):
+        return t
     return canonical_scalar_ctype(t) or "uint32_t"
 
 
@@ -1059,8 +1104,11 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     if not is_safe_scalar_or_ptr_ctype(ret_type, allow_void=True):
         return fail("unsafe-ret-type", ret_type)
     for ptype, _ in params:
-        if not is_safe_scalar_or_ptr_ctype(ptype, allow_void=False):
+        if not is_safe_param_ctype(ptype):
             return fail("unsafe-param-type", ptype)
+    converted_float = float_param_converted_to_int(params, body)
+    if converted_float is not None:
+        return fail("float-param-converted-to-int", converted_float)
     if "@" in row.get("signature", ""):
         return fail("custom-reg-sig", row.get("signature"))
 
@@ -2319,6 +2367,24 @@ void src_stats_write_report(const char *path)
         "    return v ? (void *)(g_mem + v) : NULL;",
         "}",
         "",
+        "/* A float or double parameter arrives in its stack slot as IEEE bits (4 and 8",
+        " * bytes, caller-cleaned); the C body receives it through a bit copy so the host",
+        " * ABI never has to agree on an FP register. */",
+        "static inline float src_bits_float(uint32_t bits)",
+        "{",
+        "    float f;",
+        "    memcpy(&f, &bits, sizeof f);",
+        "    return f;",
+        "}",
+        "",
+        "static inline double src_bits_double(uint32_t lo, uint32_t hi)",
+        "{",
+        "    uint64_t bits = (uint64_t)lo | ((uint64_t)hi << 32);",
+        "    double d;",
+        "    memcpy(&d, &bits, sizeof d);",
+        "    return d;",
+        "}",
+        "",
         "static inline int src_should_run(uint32_t idx, uint32_t addr, const char *name)",
         "{",
         "    RtExecMode mode = rt_config_exec_mode();",
@@ -2395,13 +2461,22 @@ void src_stats_write_report(const char *path)
             # not depend on whether this function runs as C11 or from the guest.
             lines.append(f"    rt_diag_entry(c, 0x{addr:08X}u, esp);")
         call_args = []
+        slot = 4
         for i, (pt, _) in enumerate(params):
-            arg_expr = f"RD32(esp + {4 + 4 * i}u)"
+            arg_expr = f"RD32(esp + {slot}u)"
             p_abi = canonical_abi_ctype(pt)
             if is_pointer_ctype(pt):
                 call_args.append(f"(uintptr_t)src_ptr({arg_expr})")
+                slot += 4
+            elif p_abi == "float":
+                call_args.append(f"src_bits_float({arg_expr})")
+                slot += 4
+            elif p_abi == "double":
+                call_args.append(f"src_bits_double({arg_expr}, RD32(esp + {slot + 4}u))")
+                slot += 8
             else:
                 call_args.append(f"({p_abi}){arg_expr}")
+                slot += 4
         call_str = f"{name}({', '.join(call_args)})"
         if c_ret == "void":
             lines.append(f"    {call_str};")
