@@ -2,9 +2,9 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "b0db37304dcabdd0e35f66559a328f1c3581c872",
+  "head": "e90414c48cc81313e6296d39b2af6956f3b3f3bb",
   "branch": "swarm2700/indirect-call-batch15",
-  "describe": "b0db37304 Merge pull request #380 from heaven-hm/swarm2700/x87-ledger-batch1",
+  "describe": "e90414c48 Activate Task_Broadcast native with differential coverage",
   "base": "b0db37304dcabdd0e35f66559a328f1c3581c872",
   "develop": "2aec8e9b03553643a976f1af6943907d8f413db0"
  },
@@ -17,16 +17,16 @@
  },
  "scope": {
   "active_natives": 2606,
-  "manifest_entries": 394,
-  "manifest_unique_names": 394,
-  "manifest_unique_addresses": 394,
+  "manifest_entries": 404,
+  "manifest_unique_names": 404,
+  "manifest_unique_addresses": 404,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2596,
+  "native_test_files": 2610,
   "module_test_files": 60,
   "runtime_test_files": 99,
-  "test_modules_total": 2755,
-  "test_modules_reaching_oracle": 2574
+  "test_modules_total": 2769,
+  "test_modules_reaching_oracle": 2588
  },
  "suite": null,
  "verified_manifest": {
@@ -1777,6 +1777,50 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_GraphStream_WriteShort.py",
     "retail_oracle_test": "tests/native/test_GraphStream_WriteShort.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Script_GetArgString",
+    "addr": "0x004B8A80",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/script/Script_GetArgString.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Script_GetArgString.py",
+    "retail_oracle_test": "tests/native/test_Script_GetArgString.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Missile_ReadModelArg",
+    "addr": "0x004298E0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/vehicle/Missile_ReadModelArg.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Missile_ReadModelArg.py",
+    "retail_oracle_test": "tests/native/test_Missile_ReadModelArg.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "MenuWindow_Changed",
+    "addr": "0x00424260",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/menu/MenuWindow_Changed.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_MenuWindow_Changed.py",
+    "retail_oracle_test": "tests/native/test_MenuWindow_Changed.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "MenuManager_RefreshScreen",
+    "addr": "0x00419090",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/menu/MenuManager_RefreshScreen.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_MenuManager_RefreshScreen.py",
+    "retail_oracle_test": "tests/native/test_MenuManager_RefreshScreen.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
    },
@@ -4322,6 +4366,72 @@
     "oracle_ok": 0
    },
    {
+    "name": "FadeOut_SetRect",
+    "addr": "0x004E90C0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/fadeout/FadeOut_SetRect.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_FadeOut_SetRect.py",
+    "retail_oracle_test": "tests/native/test_FadeOut_SetRect.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Soldier_DieRun",
+    "addr": "0x0045C700",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/Soldier_DieRun.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Soldier_DieRun.py",
+    "retail_oracle_test": "tests/native/test_Soldier_DieRun.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "SoldierRPG_DieUpdate",
+    "addr": "0x00456920",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/SoldierRPG_DieUpdate.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_SoldierRPG_DieUpdate.py",
+    "retail_oracle_test": "tests/native/test_SoldierRPG_DieUpdate.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "SoldierFemale_DieUpdate",
+    "addr": "0x004547B0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/SoldierFemale_DieUpdate.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_SoldierFemale_DieUpdate.py",
+    "retail_oracle_test": "tests/native/test_SoldierFemale_DieUpdate.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "SoldierPistol_DieUpdate",
+    "addr": "0x00459680",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/SoldierPistol_DieUpdate.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_SoldierPistol_DieUpdate.py",
+    "retail_oracle_test": "tests/native/test_SoldierPistol_DieUpdate.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "PolyList_Render",
+    "addr": "0x0049A3C0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/render/PolyList_Render.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_PolyList_Render.py",
+    "retail_oracle_test": "tests/native/test_PolyList_Render.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
     "name": "HumanCamera_MovementControlInput",
     "addr": "0x00483390",
     "manifest": "x87_verified_functions.txt",
@@ -4366,8 +4476,8 @@
     "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 394,
-  "with_dedicated_file": 389,
+  "with_retail_oracle_test": 404,
+  "with_dedicated_file": 399,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -4528,6 +4638,10 @@
    "GraphStream_WriteVec3d",
    "GraphStream_WriteUShort",
    "GraphStream_WriteShort",
+   "Script_GetArgString",
+   "Missile_ReadModelArg",
+   "MenuWindow_Changed",
+   "MenuManager_RefreshScreen",
    "TaskType_GetMask",
    "TaskEvent_Free",
    "TaskType_Free",
@@ -4759,6 +4873,12 @@
    "RainObj_IsCameraCellVisible",
    "WaterMesh_Light",
    "Missile_CopyParts",
+   "FadeOut_SetRect",
+   "Soldier_DieRun",
+   "SoldierRPG_DieUpdate",
+   "SoldierFemale_DieUpdate",
+   "SoldierPistol_DieUpdate",
+   "PolyList_Render",
    "HumanCamera_MovementControlInput",
    "Car_ReadKeys",
    "Plane_ReadKeys",
@@ -4769,7 +4889,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 235,
+  "without_dedicated_test_file": 234,
   "classes": {
    "PARTIALLY_TESTED": 1100,
    "NO_TEST": 2
@@ -10965,10 +11085,10 @@
    {
     "name": "Missile_ReadModelArg",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Missile_ReadModelArg.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_vehicle.py"
+    "retail_oracle_tests": "tests/native/test_Missile_ReadModelArg.py"
    },
    {
     "name": "Missile_StartSound",
@@ -18429,12 +18549,6 @@
    "kind": "test module",
    "ever_committed_here": false,
    "introduced_on_base": "a22472227 x87 batch 12: activate six fade/soldier/poly-list float natives"
-  },
-  {
-   "path": "tests/golden/human/HumanView_New.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "7ed86a7c0 Record the four constructor activations as VERIFIED with golden vectors"
   },
   {
    "path": "tests/golden/human/SoldierFemale_DieUpdate.json",

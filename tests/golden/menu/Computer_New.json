@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Computer_New_returns_the_task_it_allocated-0",
+   "expected": {
+    "eax": 822083612,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6021828,
+      "bytes": "2100"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 11494708,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3fae11bff7545a43cc4bd73605152782789af1a3d7666e54adda2758d7b418d2",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6021828,
+      "bytes": "2100"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 11494708,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Computer_New:0",
+    "test_node": "tests/native/test_Computer_New.py::test_Computer_New_returns_the_task_it_allocated"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "d2437e21cada812943bf167303f0e06bf5a209b5f8c00c0594389abe105d216f",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T06:58:57Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "91170ebfb95d02e5114e55c59ad6bff3e0cd7be1f77efcad215d4b65f2f6d023",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@9ebeabb90"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4636704,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "menu",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/menu/Computer_New.c",
+  "symbol": "Computer_New"
+ }
+}

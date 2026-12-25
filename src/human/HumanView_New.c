@@ -17,20 +17,20 @@
 
 Task * HumanView_New(Task * task)
 {
-  uint32_t parent = (uint32_t)igi_guest_addr((const void *)(task));
-  char mode;
-  uint16_t extraOutVar;
-  uint32_t uintValue2;
-  uint16_t extraOutVar00;
+  rt_native_method_enter(0x00464610u, "HumanView_New", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)));
+  uint32_t parent = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task)))));
+  int32_t new_task;
 
-  mode = Mem_GetMode();
-  if (mode == '\0') {
+  /* Retail branches on Mem_GetMode(): in mode 0 it sets the default mode, creates
+     the task and clears the mode; otherwise it creates the task directly. Both
+     paths read the type with `mov ax/dx, word ptr [0x5bdc40]` and return
+     Task_New's eax. */
+  if (Mem_GetMode() == 0) {
     Mem_SetDefaultMode();
-    uintValue2 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),0);
+    new_task = Task_New(parent, globalData_005bdc40, 0);
     Mem_ClearMode();
-    return (Task *)igi_guest_ptr((uint32_t)(uintValue2));
+  } else {
+    new_task = Task_New(parent, globalData_005bdc40, 0);
   }
-  uintValue2 = Task_New(parent,((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdc40) & 0xFFFFULL))),0);
-  return (Task *)igi_guest_ptr((uint32_t)(uintValue2));
-
+  return ((Task *)igi_ptr((uintptr_t)(new_task)));
 }

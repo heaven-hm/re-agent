@@ -1,0 +1,161 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanView_New_returns_the_task_it_allocated-0",
+   "expected": {
+    "eax": 822083612,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020160,
+      "bytes": "2100"
+     },
+     {
+      "addr": 9708285,
+      "bytes": "00"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 11494708,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7485440118d3fd3d87acb3535013426dd879f42f7e18102d1b5c2ac82320fbeb",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6020160,
+      "bytes": "2100"
+     },
+     {
+      "addr": 9708285,
+      "bytes": "00"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 11494708,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanView_New:0",
+    "test_node": "tests/native/test_HumanView_New.py::test_HumanView_New_returns_the_task_it_allocated"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanView_New_returns_the_task_it_allocated-1",
+   "expected": {
+    "eax": 822083612,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020160,
+      "bytes": "2100"
+     },
+     {
+      "addr": 9708285,
+      "bytes": "00"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 11494708,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c5ee8bc1b71d280b034272c66211c41de010a8cc0744ed64baca4d62c59f4066",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6020160,
+      "bytes": "2100"
+     },
+     {
+      "addr": 9708285,
+      "bytes": "01"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 11494708,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanView_New:1",
+    "test_node": "tests/native/test_HumanView_New.py::test_HumanView_New_returns_the_task_it_allocated"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "8700bc1c755e7435127deb8997c6c7eac25e01184bdc80a4eb31260cd5086ba6",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T06:58:57Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "91170ebfb95d02e5114e55c59ad6bff3e0cd7be1f77efcad215d4b65f2f6d023",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@9ebeabb90"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4605456,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "human",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/human/HumanView_New.c",
+  "symbol": "HumanView_New"
+ }
+}
