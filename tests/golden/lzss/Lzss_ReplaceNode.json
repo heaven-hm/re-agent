@@ -1,0 +1,73 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Lzss_ReplaceNode_relinks_the_tree-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000006000700000005000000040006000700050000000000050000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e27e294e0bd60625b48d30714253527a7504b71bba3fd63c10e4f50223fc3b71",
+   "inputs": {
+    "args": [
+     33554448,
+     3,
+     5
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000040006000700000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lzss_ReplaceNode:0",
+    "test_node": "tests/native/test_Lzss_ReplaceNode.py::test_Lzss_ReplaceNode_relinks_the_tree"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "49198dc3d976028ed752317fbe83c31c7694188dc1169ea584432ad13ce65d5b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T07:43:54Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "4a6181cf4dc572c93355829a2c33b557e76706ac3b6490132634d7c87457a68c",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@751c10932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5440896,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "lzss",
+  "nargs": 3,
+  "ret_mask": 0,
+  "signature": "void Lzss_ReplaceNode(LzssNode * lzssNode, short int16Value, short int16Value2)",
+  "source": "src/lzss/Lzss_ReplaceNode.c",
+  "symbol": "Lzss_ReplaceNode"
+ }
+}

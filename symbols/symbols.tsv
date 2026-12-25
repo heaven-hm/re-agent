@@ -4352,7 +4352,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004E7400	Screen_Draw	void Screen_Draw(Task * task2)	screen	PASS	5/6	callgraph	1.000	Sound_InvokeSetMode	Screen_Draw	us-multisignal-verified
 004E7500	Screen_Shutdown	void Screen_Shutdown(void)	screen	PASS	5/6	callgraph	1.0	Screen_Update	Screen_Shutdown	reference-verified-callgraph
 004E7530	Screen_GetDrawEvent	uint32_t Screen_GetDrawEvent(void)	screen	PASS	5/6	callgraph	1.0	StatusScreen_GetEvent	Screen_GetDrawEvent	reference-verified-callgraph
-004E7540	Screen_RequestMode	uint32_t Screen_RequestMode(uint32_t * mode, uint32_t flag)	screen	FAIL	4/6	callgraph	1.0	Screen_Process	Screen_RequestMode	reference-verified-callgraph
+004E7540	Screen_RequestMode	uint32_t Screen_RequestMode(uint32_t * mode, uint8_t flag)	screen	FAIL	4/6	callgraph	1.0	Screen_Process	Screen_RequestMode	reference-verified-callgraph
 004E7580	Screen_New	Task * Screen_New(void * dataPtr)	screen	PASS	5/6	callgraph	1.0	SoundSys_SetMasterVolume_9	Screen_New	reference-placeholder-resolution
 004E75A0	Screen_GetFrame	int Screen_GetFrame(void)	screen	PASS	5/6	callgraph	1.0	SoundSys_SetFrequency_9	Screen_GetFrame	reference-placeholder-resolution
 004E75B0	Screen_GetType	uint16_t Screen_GetType(void)	screen	PASS	5/6	callgraph	1.0	SoundSys_StopSoundSample_9	Screen_GetType	reference-placeholder-resolution
