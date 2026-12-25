@@ -12,6 +12,7 @@
 # docs/X87_SUPPORT.md must translate every x87 instruction in the function.
 #
 # Format: address name source  # x87: instruction forms exercised
+0x00498460 FPU_SetTruncate src/misc/FPU_SetTruncate.c  # x87: wait, fnstcw m16, fldcw m16
 0x004B3320 Vec3d_IsZero src/core/Vec3d_IsZero.c  # x87: fld m64, fcomp m64, fnstsw (C3 test only)
 0x004B3360 Vec3d_Equal src/core/Vec3d_Equal.c  # x87: fld m64, fcomp m64, fnstsw (C3 test only)
 0x0051EE80 MipMapControl_Create src/misc/MipMapControl_Create.c  # x87: fld m32, fstp m32 (same value)
@@ -155,3 +156,8 @@
 0x004F7C20 RainObj_IsCameraCellVisible src/fx/RainObj_IsCameraCellVisible.c  # x87: fld m32, fmul m32, fstp m32, fabs, fcompp, fnstsw
 0x0052E180 WaterMesh_Light src/fx/WaterMesh_Light.c  # x87: fld m32, fmul m32, fst m32, fstp m32, fcomp m32, fdivr, fsqrt, faddp, fnstsw
 0x00429EF0 Missile_CopyParts src/vehicle/Missile_CopyParts.c  # x87: fld m32, fchs, fstp m32
+0x00483390 HumanCamera_MovementControlInput src/human/HumanCamera_MovementControlInput.c  # x87: fld m32, fsub/fadd m32, fmul m32, fcomp m32, fstp m32
+# --- vehicle read-keys batch 1 (2026-12-25) ---
+0x0042F8A0 Car_ReadKeys src/vehicle/Car_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
+0x00434A80 Plane_ReadKeys src/vehicle/Plane_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
+0x00432C10 Heli_ReadKeys src/vehicle/Heli_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
