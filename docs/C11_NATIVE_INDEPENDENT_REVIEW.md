@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 847 |
-| - oracle bucket | 847 |
+| VERIFIED (total) | 849 |
+| - oracle bucket | 849 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 847 |
+| VERIFIED | 849 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10216,6 +10216,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One seeded view, position and rotation are swept.
 - Notes: 
 
+### `ControlsMenu_GetKeyValue` @ `0x00423080`
+
+- Source: `src/menu/ControlsMenu_GetKeyValue.c`
+- Test: `tests/native/test_ControlsMenu_GetKeyValue.py::test_ControlsMenu_GetKeyValue_returns_the_configured_key`
+- Oracle provenance: Retail passes the address of its own argument slot as Config_GetKey's out-word and returns whatever that call wrote back into the slot; the C11 body allocates a four-byte guest scratch word for the same purpose. 00423080 mov ecx, dword ptr [esp + 4]; 00423084 lea eax, [esp + 4]; 00423088 push 0; 0042308a push eax; 0042308b push ecx; 0042308c call 0x406240; 00423091 mov eax, dword ptr [esp + 0x10]; 00423095 add esp, 0xc; 00423098 ret
+- Fixture provenance: tests/native/test_ControlsMenu_GetKeyValue.py seeds the key table at 0x005369B8 with the pattern u32(0x7000 + word) across 0x120 bytes and calls the native with indices 0, 2 and 7 (stride 9 dwords), asserting eax equals the word at the read offset.
+- Observables compared: eax (the key value Config_GetKey wrote to the out-word) versus retail, the seeded key table at 0x005369B8 versus retail
+- Side effects: Config_GetKey writes its out-word into a guest scratch slot for both sides
+- Test result: 3 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The third argument stays NULL, as the only caller passes NULL.
+- Notes: 
+
+### `HumanPlayer_UpdateEarRinging` @ `0x00411240`
+
+- Source: `src/human/HumanPlayer_UpdateEarRinging.c`
+- Test: `tests/native/test_HumanPlayer_UpdateEarRinging.py::test_HumanPlayer_UpdateEarRinging_clamps_expired_ear_ringing_to_zero`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411240, executed in the Unicorn oracle.
+- Fixture provenance: Ear-ring timer 0.0f subtracts 0.006666667f and clamps to zero; idle sound slot skips the sound calls.
+- Observables compared: human+0xdc4, human+0xdc8
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Lexer_Init` @ `0x004C0200`
 
 - Source: `src/script/Lexer_Init.c`
@@ -10342,7 +10366,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2250 retail-evidenced functions; only the entries
+1. Manually inspect the 2252 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
