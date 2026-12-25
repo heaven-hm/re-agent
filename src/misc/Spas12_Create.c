@@ -17,7 +17,8 @@
 
 void Spas12_Create(Gun * gun)
 {
-  uint32_t gun_addr = (uint32_t)igi_guest_addr((const void *)(gun));
+  rt_native_method_enter(0x00472CA0u, "Spas12_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)));
+  uint32_t gun_addr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
   uint32_t gun_type = (uint32_t)Gun_GetType() & 0xffffu;
   GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + gun_type * 4u);
   uint32_t arguments[2] = { gun_addr, 0u };

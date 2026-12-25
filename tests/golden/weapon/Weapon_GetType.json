@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Weapon_GetType_returns_handler_lookup_result-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5476785,
+      "bytes": "00"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "f07b4700"
+     },
+     {
+      "addr": 11534364,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f59fd1f33cc4c8dfc5755c0182b48d3c301e97469a79c2cb764efb41501c0e45",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 5476785,
+      "bytes": "00"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "f07b4700"
+     },
+     {
+      "addr": 11534364,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Weapon_GetType:0",
+    "test_node": "tests/native/test_Weapon_GetType.py::test_Weapon_GetType_returns_handler_lookup_result"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "aad9df67f9c826c32d107e22d93ac377ae9e845f798058f7be980e0a9cea8b4a",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:03:50Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9591646d18fd72d0cc9376fcf33098d42a979fd304f449c714a758889da2a9f7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@524d3ff25"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4275328,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "weapon",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/weapon/Weapon_GetType.c",
+  "symbol": "Weapon_GetType"
+ }
+}

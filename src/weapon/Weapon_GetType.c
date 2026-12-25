@@ -17,7 +17,8 @@
 
 WeaponType * Weapon_GetType(void * dataPtr)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  rt_native_method_enter(0x00413C80u, "Weapon_GetType", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t result = 0u;
   uint32_t table_index = (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(task + 0x1cu)) +
                          (uint32_t)*(uint8_t *)igi_ptr((uintptr_t)0x005391b1u) * 0x180u;
@@ -30,5 +31,5 @@ WeaponType * Weapon_GetType(void * dataPtr)
     (void)igi_call_guest(handler, 2u, arguments);
     result = *(uint32_t *)igi_ptr((uintptr_t)out);
   }
-  return (WeaponType *)igi_guest_ptr(result);
+  return ((WeaponType *)igi_ptr((uintptr_t)(igi_guest_ptr(result))));
 }
