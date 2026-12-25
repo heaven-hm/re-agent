@@ -1,0 +1,209 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Lexer_Init-0",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000a5a5a5a51c0000020000000018000002a5a5a5a5a5a5a5a500000000a5a5a5a5a5a5a5a5a5a5a5a500000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6c487c213eec27fe62adea829be1189f79f2f0545f456770f01d8d6263c4f34c",
+   "inputs": {
+    "args": [
+     33554448,
+     0,
+     0,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_Init:0",
+    "test_node": "tests/native/test_Lexer_Init.py::test_Lexer_Init"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_Init-1",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "01000000a5a5a5a51c0000020000000018000002a5a5a5a5a5a5a5a500100000a5a5a5a5a5a5a5a5a5a5a5a502000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2ae5e244cbd4b3d02c995dcaf6bc5a197cf216a3b3778963e57b314beb06cd7f",
+   "inputs": {
+    "args": [
+     33554448,
+     1,
+     4096,
+     2
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_Init:1",
+    "test_node": "tests/native/test_Lexer_Init.py::test_Lexer_Init"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_Init-2",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffa5a5a5a51c0000020000000018000002a5a5a5a5a5a5a5a5ffffffffa5a5a5a5a5a5a5a5a5a5a5a5ffffffffa5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d5b70e1c0c81fa0ac97658f7cdcb4a259456ff5c95d3b78001ce8935869885fb",
+   "inputs": {
+    "args": [
+     33554448,
+     4294967295,
+     4294967295,
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_Init:2",
+    "test_node": "tests/native/test_Lexer_Init.py::test_Lexer_Init"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Lexer_Init-3",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "78563412a5a5a5a51c0000020000000018000002a5a5a5a5a5a5a5a500104000a5a5a5a5a5a5a5a5a5a5a5a500800000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "51d7cc919bc61b1f9bdb9679d0283b5231ce38867d4027cac3139ac21850dbef",
+   "inputs": {
+    "args": [
+     33554448,
+     305419896,
+     4198400,
+     32768
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lexer_Init:3",
+    "test_node": "tests/native/test_Lexer_Init.py::test_Lexer_Init"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "d1d8e425958ecba5aec818b1f029cbc83709e51aaaf53378e11c19aa9b64bd38",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:04:13Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "ab5b28c823e32f4385580cfc5bd5fcfe3135e2c003ebd4607dba114af0fad98e",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@76625bdc9"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4981248,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "script",
+  "nargs": 4,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Lexer_Init.c",
+  "symbol": "Lexer_Init"
+ }
+}
