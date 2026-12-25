@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1157 |
-| - oracle bucket | 1157 |
+| VERIFIED (total) | 1161 |
+| - oracle bucket | 1161 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1157 |
+| VERIFIED | 1161 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13960,6 +13960,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One seeded Qvm state and one five-byte string are swept.
 - Notes: 
 
+### `ComputerTextItem_Init` @ `0x0046B7F0`
+
+- Source: `src/menu/ComputerTextItem_Init.c`
+- Test: `tests/native/test_ComputerTextItem_Init.py::test_ComputerTextItem_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0046B7F0 pushes 0,0 and calls MenuItem_GetType (0x505C80), pushes the parent, size 0x90 and name 0x53FD84 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BE2BC, registers slot 0 and slot 1 with 0x4D3710 (Task_Nothing), slot 2 with 0x46B880 (ComputerTextItem_Delete), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46B890 (ComputerTextItem_Draw) and the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x46B940 (ComputerItem_AddToList). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerTextItem_Init.py seeds the menu-item type global 0x0054E720 to 0x0181, the list-event byte 0x0054E70B to 0x12 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BE2BC, the type-table fields and the handler rows/flags for slots 0, 1, 2, 7 and 0x12.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `Viewport_Init` @ `0x004E7D90`
+
+- Source: `src/camera/Viewport_Init.c`
+- Test: `tests/native/test_Viewport_Init.py::test_Viewport_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004E7D90 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0xC8 and name 0x54D990 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54D98C, registers slot 1 (0x488700 SubLevel_Run), slot 2 (0x4E8090 Viewport_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E7E30 (ViewportQTask_DrawHandler), sets the byte 0x00A5EC64 to 1, adds 0x4E7E20 (Viewport_ResetFrame) through Display_AddFrameCallback (0x4916C0), calls Viewport_ResetFrame and zeroes 15 dwords at 0x00A5EBE0. The decompiled body built the slot types from uninitialised host locals and walked the clear loop with a pointer local; the body now passes the 16-bit type global, igi_guest_function callbacks and igi_ptr stores.
+- Fixture provenance: tests/native/test_Viewport_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x0054D98C, the flag byte 0x00A5EC64, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `Particle2D_Open` @ `0x004FCF50`
+
+- Source: `src/fx/Particle2D_Open.c`
+- Test: `tests/native/test_Particle2D_Open.py::test_Particle2D_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004FCF50 loads the parent word from 0x54875C, pushes 0,0x19,parent,0x100,0x54E56C to TaskType_New (0x401900) with pool_count 0x19 and stores the type at 0x54E568, allocates a task event through TaskEvent_Alloc (0x4017C0) at 0x54E56A, registers slot 0 (0x4FD5E0 Particle2D_Create), slot 1 (0x4FD660 Particle2D_Run), slot 2 (0x4FDD70 Particle2D_Delete), slot 4 (0x4FD020 Particle2D_Draw) and the world event through World_GetEvent0 (0x4CEA10) with 0x4FDE00 (Particle2D_AddToWorld), initialises the Random at 0x00A7A4C0 with Random_Init (0x4B4720) and Random_Seed (0x4B47E0) 0x12332153, and clears 0x00A7A4D0 and 0x00A7A4D4. The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Particle2D_Open.py seeds the parent type global 0x0054875C to 0x0181, the world-event byte 0x00548176 to slot 0x0B and an empty task-event table at 0x0054F930, then compares the type global 0x0054E568, the event byte 0x0054E56A, the event slot, the Random state at 0x00A7A4C0 and the two cleared globals, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2, 4 and 0x0B. The two pool pointer words name each side own arena and are not compared.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `MenuItemTask_Open` @ `0x00504E10`
+
+- Source: `src/menu/MenuItemTask_Open.c`
+- Test: `tests/native/test_MenuItemTask_Open.py::test_MenuItemTask_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00504E10 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x44 and name 0x54E70C to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54E708, allocates two task events through TaskEvent_Alloc (0x4017C0) storing the bytes at 0x54E70B and 0x54E70A, registers slot 1 (0x504EF0 MenuItemTask_Run), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424280 (MenuWindow_Draw), the sync events through Sync_GetEvent1 (0x508F70) with 0x5053F0 (MenuItemTask_ForwardSyncEvent1) and Sync_GetEvent0 (0x508F60) with 0x505480 (MenuItemTask_ForwardSyncEvent0), the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x505510 (MenuItemTask_ForwardList) and the pointer event through MenuItemTask_GetPointerEvent (0x504E00) with 0x5053B0 (MenuItemTask_SetPointer). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_MenuItemTask_Open.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7, the sync-event bytes 0x0054E830/0x0054E831 to slots 0x0A/0x0B and an empty task-event table at 0x0054F930, then compares the type global 0x0054E708, the allocated event bytes 0x0054E70B and 0x0054E70A (0x20 and 0x21), the event slot, the type-table fields and the handler rows/flags for slots 1, 7, 0x0A, 0x0B, 0x20 and 0x21.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14062,7 +14110,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2554 retail-evidenced functions; only the entries
+1. Manually inspect the 2558 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
