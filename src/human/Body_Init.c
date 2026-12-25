@@ -17,14 +17,11 @@
 
 void Body_Init(Body * body, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue)
 {
-  uint32_t valueB = (uint32_t)igi_guest_addr((const void *)(body));
-  uint32_t mass = (uint32_t)(floatValue);
-  uint32_t coordX = (uint32_t)(floatValue2);
-  uint32_t coordY = (uint32_t)(floatValue3);
-  uint32_t coordZ = (uint32_t)(floatValue4);
+  rt_native_method_enter(0x004ECEA0u, "Body_Init", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(body)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue2), (uint64_t)(uint32_t)(floatValue3), (uint64_t)(uint32_t)(floatValue4), (uint64_t)(uint32_t)(intValue));
+  uint32_t valueB = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((body)))));
   uint32_t maxForces = (uint32_t)(intValue);
-  Body_SetBox((Body *)(uintptr_t)(valueB), (float)(mass), (float)(coordX), (float)(coordY), (float)(coordZ));
-  Body_AllocForces((Body *)(uintptr_t)(valueB), (int)(maxForces));
+  Body_SetBox(((Body *)igi_ptr((uintptr_t)((valueB)))), floatValue, floatValue2, floatValue3, floatValue4);
+  Body_AllocForces(((Body *)igi_ptr((uintptr_t)((valueB)))), (int)(maxForces));
   return;
 
 }
