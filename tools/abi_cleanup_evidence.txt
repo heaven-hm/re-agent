@@ -914,3 +914,6 @@ MenuItemTask_ForwardList	0x00505510	cdecl	c3 (`ret`) at 00505590 -- cdecl return
 SoundDefGroup_GetDuration	0x004EB9C0	cdecl	c3 (`ret`) at 004EBA40 -- cdecl return with no immediate; the callee pops no arguments
 HumanCamera_MovementControlInput	0x00483390	cdecl	c3 at 0x004834C5 -- `ret` with no immediate, cdecl
 PatrolPath_Find	0x00453840	cdecl	c3 at 0x0045386D -- `ret` with no immediate, cdecl (PatrolPath * PatrolPath_Find(int item_id)): walks the node list from global 0x005BDA70, node-0x20 is each path, id at path+0x28
+Car_ReadKeys	0x0042F8A0	cdecl	ret at 0x0042FA57 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Plane_ReadKeys	0x00434A80	cdecl	ret at 0x00434CC4 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Heli_ReadKeys	0x00432C10	cdecl	ret at 0x00432F1F -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv

@@ -156,3 +156,7 @@
 0x0052E180 WaterMesh_Light src/fx/WaterMesh_Light.c  # x87: fld m32, fmul m32, fst m32, fstp m32, fcomp m32, fdivr, fsqrt, faddp, fnstsw
 0x00429EF0 Missile_CopyParts src/vehicle/Missile_CopyParts.c  # x87: fld m32, fchs, fstp m32
 0x00483390 HumanCamera_MovementControlInput src/human/HumanCamera_MovementControlInput.c  # x87: fld m32, fsub/fadd m32, fmul m32, fcomp m32, fstp m32
+# --- vehicle read-keys batch 1 (2026-12-25) ---
+0x0042F8A0 Car_ReadKeys src/vehicle/Car_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
+0x00434A80 Plane_ReadKeys src/vehicle/Plane_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
+0x00432C10 Heli_ReadKeys src/vehicle/Heli_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64

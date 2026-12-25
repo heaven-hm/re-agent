@@ -3476,6 +3476,25 @@
    "test_node": "tests/native/test_Car_InitWheels.py::test_Car_InitWheels_initialises_wheel_flags_from_the_model",
    "test_result": ""
   },
+  "Car_ReadKeys": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the keyboard state bytes at 0x00C28C60..0x00C28DA0: no keys, steering + a tap byte, and the two clamped steering branches with the car's 0x730 float set to 0.0 and 1.0.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "steering output words at the input struct",
+    "keyboard state block",
+    "car object memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0042F8A0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Car_ReadKeys.py::test_Car_ReadKeys_reads_steering_tap_and_clamp_keys",
+   "test_result": ""
+  },
   "Car_RegisterSymbols": {
    "accepted": true,
    "fixture_provenance": "Retail sets the activation byte at object+0x2ED4 when it is zero and registers the script symbols through RegisterBool8 at object+0x2ed5, each named by Task_GetName and Game_DataSymbolLoad into the 0xc0-byte guest stack frame (task name at frame+0, symbol name at frame+0x40) and inserted into the script symbol table at globalData_00a43e88. The fixture seeds a zeroed object, the task type name at 0x00AF5EE0 and an empty one-bucket symbol table; the already-activated branch compares through Harness.check (Unicorn oracle, the recorded golden-vector case) and the activating branch through Emu.diff (same-process recompiled guest), because the symbol node is allocated by Mem_Alloc whose two allocators hand out different guest addresses.",
@@ -8426,6 +8445,25 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_Heli_LoadState.py::test_Heli_LoadState_loads_state",
+   "test_result": ""
+  },
+  "Heli_ReadKeys": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the keyboard state bytes at 0x00C28C60..0x00C28DA0: no keys, a single tap key with the second block enabled, and the all-keys cyclic set ending on the 0x6d tap.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "steering and cyclic output words at the input struct",
+    "keyboard state block",
+    "heli object memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00432C10, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Heli_ReadKeys.py::test_Heli_ReadKeys_reads_steering_tap_and_cyclic_keys",
    "test_result": ""
   },
   "Heli_SaveState": {
@@ -14264,6 +14302,25 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Plane_Close.py::test_Plane_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "Plane_ReadKeys": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the keyboard state bytes at 0x00C28C60..0x00C28DA0: no keys, a full steering and tap set, and the two clamped steering branches with the plane's 0x730 float set to 0.0 and 2.0.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "steering and control output words at the input struct",
+    "keyboard state block",
+    "plane object memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00434A80, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Plane_ReadKeys.py::test_Plane_ReadKeys_reads_steering_tap_and_clamp_keys",
+   "test_result": ""
   },
   "Plane_SaveState": {
    "accepted": true,

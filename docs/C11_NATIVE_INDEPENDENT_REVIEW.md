@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 950 |
-| - oracle bucket | 950 |
+| VERIFIED (total) | 953 |
+| - oracle bucket | 953 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 950 |
+| VERIFIED | 953 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11476,6 +11476,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The walk stops when a node's own next word is zero, so the last node is never matched; the third node exists only to keep the second node reachable.
 - Notes: The decompiled body stored the head as a host pointer (implicit-int-to-ptr-assign) and dereferenced the next node through it; the body now keeps guest addresses and translates each node through igi_ptr before calling PatrolPath_FromNode. The declared name-override locals are kept and the digest re-blessed for the bridge's rewritten form.
 
+### `Car_ReadKeys` @ `0x0042F8A0`
+
+- Source: `src/vehicle/Car_ReadKeys.c`
+- Test: `tests/native/test_Car_ReadKeys.py::test_Car_ReadKeys_reads_steering_tap_and_clamp_keys`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0042F8A0, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the keyboard state bytes at 0x00C28C60..0x00C28DA0: no keys, steering + a tap byte, and the two clamped steering branches with the car's 0x730 float set to 0.0 and 1.0.
+- Observables compared: steering output words at the input struct, keyboard state block, car object memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Plane_ReadKeys` @ `0x00434A80`
+
+- Source: `src/vehicle/Plane_ReadKeys.c`
+- Test: `tests/native/test_Plane_ReadKeys.py::test_Plane_ReadKeys_reads_steering_tap_and_clamp_keys`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00434A80, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the keyboard state bytes at 0x00C28C60..0x00C28DA0: no keys, a full steering and tap set, and the two clamped steering branches with the plane's 0x730 float set to 0.0 and 2.0.
+- Observables compared: steering and control output words at the input struct, keyboard state block, plane object memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Heli_ReadKeys` @ `0x00432C10`
+
+- Source: `src/vehicle/Heli_ReadKeys.c`
+- Test: `tests/native/test_Heli_ReadKeys.py::test_Heli_ReadKeys_reads_steering_tap_and_cyclic_keys`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00432C10, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the keyboard state bytes at 0x00C28C60..0x00C28DA0: no keys, a single tap key with the second block enabled, and the all-keys cyclic set ending on the 0x6d tap.
+- Observables compared: steering and cyclic output words at the input struct, keyboard state block, heli object memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -11578,7 +11614,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2353 retail-evidenced functions; only the entries
+1. Manually inspect the 2356 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
