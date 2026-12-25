@@ -17,18 +17,18 @@
 
 void Body_AddForce(Body * body, BodyForce * bodyForce)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(body));
-  uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(bodyForce));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x004ECF50u, "Body_AddForce", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(body)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(bodyForce)));
+  uint32_t body_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((body)))));
+  uint32_t force_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bodyForce)))));
+  uint32_t force_slot = *(uint32_t *)igi_ptr((uintptr_t)(body_address + 0x54))
+      + *(uint32_t *)igi_ptr((uintptr_t)(body_address + 0x5c)) * 0x18;
+  int32_t word_index;
 
-  uintPtr2 = (uint32_t *)(*(int32_t *)(valueB + 0x54) + *(int32_t *)(valueB + 0x5c) * 0x18);
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *filePtr;
-    filePtr = filePtr + 1;
-    uintPtr2 = uintPtr2 + 1;
+  for (word_index = 0; word_index < 6; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(force_slot + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(force_address + word_index * 4));
   }
-  *(int32_t *)(valueB + 0x5c) = *(int32_t *)(valueB + 0x5c) + 1;
+  *(uint32_t *)igi_ptr((uintptr_t)(body_address + 0x5c)) =
+      *(uint32_t *)igi_ptr((uintptr_t)(body_address + 0x5c)) + 1;
   return;
-
 }

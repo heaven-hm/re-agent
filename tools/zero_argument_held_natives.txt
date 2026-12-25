@@ -18,3 +18,6 @@ zeroed_template_ceiling	617
 DebugText_VPrintf	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0xAAAAAA00
 LocalDevice_Read	measured: FAULT with a full mask, so nothing was compared either way
 LocalDevice_Write	measured: FAULT with a full mask, so nothing was compared either way
+FadeOutEnd_New	measured: FAULT with a full mask, so nothing was compared either way; the wrapper discards Task_New's return and returns 0
+GlowTask_New	measured: FAULT with a full mask, so nothing was compared either way; the wrapper discards Task_New's return and returns 0
+SoundSys_NewController	measured: FAULT with a full mask, so nothing was compared either way; the wrapper discards Task_New's return and returns 0

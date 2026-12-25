@@ -1,0 +1,255 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ComputerMap_InBounds_position_inside_the_scaled_half_extent-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020200,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0000000000309140"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "0000000000c07240"
+     },
+     {
+      "addr": 11538464,
+      "bytes": "0000000000005940"
+     },
+     {
+      "addr": 11538472,
+      "bytes": "0000000000006940"
+     },
+     {
+      "addr": 11538488,
+      "bytes": "0000003f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3e02f652be89ec29414e5e1aa63191e38ad6f35738d8f05db5bc7be2a3e0676e",
+   "inputs": {
+    "args": [
+     11542528,
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 6020200,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0000000000309140"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "0000000000c07240"
+     },
+     {
+      "addr": 11538464,
+      "bytes": "0000000000005940"
+     },
+     {
+      "addr": 11538472,
+      "bytes": "0000000000006940"
+     },
+     {
+      "addr": 11538488,
+      "bytes": "0000003f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_InBounds:0",
+    "test_node": "tests/native/test_ComputerMap_InBounds.py::test_ComputerMap_InBounds_position_inside_the_scaled_half_extent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_InBounds_position_past_the_x_bound_is_rejected-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020200,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0000000000509440"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "0000000000006940"
+     },
+     {
+      "addr": 11538464,
+      "bytes": "0000000000005940"
+     },
+     {
+      "addr": 11538472,
+      "bytes": "0000000000006940"
+     },
+     {
+      "addr": 11538488,
+      "bytes": "0000003f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a6efb978b8c70251cc851c3d2d2689cede6c88615b63b8d07acea89f42ffc76f",
+   "inputs": {
+    "args": [
+     11542528,
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 6020200,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0000000000509440"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "0000000000006940"
+     },
+     {
+      "addr": 11538464,
+      "bytes": "0000000000005940"
+     },
+     {
+      "addr": 11538472,
+      "bytes": "0000000000006940"
+     },
+     {
+      "addr": 11538488,
+      "bytes": "0000003f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_InBounds:1",
+    "test_node": "tests/native/test_ComputerMap_InBounds.py::test_ComputerMap_InBounds_position_past_the_x_bound_is_rejected"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerMap_InBounds_missing_limit_block_accepts_everything-2",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020200,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538464,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fc3c233bb1fe630cb48852775c3bb2276a5fd397f0be6c0b8dd726f56914d049",
+   "inputs": {
+    "args": [
+     11542528,
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 6020200,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538464,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_InBounds:2",
+    "test_node": "tests/native/test_ComputerMap_InBounds.py::test_ComputerMap_InBounds_missing_limit_block_accepts_everything"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "1cbc68707bdf00c692ded29232fc6a309d10dff290d7b8e74a10f2676e059c16",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T13:38:25Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "e85a8e6b871bfbb112c93d13b1942bad8682d274305fcf462c05ec5f1ec81300",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@198ff67e3"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4630896,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "menu",
+  "nargs": 2,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/menu/ComputerMap_InBounds.c",
+  "symbol": "ComputerMap_InBounds"
+ }
+}

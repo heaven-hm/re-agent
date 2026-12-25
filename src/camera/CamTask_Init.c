@@ -17,10 +17,11 @@
 
 void CamTask_Init(void)
 {
+  rt_native_method_enter(0x00530220u, "CamTask_Init", 0u);
   uint32_t rootType;
 
-  rootType = Task_GetRootType(0,0);
-  globalData_0054f768 = TaskType_New(string_CamTask_0054f76c,0x88,rootType);
+  rootType = Task_GetRootType();
+  globalData_0054f768 = TaskType_New(string_CamTask_0054f76c,0x88,rootType, 0, 0);
   return;
 
 }

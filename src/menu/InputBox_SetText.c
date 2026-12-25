@@ -17,34 +17,14 @@
 
 void InputBox_SetText(const char * text2)
 {
-  char * text = (char *)igi_ptr((uintptr_t)(text2));
-  char charValue1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-  char * charPtr4;
-  char * charPtr5;
+  rt_native_method_enter(0x0041DC20u, "InputBox_SetText", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)));
+  const char * text = (const char *)igi_ptr((uintptr_t)(text2));
+  char * destination = (char *)igi_ptr((uintptr_t)(globalData_0057bbcc + 0x54));
+  uint32_t index;
 
-  uintValue2 = 0xffffffff;
-  do {
-    charPtr4 = text;
-    if (uintValue2 == 0) break;
-    uintValue2 = uintValue2 - 1;
-    charPtr4 = text + 1;
-    charValue1 = *text;
-    text = charPtr4;
-  } while (charValue1 != '\0');
-  uintValue2 = ~uintValue2;
-  charPtr4 = charPtr4 - uintValue2;
-  charPtr5 = (char *)(globalData_0057bbcc + 0x54);
-  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *(uint32_t *)charPtr5 = *(uint32_t *)charPtr4;
-    charPtr4 = charPtr4 + 4;
-    charPtr5 = charPtr5 + 4;
-  }
-  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
-    *charPtr5 = *charPtr4;
-    charPtr4 = charPtr4 + 1;
-    charPtr5 = charPtr5 + 1;
+  for (index = 0; ; index = index + 1) {
+    destination[index] = text[index];
+    if (text[index] == '\0') break;
   }
   return;
 
