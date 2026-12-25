@@ -1,0 +1,307 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Mine_GetList-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2363b906f113e0588ff8c776a5525e235de1d03df05535b5ce19e140222aca59",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mine_GetList:0",
+    "test_node": "tests/native/test_Mine_GetList.py::test_Mine_GetList"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mine_GetList-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b0643a11ddd6a7b52f0bb725042b8276867bc88949e00a45fb528950c8f071b7",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mine_GetList:1",
+    "test_node": "tests/native/test_Mine_GetList.py::test_Mine_GetList"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mine_GetList-2",
+   "expected": {
+    "eax": 2147483648,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d16eb72ae9dccf7f6cfd4c0d70b96380df2d4d79c35f26a06895fcc98f0e9b82",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "00000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mine_GetList:2",
+    "test_node": "tests/native/test_Mine_GetList.py::test_Mine_GetList"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mine_GetList-3",
+   "expected": {
+    "eax": 2147483647,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8cfc38dd3b5f02e66b089aac0ddea688a5687ebd5f9dd443b079308ebd6f927f",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "ffffff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mine_GetList:3",
+    "test_node": "tests/native/test_Mine_GetList.py::test_Mine_GetList"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mine_GetList-4",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f07d4e35a7fe1d47b88a4fec0cfd5abb7d151d677eedb94e5646cf8ef320be5c",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mine_GetList:4",
+    "test_node": "tests/native/test_Mine_GetList.py::test_Mine_GetList"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mine_GetList-5",
+   "expected": {
+    "eax": 10485760,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "0000a000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4e44506e33fd734d869d906b80345711302841b65fd62724a4fb7ea7f15698f2",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "0000a000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mine_GetList:5",
+    "test_node": "tests/native/test_Mine_GetList.py::test_Mine_GetList"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mine_GetList-6",
+   "expected": {
+    "eax": 2779096485,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "63e764a4e39d5d25c67a2b6fe2cf4d2a57d4efb29f145f31715719f504937515",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6022056,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mine_GetList:6",
+    "test_node": "tests/native/test_Mine_GetList.py::test_Mine_GetList"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c077e7877c9ab6420db50a2b0dd1e1500eb8d3ae1daf038b1a8f05ed083a2ce1",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:49:37Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4677680,
+  "arg_is_ptr": [],
+  "module": "object",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/object/Mine_GetList.c",
+  "symbol": "Mine_GetList"
+ }
+}

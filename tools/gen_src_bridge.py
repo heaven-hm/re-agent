@@ -803,7 +803,55 @@ def wrap_implicit_pointer_call_args(body: str, callee_sigs: dict, own_params) ->
             return body
 
 
-def wrap_guest_pointer_casts(body: str, callee_sigs: dict | None = None, own_params=None) -> str:
+def call_arg_is_pure(argument: str) -> bool:
+    """True when an argument expression has no effect of its own.
+
+    Only a pure argument can be dropped: retail pushes it for a callee that never
+    reads it, so evaluating it in the C body would change nothing observable.
+    """
+    return not any(token in argument for token in ("(", ")", "=", "++", "--", "&"))
+
+
+def drop_ignored_call_args(body: str, callee_sigs: dict,
+                            allowed: bool = True) -> str:
+    """Drop trailing arguments a callee with fewer declared parameters ignores.
+
+    Retail callers push arguments that a cdecl callee never reads: `Game_GetWorld`
+    takes none and its retail bytes touch no stack slot, yet its callers push one
+    to three words and clean them themselves. A direct C call cannot pass more
+    arguments than the declaration, so the pure trailing expressions are removed
+    here; an argument with an effect is left alone and the call stays refused.
+    """
+    if not allowed:
+        return body
+    call_pat = re.compile(r"(?<![A-Za-z0-9_])([A-Za-z_]\w*)\s*\(")
+    while True:
+        changed = False
+        for m in call_pat.finditer(body):
+            sig = callee_sigs.get(m.group(1))
+            if not sig:
+                continue
+            _, _, params, _p = sig
+            open_idx = body.find("(", m.start())
+            close_idx = matching_paren(body, open_idx)
+            if close_idx < 0:
+                continue
+            spans = _call_arg_spans(body, open_idx, close_idx)
+            if len(spans) <= len(params):
+                continue
+            extra = [body[start:end] for start, end in spans[len(params):]]
+            if not all(call_arg_is_pure(argument) for argument in extra):
+                continue
+            cut_from = spans[len(params)][0] - 1 if params else open_idx + 1
+            body = body[:cut_from] + body[spans[-1][1]:]
+            changed = True
+            break
+        if not changed:
+            return body
+
+
+def wrap_guest_pointer_casts(body: str, callee_sigs: dict | None = None, own_params=None,
+                             drop_ignored: bool = False) -> str:
     """Wrap `(Type *)expr` casts through `igi_ptr((uintptr_t)(expr))` idempotently.
 
     After wrapping an outer cast, scanning continues inside its operand so
@@ -855,6 +903,7 @@ def wrap_guest_pointer_casts(body: str, callee_sigs: dict | None = None, own_par
                 continue
         position = open_idx + 1
     if callee_sigs:
+        body = drop_ignored_call_args(body, callee_sigs, drop_ignored)
         body = wrap_implicit_pointer_call_args(body, callee_sigs, own_params)
     return body
 
@@ -1438,6 +1487,20 @@ def main() -> int:
                 except ValueError:
                     pass
 
+    # Callers allowed to drop the pure trailing arguments a shorter callee ignores.
+    # Keyed by the caller's retail address: the differential test for that caller is
+    # the evidence the register cites.
+    call_arity_drop_verified: set[int] = set()
+    drop_path = root / "tools" / "call_arity_drop_verified.txt"
+    if drop_path.is_file():
+        for raw in drop_path.read_text().splitlines():
+            raw = raw.split("#", 1)[0].strip().split()
+            if raw:
+                try:
+                    call_arity_drop_verified.add(int(raw[0], 16))
+                except ValueError:
+                    pass
+
     # Entry points whose x87 use is proven per instruction but can never join the
     # differential ledger above, because no caller can compare their body end to end.
     # The register bridges the x87 reason and nothing else: a function failing any other
@@ -1629,7 +1692,9 @@ def main() -> int:
         head_inc, rest = txt[:inc_pos], txt[inc_pos:]
         inc_line, _, func_code = rest.partition("\n")
         sig_part, sep, body_part = func_code.partition("\n{")
-        wrapped_body = wrap_guest_pointer_casts("{" + body_part, parsed_by_name, params)
+        wrapped_body = wrap_guest_pointer_casts(
+            "{" + body_part, parsed_by_name, params,
+            drop_ignored=addr in call_arity_drop_verified)
         new_txt = head_inc + inc_line + "\n" + sig_part + "\n" + wrapped_body
         if new_txt != txt:
             # Remember the committed text: a file can still be rejected by a
@@ -1727,7 +1792,8 @@ def main() -> int:
             kept_fp_entries.append(entry)
     active_files, active_entries = kept_fp_files, kept_fp_entries
 
-    def calls_are_trampoline_safe(body: str, active_set: set[str]) -> tuple[bool, dict]:
+    def calls_are_trampoline_safe(body: str, active_set: set[str],
+                                  caller_addr: int = 0) -> tuple[bool, dict]:
         for m in call_re.finditer(body):
             callee = m.group(1)
             if callee in active_set:
@@ -1742,7 +1808,14 @@ def main() -> int:
                     close = matching_paren(body, m.end() - 1)
                     if close > 0:
                         args_str = body[m.end() : close].strip()
-                        nargs = len(split_top_level(args_str)) if args_str else 0
+                        call_args = split_top_level(args_str) if args_str else []
+                        nargs = len(call_args)
+                        if (caller_addr in call_arity_drop_verified and nargs > len(c_params)
+                                and all(call_arg_is_pure(a) for a in call_args[len(c_params):])):
+                            # Pure trailing arguments a callee never reads are dropped
+                            # by drop_ignored_call_args; retail pushes them for a
+                            # shorter cdecl signature and cleans them itself.
+                            continue
                         if nargs != len(c_params):
                             return False, {
                                 "subreason": "call-arity-mismatch",
@@ -1762,7 +1835,11 @@ def main() -> int:
                 close = matching_paren(body, m.end() - 1)
                 if close > 0:
                     args_str = body[m.end() : close].strip()
-                    nargs = len(split_top_level(args_str)) if args_str else 0
+                    call_args = split_top_level(args_str) if args_str else []
+                    nargs = len(call_args)
+                    if (caller_addr in call_arity_drop_verified and nargs > len(c_params)
+                            and all(call_arg_is_pure(a) for a in call_args[len(c_params):])):
+                        continue
                     if nargs != len(c_params):
                         return False, {
                             "subreason": "call-arity-mismatch",
@@ -1781,7 +1858,7 @@ def main() -> int:
         kept_entries = []
         for p, entry in zip(active_files, active_entries):
             _, _, _, _, body, _ = parsed_by_path[p]
-            ok_call, ev_call = calls_are_trampoline_safe(body, active_set)
+            ok_call, ev_call = calls_are_trampoline_safe(body, active_set, entry[0])
             if ok_call:
                 kept_files.append(p)
                 kept_entries.append(entry)

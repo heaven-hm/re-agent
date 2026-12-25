@@ -1,0 +1,74 @@
+{
+ "cases": [
+  {
+   "case_id": "test_QscGen_WriteOpcode-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10764000,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "d3fa9c55335d43735947cf1ed6c69800ff04162d4be0fbf4f8314edc8ca2cfee",
+   "inputs": {
+    "args": [
+     3,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10764000,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "QscGen_WriteOpcode:0",
+    "test_node": "tests/native/test_QscGen_WriteOpcode.py::test_QscGen_WriteOpcode"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ada0fce9eee8de3a4ebecb347144a8eee5b50a5585522eebcefa971137cbebe1",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:54:27Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4964160,
+  "arg_is_ptr": [
+   1
+  ],
+  "module": "script",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void QscGen_WriteOpcode(int intValue, void * dataPtr)",
+  "source": "src/script/QscGen_WriteOpcode.c",
+  "symbol": "QscGen_WriteOpcode"
+ }
+}

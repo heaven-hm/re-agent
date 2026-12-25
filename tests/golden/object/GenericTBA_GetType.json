@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_GenericTBA_GetType-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5490652,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8ca9ddf12b09dfd3a8847d32867d11b7b024ac4a8648fc3dfce1bec9febf865d",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5490652,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GenericTBA_GetType:0",
+    "test_node": "tests/native/test_GenericTBA_GetType.py::test_GenericTBA_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GenericTBA_GetType-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5490652,
+      "bytes": "0100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9dbc1e3e9aab22ae0c70bc857dbf93fc932a23be2aa122e90731bc7fa291ddaa",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5490652,
+      "bytes": "0100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GenericTBA_GetType:1",
+    "test_node": "tests/native/test_GenericTBA_GetType.py::test_GenericTBA_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GenericTBA_GetType-2",
+   "expected": {
+    "eax": 32767,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5490652,
+      "bytes": "ff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "713863ec1d39139a418ca842018263e73b0c8b5042ae1d4faa61adb7b3c02b4c",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5490652,
+      "bytes": "ff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GenericTBA_GetType:2",
+    "test_node": "tests/native/test_GenericTBA_GetType.py::test_GenericTBA_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GenericTBA_GetType-3",
+   "expected": {
+    "eax": 32768,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5490652,
+      "bytes": "0080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f8da2ea396abb3c5cb3b85fba6e544abba2df1850c5e4cb787461f7f0ca0138b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5490652,
+      "bytes": "0080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GenericTBA_GetType:3",
+    "test_node": "tests/native/test_GenericTBA_GetType.py::test_GenericTBA_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GenericTBA_GetType-4",
+   "expected": {
+    "eax": 65535,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5490652,
+      "bytes": "ffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "947761d2c841463226bdaa84c7c8085a53a282ff146fd25deea3455356a5cede",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5490652,
+      "bytes": "ffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GenericTBA_GetType:4",
+    "test_node": "tests/native/test_GenericTBA_GetType.py::test_GenericTBA_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "17fde3250632dbf9f3a4fbd2d488c8ac0b9550e4069c080f07d957dbabbd6552",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:49:32Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4490576,
+  "arg_is_ptr": [],
+  "module": "object",
+  "nargs": 0,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/object/GenericTBA_GetType.c",
+  "symbol": "GenericTBA_GetType"
+ }
+}

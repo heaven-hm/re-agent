@@ -1,0 +1,843 @@
+{
+ "cases": [
+  {
+   "case_id": "test_right_button_messages-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bede71c166c31e36f86ff6d39a03810ef834d38a5514fc0dc23103161a1d8461",
+   "inputs": {
+    "args": [
+     65552,
+     516,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:0",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_right_button_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_right_button_messages-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f59d4a081cacbe99442339d88ae4a77a721a67bfda7fc8b2d15504597d662773",
+   "inputs": {
+    "args": [
+     65552,
+     516,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:1",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_right_button_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_right_button_messages-2",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "48ae17677a3df374014836b830c4e9f60082f910bf0af807a2412fa1baaee596",
+   "inputs": {
+    "args": [
+     65552,
+     517,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:2",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_right_button_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_left_and_middle_button_messages-3",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b0d33aefca484ee857ab04df17e2483691823b3b9f2b4cdecebaaf62b7be1ed0",
+   "inputs": {
+    "args": [
+     65552,
+     513,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:3",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_left_and_middle_button_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_left_and_middle_button_messages-4",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a1085753c0d79859a1d060cd75ee738bf165449c6fc4ea8fab99ddd84de81c81",
+   "inputs": {
+    "args": [
+     65552,
+     514,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:4",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_left_and_middle_button_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_left_and_middle_button_messages-5",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fb930dc16274649c3df0d0d5312cf37635af5a9ca6aa3923204fb9cb941f24b7",
+   "inputs": {
+    "args": [
+     65552,
+     519,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:5",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_left_and_middle_button_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_left_and_middle_button_messages-6",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "22a1721b3fb3a783ef7f0be379e3780fa92b2254b182581022ce77f9e8d44e6f",
+   "inputs": {
+    "args": [
+     65552,
+     520,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:6",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_left_and_middle_button_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_wheel_and_unknown_messages-7",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cdafcffc2678fd919625474ea132c03b34f4f447b03861a8b8802ac46f5958de",
+   "inputs": {
+    "args": [
+     65552,
+     522,
+     7864320
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:7",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_wheel_and_unknown_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_wheel_and_unknown_messages-8",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "ffffffff"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1092eb1d9839367cdcb9bafc934a578e93ef9443daac844086f2f9e626f5b45f",
+   "inputs": {
+    "args": [
+     65552,
+     522,
+     4287102976
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:8",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_wheel_and_unknown_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_wheel_and_unknown_messages-9",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "75b02b156eeb782ec07a4127829776d9b69892a0e6e6207b829401739c4a7a6e",
+   "inputs": {
+    "args": [
+     65552,
+     522,
+     15728640
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:9",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_wheel_and_unknown_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_wheel_and_unknown_messages-10",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "febd9ef8817fdf659908db713f9193e6046271558e869076476ae9c1114cedfe",
+   "inputs": {
+    "args": [
+     65552,
+     522,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "04000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:10",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_wheel_and_unknown_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_wheel_and_unknown_messages-11",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6f07eab456424fd29c6203713b658bb762d6fe712d79f77ab4ba65bf026f4078",
+   "inputs": {
+    "args": [
+     65552,
+     512,
+     1048608
+    ],
+    "mem": [
+     {
+      "addr": 6065672,
+      "bytes": "09000000"
+     },
+     {
+      "addr": 6065676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 6065680,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 6065688,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mouse_WinProcCB:11",
+    "test_node": "tests/native/test_Mouse_WinProcCB.py::test_wheel_and_unknown_messages"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c22110e951366b58b6156906ed763c49d3d5339e3a76bb1bf9d1a2efa384c029",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:47:47Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4783824,
+  "arg_is_ptr": [],
+  "module": "misc",
+  "nargs": 3,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/Mouse_WinProcCB.c",
+  "symbol": "Mouse_WinProcCB"
+ }
+}

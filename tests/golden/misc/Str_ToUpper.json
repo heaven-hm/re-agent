@@ -1,0 +1,869 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Str_ToUpper-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fbb486ef4b4c1fbdb7a22e1761aefcad29518dcaa46d26507f017aa5f896bf75",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:0",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0c358856a0697e499dbefd22765926d181abe54fab29ddc18b3ce1fcd3008a8c",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:1",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4b02ee3086c8436a5074a998d95e8228102930dd03a940881d86f66f97d0fb8d",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:2",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "422be6b8ff33f526114bcfddc18abb400bab4971b477795772cfb0f3d06fc71a",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:3",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c8c2b8f9a2f9314d8bfc7ab4905ca8db891a9a5ae25ee36a6d4fe8d3f1e72eb8",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:4",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "48454c4c4f00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d10960260569f991f14b7d9eec14163071a5a890f53cf56d7c049ad2a36e9746",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "68656c6c6f00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:5",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "48454c4c4f2c20574f524c442100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "210fb0e9f52c009c690ab411e91b7a8080298f721bbaa50672722956b85262fd",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "48656c6c6f2c20576f726c642100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:6",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-7",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4142434445464748494a4b4c4d4e4f505152535455565758595a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c3994a6355b11a90e3c5fbe4f1cd8379c15dc937b8bae79dd3f7fb63396db570",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6162636465666768696a6b6c6d6e6f707172737475767778797a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:7",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-8",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4142434445464748494a4b4c4d4e4f505152535455565758595a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c61ac98d397d337e4fa74b928df90cef8b9dc6e52f4fdaddc2c91e535becb64f",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4142434445464748494a4b4c4d4e4f505152535455565758595a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:8",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-9",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "303132333435363738392021402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f343253315d86ef91a14c5781f25e7c4f66a32c3aaeb5a1edac1f730fa09c923",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "303132333435363738392021402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:9",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-10",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "60417b00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1ccb96db8e5ff0ee49a083cee4bc9e8fb7d2ace6c31ea35d221348d1c0d993e1",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "60617b00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:10",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-11",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4d4958454420434153452031323320574954482053504143455300"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c5fadd59584f0117390ee872e6a088c6117bad9e02b48d61acb5d01c98ded8dd",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6d6978656420434153452031323320776974682073706163657300"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:11",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-12",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7f8081feff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fa428d88e67bb668aff92c1e03fa1aa833df2edda57c30780bfd2883f18c4ffa",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7f8081feff00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:12",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-13",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "8041ff5a006200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "07092ad305985bbcb4a43f15e8f9f91810fe91aefc8258f02301eb4885a592c7",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "8061ff7a006200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:13",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-14",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4c494e45310a4c494e4532095441420d0a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "59c505690b19909b01cec6a8f82a42e39c89124eb9083b921d50af3905e930b6",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6c696e65310a6c696e6532097461620d0a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:14",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-15",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4e41c3af564520434146c3a920c39c4d4cc3a4555400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cea20cf3a2695878364d317700e5fd69d35e56a4a83135fbe6ebe706332039aa",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6e61c3af766520636166c3a920c39c6d6cc3a4757400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:15",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-16",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f604142434445464748494a4b4c4d4e4f505152535455565758595a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0e9abd919c1aa5d23162665e83ce6661de0a63838a4a04cb01c81b7825333652",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:16",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-17",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff7461696c00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a835a535b82d69acd58a7cdbc1597ab13ef4b3e01e0bcc985c58a35366d9f17a",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff7461696c00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:17",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-18",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "505245464958005355464649582073686f756c64207374617920756e6368616e67656400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "84ab9508c17ccc368ccfa03f91650309fb735a1970d33aa95bae0750a8e39f5a",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "707265666978005355464649582073686f756c64207374617920756e6368616e67656400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:18",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Str_ToUpper-19",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "54484520515549434b2042524f574e20464f58204a554d5053204f56455220544845204c415a5920444f47212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d495845442043415345204b45455053204f4e4c5920412e2e5a20464f4c4445442e2054484520515549434b2042524f574e20464f58204a554d5053204f56455220544845204c415a5920444f47212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d495845442043415345204b45455053204f4e4c5920412e2e5a20464f4c4445442e2054484520515549434b2042524f574e20464f58204a554d5053204f56455220544845204c415a5920444f47212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d495845442043415345204b45455053204f4e4c5920412e2e5a20464f4c4445442e2054484520515549434b2042524f574e20464f58204a554d5053204f56455220544845204c415a5920444f47212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d495845442043415345204b45455053204f4e4c5920412e2e5a20464f4c4445442e2054484520515549434b2042524f574e20464f58204a554d5053204f56455220544845204c415a5920444f47212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d495845442043415345204b45455053204f4e4c5920412e2e5a20464f4c4445442e2054484520515549434b2042524f574e20464f58204a554d5053204f56455220544845204c415a5920444f47212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d495845442043415345204b45455053204f4e4c5920412e2e5a20464f4c4445442e2054484520515549434b2042524f574e20464f58204a554d5053204f56455220544845204c415a5920444f47212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d495845442043415345204b45455053204f4e4c5920412e2e5a20464f4c4445442e2054484520515549434b2042524f574e20464f58204a554d5053204f56455220544845204c415a5920444f47212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d495845442043415345204b45455053204f4e4c5920412e2e5a20464f4c4445442e2000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c311aa9542f99c34b55adb8722afac0c80f33c21192cc4882991fd8c2000b947",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "54686520517569636b2042726f776e20466f78204a756d7073204f76657220546865204c617a7920446f67212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d695865442043615365206b65657073206f6e6c7920612e2e7a20666f6c6465642e2054686520517569636b2042726f776e20466f78204a756d7073204f76657220546865204c617a7920446f67212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d695865442043615365206b65657073206f6e6c7920612e2e7a20666f6c6465642e2054686520517569636b2042726f776e20466f78204a756d7073204f76657220546865204c617a7920446f67212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d695865442043615365206b65657073206f6e6c7920612e2e7a20666f6c6465642e2054686520517569636b2042726f776e20466f78204a756d7073204f76657220546865204c617a7920446f67212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d695865442043615365206b65657073206f6e6c7920612e2e7a20666f6c6465642e2054686520517569636b2042726f776e20466f78204a756d7073204f76657220546865204c617a7920446f67212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d695865442043615365206b65657073206f6e6c7920612e2e7a20666f6c6465642e2054686520517569636b2042726f776e20466f78204a756d7073204f76657220546865204c617a7920446f67212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d695865442043615365206b65657073206f6e6c7920612e2e7a20666f6c6465642e2054686520517569636b2042726f776e20466f78204a756d7073204f76657220546865204c617a7920446f67212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d695865442043615365206b65657073206f6e6c7920612e2e7a20666f6c6465642e2054686520517569636b2042726f776e20466f78204a756d7073204f76657220546865204c617a7920446f67212030313233343536373839207e21402324255e262a28295f2b2d3d5b5d7b7d3b273a222c2e2f3c3e3f204d695865442043615365206b65657073206f6e6c7920612e2e7a20666f6c6465642e2000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Str_ToUpper:19",
+    "test_node": "tests/native/test_Str_ToUpper.py::test_Str_ToUpper"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3dfa1a5b5ff38fe51772baa19761bd757bc9415e13b50a605c92ffdadc05467d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:48:09Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5338496,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 1,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/misc/Str_ToUpper.c",
+  "symbol": "Str_ToUpper"
+ }
+}

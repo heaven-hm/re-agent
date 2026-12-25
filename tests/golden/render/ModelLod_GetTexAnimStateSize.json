@@ -1,0 +1,329 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ModelLod_GetTexAnimStateSize-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "220ae09413a2c0f80f27bdcabd9ac1e066d319e8183073920b2989cd8ba6dc52",
+   "inputs": {
+    "args": [
+     33554496
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_GetTexAnimStateSize:0",
+    "test_node": "tests/native/test_ModelLod_GetTexAnimStateSize.py::test_ModelLod_GetTexAnimStateSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelLod_GetTexAnimStateSize-1",
+   "expected": {
+    "eax": 4,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000100000000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "28b305fa939e496e212b447cf901e63e0aec45229c0b06a43736426e9c7b95cf",
+   "inputs": {
+    "args": [
+     33554496
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000100000000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_GetTexAnimStateSize:1",
+    "test_node": "tests/native/test_ModelLod_GetTexAnimStateSize.py::test_ModelLod_GetTexAnimStateSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelLod_GetTexAnimStateSize-2",
+   "expected": {
+    "eax": 4294967292,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000ffffff3f00000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "836ce036d2274eb8399604648309ef9545021913b52d296008179ad3b0848731",
+   "inputs": {
+    "args": [
+     33554496
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000ffffff3f00000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_GetTexAnimStateSize:2",
+    "test_node": "tests/native/test_ModelLod_GetTexAnimStateSize.py::test_ModelLod_GetTexAnimStateSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelLod_GetTexAnimStateSize-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000004000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f2bc81c819f8b42c0ec0cc716bc5f0248bc9b9378d211b82761f08c1702eeb4f",
+   "inputs": {
+    "args": [
+     33554496
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000004000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_GetTexAnimStateSize:3",
+    "test_node": "tests/native/test_ModelLod_GetTexAnimStateSize.py::test_ModelLod_GetTexAnimStateSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelLod_GetTexAnimStateSize-4",
+   "expected": {
+    "eax": 4294967292,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000ffffffff00000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "27d13a63d24002d42c496647a6c34135e91d7dcfcdb0a30eed3fa4fb415faa81",
+   "inputs": {
+    "args": [
+     33554496
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000ffffffff00000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_GetTexAnimStateSize:4",
+    "test_node": "tests/native/test_ModelLod_GetTexAnimStateSize.py::test_ModelLod_GetTexAnimStateSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelLod_GetTexAnimStateSize-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000008000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "34ab9ba1ccadb35de27836b24442e3dee24b2cfa886b9513230b97dfd495856b",
+   "inputs": {
+    "args": [
+     33554496
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000008000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "00000000000000000000000010000002000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_GetTexAnimStateSize:5",
+    "test_node": "tests/native/test_ModelLod_GetTexAnimStateSize.py::test_ModelLod_GetTexAnimStateSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "1f7f55c26087602724c9139c135c44a894f0c15ab9eda827a9cd34966bf60c58",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:51:27Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5049936,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "render",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/render/ModelLod_GetTexAnimStateSize.c",
+  "symbol": "ModelLod_GetTexAnimStateSize"
+ }
+}

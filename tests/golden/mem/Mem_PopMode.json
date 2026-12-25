@@ -1,0 +1,363 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Mem_PopMode-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf430"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "f9ffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1c6f79beb0e485e0a73d2b80ca8f39abea1307a35ffd7bde1632dfb1c1e61dea",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "f8ffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mem_PopMode:0",
+    "test_node": "tests/native/test_Mem_PopMode.py::test_Mem_PopMode"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mem_PopMode-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf461"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9502405b7089f497fc0a410cf165f0a7abc05a72fbbb56a75867a2de01fbe906",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mem_PopMode:1",
+    "test_node": "tests/native/test_Mem_PopMode.py::test_Mem_PopMode"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mem_PopMode-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf468"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dde01a9053f2de39456ad3c69c436ab716372947d50913ff5c73be74fea48c96",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mem_PopMode:2",
+    "test_node": "tests/native/test_Mem_PopMode.py::test_Mem_PopMode"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mem_PopMode-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf46f"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "02000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "96bac8b7793a17b222d89dcd8a19406c116ebbdbd1ff3f0af183445952d8a54f",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mem_PopMode:3",
+    "test_node": "tests/native/test_Mem_PopMode.py::test_Mem_PopMode"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mem_PopMode-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf499"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "08000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4e1b731d9937ebfb7bb13bc4f92e1e50e1a0e8d53a7b24928d434997696174da",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "07000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mem_PopMode:4",
+    "test_node": "tests/native/test_Mem_PopMode.py::test_Mem_PopMode"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mem_PopMode-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4f4"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "15000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "84a2df5d52930c53a0f7654a2f54bcc5ff708530f0023d8dbd534a89f186ba3a",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "14000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mem_PopMode:5",
+    "test_node": "tests/native/test_Mem_PopMode.py::test_Mem_PopMode"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mem_PopMode-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "16000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cfeb1825fd73c44b017b27b3f4d01ba73dacd9866629cd3c76c6d471dfc04129",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "30373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb"
+     },
+     {
+      "addr": 11100384,
+      "bytes": "15000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mem_PopMode:6",
+    "test_node": "tests/native/test_Mem_PopMode.py::test_Mem_PopMode"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f49ee11f57f9b97af8008211990e38c75c86290d62e7b66047ba6fa068fe80d9",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:44:22Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4918672,
+  "arg_is_ptr": [],
+  "module": "mem",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Mem_PopMode(void)",
+  "source": "src/mem/Mem_PopMode.c",
+  "symbol": "Mem_PopMode"
+ }
+}
