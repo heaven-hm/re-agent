@@ -5,13 +5,11 @@
  "activating": true,
  "measured_with": "standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, same tree, before and after; the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json",
  "measurement": {
-  "commit": "be0ed974b",
-  "active_before": 2656,
-  "active_after": 2659,
-  "delta": 3,
-  "unsafe_callee_abi_before": null,
-  "unsafe_callee_abi_after": null,
-  "conclusion": "three more callers registered (DynCubeObj_Init, Lod_SendChanged, GunCasing_DeleteHandler) activate under the call-arity drop rule; the remaining seventeen wait for their own differentials and register rows"
+  "commit": "804cf723c",
+  "active_before": 2780,
+  "active_after": 2781,
+  "delta": 1,
+  "conclusion": "one more caller registered under the call-arity drop rule (Sound_LoadResourceEntry); the rule's drop now cuts at the comma so a wrapped argument list stays valid"
  },
  "measurements": [
   {
@@ -524,6 +522,13 @@
    "rule": "body fix: (void *)igi_ptr((uintptr_t)igi_guest_function(\"Name\")) for all 51 handler arguments",
    "measured": "activated by this body fix only: 2752 -> 2753 active with no native removed, standalone bridge run on IGI.EXE at develop d47ff3838",
    "test": "tests/native/test_Qvm_Init.py"
+  },
+  "Sound_LoadResourceEntry": {
+   "address": "0x004E67B0",
+   "reason": "unsafe-callee-abi:call-arity-mismatch",
+   "rule": "call-arity drop: pure trailing call arguments a shorter callee never reads are dropped at the call site",
+   "measured": "activated by its register row in this change: 2780 -> 2781 active (+1) on the same tree, standalone bridge runs at 804cf723c",
+   "test": "tests/native/test_Sound_LoadResourceEntry.py"
   }
  },
  "rule_changes": [

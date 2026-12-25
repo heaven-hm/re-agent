@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	215
+ceiling_active_untested	213
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -109,14 +109,13 @@ FlatSky_Delete	no tests/native/test_FlatSky_Delete.py and no evidence record; no
 
 # flatwater: 0
 
-# fx: 8
+# fx: 7
 BandFilter_Delete	no tests/native/test_BandFilter_Delete.py and no evidence record; nothing compares this body against retail
 HazeLayer_Delete	no tests/native/test_HazeLayer_Delete.py and no evidence record; nothing compares this body against retail
 LightmapTex_Free	no tests/native/test_LightmapTex_Free.py and no evidence record; nothing compares this body against retail
 Particle2D_Delete	no tests/native/test_Particle2D_Delete.py and no evidence record; nothing compares this body against retail
 ParticleSystem_Delete	no tests/native/test_ParticleSystem_Delete.py and no evidence record; nothing compares this body against retail
 RainObj_AllocDrops	no tests/native/test_RainObj_AllocDrops.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
-RainObj_QueueDraw	no tests/native/test_RainObj_QueueDraw.py and no evidence record; nothing compares this body against retail
 SkyDome_SetColors	no tests/native/test_SkyDome_SetColors.py and no evidence record; nothing compares this body against retail
 
 # genericphysicsobj: 1
@@ -268,8 +267,7 @@ Script_UnregisterSymbol	no tests/native/test_Script_UnregisterSymbol.py and no e
 SymbolTable_Create	no tests/native/test_SymbolTable_Create.py and no evidence record; nothing compares this body against retail
 SymbolTable_Destroy	no tests/native/test_SymbolTable_Destroy.py and no evidence record; nothing compares this body against retail
 
-# sortrender: 1
-SortRender_Submit	no tests/native/test_SortRender_Submit.py and no evidence record; nothing compares this body against retail
+# sortrender: 0
 
 # sound: 9
 ConditionalContainer_Changed	no tests/native/test_ConditionalContainer_Changed.py and no evidence record; nothing compares this body against retail
