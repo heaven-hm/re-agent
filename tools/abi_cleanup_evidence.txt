@@ -956,6 +956,8 @@ Task_Broadcast	0x00401D80	cdecl	ret at 0x00401E3D -- plain ret, caller pops argu
 Graph_ParseParam	0x004FAE50	cdecl	c3 at 0x004FAED2 -- `ret` with no immediate, cdecl (void Graph_ParseParam(Graph * graph, ParamCursor * paramCursor))
 PolyList_DrawItem	0x0049A390	cdecl	c3 at 0x0049A3B3 -- `ret` with no immediate, cdecl (void PolyList_DrawItem(PolyList ** polyListPtr))
 WideScreenFilter_Draw	0x004A3650	cdecl	c3 at 0x004A36A2 -- `ret` with no immediate, cdecl (void WideScreenFilter_Draw(WideScreenFilter * wideScreenFilter))
+Gun_ReadZoomArg	0x004732F0	cdecl	c3 at 0x00473329 -- `ret` with no immediate, cdecl
+Binocular_ParseArg	0x00470CE0	cdecl	c3 at 0x00470D67 -- `ret` with no immediate, cdecl
 TypeWriterBox_Restart	0x0041A9F0	cdecl	c3 (`ret`) at 0041AA7F -- cdecl return with no immediate; the callee pops no arguments
 Sector_WorldAdd	0x004DE770	cdecl	c3 (`ret`) at 004DE7FA -- cdecl return with no immediate; the callee pops no arguments
 SoundSysDef_Find	0x004E5F70	cdecl	c3 (`ret`) at 004E5FF0 -- cdecl return with no immediate; the callee pops no arguments

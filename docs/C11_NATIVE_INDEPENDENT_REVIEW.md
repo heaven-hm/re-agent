@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 997 |
-| - oracle bucket | 997 |
+| VERIFIED (total) | 999 |
+| - oracle bucket | 999 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 997 |
+| VERIFIED | 999 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11944,6 +11944,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The initial primitive render-node queue state and the task window fields are the only seeded values; uninitialised clip-window bytes outside the four written fields are not swept.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: 
 
+### `Gun_ReadZoomArg` @ `0x004732F0`
+
+- Source: `src/weapon/Gun_ReadZoomArg.c`
+- Test: `tests/native/test_Gun_ReadZoomArg.py::test_Gun_ReadZoomArg_stores_the_zoom_tangent_from_the_script_argument`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004732F0, executed in the Unicorn oracle.
+- Fixture provenance: A WeaponInitArgs with a destination field, a ScriptArgs holding a constant-int expression and an argument index, for three different argument lists.
+- Observables compared: stored tangent float, argument cursor
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Binocular_ParseArg` @ `0x00470CE0`
+
+- Source: `src/camera/Binocular_ParseArg.c`
+- Test: `tests/native/test_Binocular_ParseArg.py::test_Binocular_ParseArg_stores_three_binocular_tangents_from_script_arguments`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470CE0, executed in the Unicorn oracle.
+- Fixture provenance: A destination structure with three float fields and a ScriptArgs holding three constant-int expressions; the cursor advances by three.
+- Observables compared: three stored tangents, argument cursor
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `SoundDefGroup_SetVolume` @ `0x004EB780`
 
 - Source: `src/sound/SoundDefGroup_SetVolume.c`
@@ -12142,7 +12166,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2400 retail-evidenced functions; only the entries
+1. Manually inspect the 2402 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
