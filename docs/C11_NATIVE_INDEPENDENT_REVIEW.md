@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1158 |
-| - oracle bucket | 1158 |
+| VERIFIED (total) | 1166 |
+| - oracle bucket | 1166 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1158 |
+| VERIFIED | 1166 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13960,6 +13960,102 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One seeded Qvm state and one five-byte string are swept.
 - Notes: 
 
+### `ComputerTextItem_Init` @ `0x0046B7F0`
+
+- Source: `src/menu/ComputerTextItem_Init.c`
+- Test: `tests/native/test_ComputerTextItem_Init.py::test_ComputerTextItem_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0046B7F0 pushes 0,0 and calls MenuItem_GetType (0x505C80), pushes the parent, size 0x90 and name 0x53FD84 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BE2BC, registers slot 0 and slot 1 with 0x4D3710 (Task_Nothing), slot 2 with 0x46B880 (ComputerTextItem_Delete), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46B890 (ComputerTextItem_Draw) and the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x46B940 (ComputerItem_AddToList). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerTextItem_Init.py seeds the menu-item type global 0x0054E720 to 0x0181, the list-event byte 0x0054E70B to 0x12 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BE2BC, the type-table fields and the handler rows/flags for slots 0, 1, 2, 7 and 0x12.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `Viewport_Init` @ `0x004E7D90`
+
+- Source: `src/camera/Viewport_Init.c`
+- Test: `tests/native/test_Viewport_Init.py::test_Viewport_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004E7D90 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0xC8 and name 0x54D990 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54D98C, registers slot 1 (0x488700 SubLevel_Run), slot 2 (0x4E8090 Viewport_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E7E30 (ViewportQTask_DrawHandler), sets the byte 0x00A5EC64 to 1, adds 0x4E7E20 (Viewport_ResetFrame) through Display_AddFrameCallback (0x4916C0), calls Viewport_ResetFrame and zeroes 15 dwords at 0x00A5EBE0. The decompiled body built the slot types from uninitialised host locals and walked the clear loop with a pointer local; the body now passes the 16-bit type global, igi_guest_function callbacks and igi_ptr stores.
+- Fixture provenance: tests/native/test_Viewport_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x0054D98C, the flag byte 0x00A5EC64, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `Particle2D_Open` @ `0x004FCF50`
+
+- Source: `src/fx/Particle2D_Open.c`
+- Test: `tests/native/test_Particle2D_Open.py::test_Particle2D_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004FCF50 loads the parent word from 0x54875C, pushes 0,0x19,parent,0x100,0x54E56C to TaskType_New (0x401900) with pool_count 0x19 and stores the type at 0x54E568, allocates a task event through TaskEvent_Alloc (0x4017C0) at 0x54E56A, registers slot 0 (0x4FD5E0 Particle2D_Create), slot 1 (0x4FD660 Particle2D_Run), slot 2 (0x4FDD70 Particle2D_Delete), slot 4 (0x4FD020 Particle2D_Draw) and the world event through World_GetEvent0 (0x4CEA10) with 0x4FDE00 (Particle2D_AddToWorld), initialises the Random at 0x00A7A4C0 with Random_Init (0x4B4720) and Random_Seed (0x4B47E0) 0x12332153, and clears 0x00A7A4D0 and 0x00A7A4D4. The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Particle2D_Open.py seeds the parent type global 0x0054875C to 0x0181, the world-event byte 0x00548176 to slot 0x0B and an empty task-event table at 0x0054F930, then compares the type global 0x0054E568, the event byte 0x0054E56A, the event slot, the Random state at 0x00A7A4C0 and the two cleared globals, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2, 4 and 0x0B. The two pool pointer words name each side own arena and are not compared.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `MenuItemTask_Open` @ `0x00504E10`
+
+- Source: `src/menu/MenuItemTask_Open.c`
+- Test: `tests/native/test_MenuItemTask_Open.py::test_MenuItemTask_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00504E10 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x44 and name 0x54E70C to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54E708, allocates two task events through TaskEvent_Alloc (0x4017C0) storing the bytes at 0x54E70B and 0x54E70A, registers slot 1 (0x504EF0 MenuItemTask_Run), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424280 (MenuWindow_Draw), the sync events through Sync_GetEvent1 (0x508F70) with 0x5053F0 (MenuItemTask_ForwardSyncEvent1) and Sync_GetEvent0 (0x508F60) with 0x505480 (MenuItemTask_ForwardSyncEvent0), the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x505510 (MenuItemTask_ForwardList) and the pointer event through MenuItemTask_GetPointerEvent (0x504E00) with 0x5053B0 (MenuItemTask_SetPointer). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_MenuItemTask_Open.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7, the sync-event bytes 0x0054E830/0x0054E831 to slots 0x0A/0x0B and an empty task-event table at 0x0054F930, then compares the type global 0x0054E708, the allocated event bytes 0x0054E70B and 0x0054E70A (0x20 and 0x21), the event slot, the type-table fields and the handler rows/flags for slots 1, 7, 0x0A, 0x0B, 0x20 and 0x21.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `SectorObject_WorldAdd` @ `0x004DE970`
+
+- Source: `src/object/SectorObject_WorldAdd.c`
+- Test: `tests/native/test_SectorObject_WorldAdd.py::test_SectorObject_WorldAdd_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DE970: .
+- Fixture provenance: Seeds World_GetEvent0 at 0x00548176 with a non-zero event byte, the 0x00A96AE0 handler slot, two carriers at +0xe8 and +0x148 each pointing at a head, and a caller data slot; a second case leaves both lists empty.
+- Observables compared: the handler receives each list head with the caller data pointer, the +0xe8 list first and the +0x148 list second, and nothing is called when both lists are empty.
+- Side effects: walks the +0xe8 carrier list and the +0x148 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent0&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SectorObject_WorldRemove` @ `0x004DEA80`
+
+- Source: `src/object/SectorObject_WorldRemove.c`
+- Test: `tests/native/test_SectorObject_WorldRemove.py::test_SectorObject_WorldRemove_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DEA80: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a zeroed sector for Sector_RemoveAllObjects, two carriers at +0x148 and +0xe8 each pointing at a head, and a caller data slot; a second case leaves both lists empty.
+- Observables compared: the handler receives each list head with the caller data pointer, the +0x148 list first and the +0xe8 list second, after Sector_RemoveAllObjects ran on the sector.
+- Side effects: calls Sector_RemoveAllObjects(sector), then walks the +0x148 carrier list and the +0xe8 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SectorInteriorObject_WorldRemove` @ `0x004DED30`
+
+- Source: `src/world/SectorInteriorObject_WorldRemove.c`
+- Test: `tests/native/test_SectorInteriorObject_WorldRemove.py::test_SectorInteriorObject_WorldRemove_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DED30: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a world pointer in the caller data slot and a node at +0x50 for DynCube_Remove; a second case leaves both lists empty.
+- Observables compared: the handler receives the +8 list head and the +0xe8 list head with the caller data pointer, and the object is removed from the sector and the DynCube before the walk.
+- Side effects: calls Sector_RemoveObject(obj) and DynCube_Remove(*dataPtr, obj), then walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `EditRigidObj_Deactivate` @ `0x004F3240`
+
+- Source: `src/editrigidobj/EditRigidObj_Deactivate.c`
+- Test: `tests/native/test_EditRigidObj_Deactivate.py::test_EditRigidObj_Deactivate_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3240: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a +0x50 node for DynCube_Remove, a world pointer in the message slot and a non-zero +0x198; a second case leaves both lists empty.
+- Observables compared: the handler receives the +8 list head and the +0xe8 list head with the message pointer, then the object is removed from the sector and the DynCube and +0x198 is cleared.
+- Side effects: walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack with the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c], then calls Sector_RemoveObject(obj), DynCube_Remove(*msg, obj) and clears obj+0x198.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ### `MenuFrame_Update` @ `0x004225F0`
 
 - Source: `src/menu/MenuFrame_Update.c`
@@ -14074,7 +14170,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2555 retail-evidenced functions; only the entries
+1. Manually inspect the 2563 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
