@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 994 |
-| - oracle bucket | 994 |
+| VERIFIED (total) | 998 |
+| - oracle bucket | 998 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 994 |
+| VERIFIED | 998 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11944,6 +11944,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The initial primitive render-node queue state and the task window fields are the only seeded values; uninitialised clip-window bytes outside the four written fields are not swept.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: 
 
+### `Gun_ReadZoomArg` @ `0x004732F0`
+
+- Source: `src/weapon/Gun_ReadZoomArg.c`
+- Test: `tests/native/test_Gun_ReadZoomArg.py::test_Gun_ReadZoomArg_stores_the_zoom_tangent_from_the_script_argument`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004732F0, executed in the Unicorn oracle.
+- Fixture provenance: A WeaponInitArgs with a destination field, a ScriptArgs holding a constant-int expression and an argument index, for three different argument lists.
+- Observables compared: stored tangent float, argument cursor
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Binocular_ParseArg` @ `0x00470CE0`
+
+- Source: `src/camera/Binocular_ParseArg.c`
+- Test: `tests/native/test_Binocular_ParseArg.py::test_Binocular_ParseArg_stores_three_binocular_tangents_from_script_arguments`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470CE0, executed in the Unicorn oracle.
+- Fixture provenance: A destination structure with three float fields and a ScriptArgs holding three constant-int expressions; the cursor advances by three.
+- Observables compared: three stored tangents, argument cursor
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Keys_Install` @ `0x0048A710`
+
+- Source: `src/keys/Keys_Install.c`
+- Test: `tests/native/test_Keys_Install.py::test_Keys_Install_registers_the_window_procedure`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048A710: xor eax,eax; push 0x48a730; mov [0x5c8ba0],eax; mov [0x5c8ba4],eax; mov byte [0x5c8ba8],1; call 0x48f490; pop ecx; ret at 0x0048A72E (c3).
+- Fixture provenance: tests/native/test_Keys_Install.py seeds the 12-byte key-state block at 0x005C8BA0 with 0xFF, a zeroed 16-entry WinProc table at 0x005C8D28 and an empty list header at 0x005C8DF0, then watches all three regions so the cleared flags, the installed byte and the stored callback word are compared byte for byte.
+- Observables compared: the key-state block at 0x005C8BA0 after the call versus retail (two dwords cleared, installed byte set), the WinProc table at 0x005C8D28 and its list header at 0x005C8DF0 after the call versus retail
+- Side effects: c, l, e, a, r, s,  , t, h, e,  , t, w, o,  , k, e, y, -, f, l, a, g,  , d, w, o, r, d, s, ,,  , s, e, t, s,  , t, h, e,  , i, n, s, t, a, l, l, e, d,  , b, y, t, e,  , a, n, d,  , r, e, g, i, s, t, e, r, s,  , K, e, y, s, _, W, n, d, P, r, o, c,  , t, h, r, o, u, g, h,  , A, p, p, M, a, i, n, _, A, d, d, W, i, n, P, r, o, c, C, a, l, l, b, a, c, k
+- Test result: 1 case passes; oracle_verified on this branch. Mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: see the completion report.
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare callback name Keys_WndProc was replaced by (uint32_t)igi_guest_function("Keys_WndProc"), the 32-bit guest address retail pushes before calling AppMain_AddWinProcCallback at 0x0048F490.
+
+### `Keys_Uninstall` @ `0x0048A8A0`
+
+- Source: `src/keys/Keys_Uninstall.c`
+- Test: `tests/native/test_Keys_Uninstall.py::test_Keys_Uninstall_removes_the_window_procedure`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048A8A0: push 0x48a730; call 0x48f4f0; add esp,4; mov byte [0x5c8ba8],0; ret at 0x0048A8B4 (c3).
+- Fixture provenance: tests/native/test_Keys_Uninstall.py seeds the 12-byte key-state block at 0x005C8BA0 with 0xFF, a WinProc table entry at 0x005C8D28 carrying the Keys_WndProc address 0x0048A730 linked into the list at 0x005C8DF0, then watches all three regions so the removed link, the zeroed callback word and the cleared installed byte are compared byte for byte.
+- Observables compared: the key-state block at 0x005C8BA0 after the call versus retail (installed byte cleared), the WinProc table at 0x005C8D28 and its list header at 0x005C8DF0 after the call versus retail
+- Side effects: r, e, m, o, v, e, s,  , K, e, y, s, _, W, n, d, P, r, o, c,  , f, r, o, m,  , t, h, e,  , W, i, n, P, r, o, c,  , l, i, s, t,  , a, n, d,  , c, l, e, a, r, s,  , t, h, e,  , i, n, s, t, a, l, l, e, d,  , b, y, t, e
+- Test result: 1 case passes; oracle_verified on this branch. Mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: see the completion report.
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare callback name Keys_WndProc was replaced by (uint32_t)igi_guest_function("Keys_WndProc"), the 32-bit guest address retail pushes before calling AppMain_RemoveWinProcCallback at 0x0048F4F0.
+
 ### `Offscreen_Blit` @ `0x00498290`
 
 - Source: `src/offscreen/Offscreen_Blit.c`
@@ -12106,7 +12154,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2397 retail-evidenced functions; only the entries
+1. Manually inspect the 2401 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

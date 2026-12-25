@@ -2700,6 +2700,24 @@
    "test_node": "tests/native/test_BinocularOverlay_SetPos.py::test_BinocularOverlay_SetPos_copies_the_six_word_position",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
   },
+  "Binocular_ParseArg": {
+   "accepted": true,
+   "fixture_provenance": "A destination structure with three float fields and a ScriptArgs holding three constant-int expressions; the cursor advances by three.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "three stored tangents",
+    "argument cursor"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470CE0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Binocular_ParseArg.py::test_Binocular_ParseArg_stores_three_binocular_tangents_from_script_arguments",
+   "test_result": ""
+  },
   "Binocular_StopSound": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Binocular_StopSound.py seeds a binocular with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded so the reference swap runs on both sides.",
@@ -8566,6 +8584,24 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Gun_GetShotSourceHandler.py::test_Gun_GetShotSourceHandler_writes_both_words",
    "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "Gun_ReadZoomArg": {
+   "accepted": true,
+   "fixture_provenance": "A WeaponInitArgs with a destination field, a ScriptArgs holding a constant-int expression and an argument index, for three different argument lists.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "stored tangent float",
+    "argument cursor"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004732F0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Gun_ReadZoomArg.py::test_Gun_ReadZoomArg_stores_the_zoom_tangent_from_the_script_argument",
+   "test_result": ""
   },
   "Gun_Reset": {
    "accepted": true,
@@ -22139,6 +22175,50 @@
    "source_inspected": true,
    "test_node": "tests/native/test_WideScreenFilter_Draw.py::test_WideScreenFilter_Draw",
    "test_result": "Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: an empty body and a shifted clip-window field store (+0xc to +0x8) both reddened the case; both mutants were confirmed on disk and in the dispatch table (active 2627) before the run."
+  },
+  "Keys_Install": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Keys_Install.py seeds the 12-byte key-state block at 0x005C8BA0 with 0xFF, a zeroed 16-entry WinProc table at 0x005C8D28 and an empty list header at 0x005C8DF0, then watches all three regions so the cleared flags, the installed byte and the stored callback word are compared byte for byte.",
+   "limitations": [
+    "The recovered signature is void with no arguments, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare callback name Keys_WndProc was replaced by (uint32_t)igi_guest_function(\"Keys_WndProc\"), the 32-bit guest address retail pushes before calling AppMain_AddWinProcCallback at 0x0048F490.",
+   "observables": [
+    "the key-state block at 0x005C8BA0 after the call versus retail (two dwords cleared, installed byte set)",
+    "the WinProc table at 0x005C8D28 and its list header at 0x005C8DF0 after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048A710: xor eax,eax; push 0x48a730; mov [0x5c8ba0],eax; mov [0x5c8ba4],eax; mov byte [0x5c8ba8],1; call 0x48f490; pop ecx; ret at 0x0048A72E (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "clears the two key-flag dwords, sets the installed byte and registers Keys_WndProc through AppMain_AddWinProcCallback",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_Keys_Install.py::test_Keys_Install_registers_the_window_procedure",
+   "test_result": "1 case passes; oracle_verified on this branch. Mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: see the completion report."
+  },
+  "Keys_Uninstall": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Keys_Uninstall.py seeds the 12-byte key-state block at 0x005C8BA0 with 0xFF, a WinProc table entry at 0x005C8D28 carrying the Keys_WndProc address 0x0048A730 linked into the list at 0x005C8DF0, then watches all three regions so the removed link, the zeroed callback word and the cleared installed byte are compared byte for byte.",
+   "limitations": [
+    "The recovered signature is void with no arguments, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare callback name Keys_WndProc was replaced by (uint32_t)igi_guest_function(\"Keys_WndProc\"), the 32-bit guest address retail pushes before calling AppMain_RemoveWinProcCallback at 0x0048F4F0.",
+   "observables": [
+    "the key-state block at 0x005C8BA0 after the call versus retail (installed byte cleared)",
+    "the WinProc table at 0x005C8D28 and its list header at 0x005C8DF0 after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048A8A0: push 0x48a730; call 0x48f4f0; add esp,4; mov byte [0x5c8ba8],0; ret at 0x0048A8B4 (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "removes Keys_WndProc from the WinProc list and clears the installed byte",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_Keys_Uninstall.py::test_Keys_Uninstall_removes_the_window_procedure",
+   "test_result": "1 case passes; oracle_verified on this branch. Mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: see the completion report."
   },
   "Offscreen_Blit": {
    "accepted": true,
