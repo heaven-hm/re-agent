@@ -10786,6 +10786,24 @@
    "test_node": "tests/native/test_HumanView_SetWeaponAngles.py::test_HumanView_SetWeaponAngles_stores_pitch_and_yaw_in_the_two_pairs",
    "test_result": ""
   },
+  "HumanView_SetWeaponTarget": {
+   "accepted": true,
+   "fixture_provenance": "HumanView block filled with 0xA5; two sets of four float arguments passed as IEEE bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "four stored floats",
+    "shadow bytes"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00464770, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanView_SetWeaponTarget.py::test_HumanView_SetWeaponTarget_stores_the_weapon_target_angles",
+   "test_result": ""
+  },
   "HumanView_WeaponAtTarget": {
    "accepted": true,
    "fixture_provenance": "Both float pairs compare equal; retail returns 1.",
@@ -12921,6 +12939,40 @@
    "source_inspected": true,
    "test_node": "tests/native/test_MagicObj_RunHandler.py::test_MagicObj_RunHandler_calls_the_list_handler",
    "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
+  "Matrix_SetRotX": {
+   "accepted": true,
+   "fixture_provenance": "A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "ten matrix dwords"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3B60, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Matrix_SetRotX.py::test_Matrix_SetRotX_builds_the_x_rotation_matrix",
+   "test_result": ""
+  },
+  "Matrix_SetRotY": {
+   "accepted": true,
+   "fixture_provenance": "A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "ten matrix dwords"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3BA0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Matrix_SetRotY.py::test_Matrix_SetRotY_builds_the_y_rotation_matrix",
+   "test_result": ""
   },
   "Matrix_SetScale": {
    "accepted": true,
@@ -16074,6 +16126,24 @@
    "source_inspected": true,
    "test_node": "tests/native/test_QscGen_Init.py::test_QscGen_Init_clears_the_six_generator_globals",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+  },
+  "Quat_SetAxisAngle": {
+   "accepted": true,
+   "fixture_provenance": "A quaternion block filled with 0xA5, axis (1,2,4) and angles 0.0 and 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "quaternion floats",
+    "axis bytes"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B4660, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Quat_SetAxisAngle.py::test_Quat_SetAxisAngle_builds_the_axis_angle_quaternion",
+   "test_result": ""
   },
   "QvmAsm_Init": {
    "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
@@ -22393,6 +22463,24 @@
    "test_node": "tests/native/test_TransContext_RegisterModeCB.py::test_TransContext_RegisterModeCB_stores_the_draw_primitive",
    "test_result": "1 case passes; oracle_verified on this branch. One mutant killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function."
   },
+  "TransContext_ScaleSize": {
+   "accepted": true,
+   "fixture_provenance": "A destination block, a two-float size pair, globals at 0x00BCAB28 (2.0, 0.5) and depth 2.0/4.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "two scaled floats",
+    "size and global bytes"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498040, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_TransContext_ScaleSize.py::test_TransContext_ScaleSize_scales_the_size_by_the_global_factors_and_depth",
+   "test_result": ""
+  },
   "TransContext_SetUnk5C": {
    "accepted": true,
    "fixture_provenance": "Five cases pass the context pointer 0x00B00000 and bit patterns 0x3F800000, 0xBF000000, 0x7FC00000, 0x00000000 and 0x7F800001; sentinel dwords at +0x58 and +0x60 and 0xFFFFFFFF at +0x5c are seeded so a wrong offset or a numeric (non-bit) conversion shows.",
@@ -22852,6 +22940,24 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_View_Project.py::test_View_Project_projects_point_through_view",
+   "test_result": ""
+  },
+  "View_ScaleSize": {
+   "accepted": true,
+   "fixture_provenance": "A context block with scale floats at +0x48, a size pair, a destination and depth 2.0/4.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "two scaled floats",
+    "context and size bytes"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470F70, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_View_ScaleSize.py::test_View_ScaleSize_scales_the_size_by_the_context_and_depth",
    "test_result": ""
   },
   "Viewport_AddCallback": {
