@@ -171,3 +171,4 @@
 0x0041B870 PictureBox_AddItem src/menu/PictureBox_AddItem.c
 0x0041B290 TextBox_AddItem src/menu/TextBox_AddItem.c
 0x0041C690 ScrollListBox_AddItem src/menu/ScrollListBox_AddItem.c
+0x004225F0 MenuFrame_Update src/menu/MenuFrame_Update.c

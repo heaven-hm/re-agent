@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "edc768c9803f053d1e04618f9734c1ca47cd05b0",
-  "branch": "swarm2700/tasktype-callers-3",
-  "describe": "edc768c98 Activate TaskType_New arity callers batch 3",
-  "base": "c495d8e9296918dc8d6b63a1b3957888a33d7b5d",
-  "develop": "e57ce6d81f0faf02d6148b999e338fcab78b68de"
+  "head": "5d3ddfa27ed854156e62fd03b55006449235db79",
+  "branch": "swarm2700/tasktype-callers-4",
+  "describe": "5d3ddfa27 Activate remaining TaskType_New arity callers",
+  "base": "19c5dbc9d292b9c7775dc5dddfde550a60d3cfae",
+  "develop": "9e205e4291e93982a6fbb3f09902e6605fddd4d5"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -16,17 +16,17 @@
   "junit_present": false
  },
  "scope": {
-  "active_natives": 2752,
-  "manifest_entries": 456,
-  "manifest_unique_names": 456,
-  "manifest_unique_addresses": 456,
+  "active_natives": 2775,
+  "manifest_entries": 464,
+  "manifest_unique_names": 464,
+  "manifest_unique_addresses": 464,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2761,
+  "native_test_files": 2781,
   "module_test_files": 60,
   "runtime_test_files": 99,
-  "test_modules_total": 2920,
-  "test_modules_reaching_oracle": 2747
+  "test_modules_total": 2940,
+  "test_modules_reaching_oracle": 2768
  },
  "suite": null,
  "verified_manifest": {
@@ -444,8 +444,8 @@
     "manifest": "us_verified_catalog.txt",
     "source": "src/object/DynCube_UpdateSlotCounts.c",
     "source_exists": true,
-    "dedicated_file": null,
-    "retail_oracle_test": "tests/native/test_object.py",
+    "dedicated_file": "tests/native/test_DynCube_UpdateSlotCounts.py",
+    "retail_oracle_test": "tests/native/test_DynCube_UpdateSlotCounts.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
    },
@@ -1909,6 +1909,17 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_TextBox_AddItem.py",
     "retail_oracle_test": "tests/native/test_TextBox_AddItem.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "ScrollListBox_AddItem",
+    "addr": "0x0041C690",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/menu/ScrollListBox_AddItem.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_ScrollListBox_AddItem.py",
+    "retail_oracle_test": "tests/native/test_ScrollListBox_AddItem.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
    },
@@ -5046,10 +5057,87 @@
     "retail_oracle_test": "tests/native/test_Vec3_TriangleCoords.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
+   },
+   {
+    "name": "SlideBar_NewVertical",
+    "addr": "0x004201E0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/menu/SlideBar_NewVertical.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_SlideBar_NewVertical.py",
+    "retail_oracle_test": "tests/native/test_SlideBar_NewVertical.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Soldier_FireRun",
+    "addr": "0x0045C0C0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/Soldier_FireRun.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Soldier_FireRun.py",
+    "retail_oracle_test": "tests/native/test_Soldier_FireRun.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "SoldierPistol_State22Update",
+    "addr": "0x00458EB0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/SoldierPistol_State22Update.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_SoldierPistol_State22Update.py",
+    "retail_oracle_test": "tests/native/test_SoldierPistol_State22Update.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "HumanState_Update10",
+    "addr": "0x00409C90",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/HumanState_Update10.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_HumanState_Update10.py",
+    "retail_oracle_test": "tests/native/test_HumanState_Update10.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Human_LinesHitBounds",
+    "addr": "0x0045F580",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/Human_LinesHitBounds.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Human_LinesHitBounds.py",
+    "retail_oracle_test": "tests/native/test_Human_LinesHitBounds.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "BoneObj_AnimPositionCB",
+    "addr": "0x004D4840",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/anim/BoneObj_AnimPositionCB.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_BoneObj_AnimPositionCB.py",
+    "retail_oracle_test": "tests/native/test_BoneObj_AnimPositionCB.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "HumanState_Update11",
+    "addr": "0x00409E80",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/HumanState_Update11.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_HumanState_Update11.py",
+    "retail_oracle_test": "tests/native/test_HumanState_Update11.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 456,
-  "with_dedicated_file": 453,
+  "with_retail_oracle_test": 464,
+  "with_dedicated_file": 462,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -5222,6 +5310,7 @@
    "ListBox_AddItem",
    "PictureBox_AddItem",
    "TextBox_AddItem",
+   "ScrollListBox_AddItem",
    "TaskType_GetMask",
    "TaskEvent_Free",
    "TaskType_Free",
@@ -5506,14 +5595,21 @@
    "HumanPlayer_BodyLeanRun",
    "BoneObj_AnimCollectEvents",
    "WaterMesh_SetEdgeFlags",
-   "Vec3_TriangleCoords"
+   "Vec3_TriangleCoords",
+   "SlideBar_NewVertical",
+   "Soldier_FireRun",
+   "SoldierPistol_State22Update",
+   "HumanState_Update10",
+   "Human_LinesHitBounds",
+   "BoneObj_AnimPositionCB",
+   "HumanState_Update11"
   ]
  },
  "targets": {
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 217,
+  "without_dedicated_test_file": 215,
   "classes": {
    "PARTIALLY_TESTED": 1101,
    "NO_TEST": 1
@@ -8909,10 +9005,10 @@
    {
     "name": "DynCube_UpdateSlotCounts",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_DynCube_UpdateSlotCounts.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_object.py"
+    "retail_oracle_tests": "tests/native/test_DynCube_UpdateSlotCounts.py"
    },
    {
     "name": "Dynamic_Create",
@@ -9365,10 +9461,10 @@
    {
     "name": "FlatWater_Delete",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_FlatWater_Delete.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_flatwater.py"
+    "retail_oracle_tests": "tests/native/test_FlatWater_Delete.py"
    },
    {
     "name": "FlatWater_GetParams",
@@ -15445,9 +15541,9 @@
   ]
  },
  "active_retail": {
-  "active_natives": 2752,
-  "with_passing_retail_comparison": 3,
-  "without_passing_retail_comparison": 2749,
+  "active_natives": 2775,
+  "with_passing_retail_comparison": 4,
+  "without_passing_retail_comparison": 2771,
   "without_names": [
    "AIAction_Activate",
    "AIAction_Dead",
@@ -15695,6 +15791,7 @@
    "Asm_Unescape",
    "BackgroundFX_Create",
    "BackgroundFX_DrawShape",
+   "BackgroundFX_Init",
    "BackgroundFX_New",
    "BackgroundFX_Run",
    "BackgroundFX_SetTransform",
@@ -15717,6 +15814,7 @@
    "BinocularOverlay_SetPos",
    "Binocular_Close",
    "Binocular_ParseArg",
+   "Binocular_StatusDisplay",
    "Binocular_StopSound",
    "BitStream_WriteBit",
    "Body_AddForce",
@@ -15741,6 +15839,7 @@
    "BoneObj_AllocOrientation",
    "BoneObj_AnimCollectEvents",
    "BoneObj_AnimFreeCB",
+   "BoneObj_AnimPositionCB",
    "BoneObj_DeleteBlendNode",
    "BoneObj_DeleteBlendNodeBranch",
    "BoneObj_FadeFreeCB",
@@ -15774,6 +15873,7 @@
    "BreakScript",
    "Building_Close",
    "Building_GetParamsHandler",
+   "Building_WorldRemove",
    "BulletHole_Close",
    "BulletHole_Delete",
    "BulletHole_Forward",
@@ -16013,6 +16113,7 @@
    "Cursor_CreateHandler",
    "Cursor_GetState",
    "Cursor_New",
+   "Cursor_Open",
    "Cursor_SetSprite",
    "Cursor_WinProc",
    "CutScene_Cleanup",
@@ -16248,6 +16349,7 @@
    "FadeOutStart_Draw",
    "FadeOutStart_New",
    "FadeOut_FreeScene",
+   "FadeOut_Init",
    "FadeOut_InitTask",
    "FadeOut_SetRect",
    "FadeOut_Shutdown",
@@ -16526,6 +16628,7 @@
    "HazeLayer_Delete",
    "HazeLayer_Enter",
    "HazeLayer_Leave",
+   "HazeLayer_Open",
    "HazeLayer_Pop",
    "HazeLayer_Push",
    "Haze_GetVisible",
@@ -16659,6 +16762,8 @@
    "HumanPlayer_WeaponReloadEnter",
    "HumanPlayer_WeaponWaitRun",
    "HumanPlayer_ZiplineUpdate",
+   "HumanState_Update10",
+   "HumanState_Update11",
    "HumanState_Update17",
    "HumanState_Update18",
    "HumanState_Update20",
@@ -16730,6 +16835,7 @@
    "Human_IsDead",
    "Human_IsPlayer",
    "Human_LeaveGround",
+   "Human_LinesHitBounds",
    "Human_LockInput",
    "Human_MapSelectHandler",
    "Human_MarkDelete",
@@ -16986,6 +17092,7 @@
    "MenuManager_PopScreen",
    "MenuManager_PushScreen",
    "MenuManager_ReadInput",
+   "MenuManager_Refresh",
    "MenuManager_RefreshScreen",
    "MenuManager_RequestScreen",
    "MenuManager_Reset",
@@ -17122,6 +17229,7 @@
    "OffscreenBuffer_DeAllocPalette",
    "OffscreenBuffer_DeAllocTexture",
    "OffscreenBuffer_Free",
+   "OffscreenBuffer_InitTextures",
    "OffscreenBuffer_SetTarget",
    "Offscreen_Blit",
    "Offscreen_Clear",
@@ -17243,6 +17351,7 @@
    "Particle2D_Translate",
    "ParticleSystem_Delete",
    "ParticleSystem_GetType",
+   "ParticleSystem_Init",
    "ParticleSystem_IsVisible",
    "ParticleSystem_Shutdown",
    "Path_GetDir",
@@ -17372,6 +17481,7 @@
    "Qvm_GetArgLine",
    "Qvm_GetString",
    "Qvm_GetStringArg",
+   "Qvm_Init",
    "Qvm_OpBlk",
    "Qvm_OpBrk",
    "Qvm_OpIllegal",
@@ -17396,6 +17506,7 @@
    "Qvm_SetHandler",
    "RadarDish_Close",
    "RadarDish_GetSoundSource",
+   "RadarDish_ParamsChanged",
    "RadarDish_Stop",
    "Radio_Close",
    "Radio_Deactivate",
@@ -17544,6 +17655,7 @@
    "Script_UnrefSymbol",
    "Script_UnregisterSymbol",
    "ScrollListBox_Activate",
+   "ScrollListBox_AddItem",
    "ScrollListBox_Clear",
    "ScrollListBox_Deactivate",
    "ScrollListBox_GetParams",
@@ -17595,6 +17707,7 @@
    "SlideBar_Deactivate",
    "SlideBar_GetParams",
    "SlideBar_GetPos",
+   "SlideBar_NewVertical",
    "SlideBar_SetPos",
    "SlideBar_SetRange",
    "SlideBar_Shutdown",
@@ -17631,6 +17744,7 @@
    "SoldierPistol_State17Update",
    "SoldierPistol_State19Update",
    "SoldierPistol_State1Update",
+   "SoldierPistol_State22Update",
    "SoldierPistol_State25Update",
    "SoldierPistol_State3Update",
    "SoldierRPG_AimFireRaiseUpdate",
@@ -17652,6 +17766,7 @@
    "Soldier_CrouchAimRun",
    "Soldier_DieRun",
    "Soldier_EnsureWeapon",
+   "Soldier_FireRun",
    "Soldier_GetParams",
    "Soldier_GetType",
    "Soldier_LowerRun",
@@ -17799,6 +17914,7 @@
    "SplinePath_Create",
    "SplinePath_GetParamTable",
    "SplinePath_GetTangent",
+   "SplinePath_Open",
    "SplinePath_RemoveNode",
    "SpotLightObj_GetInfo",
    "Sprite3D_Shutdown",
@@ -17877,6 +17993,7 @@
    "Sync_Delete",
    "Sync_GetEvent0",
    "Sync_GetEvent1",
+   "Sync_Init",
    "Sync_Shutdown",
    "TagItemInt32_Create",
    "TagItemInt32_GetParams",
@@ -18127,6 +18244,7 @@
    "Warning_SetHandler",
    "WaterMesh_Close",
    "WaterMesh_Light",
+   "WaterMesh_Open",
    "WaterMesh_SetEdgeFlags",
    "Water_Close",
    "Water_Delete",
@@ -19307,88 +19425,100 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/anim/SplinePath_Open.json",
+   "path": "tests/golden/ai/CellMask_TestRect.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "404256035 Record the four slice 7 handler-registration activations as VERIFIED with golden vectors"
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
   },
   {
-   "path": "tests/golden/cursor/Cursor_Open.json",
+   "path": "tests/golden/anim/AnimData_Copy.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "404256035 Record the four slice 7 handler-registration activations as VERIFIED with golden vectors"
+   "introduced_on_base": "91d27436f Activate AnimData_Copy and AnimData_Paste as native C11 (implicit-int-to-ptr batch 21)"
   },
   {
-   "path": "tests/golden/fx/BackgroundFX_Init.json",
+   "path": "tests/golden/anim/AnimData_Paste.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "404256035 Record the four slice 7 handler-registration activations as VERIFIED with golden vectors"
+   "introduced_on_base": "91d27436f Activate AnimData_Copy and AnimData_Paste as native C11 (implicit-int-to-ptr batch 21)"
   },
   {
-   "path": "tests/golden/fx/WaterMesh_Open.json",
+   "path": "tests/golden/core/Matrix_SetYAxis.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "1d4ba2893 Record the differential, golden and review evidence for WaterMesh_Open and OffscreenBuffer_InitTextures"
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
   },
   {
-   "path": "tests/golden/menu/SlideBar_NewVertical.json",
+   "path": "tests/golden/fx/SkyDome_Color.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "d1c5fdd44 Activate SlideBar_NewVertical with verified differential vector"
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
   },
   {
-   "path": "tests/golden/render/OffscreenBuffer_InitTextures.json",
+   "path": "tests/golden/misc/Hermite_Init.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "1d4ba2893 Record the differential, golden and review evidence for WaterMesh_Open and OffscreenBuffer_InitTextures"
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
   },
   {
-   "path": "tests/golden/sync/Sync_Init.json",
+   "path": "tests/golden/misc/PointLightObj_Push.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "404256035 Record the four slice 7 handler-registration activations as VERIFIED with golden vectors"
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
   },
   {
-   "path": "tests/native/test_BackgroundFX_Init.py",
-   "kind": "per-function test",
+   "path": "tests/golden/sound/SoundGraph_Eval.json",
+   "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "d815eadab Recover four more extraOutVar handler-registration natives (slice 7)"
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
   },
   {
-   "path": "tests/native/test_Cursor_Open.py",
+   "path": "tests/native/test_AnimData_Copy.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "f5543e38d Reword slice 7 comments past the extraOut token rule and seed winproc list for Cursor_Open"
+   "introduced_on_base": "91d27436f Activate AnimData_Copy and AnimData_Paste as native C11 (implicit-int-to-ptr batch 21)"
   },
   {
-   "path": "tests/native/test_OffscreenBuffer_InitTextures.py",
+   "path": "tests/native/test_AnimData_Paste.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "4ca16400e Pass the guest handler addresses so WaterMesh_Open and OffscreenBuffer_InitTextures can activate"
+   "introduced_on_base": "91d27436f Activate AnimData_Copy and AnimData_Paste as native C11 (implicit-int-to-ptr batch 21)"
   },
   {
-   "path": "tests/native/test_SlideBar_NewVertical.py",
+   "path": "tests/native/test_CellMask_TestRect.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "d1c5fdd44 Activate SlideBar_NewVertical with verified differential vector"
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
   },
   {
-   "path": "tests/native/test_SplinePath_Open.py",
+   "path": "tests/native/test_Hermite_Init.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "d815eadab Recover four more extraOutVar handler-registration natives (slice 7)"
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
   },
   {
-   "path": "tests/native/test_Sync_Init.py",
+   "path": "tests/native/test_Matrix_SetYAxis.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "d815eadab Recover four more extraOutVar handler-registration natives (slice 7)"
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
   },
   {
-   "path": "tests/native/test_WaterMesh_Open.py",
+   "path": "tests/native/test_PointLightObj_Push.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "4ca16400e Pass the guest handler addresses so WaterMesh_Open and OffscreenBuffer_InitTextures can activate"
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
+  },
+  {
+   "path": "tests/native/test_SkyDome_Color.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
+  },
+  {
+   "path": "tests/native/test_SoundGraph_Eval.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "f735ee617 x87 body-float batch 18 proj30: six verified natives"
   }
  ]
 }
