@@ -43,7 +43,7 @@
  "dispatch_current": {
   "compiled": 5724,
   "active": 2479,
-  "measured_head": "c6094dcec + gate-fail script batch (batch 12)",
+  "measured_head": "gate-fail script batch 12 head",
   "measured_at": "2026-12-25",
   "source": "build/gen/src_dispatch.c from a configure of this branch after merging develop c6094dcec (ParamString_Copy and ParamType_New activated by the gate-fail script batch)"
  }
