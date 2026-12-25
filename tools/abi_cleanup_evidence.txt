@@ -798,3 +798,4 @@ Regex_InitClasses	0x004AFF90	cdecl	c3 at 0x004AFFAC -- `ret` with no immediate, 
 GunShot_SetMuzzlePos	0x0047B270	cdecl	c3 at 0x0047B286 -- `ret` with no immediate, cdecl (void GunShot_SetMuzzlePos(GunShot * gunShot, Vec3d * vec3D))
 Light_GetActive	0x004DAA20	cdecl	c3 at 0x004DAA59 -- `ret` with no immediate, cdecl (uint32_t Light_GetActive(int32_t * count))
 VUMeter_Init	0x004712E0	cdecl	c3 at 0x00471304 -- `ret` with no immediate, cdecl (void VUMeter_Init(VUMeter * vuMeter, int intValue, uint32_t decay_bits))
+Wildcard_Find	0x004B09C0	cdecl	c3 at 0x004B0A0D -- `ret` with no immediate, cdecl (int Wildcard_Find(int * intPtr, int * intPtr2, int * intPtr3, const char * text2, const char * str, int intValue))
