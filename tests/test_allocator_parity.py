@@ -12,12 +12,15 @@ from __future__ import annotations
 
 import struct
 
-from tests.harness import (HEAP_BLOCK_WINDOW, SCRATCH_HEAP_BASE, SRC_HEAP_BASE,
+from tests.harness import (HEAP_BLOCK_WINDOW, ORACLE_HEAP_PAYLOAD_BASE, SCRATCH_HEAP_BASE,
+                           SRC_HEAP_BASE, SRC_HEAP_PAYLOAD_BASE, heap_block_capacity,
                            heap_pointer_mismatches, rebase_heap_pointers)
 
 WINDOW = HEAP_BLOCK_WINDOW
-SRC_BLOCK = SRC_HEAP_BASE + 0x20
-ORACLE_BLOCK = SCRATCH_HEAP_BASE + 0x20
+# Both sides' first payload sits at offset 0 of its arena's payload base; the C11
+# block is reached through a 16-byte boundary-tag header the oracle block lacks.
+SRC_BLOCK = SRC_HEAP_PAYLOAD_BASE + 0x20
+ORACLE_BLOCK = ORACLE_HEAP_PAYLOAD_BASE + 0x20
 
 
 def _block(*words: int) -> bytes:
@@ -48,8 +51,24 @@ def test_a_matching_block_at_its_own_arena_offset_is_accepted() -> None:
 
 
 def test_an_in_arena_pointer_is_rebased_to_its_offset() -> None:
-    block = _block(SRC_HEAP_BASE + 0x28, 0xAABBCCDD)
-    assert rebase_heap_pointers(block, base=SRC_HEAP_BASE, size=0x40000000 - SRC_HEAP_BASE) == _block(0x28, 0xAABBCCDD)
+    block = _block(SRC_HEAP_PAYLOAD_BASE + 0x28, 0xAABBCCDD)
+    rebased = rebase_heap_pointers(block, base=SRC_HEAP_PAYLOAD_BASE,
+                                   size=0x40000000 - SRC_HEAP_BASE)
+    assert rebased == _block(0x28, 0xAABBCCDD)
+
+
+def test_heap_block_capacity_finds_the_block_containing_an_inner_pointer() -> None:
+    headers = {
+        SRC_HEAP_BASE: struct.pack("<I", 0x31),                     # 0x30 used, payload 0x10..0x20
+        SRC_HEAP_BASE + 0x30: struct.pack("<I", 0x40),              # 0x40 free, payload 0x40..0x60
+    }
+    reader = lambda address, length: headers[address][:length]
+    assert heap_block_capacity(reader, SRC_HEAP_BASE + 0x18,
+                               heap_limit=SRC_HEAP_BASE + 0x70) == 0x20
+    assert heap_block_capacity(reader, SRC_HEAP_BASE + 0x50,
+                               heap_limit=SRC_HEAP_BASE + 0x70) == 0x30
+    assert heap_block_capacity(reader, SRC_HEAP_BASE + 0x80,
+                               heap_limit=SRC_HEAP_BASE + 0x70) is None
 
 
 def test_a_block_whose_offset_differs_still_fails() -> None:

@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AmbientArea_New_returns_the_task_it_allocated-0",
+   "expected": {
+    "eax": 822083612,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5752628,
+      "bytes": "2100"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 11494708,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1781b3e67d6c1c2d059d06afa1c2c993b1656bf10589e18f23897655330f73c9",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5752628,
+      "bytes": "2100"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 11494708,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AmbientArea_New:0",
+    "test_node": "tests/native/test_AmbientArea_New.py::test_AmbientArea_New_returns_the_task_it_allocated"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "93638133c7e6ee54b681fcf4f0455f898b707f65ebad29b22154b859cda6ca39",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:35:30Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "484f786259f5e1130e806d5923c8da1e87a9878369fc8870355a6c3ea0d4a383",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@b8862e18b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4507696,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "ambientarea",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/ambientarea/AmbientArea_New.c",
+  "symbol": "AmbientArea_New"
+ }
+}
