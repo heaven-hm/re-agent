@@ -4,7 +4,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 217,
+  "without_dedicated_test_file": 215,
   "classes": {
    "PARTIALLY_TESTED": 1101,
    "NO_TEST": 1
@@ -2011,7 +2011,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_object.py"
+   "retail_oracle_tests": "tests/native/test_DynCube_UpdateSlotCounts.py"
   },
   {
    "name": "Dynamic_Create",
@@ -2410,7 +2410,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_flatwater.py"
+   "retail_oracle_tests": "tests/native/test_FlatWater_Delete.py"
   },
   {
    "name": "FlatWater_GetParams",

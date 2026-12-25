@@ -1124,6 +1124,10 @@ Vehicle_SaveState	0x004F46E0	cdecl	bare ret at 0x004f477b -- the arguments are p
 AnimObj_SaveState	0x0052AC10	cdecl	bare ret at 0x0052ac47 -- the arguments are popped by the caller (copies the anim object blocks into the two message targets)
 SmoothQTask_Create	0x0051F140	cdecl	bare ret at 0x0051f1eb -- the arguments are popped by the caller (initialises the embedded VarString and the smooth station fields)
 Qvm_PushString	0x004BCE40	cdecl	bare ret at 0x004bceb3 -- the arguments are popped by the caller (pushes the type word and the rounded string with its word count)
+Particle2D_Open	0x004FCF50	cdecl	c3 at 0x004FD016 -- bare ret, the caller pops the leftover words (void Particle2D_Open(void))
+Viewport_Init	0x004E7D90	cdecl	c3 at 0x004E7E13 -- bare ret, the caller pops the leftover words (void Viewport_Init(void))
+MenuItemTask_Open	0x00504E10	cdecl	c3 at 0x00504EE0 -- bare ret, the caller pops the leftover words (void MenuItemTask_Open(void))
+ComputerTextItem_Init	0x0046B7F0	cdecl	c3 at 0x0046B87B -- bare ret, the caller pops the leftover words (void ComputerTextItem_Init(void))
 SectorObject_WorldAdd	0x004DE970	cdecl	c3 (`ret`) at 004DEA76 -- cdecl return with no immediate; the callee pops no arguments
 SectorObject_WorldRemove	0x004DEA80	cdecl	c3 (`ret`) at 004DEB8F -- cdecl return with no immediate; the callee pops no arguments
 SectorInteriorObject_WorldRemove	0x004DED30	cdecl	c3 (`ret`) at 004DEE3C -- cdecl return with no immediate; the callee pops no arguments
