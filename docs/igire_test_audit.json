@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "a0cbb0f92808df0c5580b54e03d4f633b864098e",
+  "head": "6f642918684b9ee8c0fac57ec0b177c6ce55ad3a",
   "branch": "swarm2700/indirect-call-batch14",
-  "describe": "a0cbb0f92 Activate AreaActivate_Run",
+  "describe": "6f6429186 Record golden vector and review evidence for batch 14",
   "base": "76625bdc9ac67be1e304b53fe289062094f8e333",
-  "develop": "78516cc21661689e324a16b52067193042b123d8"
+  "develop": "b3fc02f1d8a625fc335c9a084ea797c1f2d31f8e"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -17,16 +17,16 @@
  },
  "scope": {
   "active_natives": 2485,
-  "manifest_entries": 363,
-  "manifest_unique_names": 363,
-  "manifest_unique_addresses": 363,
+  "manifest_entries": 369,
+  "manifest_unique_names": 369,
+  "manifest_unique_addresses": 369,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2479,
+  "native_test_files": 2490,
   "module_test_files": 60,
-  "runtime_test_files": 98,
-  "test_modules_total": 2637,
-  "test_modules_reaching_oracle": 2455
+  "runtime_test_files": 99,
+  "test_modules_total": 2649,
+  "test_modules_reaching_oracle": 2466
  },
  "suite": null,
  "verified_manifest": {
@@ -1667,6 +1667,61 @@
     "source_exists": true,
     "dedicated_file": "tests/native/test_TransparencyList_Start.py",
     "retail_oracle_test": "tests/native/test_TransparencyList_Start.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Script_GetArgInt",
+    "addr": "0x004B8A20",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/script/Script_GetArgInt.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Script_GetArgInt.py",
+    "retail_oracle_test": "tests/native/test_Script_GetArgInt.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "AnimData_ArgCount",
+    "addr": "0x004F3610",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/anim/AnimData_ArgCount.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_AnimData_ArgCount.py",
+    "retail_oracle_test": "tests/native/test_AnimData_ArgCount.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "RocketPod_ParseArgs",
+    "addr": "0x00427D40",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/weapon/RocketPod_ParseArgs.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_RocketPod_ParseArgs.py",
+    "retail_oracle_test": "tests/native/test_RocketPod_ParseArgs.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "HumanAI_FreeParam",
+    "addr": "0x00451050",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/human/HumanAI_FreeParam.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_HumanAI_FreeParam.py",
+    "retail_oracle_test": "tests/native/test_HumanAI_FreeParam.py",
+    "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Anim_GetId",
+    "addr": "0x004D64C0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/anim/Anim_GetId.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Anim_GetId.py",
+    "retail_oracle_test": "tests/native/test_Anim_GetId.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
    },
@@ -4023,10 +4078,21 @@
     "retail_oracle_test": "tests/native/test_Human_DetectInfoHandler.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
+   },
+   {
+    "name": "HumanPlayer_UpdateEarRinging",
+    "addr": "0x00411240",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/HumanPlayer_UpdateEarRinging.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_HumanPlayer_UpdateEarRinging.py",
+    "retail_oracle_test": "tests/native/test_HumanPlayer_UpdateEarRinging.py",
+    "ledger_status": null,
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 363,
-  "with_dedicated_file": 359,
+  "with_retail_oracle_test": 369,
+  "with_dedicated_file": 365,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -4177,6 +4243,11 @@
    "SlideBar_SetRange",
    "GlobalLightKeyframe_Delete",
    "TransparencyList_Start",
+   "Script_GetArgInt",
+   "AnimData_ArgCount",
+   "RocketPod_ParseArgs",
+   "HumanAI_FreeParam",
+   "Anim_GetId",
    "TaskType_GetMask",
    "TaskEvent_Free",
    "TaskType_Free",
@@ -4390,14 +4461,15 @@
    "Script_Bool8Value",
    "Script_Int16Value",
    "Script_ConstantValue",
-   "Human_DetectInfoHandler"
+   "Human_DetectInfoHandler",
+   "HumanPlayer_UpdateEarRinging"
   ]
  },
  "targets": {
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 237,
+  "without_dedicated_test_file": 235,
   "classes": {
    "PARTIALLY_TESTED": 1100,
    "NO_TEST": 2
@@ -9089,10 +9161,10 @@
    {
     "name": "HumanAI_FreeParam",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_HumanAI_FreeParam.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_human.py"
+    "retail_oracle_tests": "tests/native/test_HumanAI_FreeParam.py"
    },
    {
     "name": "HumanAI_GetParams",
@@ -11993,10 +12065,10 @@
    {
     "name": "RocketPod_ParseArgs",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_RocketPod_ParseArgs.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_weapon.py"
+    "retail_oracle_tests": "tests/native/test_RocketPod_ParseArgs.py"
    },
    {
     "name": "RotatingObject_GetParams",
@@ -17926,10 +17998,22 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
+   "path": "tests/golden/anim/Anim_GetId.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "7a3fddf2b Activate five family-seed natives with expression fixtures"
+  },
+  {
    "path": "tests/golden/human/Body_Reset.json",
    "kind": "test module",
    "ever_committed_here": false,
    "introduced_on_base": "58df5401d Activate six gate-fail-bucket bodies with differential evidence"
+  },
+  {
+   "path": "tests/golden/human/HumanAI_FreeParam.json",
+   "kind": "test module",
+   "ever_committed_here": false,
+   "introduced_on_base": "7a3fddf2b Activate five family-seed natives with expression fixtures"
   },
   {
    "path": "tests/golden/human/HumanPlayer_UpdateEarRinging.json",
@@ -17998,6 +18082,12 @@
    "introduced_on_base": "41983b070 Verify ControlsMenu_GetKeyValue against US retail via a guest scratch out-word"
   },
   {
+   "path": "tests/native/test_HumanAI_FreeParam.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "7a3fddf2b Activate five family-seed natives with expression fixtures"
+  },
+  {
    "path": "tests/native/test_HumanPlayer_UpdateEarRinging.py",
    "kind": "per-function test",
    "ever_committed_here": false,
@@ -18020,6 +18110,12 @@
    "kind": "per-function test",
    "ever_committed_here": false,
    "introduced_on_base": "c338232f0 host-width-type: Lexer_Init and Keyboard_WinProcCB reach the dispatch table"
+  },
+  {
+   "path": "tests/native/test_RocketPod_ParseArgs.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "7a3fddf2b Activate five family-seed natives with expression fixtures"
   },
   {
    "path": "tests/native/test_SoundDefSound_Reset.py",
