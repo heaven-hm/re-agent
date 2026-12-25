@@ -15,49 +15,46 @@
  */
 #include "human.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 void Human_SendPosition(Human * human2)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
-  uint16_t uintValue1;
-  uint32_t uintValue2;
-  CodePointer * charPtr3;
-  int32_t * ptrVal4;
-  int32_t taskList1;
-  uint32_t event0;
-  int32_t intValue7;
-  uint32_t * uintPtr8;
-  int32_t intValue9;
-  uint32_t * uintPtr10;
-  int32_t localVar_28 [2];
-  uint32_t localVar_20 [6];
-  uint32_t localVar_8;
+  rt_native_method_enter(0x00463080u, "Human_SendPosition", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
+  // Retail builds a 0x28-byte position message on its stack: human at +0, a copy
+  // of the six dwords at human+0x20 at +8, the world id from human+0xa0 at +0x20.
+  // It then walks the task list from slot 8 and dispatches each task's type
+  // handler through the 0x00A96AE0 table with (task, message) as two arguments.
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
+  uint32_t frame = src_guest_stack_alloc(0x28u);
+  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(frame));
+  int32_t task_index;
+  uint32_t offset;
+  int32_t task_count;
+  int32_t element;
 
-  localVar_28[0] = human;
-  uintValue2 = *(uint32_t *)(human + 0xa0);
-  uintPtr8 = (uint32_t *)(human + 0x20);
-  uintPtr10 = localVar_20;
-  for (intValue7 = 6; intValue7 != 0; intValue7 = intValue7 + -1) {
-    *uintPtr10 = *uintPtr8;
-    uintPtr8 = uintPtr8 + 1;
-    uintPtr10 = uintPtr10 + 1;
+  message[0] = human;
+  for (element = 0; element != 6; element = element + 1) {
+    message[2 + element] = *(uint32_t *)igi_ptr((uintptr_t)(human + 0x20u + (uint32_t)element * 4u));
   }
-  intValue7 = 0;
-  localVar_8 = uintValue2;
-  ptrVal4 = (int32_t *)Game_GetTaskList1();
-  if (0 < *ptrVal4) {
-    intValue9 = 8;
+  message[8] = *(uint32_t *)igi_ptr((uintptr_t)(human + 0xa0u));
+  task_index = 0;
+  task_count = *(int32_t *)igi_ptr((uintptr_t)(Game_GetTaskList1()));
+  if (0 < task_count) {
+    offset = 8;
     do {
-      taskList1 = Game_GetTaskList1();
-      uintValue1 = *(uint16_t *)(*(int32_t *)(taskList1 + intValue9) + 0x1c);
-      event0 = Game_GetEvent0();
-      charPtr3 = (CodePointer *)(&globalData_00a96ae0)[(uint32_t)uintValue1 + (event0 & 0xff) * 0x180];
-      taskList1 = Game_GetTaskList1();
-      (*charPtr3)(*(uint32_t *)(taskList1 + intValue9));
-      intValue7 = intValue7 + 1;
-      intValue9 = intValue9 + 4;
-      ptrVal4 = (int32_t *)Game_GetTaskList1();
-    } while (intValue7 < *ptrVal4);
+      uint32_t task_list = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((Game_GetTaskList1())))));
+      uint32_t task = *(uint32_t *)igi_ptr((uintptr_t)(task_list + offset));
+      uint32_t type = (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(task + 0x1cu));
+      uint32_t event = (uint32_t)Game_GetEvent0() & 0xffu;
+      GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + (type + event * 0x180u) * 4u);
+      uint32_t arguments[2] = { task, frame };
+      (void)igi_call_guest(handler, 2u, arguments);
+      task_index = task_index + 1;
+      offset = offset + 4u;
+      task_count = *(int32_t *)igi_ptr((uintptr_t)(Game_GetTaskList1()));
+    } while (task_index < task_count);
   }
+  src_guest_stack_free(0x28u);
   return;
-
 }

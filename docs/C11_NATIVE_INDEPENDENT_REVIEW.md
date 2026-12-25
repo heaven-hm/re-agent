@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1081 |
-| - oracle bucket | 1081 |
+| VERIFIED (total) | 1085 |
+| - oracle bucket | 1085 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1081 |
+| VERIFIED | 1085 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13048,6 +13048,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The size argument is not exercised as a bound: retail's body does not read it, and the fixture always passes a buffer larger than the source.
 - Notes: The decompiled body mixed host pointers with guest addresses in its index arithmetic; the rewrite keeps every offset in guest space through igi_ptr.
 
+### `HumanAI_SendSimple` @ `0x00450D80`
+
+- Source: `src/human/HumanAI_SendSimple.c`
+- Test: `tests/native/test_HumanAI_SendSimple.py::test_HumanAI_SendSimple_dispatches_the_message_to_the_task_handler`
+- Oracle provenance: 00450d80 sub esp, 0x1c; 00450d83 mov eax, dword ptr [esp + 0x24]; 00450d87 mov ecx, dword ptr [esp + 0x28]; 00450d8b mov dword ptr [esp], eax; 00450d8f xor eax, eax; 00450d91 mov dword ptr [esp + 0x18], eax; 00450d95 mov dword ptr [esp + 0x14], eax; 00450d99 mov dword ptr [esp + 0x10], eax; 00450d9d mov eax, dword ptr [esp + 0x20]; 00450da1 lea edx, [esp]; 00450da5 mov dword ptr [esp + 8], ecx; 00450da9 push edx; 00450daa push eax; 00450dab call 0x450d50; 00450db0 add esp, 0x24; 00450db3 ret
+- Fixture provenance: tests/native/test_HumanAI_SendSimple.py seeds a 0x40-byte task with its 16-bit type at +0x1c, the event-slot global 0x0053C922, the 0x00A96AE0 handler-table entry for (event_slot & 0xff)*0x180 + type pointing at AppContext_SethWnd (which records its argument at 0x005C8BC4), and the recorder sentinel. Two cases change the event slot and type so the table arithmetic is exercised at non-zero entries.
+- Observables compared: eax vs retail (the dispatched handler's return value), handler table entry dispatched with (task, message) - AppContext_SethWnd records the task at 0x005C8BC4, watched recorder global 0x005C8BC4 equals the task on both sides
+- Side effects: guard: the event-slot global 0x0053C922 is left at the value the fixture seeded
+- Test result: 6 cases pass against US retail Unicorn oracle at this head
+- Limitations: the 0x1c-byte AIMessage frame is on the guest stack, and its bytes are not compared directly by the harness (the handler observes only the task pointer)
+- Notes: Body recovered onto a 0x1c-byte guest stack frame (sub esp,0x1c) and returns the handler's EAX; the decompiled body returned 0 and used a host local array.
+
+### `Human_SendPosition` @ `0x00463080`
+
+- Source: `src/human/Human_SendPosition.c`
+- Test: `tests/native/test_Human_SendPosition.py::test_Human_SendPosition_dispatches_the_position_message`
+- Oracle provenance: 00463080 sub esp, 0x28; 00463083 mov eax, dword ptr [esp + 0x2c]; 00463087 push esi; 00463088 push edi; 00463089 mov ecx, 6; 0046308e lea esi, [eax + 0x20]; 00463091 lea edi, [esp + 0x10]; 00463095 mov dword ptr [esp + 8], eax; 00463099 mov eax, dword ptr [eax + 0xa0]; 0046309f rep movsd dword ptr es:[edi], dword ptr [esi]; 004630a1 mov dword ptr [esp + 0x28], eax; 004630a5 xor edi, edi; 004630a7 call 0x4168b0; 004630ac cmp dword ptr [eax], 0; 004630af jle 0x463101; 004630b1 push ebx; 004630b2 mov esi, 8; 004630b7 call 0x4168b0; 004630bc mov ecx, dword ptr [eax + esi]; 004630bf xor edx, edx; 004630c1 mov dx, word ptr [ecx + 0x1c]; 004630c5 mov ebx, edx; 004630c7 call 0x4167d0; 004630cc and eax, 0xff; 004630d1 lea ecx, [esp + 0xc]; 004630d5 push ecx; 004630d6 lea eax, [eax + eax*2]; 004630d9 shl eax, 7; 004630dc add ebx, eax; 004630de mov ebx, dword ptr [ebx*4 + 0xa96ae0]; 004630e5 call 0x4168b0; 004630ea mov edx, dword ptr [eax + esi]; 004630ed push edx; 004630ee call ebx; 004630f0 add esp, 8; 004630f3 inc edi; 004630f4 add esi, 4; 004630f7 call 0x4168b0; 004630fc cmp edi, dword ptr [eax]; 004630fe jl 0x4630b7; 00463100 pop ebx; 00463101 pop edi; 00463102 pop esi; 00463103 add esp, 0x28; 00463106 ret
+- Fixture provenance: tests/native/test_Human_SendPosition.py seeds a 0x100-byte human (position dwords at +0x20..0x34, world id at +0xa0), a task list at globalData_0057baa0 (count 1, task pointer at slot 8), a task with its 16-bit type at +0x1c, the game event byte at 0x00539540, and the 0x00A96AE0 handler-table entry for (event & 0xff)*0x180 + type pointing at AppContext_SethWnd. Two cases change the event slot and type.
+- Observables compared: eax vs retail, handler table entry dispatched with (task, message) - AppContext_SethWnd records the task at 0x005C8BC4, watched recorder global 0x005C8BC4 equals the task on both sides
+- Side effects: task-list iteration reads the count from globalData_0057baa0
+- Test result: 6 cases pass against US retail Unicorn oracle at this head
+- Limitations: the position message frame at the guest stack is not compared byte-wise; the handler observes only the task pointer
+- Notes: Body recovered onto a 0x28-byte guest stack frame (sub esp,0x28); the decompiled body passed the host stack array and dropped the second handler argument (retail pushes the frame before the task: 0x4630D1-0x4630EE).
+
+### `Display_Snapshot` @ `0x00491D80`
+
+- Source: `src/display/Display_Snapshot.c`
+- Test: `tests/native/test_Display_Snapshot.py::test_Display_Snapshot_builds_the_render_node_and_draws`
+- Oracle provenance: 00491d80 sub esp, 0x10; 00491d83 call 0x491dd0; 00491d88 mov dword ptr [esp + 4], eax; 00491d8c mov eax, dword ptr [esp + 0x14]; 00491d90 lea ecx, [esp]; 00491d94 mov dword ptr [esp + 0xc], eax; 00491d98 push ecx; 00491d99 call 0x497860; 00491d9e add esp, 0x14; 00491da1 ret
+- Fixture provenance: tests/native/test_Display_Snapshot.py seeds the snapshot primitive global 0x0054233C = 7 and fakes Primitive_Draw (0x00497860) with a zero-argument log so the renderer dispatch table is not dereferenced; the node pointer is a guest stack address that differs between the two sides, so the pointer value is not compared.
+- Observables compared: eax vs retail, Primitive_Draw called exactly once on both sides (fake call log), watched primitive global 0x0054233C unchanged
+- Side effects: the 16-byte RenderNode is built on the guest stack and released
+- Test result: 6 cases pass against US retail Unicorn oracle at this head
+- Limitations: the RenderNode fields at +4 (snapshot primitive) and +0xc (data pointer) are written to the guest stack and are not compared directly because the faked callee's argument is the stack pointer itself
+- Notes: Body recovered onto a 0x10-byte guest stack frame; the decompiled body dropped the two stores into the node (0x491D88 [esp+4] = eax, 0x491D94 [esp+0xc] = dataPtr).
+
+### `ComputerMap_LookAtTask` @ `0x00469CC0`
+
+- Source: `src/menu/ComputerMap_LookAtTask.c`
+- Test: `tests/native/test_ComputerMap_LookAtTask.py::test_ComputerMap_LookAtTask_dispatches_and_looks_at_the_map`
+- Oracle provenance: 00469cc0 sub esp, 0x58; 00469cc3 mov eax, dword ptr [esp + 0x60]; 00469cc7 xor ecx, ecx; 00469cc9 lea edx, [esp]; 00469ccd mov dword ptr [esp + 0x50], 0; 00469cd5 mov cx, word ptr [eax + 0x1c]; 00469cd9 push edx; 00469cda push eax; 00469cdb call dword ptr [ecx*4 + 0xa994e0]; 00469ce2 mov ecx, dword ptr [esp + 0x64]; 00469ce6 lea eax, [esp + 8]; 00469cea push eax; 00469ceb push ecx; 00469cec call 0x469d00; 00469cf1 add esp, 0x68; 00469cf4 ret
+- Fixture provenance: tests/native/test_ComputerMap_LookAtTask.py seeds an 0x80-byte computer map with floats at +0x4c/+0x58/+0x64, a task with its 16-bit type at +0x1c, and the 0x00A994E0 table slot for that type pointing at AppContext_SethWnd (records the task at 0x005C8BC4); ComputerMap_LookAt runs on the frame's Vec3d and its three double globals at 0x005BDD78 are watched.
+- Observables compared: eax vs retail, 0x00A994E0 handler entry dispatched with (task, frame) - AppContext_SethWnd records the task, the three ComputerMap_LookAt output doubles at 0x005BDD78 vs retail
+- Side effects: frame dword at +0x50 cleared before the handler call
+- Test result: 6 cases pass against US retail Unicorn oracle at this head
+- Limitations: the 0x58-byte frame is a guest stack address; the handler observes only the task and the frame's Vec3d is zero on both sides in this fixture, so a store into the frame would not be distinguished from an untouched one
+- Notes: Body recovered onto a 0x58-byte guest stack frame; the decompiled body used a host array and a raw indirect call through the 0x00A994E0 table (0x469CDB).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13150,7 +13198,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2478 retail-evidenced functions; only the entries
+1. Manually inspect the 2482 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
