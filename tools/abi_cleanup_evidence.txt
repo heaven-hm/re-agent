@@ -982,3 +982,9 @@ Soldier_MountRun	0x0045C9B0	cdecl	c3 at 0x0045CA40 -- `ret` with no immediate, c
 SplinePathGuide_ParamsChanged	0x0051B2C0	cdecl	c3 at 0x0051B38A -- `ret` with no immediate, cdecl
 AIFunction_IsEventBehind	0x0044E860	cdecl	c3 at 0x0044E92F -- `ret` with no immediate, cdecl
 LocalDevice_Seek	0x0050A4D0	cdecl	c3 at 0x0050A501 -- bare `ret`, caller pops the 4 argument(s)
+Graph_GetNodePos	0x004F9770	cdecl	c3 at 0x004F9852 -- `ret` with no immediate, cdecl
+Graph_GetWorldPos	0x004F92E0	cdecl	c3 at 0x004F9390 -- `ret` with no immediate, cdecl
+Graph_SetWorldPos	0x004F93B0	cdecl	c3 at 0x004F9449 -- `ret` with no immediate, cdecl
+Human_GetBonePos	0x0048A340	cdecl	c3 at 0x0048A438 -- `ret` with no immediate, cdecl
+Smoke_Move	0x00437AD0	cdecl	c3 at 0x00437B81 -- `ret` with no immediate, cdecl
+FlatWater_ParamsChanged	0x0051D8F0	cdecl	c3 at 0x0051DA5D -- `ret` with no immediate, cdecl
