@@ -1,0 +1,91 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AppContext_SethWnd_returns_the_handle_it_stores-0",
+   "expected": {
+    "eax": 11259375,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c73f80ff07360299a49f8ddbbd6b69336611be23b8758d5b0e2e658aca49b90e",
+   "inputs": {
+    "args": [
+     11259375
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SethWnd:0",
+    "test_node": "tests/native/test_AppContext_SethWnd.py::test_AppContext_SethWnd_returns_the_handle_it_stores"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AppContext_SethWnd_returns_a_second_handle_too-1",
+   "expected": {
+    "eax": 1193046,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c9adcf7c6e854ae657a72431cb0bedb7d5d71597d48d70438c21db8d66728ff4",
+   "inputs": {
+    "args": [
+     1193046
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "AppContext_SethWnd:1",
+    "test_node": "tests/native/test_AppContext_SethWnd.py::test_AppContext_SethWnd_returns_a_second_handle_too"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5167ec5bce70bae34bdeebadc826204b1e2d5cdcac089842014e2d0430117b37",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:38:36Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4780256,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/AppContext_SethWnd.c",
+  "symbol": "AppContext_SethWnd"
+ }
+}

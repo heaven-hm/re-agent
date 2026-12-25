@@ -1,0 +1,148 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ParamGraphEnvelope_Paste[1]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4420823cfde6f1c26b30f90ec7dd01e4887534a20f0b0d04c36ed80e71e0fd77b07670eb940bd5335f973daab9997f5c7c2999fdafe593253cd654af4dfad714"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "4420823cfde6f1c26b30f90ec7dd01e4887534a20f0b0d04c36ed80e71e0fd77b07670eb940bd5335f973daad8619b91ffc911f57cced458bbbf2ce03753c9bd"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "60000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "83c6301e2f17dc87d31ed6b9558c6b0e7ae0957140ac2566fc7ccaed3e048b86",
+   "inputs": {
+    "args": [
+     33554448,
+     33554608
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "a54dca182530bb1d6d132cded6237b2ed91e3f721fcb1971174494d6493c9d5c3460be31201e69fedaa0eee8b9997f5c7c2999fdafe593253cd654af4dfad714"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "4420823cfde6f1c26b30f90ec7dd01e4887534a20f0b0d04c36ed80e71e0fd77b07670eb940bd5335f973daad8619b91ffc911f57cced458bbbf2ce03753c9bd"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "60000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamGraphEnvelope_Paste:0",
+    "test_node": "tests/native/test_ParamGraphEnvelope_Paste.py::test_ParamGraphEnvelope_Paste[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ParamGraphEnvelope_Paste[2]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "1c2e2bb8569d806c1251dcc9bee389120ebaeea3c2d8545a78760c5aa65845b85de4d4bab5b9e452ccec7ffab9997f5c7c2999fdafe593253cd654af4dfad714"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "1c2e2bb8569d806c1251dcc9bee389120ebaeea3c2d8545a78760c5aa65845b85de4d4bab5b9e452ccec7ffa8effb5e8ecb3e9f971a65589f59e9bd09f6afabb"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "60000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0697803ff1065e5eea9d6525517c1b309c88491ab7b5b328a577bebef9f007b9",
+   "inputs": {
+    "args": [
+     33554448,
+     33554608
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "a54dca182530bb1d6d132cded6237b2ed91e3f721fcb1971174494d6493c9d5c3460be31201e69fedaa0eee8b9997f5c7c2999fdafe593253cd654af4dfad714"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "1c2e2bb8569d806c1251dcc9bee389120ebaeea3c2d8545a78760c5aa65845b85de4d4bab5b9e452ccec7ffa8effb5e8ecb3e9f971a65589f59e9bd09f6afabb"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "60000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParamGraphEnvelope_Paste:1",
+    "test_node": "tests/native/test_ParamGraphEnvelope_Paste.py::test_ParamGraphEnvelope_Paste[2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ad9dee1720ed58d2870c503df5f41841af2e12eb21d266882fff284ea0122143",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:53:38Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5175728,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "script",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void ParamGraphEnvelope_Paste(uint32_t * envelope, uint32_t ** src)",
+  "source": "src/script/ParamGraphEnvelope_Paste.c",
+  "symbol": "ParamGraphEnvelope_Paste"
+ }
+}

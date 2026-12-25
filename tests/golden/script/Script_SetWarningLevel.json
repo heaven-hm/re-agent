@@ -1,0 +1,321 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Script_SetWarningLevel-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7635012817b2bf10248aa55de9af03fccfaa885d70a3b9378833fe6b09d339d2",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_SetWarningLevel:0",
+    "test_node": "tests/native/test_Script_SetWarningLevel.py::test_Script_SetWarningLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_SetWarningLevel-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "46469fce96e7545b722b6e112529ed74ee07fe710e087561bb490ee92c42c417",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_SetWarningLevel:1",
+    "test_node": "tests/native/test_Script_SetWarningLevel.py::test_Script_SetWarningLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_SetWarningLevel-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3e37b67f853146af2e9c3af6e1ee79b41fea548599c589c2f289d57e20811b35",
+   "inputs": {
+    "args": [
+     2147483648
+    ],
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_SetWarningLevel:2",
+    "test_node": "tests/native/test_Script_SetWarningLevel.py::test_Script_SetWarningLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_SetWarningLevel-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1aa8bb480cfbec725ace2bb5dad114c09be38c8ffacbb33e6a70c2fa39688c91",
+   "inputs": {
+    "args": [
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_SetWarningLevel:3",
+    "test_node": "tests/native/test_Script_SetWarningLevel.py::test_Script_SetWarningLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_SetWarningLevel-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5864a0fdba4db479462f66889994c7425d5933425c5995cf5555fd337f711c89",
+   "inputs": {
+    "args": [
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_SetWarningLevel:4",
+    "test_node": "tests/native/test_Script_SetWarningLevel.py::test_Script_SetWarningLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_SetWarningLevel-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "94dcd1f25ca47f40be52ba96374f062ae90de759c17b2333715729891bc40f97",
+   "inputs": {
+    "args": [
+     2779096485
+    ],
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_SetWarningLevel:5",
+    "test_node": "tests/native/test_Script_SetWarningLevel.py::test_Script_SetWarningLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Script_SetWarningLevel-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "ff00ff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a72c4c92a71a31935c60319491463d0ec88cc0f717ace16809e46b30e6cf6b31",
+   "inputs": {
+    "args": [
+     16711935
+    ],
+    "mem": [
+     {
+      "addr": 11101592,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Script_SetWarningLevel:6",
+    "test_node": "tests/native/test_Script_SetWarningLevel.py::test_Script_SetWarningLevel"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "81804dc0f056cc2258b96b31e1d8aec785e5745e0130f0c73d1d80e4fb15d04f",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:55:08Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4950384,
+  "arg_is_ptr": [],
+  "module": "script",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Script_SetWarningLevel(int intValue)",
+  "source": "src/script/Script_SetWarningLevel.c",
+  "symbol": "Script_SetWarningLevel"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Gun_GetType-0",
+   "expected": {
+    "eax": 9029,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6022086,
+      "bytes": "4523"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2af1d9ddeb1234a324af9b7b6b11729e38f86db293fbfae7040e2b29a35cf87f",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6022086,
+      "bytes": "4523"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_GetType:0",
+    "test_node": "tests/native/test_Gun_GetType.py::test_Gun_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7b56fac7bfbf69db0b8cecf8a5f5fa860768f624cc056b821e1b75e24112ffe6",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:57:46Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4684784,
+  "arg_is_ptr": [],
+  "module": "weapon",
+  "nargs": 0,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/weapon/Gun_GetType.c",
+  "symbol": "Gun_GetType"
+ }
+}

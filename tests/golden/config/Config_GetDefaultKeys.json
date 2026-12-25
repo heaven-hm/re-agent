@@ -1,0 +1,267 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Config_GetDefaultKeys-0",
+   "expected": {
+    "eax": 5465104,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e1ecb48aca7855165a477faf088a3a2843037d42e4da12b9361924ef0fa1c36a",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GetDefaultKeys:0",
+    "test_node": "tests/native/test_Config_GetDefaultKeys.py::test_Config_GetDefaultKeys"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GetDefaultKeys-1",
+   "expected": {
+    "eax": 5465104,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3e3c618c0d141c7304cee84624ecea77911b851633a2686115a02b6e84d8da71",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GetDefaultKeys:1",
+    "test_node": "tests/native/test_Config_GetDefaultKeys.py::test_Config_GetDefaultKeys"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GetDefaultKeys-2",
+   "expected": {
+    "eax": 5465104,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9c590973df0af46a7c5f164c3983388f02204f4bcedd3dca6b04384a28324d55",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "00000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GetDefaultKeys:2",
+    "test_node": "tests/native/test_Config_GetDefaultKeys.py::test_Config_GetDefaultKeys"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GetDefaultKeys-3",
+   "expected": {
+    "eax": 5465104,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "36706f8196fe2d4609f402325c11b1333a6be49ea611b2ac1c31354dd5d1f883",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "ffffff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GetDefaultKeys:3",
+    "test_node": "tests/native/test_Config_GetDefaultKeys.py::test_Config_GetDefaultKeys"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GetDefaultKeys-4",
+   "expected": {
+    "eax": 5465104,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7459ea4dfeafe4dced650334448adeca3e7093ae5f6ef90028ccee78dbce7b23",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GetDefaultKeys:4",
+    "test_node": "tests/native/test_Config_GetDefaultKeys.py::test_Config_GetDefaultKeys"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Config_GetDefaultKeys-5",
+   "expected": {
+    "eax": 5465104,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a711ef374008373efeba1f4c9c0d2d667c0878c53c8d046ca5c0e54e72db5c7a",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5465104,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Config_GetDefaultKeys:5",
+    "test_node": "tests/native/test_Config_GetDefaultKeys.py::test_Config_GetDefaultKeys"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "17c6d75bf9c8067241d554c63ad2e5f96ad465335797a5e8606e79110d96a346",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:37:35Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4219312,
+  "arg_is_ptr": [],
+  "module": "config",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/config/Config_GetDefaultKeys.c",
+  "symbol": "Config_GetDefaultKeys"
+ }
+}

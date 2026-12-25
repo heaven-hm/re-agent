@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Human_GetGunshotEvent-0",
+   "expected": {
+    "eax": 90,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5501718,
+      "bytes": "5a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "43e5691ebcedf5119e123a9f58251b6dbce6017796584741d9627d22118df852",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5501718,
+      "bytes": "5a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_GetGunshotEvent:0",
+    "test_node": "tests/native/test_Human_GetGunshotEvent.py::test_Human_GetGunshotEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c8a416f63bbddd55e7776235d519ea51468af49ed4e1c27a49caa451d12497d1",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:43:13Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4590640,
+  "arg_is_ptr": [],
+  "module": "human",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/human/Human_GetGunshotEvent.c",
+  "symbol": "Human_GetGunshotEvent"
+ }
+}
