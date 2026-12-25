@@ -1151,3 +1151,4 @@ BitStream_ReadBits	0x005308F0	cdecl	c3 at 0x00530941 -- `ret` with no immediate,
 Str_ToInt	0x00517510	cdecl	c3 at 0x00517534 -- `ret` with no immediate, cdecl (int32_t Str_ToInt(char * text))
 D3DTex_GetTextureSize	0x0050A830	cdecl	c3 at 0x0050A90D -- `ret` with no immediate, cdecl (void D3DTex_GetTextureSize(TexSize * texSize))
 ControlsMenu_FindKey	0x00423860	cdecl	c3 at 0x004238AA -- `ret` with no immediate, cdecl (int ControlsMenu_FindKey(int intValue, int intValue3))
+Graph_PreDelete	0x004FADB0	cdecl	ret at 0x004FAE34 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv

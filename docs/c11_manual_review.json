@@ -26151,6 +26151,31 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Str_ToInt.py::test_Str_ToInt_parses_decimal_and_hex_literals",
    "test_result": ""
+  },
+  "Graph_PreDelete": {
+   "test_node": "tests/native/test_Graph_PreDelete.py::test_Graph_PreDelete",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004FADB0: retail at 0x004FADB0 walks the graph list from 0x00A77248 looking for the node whose task reference names the graph (calling TaskRef_Remove, List_Remove and Mem_Free on a hit), then walks node_index up to the capacity at graph+0x58, fetching each node through Graph_GetNode and calling GraphLink_Free on each non-empty slot at node+0x13C.",
+   "fixture_provenance": "tests/native/test_Graph_PreDelete.py seeds the graph type/size registry at 0x00A77228, an empty graph list head whose sentinel sits at 0x10200000, and a graph whose capacity is 1 with one node whose 0x40 link slots are empty, then repeats with capacity 0.",
+   "observables": [
+    "the whole graph block and the node array for byte for byte versus retail (they must be unchanged)",
+    "the registry and list-head globals for byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "the graph list scan and the node/link sweep run and leave every seeded region untouched when the graph is not listed and every link slot is empty"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the list cursors and the link slot were raw pointer locals).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
+   "reviewed_at": "2026-12-26"
   }
  },
  "reviewed_at": "2026-12-25",
