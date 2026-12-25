@@ -1104,3 +1104,7 @@ HumanState_Update10	0x00409C90	cdecl	c3 at 0x00409CBF -- `ret` with no immediate
 Human_LinesHitBounds	0x0045F580	cdecl	c3 at 0x0045F7EC -- `ret` with no immediate, cdecl
 BoneObj_AnimPositionCB	0x004D4840	cdecl	c3 at 0x004D4B5A -- `ret` with no immediate, cdecl
 HumanState_Update11	0x00409E80	cdecl	c3 at 0x00409EAF -- `ret` with no immediate, cdecl
+Particle2D_Open	0x004FCF50	cdecl	c3 at 0x004FD016 -- bare ret, the caller pops the leftover words (void Particle2D_Open(void))
+Viewport_Init	0x004E7D90	cdecl	c3 at 0x004E7E13 -- bare ret, the caller pops the leftover words (void Viewport_Init(void))
+MenuItemTask_Open	0x00504E10	cdecl	c3 at 0x00504EE0 -- bare ret, the caller pops the leftover words (void MenuItemTask_Open(void))
+ComputerTextItem_Init	0x0046B7F0	cdecl	c3 at 0x0046B87B -- bare ret, the caller pops the leftover words (void ComputerTextItem_Init(void))
