@@ -15,8 +15,14 @@
  */
 #include "camera.h"
 
-uint32_t Viewport_SetDrawWorld(int32_t vector, int32_t enabled)
+int32_t Viewport_SetDrawWorld(int32_t vector, int8_t enabled)
 {
-  *((int32_t *)igi_ptr((uintptr_t)((vector + 0xc0)))) = (int32_t)enabled;
-  return 0;
+  rt_native_method_enter(0x004E8250u, "Viewport_SetDrawWorld", 2u,
+                         (uint64_t)(uint32_t)(vector),
+                         (uint64_t)(uint32_t)(enabled));
+  int32_t value = (int32_t)enabled;
+  /* Retail sign-extends the low byte of the enabled slot (`movsx eax,byte ptr [esp+8]`),
+     stores it at viewport+0xC0 and returns it in eax. */
+  *((int32_t *)igi_ptr((uintptr_t)(vector + 0xc0))) = value;
+  return value;
 }
