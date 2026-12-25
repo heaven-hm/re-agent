@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TaskType_GetName[0-QTask]-0",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11493088,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "515461736b00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7976ede253ce3259392d6e804bf982e4fff52937cc8c85ba1225303077abcf9b",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11493088,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "515461736b00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskType_GetName:0",
+    "test_node": "tests/native/test_TaskType_GetName.py::test_TaskType_GetName[0-QTask]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskType_GetName[1-TypeA]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11493100,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "547970654100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b1e8a2484c03c093a1dc9ad7b841422668a45bda257519b196da85c069e2a6b4",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": [
+     {
+      "addr": 11493100,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "547970654100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskType_GetName:1",
+    "test_node": "tests/native/test_TaskType_GetName.py::test_TaskType_GetName[1-TypeA]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskType_GetName[2-TypeB]-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11493112,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "547970654200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0a4afc94d9c2dc3f2f4b5c9611e4475a680c2c842b351018dbd91ed25776eb45",
+   "inputs": {
+    "args": [
+     2
+    ],
+    "mem": [
+     {
+      "addr": 11493112,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "547970654200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskType_GetName:2",
+    "test_node": "tests/native/test_TaskType_GetName.py::test_TaskType_GetName[2-TypeB]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_TaskType_GetName[5-Pooled]-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11493148,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "506f6f6c656400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "25502757e4ee99de7c900a266f3c152f2d674e3e41c9ee608b2d7e38e31e3bcf",
+   "inputs": {
+    "args": [
+     5
+    ],
+    "mem": [
+     {
+      "addr": 11493148,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "506f6f6c656400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TaskType_GetName:3",
+    "test_node": "tests/native/test_TaskType_GetName.py::test_TaskType_GetName[5-Pooled]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "45dfc9f27a3154827dcad3bf3652f3c07335684e0bddf39232d49ace5e5654f7",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:50:26Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4201360,
+  "arg_is_ptr": [],
+  "module": "qtask",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/qtask/TaskType_GetName.c",
+  "symbol": "TaskType_GetName"
+ }
+}

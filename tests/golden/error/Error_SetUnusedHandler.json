@@ -1,0 +1,155 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Error_SetUnusedHandler[0x00498930]-0",
+   "expected": {
+    "eax": 4819248,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9658992,
+      "bytes": "30894900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1e573630dbfc0e5a7b4091593d56f324a91f27ae28bddcb6b1a9291b50fada64",
+   "inputs": {
+    "args": [
+     4819248
+    ],
+    "mem": [
+     {
+      "addr": 9658992,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Error_SetUnusedHandler:0",
+    "test_node": "tests/native/test_Error_SetUnusedHandler.py::test_Error_SetUnusedHandler[0x00498930]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Error_SetUnusedHandler[0x11111111]-1",
+   "expected": {
+    "eax": 286331153,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9658992,
+      "bytes": "11111111"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e5882b25212af012097678de679789eac8d41edb81aa21d13a36904da132aa58",
+   "inputs": {
+    "args": [
+     286331153
+    ],
+    "mem": [
+     {
+      "addr": 9658992,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Error_SetUnusedHandler:1",
+    "test_node": "tests/native/test_Error_SetUnusedHandler.py::test_Error_SetUnusedHandler[0x11111111]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Error_SetUnusedHandler[0x7fffffff]-2",
+   "expected": {
+    "eax": 2147483647,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9658992,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "18dfe039cb1409826818a04e1de1799704d235b5e159ba80be4ac8ac1b051335",
+   "inputs": {
+    "args": [
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 9658992,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Error_SetUnusedHandler:2",
+    "test_node": "tests/native/test_Error_SetUnusedHandler.py::test_Error_SetUnusedHandler[0x7fffffff]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "36af5e2844926145287b05fe915d1a44ef62c510f16d49fb054f6506056d0c8b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:41:22Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4913264,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "error",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/error/Error_SetUnusedHandler.c",
+  "symbol": "Error_SetUnusedHandler"
+ }
+}

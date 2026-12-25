@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AppContext_GetWinInput-0",
+   "expected": {
+    "eax": 305419896,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065120,
+      "bytes": "78563412"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a05aab20edb74ddbb785008b0ed031ced8c932823cfbeb82ee32a708042fd575",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6065120,
+      "bytes": "78563412"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_GetWinInput:0",
+    "test_node": "tests/native/test_AppContext_GetWinInput.py::test_AppContext_GetWinInput"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7ca248cc2d616484686a9392f95377f0a06739fb85d6c3218143a92d6248a9c1",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:38:02Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4780656,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/AppContext_GetWinInput.c",
+  "symbol": "AppContext_GetWinInput"
+ }
+}

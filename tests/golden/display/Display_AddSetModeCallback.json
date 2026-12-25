@@ -1,0 +1,127 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Display_AddSetModeCallback_returns_the_slot_the_callee_filled-0",
+   "expected": {
+    "eax": 12749392,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "508ac200"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "efbe000000009900f0be00000100990000ffc2000010400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e80d343b495190648a2fc70a03ab0294d0bb4141bd2e08a27cca2b10c63e66ff",
+   "inputs": {
+    "args": [
+     4198400
+    ],
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "00ffc200"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "efbe000000009900f0be000001009900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Display_AddSetModeCallback:0",
+    "test_node": "tests/native/test_Display_AddSetModeCallback.py::test_Display_AddSetModeCallback_returns_the_slot_the_callee_filled"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Display_AddSetModeCallback_does_not_touch_the_occupied_slots-1",
+   "expected": {
+    "eax": 12749392,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "508ac200"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "efbe000000009900f0be00000100990000ffc2000010400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e80d343b495190648a2fc70a03ab0294d0bb4141bd2e08a27cca2b10c63e66ff",
+   "inputs": {
+    "args": [
+     4198400
+    ],
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "00ffc200"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "efbe000000009900f0be000001009900000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Display_AddSetModeCallback:1",
+    "test_node": "tests/native/test_Display_AddSetModeCallback.py::test_Display_AddSetModeCallback_does_not_touch_the_occupied_slots"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "04697b123f423ed0d12616d7ca16b9c249f18248ef2b9b3c22f463951c704a3a",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:40:51Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4789808,
+  "arg_is_ptr": [],
+  "module": "display",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/display/Display_AddSetModeCallback.c",
+  "symbol": "Display_AddSetModeCallback"
+ }
+}

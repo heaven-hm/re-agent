@@ -1,7 +1,7 @@
 {
  "cases": [
   {
-   "case_id": "test_delete_clear_and_shutdown-0",
+   "case_id": "test_ComputerLog_Delete-0",
    "expected": {
     "eax": 0,
     "ebp": "uncompared",
@@ -11,58 +11,26 @@
     "esp_delta": "uncompared",
     "mem": [
      {
-      "addr": 6020248,
-      "bytes": "5500"
-     },
-     {
-      "addr": 6020252,
-      "bytes": "001000000110000002100000031000000410000005100000061000000710000008100000091000000a1000000b1000000c1000000d1000000e1000000f100000101000001110000012100000131000001410000015100000161000001710000018100000191000001a1000001b1000001c1000001d1000001e1000001f100000201000002110000022100000231000002410000025100000261000002710000028100000291000002a1000002b1000002c1000002d1000002e1000002f10000030100000311000003210000000000000"
-     },
-     {
-      "addr": 6020460,
-      "bytes": "07000000"
-     },
-     {
-      "addr": 11497168,
-      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000"
-     },
-     {
-      "addr": 11497205,
-      "bytes": "01"
+      "addr": 6020456,
+      "bytes": "00000000"
      }
     ],
     "status": "IDENTICAL",
     "x87": null
    },
-   "fixture_sha256": "44381582fe27240a71fcbd809118b719ceabf44fda11845a79d4116bdaea4a6e",
+   "fixture_sha256": "3e7f1896d8b47be4c44fb7f41000ad2c3c0a8df22fb4de58af83ee071a6942a5",
    "inputs": {
     "args": [],
     "mem": [
      {
-      "addr": 6020248,
-      "bytes": "5500"
-     },
-     {
-      "addr": 6020252,
-      "bytes": "001000000110000002100000031000000410000005100000061000000710000008100000091000000a1000000b1000000c1000000d1000000e1000000f100000101000001110000012100000131000001410000015100000161000001710000018100000191000001a1000001b1000001c1000001d1000001e1000001f100000201000002110000022100000231000002410000025100000261000002710000028100000291000002a1000002b1000002c1000002d1000002e1000002f10000030100000311000003210000033100000"
-     },
-     {
-      "addr": 6020460,
-      "bytes": "07000000"
-     },
-     {
-      "addr": 11497168,
-      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
-     },
-     {
-      "addr": 11497205,
-      "bytes": "01"
+      "addr": 6020456,
+      "bytes": "efbeadde"
      }
     ]
    },
    "provenance": {
     "fixture_id": "ComputerLog_Delete:0",
-    "test_node": "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown"
+    "test_node": "tests/native/test_ComputerLog_Delete.py::test_ComputerLog_Delete"
    },
    "uncompared": {
     "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
@@ -73,17 +41,17 @@
    }
   }
  ],
- "content_hash": "98661b81b364c3931ba1b053b571689498d05d79d29e5747efd3e562d7f0b023",
+ "content_hash": "ffe803b8b42ee35b7564364fd35222ce6c82311d9d205de6e2c7a418d647ca13",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-25T08:25:07Z",
+  "at": "2026-12-25T08:44:33Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "bf4cd29def30b3de3f38b0ded84e3f7d8878370a96bf5e495d6d69a3db4a8278",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@a4d4ba0bc"
+  "tree": "HEAD@d89e28a7a"
  },
  "schema": "igi-golden-vector/1",
  "target": {

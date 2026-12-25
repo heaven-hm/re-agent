@@ -1,0 +1,115 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ComputerObject_SetFlags_returns_the_flags_it_stores-0",
+   "expected": {
+    "eax": 1515847687,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "efbeadde0000000000000000000000000000000000000000000000000000000007005a5a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1ec7e409f36e0a4a95fdfd9b3f0152824358cfd345abec4526082f36cc45ab60",
+   "inputs": {
+    "args": [
+     33554448,
+     1515847687
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "efbeadde0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerObject_SetFlags:0",
+    "test_node": "tests/native/test_ComputerObject_SetFlags.py::test_ComputerObject_SetFlags_returns_the_flags_it_stores"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerObject_SetFlags_returns_a_second_flag_word-1",
+   "expected": {
+    "eax": 49374,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "efbeadde00000000000000000000000000000000000000000000000000000000dec00000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "abe1d81817ba69b2278715bb81398a5c0216665ea78619928c15f3582cf86889",
+   "inputs": {
+    "args": [
+     33554448,
+     49374
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "efbeadde0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerObject_SetFlags:1",
+    "test_node": "tests/native/test_ComputerObject_SetFlags.py::test_ComputerObject_SetFlags_returns_a_second_flag_word"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c5285fddd6ff061c99d6329f0c33afc9395f269bd98e8915724dca80b38e4973",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:45:05Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4621024,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "menu",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/menu/ComputerObject_SetFlags.c",
+  "symbol": "ComputerObject_SetFlags"
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ModelLod_GetVertexCount-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "000000000000000000000000100000020000000000000000"
+     },
+     {
+      "addr": 33554656,
+      "bytes": "000000000000000000000000b0000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "05551d4f38d01e14bed873c3c475944703b9705f742cd0a29a28dab787388e16",
+   "inputs": {
+    "args": [
+     33554656
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "000000000000000000000000100000020000000000000000"
+     },
+     {
+      "addr": 33554656,
+      "bytes": "000000000000000000000000b0000002000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_GetVertexCount:0",
+    "test_node": "tests/native/test_ModelLod_GetVertexCount.py::test_ModelLod_GetVertexCount"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelLod_GetVertexCount-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "000000000000000000000000100000020000000000000000"
+     },
+     {
+      "addr": 33554656,
+      "bytes": "000000000000000000000000b0000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "91c5426fee327075e6f3b27fd83ad6e6e6719af11082267d025e361453b2ea70",
+   "inputs": {
+    "args": [
+     33554656
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "000000000000000000000000100000020000000000000000"
+     },
+     {
+      "addr": 33554656,
+      "bytes": "000000000000000000000000b0000002000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_GetVertexCount:1",
+    "test_node": "tests/native/test_ModelLod_GetVertexCount.py::test_ModelLod_GetVertexCount"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelLod_GetVertexCount-2",
+   "expected": {
+    "eax": 32767,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ff7f000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "000000000000000000000000100000020000000000000000"
+     },
+     {
+      "addr": 33554656,
+      "bytes": "000000000000000000000000b0000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4ed275019f138aaee173b6e1602e9fc08e86dedaf42664fd7e0fbd9227867aeb",
+   "inputs": {
+    "args": [
+     33554656
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ff7f000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "000000000000000000000000100000020000000000000000"
+     },
+     {
+      "addr": 33554656,
+      "bytes": "000000000000000000000000b0000002000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_GetVertexCount:2",
+    "test_node": "tests/native/test_ModelLod_GetVertexCount.py::test_ModelLod_GetVertexCount"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelLod_GetVertexCount-3",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffff000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "000000000000000000000000100000020000000000000000"
+     },
+     {
+      "addr": 33554656,
+      "bytes": "000000000000000000000000b0000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8eace594cf6658d775ba4b05fd149208880faf19455494827e79044c8a9d4f5e",
+   "inputs": {
+    "args": [
+     33554656
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffff000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "000000000000000000000000100000020000000000000000"
+     },
+     {
+      "addr": 33554656,
+      "bytes": "000000000000000000000000b0000002000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_GetVertexCount:3",
+    "test_node": "tests/native/test_ModelLod_GetVertexCount.py::test_ModelLod_GetVertexCount"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ModelLod_GetVertexCount-4",
+   "expected": {
+    "eax": 4294934528,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "000000000000000000000000100000020000000000000000"
+     },
+     {
+      "addr": 33554656,
+      "bytes": "000000000000000000000000b0000002000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "926178c9571271b942d72cbd675ef53c2334346b8b18817402860ed92eed5449",
+   "inputs": {
+    "args": [
+     33554656
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "000000000000000000000000100000020000000000000000"
+     },
+     {
+      "addr": 33554656,
+      "bytes": "000000000000000000000000b0000002000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ModelLod_GetVertexCount:4",
+    "test_node": "tests/native/test_ModelLod_GetVertexCount.py::test_ModelLod_GetVertexCount"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "773f5dc0a84d491ff1995dce55598267ce0d4e73a679e66bf59b103692bc1c4b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:51:28Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5049632,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "render",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/render/ModelLod_GetVertexCount.c",
+  "symbol": "ModelLod_GetVertexCount"
+ }
+}
