@@ -1,185 +1,143 @@
 {
-  "module": "radardish",
-  "functions": {
-    "RadarDish_Create": {
-      "address": "00448B70",
-      "locals": [
-        {
-          "index": 0,
-          "original": "result",
-          "type": "int32_t",
-          "name": "dish_object"
-        },
-        {
-          "index": 1,
-          "original": "arg",
-          "type": "uint32_t *",
-          "name": "create_arg"
-        },
-        {
-          "index": 2,
-          "original": "floatValue1",
-          "type": "float",
-          "name": "max_extent"
-        },
-        {
-          "index": 3,
-          "original": "find",
-          "type": "int32_t",
-          "name": "model_handle"
-        },
-        {
-          "index": 5,
-          "original": "intValue4",
-          "type": "int32_t",
-          "name": "word_count"
-        },
-        {
-          "index": 6,
-          "original": "uintPtr5",
-          "type": "uint32_t *",
-          "name": "source_word"
-        },
-        {
-          "index": 7,
-          "original": "uintPtr6",
-          "type": "uint32_t *",
-          "name": "target_word"
-        },
-        {
-          "index": 8,
-          "original": "radius",
-          "type": "long double",
-          "name": "model_radius"
-        },
-        {
-          "index": 4,
-          "original": "uintValue3",
-          "type": "uint32_t",
-          "name": "object_handle"
-        }
-      ],
-      "body_digest": "ccae7c762ebbb7e58e826b1fc590bccac65ff39e445504231e1b4d36f76a439a"
+ "module": "radardish",
+ "functions": {
+  "RadarDish_Create": {
+   "address": "00448B70",
+   "locals": [
+    {
+     "index": 0,
+     "original": "result",
+     "type": "int32_t",
+     "name": "dish_object"
     },
-    "RadarDish_Run": {
-      "address": "00448E30",
-      "locals": [
-        {
-          "index": 0,
-          "original": "result",
-          "type": "int32_t",
-          "name": "dish_object"
-        },
-        {
-          "index": 1,
-          "original": "ptrVal1",
-          "type": "int32_t *",
-          "name": "child_task"
-        },
-        {
-          "index": 2,
-          "original": "intValue2",
-          "type": "int32_t",
-          "name": "rotor_object"
-        },
-        {
-          "index": 3,
-          "original": "floatValue3",
-          "type": "float",
-          "name": "angle_step"
-        },
-        {
-          "index": 4,
-          "original": "uintValue4",
-          "type": "uint32_t",
-          "name": "live_task"
-        },
-        {
-          "index": 5,
-          "original": "uintPtr5",
-          "type": "uint32_t *",
-          "name": "next_task"
-        },
-        {
-          "index": 6,
-          "original": "intValue6",
-          "type": "int32_t",
-          "name": "word_count"
-        },
-        {
-          "index": 7,
-          "original": "floatPtr7",
-          "type": "float *",
-          "name": "matrix_source"
-        },
-        {
-          "index": 8,
-          "original": "floatPtr8",
-          "type": "float *",
-          "name": "matrix_target"
-        }
-      ],
-      "body_digest": "0a2df25d739cfed6abc2e3ff0c84810afa527c0abc712f8cf71b6e8415c94755"
+    {
+     "index": 1,
+     "original": "arg",
+     "type": "uint32_t *",
+     "name": "create_arg"
     },
-    "RadarDish_ParamsChanged": {
-      "address": "00449180",
-      "locals": [
-        {
-          "index": 0,
-          "original": "result",
-          "type": "int32_t",
-          "name": "dish_object"
-        },
-        {
-          "index": 2,
-          "original": "ptrVal1",
-          "type": "int32_t *",
-          "name": "child_task"
-        },
-        {
-          "index": 4,
-          "original": "intValue3",
-          "type": "int32_t",
-          "name": "word_count"
-        },
-        {
-          "index": 5,
-          "original": "uintPtr4",
-          "type": "uint32_t *",
-          "name": "matrix_source"
-        },
-        {
-          "index": 6,
-          "original": "uintPtr5",
-          "type": "uint32_t *",
-          "name": "next_task"
-        },
-        {
-          "index": 7,
-          "original": "uintPtr6",
-          "type": "uint32_t *",
-          "name": "matrix_target"
-        }
-      ],
-      "body_digest": "21a1461a96c6f85a50fc86696bbdc79845d8bf3bbdd85fa7e797bf221180a766"
+    {
+     "index": 2,
+     "original": "floatValue1",
+     "type": "float",
+     "name": "max_extent"
     },
-    "RadarDish_ParseDef": {
-      "address": "00449220",
-      "locals": [
-        {
-          "index": 2,
-          "original": "intValue1",
-          "type": "int32_t",
-          "name": "arg_index"
-        },
-        {
-          "index": 3,
-          "original": "intValue2",
-          "type": "int32_t",
-          "name": "dish_target"
-        }
-      ],
-      "body_digest": "81eae295ce97eccdc86dd973f21d07650dd01aabedfa21e039e9e6087cfc4522"
+    {
+     "index": 3,
+     "original": "find",
+     "type": "int32_t",
+     "name": "model_handle"
+    },
+    {
+     "index": 5,
+     "original": "intValue4",
+     "type": "int32_t",
+     "name": "word_count"
+    },
+    {
+     "index": 6,
+     "original": "uintPtr5",
+     "type": "uint32_t *",
+     "name": "source_word"
+    },
+    {
+     "index": 7,
+     "original": "uintPtr6",
+     "type": "uint32_t *",
+     "name": "target_word"
+    },
+    {
+     "index": 8,
+     "original": "radius",
+     "type": "long double",
+     "name": "model_radius"
+    },
+    {
+     "index": 4,
+     "original": "uintValue3",
+     "type": "uint32_t",
+     "name": "object_handle"
     }
+   ],
+   "body_digest": "ccae7c762ebbb7e58e826b1fc590bccac65ff39e445504231e1b4d36f76a439a"
+  },
+  "RadarDish_Run": {
+   "address": "00448E30",
+   "locals": [
+    {
+     "index": 0,
+     "original": "result",
+     "type": "int32_t",
+     "name": "dish_object"
+    },
+    {
+     "index": 1,
+     "original": "ptrVal1",
+     "type": "int32_t *",
+     "name": "child_task"
+    },
+    {
+     "index": 2,
+     "original": "intValue2",
+     "type": "int32_t",
+     "name": "rotor_object"
+    },
+    {
+     "index": 3,
+     "original": "floatValue3",
+     "type": "float",
+     "name": "angle_step"
+    },
+    {
+     "index": 4,
+     "original": "uintValue4",
+     "type": "uint32_t",
+     "name": "live_task"
+    },
+    {
+     "index": 5,
+     "original": "uintPtr5",
+     "type": "uint32_t *",
+     "name": "next_task"
+    },
+    {
+     "index": 6,
+     "original": "intValue6",
+     "type": "int32_t",
+     "name": "word_count"
+    },
+    {
+     "index": 7,
+     "original": "floatPtr7",
+     "type": "float *",
+     "name": "matrix_source"
+    },
+    {
+     "index": 8,
+     "original": "floatPtr8",
+     "type": "float *",
+     "name": "matrix_target"
+    }
+   ],
+   "body_digest": "0a2df25d739cfed6abc2e3ff0c84810afa527c0abc712f8cf71b6e8415c94755"
+  },
+  "RadarDish_ParseDef": {
+   "address": "00449220",
+   "locals": [
+    {
+     "index": 2,
+     "original": "intValue1",
+     "type": "int32_t",
+     "name": "arg_index"
+    },
+    {
+     "index": 3,
+     "original": "intValue2",
+     "type": "int32_t",
+     "name": "dish_target"
+    }
+   ],
+   "body_digest": "81eae295ce97eccdc86dd973f21d07650dd01aabedfa21e039e9e6087cfc4522"
   }
+ }
 }
