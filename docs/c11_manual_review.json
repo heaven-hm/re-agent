@@ -703,6 +703,24 @@
    "test_node": "tests/native/test_AIFunction_GetScriptIntegerValue.py::test_AIFunction_GetScriptIntegerValue_writes_the_script_value",
    "test_result": "passes at the submitted head: 3 differential case(s) IDENTICAL against retail in tests/native/test_AIFunction_GetScriptIntegerValue.py."
   },
+  "AIFunction_IsEventBehind": {
+   "accepted": true,
+   "fixture_provenance": "The AI plane is state (0x5BDA58) at (1,0,0) with direction (1,0,0) at +0x7c/+0x88/+0x94; the node list at 0x5BDA60 holds a sentinel head (node1) whose next is node2, and node2's next is null. node1 sits at 0.0 on x, so the dot product behind = 1*(x - 1) is negative: retail takes the behind path.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out+0x00..out+0x17",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E860, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIFunction_IsEventBehind.py::test_AIFunction_IsEventBehind_event_ahead_returns_zero",
+   "test_result": ""
+  },
   "AIFunction_SetAlarmAccess": {
    "accepted": true,
    "fixture_provenance": "Retail reads script argument 0 and stores it as the HumanAI alarm-access  word at human+0x3acc, then copies the six-word ScriptValue to the out pointer. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
@@ -9434,6 +9452,25 @@
    "test_node": "tests/native/test_HumanPlayerInput_Close.py::test_HumanPlayerInput_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "HumanPlayer_BodyComputerRun": {
+   "accepted": true,
+   "fixture_provenance": "Machine timer +0x230 is zero and the body flag +0x190 is non-zero, so retail deletes the computer, unlocks the view at +0x4ec, clears the three body words at +0x670..+0x678 and calls handler table[0] with (stateMachine, human).",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "sm+0x0c..sm+0x17",
+    "human+0x670..human+0x67b",
+    "0x005C8C18..0x005C8C1f"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040E3C0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanPlayer_BodyComputerRun.py::test_HumanPlayer_BodyComputerRun_busy_machine_returns_early",
+   "test_result": ""
+  },
   "HumanPlayer_CheckDeath": {
    "accepted": true,
    "fixture_provenance": "Current health 2.0f above threshold 1.0f, so the death branch is skipped.",
@@ -9773,6 +9810,25 @@
    "test_node": "tests/native/test_HumanPlayer_UpdateWeaponInput.py::test_HumanPlayer_UpdateWeaponInput_builds_flags_from_weapon_state",
    "test_result": ""
   },
+  "HumanPlayer_Use33Update": {
+   "accepted": true,
+   "fixture_provenance": "The use timer +0x1d4 is zero while the +0x134 flag is non-zero, so the use has finished: retail sets the +0x4d0 byte, clears the use state, releases the climb object and calls handler table[0] with (stateMachine, human).",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "sm+0x0c..sm+0x17",
+    "human+0x4d0",
+    "0x005C8C18..0x005C8C1f"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040CAE0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanPlayer_Use33Update.py::test_HumanPlayer_Use33Update_finished_use_clears_and_switches",
+   "test_result": ""
+  },
   "HumanPlayer_WeaponComputerEnter": {
    "accepted": true,
    "fixture_provenance": "Seeds human+0x2FC = 0x55, human+0x4D0 = 0xAA and human+0x2F0 pointing to an owner whose +0xB4 holds AppContext_SetActiveCallback (0x0048F180); asserts the recorded arguments, human+0x2F8 = 0x55, human+0x2FC = 0x2D, human+0x300 = the handler, human+0x4D0 = 0 and state machine +0x14 = igi_guest_function(\"HumanPlayer_WeaponComputerRun\") == 0x0040FDF0.",
@@ -9835,6 +9891,24 @@
    "source_inspected": true,
    "test_node": "tests/native/test_HumanPlayer_WeaponDisabledRun.py::test_HumanPlayer_WeaponDisabledRun_advances_a_ready_human",
    "test_result": "1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee."
+  },
+  "HumanPlayer_WeaponDryFireRun": {
+   "accepted": true,
+   "fixture_provenance": "Human dry-fire byte +0xd44 is set, so retail moves the current state (+0x10 = 9) into +0x0c, clears +0x10 and calls handler table[0] with (stateMachine, human); the handler is AppContext_SetActiveCallback, which records the two arguments.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "sm+0x0c..sm+0x17",
+    "0x005C8C18..0x005C8C1f"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040F100, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanPlayer_WeaponDryFireRun.py::test_HumanPlayer_WeaponDryFireRun_dry_fire_flag_switches_state",
+   "test_result": ""
   },
   "HumanPlayer_WeaponIdleEnter": {
    "accepted": true,
@@ -17955,6 +18029,24 @@
    "test_node": "tests/native/test_Soldier_LowerRun.py::test_Soldier_LowerRun_first_branch",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the table handler through igi_call_guest."
   },
+  "Soldier_MountRun": {
+   "accepted": true,
+   "fixture_provenance": "The mount timer +0x210 is zero and the +0x170 flag is non-zero, so the soldier has finished mounting: retail releases the climb object, unfreezes the view and calls handler table[0] with (stateMachine, human).",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "sm+0x0c..sm+0x17",
+    "0x005C8C18..0x005C8C1f"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C9B0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Soldier_MountRun.py::test_Soldier_MountRun_forced_exit_bit_releases_gun",
+   "test_result": ""
+  },
   "Soldier_RaiseRun": {
    "accepted": true,
    "fixture_provenance": "Seeds a state machine whose +4 points to a 0x400-byte handler table with the real active recorder AppContext_SetActiveCallback (0x0048F180) at the selected slot, flag word +8, +0x10 = 0x55 and a zeroed actor buffer. flags 0x0 selects slot 0x74 and next state 0x1d; flags 0x20004 selects slot 0x88 and next state 0x22. Asserts the recorded (state machine, actor) arguments, the +0xC prior-state rotation, the new state at +0x10 and the handler installed at +0x14.",
@@ -19035,6 +19127,24 @@
    "source_inspected": true,
    "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete",
    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee."
+  },
+  "SplinePathGuide_ParamsChanged": {
+   "accepted": true,
+   "fixture_provenance": "A spline group with pace 0.5, a null flag word at +0x34 (bit 0 cleared in +0x2c), a positive +0x3c value, and a task id 7 whose task exposes handler index 5 (word at +0x1c): retail clamps, updates the flags and calls that handler with (task, 0).",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "group+0x2c..group+0x43",
+    "0x005C8C18..0x005C8C1f"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051B2C0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SplinePathGuide_ParamsChanged.py::test_SplinePathGuide_ParamsChanged_pace_high_clamps_to_one",
+   "test_result": ""
   },
   "SplinePathGuide_SetStart": {
    "accepted": true,
@@ -22541,6 +22651,28 @@
    "test_node": "tests/native/test_SectorObject_AddChildSpheres.py::test_SectorObject_AddChildSpheres_two_of_three_children",
    "test_result": "passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
    "review_commit": "078bc8ee2"
+  },
+  "LocalDevice_Seek": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "b19e325e6",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_LocalDevice_Seek.py::test_LocalDevice_Seek_returns_whence_minus_two_for_unknown_origin",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail maps whence 0/1/2 to the CRT origins and returns the Crt_FileSeek result; any other whence falls out of the decrement chain with eax = whence - 2. The long parameter was retyped int32_t (Win32 long is 32 bits) so the ABI rule accepts it, and the body now returns retail's eax instead of zero. 0050a4d0 mov eax, dword ptr [esp + 0x10]; 0050a4d4 sub eax, 0; 0050a4d7 je 0x50a4e7; 0050a4d9 dec eax; 0050a4da je 0x50a4e3; 0050a4dc dec eax; 0050a4dd jne 0x50a501; 0050a4df push 2; 0050a4e1 jmp 0x50a4e9",
+   "fixture_provenance": "tests/native/test_LocalDevice_Seek.py passes whence 3 with a 0x100 byte LocalFile record and asserts eax = whence - 2 = 1.",
+   "observables": [
+    "eax (whence - 2 for an unknown origin) versus retail"
+   ],
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "Only the unknown-origin path is compared: the CRT path needs a live FILE record."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "ComputerLog_Add": {
    "test_node": "tests/igire/compmap_log_test.py::test_add[50]",

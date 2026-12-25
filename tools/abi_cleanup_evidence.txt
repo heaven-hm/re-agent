@@ -975,6 +975,13 @@ MenuManager_AddItems	0x00418840	cdecl	c3 at 0x004188AD -- `ret` with no immediat
 HumanAI_FreeEvents	0x004500C0	cdecl	c3 at 0x00450101 -- `ret` with no immediate, cdecl (void HumanAI_FreeEvents(HumanAI * humanAI))
 CarAI_UpdateChase	0x00426000	cdecl	c3 at 0x004260B8 -- `ret` with no immediate, cdecl (int CarAI_UpdateChase(CarAI * carAI))
 SectorObject_AddChildSpheres	0x004DCBA0	cdecl	c3 at 0x004DCC19 -- `ret` with no immediate, cdecl (void SectorObject_AddChildSpheres(Pool * pool2, Task * task2))
+HumanPlayer_WeaponDryFireRun	0x0040F100	cdecl	c3 at 0x0040F12E -- `ret` with no immediate, cdecl
+HumanPlayer_BodyComputerRun	0x0040E3C0	cdecl	c3 at 0x0040E46B -- `ret` with no immediate, cdecl
+HumanPlayer_Use33Update	0x0040CAE0	cdecl	c3 at 0x0040CB8B -- `ret` with no immediate, cdecl
+Soldier_MountRun	0x0045C9B0	cdecl	c3 at 0x0045CA40 -- `ret` with no immediate, cdecl
+SplinePathGuide_ParamsChanged	0x0051B2C0	cdecl	c3 at 0x0051B38A -- `ret` with no immediate, cdecl
+AIFunction_IsEventBehind	0x0044E860	cdecl	c3 at 0x0044E92F -- `ret` with no immediate, cdecl
+LocalDevice_Seek	0x0050A4D0	cdecl	c3 at 0x0050A501 -- bare `ret`, caller pops the 4 argument(s)
 ComputerLog_OnTab	0x00468B00	cdecl	c3 at 0x00468B28 -- `ret` with no immediate, cdecl (void ComputerLog_OnTab(ComputerItem * computerItem, int * intPtr))
 ComputerLog_OnScroll	0x00468B30	cdecl	c3 at 0x00468BA3 -- `ret` with no immediate, cdecl (void ComputerLog_OnScroll(ComputerButtonItem * computerButtonItem, int * intPtr))
 ComputerLog_Delete	0x00468BB0	cdecl	c3 at 0x00468BBA -- `ret` with no immediate, cdecl (void ComputerLog_Delete(void))

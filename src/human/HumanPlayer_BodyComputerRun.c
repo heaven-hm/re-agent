@@ -17,33 +17,41 @@
 
 void HumanPlayer_BodyComputerRun(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
-  uint32_t uintValue1;
-  CodePointer * charPtr2;
+  rt_native_method_enter(0x0040E3C0u, "HumanPlayer_BodyComputerRun", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)));
+  uint8_t * stateMachine = (uint8_t *)igi_ptr((uintptr_t)humanPlayerStateMachine);
+  uint8_t * human = (uint8_t *)igi_ptr((uintptr_t)humanPlayer);
+  uint32_t stateFlags = *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x08)));
+  uint32_t table;
+  uint32_t previousState;
+  GuestCodePointer handler;
+  uint32_t arguments[2] = { (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(humanPlayerStateMachine)))), (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(humanPlayer)))) };
+  __typeof__(1.0) machineTime = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x230))));
+  __typeof__(1.0) bodyFlag = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x190))));
+  int32_t machineIdle = !(machineTime > 0.0 || machineTime < 0.0);
+  int32_t bodyBusy = (bodyFlag > 0.0 || bodyFlag < 0.0);
 
-  uintValue1 = *(uint32_t *)(stateMachine + 8);
-  if (((*(float *)(human + 0x230) != 0.0) && (*(float *)(human + 400) == 0.0)) ||
-     ((uintValue1 & 0x20000) != 0)) {
-    Computer_Delete();
-    HumanView_UnlockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
-    Human_UnfreezeView((Human *)(uintptr_t)(human));
-    *(uint32_t *)(human + 0x670) = 0;
-    *(uint32_t *)(human + 0x674) = 0;
-    *(uint32_t *)(human + 0x678) = 0;
-    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
-    if ((uintValue1 & 0x20000) != 0) {
-      *(uint32_t *)(stateMachine + 0x10) = 0x2f;
-      charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 0xbc);
-      *(CodePointer **)(stateMachine + 0x14) = charPtr2;
-      (*charPtr2)(stateMachine,human);
-      return;
-    }
-    *(uint32_t *)(stateMachine + 0x10) = 0;
-    charPtr2 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
-    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
-    (*charPtr2)(stateMachine,human);
+  if (!((machineIdle == 0 ? bodyBusy == 0 : 0) != 0 || (stateFlags & 0x20000u) != 0u)) {
+    return;
   }
+  Computer_Delete();
+  HumanView_UnlockPitch(((HumanView *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)(human + 0x4ec))))))));
+  Human_UnfreezeView((Human *)igi_ptr((uintptr_t)humanPlayer));
+  *((uint32_t *)igi_ptr((uintptr_t)(human + 0x670))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(human + 0x674))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(human + 0x678))) = 0u;
+  previousState = *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10)));
+  *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x0c))) = previousState;
+  table = *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x04)));
+  if ((stateFlags & 0x20000u) != 0u) {
+    *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10))) = 0x2fu;
+    handler = igi_guest_code_pointer(table + 0xbcu);
+    *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x14))) = handler;
+    (void)igi_call_guest(handler, 2u, arguments);
+    return;
+  }
+  *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10))) = 0u;
+  handler = igi_guest_code_pointer(table);
+  *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x14))) = handler;
+  (void)igi_call_guest(handler, 2u, arguments);
   return;
-
 }
