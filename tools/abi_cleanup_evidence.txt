@@ -1056,4 +1056,16 @@ PictureBox_AddItem	0x0041B870	cdecl	c3 at 0x0041B8D3 -- `ret` with no immediate,
 TextBox_AddItem	0x0041B290	cdecl	c3 at 0x0041B300 -- `ret` with no immediate, cdecl (void TextBox_AddItem(const char * text2, int intValue))
 QObj_Open	0x004D9730	cdecl	ret at 0x004D97A1 -- plain ret, caller pops arguments
 Graph_Find	0x004F9290	cdecl	ret at 0x004F92D4 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Rain_Init	0x00498AB0	cdecl	c3 at 0x00498AF4 -- bare ret, the caller pops the leftover words (void Rain_Init(void))
+PushButton_Init	0x0052CA70	cdecl	c3 at 0x0052CAC4 -- bare ret, the caller pops the leftover words (void PushButton_Init(void))
+FadeOut_Init	0x004E92C0	cdecl	c3 at 0x004E9351 -- bare ret, the caller pops the leftover words (void FadeOut_Init(void))
+Screen_Init	0x004E7370	cdecl	c3 at 0x004E73F5 -- bare ret, the caller pops the leftover words (void Screen_Init(void))
+CarAI_IsNear	0x004260C0	cdecl	c3 at 0x0042612A -- `ret` with no immediate, cdecl
+ComputerMap_InBounds	0x0046A970	cdecl	c3 at 0x0046A9DC -- `ret` with no immediate, cdecl
+CutScene_UnwrapAngles	0x004F4940	cdecl	c3 at 0x004F4AFF -- `ret` with no immediate, cdecl
+BoneObj_LerpVec	0x004D3160	cdecl	c3 at 0x004D31BE -- `ret` with no immediate, cdecl
+BandFilter_SetColor	0x004A2800	cdecl	c3 at 0x004A288E -- `ret` with no immediate, cdecl
+TerrainMesh_SetFog	0x0050FD20	cdecl	c3 at 0x0050FE16 -- `ret` with no immediate, cdecl
+Display_Snapshot	0x00491D80	cdecl	c3 at 0x00491DA1 -- `ret` with no immediate, cdecl (void Display_Snapshot(void * dataPtr))
+HumanAI_SendSimple	0x00450D80	cdecl	c3 at 0x00450DB3 -- `ret` with no immediate, cdecl (uint32_t HumanAI_SendSimple(uint32_t task, uint32_t type, uint32_t flags)); eax is the callee residual, held by tools/ret_mask_holds.txt
 CamTask_Init	0x00530220	cdecl	ret with no immediate -- caller pops arguments

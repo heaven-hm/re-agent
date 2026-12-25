@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "c8aefba67b61709e15085df4b7ba05630166726a",
+  "head": "985d5ceb7b5ec23fcef6fc2783e7b03bd2c19715",
   "branch": "swarm2700/camtask-init-batch1",
-  "describe": "c8aefba67 Merge pull request #431 from heaven-hm/ci/strict-verify-gate-tree-token",
+  "describe": "985d5ceb7 Activate CamTask_Init via TaskType_New arity fix",
   "base": "c8aefba67b61709e15085df4b7ba05630166726a",
-  "develop": "7047fecdf05085da3067799d4f3f582d56866a69"
+  "develop": "7538f2d74267ce3189fbb3208ff289f4ba22586d"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -17,16 +17,16 @@
  },
  "scope": {
   "active_natives": 2704,
-  "manifest_entries": 440,
-  "manifest_unique_names": 440,
-  "manifest_unique_addresses": 440,
+  "manifest_entries": 446,
+  "manifest_unique_names": 446,
+  "manifest_unique_addresses": 446,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2718,
+  "native_test_files": 2735,
   "module_test_files": 60,
   "runtime_test_files": 99,
-  "test_modules_total": 2877,
-  "test_modules_reaching_oracle": 2704
+  "test_modules_total": 2894,
+  "test_modules_reaching_oracle": 2721
  },
  "suite": null,
  "verified_manifest": {
@@ -4870,10 +4870,76 @@
     "retail_oracle_test": "tests/native/test_FlatWater_ParamsChanged.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
+   },
+   {
+    "name": "CarAI_IsNear",
+    "addr": "0x004260C0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/vehicle/CarAI_IsNear.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_CarAI_IsNear.py",
+    "retail_oracle_test": "tests/native/test_CarAI_IsNear.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "ComputerMap_InBounds",
+    "addr": "0x0046A970",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/menu/ComputerMap_InBounds.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_ComputerMap_InBounds.py",
+    "retail_oracle_test": "tests/native/test_ComputerMap_InBounds.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "CutScene_UnwrapAngles",
+    "addr": "0x004F4940",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/cutscene/CutScene_UnwrapAngles.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_CutScene_UnwrapAngles.py",
+    "retail_oracle_test": "tests/native/test_CutScene_UnwrapAngles.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "BoneObj_LerpVec",
+    "addr": "0x004D3160",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/anim/BoneObj_LerpVec.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_BoneObj_LerpVec.py",
+    "retail_oracle_test": "tests/native/test_BoneObj_LerpVec.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "BandFilter_SetColor",
+    "addr": "0x004A2800",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/fx/BandFilter_SetColor.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_BandFilter_SetColor.py",
+    "retail_oracle_test": "tests/native/test_BandFilter_SetColor.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "TerrainMesh_SetFog",
+    "addr": "0x0050FD20",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/render/TerrainMesh_SetFog.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_TerrainMesh_SetFog.py",
+    "retail_oracle_test": "tests/native/test_TerrainMesh_SetFog.py",
+    "ledger_status": null,
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 440,
-  "with_dedicated_file": 437,
+  "with_retail_oracle_test": 446,
+  "with_dedicated_file": 443,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -5314,14 +5380,20 @@
    "Graph_SetWorldPos",
    "Human_GetBonePos",
    "Smoke_Move",
-   "FlatWater_ParamsChanged"
+   "FlatWater_ParamsChanged",
+   "CarAI_IsNear",
+   "ComputerMap_InBounds",
+   "CutScene_UnwrapAngles",
+   "BoneObj_LerpVec",
+   "BandFilter_SetColor",
+   "TerrainMesh_SetFog"
   ]
  },
  "targets": {
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 226,
+  "without_dedicated_test_file": 221,
   "classes": {
    "PARTIALLY_TESTED": 1101,
    "NO_TEST": 1
@@ -9021,7 +9093,7 @@
    {
     "name": "FadeOutEnd_New",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_FadeOutEnd_New.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
     "retail_oracle_tests": "tests/igire/define_fade_test.py"
@@ -9213,10 +9285,10 @@
    {
     "name": "Flow_New",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Flow_New.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_core.py"
+    "retail_oracle_tests": "tests/native/test_Flow_New.py"
    },
    {
     "name": "FreeCamera_Shutdown",
@@ -9333,10 +9405,10 @@
    {
     "name": "Game_New",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Game_New.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_core.py"
+    "retail_oracle_tests": "tests/native/test_Game_New.py"
    },
    {
     "name": "Game_ParseLevelArg",
@@ -9493,7 +9565,7 @@
    {
     "name": "GlowTask_New",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_GlowTask_New.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
     "retail_oracle_tests": "tests/igire/define_fade_test.py"
@@ -13685,10 +13757,10 @@
    {
     "name": "SoundSys_NewController",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_SoundSys_NewController.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_sound.py"
+    "retail_oracle_tests": "tests/native/test_SoundSys_NewController.py"
    },
    {
     "name": "SoundSys_NewDef",
@@ -19079,12 +19151,6 @@
    "kind": "test module",
    "ever_committed_here": false,
    "introduced_on_base": "fffc78266 x87 body-float batch 15 proj30: six verified natives"
-  },
-  {
-   "path": "tests/golden/display/Display_Snapshot.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "b7086438a Activate Display_Snapshot and HumanAI_SendSimple stack-struct natives"
   },
   {
    "path": "tests/golden/fadeout/FadeOut_Init.json",

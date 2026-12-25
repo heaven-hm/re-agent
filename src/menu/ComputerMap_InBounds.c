@@ -5,7 +5,7 @@
  * Module    : menu
  * Signature : char ComputerMap_InBounds(ComputerMap * computerMap, const Vec3d * vec3D)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,40 +17,31 @@
 
 char ComputerMap_InBounds(ComputerMap * computerMap, const Vec3d * vec3D)
 {
-  uint32_t map = (uint32_t)igi_guest_addr((const void *)(computerMap));
-  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
-  double doubleValue1;
-  double doubleValue2;
-  double doubleValue3;
-  double doubleValue4;
-  double * get;
-  uint32_t uintValue6;
+  rt_native_method_enter(0x0046A970u, "ComputerMap_InBounds", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerMap)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)));
+  uint8_t * limits = (uint8_t *)igi_ptr((uintptr_t)ComputerLimit_Get());
+  uint8_t * position = (uint8_t *)igi_ptr((uintptr_t)vec3D);
+  __typeof__(1.0) halfExtent;
+  __typeof__(1.0) offsetX;
+  __typeof__(1.0) offsetY;
 
-  get = (double *)ComputerLimit_Get();
-  uintValue6 = 0;
-  if (get != (double *)0x0) {
-    doubleValue3 = (double)*(float *)(get + 3) * 0.5 * 4096.0;
-    doubleValue1 = *param - *get;
-    doubleValue4 = param[1] - get[1];
-    doubleValue2 = -doubleValue3;
-    uintValue6 = (uint32_t)(uint16_t)((uint16_t)(doubleValue1 < doubleValue2) << 8 | (uint16_t)(igi_nan_cmp(doubleValue1) || igi_nan_cmp(doubleValue2)) << 10 |
-                          (uint16_t)(doubleValue1 == doubleValue2) << 0xe);
-    if (((doubleValue1 < doubleValue2) ||
-        (uintValue6 = (uint32_t)(uint16_t)((uint16_t)(doubleValue1 < doubleValue3) << 8 |
-                                (uint16_t)(igi_nan_cmp(doubleValue1) || igi_nan_cmp(doubleValue3)) << 10 |
-                               (uint16_t)(doubleValue1 == doubleValue3) << 0xe),
-        doubleValue1 >= doubleValue3 && (doubleValue1 == doubleValue3) == 0)) ||
-       (uintValue6 = (uint32_t)(uint16_t)((uint16_t)(doubleValue4 < doubleValue2) << 8 |
-                               (uint16_t)(igi_nan_cmp(doubleValue4) || igi_nan_cmp(doubleValue2)) << 10 |
-                              (uint16_t)(doubleValue4 == doubleValue2) << 0xe), doubleValue4 < doubleValue2)) {
-      return (char)(uintValue6);
-    }
-    uintValue6 = (uint32_t)(uint16_t)((uint16_t)(doubleValue4 < doubleValue3) << 8 | (uint16_t)(igi_nan_cmp(doubleValue4) || igi_nan_cmp(doubleValue3)) << 10 |
-                          (uint16_t)(doubleValue4 == doubleValue3) << 0xe);
-    if (doubleValue4 >= doubleValue3 && (doubleValue4 == doubleValue3) == 0) {
-      return (char)(uintValue6);
-    }
+  if (limits == (uint8_t *)0) {
+    return 1;
   }
-  return (char)(((uint32_t)(((uint64_t)((int3)(uintValue6 >> 8)) << 8) | ((uint64_t)(1) & 0xFFULL))));
-
+  halfExtent = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(limits + 0x18))));
+  halfExtent = (halfExtent * 0.5) * 4096.0;
+  offsetX = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(position + 0x00))) - *((__typeof__(1.0) *)igi_ptr((uintptr_t)(limits + 0x00)));
+  offsetY = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(position + 0x08))) - *((__typeof__(1.0) *)igi_ptr((uintptr_t)(limits + 0x08)));
+  if (!(offsetX >= -halfExtent)) {
+    return 0;
+  }
+  if (offsetX > halfExtent) {
+    return 0;
+  }
+  if (!(offsetY >= -halfExtent)) {
+    return 0;
+  }
+  if (offsetY > halfExtent) {
+    return 0;
+  }
+  return 1;
 }

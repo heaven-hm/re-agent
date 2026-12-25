@@ -203,3 +203,10 @@
 0x0048A340 Human_GetBonePos src/human/Human_GetBonePos.c  # x87: fld m32, fmul m32, faddp, fstp m32, fadd m32
 0x00437AD0 Smoke_Move src/fx/Smoke_Move.c  # x87: fld m32, fmul m64, faddp, fstp m64, fld m64, fadd m64
 0x0051D8F0 FlatWater_ParamsChanged src/flatwater/FlatWater_ParamsChanged.c  # x87: fld m32, fadd m32, fstp m32, fild m32, fdivr m32, fmul m32, fld m32, fcomp m32, fnstsw
+# --- x87 batch 15 proj30 (2026-12-25) ---
+0x004260C0 CarAI_IsNear src/vehicle/CarAI_IsNear.c  # x87: fld m64, fsub m64, fmul st, faddp, fcomp m64
+0x0046A970 ComputerMap_InBounds src/menu/ComputerMap_InBounds.c  # x87: fld m32, fmul m32, fmul m32, fld m64, fchs, fcom, fcomp m64
+0x004F4940 CutScene_UnwrapAngles src/cutscene/CutScene_UnwrapAngles.c  # x87: fld m32, fcomp m32, fsub m32, fadd m32
+0x004D3160 BoneObj_LerpVec src/anim/BoneObj_LerpVec.c  # x87: fld m32, fsub m32, fmul m32, fstp m32, fadd m32
+0x004A2800 BandFilter_SetColor src/fx/BandFilter_SetColor.c  # x87: fld m32, fcomp m32, fstp m32
+0x0050FD20 TerrainMesh_SetFog src/render/TerrainMesh_SetFog.c  # x87: fld m32, fcomp m32, fstp m32
