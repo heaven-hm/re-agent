@@ -17,21 +17,20 @@
 
 uint32_t Controller_Setup(uint32_t * param1, uint32_t param2)
 {
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x00507E90u, "Controller_Setup", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(param1)), (uint64_t)(uint32_t)(param2));
+  uint32_t base = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((param1)))));
+  int32_t word_index;
 
-  *param1 = param2;
-  param1[1] = 0;
-  param1[2] = 0;
-  param1[3] = 0;
-  param1[4] = 0;
-  param1[6] = 0;
-  param1[7] = 0;
-  param1[5] = 0;
-  uintPtr2 = param1 + 8;
-  for (intValue1 = 0x10; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 1;
+  *(uint32_t *)igi_ptr((uintptr_t)(base)) = param2;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 4)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 8)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0xc)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0x10)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0x14)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0x18)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0x1c)) = 0;
+  for (word_index = 0; word_index < 0x10; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(base + 0x20 + word_index * 4)) = 0;
   }
   return 0;
 }
