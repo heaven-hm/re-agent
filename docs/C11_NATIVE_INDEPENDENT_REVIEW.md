@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 987 |
-| - oracle bucket | 987 |
+| VERIFIED (total) | 989 |
+| - oracle bucket | 989 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 987 |
+| VERIFIED | 989 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11848,6 +11848,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The walk stops at the first node whose next pointer is null.
 - Notes: 
 
+### `File_ParseMode` @ `0x004B1620`
+
+- Source: `src/core/File_ParseMode.c`
+- Test: `tests/native/test_File_ParseMode.py::test_File_ParseMode_second_entry`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B1620: walk the NULL-terminated name table at 0x00546F04 comparing the argument byte by byte with each entry, and return the mode id from the parallel table at 0x00534A70 for the first match, or 0 when the table ends.
+- Fixture provenance: tests/native/test_File_ParseMode.py seeds the name table with two entries (single, multi), the mode table with ids 11 and 22, and the three argument strings, covering the first match, the second match and a miss.
+- Observables compared: eax (the mode id, or 0 on a miss) versus retail for all three cases, the argument string, both name strings, the name table and the mode table, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Only three name-table entries are seeded; a table of many entries is not swept.
+- Notes: The table walk uses guest addresses through igi_ptr instead of the decompiler's pointer-to-pointer local, which is what the bridge rejected as multi-level-ptr.
+
+### `Regex_GetGroup` @ `0x004B0A10`
+
+- Source: `src/script/Regex_GetGroup.c`
+- Test: `tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_full_copy`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B0A10: when the group index is below the count at 0x009422E4 and the buffer size is non-zero, copy up to min(size-1, length-1) bytes from the source at the offset the match table at 0x009422E0 records for that group and NUL-terminate; a group index at or past the count writes a single NUL when the size is non-zero.
+- Fixture provenance: tests/native/test_Regex_GetGroup.py seeds a two-group match table (offsets 1 and 6, lengths 4 and 3) over a ten-byte source and checks a truncated copy, a full copy, the second group, an out-of-range group and a zero-sized buffer.
+- Observables compared: eax (1 on a copy, 0 otherwise) versus retail for all five cases, the output buffer and the source region, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the copied group text and its terminator into the caller's buffer
+- Test result: passed at 6fc8efe21: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: A group whose recorded length exceeds the buffer size is only covered by the truncated case, which stops on the size bound.
+- Notes: Both tables are read through igi_ptr with 32-bit index arithmetic, replacing the decompiler's int64_t casts.
+
 ### `Body_Free` @ `0x004EC630`
 
 - Source: `src/human/Body_Free.c`
@@ -12022,7 +12046,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2390 retail-evidenced functions; only the entries
+1. Manually inspect the 2392 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

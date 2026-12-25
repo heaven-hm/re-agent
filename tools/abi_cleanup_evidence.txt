@@ -948,6 +948,8 @@ Task_FindChild	0x00401BE0	cdecl	c3 at 0x00401C02 -- bare `ret`, caller pops the 
 Screen_RequestMode	0x004E7540	cdecl	c3 at 0x004E754B -- bare `ret`, caller pops the 2 argument(s)
 Lzss_InitTree	0x00530470	cdecl	c3 at 0x005304A7 -- bare `ret`, caller pops the 2 argument(s)
 Lzss_ReplaceNode	0x00530580	cdecl	c3 at 0x005305EE -- bare `ret`, caller pops the 3 argument(s)
+File_ParseMode	0x004B1620	cdecl	c3 at 0x004B1679 -- `ret` with no immediate, cdecl
+Regex_GetGroup	0x004B0A10	cdecl	c3 at 0x004B0A65 -- `ret` with no immediate, cdecl
 Body_Free	0x004EC630	cdecl	bare ret at 0x004ec656 -- the arguments are popped by the caller (frees the matrix at Body+0x54 through Mem_Free then wipes 0x19 dwords; a CFG gate cannot derive FAIL from a straight-line body)
 Human_Reset	0x0045ECD0	cdecl	bare ret at 0x0045ee9a -- the arguments are popped by the caller (restores every Human default field, re-inits the ammo list and collision flag; a CFG gate cannot derive FAIL from a straight-line body)
 SoundDefGraph_Reset	0x004EA7B0	cdecl	bare ret at 0x004ea87a -- the arguments are popped by the caller (restores the graph defaults including the two unit-scale loops; a CFG gate cannot derive FAIL from a straight-line body)
