@@ -166,3 +166,7 @@
 0x004cfbd0 Model_SetDir src/model/Model_SetDir.c
 0x004cfc00 Model_SetAnimDir src/model/Model_SetAnimDir.c
 0x004da8d0 Light_PushPoint src/light/Light_PushPoint.c
+0x0041DC20 InputBox_SetText src/menu/InputBox_SetText.c
+0x0041F2D0 ListBox_AddItem src/menu/ListBox_AddItem.c
+0x0041B870 PictureBox_AddItem src/menu/PictureBox_AddItem.c
+0x0041B290 TextBox_AddItem src/menu/TextBox_AddItem.c
