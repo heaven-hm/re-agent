@@ -17,18 +17,26 @@
 
 void TransparencyList_Init(void)
 {
+  rt_native_method_enter(0x00531FA0u, "TransparencyList_Init", 0u);
   uint32_t renderMode;
-  uint16_t extraOutVar;
 
+  /* Retail builds the task type from the parent type global at 0x54875C with pool_count 0
+     and stores the 16-bit type at 0x54F884, registers slot 4 with TransparencyList_Render
+     and slot 2 with TransparencyList_Delete. It then registers the "TransparencyList" and
+     "TransparencyListStart" primitives into 0xC28F90 / 0xC28F94, installs
+     TransparencyList_Start as the handler of the second primitive, and installs the first
+     primitive as method 0 of the Direct3D render mode with TransparencyList_Draw. The
+     decompiled body built the slot types from uninitialised host locals, passed one argument
+     to RenderMode_SetMethod where retail pushes three, and passed bare callbacks; the body
+     now passes the 16-bit type global, the three RenderMode_SetMethod arguments and
+     igi_guest_function callbacks. */
   renderMode = TaskType_New(string_TransparencyList_0054f8c4,0x80,globalData_0054875c,0,0);
   globalData_0054f884 = (uint16_t)renderMode;
-  TaskType_SetHandler(renderMode,4,TransparencyList_Render);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f884) & 0xFFFFULL))),2,TransparencyList_Delete);
-  globalData_00c28f90 = Primitive_Register((const char *)(uintptr_t)(string_TransparencyListPrimitive_0054f8a8));
-  globalData_00c28f94 = Primitive_Register((const char *)(uintptr_t)(string_TransparencyListStartPrimitive_0054f888));
-  Primitive_SetHandler((int)(globalData_00c28f94), (void *)(uintptr_t)(TransparencyList_Start));
-  renderMode = Direct3D_GetRenderMode();
-  RenderMode_SetMethod(renderMode);
+  TaskType_SetHandler(renderMode,4,(uint32_t)igi_guest_function("TransparencyList_Render"));
+  TaskType_SetHandler2(globalData_0054f884,2,(uint32_t)igi_guest_function("TransparencyList_Delete"));
+  globalData_00c28f90 = Primitive_Register((const char *)igi_ptr((uintptr_t)(string_TransparencyListPrimitive_0054f8a8)));
+  globalData_00c28f94 = Primitive_Register((const char *)igi_ptr((uintptr_t)(string_TransparencyListStartPrimitive_0054f888)));
+  Primitive_SetHandler((int)(globalData_00c28f94),(void *)igi_ptr((uintptr_t)igi_guest_function("TransparencyList_Start")));
+  RenderMode_SetMethod(Direct3D_GetRenderMode(),globalData_00c28f90,(uint32_t)igi_guest_function("TransparencyList_Draw"));
   return;
-
 }

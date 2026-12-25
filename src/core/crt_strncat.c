@@ -15,102 +15,31 @@
  */
 #include "core.h"
 
-char * crt_strncat(char * destination, char * source, size_t num)
+char * crt_strncat(char * destination, char * source, uint32_t num)
 {
-  uint8_t byteValue1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-  uint32_t uintValue4;
-  uint32_t * uintPtr5;
-  uint32_t * uintPtr6;
+  rt_native_method_enter(0x005169B0u, "crt_strncat", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(destination)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(source)), (uint64_t)(uint32_t)(num));
+  char * write = (char *)igi_ptr((uintptr_t)(destination));
+  char * read = (char *)igi_ptr((uintptr_t)(source));
+  uint32_t remaining = num;
+  char value;
 
-  uintPtr5 = ((uint32_t *)igi_ptr((uintptr_t)(destination)));
-  if (num == 0) {
+  if (remaining == 0) {
     return destination;
   }
-  do {
-    if (((uint32_t)uintPtr5 & 3) == 0) goto label_005169da;
-    uintValue4 = *uintPtr5;
-    uintPtr5 = (uint32_t *)((int32_t)uintPtr5 + 1);
-  } while ((uint8_t)uintValue4 != 0);
-  goto label_00516a0b;
-  while( true ) {
-    if ((uintValue4 & 0xff0000) == 0) {
-      uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 2);
-      goto label_00516a1b;
-    }
-    if ((uintValue4 & 0xff000000) == 0) break;
-label_005169da:
-    do {
-      uintPtr6 = uintPtr5;
-      uintPtr5 = uintPtr6 + 1;
-    } while (((*uintPtr6 ^ 0xffffffff ^ *uintPtr6 + 0x7efefeff) & 0x81010100) == 0);
-    uintValue4 = *uintPtr6;
-    if ((char)uintValue4 == '\0') goto label_00516a1b;
-    if ((char)(uintValue4 >> 8) == '\0') {
-      uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
-      goto label_00516a1b;
-    }
+  while (*(char *)igi_ptr((uintptr_t)(write)) != '\0') {
+    write = (char *)igi_ptr((uintptr_t)((uint32_t)write + 1));
   }
-label_00516a0b:
-  uintPtr6 = (uint32_t *)((int32_t)uintPtr5 + -1);
-label_00516a1b:
-  if (((uint32_t)source & 3) == 0) {
-    uintValue3 = num >> 2;
-  }
-  else {
-    do {
-      byteValue1 = (uint8_t)*((uint32_t *)igi_ptr((uintptr_t)(source)));
-      uintValue4 = (uint32_t)byteValue1;
-      source = (char *)((int32_t)source + 1);
-      if (byteValue1 == 0) goto label_00516a6a;
-      *((uint8_t *)igi_ptr((uintptr_t)(uintPtr6))) = byteValue1;
-      uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
-      num = num - 1;
-      if (num == 0) goto label_00516a60;
-    } while (((uint32_t)source & 3) != 0);
-    uintValue3 = num >> 2;
-  }
-  do {
-    if (uintValue3 == 0) {
-      for (uintValue4 = num & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
-        uintValue3 = *((uint32_t *)igi_ptr((uintptr_t)(source)));
-        source = (char *)((int32_t)source + 1);
-        *((uint8_t *)igi_ptr((uintptr_t)(uintPtr6))) = (uint8_t)uintValue3;
-        uintPtr6 = (uint32_t *)((int32_t)uintPtr6 + 1);
-        if ((uint8_t)uintValue3 == 0) {
-          return destination;
-        }
-      }
-label_00516a60:
-      *((uint8_t *)igi_ptr((uintptr_t)(uintPtr6))) = 0;
+  while (remaining != 0) {
+    value = *(char *)igi_ptr((uintptr_t)(read));
+    read = (char *)igi_ptr((uintptr_t)((uint32_t)read + 1));
+    if (value == '\0') {
+      *(char *)igi_ptr((uintptr_t)(write)) = '\0';
       return destination;
     }
-    uintValue2 = *((uint32_t *)igi_ptr((uintptr_t)(source)));
-    uintValue4 = *((uint32_t *)igi_ptr((uintptr_t)(source)));
-    source = (char *)((int32_t)source + 4);
-    if (((uintValue2 ^ 0xffffffff ^ uintValue2 + 0x7efefeff) & 0x81010100) != 0) {
-      if ((char)uintValue4 == '\0') {
-label_00516a6a:
-        *((uint8_t *)igi_ptr((uintptr_t)(uintPtr6))) = (uint8_t)uintValue4;
-        return destination;
-      }
-      if ((char)(uintValue4 >> 8) == '\0') {
-        *((int16_t *)igi_ptr((uintptr_t)(uintPtr6))) = (int16_t)uintValue4;
-        return destination;
-      }
-      if ((uintValue4 & 0xff0000) == 0) {
-        *((int16_t *)igi_ptr((uintptr_t)(uintPtr6))) = (int16_t)uintValue4;
-        *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)uintPtr6 + 2)) = 0;
-        return destination;
-      }
-      if ((uintValue4 & 0xff000000) == 0) {
-        *uintPtr6 = uintValue4;
-        return destination;
-      }
-    }
-    *uintPtr6 = uintValue4;
-    uintPtr6 = uintPtr6 + 1;
-    uintValue3 = uintValue3 - 1;
-  } while( true );
+    *(char *)igi_ptr((uintptr_t)(write)) = value;
+    write = (char *)igi_ptr((uintptr_t)((uint32_t)write + 1));
+    remaining = remaining - 1;
+  }
+  *(char *)igi_ptr((uintptr_t)(write)) = '\0';
+  return destination;
 }
