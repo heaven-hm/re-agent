@@ -14,20 +14,18 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "fadeout.h"
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
 
 void FadeOut_SetRect(FadeOut * fade_out)
 {
-  int32_t fade_object = (int32_t)igi_guest_addr((const void *)(fade_out));
-  uint32_t rect_x1;
-  uint32_t rect_y1;
-  uint32_t rect_x2;
-  uint32_t rect_y2;
+  rt_native_method_enter(0x004E90C0u, "FadeOut_SetRect", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fade_out)));
+  uint32_t fadeAddress = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(fade_out))));
+  uint32_t rect = scratch_alloc(16u, 4u);
 
-  rect_x1 = globalData_00bcabb8;
-  rect_y1 = globalData_00bcabbc;
-  rect_x2 = _globalData_00bcabc0;
-  rect_y2 = _globalData_00bcabc4;
-  Scene_SetRect((Scene *)(uintptr_t)(fade_object + 0x30), (const float *)(uintptr_t)(&rect_x1));
+  *((uint32_t *)igi_ptr((uintptr_t)(rect + 0x00u))) = *((uint32_t *)igi_ptr((uintptr_t)0x00bcabb8u));
+  *((uint32_t *)igi_ptr((uintptr_t)(rect + 0x04u))) = *((uint32_t *)igi_ptr((uintptr_t)0x00bcabbcu));
+  *((uint32_t *)igi_ptr((uintptr_t)(rect + 0x08u))) = *((uint32_t *)igi_ptr((uintptr_t)0x00bcabc0u));
+  *((uint32_t *)igi_ptr((uintptr_t)(rect + 0x0cu))) = *((uint32_t *)igi_ptr((uintptr_t)0x00bcabc4u));
+  Scene_SetRect(((Scene *)igi_ptr((uintptr_t)((fadeAddress + 0x30u)))), igi_ptr((uintptr_t)rect));
   return;
-
 }
