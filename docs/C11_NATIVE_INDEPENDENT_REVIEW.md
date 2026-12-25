@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1152 |
-| - oracle bucket | 1152 |
+| VERIFIED (total) | 1153 |
+| - oracle bucket | 1153 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1152 |
+| VERIFIED | 1153 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13900,6 +13900,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).
 
+### `Sound_LoadResourceEntry` @ `0x004E67B0`
+
+- Source: `src/sound/Sound_LoadResourceEntry.c`
+- Test: `tests/native/test_Sound_LoadResourceEntry.py::test_Sound_LoadResourceEntry`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E67B0: `mov eax,[esp+4]` (the entry) / `mov ecx,[eax+4]` / `mov edx,[eax]` / `push ecx` / `push edx` / `call 0x495F70` (Sound_Load, declared with one parameter) / `add esp,8` / `ret` at 0x004E67C3.
+- Fixture provenance: tests/native/test_Sound_LoadResourceEntry.py seeds a resource entry whose name word points at "gunshot1.wav" and whose second word is 7, then calls with the entry address and watches the entry and the name.
+- Observables compared: the entry and name memory left as retail leaves them, return (void) versus retail
+- Side effects: calls Sound_Load (guest trampoline) with the entry's name pointer
+- Test result: passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_Sound_LoadResourceEntry.py.
+- Limitations: none recorded
+- Notes: call-arity rule: Sound_Load declares one parameter, so the second pushed word is pure and dropped at the call site (tools/call_arity_drop_verified.txt row 0x004E67B0). The drop now cuts at the comma itself, so a wrapped argument list stays a valid call.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14002,7 +14014,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2549 retail-evidenced functions; only the entries
+1. Manually inspect the 2550 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
