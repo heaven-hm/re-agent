@@ -298377,6 +298377,254 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "File_ParseMode",
+   "address": "0x004B1620",
+   "module": "core",
+   "source": "src/core/File_ParseMode.c",
+   "signature": "int File_ParseMode(const char * text)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_File_ParseMode.py::test_File_ParseMode_first_entry",
+    "tests/native/test_File_ParseMode.py::test_File_ParseMode_no_match",
+    "tests/native/test_File_ParseMode.py::test_File_ParseMode_second_entry"
+   ],
+   "test_files": [
+    "tests/native/test_File_ParseMode.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_File_ParseMode.py::test_File_ParseMode_first_entry": "handwritten",
+    "tests/native/test_File_ParseMode.py::test_File_ParseMode_no_match": "handwritten",
+    "tests/native/test_File_ParseMode.py::test_File_ParseMode_second_entry": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_File_ParseMode.py"
+    ],
+    "watch": [
+     "tests/native/test_File_ParseMode.py"
+    ],
+    "direct_check": [
+     "tests/native/test_File_ParseMode.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004B1620: File_ParseMode"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/File_ParseMode.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - x87 ledger lane",
+    "review_commit": "6fc8efe21",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_File_ParseMode.py::test_File_ParseMode_second_entry",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B1620: walk the NULL-terminated name table at 0x00546F04 comparing the argument byte by byte with each entry, and return the mode id from the parallel table at 0x00534A70 for the first match, or 0 when the table ends.",
+    "fixture_provenance": "tests/native/test_File_ParseMode.py seeds the name table with two entries (single, multi), the mode table with ids 11 and 22, and the three argument strings, covering the first match, the second match and a miss.",
+    "observables": [
+     "eax (the mode id, or 0 on a miss) versus retail for all three cases",
+     "the argument string, both name strings, the name table and the mode table, byte for byte, versus retail",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "none: the body only reads guest memory"
+    ],
+    "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "Only three name-table entries are seeded; a table of many entries is not swept."
+    ],
+    "notes": "The table walk uses guest addresses through igi_ptr instead of the decompiler's pointer-to-pointer local, which is what the bridge rejected as multi-level-ptr.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Regex_GetGroup",
+   "address": "0x004B0A10",
+   "module": "script",
+   "source": "src/script/Regex_GetGroup.c",
+   "signature": "int Regex_GetGroup(char * text, int intValue, const char * src, int intValue3)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_full_copy",
+    "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_out_of_range",
+    "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_second_group",
+    "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_truncated_by_buffer",
+    "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_zero_size"
+   ],
+   "test_files": [
+    "tests/native/test_Regex_GetGroup.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_full_copy": "handwritten",
+    "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_out_of_range": "handwritten",
+    "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_second_group": "handwritten",
+    "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_truncated_by_buffer": "handwritten",
+    "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_zero_size": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Regex_GetGroup.py"
+    ],
+    "watch": [
+     "tests/native/test_Regex_GetGroup.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Regex_GetGroup.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004B0A10: Regex_GetGroup"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/script/Regex_GetGroup.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - x87 ledger lane",
+    "review_commit": "6fc8efe21",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_full_copy",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B0A10: when the group index is below the count at 0x009422E4 and the buffer size is non-zero, copy up to min(size-1, length-1) bytes from the source at the offset the match table at 0x009422E0 records for that group and NUL-terminate; a group index at or past the count writes a single NUL when the size is non-zero.",
+    "fixture_provenance": "tests/native/test_Regex_GetGroup.py seeds a two-group match table (offsets 1 and 6, lengths 4 and 3) over a ten-byte source and checks a truncated copy, a full copy, the second group, an out-of-range group and a zero-sized buffer.",
+    "observables": [
+     "eax (1 on a copy, 0 otherwise) versus retail for all five cases",
+     "the output buffer and the source region, byte for byte, versus retail",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "writes the copied group text and its terminator into the caller's buffer"
+    ],
+    "test_result": "passed at 6fc8efe21: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "A group whose recorded length exceeds the buffer size is only covered by the truncated case, which stops on the size bound."
+    ],
+    "notes": "Both tables are read through igi_ptr with 32-bit index arithmetic, replacing the decompiler's int64_t casts.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -300657,8 +300905,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 948,
-  "VERIFIED_oracle_bucket": 948,
+  "VERIFIED_total": 950,
+  "VERIFIED_oracle_bucket": 950,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -300666,7 +300914,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2604
+  "total_records": 2606
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -300680,7 +300928,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 948,
+  "VERIFIED": 950,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,

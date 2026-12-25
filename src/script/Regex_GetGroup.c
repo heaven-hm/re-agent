@@ -17,7 +17,7 @@
 
 int Regex_GetGroup(char * text, int intValue, const char * src, int intValue3)
 {
-  rt_native_method_enter(0x004B0A10u, "Regex_GetGroup", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)intValue, (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)), (uint64_t)(uint32_t)intValue3);
+  rt_native_method_enter(0x004B0A10u, "Regex_GetGroup", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)), (uint64_t)(uint32_t)(intValue3));
   uint32_t out_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(text)));
   int32_t size = (int32_t)intValue;
   uint32_t source_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(src)));
