@@ -4,7 +4,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 218,
+  "without_dedicated_test_file": 217,
   "classes": {
    "PARTIALLY_TESTED": 1101,
    "NO_TEST": 1
@@ -7135,7 +7135,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_menu.py"
+   "retail_oracle_tests": "tests/native/test_TextBox_Delete.py"
   },
   {
    "name": "TextBox_GetParams",
