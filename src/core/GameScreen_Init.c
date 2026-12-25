@@ -17,19 +17,22 @@
 
 void GameScreen_Init(void)
 {
+  rt_native_method_enter(0x004851B0u, "GameScreen_Init", 0u);
   uint32_t rootType;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
 
-  rootType = Task_GetRootType(0,0);
-  rootType = TaskType_New(string_GameScreen_00540a80,0x28,rootType);
+  /* Retail builds the task type from Task_GetRootType() with pool count 0 and stores it
+     at 0x5C8A28, registers slot 0 with GameScreen_Create, slot 1 with SubLevel_Run,
+     slot 2 with Task_Nothing and the draw event through Screen_GetDrawEvent with
+     MenuWindow_Draw. The decompiled body built three slot types from an uninitialised
+     host local; the body now passes the 16-bit type global and igi_guest_function
+     callbacks. */
+  rootType = Task_GetRootType();
+  rootType = TaskType_New(string_GameScreen_00540a80,0x28,rootType,0,0);
   globalData_005c8a28 = (uint16_t)rootType;
-  TaskType_SetHandler(rootType,0,GameScreen_Create);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),1,SubLevel_Run);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),2,Task_Nothing);
-  rootType = Screen_GetDrawEvent(MenuWindow_Draw);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005c8a28) & 0xFFFFULL))),rootType);
+  TaskType_SetHandler(rootType,0,(uint32_t)igi_guest_function("GameScreen_Create"));
+  TaskType_SetHandler2(globalData_005c8a28,1,(uint32_t)igi_guest_function("SubLevel_Run"));
+  TaskType_SetHandler2(globalData_005c8a28,2,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler2(globalData_005c8a28,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("MenuWindow_Draw"));
   return;
 
 }

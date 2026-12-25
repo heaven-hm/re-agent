@@ -17,55 +17,27 @@
 
 void TextBox_AddItem(const char * text2, int intValue)
 {
-  char * text = (char *)igi_ptr((uintptr_t)(text2));
-  int32_t itemId = (int32_t)(intValue);
-  int32_t * ptrVal1;
-  char charValue2;
-  int32_t intValue3;
-  int32_t intValue4;
-  uint32_t uintValue5;
-  uint32_t uintValue6;
-  int32_t * ptrVal7;
-  char * charPtr8;
-  char * charPtr9;
+  rt_native_method_enter(0x0041B290u, "TextBox_AddItem", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)), (uint64_t)(uint32_t)(intValue));
+  const char * text = (const char *)igi_ptr((uintptr_t)(text2));
+  int32_t item_id = (int32_t)intValue;
+  uint32_t box_base = (uint32_t)globalData_0057bba0;
+  int32_t * count = (int32_t *)igi_ptr((uintptr_t)(box_base + 0x21a0));
+  int32_t index;
 
-  intValue3 = *(int32_t *)(globalData_0057bba0 + 0x21a0);
-  ptrVal1 = (int32_t *)(globalData_0057bba0 + 0x21a0);
-  charPtr9 = (char *)(globalData_0057bba0 + 0x9c + intValue3 * 0x108);
-  intValue4 = 0;
-  if (0 < intValue3) {
-    ptrVal7 = (int32_t *)(globalData_0057bba0 + 0x19c);
-    do {
-      if (*ptrVal7 == itemId) {
-        return;
-      }
-      intValue4 = intValue4 + 1;
-      ptrVal7 = ptrVal7 + 0x42;
-    } while (intValue4 < intValue3);
+  for (index = 0; index < *count; index = index + 1) {
+    int32_t * existing = (int32_t *)igi_ptr((uintptr_t)(box_base + 0x19c + index * 0x108));
+    if (existing[0] == item_id) return;
   }
-  uintValue5 = 0xffffffff;
-  *(int32_t *)(charPtr9 + 0x100) = itemId;
-  do {
-    charPtr8 = text;
-    if (uintValue5 == 0) break;
-    uintValue5 = uintValue5 - 1;
-    charPtr8 = text + 1;
-    charValue2 = *text;
-    text = charPtr8;
-  } while (charValue2 != '\0');
-  uintValue5 = ~uintValue5;
-  charPtr8 = charPtr8 - uintValue5;
-  for (uintValue6 = uintValue5 >> 2; uintValue6 != 0; uintValue6 = uintValue6 - 1) {
-    *(uint32_t *)charPtr9 = *(uint32_t *)charPtr8;
-    charPtr8 = charPtr8 + 4;
-    charPtr9 = charPtr9 + 4;
+  {
+    char * entry = (char *)igi_ptr((uintptr_t)(box_base + 0x9c + *count * 0x108));
+    uint32_t name_index;
+    *((int32_t *)igi_ptr((uintptr_t)((entry + 0x100)))) = item_id;
+    for (name_index = 0; ; name_index = name_index + 1) {
+      entry[name_index] = text[name_index];
+      if (text[name_index] == '\0') break;
+    }
   }
-  for (uintValue5 = uintValue5 & 3; uintValue5 != 0; uintValue5 = uintValue5 - 1) {
-    *charPtr9 = *charPtr8;
-    charPtr8 = charPtr8 + 1;
-    charPtr9 = charPtr9 + 1;
-  }
-  *ptrVal1 = *ptrVal1 + 1;
+  *count = *count + 1;
   return;
 
 }

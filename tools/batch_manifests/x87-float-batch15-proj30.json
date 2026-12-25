@@ -1,0 +1,228 @@
+{
+ "name": "x87-float-batch15-proj30",
+ "rows": [
+  {
+   "function": "CarAI_IsNear",
+   "va": "0x004260C0",
+   "module": "vehicle",
+   "case": "near_node_is_reported_within_the_threshold",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\ngraph, nodes, holder, car_ai, holderpos = 0x00B00000, 0x00B00100, 0x00B01000, 0x00B02000, 0x00B03000\nnode = nodes + 0x18\nmem = {\n    graph: bytes(0x80),\n    nodes: bytes(0x180),\n    holder: bytes(0x70),\n    car_ai: bytes(0x60),\n    holderpos: bytes(0x40),\n}\nmem[graph + 0x1C] = struct.pack(\"<H\", 0x0240)\nmem[0x00A77230] = struct.pack(\"<h\", 0x0240)\nmem[0x00A77234] = struct.pack(\"<i\", 0x18)\nmem[graph + 0x58] = struct.pack(\"<i\", 4)\nmem[graph + 0x6C] = struct.pack(\"<I\", nodes)\nmem[node + 0x00] = struct.pack(\"<i\", 1)\nmem[node + 0x08] = struct.pack(\"<3d\", 1.0, 2.0, 3.0)\nmem[node + 0x134] = struct.pack(\"<I\", holder)\nmem[holder + 0x20] = struct.pack(\"<3d\", 0.0, 0.0, 0.0)\nmem[holder + 0x64] = b\"\\x00\"\nmem[car_ai + 0x2C] = struct.pack(\"<I\", graph)\nmem[car_ai + 0x4C] = struct.pack(\"<I\", holderpos)\nmem[holderpos + 0x20] = struct.pack(\"<3d\", 0.5, 1.5, 2.0)\nres = h.check(\"CarAI_IsNear\", args=[car_ai, 1], mem=mem)\nassert res.status == \"IDENTICAL\"\nassert res.oracle_eax == 1\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004260C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Graph with taskType 0x0240 (node size 0x18), one node at (1,2,3) with an unrotated holder at the origin; the car's position block (carAI+0x4C + 0x20) is (0.5,1.5,2.0), so the squared distance is 1.5, below the 150994944.0 threshold at 0x00533648, and the branch returns 1.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "CarAI_IsNear",
+   "va": "0x004260C0",
+   "module": "vehicle",
+   "case": "distant_car_exceeds_the_threshold",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\ngraph, nodes, holder, car_ai, holderpos = 0x00B00000, 0x00B00100, 0x00B01000, 0x00B02000, 0x00B03000\nnode = nodes + 0x18\nmem = {\n    graph: bytes(0x80),\n    nodes: bytes(0x180),\n    holder: bytes(0x70),\n    car_ai: bytes(0x60),\n    holderpos: bytes(0x40),\n}\nmem[graph + 0x1C] = struct.pack(\"<H\", 0x0240)\nmem[0x00A77230] = struct.pack(\"<h\", 0x0240)\nmem[0x00A77234] = struct.pack(\"<i\", 0x18)\nmem[graph + 0x58] = struct.pack(\"<i\", 4)\nmem[graph + 0x6C] = struct.pack(\"<I\", nodes)\nmem[node + 0x00] = struct.pack(\"<i\", 1)\nmem[node + 0x08] = struct.pack(\"<3d\", 1.0, 2.0, 3.0)\nmem[node + 0x134] = struct.pack(\"<I\", holder)\nmem[holder + 0x20] = struct.pack(\"<3d\", 0.0, 0.0, 0.0)\nmem[holder + 0x64] = b\"\\x00\"\nmem[car_ai + 0x2C] = struct.pack(\"<I\", graph)\nmem[car_ai + 0x4C] = struct.pack(\"<I\", holderpos)\nmem[holderpos + 0x20] = struct.pack(\"<3d\", 20000.0, 0.0, 0.0)\nres = h.check(\"CarAI_IsNear\", args=[car_ai, 1], mem=mem)\nassert res.status == \"IDENTICAL\"\nassert res.oracle_eax == 0\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004260C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The same node and graph with the car placed at (20000,0,0): the squared distance 399960001 exceeds the 150994944.0 threshold, so retail takes the other return.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "ComputerMap_InBounds",
+   "va": "0x0046A970",
+   "module": "menu",
+   "case": "position_inside_the_scaled_half_extent",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nlimit_slot, limit_base, position = 0x005BDC68, 0x00B01000, 0x00B00000\nlimits = limit_base + 0x20\nmem = {\n    position: bytes(0x20),\n    limits: bytes(0x20),\n}\nmem[limit_slot] = struct.pack(\"<I\", limit_base)\nmem[limits + 0x00] = struct.pack(\"<d\", 100.0)\nmem[limits + 0x08] = struct.pack(\"<d\", 200.0)\nmem[limits + 0x18] = struct.pack(\"<f\", 0.5)\nmem[position + 0x00] = struct.pack(\"<d\", 1100.0)\nmem[position + 0x08] = struct.pack(\"<d\", 300.0)\nres = h.check(\"ComputerMap_InBounds\", args=[0x00B02000, position], mem=mem, watch={position: 0x20})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046A970, executed in the Unicorn oracle.",
+    "fixture_provenance": "ComputerLimit_Get returns the slot at 0x005BDC68 plus 0x20; the limit block holds the centre (100,200) and a 0.5 factor at +0x18 which scales to a 1024 half extent. The position (1100,300) is 1000 and 100 away, so both bounds accept it and the function returns 1.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "ComputerMap_InBounds",
+   "va": "0x0046A970",
+   "module": "menu",
+   "case": "position_past_the_x_bound_is_rejected",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nlimit_slot, limit_base, position = 0x005BDC68, 0x00B01000, 0x00B00000\nlimits = limit_base + 0x20\nmem = {\n    position: bytes(0x20),\n    limits: bytes(0x20),\n}\nmem[limit_slot] = struct.pack(\"<I\", limit_base)\nmem[limits + 0x00] = struct.pack(\"<d\", 100.0)\nmem[limits + 0x08] = struct.pack(\"<d\", 200.0)\nmem[limits + 0x18] = struct.pack(\"<f\", 0.5)\nmem[position + 0x00] = struct.pack(\"<d\", 1300.0)\nmem[position + 0x08] = struct.pack(\"<d\", 200.0)\nres = h.check(\"ComputerMap_InBounds\", args=[0x00B02000, position], mem=mem, watch={position: 0x20})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046A970, executed in the Unicorn oracle.",
+    "fixture_provenance": "The same limit block with the position at (1300,200): the X offset 1200 is past the 1024 half extent, so retail rejects the position and returns 0.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "ComputerMap_InBounds",
+   "va": "0x0046A970",
+   "module": "menu",
+   "case": "missing_limit_block_accepts_everything",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nlimit_slot, limit_base, position = 0x005BDC68, 0x00B01000, 0x00B00000\nlimits = limit_base + 0x20\nmem = {\n    position: bytes(0x20),\n    limits: bytes(0x20),\n}\nmem[limit_slot] = struct.pack(\"<I\", 0)\nres = h.check(\"ComputerMap_InBounds\", args=[0x00B02000, position], mem=mem, watch={position: 0x20})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046A970, executed in the Unicorn oracle.",
+    "fixture_provenance": "The limit slot at 0x005BDC68 is zero, so ComputerLimit_Get returns NULL and retail takes the early accept branch, returning 1 without reading the position.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "CutScene_UnwrapAngles",
+   "va": "0x004F4940",
+   "module": "cutscene",
+   "case": "second_key_wraps_past_both_pi_limits",
+   "code": "import struct\nkeys, key0, key1 = 0x00B00000, 0x00B00100, 0x00B00200\nblock0, block1 = bytearray(0x60), bytearray(0x60)\nstruct.pack_into(\"<3f\", block0, 0x3C, 3.0, 0.0, 0.5)\nstruct.pack_into(\"<3f\", block1, 0x3C, -3.0, 4.0, -0.25)\nmem = {keys: struct.pack(\"<I\", key0) + bytes(4) + struct.pack(\"<I\", key1) + bytes(4), key0: bytes(block0), key1: bytes(block1)}\nres = h.check(\"CutScene_UnwrapAngles\", args=[keys, 2], mem=mem, watch={key1: 0x60})\nassert res.status == \"IDENTICAL\"\ngot = struct.unpack(\"<3f\", h.emu.read(key1 + 0x3C, 0x0C))\nassert abs(got[0] - 3.2831855) < 1e-5\nassert abs(got[1] + 2.2831855) < 1e-5\nassert got[2] == -0.25\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F4940, executed in the Unicorn oracle.",
+    "fixture_provenance": "Two-key table at 0x00B00000: the first key sits at (3.0,0.0,0.5); the second key's X (-3.0) is more than pi below 3.0 so it gains 2*pi, its Y (4.0) is more than pi above 0.0 so it loses 2*pi, and its Z (-0.25) is already inside the band and is left untouched.",
+    "observables": [
+     "key1+0x3C..key1+0x47"
+    ]
+   }
+  },
+  {
+   "function": "CutScene_UnwrapAngles",
+   "va": "0x004F4940",
+   "module": "cutscene",
+   "case": "single_key_table_keeps_its_angles",
+   "code": "import struct\nkeys, key0 = 0x00B00000, 0x00B00100\nblock0 = bytearray(0x60)\nstruct.pack_into(\"<3f\", block0, 0x3C, 2.0, -2.5, 0.25)\nmem = {keys: struct.pack(\"<I\", key0) + bytes(4), key0: bytes(block0)}\nres = h.check(\"CutScene_UnwrapAngles\", args=[keys, 1], mem=mem, watch={key0: 0x60})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3f\", h.emu.read(key0 + 0x3C, 0x0C)) == (2.0, -2.5, 0.25)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F4940, executed in the Unicorn oracle.",
+    "fixture_provenance": "A single-key table: the loop runs from index 1 to the count, so with count 1 no unwrap iteration happens and the key keeps its stored angles.",
+    "observables": [
+     "key0+0x3C..key0+0x47"
+    ]
+   }
+  },
+  {
+   "function": "BoneObj_LerpVec",
+   "va": "0x004D3160",
+   "module": "anim",
+   "case": "half_blend_between_two_vectors",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nout, from_vec, to_vec = 0x00B00000, 0x00B00100, 0x00B00200\nmem = {out: bytes(0x10), from_vec: struct.pack(\"<3f\", 4.0, 6.0, 8.0), to_vec: struct.pack(\"<3f\", 1.0, 2.0, 3.0)}\nres = h.check(\"BoneObj_LerpVec\", args=[out, from_vec, to_vec, fb(0.5)], mem=mem, watch={out: 0x10})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3f\", h.emu.read(out, 0x0C)) == (2.5, 4.0, 5.5)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D3160, executed in the Unicorn oracle.",
+    "fixture_provenance": "from (4,6,8) to (1,2,3) at blend 0.5: each component is (from - to) * 0.5 + to, and the fitted readings (2.5,4.0,5.5) show each difference, scale and add leg separately.",
+    "observables": [
+     "out+0x00..out+0x0B"
+    ]
+   }
+  },
+  {
+   "function": "BoneObj_LerpVec",
+   "va": "0x004D3160",
+   "module": "anim",
+   "case": "negative_blend_extrapolates_past_the_from_vector",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nout, from_vec, to_vec = 0x00B00000, 0x00B00100, 0x00B00200\nmem = {out: bytes(0x10), from_vec: struct.pack(\"<3f\", 4.0, 6.0, 8.0), to_vec: struct.pack(\"<3f\", 1.0, 2.0, 3.0)}\nres = h.check(\"BoneObj_LerpVec\", args=[out, from_vec, to_vec, fb(-0.25)], mem=mem, watch={out: 0x10})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3f\", h.emu.read(out, 0x0C)) == (0.25, 1.0, 1.75)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D3160, executed in the Unicorn oracle.",
+    "fixture_provenance": "The same vectors with blend -0.25: the negative factor proves the multiply uses the signed argument and yields (0.25,1.0,1.75).",
+    "observables": [
+     "out+0x00..out+0x0B"
+    ]
+   }
+  },
+  {
+   "function": "BandFilter_SetColor",
+   "va": "0x004A2800",
+   "module": "fx",
+   "case": "out_of_range_channels_are_clamped",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nself = 0x00B00000\nmem = {self: bytes(0x80)}\nres = h.check(\"BandFilter_SetColor\", args=[self, fb(1.5), fb(-0.25), fb(0.5)], mem=mem, watch={self: 0x80})\nassert res.status == \"IDENTICAL\"\ngot = struct.unpack(\"<3f\", h.emu.read(self + 0x64, 0x0C))\nassert got == (1.0, 0.0, 0.5)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004A2800, executed in the Unicorn oracle.",
+    "fixture_provenance": "A zeroed filter block with (1.5,-0.25,0.5): the red channel clamps down to 1.0, the green climbs to 0.0 and the blue is stored unchanged, exercising both clamp ends and the pass-through store.",
+    "observables": [
+     "self+0x64..self+0x6F"
+    ]
+   }
+  },
+  {
+   "function": "BandFilter_SetColor",
+   "va": "0x004A2800",
+   "module": "fx",
+   "case": "in_range_channels_are_stored_verbatim",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nself = 0x00B00000\nmem = {self: bytes(0x80)}\nres = h.check(\"BandFilter_SetColor\", args=[self, fb(0.125), fb(0.75), fb(1.25)], mem=mem, watch={self: 0x80})\nassert res.status == \"IDENTICAL\"\ngot = struct.unpack(\"<3f\", h.emu.read(self + 0x64, 0x0C))\nassert got == (0.125, 0.75, 1.0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004A2800, executed in the Unicorn oracle.",
+    "fixture_provenance": "The same block with (0.125,0.75,1.25): the first two land untouched and the third clamps to 1.0, proving the per-channel bound tests are not shared.",
+    "observables": [
+     "self+0x64..self+0x6F"
+    ]
+   }
+  },
+  {
+   "function": "TerrainMesh_SetFog",
+   "va": "0x0050FD20",
+   "module": "render",
+   "case": "fog_colour_clamps_and_distance_is_kept",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nrgb_ptr = 0x00B00000\nmem = {rgb_ptr: struct.pack(\"<3f\", 0.25, 1.5, -2.0)}\nres = h.check(\"TerrainMesh_SetFog\", args=[rgb_ptr, fb(100.0)], mem=mem, watch={0x00A7DA30: 0x0C, 0x00A7DA18: 4})\nassert res.status == \"IDENTICAL\"\ncolour = struct.unpack(\"<3f\", h.emu.read(0x00A7DA30, 0x0C))\ndistance = struct.unpack(\"<f\", h.emu.read(0x00A7DA18, 4))[0]\nassert colour == (0.25, 1.0, 0.0)\nassert distance == 100.0\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0050FD20, executed in the Unicorn oracle.",
+    "fixture_provenance": "Colour (0.25,1.5,-2.0) and distance 100: the green and blue channels clamp to 1.0 and 0.0 while red is kept, and the distance is stored unchanged in the fog global.",
+    "observables": [
+     "0x00A7DA30..0x00A7DA3B",
+     "0x00A7DA18..0x00A7DA1B"
+    ]
+   }
+  },
+  {
+   "function": "TerrainMesh_SetFog",
+   "va": "0x0050FD20",
+   "module": "render",
+   "case": "distance_above_the_cap_is_clamped",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nrgb_ptr = 0x00B00000\nmem = {rgb_ptr: struct.pack(\"<3f\", 0.5, 0.25, 0.75)}\nres = h.check(\"TerrainMesh_SetFog\", args=[rgb_ptr, fb(20000.0)], mem=mem, watch={0x00A7DA30: 0x0C, 0x00A7DA18: 4})\nassert res.status == \"IDENTICAL\"\ncolour = struct.unpack(\"<3f\", h.emu.read(0x00A7DA30, 0x0C))\ndistance = struct.unpack(\"<f\", h.emu.read(0x00A7DA18, 4))[0]\nassert colour == (0.5, 0.25, 0.75)\nassert distance == 16384.0\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0050FD20, executed in the Unicorn oracle.",
+    "fixture_provenance": "In-range colour (0.5,0.25,0.75) with distance 20000: every channel is stored as given and the distance saturates at the 16384.0 cap from 0x0053382C.",
+    "observables": [
+     "0x00A7DA30..0x00A7DA3B",
+     "0x00A7DA18..0x00A7DA1B"
+    ]
+   }
+  }
+ ]
+}

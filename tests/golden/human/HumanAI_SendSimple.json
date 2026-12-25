@@ -1,0 +1,97 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanAI_SendSimple_builds_message_and_calls_humanai_send-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5490978,
+      "bytes": "00"
+     },
+     {
+      "addr": 11102952,
+      "bytes": "b0c05200"
+     },
+     {
+      "addr": 11611064,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11669504,
+      "bytes": "00000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7fbae289a1b67aecc72a98ccfb615bf82107cbdb95de466d8830b7287d8df998",
+   "inputs": {
+    "args": [
+     11669504,
+     7,
+     9
+    ],
+    "mem": [
+     {
+      "addr": 5490978,
+      "bytes": "00"
+     },
+     {
+      "addr": 11102952,
+      "bytes": "b0c05200"
+     },
+     {
+      "addr": 11611064,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11669504,
+      "bytes": "00000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanAI_SendSimple:0",
+    "test_node": "tests/native/test_HumanAI_SendSimple.py::test_HumanAI_SendSimple_builds_message_and_calls_humanai_send"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "24664dc1c8ecd4a937eb623e1e925b0c9eff4516825679f3f571d36f742b55ec",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T10:40:03Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "ff4af76ef5f607ae60df69ecc52a75c073c271b2a15978ad7c01691261f92444",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@ca4e0ed0a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4525440,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "human",
+  "nargs": 3,
+  "ret_mask": 0,
+  "signature": "",
+  "source": "src/human/HumanAI_SendSimple.c",
+  "symbol": "HumanAI_SendSimple"
+ }
+}
