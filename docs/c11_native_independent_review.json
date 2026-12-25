@@ -287557,6 +287557,846 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "GraphStream_ReadVec3d",
+   "address": "0x004FA910",
+   "module": "graphstream",
+   "source": "src/graphstream/GraphStream_ReadVec3d.c",
+   "signature": "char GraphStream_ReadVec3d(GraphStream * graphStream, Vec3d * vec3D)",
+   "return_type": "char",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_GraphStream_ReadVec3d.py::test_GraphStream_ReadVec3d"
+   ],
+   "test_files": [
+    "tests/native/test_GraphStream_ReadVec3d.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GraphStream_ReadVec3d.py::test_GraphStream_ReadVec3d": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_GraphStream_ReadVec3d.py"
+    ],
+    "watch": [
+     "tests/native/test_GraphStream_ReadVec3d.py"
+    ],
+    "direct_check": [
+     "tests/native/test_GraphStream_ReadVec3d.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_GraphStream_ReadVec3d.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004FA910: GraphStream_ReadVec3d"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/graphstream/GraphStream_ReadVec3d.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "916ede8df",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_GraphStream_ReadVec3d.py::test_GraphStream_ReadVec3d",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail flushes, reads 0x19 bytes into a 0x1c byte stack block and copies the 24 bytes at block+1 over the destination with six dword moves; the C11 body copies the same 24 bytes out of a guest scratch block. 004fa910 sub esp, 0x1c; 004fa913 push esi; 004fa914 mov esi, dword ptr [esp + 0x24]; 004fa918 push edi; 004fa919 mov eax, dword ptr [esi + 4]; 004fa91c push eax; 004fa91d call 0x4b17c0; 004fa922 mov edx, dword ptr [esi + 4]; 004fa925 lea ecx, [esp + 0xc]; 004fa929 push 0x19; 004fa92b push ecx; 004fa92c push edx; 004fa92d call 0x4b16d0; 004fa932 mov edi, dword ptr [esp + 0x3c]; 004fa936 mov ecx, 6; 004fa93b lea esi, [esp + 0x19]; 004fa93f add esp, 0x10; 004fa942 rep movsd dword ptr es:[edi], dword ptr [esi]; 004fa944 pop edi; 004fa945 mov al, 1; 004fa947 pop esi; 004fa948 add esp, 0x1c; 004fa94b ret",
+    "fixture_provenance": "tests/native/test_GraphStream_ReadVec3d.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and seeds the out buffer non-zero so the store the body performs is compared.",
+    "observables": [
+     "eax (= 1) versus retail",
+     "the 24 bytes at *vec3D: seeded 0xAA, must become the zeroed block's bytes"
+    ],
+    "side_effects": [
+     "File_Flush/File_Read dispatch through the seeded FileOps table on both sides"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The FileOps handlers are a benign in-image callee, so the record keeps the zeroed block's bytes."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "GraphStream_WriteDouble",
+   "address": "0x004FA6A0",
+   "module": "graphstream",
+   "source": "src/graphstream/GraphStream_WriteDouble.c",
+   "signature": "uint32_t GraphStream_WriteDouble(int32_t param1, uint32_t param2, uint32_t param3)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_GraphStream_WriteDouble.py::test_GraphStream_WriteDouble"
+   ],
+   "test_files": [
+    "tests/native/test_GraphStream_WriteDouble.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GraphStream_WriteDouble.py::test_GraphStream_WriteDouble": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_GraphStream_WriteDouble.py"
+    ],
+    "watch": [
+     "tests/native/test_GraphStream_WriteDouble.py"
+    ],
+    "direct_check": [
+     "tests/native/test_GraphStream_WriteDouble.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_GraphStream_WriteDouble.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004FA6A0: GraphStream_WriteDouble"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/graphstream/GraphStream_WriteDouble.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "916ede8df",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_GraphStream_WriteDouble.py::test_GraphStream_WriteDouble",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail flushes and writes a nine byte record: tag 7, then the two dwords of the double through File_Write; the C11 body builds the same record in a guest scratch block. 004fa6a0 sub esp, 0xc; 004fa6a3 mov eax, dword ptr [esp + 0x14]; 004fa6a7 mov ecx, dword ptr [esp + 0x18]; 004fa6ab push esi; 004fa6ac mov esi, dword ptr [esp + 0x14]; 004fa6b0 mov byte ptr [esp + 4], 7; 004fa6b5 mov dword ptr [esp + 5], eax; 004fa6b9 mov edx, dword ptr [esi + 4]; 004fa6bc mov dword ptr [esp + 9], ecx; 004fa6c0 push edx; 004fa6c1 call 0x4b17c0; 004fa6c6 mov ecx, dword ptr [esi + 4]; 004fa6c9 lea eax, [esp + 8]; 004fa6cd push 9; 004fa6cf push eax; 004fa6d0 push ecx; 004fa6d1 call 0x4b1700; 004fa6d6 add esp, 0x10; 004fa6d9 mov al, 1; 004fa6db pop esi; 004fa6dc add esp, 0xc; 004fa6df ret",
+    "fixture_provenance": "tests/native/test_GraphStream_WriteDouble.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+    "observables": [
+     "eax (= 1) versus retail",
+     "both sides reach the File_Write dispatch and return without faulting"
+    ],
+    "side_effects": [
+     "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "GraphStream_WriteShort",
+   "address": "0x004FA5A0",
+   "module": "graphstream",
+   "source": "src/graphstream/GraphStream_WriteShort.c",
+   "signature": "char GraphStream_WriteShort(GraphStream * graphStream, int16_t int16Value)",
+   "return_type": "char",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_GraphStream_WriteShort.py::test_GraphStream_WriteShort"
+   ],
+   "test_files": [
+    "tests/native/test_GraphStream_WriteShort.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GraphStream_WriteShort.py::test_GraphStream_WriteShort": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_GraphStream_WriteShort.py"
+    ],
+    "watch": [
+     "tests/native/test_GraphStream_WriteShort.py"
+    ],
+    "direct_check": [
+     "tests/native/test_GraphStream_WriteShort.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_GraphStream_WriteShort.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004FA5A0: GraphStream_WriteShort"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/graphstream/GraphStream_WriteShort.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "916ede8df",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_GraphStream_WriteShort.py::test_GraphStream_WriteShort",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail flushes and writes a three byte record: tag 3, then the argument word through File_Write; the C11 body builds the same record in a guest scratch block. 004fa5a0 push ecx; 004fa5a1 mov ax, word ptr [esp + 0xc]; 004fa5a6 push esi; 004fa5a7 mov esi, dword ptr [esp + 0xc]; 004fa5ab mov byte ptr [esp + 4], 3; 004fa5b0 mov word ptr [esp + 5], ax; 004fa5b5 mov ecx, dword ptr [esi + 4]; 004fa5b8 push ecx; 004fa5b9 call 0x4b17c0; 004fa5be mov eax, dword ptr [esi + 4]; 004fa5c1 lea edx, [esp + 8]; 004fa5c5 push 3; 004fa5c7 push edx; 004fa5c8 push eax; 004fa5c9 call 0x4b1700; 004fa5ce add esp, 0x10; 004fa5d1 mov al, 1; 004fa5d3 pop esi; 004fa5d4 pop ecx; 004fa5d5 ret",
+    "fixture_provenance": "tests/native/test_GraphStream_WriteShort.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+    "observables": [
+     "eax (= 1) versus retail",
+     "both sides reach the File_Write dispatch and return without faulting"
+    ],
+    "side_effects": [
+     "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "GraphStream_WriteUByte",
+   "address": "0x004FA4E0",
+   "module": "graphstream",
+   "source": "src/graphstream/GraphStream_WriteUByte.c",
+   "signature": "char GraphStream_WriteUByte(GraphStream * graphStream, uint8_t byteValue)",
+   "return_type": "char",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_GraphStream_WriteUByte.py::test_GraphStream_WriteUByte"
+   ],
+   "test_files": [
+    "tests/native/test_GraphStream_WriteUByte.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GraphStream_WriteUByte.py::test_GraphStream_WriteUByte": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_GraphStream_WriteUByte.py"
+    ],
+    "watch": [
+     "tests/native/test_GraphStream_WriteUByte.py"
+    ],
+    "direct_check": [
+     "tests/native/test_GraphStream_WriteUByte.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_GraphStream_WriteUByte.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004FA4E0: GraphStream_WriteUByte"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/graphstream/GraphStream_WriteUByte.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "916ede8df",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_GraphStream_WriteUByte.py::test_GraphStream_WriteUByte",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail flushes and writes a two byte record: tag 0, then the argument byte through File_Write; the C11 body builds the same record in a guest scratch block. 004fa4e0 push ecx; 004fa4e1 mov al, byte ptr [esp + 0xc]; 004fa4e5 push esi; 004fa4e6 mov esi, dword ptr [esp + 0xc]; 004fa4ea mov byte ptr [esp + 6], 0; 004fa4ef mov byte ptr [esp + 7], al; 004fa4f3 mov ecx, dword ptr [esi + 4]; 004fa4f6 push ecx; 004fa4f7 call 0x4b17c0; 004fa4fc mov eax, dword ptr [esi + 4]; 004fa4ff lea edx, [esp + 0xa]; 004fa503 push 2; 004fa505 push edx; 004fa506 push eax; 004fa507 call 0x4b1700; 004fa50c add esp, 0x10; 004fa50f mov al, 1; 004fa511 pop esi; 004fa512 pop ecx; 004fa513 ret",
+    "fixture_provenance": "tests/native/test_GraphStream_WriteUByte.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+    "observables": [
+     "eax (= 1) versus retail",
+     "both sides reach the File_Write dispatch and return without faulting"
+    ],
+    "side_effects": [
+     "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "GraphStream_WriteUInt",
+   "address": "0x004FA5E0",
+   "module": "graphstream",
+   "source": "src/graphstream/GraphStream_WriteUInt.c",
+   "signature": "char GraphStream_WriteUInt(GraphStream * graphStream, uint32_t uintValue)",
+   "return_type": "char",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_GraphStream_WriteUInt.py::test_GraphStream_WriteUInt"
+   ],
+   "test_files": [
+    "tests/native/test_GraphStream_WriteUInt.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GraphStream_WriteUInt.py::test_GraphStream_WriteUInt": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_GraphStream_WriteUInt.py"
+    ],
+    "watch": [
+     "tests/native/test_GraphStream_WriteUInt.py"
+    ],
+    "direct_check": [
+     "tests/native/test_GraphStream_WriteUInt.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_GraphStream_WriteUInt.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004FA5E0: GraphStream_WriteUInt"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/graphstream/GraphStream_WriteUInt.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "916ede8df",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_GraphStream_WriteUInt.py::test_GraphStream_WriteUInt",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail flushes and writes a five byte record: tag 4, then the argument dword through File_Write; the C11 body builds the same record in a guest scratch block. 004fa5e0 sub esp, 8; 004fa5e3 mov eax, dword ptr [esp + 0x10]; 004fa5e7 push esi; 004fa5e8 mov esi, dword ptr [esp + 0x10]; 004fa5ec mov byte ptr [esp + 4], 4; 004fa5f1 mov dword ptr [esp + 5], eax; 004fa5f5 mov ecx, dword ptr [esi + 4]; 004fa5f8 push ecx; 004fa5f9 call 0x4b17c0; 004fa5fe mov eax, dword ptr [esi + 4]; 004fa601 lea edx, [esp + 8]; 004fa605 push 5; 004fa607 push edx; 004fa608 push eax; 004fa609 call 0x4b1700; 004fa60e add esp, 0x10; 004fa611 mov al, 1; 004fa613 pop esi; 004fa614 add esp, 8; 004fa617 ret",
+    "fixture_provenance": "tests/native/test_GraphStream_WriteUInt.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+    "observables": [
+     "eax (= 1) versus retail",
+     "both sides reach the File_Write dispatch and return without faulting"
+    ],
+    "side_effects": [
+     "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "GraphStream_WriteUShort",
+   "address": "0x004FA560",
+   "module": "graphstream",
+   "source": "src/graphstream/GraphStream_WriteUShort.c",
+   "signature": "char GraphStream_WriteUShort(GraphStream * graphStream, uint16_t uint16Value)",
+   "return_type": "char",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_GraphStream_WriteUShort.py::test_GraphStream_WriteUShort"
+   ],
+   "test_files": [
+    "tests/native/test_GraphStream_WriteUShort.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GraphStream_WriteUShort.py::test_GraphStream_WriteUShort": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_GraphStream_WriteUShort.py"
+    ],
+    "watch": [
+     "tests/native/test_GraphStream_WriteUShort.py"
+    ],
+    "direct_check": [
+     "tests/native/test_GraphStream_WriteUShort.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_GraphStream_WriteUShort.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004FA560: GraphStream_WriteUShort"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/graphstream/GraphStream_WriteUShort.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "916ede8df",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_GraphStream_WriteUShort.py::test_GraphStream_WriteUShort",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail flushes and writes a three byte record: tag 2, then the argument word through File_Write; the C11 body builds the same record in a guest scratch block. 004fa560 push ecx; 004fa561 mov ax, word ptr [esp + 0xc]; 004fa566 push esi; 004fa567 mov esi, dword ptr [esp + 0xc]; 004fa56b mov byte ptr [esp + 4], 2; 004fa570 mov word ptr [esp + 5], ax; 004fa575 mov ecx, dword ptr [esi + 4]; 004fa578 push ecx; 004fa579 call 0x4b17c0; 004fa57e mov eax, dword ptr [esi + 4]; 004fa581 lea edx, [esp + 8]; 004fa585 push 3; 004fa587 push edx; 004fa588 push eax; 004fa589 call 0x4b1700; 004fa58e add esp, 0x10; 004fa591 mov al, 1; 004fa593 pop esi; 004fa594 pop ecx; 004fa595 ret",
+    "fixture_provenance": "tests/native/test_GraphStream_WriteUShort.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+    "observables": [
+     "eax (= 1) versus retail",
+     "both sides reach the File_Write dispatch and return without faulting"
+    ],
+    "side_effects": [
+     "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "GraphStream_WriteVec3d",
+   "address": "0x004FA6E0",
+   "module": "graphstream",
+   "source": "src/graphstream/GraphStream_WriteVec3d.c",
+   "signature": "char GraphStream_WriteVec3d(GraphStream * graphStream, const Vec3d * vec3D)",
+   "return_type": "char",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_GraphStream_WriteVec3d.py::test_GraphStream_WriteVec3d"
+   ],
+   "test_files": [
+    "tests/native/test_GraphStream_WriteVec3d.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_GraphStream_WriteVec3d.py::test_GraphStream_WriteVec3d": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_GraphStream_WriteVec3d.py"
+    ],
+    "watch": [
+     "tests/native/test_GraphStream_WriteVec3d.py"
+    ],
+    "direct_check": [
+     "tests/native/test_GraphStream_WriteVec3d.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_GraphStream_WriteVec3d.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004FA6E0: GraphStream_WriteVec3d"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/graphstream/GraphStream_WriteVec3d.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "916ede8df",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_GraphStream_WriteVec3d.py::test_GraphStream_WriteVec3d",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail flushes and writes a 0x19 byte record: tag 8, then the 24 bytes of vector through File_Write; the C11 body builds the same record in a guest scratch block. 004fa6e0 sub esp, 0x1c; 004fa6e3 push esi; 004fa6e4 mov esi, dword ptr [esp + 0x28]; 004fa6e8 push edi; 004fa6e9 mov ecx, 6; 004fa6ee lea edi, [esp + 9]; 004fa6f2 mov byte ptr [esp + 8], 8; 004fa6f7 rep movsd dword ptr es:[edi], dword ptr [esi]; 004fa6f9 mov esi, dword ptr [esp + 0x28]; 004fa6fd mov eax, dword ptr [esi + 4]; 004fa700 push eax; 004fa701 call 0x4b17c0; 004fa706 mov edx, dword ptr [esi + 4]; 004fa709 lea ecx, [esp + 0xc]; 004fa70d push 0x19; 004fa70f push ecx; 004fa710 push edx; 004fa711 call 0x4b1700; 004fa716 add esp, 0x10; 004fa719 mov al, 1; 004fa71b pop edi; 004fa71c pop esi; 004fa71d add esp, 0x1c; 004fa720 ret",
+    "fixture_provenance": "tests/native/test_GraphStream_WriteVec3d.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+    "observables": [
+     "eax (= 1) versus retail",
+     "both sides reach the File_Write dispatch and return without faulting"
+    ],
+    "side_effects": [
+     "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+    ],
+    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -289837,8 +290677,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 858,
-  "VERIFIED_oracle_bucket": 858,
+  "VERIFIED_total": 865,
+  "VERIFIED_oracle_bucket": 865,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -289846,7 +290686,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2514
+  "total_records": 2521
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -289860,7 +290700,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 858,
+  "VERIFIED": 865,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,

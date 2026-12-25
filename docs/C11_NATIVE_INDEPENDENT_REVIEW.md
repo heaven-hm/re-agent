@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 858 |
-| - oracle bucket | 858 |
+| VERIFIED (total) | 865 |
+| - oracle bucket | 865 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 858 |
+| VERIFIED | 865 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10372,6 +10372,90 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The five byte record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are.
 - Notes: 
 
+### `GraphStream_ReadVec3d` @ `0x004FA910`
+
+- Source: `src/graphstream/GraphStream_ReadVec3d.c`
+- Test: `tests/native/test_GraphStream_ReadVec3d.py::test_GraphStream_ReadVec3d`
+- Oracle provenance: Retail flushes, reads 0x19 bytes into a 0x1c byte stack block and copies the 24 bytes at block+1 over the destination with six dword moves; the C11 body copies the same 24 bytes out of a guest scratch block. 004fa910 sub esp, 0x1c; 004fa913 push esi; 004fa914 mov esi, dword ptr [esp + 0x24]; 004fa918 push edi; 004fa919 mov eax, dword ptr [esi + 4]; 004fa91c push eax; 004fa91d call 0x4b17c0; 004fa922 mov edx, dword ptr [esi + 4]; 004fa925 lea ecx, [esp + 0xc]; 004fa929 push 0x19; 004fa92b push ecx; 004fa92c push edx; 004fa92d call 0x4b16d0; 004fa932 mov edi, dword ptr [esp + 0x3c]; 004fa936 mov ecx, 6; 004fa93b lea esi, [esp + 0x19]; 004fa93f add esp, 0x10; 004fa942 rep movsd dword ptr es:[edi], dword ptr [esi]; 004fa944 pop edi; 004fa945 mov al, 1; 004fa947 pop esi; 004fa948 add esp, 0x1c; 004fa94b ret
+- Fixture provenance: tests/native/test_GraphStream_ReadVec3d.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and seeds the out buffer non-zero so the store the body performs is compared.
+- Observables compared: eax (= 1) versus retail, the 24 bytes at *vec3D: seeded 0xAA, must become the zeroed block's bytes
+- Side effects: File_Flush/File_Read dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The FileOps handlers are a benign in-image callee, so the record keeps the zeroed block's bytes.
+- Notes: 
+
+### `GraphStream_WriteDouble` @ `0x004FA6A0`
+
+- Source: `src/graphstream/GraphStream_WriteDouble.c`
+- Test: `tests/native/test_GraphStream_WriteDouble.py::test_GraphStream_WriteDouble`
+- Oracle provenance: Retail flushes and writes a nine byte record: tag 7, then the two dwords of the double through File_Write; the C11 body builds the same record in a guest scratch block. 004fa6a0 sub esp, 0xc; 004fa6a3 mov eax, dword ptr [esp + 0x14]; 004fa6a7 mov ecx, dword ptr [esp + 0x18]; 004fa6ab push esi; 004fa6ac mov esi, dword ptr [esp + 0x14]; 004fa6b0 mov byte ptr [esp + 4], 7; 004fa6b5 mov dword ptr [esp + 5], eax; 004fa6b9 mov edx, dword ptr [esi + 4]; 004fa6bc mov dword ptr [esp + 9], ecx; 004fa6c0 push edx; 004fa6c1 call 0x4b17c0; 004fa6c6 mov ecx, dword ptr [esi + 4]; 004fa6c9 lea eax, [esp + 8]; 004fa6cd push 9; 004fa6cf push eax; 004fa6d0 push ecx; 004fa6d1 call 0x4b1700; 004fa6d6 add esp, 0x10; 004fa6d9 mov al, 1; 004fa6db pop esi; 004fa6dc add esp, 0xc; 004fa6df ret
+- Fixture provenance: tests/native/test_GraphStream_WriteDouble.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.
+- Observables compared: eax (= 1) versus retail, both sides reach the File_Write dispatch and return without faulting
+- Side effects: File_Flush/File_Write dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are.
+- Notes: 
+
+### `GraphStream_WriteShort` @ `0x004FA5A0`
+
+- Source: `src/graphstream/GraphStream_WriteShort.c`
+- Test: `tests/native/test_GraphStream_WriteShort.py::test_GraphStream_WriteShort`
+- Oracle provenance: Retail flushes and writes a three byte record: tag 3, then the argument word through File_Write; the C11 body builds the same record in a guest scratch block. 004fa5a0 push ecx; 004fa5a1 mov ax, word ptr [esp + 0xc]; 004fa5a6 push esi; 004fa5a7 mov esi, dword ptr [esp + 0xc]; 004fa5ab mov byte ptr [esp + 4], 3; 004fa5b0 mov word ptr [esp + 5], ax; 004fa5b5 mov ecx, dword ptr [esi + 4]; 004fa5b8 push ecx; 004fa5b9 call 0x4b17c0; 004fa5be mov eax, dword ptr [esi + 4]; 004fa5c1 lea edx, [esp + 8]; 004fa5c5 push 3; 004fa5c7 push edx; 004fa5c8 push eax; 004fa5c9 call 0x4b1700; 004fa5ce add esp, 0x10; 004fa5d1 mov al, 1; 004fa5d3 pop esi; 004fa5d4 pop ecx; 004fa5d5 ret
+- Fixture provenance: tests/native/test_GraphStream_WriteShort.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.
+- Observables compared: eax (= 1) versus retail, both sides reach the File_Write dispatch and return without faulting
+- Side effects: File_Flush/File_Write dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are.
+- Notes: 
+
+### `GraphStream_WriteUByte` @ `0x004FA4E0`
+
+- Source: `src/graphstream/GraphStream_WriteUByte.c`
+- Test: `tests/native/test_GraphStream_WriteUByte.py::test_GraphStream_WriteUByte`
+- Oracle provenance: Retail flushes and writes a two byte record: tag 0, then the argument byte through File_Write; the C11 body builds the same record in a guest scratch block. 004fa4e0 push ecx; 004fa4e1 mov al, byte ptr [esp + 0xc]; 004fa4e5 push esi; 004fa4e6 mov esi, dword ptr [esp + 0xc]; 004fa4ea mov byte ptr [esp + 6], 0; 004fa4ef mov byte ptr [esp + 7], al; 004fa4f3 mov ecx, dword ptr [esi + 4]; 004fa4f6 push ecx; 004fa4f7 call 0x4b17c0; 004fa4fc mov eax, dword ptr [esi + 4]; 004fa4ff lea edx, [esp + 0xa]; 004fa503 push 2; 004fa505 push edx; 004fa506 push eax; 004fa507 call 0x4b1700; 004fa50c add esp, 0x10; 004fa50f mov al, 1; 004fa511 pop esi; 004fa512 pop ecx; 004fa513 ret
+- Fixture provenance: tests/native/test_GraphStream_WriteUByte.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.
+- Observables compared: eax (= 1) versus retail, both sides reach the File_Write dispatch and return without faulting
+- Side effects: File_Flush/File_Write dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are.
+- Notes: 
+
+### `GraphStream_WriteUInt` @ `0x004FA5E0`
+
+- Source: `src/graphstream/GraphStream_WriteUInt.c`
+- Test: `tests/native/test_GraphStream_WriteUInt.py::test_GraphStream_WriteUInt`
+- Oracle provenance: Retail flushes and writes a five byte record: tag 4, then the argument dword through File_Write; the C11 body builds the same record in a guest scratch block. 004fa5e0 sub esp, 8; 004fa5e3 mov eax, dword ptr [esp + 0x10]; 004fa5e7 push esi; 004fa5e8 mov esi, dword ptr [esp + 0x10]; 004fa5ec mov byte ptr [esp + 4], 4; 004fa5f1 mov dword ptr [esp + 5], eax; 004fa5f5 mov ecx, dword ptr [esi + 4]; 004fa5f8 push ecx; 004fa5f9 call 0x4b17c0; 004fa5fe mov eax, dword ptr [esi + 4]; 004fa601 lea edx, [esp + 8]; 004fa605 push 5; 004fa607 push edx; 004fa608 push eax; 004fa609 call 0x4b1700; 004fa60e add esp, 0x10; 004fa611 mov al, 1; 004fa613 pop esi; 004fa614 add esp, 8; 004fa617 ret
+- Fixture provenance: tests/native/test_GraphStream_WriteUInt.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.
+- Observables compared: eax (= 1) versus retail, both sides reach the File_Write dispatch and return without faulting
+- Side effects: File_Flush/File_Write dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are.
+- Notes: 
+
+### `GraphStream_WriteUShort` @ `0x004FA560`
+
+- Source: `src/graphstream/GraphStream_WriteUShort.c`
+- Test: `tests/native/test_GraphStream_WriteUShort.py::test_GraphStream_WriteUShort`
+- Oracle provenance: Retail flushes and writes a three byte record: tag 2, then the argument word through File_Write; the C11 body builds the same record in a guest scratch block. 004fa560 push ecx; 004fa561 mov ax, word ptr [esp + 0xc]; 004fa566 push esi; 004fa567 mov esi, dword ptr [esp + 0xc]; 004fa56b mov byte ptr [esp + 4], 2; 004fa570 mov word ptr [esp + 5], ax; 004fa575 mov ecx, dword ptr [esi + 4]; 004fa578 push ecx; 004fa579 call 0x4b17c0; 004fa57e mov eax, dword ptr [esi + 4]; 004fa581 lea edx, [esp + 8]; 004fa585 push 3; 004fa587 push edx; 004fa588 push eax; 004fa589 call 0x4b1700; 004fa58e add esp, 0x10; 004fa591 mov al, 1; 004fa593 pop esi; 004fa594 pop ecx; 004fa595 ret
+- Fixture provenance: tests/native/test_GraphStream_WriteUShort.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.
+- Observables compared: eax (= 1) versus retail, both sides reach the File_Write dispatch and return without faulting
+- Side effects: File_Flush/File_Write dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are.
+- Notes: 
+
+### `GraphStream_WriteVec3d` @ `0x004FA6E0`
+
+- Source: `src/graphstream/GraphStream_WriteVec3d.c`
+- Test: `tests/native/test_GraphStream_WriteVec3d.py::test_GraphStream_WriteVec3d`
+- Oracle provenance: Retail flushes and writes a 0x19 byte record: tag 8, then the 24 bytes of vector through File_Write; the C11 body builds the same record in a guest scratch block. 004fa6e0 sub esp, 0x1c; 004fa6e3 push esi; 004fa6e4 mov esi, dword ptr [esp + 0x28]; 004fa6e8 push edi; 004fa6e9 mov ecx, 6; 004fa6ee lea edi, [esp + 9]; 004fa6f2 mov byte ptr [esp + 8], 8; 004fa6f7 rep movsd dword ptr es:[edi], dword ptr [esi]; 004fa6f9 mov esi, dword ptr [esp + 0x28]; 004fa6fd mov eax, dword ptr [esi + 4]; 004fa700 push eax; 004fa701 call 0x4b17c0; 004fa706 mov edx, dword ptr [esi + 4]; 004fa709 lea ecx, [esp + 0xc]; 004fa70d push 0x19; 004fa70f push ecx; 004fa710 push edx; 004fa711 call 0x4b1700; 004fa716 add esp, 0x10; 004fa719 mov al, 1; 004fa71b pop edi; 004fa71c pop esi; 004fa71d add esp, 0x1c; 004fa720 ret
+- Fixture provenance: tests/native/test_GraphStream_WriteVec3d.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.
+- Observables compared: eax (= 1) versus retail, both sides reach the File_Write dispatch and return without faulting
+- Side effects: File_Flush/File_Write dispatch through the seeded FileOps table on both sides
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10474,7 +10558,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2261 retail-evidenced functions; only the entries
+1. Manually inspect the 2268 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
