@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 910 |
-| - oracle bucket | 910 |
+| VERIFIED (total) | 912 |
+| - oracle bucket | 912 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 910 |
+| VERIFIED | 912 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10996,6 +10996,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `AmmoList_Add` @ `0x0047CE00`
+
+- Source: `src/weapon/AmmoList_Add.c`
+- Test: `tests/native/test_AmmoList_Add.py::test_AmmoList_Add`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0047CE00: the body was rewritten from the decompiled pointer walk (ptrVal2 = ptrVal3 + 1) to entry indices over the host-mapped list: find the entry whose id matches, add the amount to its count, append a new entry and bump the count when the id is absent, then clamp - a limit other than -1 turns a negative count into 0 and caps a count at the limit.
+- Fixture provenance: tests/native/test_AmmoList_Add.py seeds an AmmoList buffer (dword count then 3-dword entries of item id, count and limit) in three states (empty, two entries with one limit -1, one entry at its limit) and sweeps four (item, amount) pairs per list: a match, a negative amount, a new id and an amount above the limit.
+- Observables compared: the whole seeded AmmoList buffer for byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the matching entry count or a new entry plus the list count are written into the list buffer
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal2 = ptrVal3 + 1); the index rewrite clears that without changing behaviour.
+
+### `AmmoList_SetLimit` @ `0x0047CE70`
+
+- Source: `src/weapon/AmmoList_SetLimit.c`
+- Test: `tests/native/test_AmmoList_SetLimit.py::test_AmmoList_SetLimit`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0047CE70: the body was rewritten from the decompiled pointer walk (ptrVal2 = ptrVal3 + 2) to entry indices: store the limit into the matching entry or append an entry with the id and limit, then clamp - with a limit other than -1 a negative count becomes 0 and a count above the limit becomes the limit.
+- Fixture provenance: tests/native/test_AmmoList_SetLimit.py seeds an AmmoList buffer in the same three states and sweeps four (item, limit) pairs per list: an update of an existing entry, a limit below the current count, a limit of -1 and a new id.
+- Observables compared: the whole seeded AmmoList buffer for byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the matching entry limit (or a new entry) and the clamped count are written into the list buffer
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal2 = ptrVal3 + 2); the index rewrite clears that without changing behaviour.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -11098,7 +11122,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2313 retail-evidenced functions; only the entries
+1. Manually inspect the 2315 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

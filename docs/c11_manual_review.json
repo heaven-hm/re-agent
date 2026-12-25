@@ -20331,6 +20331,54 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
+  },
+  "AmmoList_Add": {
+   "test_node": "tests/native/test_AmmoList_Add.py::test_AmmoList_Add",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047CE00: the body was rewritten from the decompiled pointer walk (ptrVal2 = ptrVal3 + 1) to entry indices over the host-mapped list: find the entry whose id matches, add the amount to its count, append a new entry and bump the count when the id is absent, then clamp - a limit other than -1 turns a negative count into 0 and caps a count at the limit.",
+   "fixture_provenance": "tests/native/test_AmmoList_Add.py seeds an AmmoList buffer (dword count then 3-dword entries of item id, count and limit) in three states (empty, two entries with one limit -1, one entry at its limit) and sweeps four (item, amount) pairs per list: a match, a negative amount, a new id and an amount above the limit.",
+   "observables": [
+    "the whole seeded AmmoList buffer for byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "the matching entry count or a new entry plus the list count are written into the list buffer"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal2 = ptrVal3 + 1); the index rewrite clears that without changing behaviour.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
+  },
+  "AmmoList_SetLimit": {
+   "test_node": "tests/native/test_AmmoList_SetLimit.py::test_AmmoList_SetLimit",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047CE70: the body was rewritten from the decompiled pointer walk (ptrVal2 = ptrVal3 + 2) to entry indices: store the limit into the matching entry or append an entry with the id and limit, then clamp - with a limit other than -1 a negative count becomes 0 and a count above the limit becomes the limit.",
+   "fixture_provenance": "tests/native/test_AmmoList_SetLimit.py seeds an AmmoList buffer in the same three states and sweeps four (item, limit) pairs per list: an update of an existing entry, a limit below the current count, a limit of -1 and a new id.",
+   "observables": [
+    "the whole seeded AmmoList buffer for byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "the matching entry limit (or a new entry) and the clamped count are written into the list buffer"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal2 = ptrVal3 + 2); the index rewrite clears that without changing behaviour.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",
