@@ -894,4 +894,9 @@ Switch_RemoveSymbols	0x00445980	cdecl	c3 at 0x00445A76 -- `ret` with no immediat
 ToggleBox_Deactivate	0x0041E600	cdecl	c3 at 0x0041E652 -- `ret` with no immediate, cdecl (void ToggleBox_Deactivate(ToggleBox * toggleBox))
 Wire_Deactivate	0x0043F780	cdecl	c3 at 0x0043F7F7 -- `ret` with no immediate, cdecl (void Wire_Deactivate(Wire * wire))
 MenuScreen_Deactivate	0x00422200	cdecl	c3 at 0x0042225B -- `ret` with no immediate, cdecl (void MenuScreen_Deactivate(MenuScreen * menuScreen))
+WeaponType_FindByKey	0x00413C00	cdecl	jmp at 0x00413C4D -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+PhysicsObjType_Find	0x004EE140	cdecl	jmp at 0x004EE188 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Asm_Unescape	0x004BB110	cdecl	jmp at 0x004BB147 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+WeaponConfigContainer_Create	0x00407B50	cdecl	ret at 0x00407B81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+SoundSysDefParent_Create	0x004E6000	cdecl	ret at 0x004E602C -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 Anim_SetTime	0x004D65B0	cdecl	c3 at 0x004D65C9 -- `ret` with no immediate, cdecl (void Anim_SetTime(BoneObj * boneObj, int intValue, float floatValue))

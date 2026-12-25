@@ -1,0 +1,387 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Asm_Unescape-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "222200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "00eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "41f2b51ad1aafacecde7ab6cb777cc8fd4f72075bd2ad29c7f120269c1a0b0be",
+   "inputs": {
+    "args": [
+     33554480,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "222200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Asm_Unescape:0",
+    "test_node": "tests/native/test_Asm_Unescape.py::test_Asm_Unescape"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Asm_Unescape-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "226162632200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "61626300eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "aa62b6f461db38b7ccfd94909b989030be4755fe3615d19b5c1f4a105baec6d3",
+   "inputs": {
+    "args": [
+     33554480,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "226162632200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Asm_Unescape:1",
+    "test_node": "tests/native/test_Asm_Unescape.py::test_Asm_Unescape"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Asm_Unescape-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "22615c6e622200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "610a6200eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e84c0d39d2a30c84357c17306b38de6784c37894953a59772e55f943b494e5e0",
+   "inputs": {
+    "args": [
+     33554480,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "22615c6e622200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Asm_Unescape:2",
+    "test_node": "tests/native/test_Asm_Unescape.py::test_Asm_Unescape"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Asm_Unescape-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "22615c72622200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "610d6200eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "061b2f1d7981c433f71e9b6a01a51b32b269b99252bc53305a7b89337ff195e3",
+   "inputs": {
+    "args": [
+     33554480,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "22615c72622200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Asm_Unescape:3",
+    "test_node": "tests/native/test_Asm_Unescape.py::test_Asm_Unescape"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Asm_Unescape-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "22615c74622200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "61096200eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "eef84c5d65c5827762fde28ddd857404838c87dd2a60fd977d371db21ae642d0",
+   "inputs": {
+    "args": [
+     33554480,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "22615c74622200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Asm_Unescape:4",
+    "test_node": "tests/native/test_Asm_Unescape.py::test_Asm_Unescape"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Asm_Unescape-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "22615c71622200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "61716200eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "671c5c23cdb65a6c70c9e05ecb82154024452cd3ff87988f468362ef03288e44",
+   "inputs": {
+    "args": [
+     33554480,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "22615c71622200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Asm_Unescape:5",
+    "test_node": "tests/native/test_Asm_Unescape.py::test_Asm_Unescape"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Asm_Unescape-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "22782200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "7800eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cb3c7c760b4352f0c3018b2f5456086a647dbbc574803625f54af2e4963bc129",
+   "inputs": {
+    "args": [
+     33554480,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "22782200cccccccccccccccc"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Asm_Unescape:6",
+    "test_node": "tests/native/test_Asm_Unescape.py::test_Asm_Unescape"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0d328bb6fa1f41acacd63c8949fd6a3d424226b6558fd17ef4d7558d4c1ab16e",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T05:30:04Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "69150fca633fcbd5107d50b0ad569cfda97c8cd5c0aeec813eb6cb119c71c8b5",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@dde0e69c3"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4960528,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "asm",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Asm_Unescape(char * dst, const char * src)",
+  "source": "src/asm/Asm_Unescape.c",
+  "symbol": "Asm_Unescape"
+ }
+}
