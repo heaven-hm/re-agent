@@ -876,3 +876,12 @@ WaterMesh_Light	0x0052E180	cdecl	c3 at 0x0052E2C5 -- `ret` with no immediate, cd
 Missile_CopyParts	0x00429EF0	cdecl	c3 at 0x00429F7D -- `ret` with no immediate, cdecl
 AmmoList_Add	0x0047CE00	cdecl	ret at 0x0047CE4E -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 AmmoList_SetLimit	0x0047CE70	cdecl	ret at 0x0047CEBF -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Door_RemoveSymbols	0x00447BE0	cdecl	c3 at 0x00447CF4 -- `ret` with no immediate, cdecl (void Door_RemoveSymbols(Door * door))
+EditVariable_Deactivate	0x00488B30	cdecl	c3 at 0x00488B82 -- `ret` with no immediate, cdecl (void EditVariable_Deactivate(EditVariable * editVariable))
+ExplodeObject_UnregisterVarsHandler	0x00481FF0	cdecl	c3 at 0x00482042 -- `ret` with no immediate, cdecl (void ExplodeObject_UnregisterVarsHandler(ExplodeObject * explodeObject))
+GuardGenerator_Deactivate	0x004884D0	cdecl	c3 at 0x0048855C -- `ret` with no immediate, cdecl (void GuardGenerator_Deactivate(GuardGenerator * guardGenerator))
+HumanAI_RemoveSymbols	0x004507D0	cdecl	c3 at 0x00450822 -- `ret` with no immediate, cdecl (void HumanAI_RemoveSymbols(HumanAI * humanAI))
+Human_UnregisterVarsHandler	0x004608D0	cdecl	c3 at 0x00460940 -- `ret` with no immediate, cdecl (void Human_UnregisterVarsHandler(Human * human2))
+InputBox_Deactivate	0x0041DB90	cdecl	c3 at 0x0041DBE2 -- `ret` with no immediate, cdecl (void InputBox_Deactivate(InputBox * inputBox))
+ListBox_Deactivate	0x0041F240	cdecl	c3 at 0x0041F292 -- `ret` with no immediate, cdecl (void ListBox_Deactivate(ListBox * listBox2))
+StatusMessage_Deactivate	0x00485870	cdecl	c3 at 0x00485941 -- `ret` with no immediate, cdecl (void StatusMessage_Deactivate(StatusMessage * statusMessage))
