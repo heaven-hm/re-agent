@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 839 |
-| - oracle bucket | 839 |
+| VERIFIED (total) | 840 |
+| - oracle bucket | 840 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 839 |
+| VERIFIED | 840 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10144,6 +10144,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The symbols.tsv CFG gate row is FAIL (slot scan plus a rep movsd clone) and the tools/gate_fail_differential_evidence.txt row clears it as DIFFERENTIAL_VERIFIED; the decompiled body assigned pointer arithmetic (entryOffset = entryOffset + 1) and returned 0 where retail leaves the slot index in eax, so the body was rewritten to igi_ptr() indexing and returns the slot.
 
+### `AreaActivate_Run` @ `0x005048A0`
+
+- Source: `src/world/AreaActivate_Run.c`
+- Test: `tests/native/test_AreaActivate_Run.py::test_AreaActivate_Run_calls_list_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005048A0: 5048a0: 83 ec 08                     	sub	esp, 0x8; 5048a3: 53                           	push	ebx; 5048a4: 55                           	push	ebp; 5048a5: 56                           	push	esi; 5048a6: 8b 74 24 18                  	mov	esi, dword ptr [esp + 0x18]; 5048aa: 33 ed                        	xor	ebp, ebp; 5048ac: 57                           	push	edi; 5048ad: 89 ae a8 00 00 00            	mov	dword ptr [esi + 0xa8], ebp; 5048b3: 89 74 24 10                  	mov	dword ptr [esp + 0x10], esi; 5048b7: 89 6c 24 14                  	mov	dword ptr [esp + 0x14], ebp; 5048bb: 33 db                        	xor	ebx, ebx; 5048bd: bf 48 a6 a7 00               	mov	edi, 0xa7a648; 5048c2: b8 01 00 00 00               	mov	eax, 0x1; 5048c7: 8b cb                        	mov	ecx, ebx; 5048c9: d3 e0                        	shl	eax, cl; 5048cb: 85 86 ac 00 00 00            	test	dword ptr [esi + 0xac], eax; 5048d1: 74 20                        	je	0x5048f3 <.text+0x1038f3>; 5048d3: 8d 4c 24 10                  	lea	ecx, [esp + 0x10]; 5048d7: 51                           	push	ecx; 5048d8: ff 17                        	call	dword ptr [edi]; 5048da: 8b 54 24 18                  	mov	edx, dword ptr [esp + 0x18]; 5048de: 8b 86 a8 00 00 00            	mov	eax, dword ptr [esi + 0xa8]; 5048e4: 83 c4 04                     	add	esp, 0x4; 5048e7: 03 c2                        	add	eax, edx; 5048e9: 89 86 a8 00 00 00            	mov	dword ptr [esi + 0xa8], eax; 5048ef: 89 6c 24 14                  	mov	dword ptr [esp + 0x14], ebp; 5048f3: 83 c7 0c                     	add	edi, 0xc; 5048f6: 43                           	inc	ebx; 5048f7: 81 ff bc a7 a7 00            	cmp	edi, 0xa7a7bc; 5048fd: 7c c3                        	jl	0x5048c2 <.text+0x1038c2>; 5048ff: 8b 4e 08                     	mov	ecx, dword ptr [esi + 0x8]; 504902: 39 29                        	cmp	dword ptr [ecx], ebp; 504904: 74 59                        	je	0x50495f <.text+0x10395f>; 504906: 3b cd                        	cmp	ecx, ebp; 504908: 74 55                        	je	0x50495f <.text+0x10395f>; 50490a: 8b 15 e0 a7 af 00            	mov	edx, dword ptr [0xafa7e0]; 504910: 8b 31                        	mov	esi, dword ptr [ecx]; 504912: 3b f5                        	cmp	esi, ebp; 504914: 74 0a                        	je	0x504920 <.text+0x103920>; 504916: 8b 06                        	mov	eax, dword ptr [esi]; 504918: f7 d8                        	neg	eax; 50491a: 1b c0                        	sbb	eax, eax; 50491c: 23 c6                        	and	eax, esi; 50491e: eb 02                        	jmp	0x504922 <.text+0x103922>; 504920: 33 c0                        	xor	eax, eax; 504922: 89 04 95 e0 a6 af 00         	mov	dword ptr [4*edx + 0xafa6e0], eax; 504929: 42                           	inc	edx; 50492a: 33 c0                        	xor	eax, eax; 50492c: 89 15 e0 a7 af 00            	mov	dword ptr [0xafa7e0], edx; 504932: 66 8b 41 1c                  	mov	ax, word ptr [ecx + 0x1c]; 504936: 8b 04 85 e0 70 a9 00         	mov	eax, dword ptr [4*eax + 0xa970e0]; 50493d: 3b c5                        	cmp	eax, ebp; 50493f: 74 0c                        	je	0x50494d <.text+0x10394d>; 504941: 51                           	push	ecx; 504942: ff d0                        	call	eax; 504944: 8b 15 e0 a7 af 00            	mov	edx, dword ptr [0xafa7e0]; 50494a: 83 c4 04                     	add	esp, 0x4; 50494d: 8b 0c 95 dc a6 af 00         	mov	ecx, dword ptr [4*edx + 0xafa6dc]; 504954: 4a                           	dec	edx; 504955: 3b cd                        	cmp	ecx, ebp; 504957: 89 15 e0 a7 af 00            	mov	dword ptr [0xafa7e0], edx; 50495d: 75 b1                        	jne	0x504910 <.text+0x103910>; 50495f: 5f                           	pop	edi; 504960: 5e                           	pop	esi; 504961: 5d                           	pop	ebp; 504962: 5b                           	pop	ebx; 504963: 83 c4 08                     	add	esp, 0x8; 504966: c3                           	ret; 504967: 90                           	nop; 504968: 90                           	nop; 504969: 90                           	nop; 50496a: 90                           	nop; 50496b: 90                           	nop; 50496c: 90                           	nop; 50496d: 90                           	nop; 50496e: 90                           	nop; 50496f: 90                           	nop.
+- Fixture provenance: Seeds an area whose +8 points to a list-head cell with event index 7 and a terminal node, with the 0x00A970E0 handler slot faked and the activation flag word at +0xAC left clear. A second case makes the list head terminal only.
+- Observables compared: the list handler receives the list-head pointer; the empty-list case makes no handler call.
+- Side effects: uses scratch_alloc for the activation callback pointer, walks the 0x00A7A648 flag table, then walks the object+8 list through the 0x00A970E0 table with the 0x00AFA6E0 depth stack.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10246,7 +10258,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2242 retail-evidenced functions; only the entries
+1. Manually inspect the 2243 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
