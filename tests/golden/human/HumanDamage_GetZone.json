@@ -1,0 +1,373 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanDamage_GetZone-0",
+   "expected": {
+    "eax": 305419896,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4f7e79f05fbc3a2a83d86d1582e9fbe47cdf921e86b5ce6a2121664dbfbc57f7",
+   "inputs": {
+    "args": [
+     33554448,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanDamage_GetZone:0",
+    "test_node": "tests/native/test_HumanDamage_GetZone.py::test_HumanDamage_GetZone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanDamage_GetZone-1",
+   "expected": {
+    "eax": 305419912,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f1273a9bea56a279c4df09604d660ac2691f4100a51b2da6ef2c54ddd1eed034",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanDamage_GetZone:1",
+    "test_node": "tests/native/test_HumanDamage_GetZone.py::test_HumanDamage_GetZone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanDamage_GetZone-2",
+   "expected": {
+    "eax": 305419928,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1866c592d01b6e07ae37e1a7e39dc69953e08d51da1e61bea906034b3d5eff72",
+   "inputs": {
+    "args": [
+     33554448,
+     2
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanDamage_GetZone:2",
+    "test_node": "tests/native/test_HumanDamage_GetZone.py::test_HumanDamage_GetZone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanDamage_GetZone-3",
+   "expected": {
+    "eax": 305419880,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f54b3584a424a2e7c3406f715144fd6c3619ac57c4a3a9bf0a05cf747a90b573",
+   "inputs": {
+    "args": [
+     33554448,
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanDamage_GetZone:3",
+    "test_node": "tests/native/test_HumanDamage_GetZone.py::test_HumanDamage_GetZone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanDamage_GetZone-4",
+   "expected": {
+    "eax": 305419864,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6500a1155ca6597ee3efa72fac189f6ff14010f4dbfca2c75cfaeca2eff55ae3",
+   "inputs": {
+    "args": [
+     33554448,
+     -2
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanDamage_GetZone:4",
+    "test_node": "tests/native/test_HumanDamage_GetZone.py::test_HumanDamage_GetZone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanDamage_GetZone-5",
+   "expected": {
+    "eax": 305419880,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2dab4906d30b0921db94876ad132ab7d4b45ea2601ef6571c404e0c248b6eaed",
+   "inputs": {
+    "args": [
+     33554448,
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanDamage_GetZone:5",
+    "test_node": "tests/native/test_HumanDamage_GetZone.py::test_HumanDamage_GetZone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanDamage_GetZone-6",
+   "expected": {
+    "eax": 305419896,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f2defc462b579c40b8eeecb894eec27e04496b8865053791ce0c024603331a4f",
+   "inputs": {
+    "args": [
+     33554448,
+     -2147483648
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanDamage_GetZone:6",
+    "test_node": "tests/native/test_HumanDamage_GetZone.py::test_HumanDamage_GetZone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_HumanDamage_GetZone-7",
+   "expected": {
+    "eax": 305419896,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c46d1b1bfb26faa6347b6616f736e226da8a0e16d5b33e1631c7f1f2d5743b98",
+   "inputs": {
+    "args": [
+     33554448,
+     268435456
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaabbbbbbbb78563412ddddddddeeeeeeeeffffffff1111111122222222"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanDamage_GetZone:7",
+    "test_node": "tests/native/test_HumanDamage_GetZone.py::test_HumanDamage_GetZone"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "2e1b0e7105e1e2072040eb923d0e7d0971ea0008f3839e3267cfee6ed1979ab9",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:42:57Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4759056,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/human/HumanDamage_GetZone.c",
+  "symbol": "HumanDamage_GetZone"
+ }
+}

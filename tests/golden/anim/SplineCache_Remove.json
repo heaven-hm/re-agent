@@ -1,0 +1,239 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SplineCache_Remove[4660]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7472472,
+      "bytes": "00000000555500000000000077770000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "02bb89b9740f983235cdd50735db43ecfe51f3dc16d0c999765748541be670df",
+   "inputs": {
+    "args": [
+     4660
+    ],
+    "mem": [
+     {
+      "addr": 7472472,
+      "bytes": "34120000555500006666000077770000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineCache_Remove:0",
+    "test_node": "tests/native/test_SplineCache_Remove.py::test_SplineCache_Remove[4660]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplineCache_Remove[21845]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7472472,
+      "bytes": "34120000555500006666000077770000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b9dc84a765735bcdab133ce5581101f8928028b9909f604f5ab8ab223aebc2c7",
+   "inputs": {
+    "args": [
+     21845
+    ],
+    "mem": [
+     {
+      "addr": 7472472,
+      "bytes": "34120000555500006666000077770000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineCache_Remove:1",
+    "test_node": "tests/native/test_SplineCache_Remove.py::test_SplineCache_Remove[21845]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplineCache_Remove[26214]-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7472472,
+      "bytes": "34120000555500006666000077770000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "54259a73b0175302ae5048463f923a4fcf210fbae3e3332d88a8bfdfb4143982",
+   "inputs": {
+    "args": [
+     26214
+    ],
+    "mem": [
+     {
+      "addr": 7472472,
+      "bytes": "34120000555500006666000077770000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineCache_Remove:2",
+    "test_node": "tests/native/test_SplineCache_Remove.py::test_SplineCache_Remove[26214]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplineCache_Remove[30583]-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7472472,
+      "bytes": "34120000555500006666000077770000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5cbc23de7e969539093426c1441e7d5bd6afe81f79f95f44a7a438f987f304cf",
+   "inputs": {
+    "args": [
+     30583
+    ],
+    "mem": [
+     {
+      "addr": 7472472,
+      "bytes": "34120000555500006666000077770000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineCache_Remove:3",
+    "test_node": "tests/native/test_SplineCache_Remove.py::test_SplineCache_Remove[30583]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplineCache_Remove[39321]-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7472472,
+      "bytes": "34120000555500006666000077770000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cc4ed4d3eff92231d70c37c553d4d3bd4fb081efb6ba2f585edd77a3ef10ca09",
+   "inputs": {
+    "args": [
+     39321
+    ],
+    "mem": [
+     {
+      "addr": 7472472,
+      "bytes": "34120000555500006666000077770000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplineCache_Remove:4",
+    "test_node": "tests/native/test_SplineCache_Remove.py::test_SplineCache_Remove[39321]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "2305b8610616a51b57c2e5e1f078a15a4acf0252c39774ba4c098e37c34e8b66",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:36:30Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4825104,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "anim",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void SplineCache_Remove(void * obj)",
+  "source": "src/anim/SplineCache_Remove.c",
+  "symbol": "SplineCache_Remove"
+ }
+}

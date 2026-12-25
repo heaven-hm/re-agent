@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Param_Range0100-0",
+   "expected": {
+    "eax": 10972136,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972136,
+      "bytes": "000000000000c842"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f24a28f5f341f848e2ff64dc4b6e7b0610e008dab27b14cc79392f8e2a4ff713",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10972136,
+      "bytes": "0000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Param_Range0100:0",
+    "test_node": "tests/native/test_Param_Range0100.py::test_Param_Range0100"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5b754a1e5bddfdda58e91ba69cc76e2580d1f93aa2513554de94059e66dbb493",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:54:16Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5184688,
+  "arg_is_ptr": [],
+  "module": "script",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Param_Range0100.c",
+  "symbol": "Param_Range0100"
+ }
+}

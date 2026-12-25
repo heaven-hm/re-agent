@@ -1,0 +1,965 @@
+{
+ "cases": [
+  {
+   "case_id": "test_StatusMessageScreen_Clear[0]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "00"
+     },
+     {
+      "addr": 33558652,
+      "bytes": "00"
+     },
+     {
+      "addr": 33562792,
+      "bytes": "00"
+     },
+     {
+      "addr": 33566932,
+      "bytes": "00"
+     },
+     {
+      "addr": 33571072,
+      "bytes": "00"
+     },
+     {
+      "addr": 33575212,
+      "bytes": "00"
+     },
+     {
+      "addr": 33579352,
+      "bytes": "00"
+     },
+     {
+      "addr": 33583492,
+      "bytes": "00"
+     },
+     {
+      "addr": 33587632,
+      "bytes": "00"
+     },
+     {
+      "addr": 33591772,
+      "bytes": "00"
+     },
+     {
+      "addr": 33595912,
+      "bytes": "00"
+     },
+     {
+      "addr": 33600052,
+      "bytes": "00"
+     },
+     {
+      "addr": 33604192,
+      "bytes": "00"
+     },
+     {
+      "addr": 33608332,
+      "bytes": "00"
+     },
+     {
+      "addr": 33612472,
+      "bytes": "00"
+     },
+     {
+      "addr": 33616612,
+      "bytes": "00"
+     },
+     {
+      "addr": 33620752,
+      "bytes": "00"
+     },
+     {
+      "addr": 33624892,
+      "bytes": "00"
+     },
+     {
+      "addr": 33629032,
+      "bytes": "00"
+     },
+     {
+      "addr": 33633172,
+      "bytes": "00"
+     },
+     {
+      "addr": 33637312,
+      "bytes": "00"
+     },
+     {
+      "addr": 33641452,
+      "bytes": "00"
+     },
+     {
+      "addr": 33645592,
+      "bytes": "00"
+     },
+     {
+      "addr": 33649732,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cb19a94be9535ba896ea2cf775c19ec77a528e1b6799c613eb7f00088c2e58e5",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "00"
+     },
+     {
+      "addr": 33558652,
+      "bytes": "00"
+     },
+     {
+      "addr": 33562792,
+      "bytes": "00"
+     },
+     {
+      "addr": 33566932,
+      "bytes": "00"
+     },
+     {
+      "addr": 33571072,
+      "bytes": "00"
+     },
+     {
+      "addr": 33575212,
+      "bytes": "00"
+     },
+     {
+      "addr": 33579352,
+      "bytes": "00"
+     },
+     {
+      "addr": 33583492,
+      "bytes": "00"
+     },
+     {
+      "addr": 33587632,
+      "bytes": "00"
+     },
+     {
+      "addr": 33591772,
+      "bytes": "00"
+     },
+     {
+      "addr": 33595912,
+      "bytes": "00"
+     },
+     {
+      "addr": 33600052,
+      "bytes": "00"
+     },
+     {
+      "addr": 33604192,
+      "bytes": "00"
+     },
+     {
+      "addr": 33608332,
+      "bytes": "00"
+     },
+     {
+      "addr": 33612472,
+      "bytes": "00"
+     },
+     {
+      "addr": 33616612,
+      "bytes": "00"
+     },
+     {
+      "addr": 33620752,
+      "bytes": "00"
+     },
+     {
+      "addr": 33624892,
+      "bytes": "00"
+     },
+     {
+      "addr": 33629032,
+      "bytes": "00"
+     },
+     {
+      "addr": 33633172,
+      "bytes": "00"
+     },
+     {
+      "addr": 33637312,
+      "bytes": "00"
+     },
+     {
+      "addr": 33641452,
+      "bytes": "00"
+     },
+     {
+      "addr": 33645592,
+      "bytes": "00"
+     },
+     {
+      "addr": 33649732,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "StatusMessageScreen_Clear:0",
+    "test_node": "tests/native/test_StatusMessageScreen_Clear.py::test_StatusMessageScreen_Clear[0]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_StatusMessageScreen_Clear[85]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555500555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "00"
+     },
+     {
+      "addr": 33558652,
+      "bytes": "00"
+     },
+     {
+      "addr": 33562792,
+      "bytes": "00"
+     },
+     {
+      "addr": 33566932,
+      "bytes": "00"
+     },
+     {
+      "addr": 33571072,
+      "bytes": "00"
+     },
+     {
+      "addr": 33575212,
+      "bytes": "00"
+     },
+     {
+      "addr": 33579352,
+      "bytes": "00"
+     },
+     {
+      "addr": 33583492,
+      "bytes": "00"
+     },
+     {
+      "addr": 33587632,
+      "bytes": "00"
+     },
+     {
+      "addr": 33591772,
+      "bytes": "00"
+     },
+     {
+      "addr": 33595912,
+      "bytes": "00"
+     },
+     {
+      "addr": 33600052,
+      "bytes": "00"
+     },
+     {
+      "addr": 33604192,
+      "bytes": "00"
+     },
+     {
+      "addr": 33608332,
+      "bytes": "00"
+     },
+     {
+      "addr": 33612472,
+      "bytes": "00"
+     },
+     {
+      "addr": 33616612,
+      "bytes": "00"
+     },
+     {
+      "addr": 33620752,
+      "bytes": "00"
+     },
+     {
+      "addr": 33624892,
+      "bytes": "00"
+     },
+     {
+      "addr": 33629032,
+      "bytes": "00"
+     },
+     {
+      "addr": 33633172,
+      "bytes": "00"
+     },
+     {
+      "addr": 33637312,
+      "bytes": "00"
+     },
+     {
+      "addr": 33641452,
+      "bytes": "00"
+     },
+     {
+      "addr": 33645592,
+      "bytes": "00"
+     },
+     {
+      "addr": 33649732,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a40f26579c2e2f332e40519be8d7fae47e12dcd9736b32f07d1297b6ba7233bb",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555555"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "00"
+     },
+     {
+      "addr": 33558652,
+      "bytes": "00"
+     },
+     {
+      "addr": 33562792,
+      "bytes": "00"
+     },
+     {
+      "addr": 33566932,
+      "bytes": "00"
+     },
+     {
+      "addr": 33571072,
+      "bytes": "00"
+     },
+     {
+      "addr": 33575212,
+      "bytes": "00"
+     },
+     {
+      "addr": 33579352,
+      "bytes": "00"
+     },
+     {
+      "addr": 33583492,
+      "bytes": "00"
+     },
+     {
+      "addr": 33587632,
+      "bytes": "00"
+     },
+     {
+      "addr": 33591772,
+      "bytes": "00"
+     },
+     {
+      "addr": 33595912,
+      "bytes": "00"
+     },
+     {
+      "addr": 33600052,
+      "bytes": "00"
+     },
+     {
+      "addr": 33604192,
+      "bytes": "00"
+     },
+     {
+      "addr": 33608332,
+      "bytes": "00"
+     },
+     {
+      "addr": 33612472,
+      "bytes": "00"
+     },
+     {
+      "addr": 33616612,
+      "bytes": "00"
+     },
+     {
+      "addr": 33620752,
+      "bytes": "00"
+     },
+     {
+      "addr": 33624892,
+      "bytes": "00"
+     },
+     {
+      "addr": 33629032,
+      "bytes": "00"
+     },
+     {
+      "addr": 33633172,
+      "bytes": "00"
+     },
+     {
+      "addr": 33637312,
+      "bytes": "00"
+     },
+     {
+      "addr": 33641452,
+      "bytes": "00"
+     },
+     {
+      "addr": 33645592,
+      "bytes": "00"
+     },
+     {
+      "addr": 33649732,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "StatusMessageScreen_Clear:1",
+    "test_node": "tests/native/test_StatusMessageScreen_Clear.py::test_StatusMessageScreen_Clear[85]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_StatusMessageScreen_Clear[170]-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa00aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "00"
+     },
+     {
+      "addr": 33558652,
+      "bytes": "00"
+     },
+     {
+      "addr": 33562792,
+      "bytes": "00"
+     },
+     {
+      "addr": 33566932,
+      "bytes": "00"
+     },
+     {
+      "addr": 33571072,
+      "bytes": "00"
+     },
+     {
+      "addr": 33575212,
+      "bytes": "00"
+     },
+     {
+      "addr": 33579352,
+      "bytes": "00"
+     },
+     {
+      "addr": 33583492,
+      "bytes": "00"
+     },
+     {
+      "addr": 33587632,
+      "bytes": "00"
+     },
+     {
+      "addr": 33591772,
+      "bytes": "00"
+     },
+     {
+      "addr": 33595912,
+      "bytes": "00"
+     },
+     {
+      "addr": 33600052,
+      "bytes": "00"
+     },
+     {
+      "addr": 33604192,
+      "bytes": "00"
+     },
+     {
+      "addr": 33608332,
+      "bytes": "00"
+     },
+     {
+      "addr": 33612472,
+      "bytes": "00"
+     },
+     {
+      "addr": 33616612,
+      "bytes": "00"
+     },
+     {
+      "addr": 33620752,
+      "bytes": "00"
+     },
+     {
+      "addr": 33624892,
+      "bytes": "00"
+     },
+     {
+      "addr": 33629032,
+      "bytes": "00"
+     },
+     {
+      "addr": 33633172,
+      "bytes": "00"
+     },
+     {
+      "addr": 33637312,
+      "bytes": "00"
+     },
+     {
+      "addr": 33641452,
+      "bytes": "00"
+     },
+     {
+      "addr": 33645592,
+      "bytes": "00"
+     },
+     {
+      "addr": 33649732,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fdb039f69558f6774c920e28ac2184196c719d9b5fbbca8f0d2b640323eda26a",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "00"
+     },
+     {
+      "addr": 33558652,
+      "bytes": "00"
+     },
+     {
+      "addr": 33562792,
+      "bytes": "00"
+     },
+     {
+      "addr": 33566932,
+      "bytes": "00"
+     },
+     {
+      "addr": 33571072,
+      "bytes": "00"
+     },
+     {
+      "addr": 33575212,
+      "bytes": "00"
+     },
+     {
+      "addr": 33579352,
+      "bytes": "00"
+     },
+     {
+      "addr": 33583492,
+      "bytes": "00"
+     },
+     {
+      "addr": 33587632,
+      "bytes": "00"
+     },
+     {
+      "addr": 33591772,
+      "bytes": "00"
+     },
+     {
+      "addr": 33595912,
+      "bytes": "00"
+     },
+     {
+      "addr": 33600052,
+      "bytes": "00"
+     },
+     {
+      "addr": 33604192,
+      "bytes": "00"
+     },
+     {
+      "addr": 33608332,
+      "bytes": "00"
+     },
+     {
+      "addr": 33612472,
+      "bytes": "00"
+     },
+     {
+      "addr": 33616612,
+      "bytes": "00"
+     },
+     {
+      "addr": 33620752,
+      "bytes": "00"
+     },
+     {
+      "addr": 33624892,
+      "bytes": "00"
+     },
+     {
+      "addr": 33629032,
+      "bytes": "00"
+     },
+     {
+      "addr": 33633172,
+      "bytes": "00"
+     },
+     {
+      "addr": 33637312,
+      "bytes": "00"
+     },
+     {
+      "addr": 33641452,
+      "bytes": "00"
+     },
+     {
+      "addr": 33645592,
+      "bytes": "00"
+     },
+     {
+      "addr": 33649732,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "StatusMessageScreen_Clear:2",
+    "test_node": "tests/native/test_StatusMessageScreen_Clear.py::test_StatusMessageScreen_Clear[170]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_StatusMessageScreen_Clear[255]-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "00"
+     },
+     {
+      "addr": 33558652,
+      "bytes": "00"
+     },
+     {
+      "addr": 33562792,
+      "bytes": "00"
+     },
+     {
+      "addr": 33566932,
+      "bytes": "00"
+     },
+     {
+      "addr": 33571072,
+      "bytes": "00"
+     },
+     {
+      "addr": 33575212,
+      "bytes": "00"
+     },
+     {
+      "addr": 33579352,
+      "bytes": "00"
+     },
+     {
+      "addr": 33583492,
+      "bytes": "00"
+     },
+     {
+      "addr": 33587632,
+      "bytes": "00"
+     },
+     {
+      "addr": 33591772,
+      "bytes": "00"
+     },
+     {
+      "addr": 33595912,
+      "bytes": "00"
+     },
+     {
+      "addr": 33600052,
+      "bytes": "00"
+     },
+     {
+      "addr": 33604192,
+      "bytes": "00"
+     },
+     {
+      "addr": 33608332,
+      "bytes": "00"
+     },
+     {
+      "addr": 33612472,
+      "bytes": "00"
+     },
+     {
+      "addr": 33616612,
+      "bytes": "00"
+     },
+     {
+      "addr": 33620752,
+      "bytes": "00"
+     },
+     {
+      "addr": 33624892,
+      "bytes": "00"
+     },
+     {
+      "addr": 33629032,
+      "bytes": "00"
+     },
+     {
+      "addr": 33633172,
+      "bytes": "00"
+     },
+     {
+      "addr": 33637312,
+      "bytes": "00"
+     },
+     {
+      "addr": 33641452,
+      "bytes": "00"
+     },
+     {
+      "addr": 33645592,
+      "bytes": "00"
+     },
+     {
+      "addr": 33649732,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9edccddaddde82bb06b52da5a3afb5cee848f48b7e1cf52e4aaefbf0ff1b79e8",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "00"
+     },
+     {
+      "addr": 33558652,
+      "bytes": "00"
+     },
+     {
+      "addr": 33562792,
+      "bytes": "00"
+     },
+     {
+      "addr": 33566932,
+      "bytes": "00"
+     },
+     {
+      "addr": 33571072,
+      "bytes": "00"
+     },
+     {
+      "addr": 33575212,
+      "bytes": "00"
+     },
+     {
+      "addr": 33579352,
+      "bytes": "00"
+     },
+     {
+      "addr": 33583492,
+      "bytes": "00"
+     },
+     {
+      "addr": 33587632,
+      "bytes": "00"
+     },
+     {
+      "addr": 33591772,
+      "bytes": "00"
+     },
+     {
+      "addr": 33595912,
+      "bytes": "00"
+     },
+     {
+      "addr": 33600052,
+      "bytes": "00"
+     },
+     {
+      "addr": 33604192,
+      "bytes": "00"
+     },
+     {
+      "addr": 33608332,
+      "bytes": "00"
+     },
+     {
+      "addr": 33612472,
+      "bytes": "00"
+     },
+     {
+      "addr": 33616612,
+      "bytes": "00"
+     },
+     {
+      "addr": 33620752,
+      "bytes": "00"
+     },
+     {
+      "addr": 33624892,
+      "bytes": "00"
+     },
+     {
+      "addr": 33629032,
+      "bytes": "00"
+     },
+     {
+      "addr": 33633172,
+      "bytes": "00"
+     },
+     {
+      "addr": 33637312,
+      "bytes": "00"
+     },
+     {
+      "addr": 33641452,
+      "bytes": "00"
+     },
+     {
+      "addr": 33645592,
+      "bytes": "00"
+     },
+     {
+      "addr": 33649732,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "StatusMessageScreen_Clear:3",
+    "test_node": "tests/native/test_StatusMessageScreen_Clear.py::test_StatusMessageScreen_Clear[255]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4c1b94abff778d1fad13a772b0dd589026f1653d0663bae283a62b8a0219ff35",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:46:02Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4745424,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "menu",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "",
+  "source": "src/menu/StatusMessageScreen_Clear.c",
+  "symbol": "StatusMessageScreen_Clear"
+ }
+}

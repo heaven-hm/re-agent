@@ -1,0 +1,679 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Water_FindById-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11014172,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d3e862cec141be8859f6abeabf0228ab06d706a5f1865ef5ac671a4cb6ce261c",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11014172,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Water_FindById:0",
+    "test_node": "tests/native/test_Water_FindById.py::test_Water_FindById"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Water_FindById-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11014172,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b36265ad8c289c6bb1591f56d868be1ac7c3b69c650fcaf1e1cc88dc0dd3f829",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11014172,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Water_FindById:1",
+    "test_node": "tests/native/test_Water_FindById.py::test_Water_FindById"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Water_FindById-2",
+   "expected": {
+    "eax": 33554696,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "07000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "71e0dccb5ba686f37e9e55ab9d86c4d5988581a7d836bb894a4d4beff651d0ef",
+   "inputs": {
+    "args": [
+     5
+    ],
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "07000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Water_FindById:2",
+    "test_node": "tests/native/test_Water_FindById.py::test_Water_FindById"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Water_FindById-3",
+   "expected": {
+    "eax": 33574216,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "07000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7ff00d7e95121013d8104d9d8e68e78b258243ed4d0cda23631637b2a1d5779d",
+   "inputs": {
+    "args": [
+     6
+    ],
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "07000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Water_FindById:3",
+    "test_node": "tests/native/test_Water_FindById.py::test_Water_FindById"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Water_FindById-4",
+   "expected": {
+    "eax": 33593736,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "07000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e4c39825e810de26d61daaa9589d3a0d08983d8550a8b6bb82428213256927ba",
+   "inputs": {
+    "args": [
+     7
+    ],
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "07000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Water_FindById:4",
+    "test_node": "tests/native/test_Water_FindById.py::test_Water_FindById"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Water_FindById-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "07000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "94819fdc7131c919a280b7f48083c3462a999c589628d3f019c9c6509396c4e4",
+   "inputs": {
+    "args": [
+     9
+    ],
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "06000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "07000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Water_FindById:5",
+    "test_node": "tests/native/test_Water_FindById.py::test_Water_FindById"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Water_FindById-6",
+   "expected": {
+    "eax": 33574216,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "08000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3c49329516ae30d9fc49b300f97ef6bc23b0c5c73c2da20af4fad004695c37da",
+   "inputs": {
+    "args": [
+     5
+    ],
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "08000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Water_FindById:6",
+    "test_node": "tests/native/test_Water_FindById.py::test_Water_FindById"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Water_FindById-7",
+   "expected": {
+    "eax": 33574216,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "08000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f65c1b3c661fedbc040e927ebcda2499f285b2b5b2ed4388b0a4f2789cf4c633",
+   "inputs": {
+    "args": [
+     5
+    ],
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c000290980002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 33612976,
+      "bytes": "08000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Water_FindById:7",
+    "test_node": "tests/native/test_Water_FindById.py::test_Water_FindById"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Water_FindById-8",
+   "expected": {
+    "eax": 33554696,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bc5e564bc2dba656f72bbf03504a7fe5887d256b3f540de50016e9a3b78142e7",
+   "inputs": {
+    "args": [
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Water_FindById:8",
+    "test_node": "tests/native/test_Water_FindById.py::test_Water_FindById"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Water_FindById-9",
+   "expected": {
+    "eax": 33574216,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c0002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "ffffff7f"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "903b3e3713cf8be411f75c97d37fa81a27652364c8a815c07e6712bcc060d1aa",
+   "inputs": {
+    "args": [
+     -2147483648
+    ],
+    "mem": [
+     {
+      "addr": 11010560,
+      "bytes": "10000002504c0002"
+     },
+     {
+      "addr": 11014172,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 33573936,
+      "bytes": "ffffff7f"
+     },
+     {
+      "addr": 33593456,
+      "bytes": "00000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Water_FindById:9",
+    "test_node": "tests/native/test_Water_FindById.py::test_Water_FindById"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "51f4aff5b36e30574a15d2a15fbd8340bf1cfac1f2394b26e250d04411a020d0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:42:13Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5346960,
+  "arg_is_ptr": [],
+  "module": "fx",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/fx/Water_FindById.c",
+  "symbol": "Water_FindById"
+ }
+}

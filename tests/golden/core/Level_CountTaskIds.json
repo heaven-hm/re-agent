@@ -1,0 +1,491 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Level_CountTaskIds-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "51ce52119312944fe7689ed174c0be2befa2c5a8af17d6207b5552061f551b3f",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_CountTaskIds:0",
+    "test_node": "tests/native/test_Level_CountTaskIds.py::test_Level_CountTaskIds"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_CountTaskIds-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10950800,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6dc67510751cc8b331bc377a984868b7982e83698415e35bbab4dd359ebeea36",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10950800,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_CountTaskIds:1",
+    "test_node": "tests/native/test_Level_CountTaskIds.py::test_Level_CountTaskIds"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_CountTaskIds-2",
+   "expected": {
+    "eax": 4,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10950800,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950804,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950808,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950812,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c7e130b2a33d970875522423126d97f56b5d0a7e5058e88934395d714a454944",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10950800,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950804,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950808,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950812,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_CountTaskIds:2",
+    "test_node": "tests/native/test_Level_CountTaskIds.py::test_Level_CountTaskIds"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_CountTaskIds-3",
+   "expected": {
+    "eax": 2,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10950800,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950804,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950812,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950816,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cdd62ba45d96fa03be1d57d9879a59ac330403007e10d7ed611cfbd7465b7ed2",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10950800,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950804,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950812,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950816,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_CountTaskIds:3",
+    "test_node": "tests/native/test_Level_CountTaskIds.py::test_Level_CountTaskIds"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_CountTaskIds-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10950804,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950808,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950812,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e8753e1c3e1e98d0d6c81f3f51bb05823fd67c9b349bc482a6824510a1e56edf",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10950804,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950808,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950812,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_CountTaskIds:4",
+    "test_node": "tests/native/test_Level_CountTaskIds.py::test_Level_CountTaskIds"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_CountTaskIds-5",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10950800,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10967176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10967180,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "564705cfeab9caa6a2675efd6754dbc5338bcbe43663b2a9337ce43b78146ad7",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10950800,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10967176,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10967180,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_CountTaskIds:5",
+    "test_node": "tests/native/test_Level_CountTaskIds.py::test_Level_CountTaskIds"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Level_CountTaskIds-6",
+   "expected": {
+    "eax": 8,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10950800,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950804,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950808,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950812,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950816,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950820,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950824,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950828,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3c8a6a7a00a495dcec80a8f931c3a05d8f6a6168d4a0b0c2e42bb5878ccff1fb",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10950800,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950804,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950808,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950812,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950816,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950820,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950824,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 10950828,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "41414141"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Level_CountTaskIds:6",
+    "test_node": "tests/native/test_Level_CountTaskIds.py::test_Level_CountTaskIds"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5c2afff0f48da2f0169e60165fed794d15cf320d69c88e39187de6f1f58f8faf",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:39:40Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5182016,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/Level_CountTaskIds.c",
+  "symbol": "Level_CountTaskIds"
+ }
+}

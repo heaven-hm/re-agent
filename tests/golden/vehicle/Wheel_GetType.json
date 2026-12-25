@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Wheel_GetType-0",
+   "expected": {
+    "eax": 35243,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5750064,
+      "bytes": "ab89"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "da1e84a27e0ce61435882ef597f21f9311d6e4163805525c309445fc1d311759",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5750064,
+      "bytes": "ab89"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Wheel_GetType:0",
+    "test_node": "tests/native/test_Wheel_GetType.py::test_Wheel_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "65be492966ea062580c16eded7a8226fa1d36be3fe3f5b448cb3ecd6632c93c8",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:57:12Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4393296,
+  "arg_is_ptr": [],
+  "module": "vehicle",
+  "nargs": 0,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/vehicle/Wheel_GetType.c",
+  "symbol": "Wheel_GetType"
+ }
+}
