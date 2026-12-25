@@ -1,0 +1,214 @@
+{
+ "name": "x87-float-batch17-proj30",
+ "rows": [
+  {
+   "function": "Soldier_FireRun",
+   "va": "0x0045C0C0",
+   "module": "human",
+   "case": "fire_flag_clear_moves_to_state_1d",
+   "code": "import struct\nsm, human, table = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {sm: bytes(0x40), human: bytes(0x500), table: bytes(0x100)}\nmem[sm + 0x04] = struct.pack(\"<I\", table)\nmem[sm + 0x08] = struct.pack(\"<I\", 0)\nmem[sm + 0x10] = struct.pack(\"<I\", 0x77)\nmem[table + 0x74] = struct.pack(\"<I\", 0x0048F180)\nres = h.check(\"Soldier_FireRun\", args=[sm, human], mem=mem, watch={sm + 0x0C: 12})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x0C, 4))[0] == 119\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x10, 4))[0] == 29\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x14, 4))[0] == 0x0048F180\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C0C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The state machine at 0x00B00000 has its handler table at 0x00B02000 with the 0x74 slot pointing at the 0x0048F180 callback, the current state 0x77 and no flag bits: retail saves 0x77 into +0x0C, writes state 0x1D, stores the handler in +0x14 and calls it with the machine and the human.",
+    "observables": [
+     "sm+0x0C..sm+0x17"
+    ]
+   }
+  },
+  {
+   "function": "Soldier_FireRun",
+   "va": "0x0045C0C0",
+   "module": "human",
+   "case": "third_attack_flag_moves_to_state_22",
+   "code": "import struct\nsm, human, table = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {sm: bytes(0x40), human: bytes(0x500), table: bytes(0x100)}\nmem[sm + 0x04] = struct.pack(\"<I\", table)\nmem[sm + 0x08] = struct.pack(\"<I\", 131076)\nmem[sm + 0x10] = struct.pack(\"<I\", 0x77)\nmem[table + 0x74] = struct.pack(\"<I\", 0x0048F180)\nmem[table + 0x7c] = struct.pack(\"<I\", 0x0048F180)\nmem[table + 0x88] = struct.pack(\"<I\", 0x0048F180)\nres = h.check(\"Soldier_FireRun\", args=[sm, human], mem=mem, watch={sm + 0x0C: 12})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x0C, 4))[0] == 119\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x10, 4))[0] == 34\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x14, 4))[0] == 0x0048F180\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C0C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The same machine with the 0x20000 flag set alongside the 4 bit: the third branch is taken, writing state 0x22 and the 0x88 handler, so the earlier 0x1D branch is proven to be skipped.",
+    "observables": [
+     "sm+0x0C..sm+0x17"
+    ]
+   }
+  },
+  {
+   "function": "SoldierPistol_State22Update",
+   "va": "0x00458EB0",
+   "module": "human",
+   "case": "pistol_fire_clear_flag_moves_to_state_1d",
+   "code": "import struct\nsm, human, table = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {sm: bytes(0x40), human: bytes(0x500), table: bytes(0x100)}\nmem[sm + 0x04] = struct.pack(\"<I\", table)\nmem[sm + 0x08] = struct.pack(\"<I\", 0)\nmem[sm + 0x10] = struct.pack(\"<I\", 0x77)\nmem[table + 0x74] = struct.pack(\"<I\", 0x0048F180)\nres = h.check(\"SoldierPistol_State22Update\", args=[sm, human], mem=mem, watch={sm + 0x0C: 12})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x10, 4))[0] == 29\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x0C, 4))[0] == 0x77\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00458EB0, executed in the Unicorn oracle.",
+    "fixture_provenance": "State machine at 0x00B00000 with handler slot 0x74 holding 0x0048F180, state 0x77 and no flags: retail writes state 0x1D and calls the handler.",
+    "observables": [
+     "sm+0x0C..sm+0x17"
+    ]
+   }
+  },
+  {
+   "function": "SoldierPistol_State22Update",
+   "va": "0x00458EB0",
+   "module": "human",
+   "case": "aim_flag_selects_state_18_and_the_0x60_handler",
+   "code": "import struct\nsm, human, table = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {sm: bytes(0x40), human: bytes(0x500), table: bytes(0x100)}\nmem[sm + 0x04] = struct.pack(\"<I\", table)\nmem[sm + 0x08] = struct.pack(\"<I\", 33554437)\nmem[sm + 0x10] = struct.pack(\"<I\", 0x77)\nmem[table + 0x74] = struct.pack(\"<I\", 0x0048F180)\nmem[table + 0x78] = struct.pack(\"<I\", 0x0048F180)\nmem[table + 0x84] = struct.pack(\"<I\", 0x0048F180)\nmem[table + 0x60] = struct.pack(\"<I\", 0x0048F180)\nmem[table + 0x4c] = struct.pack(\"<I\", 0x0048F180)\nres = h.check(\"SoldierPistol_State22Update\", args=[sm, human], mem=mem, watch={sm + 0x0C: 12})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x10, 4))[0] == 24\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x0C, 4))[0] == 0x77\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00458EB0, executed in the Unicorn oracle.",
+    "fixture_provenance": "With the 0x2000000 and 1 bits set and the 0x200 bit clear, the function reaches the last branch and picks state 0x18 with the 0x60 handler rather than state 0x13.",
+    "observables": [
+     "sm+0x0C..sm+0x17"
+    ]
+   }
+  },
+  {
+   "function": "HumanState_Update10",
+   "va": "0x00409C90",
+   "module": "human",
+   "case": "update10_clear_flag_moves_to_state_1d",
+   "code": "import struct\nsm, human, table = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {sm: bytes(0x40), human: bytes(0x200), table: bytes(0x100)}\nmem[sm + 0x04] = struct.pack(\"<I\", table)\nmem[sm + 0x08] = struct.pack(\"<I\", 0)\nmem[sm + 0x10] = struct.pack(\"<I\", 0x77)\nmem[table + 0x74] = struct.pack(\"<I\", 0x0048F180)\nres = h.check(\"HumanState_Update10\", args=[sm, human], mem=mem, watch={sm + 0x0C: 12})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x10, 4))[0] == 29\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x0C, 4))[0] == 0x77\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00409C90, executed in the Unicorn oracle.",
+    "fixture_provenance": "Player state machine at 0x00B00000 with the 0x74 handler slot at 0x0048F180 and no flags: retail saves state 0x77 and moves to 0x1D through the 0x74 handler.",
+    "observables": [
+     "sm+0x0C..sm+0x17"
+    ]
+   }
+  },
+  {
+   "function": "HumanState_Update10",
+   "va": "0x00409C90",
+   "module": "human",
+   "case": "update10_ladder_flag_moves_to_state_2e",
+   "code": "import struct\nsm, human, table = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {sm: bytes(0x40), human: bytes(0x200), table: bytes(0x100)}\nmem[sm + 0x04] = struct.pack(\"<I\", table)\nmem[sm + 0x08] = struct.pack(\"<I\", 65540)\nmem[sm + 0x10] = struct.pack(\"<I\", 0x77)\nmem[table + 0x74] = struct.pack(\"<I\", 0x0048F180)\nmem[table + 0xb8] = struct.pack(\"<I\", 0x0048F180)\nres = h.check(\"HumanState_Update10\", args=[sm, human], mem=mem, watch={sm + 0x0C: 12})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x10, 4))[0] == 46\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x0C, 4))[0] == 0x77\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00409C90, executed in the Unicorn oracle.",
+    "fixture_provenance": "With the 0x10000 bit set the second branch wins over 0x1D, writing state 0x2E and the 0xB8 handler.",
+    "observables": [
+     "sm+0x0C..sm+0x17"
+    ]
+   }
+  },
+  {
+   "function": "HumanState_Update11",
+   "va": "0x00409E80",
+   "module": "human",
+   "case": "update11_clear_flag_moves_to_state_1d",
+   "code": "import struct\nsm, human, table = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {sm: bytes(0x40), human: bytes(0x200), table: bytes(0x100)}\nmem[sm + 0x04] = struct.pack(\"<I\", table)\nmem[sm + 0x08] = struct.pack(\"<I\", 0)\nmem[sm + 0x10] = struct.pack(\"<I\", 0x77)\nmem[table + 0x74] = struct.pack(\"<I\", 0x0048F180)\nres = h.check(\"HumanState_Update11\", args=[sm, human], mem=mem, watch={sm + 0x0C: 12})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x10, 4))[0] == 29\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x0C, 4))[0] == 0x77\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00409E80, executed in the Unicorn oracle.",
+    "fixture_provenance": "Player state machine at 0x00B00000 with handler slot 0x74 holding 0x0048F180 and no flags: retail saves state 0x77 and moves to 0x1D.",
+    "observables": [
+     "sm+0x0C..sm+0x17"
+    ]
+   }
+  },
+  {
+   "function": "HumanState_Update11",
+   "va": "0x00409E80",
+   "module": "human",
+   "case": "update11_missing_ladder_flag_moves_to_state_3",
+   "code": "import struct\nsm, human, table = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {sm: bytes(0x40), human: bytes(0x200), table: bytes(0x100)}\nmem[sm + 0x04] = struct.pack(\"<I\", table)\nmem[sm + 0x08] = struct.pack(\"<I\", 4)\nmem[sm + 0x10] = struct.pack(\"<I\", 0x77)\nmem[table + 0x74] = struct.pack(\"<I\", 0x0048F180)\nmem[table + 0xc] = struct.pack(\"<I\", 0x0048F180)\nres = h.check(\"HumanState_Update11\", args=[sm, human], mem=mem, watch={sm + 0x0C: 12})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x10, 4))[0] == 3\nassert struct.unpack(\"<I\", h.emu.read(sm + 0x0C, 4))[0] == 0x77\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00409E80, executed in the Unicorn oracle.",
+    "fixture_provenance": "With the 4 bit set and 0x40000 clear the fourth branch is taken: state 3 through the 0x0C handler.",
+    "observables": [
+     "sm+0x0C..sm+0x17"
+    ]
+   }
+  },
+  {
+   "function": "Human_LinesHitBounds",
+   "va": "0x0045F580",
+   "module": "human",
+   "case": "segment_within_the_radius_passes_every_bound",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nhuman, start, end = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {human: bytes(0x100), start: bytes(0x20), end: bytes(0x20)}\nmem[human + 0xA0] = struct.pack(\"<f\", 10.0)\nmem[human + 0x20] = struct.pack(\"<3d\", 0.0, 0.0, 0.0)\nmem[start] = struct.pack(\"<3d\", 1.0, 0.0, 0.0)\nmem[end] = struct.pack(\"<3d\", 1.5, 0.0, 0.0)\nres = h.check(\"Human_LinesHitBounds\", args=[human, start, end, 1], mem=mem)\nassert res.status == \"IDENTICAL\"\nassert res.oracle_eax == 1\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045F580, executed in the Unicorn oracle.",
+    "fixture_provenance": "Human centre (0,0,0) with radius 10 at human+0xA0 and one segment from (1,0,0) to (1.5,0,0): the closest approach is zero distance and the segment's bounds all sit inside the radius, so retail returns 1.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Human_LinesHitBounds",
+   "va": "0x0045F580",
+   "module": "human",
+   "case": "segment_outside_the_radius_fails_the_x_bound",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\nhuman, start, end = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {human: bytes(0x100), start: bytes(0x20), end: bytes(0x20)}\nmem[human + 0xA0] = struct.pack(\"<f\", 0.1)\nmem[human + 0x20] = struct.pack(\"<3d\", 0.0, 0.0, 0.0)\nmem[start] = struct.pack(\"<3d\", 1.0, 0.0, 0.0)\nmem[end] = struct.pack(\"<3d\", 1.5, 0.0, 0.0)\nres = h.check(\"Human_LinesHitBounds\", args=[human, start, end, 1], mem=mem)\nassert res.status == \"IDENTICAL\"\nassert res.oracle_eax == 0\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045F580, executed in the Unicorn oracle.",
+    "fixture_provenance": "The same segment with radius 0.1: the nearest point distance is zero but the segment's X span (1..1.5) exceeds the radius, so retail returns 0.",
+    "observables": [
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "BoneObj_AnimPositionCB",
+   "va": "0x004D4840",
+   "module": "anim",
+   "case": "two_key_linear_interpolation_at_the_midpoint",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\npos, delta, inst, ctrl, track, keys = 0x00B00000, 0x00B00010, 0x00B02000, 0x00B02100, 0x00B02200, 0x00B02300\nmem = {pos: bytes(0x10), delta: bytes(0x10), inst: bytes(0x40), ctrl: bytes(0x20),\n       track: bytes(0x10), keys: bytes(0x60)}\nmem[inst + 0x0C] = struct.pack(\"<I\", ctrl)\nmem[ctrl + 0x08] = struct.pack(\"<I\", track)\nmem[track + 0x04] = struct.pack(\"<I\", keys)\nmem[track] = struct.pack(\"<i\", 2)\nmem[inst + 0x2C] = struct.pack(\"<f\", 1.0)\nmem[inst + 0x10] = struct.pack(\"<3f\", 0.0, 0.0, 0.0)\nk0 = bytearray(0x28)\nstruct.pack_into(\"<4f\", k0, 0, 1.0, 2.0, 3.0, 0.0)\nmem[keys] = bytes(k0)\nk1 = bytearray(0x28)\nstruct.pack_into(\"<4f\", k1, 0, 5.0, 6.0, 7.0, 2.0)\nmem[keys + 0x28] = bytes(k1)\nres = h.check(\"BoneObj_AnimPositionCB\", args=[pos, delta, inst], mem=mem, watch={pos: 0x10, delta: 0x10, inst: 0x40})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3f\", h.emu.read(pos, 0x0C)) == (3.0, 4.0, 5.0)\nassert struct.unpack(\"<3f\", h.emu.read(delta, 0x0C)) == (3.0, 4.0, 5.0)\nassert res.oracle_eax == 1\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4840, executed in the Unicorn oracle.",
+    "fixture_provenance": "An animation instance whose track at 0x00B02200 holds two 0x28-byte keys at times 0.0 and 2.0, with the instance clock at 1.0: the linear branch blends the two positions to (3,4,5), stores the delta against the previous instance position (0,0,0) and returns 1.",
+    "observables": [
+     "pos",
+     "delta",
+     "inst+0x10..inst+0x27",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "BoneObj_AnimPositionCB",
+   "va": "0x004D4840",
+   "module": "anim",
+   "case": "single_key_track_copies_the_key_and_clears_the_delta",
+   "code": "import struct\nfb = lambda v: struct.unpack(\"<I\", struct.pack(\"<f\", v))[0]\npos, delta, inst, ctrl, track, keys = 0x00B00000, 0x00B00010, 0x00B02000, 0x00B02100, 0x00B02200, 0x00B02300\nmem = {pos: bytes(0x10), delta: bytes(0x10), inst: bytes(0x40), ctrl: bytes(0x20),\n       track: bytes(0x10), keys: bytes(0x60)}\nmem[inst + 0x0C] = struct.pack(\"<I\", ctrl)\nmem[ctrl + 0x08] = struct.pack(\"<I\", track)\nmem[track + 0x04] = struct.pack(\"<I\", keys)\nmem[track] = struct.pack(\"<i\", 1)\nmem[inst + 0x10] = struct.pack(\"<3f\", 9.0, 9.0, 9.0)\nmem[inst + 0x1C] = struct.pack(\"<3I\", 7, 7, 7)\nk0 = bytearray(0x28)\nstruct.pack_into(\"<4f\", k0, 0, 1.0, 2.0, 3.0, 0.0)\nmem[keys] = bytes(k0)\nres = h.check(\"BoneObj_AnimPositionCB\", args=[pos, delta, inst], mem=mem, watch={pos: 0x10, delta: 0x10, inst: 0x40})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<3f\", h.emu.read(pos, 0x0C)) == (1.0, 2.0, 3.0)\nassert struct.unpack(\"<3I\", h.emu.read(delta, 0x0C)) == (0, 0, 0)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4840, executed in the Unicorn oracle.",
+    "fixture_provenance": "A single-key track takes the count == 1 branch: the key's (1,2,3) overwrites the stored position and the delta triple is cleared, which the watched memory (including its stale non-zero seed) shows.",
+    "observables": [
+     "pos",
+     "delta",
+     "inst+0x10..inst+0x27"
+    ]
+   }
+  }
+ ]
+}

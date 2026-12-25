@@ -1093,3 +1093,14 @@ DynCubeNode_Init	0x004C5C90	cdecl	bare ret at 0x004c5cdb -- the arguments are po
 SCamera_GetDetectInfo	0x00442A30	cdecl	bare ret at 0x00442a6b -- the arguments are popped by the caller (publishes the detect mask, the two flags and six camera dwords)
 WaterMesh_Open	0x0052DD70	cdecl	c3 at 0x0052DD8D -- `ret` with no immediate, cdecl (void WaterMesh_Open(void))
 OffscreenBuffer_InitTextures	0x0050BD80	cdecl	c3 at 0x0050BE02 -- `ret` with no immediate, cdecl (void OffscreenBuffer_InitTextures(void))
+SlideBar_NewVertical	0x004201E0	cdecl	c3 at 0x00420234 -- `ret` with no immediate, cdecl
+Cursor_Open	0x00424B90	cdecl	c3 at 0x00424C08 -- bare ret, the caller pops the leftover words (void Cursor_Open(void))
+BackgroundFX_Init	0x00419760	cdecl	c3 at 0x004197E8 -- bare ret, the caller pops the leftover words (void BackgroundFX_Init(void))
+SplinePath_Open	0x0051A1D0	cdecl	c3 at 0x0051A22F -- bare ret, the caller pops the leftover words (void SplinePath_Open(void))
+Sync_Init	0x00508D70	cdecl	c3 at 0x00508DFF -- bare ret, the caller pops the leftover words (void Sync_Init(void))
+Soldier_FireRun	0x0045C0C0	cdecl	c3 at 0x0045C0EF -- `ret` with no immediate, cdecl
+SoldierPistol_State22Update	0x00458EB0	cdecl	c3 at 0x00458EDF -- `ret` with no immediate, cdecl
+HumanState_Update10	0x00409C90	cdecl	c3 at 0x00409CBF -- `ret` with no immediate, cdecl
+Human_LinesHitBounds	0x0045F580	cdecl	c3 at 0x0045F7EC -- `ret` with no immediate, cdecl
+BoneObj_AnimPositionCB	0x004D4840	cdecl	c3 at 0x004D4B5A -- `ret` with no immediate, cdecl
+HumanState_Update11	0x00409E80	cdecl	c3 at 0x00409EAF -- `ret` with no immediate, cdecl
