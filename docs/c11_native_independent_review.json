@@ -325989,6 +325989,487 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "Binocular_Unzoom",
+   "address": "0x00470840",
+   "module": "camera",
+   "source": "src/camera/Binocular_Unzoom.c",
+   "signature": "void Binocular_Unzoom(Binocular * binocular)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Binocular_Unzoom.py::test_Binocular_Unzoom_dispatches_the_deselect_handler",
+    "tests/native/test_Binocular_Unzoom.py::test_Binocular_Unzoom_uses_the_seeded_type_and_event"
+   ],
+   "test_files": [
+    "tests/native/test_Binocular_Unzoom.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Binocular_Unzoom.py::test_Binocular_Unzoom_dispatches_the_deselect_handler": "handwritten",
+    "tests/native/test_Binocular_Unzoom.py::test_Binocular_Unzoom_uses_the_seeded_type_and_event": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_Binocular_Unzoom.py"
+    ],
+    "setup": [
+     "tests/native/test_Binocular_Unzoom.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Binocular_Unzoom.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Binocular_Unzoom.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00470840: Binocular_Unzoom"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/camera/Binocular_Unzoom.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "6fec9472b",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_Binocular_Unzoom.py::test_Binocular_Unzoom_dispatches_the_deselect_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00470840: .",
+    "fixture_provenance": "Seeds Gun_GetType at 0x005BE3C6 and Weapon_GetDeselectEvent at 0x00A76C04, the 0x00A96AE0 handler slot and a binocular object; a second case changes both seeded values.",
+    "observables": [
+     "the handler receives the binocular as its only argument; the object keeps +0x1b0 cleared and +0x1b8 set."
+    ],
+    "side_effects": [
+     "stops the binocular sound, clears +0x1b0, sets +0x1b8, then dispatches the Weapon_GetDeselectEvent * 0x180 + Gun_GetType handler with the binocular."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerObject_Notify",
+   "address": "0x00467900",
+   "module": "menu",
+   "source": "src/menu/ComputerObject_Notify.c",
+   "signature": "void ComputerObject_Notify(ObjList * objList)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ComputerObject_Notify.py::test_ComputerObject_Notify_dispatches_the_matching_entry",
+    "tests/native/test_ComputerObject_Notify.py::test_ComputerObject_Notify_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_ComputerObject_Notify.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ComputerObject_Notify.py::test_ComputerObject_Notify_dispatches_the_matching_entry": "handwritten",
+    "tests/native/test_ComputerObject_Notify.py::test_ComputerObject_Notify_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_ComputerObject_Notify.py"
+    ],
+    "setup": [
+     "tests/native/test_ComputerObject_Notify.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ComputerObject_Notify.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00467900: ComputerObject_Notify"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerObject_Notify.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "6fec9472b",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_ComputerObject_Notify.py::test_ComputerObject_Notify_dispatches_the_matching_entry",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467900: .",
+    "fixture_provenance": "Seeds ComputerObject_GetEvent2 at 0x0053F584 with a non-zero event byte, the 0x00A96AE0 handler slot, an ObjList with two eight-byte entries (one type 4, one type 0) and a node; a second case has an empty list.",
+    "observables": [
+     "the type-4 entry dispatches the handler with the node and a zero second argument; the other entry and the empty list call nothing."
+    ],
+    "side_effects": [
+     "scans the eight-byte ObjList entries below the +4 count and dispatches the ComputerObject_GetEvent2 * 0x180 + node[0x1c] handler with the node and zero when an entry byte is 4."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Heli_RemoveFromWorld",
+   "address": "0x00432F90",
+   "module": "vehicle",
+   "source": "src/vehicle/Heli_RemoveFromWorld.c",
+   "signature": "void Heli_RemoveFromWorld(Heli * heli, void * dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Heli_RemoveFromWorld.py::test_Heli_RemoveFromWorld_dispatches_the_world_handler",
+    "tests/native/test_Heli_RemoveFromWorld.py::test_Heli_RemoveFromWorld_uses_the_seeded_type_and_event"
+   ],
+   "test_files": [
+    "tests/native/test_Heli_RemoveFromWorld.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Heli_RemoveFromWorld.py::test_Heli_RemoveFromWorld_dispatches_the_world_handler": "handwritten",
+    "tests/native/test_Heli_RemoveFromWorld.py::test_Heli_RemoveFromWorld_uses_the_seeded_type_and_event": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_Heli_RemoveFromWorld.py"
+    ],
+    "setup": [
+     "tests/native/test_Heli_RemoveFromWorld.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Heli_RemoveFromWorld.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Heli_RemoveFromWorld.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00432F90: Heli_RemoveFromWorld"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/vehicle/Heli_RemoveFromWorld.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "6fec9472b",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_Heli_RemoveFromWorld.py::test_Heli_RemoveFromWorld_dispatches_the_world_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00432F90: .",
+    "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177 and Vehicle_GetType at 0x0054E200, the 0x00A96AE0 handler slot, a helicopter object with +0x74c clear and a caller data slot; a second case changes the seeded event and type.",
+    "observables": [
+     "the handler receives the helicopter and the data pointer; +0x74c stays null so the sound reference release is skipped."
+    ],
+    "side_effects": [
+     "dispatches the World_GetEvent1 * 0x180 + Vehicle_GetType handler with the helicopter and data pointer, then releases the +0x74c sound reference when one is set."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "MenuManager_CheckLanguage",
+   "address": "0x00418790",
+   "module": "menu",
+   "source": "src/menu/MenuManager_CheckLanguage.c",
+   "signature": "void MenuManager_CheckLanguage(MenuManager * menuManager)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_MenuManager_CheckLanguage.py::test_MenuManager_CheckLanguage_dispatches_the_window_handler",
+    "tests/native/test_MenuManager_CheckLanguage.py::test_MenuManager_CheckLanguage_uses_the_seeded_window_event"
+   ],
+   "test_files": [
+    "tests/native/test_MenuManager_CheckLanguage.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_MenuManager_CheckLanguage.py::test_MenuManager_CheckLanguage_dispatches_the_window_handler": "handwritten",
+    "tests/native/test_MenuManager_CheckLanguage.py::test_MenuManager_CheckLanguage_uses_the_seeded_window_event": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_MenuManager_CheckLanguage.py"
+    ],
+    "setup": [
+     "tests/native/test_MenuManager_CheckLanguage.py"
+    ],
+    "direct_check": [
+     "tests/native/test_MenuManager_CheckLanguage.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_MenuManager_CheckLanguage.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00418790: MenuManager_CheckLanguage"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/MenuManager_CheckLanguage.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "6fec9472b",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_MenuManager_CheckLanguage.py::test_MenuManager_CheckLanguage_dispatches_the_window_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00418790: .",
+    "fixture_provenance": "Seeds MenuWindow_GetLoadEvent at 0x0053B914, the profile index at 0x00BC2384 and the profile table at 0x00BC2388 with the saved language, the 0x00A96AE0 handler slot, a +0x30 window and a manager; a second case changes the seeded load event.",
+    "observables": [
+     "the handler receives the +0x30 window, and the manager +0x27e4 language matches the saved value so no refresh runs."
+    ],
+    "side_effects": [
+     "dispatches the MenuWindow_GetLoadEvent * 0x180 + window[0x1c] handler with the window, stores Profile_GetLanguage() at +0x27e4 and calls MenuManager_Refresh only when the language changed."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -328269,8 +328750,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1187,
-  "VERIFIED_oracle_bucket": 1187,
+  "VERIFIED_total": 1191,
+  "VERIFIED_oracle_bucket": 1191,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -328278,7 +328759,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2837
+  "total_records": 2841
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -328292,7 +328773,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1187,
+  "VERIFIED": 1191,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,

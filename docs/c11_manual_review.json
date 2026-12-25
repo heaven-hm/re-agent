@@ -26203,6 +26203,90 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Matrix_SetAxisAngle.py::test_Matrix_SetAxisAngle_builds_an_axis_angle_rotation_matrix",
    "test_result": ""
+  },
+  "Binocular_Unzoom": {
+   "test_node": "tests/native/test_Binocular_Unzoom.py::test_Binocular_Unzoom_dispatches_the_deselect_handler",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00470840: .",
+   "fixture_provenance": "Seeds Gun_GetType at 0x005BE3C6 and Weapon_GetDeselectEvent at 0x00A76C04, the 0x00A96AE0 handler slot and a binocular object; a second case changes both seeded values.",
+   "observables": [
+    "the handler receives the binocular as its only argument; the object keeps +0x1b0 cleared and +0x1b8 set."
+   ],
+   "side_effects": [
+    "stops the binocular sound, clears +0x1b0, sets +0x1b8, then dispatches the Weapon_GetDeselectEvent * 0x180 + Gun_GetType handler with the binocular."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table call with igi_guest_code_pointer() + igi_call_guest().",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-26"
+  },
+  "ComputerObject_Notify": {
+   "test_node": "tests/native/test_ComputerObject_Notify.py::test_ComputerObject_Notify_dispatches_the_matching_entry",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00467900: .",
+   "fixture_provenance": "Seeds ComputerObject_GetEvent2 at 0x0053F584 with a non-zero event byte, the 0x00A96AE0 handler slot, an ObjList with two eight-byte entries (one type 4, one type 0) and a node; a second case has an empty list.",
+   "observables": [
+    "the type-4 entry dispatches the handler with the node and a zero second argument; the other entry and the empty list call nothing."
+   ],
+   "side_effects": [
+    "scans the eight-byte ObjList entries below the +4 count and dispatches the ComputerObject_GetEvent2 * 0x180 + node[0x1c] handler with the node and zero when an entry byte is 4."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table call with igi_guest_code_pointer() + igi_call_guest().",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-26"
+  },
+  "Heli_RemoveFromWorld": {
+   "test_node": "tests/native/test_Heli_RemoveFromWorld.py::test_Heli_RemoveFromWorld_dispatches_the_world_handler",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00432F90: .",
+   "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177 and Vehicle_GetType at 0x0054E200, the 0x00A96AE0 handler slot, a helicopter object with +0x74c clear and a caller data slot; a second case changes the seeded event and type.",
+   "observables": [
+    "the handler receives the helicopter and the data pointer; +0x74c stays null so the sound reference release is skipped."
+   ],
+   "side_effects": [
+    "dispatches the World_GetEvent1 * 0x180 + Vehicle_GetType handler with the helicopter and data pointer, then releases the +0x74c sound reference when one is set."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table call with igi_guest_code_pointer() + igi_call_guest().",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-26"
+  },
+  "MenuManager_CheckLanguage": {
+   "test_node": "tests/native/test_MenuManager_CheckLanguage.py::test_MenuManager_CheckLanguage_dispatches_the_window_handler",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00418790: .",
+   "fixture_provenance": "Seeds MenuWindow_GetLoadEvent at 0x0053B914, the profile index at 0x00BC2384 and the profile table at 0x00BC2388 with the saved language, the 0x00A96AE0 handler slot, a +0x30 window and a manager; a second case changes the seeded load event.",
+   "observables": [
+    "the handler receives the +0x30 window, and the manager +0x27e4 language matches the saved value so no refresh runs."
+   ],
+   "side_effects": [
+    "dispatches the MenuWindow_GetLoadEvent * 0x180 + window[0x1c] handler with the window, stores Profile_GetLanguage() at +0x27e4 and calls MenuManager_Refresh only when the language changed."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table call with igi_guest_code_pointer() + igi_call_guest().",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-26"
   }
  },
  "reviewed_at": "2026-12-25",
