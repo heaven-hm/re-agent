@@ -150,3 +150,8 @@
 0x004EDB60 ModelLODSettings_Changed src/render/ModelLODSettings_Changed.c  # x87: fld m32, fcomp m32, fnstsw, fmul m32, fstp m32
 0x00497680 Scene_SetRect src/render/Scene_SetRect.c  # x87: fld m32, fmul m32, fstp m32, fadd m32
 0x004FC870 Contact_Classify src/physics/Contact_Classify.c  # x87: fld m32, fmul m32, faddp, fld st, fstp m32, fcom m32, fnstsw, fcomp m32
+# --- x87 float batch 17 (2026-12-25) ---
+0x004F65E0 RainObj_FindCell src/fx/RainObj_FindCell.c  # x87: fld m32, fmul m32, fstp m32, fld m64, fsub m64, fabs, fcompp, fnstsw
+0x004F7C20 RainObj_IsCameraCellVisible src/fx/RainObj_IsCameraCellVisible.c  # x87: fld m32, fmul m32, fstp m32, fabs, fcompp, fnstsw
+0x0052E180 WaterMesh_Light src/fx/WaterMesh_Light.c  # x87: fld m32, fmul m32, fst m32, fstp m32, fcomp m32, fdivr, fsqrt, faddp, fnstsw
+0x00429EF0 Missile_CopyParts src/vehicle/Missile_CopyParts.c  # x87: fld m32, fchs, fstp m32
