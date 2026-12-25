@@ -17,22 +17,22 @@
 
 void FlatWater_Create(FlatWater * flatWater)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(flatWater));
-  uint32_t * uintPtr1;
-
-  *(int32_t *)(weight + 0x68) = globalData_00a44344;
-  *(uint32_t *)(weight + 0x70) = 0;
-  *(uint32_t *)(weight + 0x7c) = 0x3f555550;
-  *(uint32_t *)(weight + 0x78) = 0x46ea6000;
-  *(uint32_t *)(weight + 0x74) = 0x40140000;
-  *(uint32_t *)(weight + 0x80) = 0;
-  *(uint32_t *)(weight + 0x84) = 0;
-  *(uint32_t *)(weight + 0x88) = 0;
-  DynCube_ListAdd((Terrain *)(uintptr_t)(*(uint32_t *)(weight + 0x68)), (DynCubeObj *)(uintptr_t)(weight), (int)(0xffffffff));
-  *(uint8_t **)(globalData_00a44344 + 0xdfc) = &globalData_00ba2000;
-  uintPtr1 = *(uint32_t **)(globalData_00a44344 + 0xdfc);
-  *uintPtr1 = *(uint32_t *)(weight + 0x70);
-  uintPtr1[1] = *(uint32_t *)(weight + 0x74);
+  rt_native_method_enter(0x0051D840u, "FlatWater_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(flatWater)));
+  uint32_t water_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((flatWater)))));
+  uint32_t terrain_address = *((uint32_t *)igi_ptr((uintptr_t)(0x00A44344u)));
+  *((uint32_t *)igi_ptr((uintptr_t)(water_address + 0x68u))) = terrain_address;
+  *((uint32_t *)igi_ptr((uintptr_t)(water_address + 0x70u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(water_address + 0x7cu))) = 0x3F555550u;
+  *((uint32_t *)igi_ptr((uintptr_t)(water_address + 0x78u))) = 0x46EA6000u;
+  *((uint32_t *)igi_ptr((uintptr_t)(water_address + 0x74u))) = 0x40140000u;
+  *((uint32_t *)igi_ptr((uintptr_t)(water_address + 0x80u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(water_address + 0x84u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(water_address + 0x88u))) = 0u;
+  DynCube_ListAdd((Terrain *)igi_ptr((uintptr_t)(terrain_address)), (DynCubeObj *)igi_ptr((uintptr_t)(water_address)), (int)(0xFFFFFFFF));
+  *((uint32_t *)igi_ptr((uintptr_t)(terrain_address + 0xdfcu))) = 0x00BA2000u;
+  *((uint32_t *)igi_ptr((uintptr_t)(0x00BA2000u))) =
+      *((uint32_t *)igi_ptr((uintptr_t)(water_address + 0x70u)));
+  *((uint32_t *)igi_ptr((uintptr_t)(0x00BA2004u))) =
+      *((uint32_t *)igi_ptr((uintptr_t)(water_address + 0x74u)));
   return;
-
 }
