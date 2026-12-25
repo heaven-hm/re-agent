@@ -17,6 +17,7 @@
 
 int Script_GetArgLine(ScriptArgs * scriptArgs, int intValue)
 {
+  rt_native_method_enter(0x004B8AD0u, "Script_GetArgLine", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptArgs)), (uint64_t)(uint32_t)(intValue));
   int32_t args = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scriptArgs)))));
   int32_t index = (int32_t)(intValue);
   uint32_t argLine;
@@ -24,7 +25,7 @@ int Script_GetArgLine(ScriptArgs * scriptArgs, int intValue)
   if (*((int32_t *)igi_ptr((uintptr_t)((args + 4)))) == 0) {
     return (int)(*((uint32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((args + 8)))) + index * 4)))) + 0x24)))));
   }
-  argLine = Qvm_GetArgLine(args,index);
+  argLine = Qvm_GetArgLine();
   return (int)(argLine);
 
 }
