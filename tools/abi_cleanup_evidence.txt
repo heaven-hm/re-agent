@@ -1119,3 +1119,38 @@ SoundGraph_Eval	0x004E7030	cdecl	c3 at 0x004E7128 -- `ret` with no immediate, cd
 CellMask_TestRect	0x004E5BA0	cdecl	c3 at 0x004E5C85 -- `ret` with no immediate, cdecl
 Matrix_SetYAxis	0x00414A60	cdecl	c3 at 0x00414E1F -- `ret` with no immediate, cdecl
 Regex_Substitute	0x004B0A80	cdecl	jmp at 0x004B0AD7 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Vehicle_LoadState	0x004F4780	cdecl	bare ret at 0x004f47fb -- the arguments are popped by the caller (restores the three vehicle state blocks from the message block)
+Vehicle_SaveState	0x004F46E0	cdecl	bare ret at 0x004f477b -- the arguments are popped by the caller (writes the vehicle state into the two message blocks)
+AnimObj_SaveState	0x0052AC10	cdecl	bare ret at 0x0052ac47 -- the arguments are popped by the caller (copies the anim object blocks into the two message targets)
+SmoothQTask_Create	0x0051F140	cdecl	bare ret at 0x0051f1eb -- the arguments are popped by the caller (initialises the embedded VarString and the smooth station fields)
+Qvm_PushString	0x004BCE40	cdecl	bare ret at 0x004bceb3 -- the arguments are popped by the caller (pushes the type word and the rounded string with its word count)
+Particle2D_Open	0x004FCF50	cdecl	c3 at 0x004FD016 -- bare ret, the caller pops the leftover words (void Particle2D_Open(void))
+Viewport_Init	0x004E7D90	cdecl	c3 at 0x004E7E13 -- bare ret, the caller pops the leftover words (void Viewport_Init(void))
+MenuItemTask_Open	0x00504E10	cdecl	c3 at 0x00504EE0 -- bare ret, the caller pops the leftover words (void MenuItemTask_Open(void))
+ComputerTextItem_Init	0x0046B7F0	cdecl	c3 at 0x0046B87B -- bare ret, the caller pops the leftover words (void ComputerTextItem_Init(void))
+SectorObject_WorldAdd	0x004DE970	cdecl	c3 (`ret`) at 004DEA76 -- cdecl return with no immediate; the callee pops no arguments
+SectorObject_WorldRemove	0x004DEA80	cdecl	c3 (`ret`) at 004DEB8F -- cdecl return with no immediate; the callee pops no arguments
+SectorInteriorObject_WorldRemove	0x004DED30	cdecl	c3 (`ret`) at 004DEE3C -- cdecl return with no immediate; the callee pops no arguments
+EditRigidObj_Deactivate	0x004F3240	cdecl	c3 (`ret`) at 004F3356 -- cdecl return with no immediate; the callee pops no arguments
+MenuFrame_Update	0x004225F0	cdecl	c3 at 0x0042263F -- `ret` with no immediate, cdecl (uint32_t MenuFrame_Update(int32_t param1, uint32_t param2))
+ComputerButtonItem_Init	0x0046B510	cdecl	c3 at 0x0046B59B -- bare ret, the caller pops the leftover words (void ComputerButtonItem_Init(void))
+ComputerMenu_Init	0x0046AB60	cdecl	c3 at 0x0046ABDD -- bare ret, the caller pops the leftover words (void ComputerMenu_Init(void))
+ComputerStartup_Open	0x004663D0	cdecl	c3 at 0x00466471 -- bare ret, the caller pops the leftover words (void ComputerStartup_Open(void))
+TransparencyList_Init	0x00531FA0	cdecl	c3 at 0x00532027 -- bare ret, the caller pops the leftover words (void TransparencyList_Init(void))
+Human_SendPosition	0x00463080	cdecl	c3 at 0x00463106 -- `ret` with no immediate, cdecl (void Human_SendPosition(Human * human2))
+ComputerMap_LookAtTask	0x00469CC0	cdecl	c3 at 0x00469CF4 -- `ret` with no immediate, cdecl (void ComputerMap_LookAtTask(ComputerMap * computerMap, Task * task2))
+crt_strncat	0x005169B0	cdecl	c3 at 0x00516A69 -- bare `ret`, caller pops the 3 argument(s)
+Human_InitDamage	0x00489C30	cdecl	c3 at 0x00489C5D -- bare `ret`, caller pops the 2 argument(s)
+HumanAI_ClearMove	0x0044FF40	cdecl	c3 at 0x0044FF7D -- bare `ret`, caller pops the 1 argument(s)
+Grid_UpdateRow	0x004B7730	cdecl	c3 at 0x004B7796 -- bare `ret`, caller pops the 2 argument(s)
+Script_ClearRefs	0x004BAA90	cdecl	c3 at 0x004BAAB4 -- bare `ret`, caller pops the 1 argument(s)
+Sound_LoadResourceEntry	0x004E67B0	cdecl	c3 at 0x004E67C3 after `add esp,8` -- `ret` with no immediate, cdecl (void Sound_LoadResourceEntry(ResourceEntry * resourceEntry))
+BitStream_WriteBits	0x00530850	cdecl	c3 at 0x005308A5 -- `ret` with no immediate, cdecl (void BitStream_WriteBits(BitStream * bitStream, uint32_t uintValue, int intValue))
+BitStream_ReadBit	0x005308B0	cdecl	c3 at 0x005308E7 -- `ret` with no immediate, cdecl (int BitStream_ReadBit(BitStream * bitStream))
+BitStream_ReadBits	0x005308F0	cdecl	c3 at 0x00530941 -- `ret` with no immediate, cdecl (uint32_t BitStream_ReadBits(BitStream * bitStream, int intValue))
+Str_ToInt	0x00517510	cdecl	c3 at 0x00517534 -- `ret` with no immediate, cdecl (int32_t Str_ToInt(char * text))
+D3DTex_GetTextureSize	0x0050A830	cdecl	c3 at 0x0050A90D -- `ret` with no immediate, cdecl (void D3DTex_GetTextureSize(TexSize * texSize))
+ControlsMenu_FindKey	0x00423860	cdecl	c3 at 0x004238AA -- `ret` with no immediate, cdecl (int ControlsMenu_FindKey(int intValue, int intValue3))
+GuardGenerator_Spawn	0x00488000	cdecl	ret at 0x0048803F -- plain ret with no immediate, cdecl
+Quat_SetEuler	0x004B45A0	cdecl	c3 at 0x004B465A -- `ret` with no immediate, cdecl
+Matrix_SetAxisAngle	0x004B3EF0	cdecl	c3 at 0x004B4005 -- `ret` with no immediate, cdecl

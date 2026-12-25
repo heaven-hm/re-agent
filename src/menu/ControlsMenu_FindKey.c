@@ -17,19 +17,23 @@
 
 int ControlsMenu_FindKey(int intValue, int intValue3)
 {
+  rt_native_method_enter(0x00423860u, "ControlsMenu_FindKey", 2u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue3));
   uint32_t device = (uint32_t)(intValue);
   uint32_t key = (uint32_t)(intValue3);
   int32_t keyCount;
   int32_t intValue2;
   uint32_t uintValue3;
+  uint32_t deviceSlot;
 
   uintValue3 = device << 0x1e | key;
+  deviceSlot = scratch_alloc(4u, 4u);
+  *((uint32_t *)igi_ptr((uintptr_t)deviceSlot)) = device;
   keyCount = Config_GetKeyCount();
   intValue2 = 0;
   if (0 < keyCount) {
     do {
-      Config_GetKey((int)(intValue2), (int *)(uintptr_t)(&device), (const char **)(uintptr_t)(0));
-      if (device == uintValue3) break;
+      Config_GetKey((int)(intValue2), ((int *)igi_ptr((uintptr_t)((deviceSlot)))), ((const char **)igi_ptr((uintptr_t)((0)))));
+      if (*((uint32_t *)igi_ptr((uintptr_t)deviceSlot)) == uintValue3) break;
       intValue2 = intValue2 + 1;
     } while (intValue2 < keyCount);
   }
