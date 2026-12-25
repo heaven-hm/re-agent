@@ -43,8 +43,8 @@
  "dispatch_current": {
   "compiled": 5724,
   "active": 2700,
-  "measured_head": "merge of develop a27023847 with int-to-ptr batch 19",
+  "measured_head": "merge of develop 109eeea3c with int-to-ptr batch 19",
   "measured_at": "2026-12-25",
-  "source": "develop a27023847 session record 2699 plus this branch measured +1 (Graph_Find: 2675 active at the branch head)"
+  "source": "develop 109eeea3c session record 2699 plus this branch measured +1 (Graph_Find: 2675 active at the branch head)"
  }
 }

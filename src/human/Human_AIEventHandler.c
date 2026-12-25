@@ -18,8 +18,8 @@
 void Human_AIEventHandler(Human * human2, Human ** msg)
 {
   rt_native_method_enter(0x0045FDA0u, "Human_AIEventHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
-  uint32_t human = (uint32_t)igi_guest_addr((const void *)(human2));
-  uint32_t message = (uint32_t)igi_guest_addr((const void *)(msg));
+  uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
+  uint32_t message = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg)))));
   if (human != *(uint32_t *)igi_ptr((uintptr_t)(message + 0x14u)) ||
       human != *(uint32_t *)igi_ptr((uintptr_t)(message + 0x18u))) {
     uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(human + 8u));
