@@ -17,12 +17,23 @@
 
 uint32_t Hermite_Init(double * param1, uint32_t param2, uint32_t param3, double param4, double param5, double param6)
 {
-  *param1 = param5;
-  *(uint32_t *)(param1 + 1) = param2;
-  *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)param1 + 0xc)) = param3;
-  param1[2] = (((double)((uint64_t)(((uint64_t)(param3) << 32) | ((uint64_t)(param2) & 0xFFFFFFFFULL))) + (double)((uint64_t)(((uint64_t)(param3) << 32) | ((uint64_t)(param2) & 0xFFFFFFFFULL)))) -
-               (param4 + param4)) + param5 + param6;
-  param1[3] = ((param4 * 3.0 - (double)((uint64_t)(((uint64_t)(param3) << 32) | ((uint64_t)(param2) & 0xFFFFFFFFULL))) * 3.0) - (param5 + param5)) -
-               param6;
-  return 0;
+  rt_native_method_enter(0x00518130u, "Hermite_Init", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(param1)), (uint64_t)(uint32_t)(param2), (uint64_t)(uint32_t)(param3), (uint64_t)(uint32_t)(param4), (uint64_t)(uint32_t)(param5), (uint64_t)(uint32_t)(param6));
+  uint8_t * curve = (uint8_t *)igi_ptr((uintptr_t)param1);
+  union { uint32_t halves[2]; __typeof__(1.0) value; } firstBits;
+  __typeof__(1.0) first;
+  __typeof__(1.0) second = (__typeof__(1.0))param4;
+  __typeof__(1.0) third = (__typeof__(1.0))param5;
+  __typeof__(1.0) fourth = (__typeof__(1.0))param6;
+
+  firstBits.halves[0] = param2;
+  firstBits.halves[1] = param3;
+  first = firstBits.value;
+  /* Retail treats the two 32-bit slots after the output pointer as one double
+   * (fld qword [esp+8]) and stores it unchanged at curve[1]. */
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(curve + 0x00))) = third;
+  *((uint32_t *)igi_ptr((uintptr_t)(curve + 0x08))) = param2;
+  *((uint32_t *)igi_ptr((uintptr_t)(curve + 0x0C))) = param3;
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(curve + 0x10))) = (first + first) - (second + second) + third + fourth;
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(curve + 0x18))) = (second * 3.0 - first * 3.0) - (third + third) - fourth;
+  return (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(curve))));
 }

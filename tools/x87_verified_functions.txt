@@ -221,3 +221,19 @@
 0x004D4DC0 BoneObj_AnimCollectEvents src/anim/BoneObj_AnimCollectEvents.c  # x87: fld m32, fcomp m32, fcom m32
 0x0052FBA0 WaterMesh_SetEdgeFlags src/fx/WaterMesh_SetEdgeFlags.c  # x87: fld m64, fcomp m64, fld m64, fadd m64
 0x004B2D90 Vec3_TriangleCoords src/core/Vec3_TriangleCoords.c  # x87: fld m32, fmul m32, fsub m32, fdiv m32, fcomp m32, fchs
+# --- unsupported-token batch 21 (2026-12-25) ---
+0x004201E0 SlideBar_NewVertical src/menu/SlideBar_NewVertical.c  # unsupported-token: subpiece string copy
+# --- x87 batch 17 proj30 (2026-12-25) ---
+0x0045C0C0 Soldier_FireRun src/human/Soldier_FireRun.c  # x87: fld m32, fcomp m32
+0x00458EB0 SoldierPistol_State22Update src/human/SoldierPistol_State22Update.c  # x87: fld m32, fcomp m32
+0x00409C90 HumanState_Update10 src/human/HumanState_Update10.c  # x87: fld m32, fcomp m32
+0x0045F580 Human_LinesHitBounds src/human/Human_LinesHitBounds.c  # x87: fld m64, fsub m64, fld m32, fmul st, fsub m32, fcomp m32
+0x004D4840 BoneObj_AnimPositionCB src/anim/BoneObj_AnimPositionCB.c  # x87: fld m32, fcomp m32, fadd m32, fsub m32, fmul m32
+0x00409E80 HumanState_Update11 src/human/HumanState_Update11.c  # x87: fld m32, fcomp m32
+# --- x87 batch 18 proj30 (2026-12-26) ---
+0x00518130 Hermite_Init src/misc/Hermite_Init.c  # x87: fld m64, fmul m64, fadd st(0), st(1), fsubp st(1)
+0x00531200 PointLightObj_Push src/misc/PointLightObj_Push.c  # x87: single-precision range argument forwarded to Light_PushPoint
+0x0052CE90 SkyDome_Color src/fx/SkyDome_Color.c  # x87: fld m32, fsub m32, fmul m32, fadd m32, fistp qword
+0x004E7030 SoundGraph_Eval src/sound/SoundGraph_Eval.c  # x87: fld m32, fcomp m64, fmul m32, fistp qword
+0x004E5BA0 CellMask_TestRect src/ai/CellMask_TestRect.c  # x87: fld m32, fadd m32, fistp qword
+0x00414A60 Matrix_SetYAxis src/core/Matrix_SetYAxis.c  # x87: fld m32, fmul m32, fsubp, fsqrt, fdivr, fchs

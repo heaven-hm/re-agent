@@ -17,15 +17,16 @@
 
 void OffscreenBuffer_InitTextures(void)
 {
+  rt_native_method_enter(0x0050BD80u, "OffscreenBuffer_InitTextures", 0u);
   uint32_t mode;
 
   mode = Offscreen_GetMode();
-  RenderMode_SetMethod(mode,globalData_00546fa8,OffscreenBuffer_AllocTexture);
-  RenderMode_SetMethod(mode,globalData_00546fac,OffscreenBuffer_DeAllocTexture);
-  RenderMode_SetMethod(mode,globalData_00546fb0,Task_Nothing);
-  RenderMode_SetMethod(mode,globalData_00a84a48,OffscreenBuffer_AllocPalette);
-  RenderMode_SetMethod(mode,globalData_00a84a40,OffscreenBuffer_DeAllocPalette);
-  RenderMode_SetMethod(mode,globalData_00a84a44,Task_Nothing);
+  RenderMode_SetMethod(mode,globalData_00546fa8,(uint32_t)igi_guest_function("OffscreenBuffer_AllocTexture"));
+  RenderMode_SetMethod(mode,globalData_00546fac,(uint32_t)igi_guest_function("OffscreenBuffer_DeAllocTexture"));
+  RenderMode_SetMethod(mode,globalData_00546fb0,(uint32_t)igi_guest_function("Task_Nothing"));
+  RenderMode_SetMethod(mode,globalData_00a84a48,(uint32_t)igi_guest_function("OffscreenBuffer_AllocPalette"));
+  RenderMode_SetMethod(mode,globalData_00a84a40,(uint32_t)igi_guest_function("OffscreenBuffer_DeAllocPalette"));
+  RenderMode_SetMethod(mode,globalData_00a84a44,(uint32_t)igi_guest_function("Task_Nothing"));
   _globalData_00a7cec8 = 0;
   _globalData_00a7cecc = 0;
   return;

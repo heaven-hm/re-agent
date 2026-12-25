@@ -17,69 +17,65 @@
 
 int CellMask_TestRect(CellMask * cellMask, float floatValue, float floatValue2, float floatValue3, float floatValue4)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(cellMask));
-  double coordX = (double)(floatValue);
-  double coordY = (double)(floatValue2);
-  double weight = (double)(floatValue3);
-  double human = (double)(floatValue4);
-  int32_t intValue1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-  int32_t intValue4;
-  int32_t intValue5;
-  uint32_t uintValue6;
-  uint32_t localVar_8;
+  rt_native_method_enter(0x004E5BA0u, "CellMask_TestRect", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cellMask)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue2), (uint64_t)(uint32_t)(floatValue3), (uint64_t)(uint32_t)(floatValue4));
+  uint8_t * mask = (uint8_t *)igi_ptr((uintptr_t)cellMask);
+  __typeof__(1.0) coordX = (__typeof__(1.0))(floatValue);
+  __typeof__(1.0) coordY = (__typeof__(1.0))(floatValue2);
+  __typeof__(1.0) width = (__typeof__(1.0))(floatValue3);
+  __typeof__(1.0) height = (__typeof__(1.0))(floatValue4);
+  int32_t size;
+  int32_t countX;
+  int32_t countY;
+  int32_t startX;
+  int32_t startY;
+  int32_t column;
+  int32_t row;
+  uint32_t shift;
 
-  localVar_8 = (uint32_t)(int64_t)ROUND(coordX);
-  uintValue6 = localVar_8;
-  intValue1 = *(int32_t *)(matrix + 8);
-  localVar_8 = (uint32_t)(int64_t)ROUND(coordY);
-  uintValue2 = localVar_8;
-  localVar_8 = (uint32_t)(int64_t)ROUND(coordX + weight);
-  intValue5 = (localVar_8 - uintValue6) + 1;
-  localVar_8 = (uint32_t)(int64_t)ROUND(coordY + human);
-  intValue4 = (localVar_8 - uintValue2) + 1;
-  if ((int32_t)uintValue6 < intValue1) {
-    if ((int32_t)uintValue6 < 0) {
-      intValue5 = intValue5 + uintValue6;
-      if (intValue5 < 1) {
-        return (int)(0);
+  startX = (int32_t)(int64_t)ROUND(coordX);
+  size = *((int32_t *)igi_ptr((uintptr_t)(mask + 0x08)));
+  startY = (int32_t)(int64_t)ROUND(coordY);
+  countX = (int32_t)(int64_t)ROUND(coordX + width) - startX + 1;
+  countY = (int32_t)(int64_t)ROUND(coordY + height) - startY + 1;
+  shift = *((uint32_t *)igi_ptr((uintptr_t)(mask + 0x04)));
+  if (startX < size) {
+    if (startX < 0) {
+      countX = countX + startX;
+      if (countX < 1) {
+        return 0;
       }
-      uintValue6 = 0;
+      startX = 0;
     }
-    if ((int32_t)uintValue2 < intValue1) {
-      if ((int32_t)uintValue2 < 0) {
-        intValue4 = intValue4 + uintValue2;
-        if (intValue4 < 1) {
-          return (int)(0);
+    if (startY < size) {
+      if (startY < 0) {
+        countY = countY + startY;
+        if (countY < 1) {
+          return 0;
         }
-        uintValue2 = 0;
+        startY = 0;
       }
-      if (intValue1 < (int32_t)(intValue5 + uintValue6)) {
-        intValue5 = intValue1 - uintValue6;
+      if (size < countX + startX) {
+        countX = size - startX;
       }
-      if (intValue1 < (int32_t)(intValue4 + uintValue2)) {
-        intValue4 = intValue1 - uintValue2;
+      if (size < countY + startY) {
+        countY = size - startY;
       }
-      if ((int32_t)uintValue2 < (int32_t)(intValue4 + uintValue2)) {
-        coordX = (float)uintValue2;
+      if (startY < countY + startY) {
+        row = startY;
         do {
-          if ((int32_t)uintValue6 < (int32_t)(intValue5 + uintValue6)) {
-            uintValue3 = uintValue6;
+          if (startX < countX + startX) {
+            column = startX;
             do {
-              if ((*(uint8_t *)(uintptr_t)(int64_t)((((int32_t)((uintValue3 & 0xfffffff8) +
-                                   ((int32_t)coordX << ((uint8_t)*(uint32_t *)(matrix + 4) & 0x1f))) >>
-                             3) + 0xc + matrix)) >> ((uint8_t)uintValue3 & 7) & 1) != 0) {
-                return (int)(1);
+              if (((*((uint8_t *)igi_ptr((uintptr_t)(mask + 0x0C + (((column & 0xFFFFFFF8) + (row << (shift & 0x1F))) >> 3)))) >> (column & 7)) & 1) != 0u) {
+                return 1;
               }
-              uintValue3 = uintValue3 + 1;
-            } while ((int32_t)uintValue3 < (int32_t)(intValue5 + uintValue6));
+              column = column + 1;
+            } while (column < countX + startX);
           }
-          coordX = (float)((int32_t)coordX + 1);
-        } while ((int32_t)coordX < (int32_t)(intValue4 + uintValue2));
+          row = row + 1;
+        } while (row < countY + startY);
       }
     }
   }
-  return (int)(0);
-
+  return 0;
 }
