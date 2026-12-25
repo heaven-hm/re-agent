@@ -5,7 +5,7 @@
  * Module    : anim
  * Signature : float * SplinePath_GetTangent(float * floatPtr, SplinePath * splinePath, int intValue, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,47 +17,45 @@
 
 float * SplinePath_GetTangent(float * floatPtr, SplinePath * splinePath, int intValue, float floatValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  int32_t param = (int32_t)igi_guest_addr((const void *)(splinePath));
-  int32_t index = (int32_t)(intValue);
-  double unsignedValue = (double)(floatValue);
-  double doubleValue1;
-  double doubleValue2;
-  double doubleValue3;
-  double doubleValue4;
-  double doubleValue5;
-  double doubleValue6;
-  double doubleValue7;
-  double doubleValue8;
-  int32_t intValue9;
-  int32_t intValue10;
-  float floatValue11;
-  float floatValue12;
-  float floatValue13;
-  float floatValue14;
+  rt_native_method_enter(0x0051A370u, "SplinePath_GetTangent", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePath)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(floatValue));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
+  uint8_t * path = (uint8_t *)igi_ptr((uintptr_t)splinePath);
+  int32_t index = (int32_t)intValue;
+  __typeof__(1.0) t = (__typeof__(1.0))(floatValue);
+  __typeof__(1.0) t2 = t * t;
+  __typeof__(1.0) basisStart;
+  __typeof__(1.0) basisSlopeNext;
+  __typeof__(1.0) basisSlopePrev;
+  __typeof__(1.0) basisEnd;
+  uint8_t * nodeA;
+  uint8_t * nodeB;
+  __typeof__(1.0) posA;
+  __typeof__(1.0) posB;
+  __typeof__(1.0) tanA;
+  __typeof__(1.0) tanB;
 
-  floatValue11 = unsignedValue * unsignedValue;
-  intValue9 = *(int32_t *)(param + 0x68 + index * 4);
-  intValue10 = *(int32_t *)(param + 0x6c + index * 4);
-  floatValue14 = (floatValue11 * 3.0 - unsignedValue * 4.0) + 1.0;
-  floatValue13 = floatValue11 * -6.0 + unsignedValue * 6.0;
-  floatValue12 = floatValue11 * 6.0 - unsignedValue * 6.0;
-  floatValue11 = floatValue11 * 3.0 - (unsignedValue + unsignedValue);
-  doubleValue1 = *(double *)(intValue9 + 0x28);
-  doubleValue2 = *(double *)(intValue10 + 0x28);
-  doubleValue3 = *(double *)(intValue10 + 0x80);
-  doubleValue4 = *(double *)(intValue9 + 0x80);
-  doubleValue5 = *(double *)(intValue9 + 0x30);
-  doubleValue6 = *(double *)(intValue10 + 0x30);
-  doubleValue7 = *(double *)(intValue10 + 0x88);
-  doubleValue8 = *(double *)(intValue9 + 0x88);
-  *out = (float)*(double *)(intValue9 + 0x78) * floatValue14 +
-             (float)*(double *)(intValue10 + 0x78) * floatValue11 +
-             floatValue13 * (float)*(double *)(intValue10 + 0x20) + floatValue12 * (float)*(double *)(intValue9 + 0x20);
-  out[1] = (float)doubleValue4 * floatValue14 +
-               (float)doubleValue3 * floatValue11 + floatValue13 * (float)doubleValue2 + floatValue12 * (float)doubleValue1;
-  out[2] = (float)doubleValue8 * floatValue14 +
-               (float)doubleValue7 * floatValue11 + floatValue13 * (float)doubleValue6 + floatValue12 * (float)doubleValue5;
-  return (float *)igi_guest_ptr((uint32_t)(0));
-
+  nodeA = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(path + 0x68 + index * 4)))));
+  nodeB = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(path + 0x6C + index * 4)))));
+  basisStart = (t2 * 3.0 - t * 4.0) + 1.0;
+  basisSlopeNext = t2 * -6.0 + t * 6.0;
+  basisSlopePrev = t2 * 6.0 - t * 6.0;
+  basisEnd = t2 * 3.0 - (t + t);
+  posA = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeA + 0x20)));
+  posB = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeB + 0x20)));
+  tanA = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeA + 0x28)));
+  tanB = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeB + 0x28)));
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x00))) = igi_float_bits(
+      (__typeof__(1.0f))(*((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeA + 0x78)))) * basisStart
+      + (__typeof__(1.0f))(*((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeB + 0x78)))) * basisEnd
+      + basisSlopeNext * (__typeof__(1.0f))posB + basisSlopePrev * (__typeof__(1.0f))posA);
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x04))) = igi_float_bits(
+      (__typeof__(1.0f))(*((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeA + 0x80)))) * basisStart
+      + (__typeof__(1.0f))(*((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeB + 0x80)))) * basisEnd
+      + basisSlopeNext * (__typeof__(1.0f))tanB + basisSlopePrev * (__typeof__(1.0f))tanA);
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x08))) = igi_float_bits(
+      (__typeof__(1.0f))(*((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeA + 0x88)))) * basisStart
+      + (__typeof__(1.0f))(*((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeB + 0x88)))) * basisEnd
+      + basisSlopeNext * (__typeof__(1.0f))(*((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeB + 0x30))))
+      + basisSlopePrev * (__typeof__(1.0f))(*((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodeA + 0x30)))));
+  return ((void *)igi_ptr((uintptr_t)(out)));
 }

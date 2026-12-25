@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1114 |
-| - oracle bucket | 1114 |
+| VERIFIED (total) | 1120 |
+| - oracle bucket | 1120 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1114 |
+| VERIFIED | 1120 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13444,6 +13444,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `ParticleSystem_IsVisible` @ `0x00530F20`
+
+- Source: `src/fx/ParticleSystem_IsVisible.c`
+- Test: `tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_identity_projection_accepts_a_point_inside_the_cone`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00530F20, executed in the Unicorn oracle.
+- Fixture provenance: Camera basis at 0x00BCAAE0..0x00BCAB00 is the identity, the camera origin 0x00BCAB08 is zero and both corner ratios at 0x00BCAB20/24 are 0.5. The point (10,20,30) with radius 5 gives depth 35 and the X/Y offsets 10/20 stay inside 0.5*35 = 17.5, so retail reports visible.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SplinePath_GetTangent` @ `0x0051A370`
+
+- Source: `src/anim/SplinePath_GetTangent.c`
+- Test: `tests/native/test_SplinePath_GetTangent.py::test_SplinePath_GetTangent_midpoint_blend_of_two_spline_nodes`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051A370, executed in the Unicorn oracle.
+- Fixture provenance: Two spline nodes at 0x00B02000/0x00B03000 selected from path+0x68/+0x6C; t=0.5 makes the Hermite basis (-0.25, 1.5, -1.5, -0.25) so every node field (position, tangent, the +0x30 value and the three double dyads at +0x78/+0x80/+0x88) contributes to the stored tangent.
+- Observables compared: out+0x00..out+0x0B, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanPlayer_BodyLeanRun` @ `0x0040DFC0`
+
+- Source: `src/human/HumanPlayer_BodyLeanRun.c`
+- Test: `tests/native/test_HumanPlayer_BodyLeanRun.py::test_HumanPlayer_BodyLeanRun_lean_moves_toward_zero_by_one_step`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040DFC0, executed in the Unicorn oracle.
+- Fixture provenance: View block at 0x00B01000 with lean 0.5 and step 0.25, lean input bit set at human+0x1B8, the +0x1B8 lean limit 1.5 at 0x0056E1F8 and the 10 rate divisor at 0x0056E200: the first section subtracts one step and lands at 0.25.
+- Observables compared: view+0x19C
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BoneObj_AnimCollectEvents` @ `0x004D4DC0`
+
+- Source: `src/anim/BoneObj_AnimCollectEvents.c`
+- Test: `tests/native/test_BoneObj_AnimCollectEvents.py::test_BoneObj_AnimCollectEvents_missing_instance_returns_the_incoming_count`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4DC0, executed in the Unicorn oracle.
+- Fixture provenance: An animation instance whose track at 0x00B02200 holds two 0x18-byte keys at times 1.0 and 2.0; the window from 0.5 to 1.5 selects the first key only, copying its six fields plus the bone value and the instance id into the event record at 0x00B00000, and the second key is past 1.5 so the loop stops with one event.
+- Observables compared: events+0x00..events+0x1B, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `WaterMesh_SetEdgeFlags` @ `0x0052FBA0`
+
+- Source: `src/fx/WaterMesh_SetEdgeFlags.c`
+- Test: `tests/native/test_WaterMesh_SetEdgeFlags.py::test_WaterMesh_SetEdgeFlags_active_cell_sets_every_edge_and_odd_edge_bits`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052FBA0, executed in the Unicorn oracle.
+- Fixture provenance: The level count at mesh+0x4ABC is 1 and the requested level is 0, so level+1 <= count takes the early branch, which clears the flag word at mesh+0xC58+0xF0 (the cell offset (1+(1+0)*4)*0x30) from 0xFFFFFFFF to 0.
+- Observables compared: mesh+0xD48..mesh+0xD4B
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Vec3_TriangleCoords` @ `0x004B2D90`
+
+- Source: `src/core/Vec3_TriangleCoords.c`
+- Test: `tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_point_inside_the_z_dominant_triangle`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2D90, executed in the Unicorn oracle.
+- Fixture provenance: A Z-dominant normal selects the first basis pair: edge1 (4,0,0), edge2 (0,4,0) and the point (1,0,0) give the barycentric coordinates s=0.25, t=0 with s+t inside the unit band.
+- Observables compared: s_out, t_out, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13546,7 +13618,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2511 retail-evidenced functions; only the entries
+1. Manually inspect the 2517 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
