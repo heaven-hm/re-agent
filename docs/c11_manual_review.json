@@ -5569,6 +5569,26 @@
    "test_node": "tests/native/test_Device_Register.py::test_Device_Register_marks_the_initialised_device_present",
    "test_result": "1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee."
   },
+  "Device_SetName": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a non-empty device name and the destination slot at index 1 (0x0094372C + 0x8c).",
+   "limitations": [
+    "Device index 1 only."
+   ],
+   "notes": "",
+   "observables": [
+    "copied device name bytes",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Device_SetName.py::test_Device_SetName_copies_name_into_device_slot_one",
+   "test_result": ""
+  },
   "DialogWindow_Changed": {
    "accepted": true,
    "fixture_provenance": "Seeds the changed event global 0x0054E0E5 = 2, menu window type global 0x0053B90C = 4 and the slot at 0x00A96AE0 + (2*0x180 + 4)*4 with AppContext_SetActiveCallback (0x0048F180); asserts the recorded arguments in order.",
@@ -11601,6 +11621,26 @@
    "test_node": "tests/native/test_InputBox_Delete.py::test_InputBox_Delete",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
+  "InputBox_SetText": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the global input-box pointer at 0x0057BBCC and a non-empty ASCII text; watches the 0x54-offset destination.",
+   "limitations": [
+    "Single short text."
+   ],
+   "notes": "",
+   "observables": [
+    "copied input-box text including terminator",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_InputBox_SetText.py::test_InputBox_SetText_copies_text_including_terminator",
+   "test_result": ""
+  },
   "InputBox_Shutdown": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_InputBox_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -12437,6 +12477,27 @@
    "test_node": "tests/native/test_Light_Pop.py::test_Light_Pop_equal_pops_the_stack_pointer; tests/native/test_Light_Pop.py::test_Light_Pop_unequal_leaves_the_stack_pointer; tests/native/test_Light_Pop.py::test_Light_Pop_zero_wraps_32_bits; tests/native/test_Light_Pop.py::test_Light_Pop_high_bit",
    "test_result": "4 cases pass; oracle_verified (diff_identical=4, oracle_ok=4) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the compare inverted (mem@00B03F90 src=00000003 retail=00000004) and the head decrement changed to -2."
   },
+  "Light_PushPoint": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a non-zero ring cursor and count at index 2 with position, colour, and range inputs; watches the ring storage and counters.",
+   "limitations": [
+    "Single live ring push at index 2."
+   ],
+   "notes": "",
+   "observables": [
+    "ring entry fields",
+    "ring counters",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Light_PushPoint.py::test_Light_PushPoint_pushes_point_into_ring_at_index_two",
+   "test_result": ""
+  },
   "Light_Remove": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Light_Remove.py seeds the light map, slot table and entry data for a two-light table where light index 0 is removed (swap path) and a one-light table where it is already the last entry.",
@@ -12603,6 +12664,25 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ListBox_Activate.py::test_ListBox_Activate",
    "test_result": "2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared)."
+  },
+  "ListBox_AddItem": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a list with one existing item at index 0 and count 1; appends id 42 and text at index 1 through the 0x2c-stride layout.",
+   "limitations": [
+    "One append after one existing row."
+   ],
+   "notes": "",
+   "observables": [
+    "list count and appended record"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ListBox_AddItem.py::test_ListBox_AddItem_appends_new_item",
+   "test_result": ""
   },
   "ListBox_Deactivate": {
    "accepted": true,
@@ -14611,6 +14691,46 @@
    "test_node": "tests/native/test_Model_Init.py::test_Model_Init",
    "test_result": "1 dedicated case passed against retail; golden vector recorded."
   },
+  "Model_SetAnimDir": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a non-empty animation directory and a zeroed global destination at 0x00A4EDF8.",
+   "limitations": [
+    "Single directory path."
+   ],
+   "notes": "",
+   "observables": [
+    "copied directory bytes",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Model_SetAnimDir.py::test_Model_SetAnimDir_copies_animation_directory",
+   "test_result": ""
+  },
+  "Model_SetDir": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a non-empty model directory and a zeroed global destination at 0x00A4ED6C.",
+   "limitations": [
+    "Single directory path."
+   ],
+   "notes": "",
+   "observables": [
+    "copied directory bytes",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Model_SetDir.py::test_Model_SetDir_copies_model_directory",
+   "test_result": ""
+  },
   "MoveRigidObj_Deactivate": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_MoveRigidObj_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.vValue and one unrelated symbol, a Mem-block task whose +0x204 byte starts at 1 and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the byte ends at 0 and only the unrelated symbol remains.",
@@ -15796,6 +15916,25 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_PhysicsObj_IsResting.py::test_PhysicsObj_IsResting_pending_flag_returns_zero",
+   "test_result": ""
+  },
+  "PictureBox_AddItem": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a picture list with one existing id at index 0 and count 1; appends id 42 and text at index 1 through the 0x48-stride layout.",
+   "limitations": [
+    "One append after one existing row."
+   ],
+   "notes": "",
+   "observables": [
+    "list count and appended record"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_PictureBox_AddItem.py::test_PictureBox_AddItem_appends_new_item",
    "test_result": ""
   },
   "PictureBox_Shutdown": {
@@ -22107,6 +22246,25 @@
    "test_node": "tests/native/test_TerrainMesh_Init.py::test_TerrainMesh_Init_registers_the_render_method",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
   },
+  "TextBox_AddItem": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a text box list with one existing id at index 0 and count 1; appends id 42 and text at index 1 through the 0x108-stride layout.",
+   "limitations": [
+    "One append after one existing row."
+   ],
+   "notes": "",
+   "observables": [
+    "list count and appended record"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_TextBox_AddItem.py::test_TextBox_AddItem_appends_new_item",
+   "test_result": ""
+  },
   "TextBox_Shutdown": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_TextBox_Shutdown.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -23927,87 +24085,6 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
-  },
-  "Device_SetName": {
-   "accepted": true,
-   "fixture_provenance": "Seeds a non-empty device name and the destination slot at index 1 (0x0094372C + 0x8c).",
-   "limitations": [
-    "Device index 1 only."
-   ],
-   "notes": "",
-   "observables": [
-    "copied device name bytes",
-    "return and ABI state"
-   ],
-   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Device_SetName.py::test_Device_SetName_copies_name_into_device_slot_one",
-   "test_result": ""
-  },
-  "Light_PushPoint": {
-   "accepted": true,
-   "fixture_provenance": "Seeds a non-zero ring cursor and count at index 2 with position, colour, and range inputs; watches the ring storage and counters.",
-   "limitations": [
-    "Single live ring push at index 2."
-   ],
-   "notes": "",
-   "observables": [
-    "ring entry fields",
-    "ring counters",
-    "return and ABI state"
-   ],
-   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Light_PushPoint.py::test_Light_PushPoint_pushes_point_into_ring_at_index_two",
-   "test_result": ""
-  },
-  "Model_SetAnimDir": {
-   "accepted": true,
-   "fixture_provenance": "Seeds a non-empty animation directory and a zeroed global destination at 0x00A4EDF8.",
-   "limitations": [
-    "Single directory path."
-   ],
-   "notes": "",
-   "observables": [
-    "copied directory bytes",
-    "return and ABI state"
-   ],
-   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Model_SetAnimDir.py::test_Model_SetAnimDir_copies_animation_directory",
-   "test_result": ""
-  },
-  "Model_SetDir": {
-   "accepted": true,
-   "fixture_provenance": "Seeds a non-empty model directory and a zeroed global destination at 0x00A4ED6C.",
-   "limitations": [
-    "Single directory path."
-   ],
-   "notes": "",
-   "observables": [
-    "copied directory bytes",
-    "return and ABI state"
-   ],
-   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Model_SetDir.py::test_Model_SetDir_copies_model_directory",
-   "test_result": ""
   }
  },
  "reviewed_at": "2026-12-25",

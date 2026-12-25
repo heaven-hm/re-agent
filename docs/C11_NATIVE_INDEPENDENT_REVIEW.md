@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1080 |
-| - oracle bucket | 1080 |
+| VERIFIED (total) | 1084 |
+| - oracle bucket | 1084 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1080 |
+| VERIFIED | 1084 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13036,6 +13036,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Single live ring push at index 2.
 - Notes: 
 
+### `InputBox_SetText` @ `0x0041DC20`
+
+- Source: `src/menu/InputBox_SetText.c`
+- Test: `tests/native/test_InputBox_SetText.py::test_InputBox_SetText_copies_text_including_terminator`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the global input-box pointer at 0x0057BBCC and a non-empty ASCII text; watches the 0x54-offset destination.
+- Observables compared: copied input-box text including terminator, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single short text.
+- Notes: 
+
+### `ListBox_AddItem` @ `0x0041F2D0`
+
+- Source: `src/menu/ListBox_AddItem.c`
+- Test: `tests/native/test_ListBox_AddItem.py::test_ListBox_AddItem_appends_new_item`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a list with one existing item at index 0 and count 1; appends id 42 and text at index 1 through the 0x2c-stride layout.
+- Observables compared: list count and appended record
+- Side effects: none observed
+- Test result: 
+- Limitations: One append after one existing row.
+- Notes: 
+
+### `PictureBox_AddItem` @ `0x0041B870`
+
+- Source: `src/menu/PictureBox_AddItem.c`
+- Test: `tests/native/test_PictureBox_AddItem.py::test_PictureBox_AddItem_appends_new_item`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a picture list with one existing id at index 0 and count 1; appends id 42 and text at index 1 through the 0x48-stride layout.
+- Observables compared: list count and appended record
+- Side effects: none observed
+- Test result: 
+- Limitations: One append after one existing row.
+- Notes: 
+
+### `TextBox_AddItem` @ `0x0041B290`
+
+- Source: `src/menu/TextBox_AddItem.c`
+- Test: `tests/native/test_TextBox_AddItem.py::test_TextBox_AddItem_appends_new_item`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a text box list with one existing id at index 0 and count 1; appends id 42 and text at index 1 through the 0x108-stride layout.
+- Observables compared: list count and appended record
+- Side effects: none observed
+- Test result: 
+- Limitations: One append after one existing row.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13138,7 +13186,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2477 retail-evidenced functions; only the entries
+1. Manually inspect the 2481 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
