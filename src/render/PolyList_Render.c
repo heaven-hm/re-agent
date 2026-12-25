@@ -21,7 +21,7 @@ void PolyList_Render(PolyList * polyList)
   uint8_t * item = (uint8_t *)igi_ptr((uintptr_t)polyList);
   union { __typeof__(1.0) value; uint64_t bits; } px, py, pz, originX, originY, originZ;
   __typeof__(1.0) depth;
-  int32_t id;
+  int32_t slotId;
 
   if (*((uint32_t *)igi_ptr((uintptr_t)(item + 0x9c))) == 0u) {
     return;
@@ -35,7 +35,7 @@ void PolyList_Render(PolyList * polyList)
   depth = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00bcaaf8u))) * (px.value - originX.value)
         + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00bcaafcu))) * (py.value - originY.value)
         + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00bcab00u))) * (pz.value - originZ.value);
-  id = SortRender_Add(0x0049A390, 4, (int32_t)igi_float_bits(depth));
-  *((uint32_t *)igi_ptr((uintptr_t)id)) = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(polyList))));
+  slotId = SortRender_Add(0x0049A390, 4, (int32_t)igi_float_bits(depth));
+  *((uint32_t *)igi_ptr((uintptr_t)slotId)) = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(polyList))));
   return;
 }

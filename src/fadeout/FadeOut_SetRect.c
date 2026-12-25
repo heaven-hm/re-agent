@@ -14,7 +14,6 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "fadeout.h"
-extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
 
 void FadeOut_SetRect(FadeOut * fade_out)
 {
