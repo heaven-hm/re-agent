@@ -1047,6 +1047,9 @@ Device_SetName	0x004B1290	cdecl	c3 at 0x004B12CC -- `ret` with no immediate, cde
 Model_SetDir	0x004CFBD0	cdecl	c3 at 0x004CFBF8 -- `ret` with no immediate, cdecl (void Model_SetDir(const char * dir))
 Model_SetAnimDir	0x004CFC00	cdecl	c3 at 0x004CFC28 -- `ret` with no immediate, cdecl (void Model_SetAnimDir(const char * dir))
 Light_PushPoint	0x004DA8D0	cdecl	c3 at 0x004DA947 -- `ret` with no immediate, cdecl (void Light_PushPoint(const Vec3d * position_in, const Vec3f * color_in, float range_in))
+Path_StripExtension	0x004B1F30	cdecl	c3 at 0x004B1F97 -- `ret` with no immediate, cdecl
+BoneObj_SetOrientation	0x004D5790	cdecl	c3 at 0x004D57B3 -- `ret` with no immediate, cdecl (void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2)): stores bone at +0, mode at +4, copies five quat dwords to +8
+Grid_Clear	0x004B7C40	cdecl	c3 at 0x004B7C7F -- `ret` with no immediate, cdecl (void Grid_Clear(Grid * grid)): zeroes twice the word at grid+6 bytes at the grid+0xC buffer, then columns*rows bytes at grid+0x10
 InputBox_SetText	0x0041DC20	cdecl	c3 at 0x0041DC4D -- `ret` with no immediate, cdecl (void InputBox_SetText(const char * text2))
 ListBox_AddItem	0x0041F2D0	cdecl	c3 at 0x0041F339 -- `ret` with no immediate, cdecl (void ListBox_AddItem(const char * text2, int intValue))
 PictureBox_AddItem	0x0041B870	cdecl	c3 at 0x0041B8D3 -- `ret` with no immediate, cdecl (void PictureBox_AddItem(const char * text, int intValue))

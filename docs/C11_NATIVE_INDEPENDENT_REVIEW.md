@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1084 |
-| - oracle bucket | 1084 |
+| VERIFIED (total) | 1087 |
+| - oracle bucket | 1087 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1084 |
+| VERIFIED | 1087 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13036,6 +13036,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Single live ring push at index 2.
 - Notes: 
 
+### `Path_StripExtension` @ `0x004B1F30`
+
+- Source: `src/misc/Path_StripExtension.c`
+- Test: `tests/native/test_Path_StripExtension.py::test_Path_StripExtension_with_extension`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B1F30: measure the source path, walk back from its end until a dot (which is replaced by the terminator) or a directory separator (which stops the strip without a terminator), then copy the remaining prefix into the caller's buffer.
+- Fixture provenance: tests/native/test_Path_StripExtension.py seeds a 64-byte destination buffer and four source strings: a dotted name, a name without a dot, a directory path with an extension, and a leading dot.
+- Observables compared: eax (the destination buffer pointer) versus retail for all four cases, the destination buffer and the source string, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the stripped path into the caller's buffer
+- Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The size argument is not exercised as a bound: retail's body does not read it, and the fixture always passes a buffer larger than the source.
+- Notes: The decompiled body mixed host pointers with guest addresses in its index arithmetic; the rewrite keeps every offset in guest space through igi_ptr.
+
+### `Grid_Clear` @ `0x004B7C40`
+
+- Source: `src/render/Grid_Clear.c`
+- Test: `tests/native/test_Grid_Clear.py::test_Grid_Clear`
+- Oracle provenance: US retail 0x004B7C40: mov edx,[esp+4]; push esi; push edi; xor eax,eax; movsx ecx,word [edx+6]; mov edi,[edx+0xc]; shl ecx,1; mov esi,ecx; shr ecx,2; rep stosd; mov ecx,esi; and ecx,3; rep stosb; movsx ecx,word [edx+4]; movsx eax,word [edx+6]; imul ecx,eax; lea edi,[edx+0x10]; mov edx,ecx; xor eax,eax; shr ecx,2; rep stosd; mov ecx,edx; and ecx,3; rep stosb; pop edi; pop esi; ret.
+- Fixture provenance: Three cases seed a 0x50-byte grid header (int16 columns at +4, int16 rows at +6, pixel buffer pointer at +0xC) and a 0x40-byte pixel buffer, both pre-filled 0xA5, with (columns, rows) 5/3, 1/1 and 7/4; the watch covers the header block and the pixel buffer.
+- Observables compared: the pointer-buffer fill of rows*2 bytes, the inline fill of columns*rows bytes at grid+0x10
+- Side effects: zeroes the pixel buffer and the inline block at grid+0x10
+- Test result: 3 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded.
+- Limitations: Only non-negative sizes are exercised: retail sign-extends both words, so a negative word would drive a huge rep stos on both sides.
+- Notes: Gate-fail row cleared with a recorded retail differential; the body was rewritten with guest addresses (the recovered pointer-to-pointer read was a guest-read-width refusal, and a comment wording that read as a nested deref was reworded).
+
+### `BoneObj_SetOrientation` @ `0x004D5790`
+
+- Source: `src/anim/BoneObj_SetOrientation.c`
+- Test: `tests/native/test_BoneObj_SetOrientation.py::test_BoneObj_SetOrientation`
+- Oracle provenance: US retail 0x004D5790: mov eax,[esp+4]; mov ecx,[esp+8]; mov edx,[esp+0xc]; push esi; mov esi,[esp+0x14]; push edi; mov [eax],ecx; lea edi,[eax+8]; mov ecx,5; mov [eax+4],edx; rep movsd; pop edi; pop esi; ret -- eax is left untouched.
+- Fixture provenance: Two cases pass an OrientData block pre-filled 0x5A and a 5-dword quaternion (bone/mode 3/7 and 0/1, quats 0x11111111.. and 0xDEADBEEF/0/0x7F800000/0xFFC00000/0x80000000), watching the 0x28-byte out block.
+- Observables compared: the 0x28-byte OrientData block (bone, mode, five quaternion dwords)
+- Side effects: writes the 0x1c-byte OrientData record
+- Test result: 2 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded.
+- Limitations: none recorded
+- Notes: Gate-fail row cleared with a recorded retail differential; the decompiled body built host pointers from the guest address (implicit-int-to-ptr-assign) and was rewritten with guest addresses plus explicit igi_ptr stores.
+
 ### `InputBox_SetText` @ `0x0041DC20`
 
 - Source: `src/menu/InputBox_SetText.c`
@@ -13186,7 +13222,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2481 retail-evidenced functions; only the entries
+1. Manually inspect the 2484 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
