@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_QObj_Open-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539384,
+      "bytes": "00002011"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f9695e220065558c436430aaa711ff395a663789ca00c87cdfb5aac17e1765a5",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539384,
+      "bytes": "11111111"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "QObj_Open:0",
+    "test_node": "tests/native/test_QObj_Open.py::test_QObj_Open"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "30fb8eb748eda5138dcbca9980f79b8c9c2b5210e24f3b0d51e5d4c976e146b9",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T13:40:52Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9466bce74f07d29678c64215bdd6a787d4b5ed58b55d5ec4dd0ad401abf1e9f7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "198ff67e35ae32fc78bc5c8336afbcc913166751"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5084976,
+  "arg_is_ptr": [],
+  "module": "misc",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void QObj_Open(void)",
+  "source": "src/misc/QObj_Open.c",
+  "symbol": "QObj_Open"
+ }
+}
