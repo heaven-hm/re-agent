@@ -25904,6 +25904,121 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ComputerMap_LookAtTask.py::test_ComputerMap_LookAtTask_dispatches_and_looks_at_the_map",
    "test_result": "6 cases pass against US retail Unicorn oracle at this head"
+  },
+  "Grid_UpdateRow": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "656e25d33",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Grid_UpdateRow.py::test_Grid_UpdateRow_advance_row",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail recomputes the x offset of one grid row: a fixed-width grid (mode 0) advances by the sprite frame width, an advance grid (mode 1) advances by the frame advance or the glyph table, and the result is stored into the row's width word. The host-width cell read was rewritten through igi_ptr. 004b7730 push ecx; 004b7731 push ebx; 004b7732 mov ebx, dword ptr [esp + 0xc]; 004b7736 push ebp; 004b7737 push esi; 004b7738 push edi; 004b7739 mov eax, dword ptr [ebx + 8]; 004b773c movsx edi, word ptr [ebx + 4]; 004b7740 mov edx, edi; 004b7742 mov ecx, dword ptr [eax + 8]; 004b7745 imul edx, dword ptr [esp + 0x1c]; 004b774a mov dword ptr [esp + 0x10], ecx; 004b774e xor esi, esi; 004b7750 lea ecx, [edx + ebx + 0x10]; 004b7754 xor ebp, ebp; 004b7756 mov dword ptr [esp + 0x18], ecx; 004b775a mov ecx, dword ptr [ebx]; 004b775c test ecx, ecx; 004b775e jne 0x4b7797; 004b7760 push eax; 004b7761 call 0x4b6ce0; 004b7766 add esp, 4; 004b7769 xor ecx, ecx; 004b776b test edi, edi; 004b776d jle 0x4b7786; 004b776f mov edx, dword ptr [esp + 0x18]; 004b7773 cmp byte ptr [ecx + edx], 0; 004b7777 je 0x4b777f; 004b7779 add esi, eax; 004b777b mov ebp, esi; 004b777d jmp 0x4b7781",
+   "fixture_provenance": "tests/native/test_Grid_UpdateRow.py builds a two-column grid over a one-frame sprite (width 5, advance 3) with a mixed zero/non-zero cell row, run in both modes.",
+   "observables": [
+    "eax versus retail",
+    "the grid row width word after the call versus retail"
+   ],
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "Two rows only; the glyph table behind the advance mode is zeroed."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "HumanAI_ClearMove": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "656e25d33",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_HumanAI_ClearMove.py::test_HumanAI_ClearMove_clears_the_queued_move_flag",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail empties the move queue through HumanAI_ClearMoveQueue, then when the queued-move flag at +0x3e4a is set it drops the task reference at +0x3e4c and clears both fields. The host-width accesses were rewritten through igi_ptr. 0044ff40 push esi; 0044ff41 mov esi, dword ptr [esp + 8]; 0044ff45 push esi; 0044ff46 call 0x44ff80; 0044ff4b mov al, byte ptr [esi + 0x3e4a]; 0044ff51 add esp, 4; 0044ff54 test al, al; 0044ff56 je 0x44ff7c; 0044ff58 mov eax, dword ptr [esi + 0x3e4c]; 0044ff5e test eax, eax; 0044ff60 je 0x44ff75; 0044ff62 push eax; 0044ff63 call 0x401b20; 0044ff68 add esp, 4; 0044ff6b mov dword ptr [esi + 0x3e4c], 0; 0044ff75 mov byte ptr [esi + 0x3e4a], 0; 0044ff7c pop esi; 0044ff7d ret",
+   "fixture_provenance": "tests/native/test_HumanAI_ClearMove.py seeds a 0x4000-byte HumanAI with an empty queue head at +0xe0, plus a second case with the queued-move flag set.",
+   "observables": [
+    "eax versus retail",
+    "the HumanAI queue and move fields after the call versus retail"
+   ],
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "An empty move queue; a populated queue would need the free-list at 0x0058A9C8 seeded."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "Human_InitDamage": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "656e25d33",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Human_InitDamage.py::test_Human_InitDamage_initialises_the_damage_fields",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail stores 1.0f at +0x258, the HitAnims pointer at +0x25c, runs Human_ResetDamage over the 17 damage zones and marks the zone id at +0x2e8 as empty (-1). The host-width store was rewritten through igi_ptr. 00489c30 mov eax, dword ptr [esp + 8]; 00489c34 push esi; 00489c35 mov esi, dword ptr [esp + 8]; 00489c39 push esi; 00489c3a mov dword ptr [esi + 0x258], 0x3f800000; 00489c44 mov dword ptr [esi + 0x25c], eax; 00489c4a call 0x489e30; 00489c4f add esp, 4; 00489c52 mov dword ptr [esi + 0x2e8], 0xffffffff; 00489c5c pop esi; 00489c5d ret",
+   "fixture_provenance": "tests/native/test_Human_InitDamage.py seeds a 0x400-byte Human and a 0x200-byte HitAnims block of zeroed zone records.",
+   "observables": [
+    "eax versus retail",
+    "the Human damage fields after the call versus retail"
+   ],
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "Zeroed HitAnims zones: the zone table holds no real damage records."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "Script_ClearRefs": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "656e25d33",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Script_ClearRefs.py::test_Script_ClearRefs_clears_the_matching_reference",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail walks the symbol reference list headed by the pointer word at 0x00A43E90 and zeroes the reference word at +8 of every node that names the given symbol. The host-width pointer casts were rewritten through igi_ptr. 004baa90 mov ecx, dword ptr [0xa43e90]; 004baa96 xor edx, edx; 004baa98 mov eax, dword ptr [ecx]; 004baa9a cmp eax, edx; 004baa9c je 0x4baab4; 004baa9e push esi; 004baa9f mov esi, dword ptr [esp + 8]; 004baaa3 cmp dword ptr [ecx + 8], esi; 004baaa6 jne 0x4baaab; 004baaa8 mov dword ptr [ecx + 8], edx; 004baaab mov ecx, eax; 004baaad mov eax, dword ptr [eax]; 004baaaf cmp eax, edx; 004baab1 jne 0x4baaa3; 004baab3 pop esi; 004baab4 ret",
+   "fixture_provenance": "tests/native/test_Script_ClearRefs.py seeds a two-node list whose head names 0x0045A2B0 and passes that symbol.",
+   "observables": [
+    "eax versus retail",
+    "the reference list words after the walk versus retail"
+   ],
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "A two-node list with one matching reference."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "crt_strncat": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "656e25d33",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_crt_strncat.py::test_crt_strncat_appends_at_most_num_bytes",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail returns destination untouched when num is 0; otherwise it scans to the end of destination, copies at most num bytes of source stopping at its NUL, writes the terminator and returns destination. The size_t count was retyped uint32_t (the 32-bit Win32 size_t) and the misdecompiled dword-copy body was replaced with the byte-equivalent loop. 005169b0 mov ecx, dword ptr [esp + 0xc]; 005169b4 push edi; 005169b5 test ecx, ecx; 005169b7 je 0x516a64; 005169bd mov edi, dword ptr [esp + 8]; 005169c1 push esi; 005169c2 test edi, 3; 005169c8 push ebx; 005169c9 je 0x5169da; 005169cb mov al, byte ptr [edi]; 005169cd inc edi; 005169ce test al, al; 005169d0 je 0x516a0b; 005169d2 test edi, 3; 005169d8 jne 0x5169cb; 005169da mov eax, dword ptr [edi]; 005169dc mov edx, 0x7efefeff; 005169e1 add edx, eax; 005169e3 xor eax, 0xffffffff; 005169e6 xor eax, edx; 005169e8 add edi, 4; 005169eb test eax, 0x81010100; 005169f0 je 0x5169da; 005169f2 mov eax, dword ptr [edi - 4]; 005169f5 test al, al; 005169f7 je 0x516a18; 005169f9 test ah, ah; 005169fb je 0x516a13; 005169fd test eax, 0xff0000; 00516a02 je 0x516a0e; 00516a04 test eax, 0xff000000; 00516a09 jne 0x5169da; 00516a0b dec edi; 00516a0c jmp 0x516a1b",
+   "fixture_provenance": "tests/native/test_crt_strncat.py appends \"defg\" to \"abc\" with num 3, and repeats with num 0.",
+   "observables": [
+    "eax (destination) versus retail",
+    "the destination buffer after the append versus retail"
+   ],
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "Two cases: one truncated append and the num 0 guard."
+   ],
+   "notes": "",
+   "accepted": true
   }
  },
  "reviewed_at": "2026-12-25",
