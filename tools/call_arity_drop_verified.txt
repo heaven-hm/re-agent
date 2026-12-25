@@ -6,3 +6,6 @@
 # address  symbol  source file  # evidence
 0x004B8AD0 Script_GetArgLine src/script/Script_GetArgLine.c  # Qvm_GetArgLine is declared (void) and reads no stack slot; caller pushes its own two args it never passes
 0x00518890 GraphNode_ParamsChanged src/graphnode/GraphNode_ParamsChanged.c  # Task_Nothing is declared (void); the caller's pushed word is never read
+0x004E5370 DynCubeObj_Init src/object/DynCubeObj_Init.c  # TaskType_New: the fifth pushed word is never read (retail passes 0)
+0x004EDCC0 Lod_SendChanged src/render/Lod_SendChanged.c  # Param_GetChangedEvent is declared (void) and reads no stack slot
+0x004784F0 GunCasing_DeleteHandler src/weapon/GunCasing_DeleteHandler.c  # Game_GetWorld takes no parameters and reads no stack slot
