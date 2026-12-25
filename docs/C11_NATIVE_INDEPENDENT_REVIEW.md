@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 969 |
-| - oracle bucket | 969 |
+| VERIFIED (total) | 970 |
+| - oracle bucket | 970 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 969 |
+| VERIFIED | 970 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11704,6 +11704,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Missile_ReadModelArg` @ `0x004298E0`
+
+- Source: `src/vehicle/Missile_ReadModelArg.c`
+- Test: `tests/native/test_Missile_ReadModelArg.py::test_Missile_ReadModelArg_reads_model_string_and_advances_index`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a parse message whose ScriptArgs string expression at index 0 yields model.
+- Observables compared: output string buffer, advanced index, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single model string and index.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -11806,7 +11818,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2372 retail-evidenced functions; only the entries
+1. Manually inspect the 2373 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
