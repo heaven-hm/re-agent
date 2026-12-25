@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1122 |
-| - oracle bucket | 1122 |
+| VERIFIED (total) | 1126 |
+| - oracle bucket | 1126 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1122 |
+| VERIFIED | 1126 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13516,6 +13516,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Body_AddForce` @ `0x004ECF50`
+
+- Source: `src/human/Body_AddForce.c`
+- Test: `tests/native/test_Body_AddForce.py::test_Body_AddForce_copies_the_force_record_into_the_slot_and_counts_it`
+- Oracle provenance: The body 004ecf50 mov eax, dword ptr [esp + 4]; 004ecf54 push esi; 004ecf55 mov esi, dword ptr [esp + 0xc]; 004ecf59 push edi; 004ecf5a mov ecx, dword ptr [eax + 0x5c]; 004ecf5d mov edx, dword ptr [eax + 0x54]; 004ecf60 lea ecx, [ecx + ecx*2]; 004ecf63 lea edi, [edx + ecx*8]; 004ecf66 mov ecx, 6; 004ecf6b rep movsd dword ptr es:[edi], dword ptr [esi]; 004ecf6d mov ecx, dword ptr [eax + 0x5c]; 004ecf70 pop edi; 004ecf71 inc ecx; 004ecf72 pop esi; 004ecf73 mov dword ptr [eax + 0x5c], ecx; 004ecf76 ret
+- Fixture provenance: tests/native/test_Body_AddForce.py seeds a 0x70-byte Body (matrix pointer at +0x54, force count 1 at +0x5c), a 0x18-byte force record and a 0x40-byte matrix table; the non-zero count puts the copy at the second 0x18-byte slot.
+- Observables compared: the six dwords copied into matrix slot 1 versus retail, the incremented force count at Body+0x5c versus retail, the untouched earlier matrix slot versus retail
+- Side effects: writes the matrix slot and increments the Body force count
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded Body at force slot 1 is swept.
+- Notes: 
+
+### `Bone_Init` @ `0x004D2F80`
+
+- Source: `src/anim/Bone_Init.c`
+- Test: `tests/native/test_Bone_Init.py::test_Bone_Init_zeroes_the_bone_and_links_it_under_its_parent`
+- Oracle provenance: The body 004d2f80 mov edx, dword ptr [esp + 4]; 004d2f84 push edi; 004d2f85 mov ecx, 0x21; 004d2f8a xor eax, eax; 004d2f8c mov edi, edx; 004d2f8e rep stosd dword ptr es:[edi], eax; 004d2f90 mov eax, dword ptr [esp + 0xc]; 004d2f94 mov dword ptr [edx + 0x78], 0; 004d2f9b mov dword ptr [edx + 0x74], eax; 004d2f9e pop edi; 004d2f9f mov ecx, dword ptr [eax + 0x78]; 004d2fa2 mov dword ptr [edx + 0x7c], ecx; 004d2fa5 mov dword ptr [eax + 0x78], edx; 004d2fa8 ret
+- Fixture provenance: tests/native/test_Bone_Init.py seeds a 0x90-byte bone with 0x55 and a parent whose first child pointer at +0x78 is a non-zero sentinel; both regions are watched.
+- Observables compared: the zeroed 0x21 dwords of the bone versus retail, the parent/child links at +0x74, +0x78 and +0x7c versus retail
+- Side effects: zeroes the bone and links it into the parent's child list
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded bone and parent are swept.
+- Notes: 
+
+### `DynCubeNode_Init` @ `0x004C5C90`
+
+- Source: `src/object/DynCubeNode_Init.c`
+- Test: `tests/native/test_DynCubeNode_Init.py::test_DynCubeNode_Init_initialises_the_node_and_returns_the_node`
+- Oracle provenance: The body 004c5c90 mov eax, dword ptr [esp + 8]; 004c5c94 mov edx, 0x8000; 004c5c99 xor ecx, ecx; 004c5c9b mov word ptr [eax + 0x38], dx; 004c5c9f mov word ptr [eax + 0x3a], dx; 004c5ca3 mov edx, dword ptr [esp + 0xc]; 004c5ca7 mov byte ptr [eax + 0x30], cl; 004c5caa mov dword ptr [eax + 4], edx; 004c5cad mov edx, dword ptr [esp + 0x10]; 004c5cb1 mov dword ptr [eax], edx; 004c5cb3 mov edx, dword ptr [esp + 0x14]; 004c5cb7 mov dword ptr [eax + 8], ecx; 004c5cba mov dword ptr [eax + 0xc], ecx; 004c5cbd mov dword ptr [eax + 0x10], ecx; 004c5cc0 mov dword ptr [eax + 0x14], ecx; 004c5cc3 mov dword ptr [eax + 0x18], ecx; 004c5cc6 mov dword ptr [eax + 0x1c], ecx; 004c5cc9 mov dword ptr [eax + 0x20], ecx; 004c5ccc mov dword ptr [eax + 0x24], ecx; 004c5ccf mov dword ptr [eax + 0x28], ecx; 004c5cd2 mov dword ptr [eax + 0x2c], ecx; 004c5cd5 mov dword ptr [eax + 0x34], edx; 004c5cd8 mov dword ptr [eax + 0x3c], ecx; 004c5cdb ret
+- Fixture provenance: tests/native/test_DynCubeNode_Init.py seeds a 0x40-byte node with 0xEE and distinct scalar arguments (including a non-zero index) and watches the whole node.
+- Observables compared: every field written by the body versus retail, eax (0) versus retail
+- Side effects: initialises the node fields
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded node is swept.
+- Notes: 
+
+### `SCamera_GetDetectInfo` @ `0x00442A30`
+
+- Source: `src/scamera/SCamera_GetDetectInfo.c`
+- Test: `tests/native/test_SCamera_GetDetectInfo.py::test_SCamera_GetDetectInfo_publishes_the_mask_flags_and_six_dwords`
+- Oracle provenance: The body 00442a30 push ebx; 00442a31 push esi; 00442a32 push edi; 00442a33 call 0x443670; 00442a38 mov ecx, dword ptr [esp + 0x14]; 00442a3c mov edx, 1; 00442a41 mov dword ptr [ecx], eax; 00442a43 mov eax, dword ptr [esp + 0x10]; 00442a47 mov dword ptr [ecx + 0x20], edx; 00442a4a lea edi, [ecx + 8]; 00442a4d mov bl, byte ptr [eax + 0x170]; 00442a53 mov byte ptr [ecx + 0x25], dl; 00442a56 test bl, bl; 00442a58 sete bl; 00442a5b mov byte ptr [ecx + 0x24], bl; 00442a5e lea esi, [eax + 0x20]; 00442a61 mov ecx, 6; 00442a66 rep movsd dword ptr es:[edi], dword ptr [esi]; 00442a68 pop edi; 00442a69 pop esi; 00442a6a pop ebx; 00442a6b ret
+- Fixture provenance: tests/native/test_SCamera_GetDetectInfo.py seeds a 0x180-byte camera, a 0x40-byte output buffer, the detect-mask global 0x0057C198 and both values of the hidden flag at +0x170.
+- Observables compared: the detect mask returned by SCamera_GetDetectMask and stored in the output versus retail, the two flag bytes and the six copied dwords versus retail
+- Side effects: calls SCamera_GetDetectMask and writes the caller's output
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Both values of the hidden flag are swept.
+- Notes: 
+
 ### `Human_SendPosition` @ `0x00463080`
 
 - Source: `src/human/Human_SendPosition.c`
@@ -13642,7 +13690,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2519 retail-evidenced functions; only the entries
+1. Manually inspect the 2523 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
