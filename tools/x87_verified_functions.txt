@@ -157,4 +157,3 @@
 0x00429EF0 Missile_CopyParts src/vehicle/Missile_CopyParts.c  # x87: fld m32, fchs, fstp m32
 # --- x87 batch 17 (2026-12-25) ---
 0x00483390 HumanCamera_MovementControlInput src/human/HumanCamera_MovementControlInput.c  # x87: fld m32, fsub/fadd m32, fmul m32, fcomp m32, fstp m32
-0x004A4CB0 HandiCamFilter_Run src/handicamfilter/HandiCamFilter_Run.c  # x87: fild m32, fmul m32, fadd m32, fstp m32, fcomp m32

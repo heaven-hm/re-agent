@@ -900,4 +900,3 @@ Asm_Unescape	0x004BB110	cdecl	jmp at 0x004BB147 -- the function returns through 
 WeaponConfigContainer_Create	0x00407B50	cdecl	ret at 0x00407B81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 SoundSysDefParent_Create	0x004E6000	cdecl	ret at 0x004E602C -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 HumanCamera_MovementControlInput	0x00483390	cdecl	c3 at 0x004834C5 -- `ret` with no immediate, cdecl
-HandiCamFilter_Run	0x004A4CB0	cdecl	c3 at 0x004A4D0C -- `ret` with no immediate, cdecl

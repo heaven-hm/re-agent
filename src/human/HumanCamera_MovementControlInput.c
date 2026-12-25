@@ -17,8 +17,9 @@
 
 void HumanCamera_MovementControlInput(HumanCamera * humanCamera)
 {
-  uint32_t camera = (uint32_t)igi_guest_addr((const void *)(humanCamera));
-  uint32_t profile = (uint32_t)igi_guest_addr((const void *)Profile_GetActive());
+  rt_native_method_enter(0x00483390u, "HumanCamera_MovementControlInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanCamera)));
+  uint32_t camera = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanCamera)))));
+  uint32_t profile = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(Profile_GetActive()))));
   __typeof__(0.0L) target;
   __typeof__(0.0L) distance;
   __typeof__(0.0L) pitch;
