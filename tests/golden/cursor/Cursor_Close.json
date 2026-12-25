@@ -1,0 +1,267 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Cursor_Close-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749856,
+      "bytes": "0000"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e825e757c0cc716e0afc7c2d87a19a578483754324c9edf91157b867f97bb82c",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749856,
+      "bytes": "0000"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Cursor_Close:0",
+    "test_node": "tests/native/test_Cursor_Close.py::test_Cursor_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Cursor_Close-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749856,
+      "bytes": "0100"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f20410471dbbdff752964b458b8b531707f6a8f5a456f8b6f59a5cf95b346e29",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749856,
+      "bytes": "0100"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Cursor_Close:1",
+    "test_node": "tests/native/test_Cursor_Close.py::test_Cursor_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Cursor_Close-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749856,
+      "bytes": "0200"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "046ccb486d93727ff115a3d3401717db0a5d43402c8fe46ed88d0c818cb4a204",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749856,
+      "bytes": "0200"
+     },
+     {
+      "addr": 11493184,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Cursor_Close:2",
+    "test_node": "tests/native/test_Cursor_Close.py::test_Cursor_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Cursor_Close-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749856,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3f4ce63824e19f4dd3a8b1d660c03d990d2ffd10cb1b262245996944dd31f49f",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749856,
+      "bytes": "ff7f"
+     },
+     {
+      "addr": 13065904,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Cursor_Close:3",
+    "test_node": "tests/native/test_Cursor_Close.py::test_Cursor_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Cursor_Close-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749856,
+      "bytes": "ffff"
+     },
+     {
+      "addr": 14638768,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50000a5a53333a5a544444444"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "033d422c7299330b127d93d6e3d171aba496127e4ed27c32c3aab1a37091a22b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749856,
+      "bytes": "ffff"
+     },
+     {
+      "addr": 14638768,
+      "bytes": "11111111a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a50001a5a53333a5a544444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Cursor_Close:4",
+    "test_node": "tests/native/test_Cursor_Close.py::test_Cursor_Close"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "509cbbc71cd45d05e34b8a737f28928048ff7ba3a09bec8b11a366b241f34d01",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:40:16Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4345360,
+  "arg_is_ptr": [],
+  "module": "cursor",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Cursor_Close(void)",
+  "source": "src/cursor/Cursor_Close.c",
+  "symbol": "Cursor_Close"
+ }
+}

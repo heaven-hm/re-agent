@@ -1,0 +1,284 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Direct3D_RemoveCallback[4198400-12365088]-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "28adbc000010400030adbc00101040000000000020104000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "28adbc00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1ac799aeaa7c9d62607515a34bff131b9b3b66da30c008fcd7294907c7ee177a",
+   "inputs": {
+    "args": [
+     4198400,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "28adbc000010400030adbc00101040000000000020104000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "20adbc00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Direct3D_RemoveCallback:0",
+    "test_node": "tests/native/test_Direct3D_RemoveCallback.py::test_Direct3D_RemoveCallback[4198400-12365088]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Direct3D_RemoveCallback[4198416-12365088]-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "30adbc000010400030adbc00101040000000000020104000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "20adbc00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "73339e84c9fe49b637d382717e10a34869c239d53084087cc81feb15ba8a4a75",
+   "inputs": {
+    "args": [
+     4198416,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "28adbc000010400030adbc00101040000000000020104000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "20adbc00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Direct3D_RemoveCallback:1",
+    "test_node": "tests/native/test_Direct3D_RemoveCallback.py::test_Direct3D_RemoveCallback[4198416-12365088]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Direct3D_RemoveCallback[4198432-12365088]-2",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "28adbc000010400000000000101040000000000020104000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "20adbc00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5358d02ed204e2b3c4746b06cd6dc9b14aed7d1dba7aa9255600cae45eae71b9",
+   "inputs": {
+    "args": [
+     4198432,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "28adbc000010400030adbc00101040000000000020104000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "20adbc00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Direct3D_RemoveCallback:2",
+    "test_node": "tests/native/test_Direct3D_RemoveCallback.py::test_Direct3D_RemoveCallback[4198432-12365088]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Direct3D_RemoveCallback[4198448-12365088]-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "28adbc000010400030adbc00101040000000000020104000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "20adbc00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1072b930b680b87d0cd514de29af6f700156f379ff0a557f6e06e3e5f2c18edb",
+   "inputs": {
+    "args": [
+     4198448,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "28adbc000010400030adbc00101040000000000020104000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "20adbc00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Direct3D_RemoveCallback:3",
+    "test_node": "tests/native/test_Direct3D_RemoveCallback.py::test_Direct3D_RemoveCallback[4198448-12365088]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Direct3D_RemoveCallback[4198416-0]-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "28adbc000010400030adbc00101040000000000020104000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d17cbad5e22b23eced16389944e5ccbfa68def3a5321446dbe62a45255c28af0",
+   "inputs": {
+    "args": [
+     4198416,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 12365088,
+      "bytes": "28adbc000010400030adbc00101040000000000020104000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Direct3D_RemoveCallback:4",
+    "test_node": "tests/native/test_Direct3D_RemoveCallback.py::test_Direct3D_RemoveCallback[4198416-0]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c196ea92be2d5f282d8e64d13a3037d4fef0e05e1b7097c5be3beaa5740e4ecf",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:40:40Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4805152,
+  "arg_is_ptr": [
+   1
+  ],
+  "module": "d3d",
+  "nargs": 2,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/d3d/Direct3D_RemoveCallback.c",
+  "symbol": "Direct3D_RemoveCallback"
+ }
+}

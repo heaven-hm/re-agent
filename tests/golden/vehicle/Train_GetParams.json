@@ -1,0 +1,288 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Train_GetParams-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c6c668970acc8d0b76405234740957a7b873e8afbdea4c97be7c7126898d8f04",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Train_GetParams:0",
+    "test_node": "tests/native/test_Train_GetParams.py::test_Train_GetParams"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Train_GetParams-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "10300ffb6891bfc896ffdbcec2330e986d5a2b2238d4718ed3265291558f135a",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Train_GetParams:1",
+    "test_node": "tests/native/test_Train_GetParams.py::test_Train_GetParams"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Train_GetParams-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "64bd5700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dba946b7f2ef69d80f9464193088856fb341059e10d16f083b2d37ce2b73050f",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "64bd5700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Train_GetParams:2",
+    "test_node": "tests/native/test_Train_GetParams.py::test_Train_GetParams"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Train_GetParams-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ddfc1c82ce300a8caeb751eefdffce2ad6f9c4f16da6714d49707d973ae893f6",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "ffffff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Train_GetParams:3",
+    "test_node": "tests/native/test_Train_GetParams.py::test_Train_GetParams"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Train_GetParams-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2a265ac4ed37d27e496bfcaeb47d98d7ad378f3237d389676d88b63ccb1bdf6b",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "00000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Train_GetParams:4",
+    "test_node": "tests/native/test_Train_GetParams.py::test_Train_GetParams"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Train_GetParams-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "37e845df73a4cba5d50d230c159456fd4d57221499fbd28aadeddcc72b359f32",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 5749948,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Train_GetParams:5",
+    "test_node": "tests/native/test_Train_GetParams.py::test_Train_GetParams"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "85d0183ad8fb171ccdb7fbbc195760031bbdd3cc3a2b04f6839403514b494103",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:56:54Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4370480,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "vehicle",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Train_GetParams(Task * task2, void ** dataPtr)",
+  "source": "src/vehicle/Train_GetParams.c",
+  "symbol": "Train_GetParams"
+ }
+}

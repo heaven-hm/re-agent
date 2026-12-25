@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanPlayer_SetUnlimitedAmmo-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5693972,
+      "bytes": "01a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "00305a91187817931f436041d244339664bbfa7358afd656838e3ff4f5cd0564",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5693972,
+      "bytes": "ffa5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanPlayer_SetUnlimitedAmmo:0",
+    "test_node": "tests/native/test_HumanPlayer_SetUnlimitedAmmo.py::test_HumanPlayer_SetUnlimitedAmmo"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "649d7a47bfee872a5a523a374f4c49f825348ab93cf16bf31371e045cc605331",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:43:03Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4260704,
+  "arg_is_ptr": [],
+  "module": "human",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void HumanPlayer_SetUnlimitedAmmo(void)",
+  "source": "src/human/HumanPlayer_SetUnlimitedAmmo.c",
+  "symbol": "HumanPlayer_SetUnlimitedAmmo"
+ }
+}

@@ -948,4 +948,26 @@ Task_FindChild	0x00401BE0	cdecl	c3 at 0x00401C02 -- bare `ret`, caller pops the 
 Screen_RequestMode	0x004E7540	cdecl	c3 at 0x004E754B -- bare `ret`, caller pops the 2 argument(s)
 Lzss_InitTree	0x00530470	cdecl	c3 at 0x005304A7 -- bare `ret`, caller pops the 2 argument(s)
 Lzss_ReplaceNode	0x00530580	cdecl	c3 at 0x005305EE -- bare `ret`, caller pops the 3 argument(s)
+File_ParseMode	0x004B1620	cdecl	c3 at 0x004B1679 -- `ret` with no immediate, cdecl
+Regex_GetGroup	0x004B0A10	cdecl	c3 at 0x004B0A65 -- `ret` with no immediate, cdecl
+Spas12_Create	0x00472CA0	cdecl	c3 at 0x00472CEF -- `ret` with no immediate, cdecl
+Weapon_GetType	0x00413C80	cdecl	c3 at 0x00413CBE -- `ret` with no immediate, cdecl
+Task_Broadcast	0x00401D80	cdecl	ret at 0x00401E3D -- plain ret, caller pops arguments
+Graph_ParseParam	0x004FAE50	cdecl	c3 at 0x004FAED2 -- `ret` with no immediate, cdecl (void Graph_ParseParam(Graph * graph, ParamCursor * paramCursor))
+PolyList_DrawItem	0x0049A390	cdecl	c3 at 0x0049A3B3 -- `ret` with no immediate, cdecl (void PolyList_DrawItem(PolyList ** polyListPtr))
+WideScreenFilter_Draw	0x004A3650	cdecl	c3 at 0x004A36A2 -- `ret` with no immediate, cdecl (void WideScreenFilter_Draw(WideScreenFilter * wideScreenFilter))
+Gun_ReadZoomArg	0x004732F0	cdecl	c3 at 0x00473329 -- `ret` with no immediate, cdecl
+Binocular_ParseArg	0x00470CE0	cdecl	c3 at 0x00470D67 -- `ret` with no immediate, cdecl
+Keys_Install	0x0048A710	cdecl	c3 at 0x0048A72E -- `ret` with no immediate, cdecl (void Keys_Install(void))
+Keys_Uninstall	0x0048A8A0	cdecl	c3 at 0x0048A8B4 -- `ret` with no immediate, cdecl (void Keys_Uninstall(void))
+TypeWriterBox_Restart	0x0041A9F0	cdecl	c3 (`ret`) at 0041AA7F -- cdecl return with no immediate; the callee pops no arguments
+Sector_WorldAdd	0x004DE770	cdecl	c3 (`ret`) at 004DE7FA -- cdecl return with no immediate; the callee pops no arguments
+SoundSysDef_Find	0x004E5F70	cdecl	c3 (`ret`) at 004E5FF0 -- cdecl return with no immediate; the callee pops no arguments
+SoundDefGroup_SetVolume	0x004EB780	cdecl	c3 (`ret`) at 004EB800 -- cdecl return with no immediate; the callee pops no arguments
+SoundDefGroup_SetPitch	0x004EB810	cdecl	c3 (`ret`) at 004EB890 -- cdecl return with no immediate; the callee pops no arguments
+SoundDefGroup_SetGlobal	0x004EB8A0	cdecl	c3 (`ret`) at 004EB920 -- cdecl return with no immediate; the callee pops no arguments
+MenuItem_Commit	0x00505710	cdecl	c3 (`ret`) at 005057AB -- cdecl return with no immediate; the callee pops no arguments
+MenuItem_ForwardPointer	0x00505850	cdecl	c3 (`ret`) at 005058D0 -- cdecl return with no immediate; the callee pops no arguments
+Script_GetArgLine	0x004B8AD0	cdecl	c3 at 0x004B8AE9 and 0x004B8AF7 -- `ret` with no immediate, cdecl (int Script_GetArgLine(ScriptArgs * scriptArgs, int intValue))
+GraphNode_ParamsChanged	0x00518890	cdecl	c3 at 0x005188AD -- `ret` with no immediate after `pop esi`, cdecl (void GraphNode_ParamsChanged(GraphNodeTask * graphNodeTask))
 LocalDevice_Seek	0x0050A4D0	cdecl	c3 at 0x0050A501 -- bare `ret`, caller pops the 4 argument(s)

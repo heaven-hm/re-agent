@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Keys_Clear-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6064928,
+      "bytes": "efbeadde00000000000000000000000000000000efbe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "eea8260fb6e980b4b200a4ab84e8c4d227ff6fc7ad7b196368a4e3ab8b7478b3",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6064928,
+      "bytes": "efbeadde00000000000000000000000000000000efbe000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001f00000007000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Keys_Clear:0",
+    "test_node": "tests/native/test_Keys_Clear.py::test_Keys_Clear"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a0cc65527fa7391af1091188385898790017ad8a6c66ad373b4b4701f4b969bc",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:44:10Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4761792,
+  "arg_is_ptr": [],
+  "module": "keys",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Keys_Clear(void)",
+  "source": "src/keys/Keys_Clear.c",
+  "symbol": "Keys_Clear"
+ }
+}

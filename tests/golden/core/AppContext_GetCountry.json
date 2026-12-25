@@ -1,0 +1,147 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AppContext_GetCountry-0",
+   "expected": {
+    "eax": 6065184,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065184,
+      "bytes": "55534100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a89f9c14f8f51d1d148c54f4b34dea3880b118ec36f058889ccd2b9f8aa81752",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6065184,
+      "bytes": "55534100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_GetCountry:0",
+    "test_node": "tests/native/test_AppContext_GetCountry.py::test_AppContext_GetCountry"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AppContext_GetCountry-1",
+   "expected": {
+    "eax": 6065184,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065184,
+      "bytes": "4745524d414e5900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fe47e5b389b006a2a8783638ccf99d7418d62b209832030c04f132ab014be4a9",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6065184,
+      "bytes": "4745524d414e5900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_GetCountry:1",
+    "test_node": "tests/native/test_AppContext_GetCountry.py::test_AppContext_GetCountry"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AppContext_GetCountry-2",
+   "expected": {
+    "eax": 6065184,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065184,
+      "bytes": "00ff7f80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "80168db43667d98ca5cbb6fd289833f6665582561f218e06ccdf52c8ec08e6da",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6065184,
+      "bytes": "00ff7f80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_GetCountry:2",
+    "test_node": "tests/native/test_AppContext_GetCountry.py::test_AppContext_GetCountry"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "559e7ddd3c34d2a0a4a22645fd39679f5f75de699e4b44f70d5c43f25f254fa2",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:37:50Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4780784,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/AppContext_GetCountry.c",
+  "symbol": "AppContext_GetCountry"
+ }
+}

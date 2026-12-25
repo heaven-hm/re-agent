@@ -1,0 +1,93 @@
+{
+ "cases": [
+  {
+   "case_id": "test_BoneObj_SetRoot_returns_the_matrix_argument-0",
+   "expected": {
+    "eax": 50331664,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "29c1a4b9ce2041aa2e0c80423f99aaaeb22fbd214aeaa141cd212cb8d68a15cd",
+   "inputs": {
+    "args": [
+     50331664,
+     50331712
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "BoneObj_SetRoot:0",
+    "test_node": "tests/native/test_BoneObj_SetRoot.py::test_BoneObj_SetRoot_returns_the_matrix_argument"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BoneObj_SetRoot_returns_the_first_argument_of_a_second_pair-1",
+   "expected": {
+    "eax": 67108880,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "deb32ca4655bfdf4c9220e68f0cc8d1a73c38138718b989efd72149c0a0214fb",
+   "inputs": {
+    "args": [
+     67108880,
+     67108992
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "BoneObj_SetRoot:1",
+    "test_node": "tests/native/test_BoneObj_SetRoot.py::test_BoneObj_SetRoot_returns_the_first_argument_of_a_second_pair"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "363317e8ce2dcee9e85ba89275827230c20d948774f02d4851c4155e3c68f1fe",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:36:25Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5060768,
+  "arg_is_ptr": [],
+  "module": "anim",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/anim/BoneObj_SetRoot.c",
+  "symbol": "BoneObj_SetRoot"
+ }
+}

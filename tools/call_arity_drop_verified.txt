@@ -1,0 +1,8 @@
+# Callers allowed to drop the pure trailing arguments a shorter callee ignores.
+# Retail pushes those words and the cdecl callee never reads them (its own body
+# reads no such slot); the differential test named by the register is the evidence
+# that the caller matches retail with them dropped.
+#
+# address  symbol  source file  # evidence
+0x004B8AD0 Script_GetArgLine src/script/Script_GetArgLine.c  # Qvm_GetArgLine is declared (void) and reads no stack slot; caller pushes its own two args it never passes
+0x00518890 GraphNode_ParamsChanged src/graphnode/GraphNode_ParamsChanged.c  # Task_Nothing is declared (void); the caller's pushed word is never read

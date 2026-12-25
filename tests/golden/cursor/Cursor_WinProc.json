@@ -1,0 +1,62 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Cursor_WinProc-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "61b1f78aa62e86c75415e7d915a50fe41e952ebb7f4fd7faeb9c19b889cc17fa",
+   "inputs": {
+    "args": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Cursor_WinProc:0",
+    "test_node": "tests/native/test_Cursor_WinProc.py::test_Cursor_WinProc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "746df6abdacdeb0f3af38dea082485b59f99cf7760793685b0eb586c3f473421",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:40:18Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4344992,
+  "arg_is_ptr": [],
+  "module": "cursor",
+  "nargs": 4,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/cursor/Cursor_WinProc.c",
+  "symbol": "Cursor_WinProc"
+ }
+}
