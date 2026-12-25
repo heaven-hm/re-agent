@@ -18,8 +18,8 @@
 void Vehicle_Deactivate(Vehicle * vehicle, void * msg)
 {
   rt_native_method_enter(0x004F44A0u, "Vehicle_Deactivate", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehicle)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(vehicle));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(msg));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehicle)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg)))));
   uint32_t carrier = *(uint32_t *)igi_ptr((uintptr_t)(task + 0xe8u));
   *(uint8_t *)igi_ptr((uintptr_t)(task + 0x745u)) = 0u;
   uint32_t node = 0u;
