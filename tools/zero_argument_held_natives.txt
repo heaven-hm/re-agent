@@ -21,3 +21,8 @@ LocalDevice_Write	measured: FAULT with a full mask, so nothing was compared eith
 FadeOutEnd_New	measured: FAULT with a full mask, so nothing was compared either way; the wrapper discards Task_New's return and returns 0
 GlowTask_New	measured: FAULT with a full mask, so nothing was compared either way; the wrapper discards Task_New's return and returns 0
 SoundSys_NewController	measured: FAULT with a full mask, so nothing was compared either way; the wrapper discards Task_New's return and returns 0
+ComputerLog_New	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0200403C
+ComputerMap_New	measured: FAULT with a full mask, so nothing was compared either way
+ComputerObjectives_New	measured: FAULT with a full mask, so nothing was compared either way
+SoundSys_NewDef	measured: FAULT with a full mask, so nothing was compared either way
+TerraDrawTask_New	measured: DIFFERENT with a full mask, eax src=0x00000000 retail=0x0200002C
