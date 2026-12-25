@@ -18,19 +18,22 @@
 void BackgroundFX_Init(void)
 {
   uint32_t rootType;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
 
-  rootType = Task_GetRootType(0,0);
-  rootType = TaskType_New(string_BackgroundFX_00539c18,0x24,rootType);
+  /* Retail builds the task type from Task_GetRootType() with pool_count 0 and stores it at
+     0x539AF0, registers slot 1 with BackgroundFX_Run, the draw event through
+     Screen_GetDrawEvent with BackgroundFX_Draw, slot 2 with Task_Nothing, slot 0 with
+     BackgroundFX_Create and the changed event obtained through Param_GetChangedEvent with
+     Task_Nothing. The decompiled body built the slot types from extraOutVar<<16 |
+     global&0xffff and passed bare callbacks; the body now passes the 16-bit global and
+     igi_guest_function callbacks. */
+  rootType = Task_GetRootType();
+  rootType = TaskType_New(string_BackgroundFX_00539c18,0x24,rootType,0,0);
   globalData_00539af0 = (uint16_t)rootType;
-  TaskType_SetHandler2(rootType,1,BackgroundFX_Run);
-  rootType = Screen_GetDrawEvent(BackgroundFX_Draw);
-  TaskType_SetHandler2(globalData_00539af0,rootType);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00539af0) & 0xFFFFULL))),2,Task_Nothing);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00539af0) & 0xFFFFULL))),0,BackgroundFX_Create);
-  rootType = Param_GetChangedEvent(Task_Nothing);
-  TaskType_SetHandler(globalData_00539af0,rootType);
+  TaskType_SetHandler2(rootType,1,(uint32_t)igi_guest_function("BackgroundFX_Run"));
+  TaskType_SetHandler2(globalData_00539af0,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("BackgroundFX_Draw"));
+  TaskType_SetHandler2(globalData_00539af0,2,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler(globalData_00539af0,0,(uint32_t)igi_guest_function("BackgroundFX_Create"));
+  TaskType_SetHandler(globalData_00539af0,Param_GetChangedEvent(),(uint32_t)igi_guest_function("Task_Nothing"));
   return;
 
 }

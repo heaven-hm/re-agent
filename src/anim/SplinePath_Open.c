@@ -5,7 +5,7 @@
  * Module    : anim
  * Signature : void SplinePath_Open(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,16 +17,19 @@
 
 void SplinePath_Open(void)
 {
-  uint32_t tableEvent;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
+  uint32_t type;
 
-  tableEvent = TaskType_New(string_SplinePathDynCubeObj_0054eda4,0x200,globalData_0054875c,0,0);
-  globalData_0054ed4e = (uint16_t)tableEvent;
-  TaskType_SetHandler(tableEvent,0,SplinePath_Create);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054ed4e) & 0xFFFFULL))),2,Task_Nothing);
-  tableEvent = Param_GetTableEvent(SplinePath_GetParamTable);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054ed4e) & 0xFFFFULL))),tableEvent);
+  /* Retail loads the parent word from 0x54875C, builds the task type with pool_count 0 and
+     stores it at 0x54ED4E, registers slot 0 with SplinePath_Create, slot 2 with
+     Task_Nothing and the table event obtained through Param_GetTableEvent with
+     SplinePath_GetParamTable. The decompiled body built the slot types from
+     extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the
+     16-bit global and igi_guest_function callbacks. */
+  type = TaskType_New(string_SplinePathDynCubeObj_0054eda4,0x200,globalData_0054875c,0,0);
+  globalData_0054ed4e = (uint16_t)type;
+  TaskType_SetHandler(type,0,(uint32_t)igi_guest_function("SplinePath_Create"));
+  TaskType_SetHandler2(globalData_0054ed4e,2,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler(globalData_0054ed4e,Param_GetTableEvent(),(uint32_t)igi_guest_function("SplinePath_GetParamTable"));
   return;
 
 }
