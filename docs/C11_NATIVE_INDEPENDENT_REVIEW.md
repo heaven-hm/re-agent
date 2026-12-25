@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1130 |
-| - oracle bucket | 1130 |
+| VERIFIED (total) | 1131 |
+| - oracle bucket | 1131 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1130 |
+| VERIFIED | 1131 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13636,6 +13636,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Matrix_SetYAxis` @ `0x00414A60`
+
+- Source: `src/core/Matrix_SetYAxis.c`
+- Test: `tests/native/test_Matrix_SetYAxis.py::test_Matrix_SetYAxis_builds_the_y_axis_of_a_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00414A60, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block and direction vectors (0,0,1) and (1,2,0.5) as float bits.
+- Observables compared: nine matrix floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13738,7 +13750,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2527 retail-evidenced functions; only the entries
+1. Manually inspect the 2528 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

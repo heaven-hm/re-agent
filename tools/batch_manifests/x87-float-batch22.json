@@ -70,20 +70,19 @@
    }
   },
   {
-   "function": "SplinePath_GetTangent",
-   "va": "0x0051A370",
-   "module": "anim",
-   "case": "computes_a_spline_tangent",
-   "code": "import struct\ndef fbits(x):\n    return struct.unpack('<I', struct.pack('<f', x))[0]\npath, node_a, node_b, out = 0x00B26000, 0x00B27000, 0x00B28000, 0x00B29000\npath_block = bytearray(b'\\xA5' * 0x100)\nstruct.pack_into('<I', path_block, 0x68, node_a)\nstruct.pack_into('<I', path_block, 0x6c, node_b)\na = bytearray(0x100)\nb = bytearray(0x100)\nfor off, val in ((0x20, 1.0), (0x28, 2.0), (0x30, 3.0), (0x78, 4.0), (0x80, 5.0), (0x88, 6.0)):\n    struct.pack_into('<d', a, off, val)\nfor off, val in ((0x20, 7.0), (0x28, 8.0), (0x30, 9.0), (0x78, 10.0), (0x80, 11.0), (0x88, 12.0)):\n    struct.pack_into('<d', b, off, val)\nmem = {path: bytes(path_block), node_a: bytes(a), node_b: bytes(b), out: b'\\xA5' * 12}\nres = h.check('SplinePath_GetTangent', args=[out, path, 0, fbits(0.25)], mem=mem, watch={out: 12, path: 0x100, node_a: 0x100, node_b: 0x100})\nassert res.status == 'IDENTICAL'\n",
+   "function": "Matrix_SetYAxis",
+   "va": "0x00414A60",
+   "module": "core",
+   "case": "builds_the_y_axis_of_a_matrix",
+   "code": "import struct\ndef fbits(x):\n    return struct.unpack('<I', struct.pack('<f', x))[0]\nmatrix = 0x00B32000\ndirection = 0x00B32400\nmem = {matrix: b'\\xA5' * 0x28, direction: struct.pack('<3f', 0.0, 0.0, 1.0)}\nres = h.check('Matrix_SetYAxis', args=[matrix, direction], mem=mem, watch={matrix: 0x28, direction: 12})\nassert res.status == 'IDENTICAL'\nmem = {matrix: b'\\xA5' * 0x28, direction: struct.pack('<3f', 1.0, 2.0, 0.5)}\nres = h.check('Matrix_SetYAxis', args=[matrix, direction], mem=mem, watch={matrix: 0x28, direction: 12})\nassert res.status == 'IDENTICAL'\n",
    "review": {
     "accepted": true,
     "source_inspected": true,
     "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x0051A370, executed in the Unicorn oracle.",
-    "fixture_provenance": "Two seeded spline nodes with distinct doubles at 0x20..0x88, a path index table at 0x68/0x6c and weight 0.25.",
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00414A60, executed in the Unicorn oracle.",
+    "fixture_provenance": "A 0x28-byte matrix block and direction vectors (0,0,1) and (1,2,0.5) as float bits.",
     "observables": [
-     "three tangent floats",
-     "returned pointer"
+     "nine matrix floats"
     ]
    }
   }

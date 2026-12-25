@@ -1097,3 +1097,5 @@ SoundGraph_Eval	0x004E7030	cdecl	c3 at 0x004E7056 -- `ret` with no immediate, cd
 SkyDome_Color	0x0052CE90	cdecl	c3 at 0x0052CF92 -- `ret` with no immediate, cdecl
 Quat_SetEuler	0x004B45A0	cdecl	c3 at 0x004B465A -- `ret` with no immediate, cdecl
 Matrix_SetAxisAngle	0x004B3EF0	cdecl	c3 at 0x004B4005 -- `ret` with no immediate, cdecl
+FlatSky_ParamsChanged	0x0051EB40	cdecl	c3 at 0x0051EC27 -- `ret` with no immediate, cdecl
+Matrix_SetYAxis	0x00414A60	cdecl	c3 at 0x00414E1F -- `ret` with no immediate, cdecl
