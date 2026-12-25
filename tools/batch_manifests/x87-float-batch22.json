@@ -1,0 +1,90 @@
+{
+ "name": "x87-float-batch22-proj35",
+ "rows": [
+  {
+   "function": "SoundGraph_Eval",
+   "va": "0x004E7030",
+   "module": "sound",
+   "case": "interpolates_a_sound_graph",
+   "code": "import struct\ndef fbits(x):\n    return struct.unpack('<I', struct.pack('<f', x))[0]\nout = 0x00B20000\ngraph = 0x00B20200\nvals = (1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0)\nmem = {out: b'\\xA5' * 4, graph: struct.pack('<11f', *vals)}\nfor t in (0.0, 0.25, 0.33, 1.0, -0.5):\n    res = h.check('SoundGraph_Eval', args=[out, graph, fbits(t)], mem=mem, watch={out: 4, graph: 44})\n    assert res.status == 'IDENTICAL'\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004E7030, executed in the Unicorn oracle.",
+    "fixture_provenance": "An 11-float sound graph and an output slot, sampled at 0.0, 0.25, 0.33, 1.0 and -0.5 as float bits.",
+    "observables": [
+     "interpolated output float"
+    ]
+   }
+  },
+  {
+   "function": "SkyDome_Color",
+   "va": "0x0052CE90",
+   "module": "fx",
+   "case": "blends_the_skydome_color",
+   "code": "import struct\ndef fbits(x):\n    return struct.unpack('<I', struct.pack('<f', x))[0]\nbase = 0x00B22000\nmem = {}\nfor i, vals in enumerate(((0.1, 0.2, 0.3), (0.6, 0.7, 0.8), (0.2, 0.3, 0.4), (0.9, 0.85, 0.95))):\n    mem[base + i * 0x10] = struct.pack('<3f', *vals)\nres = h.check('SkyDome_Color', args=[base, base + 0x10, base + 0x20, base + 0x30, fbits(0.25), fbits(0.5)], mem=mem, watch={base: 0x40})\nassert res.status == 'IDENTICAL'\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x0052CE90, executed in the Unicorn oracle.",
+    "fixture_provenance": "Four RGB colour triples (0.1..0.95) seeded at 0x00B22000 and interpolation weights 0.25 and 0.5.",
+    "observables": [
+     "packed RGB return value"
+    ]
+   }
+  },
+  {
+   "function": "Quat_SetEuler",
+   "va": "0x004B45A0",
+   "module": "misc",
+   "case": "builds_a_quaternion_from_euler_angles",
+   "code": "import struct\ndef fbits(x):\n    return struct.unpack('<I', struct.pack('<f', x))[0]\nquat = 0x00B24000\nmem = {quat: b'\\xA5' * 0x14}\nres = h.check('Quat_SetEuler', args=[quat, fbits(0.5), fbits(-0.25), fbits(1.0)], mem=mem, watch={quat: 0x14})\nassert res.status == 'IDENTICAL'\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B45A0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A 0x14-byte quaternion block seeded with 0xA5 and Euler angles 0.5, -0.25 and 1.0 as float bits.",
+    "observables": [
+     "four quaternion floats"
+    ]
+   }
+  },
+  {
+   "function": "Matrix_SetAxisAngle",
+   "va": "0x004B3EF0",
+   "module": "core",
+   "case": "builds_an_axis_angle_rotation_matrix",
+   "code": "import struct\ndef fbits(x):\n    return struct.unpack('<I', struct.pack('<f', x))[0]\nmatrix = 0x00B25000\naxis = 0x00B25400\nmem = {matrix: b'\\xA5' * 0x28, axis: struct.pack('<3f', 0.6, 0.8, 1.0)}\nres = h.check('Matrix_SetAxisAngle', args=[matrix, axis, fbits(1.0)], mem=mem, watch={matrix: 0x28, axis: 12})\nassert res.status == 'IDENTICAL'\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B3EF0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A 0x28-byte matrix block seeded with 0xA5, axis (0.6, 0.8, 1.0) and angle 1.0 as float bits.",
+    "observables": [
+     "ten matrix floats"
+    ]
+   }
+  },
+  {
+   "function": "ParticleSystem_IsVisible",
+   "va": "0x00530F20",
+   "module": "fx",
+   "case": "tests_particle_visibility_against_the_view_frustum",
+   "code": "import struct\ndef fbits(x):\n    return struct.unpack('<I', struct.pack('<f', x))[0]\npoint = 0x00B21000\nmem = {point: struct.pack('<3d', 1.0, 1.0, 1.0), 0x00BCAB08: struct.pack('<3d', 0.0, 0.0, 0.0), 0x00BCAAE0: struct.pack('<9f', 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0), 0x00BCAB20: struct.pack('<2f', 2.0, 2.0)}\nres = h.check('ParticleSystem_IsVisible', args=[point, fbits(0.5)], mem=mem, watch={point: 24})\nassert res.status == 'IDENTICAL'\nnear = {point: struct.pack('<3d', 5.0, 5.0, 5.0), 0x00BCAB08: struct.pack('<3d', 0.0, 0.0, 0.0), 0x00BCAAE0: struct.pack('<9f', 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0), 0x00BCAB20: struct.pack('<2f', 2.0, 2.0)}\nres = h.check('ParticleSystem_IsVisible', args=[point, fbits(0.5)], mem=near, watch={point: 24})\nassert res.status == 'IDENTICAL'\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00530F20, executed in the Unicorn oracle.",
+    "fixture_provenance": "A Vec3d seeded at 0x00B21000, identity view rows at 0x00BCAAE0, view scales 2/2 at 0x00BCAB20 and a zeroed 3-double offset at 0x00BCAB08.",
+    "observables": [
+     "integer visibility return"
+    ]
+   }
+  }
+ ]
+}

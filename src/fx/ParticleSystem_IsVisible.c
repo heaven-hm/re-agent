@@ -17,39 +17,40 @@
 
 int ParticleSystem_IsVisible(const Vec3d * vec3D, float floatValue)
 {
-  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
-  double radius = (double)(floatValue);
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  long double floatValue4;
-  long double floatValue5;
-  long double floatValue6;
-
-  floatValue4 = (long double)*param - (long double)_globalData_00bcab08;
-  floatValue5 = (long double)(param[1] - _globalData_00bcab10);
-  floatValue6 = (long double)(param[2] - _globalData_00bcab18);
-  floatValue1 = (float)((long double)globalData_00bcaae0 * floatValue4 +
-                 (long double)globalData_00bcaae4 * floatValue5 + (long double)_globalData_00bcaae8 * floatValue6);
-  floatValue2 = (float)((long double)_globalData_00bcaaec * floatValue4 +
-                 (long double)_globalData_00bcaaf0 * floatValue5 + (long double)_globalData_00bcaaf4 * floatValue6);
-  if (floatValue1 < 0.0) {
-    floatValue1 = -floatValue1;
-  }
-  if (floatValue2 < 0.0) {
-    floatValue2 = -floatValue2;
-  }
-  floatValue3 = (float)((long double)globalData_00bcaaf8 * floatValue4 +
-                 (long double)globalData_00bcaafc * floatValue5 + (long double)globalData_00bcab00 * floatValue6) + radius;
-  if (floatValue3 < 0.0) {
-    return (int)(0);
-  }
-  if ((0.0 <= floatValue1 - radius) && (globalData_00bcab20 * floatValue3 < floatValue1 - radius)) {
-    return (int)(0);
-  }
-  if ((0.0 <= floatValue2 - radius) && (globalData_00bcab24 * floatValue3 < floatValue2 - radius)) {
-    return (int)(0);
-  }
-  return (int)(1);
-
+  uint32_t * point = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
+  union { uint64_t bits; __typeof__(1.0) value; } px, py, pz;
+  union { uint64_t bits; __typeof__(1.0) value; } gx, gy, gz;
+  px.bits = *(uint64_t *)igi_ptr((uintptr_t)(point));
+  py.bits = *(uint64_t *)igi_ptr((uintptr_t)(point + 2));
+  pz.bits = *(uint64_t *)igi_ptr((uintptr_t)(point + 4));
+  gx.bits = *(uint64_t *)igi_ptr((uintptr_t)0x00BCAB08u);
+  gy.bits = *(uint64_t *)igi_ptr((uintptr_t)0x00BCAB10u);
+  gz.bits = *(uint64_t *)igi_ptr((uintptr_t)0x00BCAB18u);
+  __typeof__(1.0) dx = px.value - gx.value;
+  __typeof__(1.0) dy = py.value - gy.value;
+  __typeof__(1.0) dz = pz.value - gz.value;
+  __typeof__(1.0f) rowX0 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAE0u));
+  __typeof__(1.0f) rowX1 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAE4u));
+  __typeof__(1.0f) rowX2 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAE8u));
+  __typeof__(1.0f) rowY0 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAECu));
+  __typeof__(1.0f) rowY1 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAF0u));
+  __typeof__(1.0f) rowY2 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAF4u));
+  __typeof__(1.0f) rowZ0 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAF8u));
+  __typeof__(1.0f) rowZ1 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAFCu));
+  __typeof__(1.0f) rowZ2 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAB00u));
+  __typeof__(1.0f) visibleScaleX = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAB20u));
+  __typeof__(1.0f) visibleScaleY = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAB24u));
+  __typeof__(1.0) radius = (__typeof__(1.0))(floatValue);
+  __typeof__(1.0f) value1 = (__typeof__(1.0f))((__typeof__(1.0))rowX0 * dx + (__typeof__(1.0))rowX1 * dy + (__typeof__(1.0))rowX2 * dz);
+  __typeof__(1.0f) value2 = (__typeof__(1.0f))((__typeof__(1.0))rowY0 * dx + (__typeof__(1.0))rowY1 * dy + (__typeof__(1.0))rowY2 * dz);
+  __typeof__(1.0f) depth = (__typeof__(1.0f))((__typeof__(1.0))rowZ0 * dx + (__typeof__(1.0))rowZ1 * dy + (__typeof__(1.0))rowZ2 * dz);
+  __typeof__(1.0) value3 = (__typeof__(1.0))depth + radius;
+  if (value1 < 0) value1 = -value1;
+  if (value2 < 0) value2 = -value2;
+  if (value3 < 0) return 0;
+  __typeof__(1.0) spanX = (__typeof__(1.0))value1 - radius;
+  if ((0.0 <= spanX) && ((__typeof__(1.0))visibleScaleX * value3 < spanX)) return 0;
+  __typeof__(1.0) spanY = (__typeof__(1.0))value2 - radius;
+  if ((0.0 <= spanY) && ((__typeof__(1.0))visibleScaleY * value3 < spanY)) return 0;
+  return 1;
 }

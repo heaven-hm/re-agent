@@ -214,3 +214,8 @@
 0x004192E0 BackgroundFX_SetTransform src/fx/BackgroundFX_SetTransform.c  # x87: fld m32, fmul m32, fcos, fsin, fstp m32
 0x004EC5E0 Body_SetMass src/human/Body_SetMass.c  # x87: fld m32, fdiv m32, fstp m32
 0x004ECED0 Body_SetBox src/human/Body_SetBox.c  # x87: fld m32, fmul m32, fadd, fstp m32
+0x004E7030 SoundGraph_Eval src/sound/SoundGraph_Eval.c  # x87: fld m32, fmul m32, fild m32, fmul m32, fsub, fdiv, fstp m32
+0x0052CE90 SkyDome_Color src/fx/SkyDome_Color.c  # x87: fld m32, fsub m32, fmul m32, fadd m32, fmul m32, fistp m32
+0x004B45A0 Quat_SetEuler src/misc/Quat_SetEuler.c  # x87: fld m32, fmul m32, fsin, fcos, fmul m32, fstp m32
+0x004B3EF0 Matrix_SetAxisAngle src/core/Matrix_SetAxisAngle.c  # x87: fld m32, fmul m32, fsin, fcos, fstp m32
+0x00530F20 ParticleSystem_IsVisible src/fx/ParticleSystem_IsVisible.c  # x87: fld m64, fsub m64, fld m32, fmul, faddp, fstp m32, fcomp, fnstsw

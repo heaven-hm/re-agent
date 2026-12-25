@@ -3541,6 +3541,27 @@
    "test_node": "tests/native/test_Cabinet_Run.py::test_Cabinet_Run_calls_list_and_event_handlers",
    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
+  "CamTask_Init": {
+   "accepted": true,
+   "fixture_provenance": "Seeds the CamTask result global 0x0054F768 and guards it against zeroed state.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "CamTask_Init writes the new task type through 0x0054F768; retail and C11 executions are compared."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00530220: US retail 0x00530220 CamTask_Init: calls Task_GetRootType, then TaskType_New with five stack arguments and stores the result..",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "resolves the root task type and creates the camera task type with five stack arguments."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_CamTask_Init.py::test_CamTask_Init",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
   "CameraControl_Init": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_CameraControl_Init.py seeds the root type global 0x0054F928 to 0x0181 (root path, type index 0), then compares the type global 0x0054D974, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 1 and 2.",
@@ -13508,6 +13529,23 @@
    "test_node": "tests/native/test_MagicObj_RunHandler.py::test_MagicObj_RunHandler_calls_the_list_handler",
    "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
+  "Matrix_SetAxisAngle": {
+   "accepted": true,
+   "fixture_provenance": "A 0x28-byte matrix block seeded with 0xA5, axis (0.6, 0.8, 1.0) and angle 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "ten matrix floats"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B3EF0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Matrix_SetAxisAngle.py::test_Matrix_SetAxisAngle_builds_an_axis_angle_rotation_matrix",
+   "test_result": ""
+  },
   "Matrix_SetRotX": {
    "accepted": true,
    "fixture_provenance": "A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.",
@@ -16036,6 +16074,23 @@
    "test_node": "tests/native/test_ParticleSystem_Init.py::test_ParticleSystem_Init_registers_its_task_type_and_handlers",
    "test_result": "1 dedicated differential case green against the US retail oracle on this head."
   },
+  "ParticleSystem_IsVisible": {
+   "accepted": true,
+   "fixture_provenance": "A Vec3d seeded at 0x00B21000, identity view rows at 0x00BCAAE0, view scales 2/2 at 0x00BCAB20 and a zeroed 3-double offset at 0x00BCAB08.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "integer visibility return"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00530F20, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_tests_particle_visibility_against_the_view_frustum",
+   "test_result": ""
+  },
   "Path_GetDir": {
    "accepted": true,
    "fixture_provenance": "Two cases: one with a path containing a separator, asserting eax is out and the 11 bytes at out read `maps\\level1`; one with no separator, asserting eax is out and out[0] is NUL. The implementation lane corrected its own earlier reading here (it had said the separator is kept), and the differential is what disagreed.",
@@ -16853,6 +16908,23 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_Quat_SetAxisAngle.py::test_Quat_SetAxisAngle_builds_the_axis_angle_quaternion",
+   "test_result": ""
+  },
+  "Quat_SetEuler": {
+   "accepted": true,
+   "fixture_provenance": "A 0x14-byte quaternion block seeded with 0xA5 and Euler angles 0.5, -0.25 and 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "four quaternion floats"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B45A0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Quat_SetEuler.py::test_Quat_SetEuler_builds_a_quaternion_from_euler_angles",
    "test_result": ""
   },
   "QvmAsm_Init": {
@@ -18828,6 +18900,23 @@
    "test_node": "tests/native/test_Siren_RemoveSymbols.py::test_Siren_RemoveSymbols_removes_its_symbols",
    "test_result": "2 differential case(s) passing against the recompiled retail guest."
   },
+  "SkyDome_Color": {
+   "accepted": true,
+   "fixture_provenance": "Four RGB colour triples (0.1..0.95) seeded at 0x00B22000 and interpolation weights 0.25 and 0.5.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "packed RGB return value"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x0052CE90, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SkyDome_Color.py::test_SkyDome_Color_blends_the_skydome_color",
+   "test_result": ""
+  },
   "SkyDome_Init": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_SkyDome_Init.py runs the body through h.check with the seeded guest memory it writes (the SkyDome restore callback slot) and watches that region; the fixture passes the state the callee needs.",
@@ -20453,6 +20542,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_SoundDefTriggerOnce_Reset.py::test_SoundDefTriggerOnce_Reset_writes_the_default_fields",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+  },
+  "SoundGraph_Eval": {
+   "accepted": true,
+   "fixture_provenance": "An 11-float sound graph and an output slot, sampled at 0.0, 0.25, 0.33, 1.0 and -0.5 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "interpolated output float"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004E7030, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_interpolates_a_sound_graph",
+   "test_result": ""
   },
   "SoundInst_Push": {
    "accepted": true,
@@ -24575,27 +24681,6 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
-  },
-  "CamTask_Init": {
-   "test_node": "tests/native/test_CamTask_Init.py::test_CamTask_Init",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00530220: US retail 0x00530220 CamTask_Init: calls Task_GetRootType, then TaskType_New with five stack arguments and stores the result..",
-   "fixture_provenance": "Seeds the CamTask result global 0x0054F768 and guards it against zeroed state.",
-   "observables": [
-    "CamTask_Init writes the new task type through 0x0054F768; retail and C11 executions are compared."
-   ],
-   "side_effects": [
-    "resolves the root task type and creates the camera task type with five stack arguments."
-   ],
-   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
   }
  },
  "reviewed_at": "2026-12-25",

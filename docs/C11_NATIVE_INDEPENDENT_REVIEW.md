@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1109 |
-| - oracle bucket | 1109 |
+| VERIFIED (total) | 1114 |
+| - oracle bucket | 1114 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1109 |
+| VERIFIED | 1114 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13384,6 +13384,66 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `SoundGraph_Eval` @ `0x004E7030`
+
+- Source: `src/sound/SoundGraph_Eval.c`
+- Test: `tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_interpolates_a_sound_graph`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004E7030, executed in the Unicorn oracle.
+- Fixture provenance: An 11-float sound graph and an output slot, sampled at 0.0, 0.25, 0.33, 1.0 and -0.5 as float bits.
+- Observables compared: interpolated output float
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SkyDome_Color` @ `0x0052CE90`
+
+- Source: `src/fx/SkyDome_Color.c`
+- Test: `tests/native/test_SkyDome_Color.py::test_SkyDome_Color_blends_the_skydome_color`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x0052CE90, executed in the Unicorn oracle.
+- Fixture provenance: Four RGB colour triples (0.1..0.95) seeded at 0x00B22000 and interpolation weights 0.25 and 0.5.
+- Observables compared: packed RGB return value
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Quat_SetEuler` @ `0x004B45A0`
+
+- Source: `src/misc/Quat_SetEuler.c`
+- Test: `tests/native/test_Quat_SetEuler.py::test_Quat_SetEuler_builds_a_quaternion_from_euler_angles`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B45A0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x14-byte quaternion block seeded with 0xA5 and Euler angles 0.5, -0.25 and 1.0 as float bits.
+- Observables compared: four quaternion floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetAxisAngle` @ `0x004B3EF0`
+
+- Source: `src/core/Matrix_SetAxisAngle.c`
+- Test: `tests/native/test_Matrix_SetAxisAngle.py::test_Matrix_SetAxisAngle_builds_an_axis_angle_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B3EF0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block seeded with 0xA5, axis (0.6, 0.8, 1.0) and angle 1.0 as float bits.
+- Observables compared: ten matrix floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ParticleSystem_IsVisible` @ `0x00530F20`
+
+- Source: `src/fx/ParticleSystem_IsVisible.c`
+- Test: `tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_tests_particle_visibility_against_the_view_frustum`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00530F20, executed in the Unicorn oracle.
+- Fixture provenance: A Vec3d seeded at 0x00B21000, identity view rows at 0x00BCAAE0, view scales 2/2 at 0x00BCAB20 and a zeroed 3-double offset at 0x00BCAB08.
+- Observables compared: integer visibility return
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13486,7 +13546,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2506 retail-evidenced functions; only the entries
+1. Manually inspect the 2511 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

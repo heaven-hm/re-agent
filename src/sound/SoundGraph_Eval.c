@@ -17,35 +17,32 @@
 
 void SoundGraph_Eval(float * floatPtr, const float * floatPtr2, float floatValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  float * graph = (float *)igi_ptr((uintptr_t)(floatPtr2));
-  double coordX = (double)(floatValue);
-  int32_t intValue1;
-  float floatValue2;
-  int32_t localVar_8;
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
+  uint32_t * graph = (uint32_t *)igi_ptr((uintptr_t)(floatPtr2));
+  __typeof__(1.0) coordX = (__typeof__(1.0))(floatValue);
 
   if (1.0 <= coordX) {
     *out = graph[10];
     return;
   }
   if (coordX <= 0.0) {
-    *out = *graph;
+    *out = graph[0];
     return;
   }
-  localVar_8 = (int32_t)(int64_t)ROUND(coordX * 10.0);
-  intValue1 = localVar_8 + 1;
-  floatValue2 = (float)localVar_8 * 0.1;
-  if (floatValue2 == coordX) {
+  int32_t localVar_8 = (int32_t)(int64_t)ROUND(coordX * 10.0);
+  int32_t intValue1 = localVar_8 + 1;
+  __typeof__(1.0) lower = (__typeof__(1.0))((__typeof__(1.0f))localVar_8 * (__typeof__(1.0f))0.1);
+  __typeof__(1.0) upper = (__typeof__(1.0))((__typeof__(1.0f))intValue1 * (__typeof__(1.0f))0.1);
+  if (lower == coordX) {
     *out = graph[localVar_8];
     return;
   }
-  if ((float)intValue1 * 0.1 == coordX) {
+  if (upper == coordX) {
     *out = graph[intValue1];
     return;
   }
-  *out = (coordX - floatValue2) *
-             ((graph[intValue1] - graph[localVar_8]) / ((float)intValue1 * 0.1 - floatValue2)) + graph[localVar_8]
-  ;
+  __typeof__(1.0) bottom = (__typeof__(1.0))igi_bits_float(graph[localVar_8]);
+  __typeof__(1.0) top = (__typeof__(1.0))igi_bits_float(graph[intValue1]);
+  *out = igi_float_bits((__typeof__(1.0f))((coordX - lower) * ((top - bottom) / (upper - lower)) + bottom));
   return;
-
 }
