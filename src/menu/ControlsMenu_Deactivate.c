@@ -17,17 +17,18 @@
 
 void ControlsMenu_Deactivate(ControlsMenu * controlsMenu)
 {
-  int32_t cameraMode = (int32_t)igi_guest_addr((const void *)(controlsMenu));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
+  rt_native_method_enter(0x00423D30u, "ControlsMenu_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(controlsMenu)));
+  int32_t cameraMode = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((controlsMenu)))));
+  uint8_t * stackBytes_c0 = igi_guest_ptr(scratch_alloc(64u, 4u));
+  uint8_t * stackBytes_80 = igi_guest_ptr(scratch_alloc(128u, 4u));
 
-  if (*(char *)(cameraMode + 0x358) != '\0') {
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(cameraMode));
-    Game_DataSymbolLoad(stackBytes_80,string_s_nOffset_0053b900,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isReset_0053b8f4,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-    *(uint8_t *)(cameraMode + 0x358) = 0;
+  if (*((char *)igi_ptr((uintptr_t)((cameraMode + 0x358)))) != '\0') {
+    Task_GetName(((char *)igi_ptr((uintptr_t)((stackBytes_c0)))), ((Task *)igi_ptr((uintptr_t)((cameraMode)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_nOffset_0053b900,stackBytes_c0);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_isReset_0053b8f4,stackBytes_c0);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
+    *((uint8_t *)igi_ptr((uintptr_t)((cameraMode + 0x358)))) = 0;
   }
   return;
 

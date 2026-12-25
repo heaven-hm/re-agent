@@ -17,20 +17,21 @@
 
 void CutScene_UnregisterVarsHandler(CutScene * cutScene)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(cutScene));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
+  rt_native_method_enter(0x004F5050u, "CutScene_UnregisterVarsHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cutScene)));
+  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cutScene)))));
+  uint8_t * stackBytes_c0 = igi_guest_ptr(scratch_alloc(64u, 4u));
+  uint8_t * stackBytes_80 = igi_guest_ptr(scratch_alloc(128u, 4u));
 
-  if (*(char *)(count + 0x62) != '\0') {
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(count));
-    *(uint8_t *)(count + 0x62) = 0;
-    Game_DataSymbolLoad(stackBytes_80,string_s_isRun_0053ba44,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isFinished_0053c804,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-    Game_DataSymbolLoad(stackBytes_80,string_s_nTick_00541254,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-    *(uint8_t *)(count + 0x62) = 0;
+  if (*((char *)igi_ptr((uintptr_t)((count + 0x62)))) != '\0') {
+    Task_GetName(((char *)igi_ptr((uintptr_t)((stackBytes_c0)))), ((Task *)igi_ptr((uintptr_t)((count)))));
+    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x62)))) = 0;
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_isRun_0053ba44,stackBytes_c0);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_isFinished_0053c804,stackBytes_c0);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_nTick_00541254,stackBytes_c0);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
+    *((uint8_t *)igi_ptr((uintptr_t)((count + 0x62)))) = 0;
   }
   return;
 

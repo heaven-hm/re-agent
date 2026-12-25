@@ -17,17 +17,18 @@
 
 void AlarmLight_Deactivate(AlarmLight * alarmLight)
 {
-  int32_t alphaAngle = (int32_t)igi_guest_addr((const void *)(alarmLight));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
+  rt_native_method_enter(0x0043A790u, "AlarmLight_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(alarmLight)));
+  int32_t alphaAngle = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((alarmLight)))));
+  uint8_t * stackBytes_c0 = igi_guest_ptr(scratch_alloc(64u, 4u));
+  uint8_t * stackBytes_80 = igi_guest_ptr(scratch_alloc(128u, 4u));
 
-  if (*(char *)(alphaAngle + 0x1a2) != '\0') {
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(alphaAngle));
-    *(uint8_t *)(alphaAngle + 0x1a2) = 0;
-    Game_DataSymbolLoad(stackBytes_80,string_s_isOn_0053b68c,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isDestroyed_0053c2c0,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
+  if (*((char *)igi_ptr((uintptr_t)((alphaAngle + 0x1a2)))) != '\0') {
+    Task_GetName(((char *)igi_ptr((uintptr_t)((stackBytes_c0)))), ((Task *)igi_ptr((uintptr_t)((alphaAngle)))));
+    *((uint8_t *)igi_ptr((uintptr_t)((alphaAngle + 0x1a2)))) = 0;
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_isOn_0053b68c,stackBytes_c0);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_isDestroyed_0053c2c0,stackBytes_c0);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
   }
   return;
 
