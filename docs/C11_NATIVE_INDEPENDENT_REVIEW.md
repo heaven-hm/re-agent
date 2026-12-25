@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1120 |
-| - oracle bucket | 1120 |
+| VERIFIED (total) | 1121 |
+| - oracle bucket | 1121 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1120 |
+| VERIFIED | 1121 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13516,6 +13516,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `ScrollListBox_AddItem` @ `0x0041C690`
+
+- Source: `src/menu/ScrollListBox_AddItem.c`
+- Test: `tests/native/test_ScrollListBox_AddItem.py::test_ScrollListBox_AddItem_appends_new_item`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a scroll list with one existing id at index 0 and count 1; appends id 42 and text at index 1 through the 0x48-stride layout.
+- Observables compared: list count and appended record
+- Side effects: none observed
+- Test result: 
+- Limitations: One append after one existing row.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13618,7 +13630,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2517 retail-evidenced functions; only the entries
+1. Manually inspect the 2518 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
