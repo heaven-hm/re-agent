@@ -948,3 +948,4 @@ Task_FindChild	0x00401BE0	cdecl	c3 at 0x00401C02 -- bare `ret`, caller pops the 
 Screen_RequestMode	0x004E7540	cdecl	c3 at 0x004E754B -- bare `ret`, caller pops the 2 argument(s)
 Lzss_InitTree	0x00530470	cdecl	c3 at 0x005304A7 -- bare `ret`, caller pops the 2 argument(s)
 Lzss_ReplaceNode	0x00530580	cdecl	c3 at 0x005305EE -- bare `ret`, caller pops the 3 argument(s)
+LocalDevice_Seek	0x0050A4D0	cdecl	c3 at 0x0050A501 -- bare `ret`, caller pops the 4 argument(s)
