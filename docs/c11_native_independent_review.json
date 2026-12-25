@@ -21578,7 +21578,26 @@
     "status": "oracle_verified",
     "verified_cases": 9
    },
-   "manual_review": null,
+   "manual_review": {
+    "accepted": true,
+    "fixture_provenance": "Seeds a message with index 1 into a ScriptArgs expression returning 7; watches the computed count dword.",
+    "limitations": [
+     "Single expression path."
+    ],
+    "notes": "",
+    "observables": [
+     "computed count dword",
+     "return and ABI state"
+    ],
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "retail_disassembly_inspected": true,
+    "reviewed_at": "2026-12-25",
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "side_effects": [],
+    "source_inspected": true,
+    "test_node": "tests/native/test_AnimData_ArgCount.py::test_AnimData_ArgCount_writes_count_from_expression",
+    "test_result": ""
+   },
    "module": "anim",
    "observable_comparison": {
     "callee_saved_stack_x87top_c11_vs_recompiled": true,
@@ -286482,6 +286501,349 @@
    "test_nodes": [
     "tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte"
    ]
+  },
+  {
+   "symbol": "RocketPod_ParseArgs",
+   "address": "0x00427D40",
+   "module": "weapon",
+   "source": "src/weapon/RocketPod_ParseArgs.c",
+   "signature": "void RocketPod_ParseArgs(void * dataPtr, PartScriptArg * partScriptArg)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_RocketPod_ParseArgs.py::test_RocketPod_ParseArgs_stores_scaled_expression_value"
+   ],
+   "test_files": [
+    "tests/native/test_RocketPod_ParseArgs.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_RocketPod_ParseArgs.py::test_RocketPod_ParseArgs_stores_scaled_expression_value": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_RocketPod_ParseArgs.py"
+    ],
+    "watch": [
+     "tests/native/test_RocketPod_ParseArgs.py"
+    ],
+    "direct_check": [
+     "tests/native/test_RocketPod_ParseArgs.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00427D40: RocketPod_ParseArgs"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/weapon/RocketPod_ParseArgs.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "76625bdc9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_RocketPod_ParseArgs.py::test_RocketPod_ParseArgs_stores_scaled_expression_value",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a part argument buffer pointing at an output dword and a ScriptArgs expression returning 7; watches the scaled output.",
+    "observables": [
+     "scaled output dword",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Single expression path."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanAI_FreeParam",
+   "address": "0x00451050",
+   "module": "human",
+   "source": "src/human/HumanAI_FreeParam.c",
+   "signature": "void HumanAI_FreeParam(HumanAI * humanAI, Node * node)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanAI_FreeParam.py::test_HumanAI_FreeParam_returns_param_node_to_ai_list"
+   ],
+   "test_files": [
+    "tests/native/test_HumanAI_FreeParam.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanAI_FreeParam.py::test_HumanAI_FreeParam_returns_param_node_to_ai_list": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanAI_FreeParam.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanAI_FreeParam.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanAI_FreeParam.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00451050: HumanAI_FreeParam"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanAI_FreeParam.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "76625bdc9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_HumanAI_FreeParam.py::test_HumanAI_FreeParam_returns_param_node_to_ai_list",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds an AI state with an empty tail list and a zeroed parameter node; watches the list and node links.",
+    "observables": [
+     "returned node links",
+     "list tail pointers",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Empty list insertion only."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Anim_GetId",
+   "address": "0x004D64C0",
+   "module": "anim",
+   "source": "src/anim/Anim_GetId.c",
+   "signature": "int Anim_GetId(BoneObj * boneObj, int intValue)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Anim_GetId.py::test_Anim_GetId_reads_id_from_flagged_instance"
+   ],
+   "test_files": [
+    "tests/native/test_Anim_GetId.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Anim_GetId.py::test_Anim_GetId_reads_id_from_flagged_instance": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Anim_GetId.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Anim_GetId.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D64C0: Anim_GetId"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/Anim_GetId.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "76625bdc9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Anim_GetId.py::test_Anim_GetId_reads_id_from_flagged_instance",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a BoneObj track table entry flagged 0x30000 with a target instance pointer and a non-zero id at instance+4.",
+    "observables": [
+     "return value",
+     "return and ABI state"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "Track 0 with a directly-flagged instance node only."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -288762,8 +289124,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 849,
-  "VERIFIED_oracle_bucket": 849,
+  "VERIFIED_total": 852,
+  "VERIFIED_oracle_bucket": 852,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -288771,7 +289133,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2505
+  "total_records": 2508
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -288785,7 +289147,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 849,
+  "VERIFIED": 852,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,

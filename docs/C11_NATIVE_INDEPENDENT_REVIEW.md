@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 849 |
-| - oracle bucket | 849 |
+| VERIFIED (total) | 852 |
+| - oracle bucket | 852 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 849 |
+| VERIFIED | 852 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10264,6 +10264,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: host-width-type fix: the table base was taken as (int32_t)&globalData_00c28e80, a truncated host pointer; the body now writes through igi_ptr at the guest address 0x00C28E80 + scan code.
 
+### `RocketPod_ParseArgs` @ `0x00427D40`
+
+- Source: `src/weapon/RocketPod_ParseArgs.c`
+- Test: `tests/native/test_RocketPod_ParseArgs.py::test_RocketPod_ParseArgs_stores_scaled_expression_value`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a part argument buffer pointing at an output dword and a ScriptArgs expression returning 7; watches the scaled output.
+- Observables compared: scaled output dword, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single expression path.
+- Notes: 
+
+### `HumanAI_FreeParam` @ `0x00451050`
+
+- Source: `src/human/HumanAI_FreeParam.c`
+- Test: `tests/native/test_HumanAI_FreeParam.py::test_HumanAI_FreeParam_returns_param_node_to_ai_list`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds an AI state with an empty tail list and a zeroed parameter node; watches the list and node links.
+- Observables compared: returned node links, list tail pointers, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Empty list insertion only.
+- Notes: 
+
+### `Anim_GetId` @ `0x004D64C0`
+
+- Source: `src/anim/Anim_GetId.c`
+- Test: `tests/native/test_Anim_GetId.py::test_Anim_GetId_reads_id_from_flagged_instance`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a BoneObj track table entry flagged 0x30000 with a target instance pointer and a non-zero id at instance+4.
+- Observables compared: return value, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Track 0 with a directly-flagged instance node only.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10366,7 +10402,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2252 retail-evidenced functions; only the entries
+1. Manually inspect the 2255 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
