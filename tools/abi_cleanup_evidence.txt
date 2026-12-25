@@ -1110,5 +1110,27 @@ Binocular_StatusDisplay	0x00470BC0	cdecl	c3 (`ret`) at 00470C7B -- cdecl return 
 MenuManager_Refresh	0x00417590	cdecl	c3 (`ret`) at 00417627 -- cdecl return with no immediate; the callee pops no arguments
 Qvm_Init	0x004BD430	cdecl	c3 at 0x004BD726 -- `ret` with no immediate, cdecl (void Qvm_Init(void))
 ScrollListBox_AddItem	0x0041C690	cdecl	c3 at 0x0041C706 -- `ret` with no immediate, cdecl (void ScrollListBox_AddItem(const char * text2, int intValue))
+AnimData_Copy	0x004F3630	cdecl	ret at 0x004F3668 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+AnimData_Paste	0x004F3670	cdecl	ret at 0x004F36A8 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Hermite_Init	0x00518130	cdecl	c3 at 0x00518186 -- `ret` with no immediate, cdecl
+PointLightObj_Push	0x00531200	cdecl	c3 at 0x00531218 -- `ret` with no immediate, cdecl
+SkyDome_Color	0x0052CE90	cdecl	c3 at 0x0052CF92 -- `ret` with no immediate, cdecl
+SoundGraph_Eval	0x004E7030	cdecl	c3 at 0x004E7128 -- `ret` with no immediate, cdecl
+CellMask_TestRect	0x004E5BA0	cdecl	c3 at 0x004E5C85 -- `ret` with no immediate, cdecl
+Matrix_SetYAxis	0x00414A60	cdecl	c3 at 0x00414E1F -- `ret` with no immediate, cdecl
+Regex_Substitute	0x004B0A80	cdecl	jmp at 0x004B0AD7 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Vehicle_LoadState	0x004F4780	cdecl	bare ret at 0x004f47fb -- the arguments are popped by the caller (restores the three vehicle state blocks from the message block)
+Vehicle_SaveState	0x004F46E0	cdecl	bare ret at 0x004f477b -- the arguments are popped by the caller (writes the vehicle state into the two message blocks)
+AnimObj_SaveState	0x0052AC10	cdecl	bare ret at 0x0052ac47 -- the arguments are popped by the caller (copies the anim object blocks into the two message targets)
+SmoothQTask_Create	0x0051F140	cdecl	bare ret at 0x0051f1eb -- the arguments are popped by the caller (initialises the embedded VarString and the smooth station fields)
+Qvm_PushString	0x004BCE40	cdecl	bare ret at 0x004bceb3 -- the arguments are popped by the caller (pushes the type word and the rounded string with its word count)
+Particle2D_Open	0x004FCF50	cdecl	c3 at 0x004FD016 -- bare ret, the caller pops the leftover words (void Particle2D_Open(void))
+Viewport_Init	0x004E7D90	cdecl	c3 at 0x004E7E13 -- bare ret, the caller pops the leftover words (void Viewport_Init(void))
+MenuItemTask_Open	0x00504E10	cdecl	c3 at 0x00504EE0 -- bare ret, the caller pops the leftover words (void MenuItemTask_Open(void))
+ComputerTextItem_Init	0x0046B7F0	cdecl	c3 at 0x0046B87B -- bare ret, the caller pops the leftover words (void ComputerTextItem_Init(void))
+SectorObject_WorldAdd	0x004DE970	cdecl	c3 (`ret`) at 004DEA76 -- cdecl return with no immediate; the callee pops no arguments
+SectorObject_WorldRemove	0x004DEA80	cdecl	c3 (`ret`) at 004DEB8F -- cdecl return with no immediate; the callee pops no arguments
+SectorInteriorObject_WorldRemove	0x004DED30	cdecl	c3 (`ret`) at 004DEE3C -- cdecl return with no immediate; the callee pops no arguments
+EditRigidObj_Deactivate	0x004F3240	cdecl	c3 (`ret`) at 004F3356 -- cdecl return with no immediate; the callee pops no arguments
 Human_SendPosition	0x00463080	cdecl	c3 at 0x00463106 -- `ret` with no immediate, cdecl (void Human_SendPosition(Human * human2))
 ComputerMap_LookAtTask	0x00469CC0	cdecl	c3 at 0x00469CF4 -- `ret` with no immediate, cdecl (void ComputerMap_LookAtTask(ComputerMap * computerMap, Task * task2))

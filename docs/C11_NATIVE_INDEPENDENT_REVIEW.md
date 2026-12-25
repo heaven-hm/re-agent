@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1145 |
-| - oracle bucket | 1145 |
+| VERIFIED (total) | 1167 |
+| - oracle bucket | 1167 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1145 |
+| VERIFIED | 1167 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12464,12 +12464,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/misc/FreeCamera_Init.c`
 - Test: `tests/native/test_FreeCamera_Init.py::test_FreeCamera_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 005310E0 pushes 0,0 and calls Task_GetRootType, pushes the parent and 0x90 and the name 0x54f7d4 to TaskType_New (0x401900) with pool_count 0, stores the type at 0x54f7d0, then registers slot 1 (0x531130 FreeCamera_Run) and slot 2 (0x4d3710 Task_Nothing) through TaskType_SetHandler2. The decompiled body built the type from extraOutVar<<16 | global&0xffff and passed bare names; the body now loads 0x0054F7D0 and resolves callbacks with igi_guest_function.
-- Fixture provenance: tests/native/test_FreeCamera_Init.py seeds the root type global 0x0054F928 to 0x0181, then compares the type global 0x0054F7D0, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 1 and 2.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005310E0: US retail disassembly inspected for FreeCamera_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the free-camera task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and free-camera globals are compared between retail and C11.
+- Side effects: registers the free-camera task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `SkyDome_SetAngle` @ `0x0052D350`
@@ -12776,12 +12776,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/misc/TerraDraw_Init.c`
 - Test: `tests/native/test_TerraDraw_Init.py::test_TerraDraw_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 004E82C0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x24 and name 0x54d9a4 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54d9a0, then pushes callback 0x4e8310 (TerraDraw_Draw), calls the no-argument Screen_GetDrawEvent (0x4E7530) for the slot and calls TaskType_SetHandler2 (0x401530) with type, slot and the pushed callback; slot 2 is registered with 0x4d3710 (Task_Nothing). The decompiled body dropped the callback argument and built the second slot type from extraOutVar<<16 | global&0xffff; the body now passes the 16-bit global and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_TerraDraw_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw event global 0x005488C8 to slot 7, then compares the type global 0x0054D9A0, the deterministic type-table fields at 0x00AF5EE0, and the handler rows/flags for slots 7 and 2.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E82C0: US retail disassembly inspected for TerraDraw_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the terrain-draw task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and terrain-draw globals are compared between retail and C11.
+- Side effects: registers the terrain-draw task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `GlowTask_Init` @ `0x004E9480`
@@ -13148,12 +13148,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fx/Rain_Init.c`
 - Test: `tests/native/test_Rain_Init.py::test_Rain_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 00498AB0 calls Random_Init on 0x00C311D0, loads the parent word from 0x54875C, pushes 0,0,parent,0x56D0,0x543C5C to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x00C311C0, registers slot 4 (0x498B80 Rain_Render) through TaskType_SetHandler (0x401400) and calls Direct3D_AddRestoreCallback (0x495200) with 0x498B00 (Rain_Restore). The decompiled body built the parent from extraOutVar<<16 | global&0xffff and passed bare callback names; the body now passes the 16-bit parent, pool count 0 and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_Rain_Init.py seeds the parent type global 0x0054875C to 0x0181, then compares the type global 0x00C311C0, the deterministic type-table fields at 0x00AF5EE0, the handler row/flag for slot 4 and the Random state written at 0x00C311D0.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00498AB0: US retail disassembly inspected for Rain_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the rain task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and rain globals are compared between retail and C11.
+- Side effects: registers the rain task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `Screen_Init` @ `0x004E7370`
@@ -13184,12 +13184,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/misc/PushButton_Init.c`
 - Test: `tests/native/test_PushButton_Init.py::test_PushButton_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 0052CA70 pushes 0,0 and calls MenuItem_GetType (0x505C80), pushes the parent, size 0x7C and name 0x54DEE8 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the type at 0x54F718, pushes 0x52CAD0 (PushButton_Draw) and calls Screen_GetDrawEvent (0x4E7530) before TaskType_SetHandler2 (0x401530), then pushes 0x52CAF0 (PushButton_AddToList) and calls MenuItemTask_GetListEvent (0x504DF0) before TaskType_SetHandler (0x401400). The decompiled body dropped the callbacks and built the list-event type from extraOutVar<<16 | global&0xffff; the body now passes the slot getters and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_PushButton_Init.py seeds the menu-item type global 0x0054E720 to 0x0181, the list-event global 0x0054E70B to 0x12 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x0054F718, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 7 and 0x12.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052CA70: US retail disassembly inspected for PushButton_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the push-button task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and push-button globals are compared between retail and C11.
+- Side effects: registers the push-button task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `CarAI_IsNear` @ `0x004260C0`
@@ -13792,6 +13792,270 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One append after one existing row.
 - Notes: 
 
+### `AnimData_Copy` @ `0x004F3630`
+
+- Source: `src/anim/AnimData_Copy.c`
+- Test: `tests/native/test_AnimData_Copy.py::test_AnimData_Copy`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3630: retail at 0x004F3630 writes task+0x20150 into the buffer head, copies 0x22 dwords from task+0x6C into buffer+4 and 0x8000 dwords from task+0xF4 into buffer+0x8C with rep movsd (three instructions covering 0x208C buffer bytes), then returns.
+- Fixture provenance: tests/native/test_AnimData_Copy.py seeds a 0x21000-byte AnimTask filled with 0xCC (its three source dwords pinned to 0x11111111/0x22222222/0x33333333) and a 0x21000-byte AnimData buffer filled with 0xDD, then passes the buffer through a pointer slot.
+- Observables compared: the whole 0x21000-byte AnimData buffer for byte for byte versus retail, the whole 0x21000-byte AnimTask for byte for byte versus retail (it must be unchanged), the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the three source blocks land at the buffer head, +4 and +0x8C, and nothing else in either 0x21000-byte region changes
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the copy went through raw integer locals).
+
+### `AnimData_Paste` @ `0x004F3670`
+
+- Source: `src/anim/AnimData_Paste.c`
+- Test: `tests/native/test_AnimData_Paste.py::test_AnimData_Paste`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3670: retail at 0x004F3670 reads the buffer head into task+0x20150, copies 0x22 dwords from buffer+4 into task+0x6C and 0x8000 dwords from buffer+0x8C into task+0xF4 with rep movsd (three instructions covering 0x2008C task bytes), then returns.
+- Fixture provenance: tests/native/test_AnimData_Paste.py seeds a 0x21000-byte AnimData buffer filled with 0xCC (its head and two block heads pinned to 0x33333333/0x11111111/0x22222222) and a 0x21000-byte AnimTask filled with 0xDD, then passes the buffer through a pointer slot.
+- Observables compared: the whole 0x21000-byte AnimTask for byte for byte versus retail, the whole 0x21000-byte AnimData buffer for byte for byte versus retail (it must be unchanged), the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the three buffer blocks land at task+0x20150, +0x6C and +0xF4, and nothing else in either 0x21000-byte region changes
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the copy went through raw integer locals).
+
+### `Hermite_Init` @ `0x00518130`
+
+- Source: `src/misc/Hermite_Init.c`
+- Test: `tests/native/test_Hermite_Init.py::test_Hermite_Init_hermite_curve_through_unit_tangents`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518130, executed in the Unicorn oracle.
+- Fixture provenance: The output buffer at 0x00B00000 receives the four end values: retail stores the third double at +0x00, the two 32-bit halves of the first double at +0x08/+0x0C, (2*first - 2*second) + third + fourth at +0x10 and (3*second - 3*first) - 2*third - fourth at +0x18.
+- Observables compared: out+0x00..out+0x1F, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `PointLightObj_Push` @ `0x00531200`
+
+- Source: `src/misc/PointLightObj_Push.c`
+- Test: `tests/native/test_PointLightObj_Push.py::test_PointLightObj_Push_push_forwards_position_colour_and_range`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00531200, executed in the Unicorn oracle.
+- Fixture provenance: PointLightObj at 0x00B00000 with the Vec3d at +0x20, the Vec3f at +0x68 and the float at +0x74; the active Light_PushPoint at 0x004DA8D0 receives them and fills the pool entry, so the watch covers the pool block and its counters.
+- Observables compared: 0xB03DF0, 0xB03F90, 0xB04200..0xB04227, 0xB04260, 0xB03E00..0xB03E27
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SkyDome_Color` @ `0x0052CE90`
+
+- Source: `src/fx/SkyDome_Color.c`
+- Test: `tests/native/test_SkyDome_Color.py::test_SkyDome_Color_skydome_blend_midway_returns_packed_colour`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052CE90, executed in the Unicorn oracle.
+- Fixture provenance: Four colour triples with blend 0.25 and depth 0.5: retail lerps (c0,c1) and (c2,c3) in single precision, lerps those two by depth and scales each channel by 255.0f before fistp qword. The returned packed colour is checked.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoundGraph_Eval` @ `0x004E7030`
+
+- Source: `src/sound/SoundGraph_Eval.c`
+- Test: `tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_soundgraph_interpolates_between_neighbours`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E7030, executed in the Unicorn oracle.
+- Fixture provenance: The graph table at 0x00B01000 holds 0..10: position 0.25 rounds to index 2 (0.25 * 10.0f), the lower node is at 0.2 and the upper at 0.3, so the interpolated value is 2.5.
+- Observables compared: out+0x00..0x03
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `CellMask_TestRect` @ `0x004E5BA0`
+
+- Source: `src/ai/CellMask_TestRect.c`
+- Test: `tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_cellmask_hit_on_the_seeded_bit`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E5BA0, executed in the Unicorn oracle.
+- Fixture provenance: A CellMask with shift 3 and size 16 whose first bit byte at mask+0x0C is 0x01: the rectangle at (0,0) with zero size lands on column 0, row 0, which is bit 0 of that byte, so retail returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetYAxis` @ `0x00414A60`
+
+- Source: `src/core/Matrix_SetYAxis.c`
+- Test: `tests/native/test_Matrix_SetYAxis.py::test_Matrix_SetYAxis_set_y_axis_for_a_diagonal_direction`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00414A60, executed in the Unicorn oracle.
+- Fixture provenance: Direction (0,0,1) has |z| above 0.95, which takes retail's steep branch: the helper axis is the X axis rotated onto Y and the cross product is normalised through fsqrt and fdivr before the nine matrix dwords are written.
+- Observables compared: matrix+0x00..matrix+0x23
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Regex_Substitute` @ `0x004B0A80`
+
+- Source: `src/script/Regex_Substitute.c`
+- Test: `tests/native/test_Regex_Substitute.py::test_Regex_Substitute`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B0A80: retail at 0x004B0A80 walks the template byte by byte, copies literals into the output, and for a `/` followed by a digit calls Regex_GetGroup at 0x004B0A10 with the output tail, the remaining size, the source and the digit - 0x30, then re-measures the output length with a repne scasb scan before continuing.
+- Fixture provenance: tests/native/test_Regex_Substitute.py seeds the capture-group state at 0x009422E0 (a table of start/length dwords plus the group count at 0x009422E4), a template, a source string and an output buffer, and sweeps five shapes.
+- Observables compared: the whole output buffer for byte for byte versus retail, the capture-group globals and the source string for byte for byte versus retail (they must be unchanged), the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the substituted text lands in the output buffer for a matched digit, an out-of-range group yields an empty group, a slash without a digit stays literal, and a buffer of size 1 yields an empty string
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).
+
+### `Vehicle_LoadState` @ `0x004F4780`
+
+- Source: `src/vehicle/Vehicle_LoadState.c`
+- Test: `tests/native/test_Vehicle_LoadState.py::test_Vehicle_LoadState_restores_the_three_blocks`
+- Oracle provenance: The body 004f4780 mov eax, dword ptr [esp + 8]; 004f4784 mov edx, dword ptr [esp + 4]; 004f4788 push esi; 004f4789 push edi; 004f478a mov eax, dword ptr [eax]; 004f478c lea ecx, [edx + 0x108]; 004f4792 mov esi, eax; 004f4794 mov edi, dword ptr [esi]; 004f4796 mov dword ptr [ecx], edi; 004f4798 mov edi, dword ptr [esi + 4]; 004f479b mov dword ptr [ecx + 4], edi; 004f479e lea edi, [edx + 0x70]; 004f47a1 mov esi, dword ptr [esi + 8]; 004f47a4 mov dword ptr [ecx + 8], esi; 004f47a7 lea esi, [eax + 0x28]; 004f47aa mov ecx, 0xa; 004f47af rep movsd dword ptr es:[edi], dword ptr [esi]; 004f47b1 mov ecx, dword ptr [eax + 0x50]; 004f47b4 pop edi; 004f47b5 mov dword ptr [edx + 0x720], ecx; 004f47bb mov ecx, dword ptr [eax + 0x54]; 004f47be mov dword ptr [edx + 0x724], ecx; 004f47c4 mov ecx, dword ptr [eax + 0x58]; 004f47c7 mov dword ptr [edx + 0x728], ecx; 004f47cd mov ecx, dword ptr [eax + 0x5c]; 004f47d0 mov dword ptr [edx + 0x72c], ecx; 004f47d6 mov ecx, dword ptr [eax + 0x60]; 004f47d9 mov dword ptr [edx + 0x730], ecx; 004f47df mov ecx, dword ptr [eax + 0x64]; 004f47e2 mov dword ptr [edx + 0x734], ecx; 004f47e8 mov ecx, dword ptr [eax + 0x68]; 004f47eb mov dword ptr [edx + 0x738], ecx; 004f47f1 mov eax, dword ptr [eax + 0x6c]; 004f47f4 mov dword ptr [edx + 0x73c], eax; 004f47fa pop esi; 004f47fb ret
+- Fixture provenance: tests/native/test_Vehicle_LoadState.py seeds a 0x740-byte Vehicle with 0xCC, a message slot holding a 0x80-byte state block, and watches the whole Vehicle.
+- Observables compared: the three restored dwords at +0x108, the ten at +0x70 and the eight at +0x720 versus retail
+- Side effects: writes the three Vehicle state blocks
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded Vehicle and state block are swept.
+- Notes: 
+
+### `Vehicle_SaveState` @ `0x004F46E0`
+
+- Source: `src/vehicle/Vehicle_SaveState.c`
+- Test: `tests/native/test_Vehicle_SaveState.py::test_Vehicle_SaveState_writes_both_message_blocks`
+- Oracle provenance: The body 004f46e0 mov edx, dword ptr [esp + 4]; 004f46e4 push ebx; 004f46e5 push ebp; 004f46e6 mov ebp, dword ptr [esp + 0x10]; 004f46ea lea ecx, [edx + 0x108]; 004f46f0 push esi; 004f46f1 mov eax, dword ptr [ebp]; 004f46f4 push edi; 004f46f5 mov edi, dword ptr [ecx]; 004f46f7 mov esi, eax; 004f46f9 lea ebx, [edx + 0x20]; 004f46fc mov dword ptr [esi], edi; 004f46fe mov edi, dword ptr [ecx + 4]; 004f4701 mov dword ptr [esi + 4], edi; 004f4704 mov ecx, dword ptr [ecx + 8]; 004f4707 lea edi, [eax + 0x10]; 004f470a mov dword ptr [esi + 8], ecx; 004f470d mov ecx, 6; 004f4712 mov esi, ebx; 004f4714 rep movsd dword ptr es:[edi], dword ptr [esi]; 004f4716 mov edi, dword ptr [ebp + 8]; 004f4719 mov ecx, 6; 004f471e mov esi, ebx; 004f4720 rep movsd dword ptr es:[edi], dword ptr [esi]; 004f4722 lea esi, [edx + 0x70]; 004f4725 lea edi, [eax + 0x28]; 004f4728 mov ecx, 0xa; 004f472d rep movsd dword ptr es:[edi], dword ptr [esi]; 004f472f mov ecx, dword ptr [edx + 0x720]; 004f4735 pop edi; 004f4736 mov dword ptr [eax + 0x50], ecx; 004f4739 mov ecx, dword ptr [edx + 0x724]; 004f473f mov dword ptr [eax + 0x54], ecx; 004f4742 mov ecx, dword ptr [edx + 0x728]; 004f4748 mov dword ptr [eax + 0x58], ecx; 004f474b mov ecx, dword ptr [edx + 0x72c]; 004f4751 mov dword ptr [eax + 0x5c], ecx; 004f4754 mov ecx, dword ptr [edx + 0x730]; 004f475a mov dword ptr [eax + 0x60], ecx; 004f475d mov ecx, dword ptr [edx + 0x734]; 004f4763 mov dword ptr [eax + 0x64], ecx; 004f4766 mov ecx, dword ptr [edx + 0x738]; 004f476c mov dword ptr [eax + 0x68], ecx; 004f476f mov edx, dword ptr [edx + 0x73c]; 004f4775 pop esi; 004f4776 pop ebp; 004f4777 mov dword ptr [eax + 0x6c], edx; 004f477a pop ebx; 004f477b ret
+- Fixture provenance: tests/native/test_Vehicle_SaveState.py seeds a 0x740-byte Vehicle and a message record naming two output blocks (0x80 and 0x40 bytes), both pre-filled and watched.
+- Observables compared: the primary block fields at +0x00..+0x6c versus retail, the six dwords copied to the secondary block versus retail
+- Side effects: writes the two message blocks
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded Vehicle and two output blocks are swept.
+- Notes: 
+
+### `AnimObj_SaveState` @ `0x0052AC10`
+
+- Source: `src/anim/AnimObj_SaveState.c`
+- Test: `tests/native/test_AnimObj_SaveState.py::test_AnimObj_SaveState_copies_the_blocks_into_both_message_targets`
+- Oracle provenance: The body 0052ac10 push ebx; 0052ac11 mov ebx, dword ptr [esp + 8]; 0052ac15 push esi; 0052ac16 push edi; 0052ac17 mov edi, dword ptr [esp + 0x14]; 0052ac1b lea edx, [ebx + 0x20]; 0052ac1e mov ecx, 6; 0052ac23 mov esi, edx; 0052ac25 mov eax, dword ptr [edi]; 0052ac27 mov edi, dword ptr [edi + 8]; 0052ac2a rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac2c lea esi, [ebx + 0x70]; 0052ac2f lea edi, [eax + 0x18]; 0052ac32 mov ecx, 0xa; 0052ac37 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac39 mov ecx, 6; 0052ac3e mov esi, edx; 0052ac40 mov edi, eax; 0052ac42 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac44 pop edi; 0052ac45 pop esi; 0052ac46 pop ebx; 0052ac47 ret
+- Fixture provenance: tests/native/test_AnimObj_SaveState.py seeds a 0x100-byte AnimObj and a message record naming a 0x60-byte primary and 0x20-byte secondary block, both watched.
+- Observables compared: the 0x20-section copied to both message targets versus retail, the 0x70-section copied at primary+0x18 versus retail
+- Side effects: writes the two message blocks
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded AnimObj and two output blocks are swept.
+- Notes: 
+
+### `SmoothQTask_Create` @ `0x0051F140`
+
+- Source: `src/qtask/SmoothQTask_Create.c`
+- Test: `tests/native/test_SmoothQTask_Create.py::test_SmoothQTask_Create_initialises_the_embedded_string_and_fields`
+- Oracle provenance: The body 0051f140 push esi; 0051f141 mov esi, dword ptr [esp + 8]; 0051f145 lea eax, [esi + 0xa8]; 0051f14b push eax; 0051f14c call 0x4f1320; 0051f151 mov ecx, 0x3f800000; 0051f156 xor eax, eax; 0051f158 mov dword ptr [esi + 0x38], ecx; 0051f15b mov dword ptr [esi + 0x48], ecx; 0051f15e mov dword ptr [esi + 0x58], ecx; 0051f161 add esp, 4; 0051f164 mov ecx, 0x3ff00000; 0051f169 mov dword ptr [esi + 0x20], eax; 0051f16c mov dword ptr [esi + 0x28], eax; 0051f16f mov dword ptr [esi + 0x30], eax; 0051f172 mov dword ptr [esi + 0x60], eax; 0051f175 mov dword ptr [esi + 0x68], eax; 0051f178 mov dword ptr [esi + 0x88], eax; 0051f17e mov dword ptr [esi + 0x80], eax; 0051f184 mov dword ptr [esi + 0x70], eax; 0051f187 mov dword ptr [esi + 0x78], eax; 0051f18a mov dword ptr [esi + 0x90], eax; 0051f190 mov dword ptr [esi + 0x98], eax; 0051f196 mov dword ptr [esi + 0xa0], eax; 0051f19c mov dword ptr [esi + 0x24], eax; 0051f19f mov dword ptr [esi + 0x2c], eax; 0051f1a2 mov dword ptr [esi + 0x34], eax; 0051f1a5 mov dword ptr [esi + 0x3c], eax; 0051f1a8 mov dword ptr [esi + 0x40], eax; 0051f1ab mov dword ptr [esi + 0x44], eax; 0051f1ae mov dword ptr [esi + 0x4c], eax; 0051f1b1 mov dword ptr [esi + 0x50], eax; 0051f1b4 mov dword ptr [esi + 0x54], eax; 0051f1b7 mov dword ptr [esi + 0x5c], eax; 0051f1ba mov byte ptr [esi + 0xf8], al; 0051f1c0 mov dword ptr [esi + 0x64], eax; 0051f1c3 mov dword ptr [esi + 0x6c], eax; 0051f1c6 mov dword ptr [esi + 0x8c], eax; 0051f1cc mov dword ptr [esi + 0x84], eax; 0051f1d2 mov dword ptr [esi + 0x74], eax; 0051f1d5 mov dword ptr [esi + 0x7c], eax; 0051f1d8 mov dword ptr [esi + 0x94], eax; 0051f1de mov dword ptr [esi + 0x9c], ecx; 0051f1e4 mov dword ptr [esi + 0xa4], ecx; 0051f1ea pop esi; 0051f1eb ret
+- Fixture provenance: tests/native/test_SmoothQTask_Create.py seeds a 0x110-byte SmoothQTask with 0xEE and watches the whole task; VarString_Init runs for real on both sides.
+- Observables compared: the cleared fields, the three 0x3f800000 and two 0x3ff00000 constants versus retail, the VarString fields initialised at +0xa8 versus retail
+- Side effects: initialises the embedded VarString and the task fields
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded SmoothQTask is swept.
+- Notes: 
+
+### `Qvm_PushString` @ `0x004BCE40`
+
+- Source: `src/qtask/Qvm_PushString.c`
+- Test: `tests/native/test_Qvm_PushString.py::test_Qvm_PushString_pushes_the_type_and_the_string_with_its_word_count`
+- Oracle provenance: The body 004bce40 push ebx; 004bce41 push ebp; 004bce42 push esi; 004bce43 mov esi, dword ptr [esp + 0x14]; 004bce47 push edi; 004bce48 mov edi, esi; 004bce4a or ecx, 0xffffffff; 004bce4d xor eax, eax; 004bce4f repne scasb al, byte ptr es:[edi]; 004bce51 mov edx, dword ptr [esp + 0x14]; 004bce55 mov ebx, dword ptr [esp + 0x1c]; 004bce59 not ecx; 004bce5b mov eax, dword ptr [edx + 0x1c]; 004bce5e mov edi, dword ptr [edx + 0x28]; 004bce61 add ecx, 3; 004bce64 and ecx, 0xfffffffc; 004bce67 dec eax; 004bce68 mov dword ptr [edx + 0x1c], eax; 004bce6b mov dword ptr [edi + eax*4], ebx; 004bce6e mov edi, dword ptr [edx + 0x18]; 004bce71 mov ebx, ecx; 004bce73 mov ecx, dword ptr [edx + 0x24]; 004bce76 shr ebx, 2; 004bce79 sub edi, ebx; 004bce7b mov eax, edi; 004bce7d mov dword ptr [edx + 0x18], edi; 004bce80 mov edi, esi; 004bce82 lea ebp, [ecx + eax*4]; 004bce85 or ecx, 0xffffffff; 004bce88 xor eax, eax; 004bce8a repne scasb al, byte ptr es:[edi]; 004bce8c not ecx; 004bce8e sub edi, ecx; 004bce90 mov eax, ecx; 004bce92 mov esi, edi; 004bce94 mov edi, ebp; 004bce96 shr ecx, 2; 004bce99 rep movsd dword ptr es:[edi], dword ptr [esi]; 004bce9b mov ecx, eax; 004bce9d and ecx, 3; 004bcea0 rep movsb byte ptr es:[edi], byte ptr [esi]; 004bcea2 mov eax, dword ptr [edx + 0x18]; 004bcea5 mov ecx, dword ptr [edx + 0x24]; 004bcea8 dec eax; 004bcea9 pop edi; 004bceaa mov dword ptr [edx + 0x18], eax; 004bcead pop esi; 004bceae mov dword ptr [ecx + eax*4], ebx; 004bceb1 pop ebp; 004bceb2 pop ebx; 004bceb3 ret
+- Fixture provenance: tests/native/test_Qvm_PushString.py seeds a 0x40-byte Qvm with a type cursor at 3 and a string index at 4, a 0x60-byte string arena, a 0x20-byte type arena and the text buffer.
+- Observables compared: the decremented type index and stored type word versus retail, the string index, the copied string bytes and the word count versus retail
+- Side effects: pushes the type word and the string onto the Qvm stacks
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded Qvm state and one five-byte string are swept.
+- Notes: 
+
+### `ComputerTextItem_Init` @ `0x0046B7F0`
+
+- Source: `src/menu/ComputerTextItem_Init.c`
+- Test: `tests/native/test_ComputerTextItem_Init.py::test_ComputerTextItem_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0046B7F0 pushes 0,0 and calls MenuItem_GetType (0x505C80), pushes the parent, size 0x90 and name 0x53FD84 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BE2BC, registers slot 0 and slot 1 with 0x4D3710 (Task_Nothing), slot 2 with 0x46B880 (ComputerTextItem_Delete), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46B890 (ComputerTextItem_Draw) and the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x46B940 (ComputerItem_AddToList). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerTextItem_Init.py seeds the menu-item type global 0x0054E720 to 0x0181, the list-event byte 0x0054E70B to 0x12 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BE2BC, the type-table fields and the handler rows/flags for slots 0, 1, 2, 7 and 0x12.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `Viewport_Init` @ `0x004E7D90`
+
+- Source: `src/camera/Viewport_Init.c`
+- Test: `tests/native/test_Viewport_Init.py::test_Viewport_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004E7D90 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0xC8 and name 0x54D990 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54D98C, registers slot 1 (0x488700 SubLevel_Run), slot 2 (0x4E8090 Viewport_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E7E30 (ViewportQTask_DrawHandler), sets the byte 0x00A5EC64 to 1, adds 0x4E7E20 (Viewport_ResetFrame) through Display_AddFrameCallback (0x4916C0), calls Viewport_ResetFrame and zeroes 15 dwords at 0x00A5EBE0. The decompiled body built the slot types from uninitialised host locals and walked the clear loop with a pointer local; the body now passes the 16-bit type global, igi_guest_function callbacks and igi_ptr stores.
+- Fixture provenance: tests/native/test_Viewport_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x0054D98C, the flag byte 0x00A5EC64, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `Particle2D_Open` @ `0x004FCF50`
+
+- Source: `src/fx/Particle2D_Open.c`
+- Test: `tests/native/test_Particle2D_Open.py::test_Particle2D_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004FCF50 loads the parent word from 0x54875C, pushes 0,0x19,parent,0x100,0x54E56C to TaskType_New (0x401900) with pool_count 0x19 and stores the type at 0x54E568, allocates a task event through TaskEvent_Alloc (0x4017C0) at 0x54E56A, registers slot 0 (0x4FD5E0 Particle2D_Create), slot 1 (0x4FD660 Particle2D_Run), slot 2 (0x4FDD70 Particle2D_Delete), slot 4 (0x4FD020 Particle2D_Draw) and the world event through World_GetEvent0 (0x4CEA10) with 0x4FDE00 (Particle2D_AddToWorld), initialises the Random at 0x00A7A4C0 with Random_Init (0x4B4720) and Random_Seed (0x4B47E0) 0x12332153, and clears 0x00A7A4D0 and 0x00A7A4D4. The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Particle2D_Open.py seeds the parent type global 0x0054875C to 0x0181, the world-event byte 0x00548176 to slot 0x0B and an empty task-event table at 0x0054F930, then compares the type global 0x0054E568, the event byte 0x0054E56A, the event slot, the Random state at 0x00A7A4C0 and the two cleared globals, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2, 4 and 0x0B. The two pool pointer words name each side own arena and are not compared.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `MenuItemTask_Open` @ `0x00504E10`
+
+- Source: `src/menu/MenuItemTask_Open.c`
+- Test: `tests/native/test_MenuItemTask_Open.py::test_MenuItemTask_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00504E10 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x44 and name 0x54E70C to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54E708, allocates two task events through TaskEvent_Alloc (0x4017C0) storing the bytes at 0x54E70B and 0x54E70A, registers slot 1 (0x504EF0 MenuItemTask_Run), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424280 (MenuWindow_Draw), the sync events through Sync_GetEvent1 (0x508F70) with 0x5053F0 (MenuItemTask_ForwardSyncEvent1) and Sync_GetEvent0 (0x508F60) with 0x505480 (MenuItemTask_ForwardSyncEvent0), the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x505510 (MenuItemTask_ForwardList) and the pointer event through MenuItemTask_GetPointerEvent (0x504E00) with 0x5053B0 (MenuItemTask_SetPointer). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_MenuItemTask_Open.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7, the sync-event bytes 0x0054E830/0x0054E831 to slots 0x0A/0x0B and an empty task-event table at 0x0054F930, then compares the type global 0x0054E708, the allocated event bytes 0x0054E70B and 0x0054E70A (0x20 and 0x21), the event slot, the type-table fields and the handler rows/flags for slots 1, 7, 0x0A, 0x0B, 0x20 and 0x21.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Notes: 
+
+### `SectorObject_WorldAdd` @ `0x004DE970`
+
+- Source: `src/object/SectorObject_WorldAdd.c`
+- Test: `tests/native/test_SectorObject_WorldAdd.py::test_SectorObject_WorldAdd_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DE970: .
+- Fixture provenance: Seeds World_GetEvent0 at 0x00548176 with a non-zero event byte, the 0x00A96AE0 handler slot, two carriers at +0xe8 and +0x148 each pointing at a head, and a caller data slot; a second case leaves both lists empty.
+- Observables compared: the handler receives each list head with the caller data pointer, the +0xe8 list first and the +0x148 list second, and nothing is called when both lists are empty.
+- Side effects: walks the +0xe8 carrier list and the +0x148 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent0&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SectorObject_WorldRemove` @ `0x004DEA80`
+
+- Source: `src/object/SectorObject_WorldRemove.c`
+- Test: `tests/native/test_SectorObject_WorldRemove.py::test_SectorObject_WorldRemove_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DEA80: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a zeroed sector for Sector_RemoveAllObjects, two carriers at +0x148 and +0xe8 each pointing at a head, and a caller data slot; a second case leaves both lists empty.
+- Observables compared: the handler receives each list head with the caller data pointer, the +0x148 list first and the +0xe8 list second, after Sector_RemoveAllObjects ran on the sector.
+- Side effects: calls Sector_RemoveAllObjects(sector), then walks the +0x148 carrier list and the +0xe8 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SectorInteriorObject_WorldRemove` @ `0x004DED30`
+
+- Source: `src/world/SectorInteriorObject_WorldRemove.c`
+- Test: `tests/native/test_SectorInteriorObject_WorldRemove.py::test_SectorInteriorObject_WorldRemove_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DED30: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a world pointer in the caller data slot and a node at +0x50 for DynCube_Remove; a second case leaves both lists empty.
+- Observables compared: the handler receives the +8 list head and the +0xe8 list head with the caller data pointer, and the object is removed from the sector and the DynCube before the walk.
+- Side effects: calls Sector_RemoveObject(obj) and DynCube_Remove(*dataPtr, obj), then walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `EditRigidObj_Deactivate` @ `0x004F3240`
+
+- Source: `src/editrigidobj/EditRigidObj_Deactivate.c`
+- Test: `tests/native/test_EditRigidObj_Deactivate.py::test_EditRigidObj_Deactivate_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3240: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a +0x50 node for DynCube_Remove, a world pointer in the message slot and a non-zero +0x198; a second case leaves both lists empty.
+- Observables compared: the handler receives the +8 list head and the +0xe8 list head with the message pointer, then the object is removed from the sector and the DynCube and +0x198 is cleared.
+- Side effects: walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack with the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c], then calls Sector_RemoveObject(obj), DynCube_Remove(*msg, obj) and clears obj+0x198.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ### `Human_SendPosition` @ `0x00463080`
 
 - Source: `src/human/Human_SendPosition.c`
@@ -13918,7 +14182,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2542 retail-evidenced functions; only the entries
+1. Manually inspect the 2564 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

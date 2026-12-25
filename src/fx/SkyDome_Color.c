@@ -17,42 +17,58 @@
 
 uint32_t SkyDome_Color(const float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, float floatValue, float floatValue4)
 {
-  float * vecC0 = (float *)igi_ptr((uintptr_t)(floatPtr));
-  float * vecC1 = (float *)igi_ptr((uintptr_t)(floatPtr2));
-  float * vecC2 = (float *)igi_ptr((uintptr_t)(floatPtr3));
-  float * vecC3 = (float *)igi_ptr((uintptr_t)(floatPtr4));
-  double unsignedValue = (double)(floatValue);
-  double value = (double)(floatValue4);
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  uint32_t uintValue4;
-  uint32_t uintValue5;
-  uint32_t localVar_24;
+  rt_native_method_enter(0x0052CE90u, "SkyDome_Color", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr4)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue4));
+  uint8_t * low = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
+  uint8_t * high = (uint8_t *)igi_ptr((uintptr_t)floatPtr2);
+  uint8_t * low2 = (uint8_t *)igi_ptr((uintptr_t)floatPtr3);
+  uint8_t * high2 = (uint8_t *)igi_ptr((uintptr_t)floatPtr4);
+  __typeof__(1.0) blend = (__typeof__(1.0))(floatValue);
+  __typeof__(1.0) depth = (__typeof__(1.0))(floatValue4);
+  __typeof__(1.0) lowX, lowY, lowZ, highX, highY, highZ;
+  __typeof__(1.0) fromA, fromB, fromC;
+  __typeof__(1.0) toA, toB, toC;
+  __typeof__(1.0) nearA, nearB, nearC;
+  __typeof__(1.0) farA, farB, farC;
+  __typeof__(1.0) red, green, blue;
+  uint32_t redByte, greenByte, blueByte;
 
-  floatValue1 = (*vecC1 - *vecC0) * unsignedValue + *vecC0;
-  floatValue2 = (vecC1[1] - vecC0[1]) * unsignedValue + vecC0[1];
-  floatValue3 = (vecC1[2] - vecC0[2]) * unsignedValue + vecC0[2];
-  localVar_24 = (uint32_t)(int64_t)
-                   ROUND(((((*vecC3 - *vecC2) * unsignedValue + *vecC2) - floatValue1) * value + floatValue1)
-                         * 255.0);
-  uintValue4 = localVar_24;
-  if (0xfe < (int32_t)localVar_24) {
-    uintValue4 = 0xff;
+  lowX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low + 0x00))));
+  lowY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low + 0x04))));
+  lowZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low + 0x08))));
+  highX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high + 0x00))));
+  highY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high + 0x04))));
+  highZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high + 0x08))));
+  /* The first blend component stays on the x87 stack; the other two are stored
+   * to 32-bit slots (fstp dword) and therefore round to single precision. */
+  fromA = (highX - lowX) * blend + lowX;
+  fromB = (__typeof__(1.0))igi_bits_float(igi_float_bits((highY - lowY) * blend + lowY));
+  fromC = (__typeof__(1.0))igi_bits_float(igi_float_bits((highZ - lowZ) * blend + lowZ));
+  lowX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low2 + 0x00))));
+  lowY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low2 + 0x04))));
+  lowZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low2 + 0x08))));
+  highX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high2 + 0x00))));
+  highY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high2 + 0x04))));
+  highZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high2 + 0x08))));
+  toA = (highX - lowX) * blend + lowX;
+  toB = (__typeof__(1.0))igi_bits_float(igi_float_bits((highY - lowY) * blend + lowY));
+  toC = (__typeof__(1.0))igi_bits_float(igi_float_bits((highZ - lowZ) * blend + lowZ));
+  nearA = (toA - fromA) * depth + fromA;
+  nearB = (__typeof__(1.0))igi_bits_float(igi_float_bits((toB - fromB) * depth + fromB));
+  nearC = (__typeof__(1.0))igi_bits_float(igi_float_bits((toC - fromC) * depth + fromC));
+  red = nearA * 255.0;
+  green = nearB * 255.0;
+  blue = nearC * 255.0;
+  redByte = (uint32_t)(int32_t)(int64_t)ROUND(red);
+  if ((int32_t)redByte >= 0xFF) {
+    redByte = 0xFF;
   }
-  localVar_24 = (uint32_t)(int64_t)
-                   ROUND(((((vecC3[1] - vecC2[1]) * unsignedValue + vecC2[1]) - floatValue2) * value +
-                         floatValue2) * 255.0);
-  uintValue5 = localVar_24;
-  if (0xfe < (int32_t)localVar_24) {
-    uintValue5 = 0xff;
+  greenByte = (uint32_t)(int32_t)(int64_t)ROUND(green);
+  if ((int32_t)greenByte >= 0xFF) {
+    greenByte = 0xFF;
   }
-  localVar_24 = (uint32_t)(int64_t)
-                   ROUND(((((vecC3[2] - vecC2[2]) * unsignedValue + vecC2[2]) - floatValue3) * value +
-                         floatValue3) * 255.0);
-  if (0xfe < (int32_t)localVar_24) {
-    localVar_24 = 0xff;
+  blueByte = (uint32_t)(int32_t)(int64_t)ROUND(blue);
+  if ((int32_t)blueByte >= 0xFF) {
+    blueByte = 0xFF;
   }
-  return (uint32_t)((uintValue4 << 8 | uintValue5) << 8 | localVar_24);
-
+  return ((redByte << 8 | greenByte) << 8 | blueByte);
 }

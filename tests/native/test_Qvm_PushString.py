@@ -1,53 +1,53 @@
-"""Dedicated record for ``Qvm_PushString`` (``src/qtask/Qvm_PushString.c``).
+"""Dedicated differential test for Qvm_PushString (US retail VA 0x004BCE40).
 
-This native is not active: the source bridge rejects it at the ``gate-fail`` stage, so no
-differential comparison of its C11 body against the retail x86 is possible. Its honest
-status is BLOCKED, recorded in ``docs/US_VERIFIED_BLOCKED.md``.
+Source under test: src/qtask/Qvm_PushString.c
+US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
 
-This file is a **tripwire, not evidence**: it is not a differential test and proves
-nothing about retail behaviour. It pins two facts about
-this one function so neither can drift silently:
+Retail pushes the type word on the type stack, rounds the string length including its
+terminator up to a whole word count, copies the string into the string stack and pushes
+that word count below it:
 
-  1. the BLOCKED record still exists, and the function is not simultaneously claimed as
-     verified in a manifest;
-  2. the recovered body still has no unsigned pointer rewind -- the defect the sweep
-     fixed -- which is a property of this file, not a copy of the ledger.
+    004bce40 push ebx; 004bce41 push ebp; 004bce42 push esi; 004bce48 mov edi, esi;
+    004bce4a or ecx, 0xffffffff; 004bce4f repne scasb; 004bce59 not ecx; 004bce61 add ecx, 3;
+    004bce64 and ecx, 0xfffffffc; 004bce67 dec eax; 004bce68 mov dword ptr [edx + 0x1c], eax;
+    004bce6b mov dword ptr [edi + eax*4], ebx; 004bce79 sub edi, ebx;
+    004bce7b mov dword ptr [edx + 0x18], edi; ... 004bce99 rep movsd; 004bcea0 rep movsb;
+    004bcea8 dec eax; 004bceaa mov dword ptr [edx + 0x18], eax; 004bceae mov dword ptr [ecx + eax*4], ebx;
+    004bceb3 ret
 """
 from __future__ import annotations
 
-import re
-from pathlib import Path
+from tests.harness import u32
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-BLOCKED = REPO_ROOT / "docs" / "US_VERIFIED_BLOCKED.md"
-SOURCE = REPO_ROOT / "src/qtask/Qvm_PushString.c"
-NAME = "Qvm_PushString"
-REWIND = re.compile(r"\+\s*-[A-Za-z_]\w*")
-MANIFESTS = (
-    "tools/us_verified_catalog.txt",
-    "tools/us_verified_native_batch.txt",
-    "tools/x87_verified_functions.txt",
-)
+VM_SIZE = 0x40
+ARENA_SIZE = 0x60
+TYPES_SIZE = 0x20
+STRING_SIZE = 0x20
 
 
-def test_Qvm_PushString_is_recorded_blocked_and_rewind_free() -> None:
-    assert BLOCKED.is_file(), f"{BLOCKED} is missing"
-    text = BLOCKED.read_text()
-    assert f"## {NAME} — " in text or f"## {NAME} - " in text, (
-        f"{NAME} has no BLOCKED record; if it now has a retail differential test, "
-        "delete this file and add the real test instead"
-    )
-    for rel in MANIFESTS:
-        path = REPO_ROOT / rel
-        if path.is_file() and NAME in path.read_text():
-            raise AssertionError(
-                f"{NAME} is BLOCKED but listed in {rel}; a manifest entry would claim "
-                "retail evidence that does not exist"
-            )
-    body = SOURCE.read_text(errors="ignore")
-    hits = [
-        f"{n}: {line.strip()}"
-        for n, line in enumerate(body.splitlines(), 1)
-        if REWIND.search(line) and not line.lstrip().startswith(("//", "*", "/*"))
-    ]
-    assert not hits, f"{NAME} rewinds a pointer with an unsigned negation: {hits[:4]}"
+def test_Qvm_PushString_pushes_the_type_and_the_string_with_its_word_count(h) -> None:
+    assert h.emu.has_func("Qvm_PushString"), "Qvm_PushString left the active table"
+    vm = h.alloc(VM_SIZE)
+    string_arena = h.alloc(ARENA_SIZE)
+    type_arena = h.alloc(TYPES_SIZE)
+    text = h.alloc(STRING_SIZE)
+    payload = b"hello\x00"
+    vm_bytes = bytearray(b"\x00" * VM_SIZE)
+    vm_bytes[0x18:0x1C] = u32(4)
+    vm_bytes[0x1C:0x20] = u32(3)
+    vm_bytes[0x24:0x28] = u32(string_arena)
+    vm_bytes[0x28:0x2C] = u32(type_arena)
+    mem = {
+        vm: bytes(vm_bytes),
+        text: payload + b"\xff" * (STRING_SIZE - len(payload)),
+        string_arena: b"\x5a" * ARENA_SIZE,
+        type_arena: b"\xa5" * TYPES_SIZE,
+    }
+    result = h.check("Qvm_PushString", [vm, text, 0x22], mem=mem,
+                     watch={vm: VM_SIZE, string_arena: ARENA_SIZE, type_arena: TYPES_SIZE})
+    assert result.status == "IDENTICAL", result.status
+    assert h.emu.read(vm + 0x1C, 4) == u32(2)
+    assert h.emu.read(type_arena + 8, 4) == u32(0x22)
+    assert h.emu.read(vm + 0x18, 4) == u32(1)
+    assert h.emu.read(string_arena + 8, len(payload)) == payload
+    assert h.emu.read(string_arena + 4, 4) == u32(2)
