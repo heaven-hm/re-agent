@@ -4,7 +4,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 238,
+  "without_dedicated_test_file": 235,
   "classes": {
    "PARTIALLY_TESTED": 1100,
    "NO_TEST": 2
@@ -695,7 +695,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "retail_oracle_tests": "tests/native/test_BoneObj_DeleteBlendNodeBranch.py"
   },
   {
    "name": "BoneObj_FadeFreeCB",
@@ -3145,7 +3145,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_human.py"
+   "retail_oracle_tests": "tests/native/test_HumanAI_FreeParam.py"
   },
   {
    "name": "HumanAI_GetParams",
@@ -5686,7 +5686,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_weapon.py"
+   "retail_oracle_tests": "tests/native/test_RocketPod_ParseArgs.py"
   },
   {
    "name": "RotatingObject_GetParams",

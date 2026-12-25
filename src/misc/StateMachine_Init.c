@@ -17,22 +17,21 @@
 
 uint32_t StateMachine_Init(uint32_t * stateMachine, uint32_t input, int32_t states, int32_t state, uint32_t comboCount, uint32_t combos)
 {
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x004EC190u, "StateMachine_Init", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(stateMachine)), (uint64_t)(uint32_t)(input), (uint64_t)(uint32_t)(states), (uint64_t)(uint32_t)(state), (uint64_t)(uint32_t)(comboCount), (uint64_t)(uint32_t)(combos));
+  uint32_t base = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((stateMachine)))));
+  int32_t word_index;
 
-  *stateMachine = input;
-  stateMachine[1] = states;
-  stateMachine[2] = 0;
-  stateMachine[3] = 0xffffffff;
-  stateMachine[4] = state;
-  stateMachine[5] = *(uint32_t *)(states + state * 4);
-  stateMachine[6] = comboCount;
-  stateMachine[8] = combos;
-  stateMachine[7] = 0xffffffff;
-  uintPtr2 = stateMachine + 9;
-  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 1;
+  *(uint32_t *)igi_ptr((uintptr_t)(base)) = input;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 4)) = (uint32_t)states;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 8)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0xc)) = 0xffffffff;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0x10)) = (uint32_t)state;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0x14)) = *(uint32_t *)igi_ptr((uintptr_t)(states + state * 4));
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0x18)) = comboCount;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0x1c)) = 0xffffffff;
+  *(uint32_t *)igi_ptr((uintptr_t)(base + 0x20)) = combos;
+  for (word_index = 0; word_index < 10; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(base + 0x24 + word_index * 4)) = 0;
   }
   return 0;
 }
