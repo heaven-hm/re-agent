@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Lod_SendChanged-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10874836,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "40d56573c011fe7e3a69c764497f88bcb84dcef91b4aa639abd90ab38f810296",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10874836,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Lod_SendChanged:0",
+    "test_node": "tests/native/test_Lod_SendChanged.py::test_Lod_SendChanged"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "04e2be2a141ecb262cd169d95978748255c70c089fc4ddcbebee8a8600d5dd6d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T10:24:32Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "a3194238200166bdedf9d47f138a63b51f2062b827ef5e41b3e35b6c0f0f1936",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@be0ed974b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5168320,
+  "arg_is_ptr": [],
+  "module": "render",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Lod_SendChanged(void)",
+  "source": "src/render/Lod_SendChanged.c",
+  "symbol": "Lod_SendChanged"
+ }
+}

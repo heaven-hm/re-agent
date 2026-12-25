@@ -1,0 +1,72 @@
+{
+ "cases": [
+  {
+   "case_id": "test_src_misc_Random_Int-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "59eab8cd3ba22eeb56b32a46afef0c31a683fd12b29a4bcc8b5d6408e4db8cd4",
+   "inputs": {
+    "args": [
+     11534336,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Random_Int:0",
+    "test_node": "tests/native/test_misc.py::test_src_misc_Random_Int"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4679cbcc9c21a715ba1b07e2fcaff7b3f3a2d549d68cd6c9a6c4002e18f22eef",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T10:28:25Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "daa30c0a8ec3cfce72bbef88c7dd83ac5907ee21efdb758e462ac3f8ce7a19ed",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@be0ed974b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4933568,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/Random_Int.c",
+  "symbol": "Random_Int"
+ }
+}
