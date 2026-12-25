@@ -307494,6 +307494,958 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "ToggleBox_Save",
+   "address": "0x0041E500",
+   "module": "menu",
+   "source": "src/menu/ToggleBox_Save.c",
+   "signature": "void ToggleBox_Save(ToggleBox * toggleBox)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ToggleBox_Save.py::test_ToggleBox_Save_forwards_the_list_with_one_argument",
+    "tests/native/test_ToggleBox_Save.py::test_ToggleBox_Save_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_ToggleBox_Save.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ToggleBox_Save.py::test_ToggleBox_Save_forwards_the_list_with_one_argument": "handwritten",
+    "tests/native/test_ToggleBox_Save.py::test_ToggleBox_Save_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_ToggleBox_Save.py"
+    ],
+    "setup": [
+     "tests/native/test_ToggleBox_Save.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ToggleBox_Save.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0041E500: ToggleBox_Save"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ToggleBox_Save.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "d13ad1a34",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_ToggleBox_Save.py::test_ToggleBox_Save_forwards_the_list_with_one_argument",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0041E500: .",
+    "fixture_provenance": "Seeds MenuWindow_GetSaveEvent at 0x0053B918 with a non-zero event byte, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer alone; the empty list calls nothing."
+    ],
+    "side_effects": [
+     "checks VarString_HasExpr on the control +0xfc, evaluates through MenuExpr_Eval when set, then walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with one argument."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Human_AIEventHandler",
+   "address": "0x0045FDA0",
+   "module": "human",
+   "source": "src/human/Human_AIEventHandler.c",
+   "signature": "void Human_AIEventHandler(Human * human2, Human ** msg)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Human_AIEventHandler.py::test_Human_AIEventHandler_forwards_when_the_human_differs",
+    "tests/native/test_Human_AIEventHandler.py::test_Human_AIEventHandler_skips_when_both_message_slots_match",
+    "tests/native/test_Human_AIEventHandler.py::test_Human_AIEventHandler_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_Human_AIEventHandler.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Human_AIEventHandler.py::test_Human_AIEventHandler_forwards_when_the_human_differs": "handwritten",
+    "tests/native/test_Human_AIEventHandler.py::test_Human_AIEventHandler_skips_when_both_message_slots_match": "handwritten",
+    "tests/native/test_Human_AIEventHandler.py::test_Human_AIEventHandler_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_Human_AIEventHandler.py"
+    ],
+    "setup": [
+     "tests/native/test_Human_AIEventHandler.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Human_AIEventHandler.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0045FDA0: Human_AIEventHandler"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/Human_AIEventHandler.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "d13ad1a34",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Human_AIEventHandler.py::test_Human_AIEventHandler_forwards_when_the_human_differs",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0045FDA0: .",
+    "fixture_provenance": "Seeds HumanAI_GetEventSlot at 0x0053C922 with a non-0xFF event byte, the 0x00A96AE0 handler slot, a head/node list and a message whose +0x14/+0x18 slots do not match the human; further cases match both slots (skip) and leave the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer and the message pointer; a message whose two slots both equal the human calls nothing."
+    ],
+    "side_effects": [
+     "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments only when the human differs from message+0x14 or message+0x18."
+    ],
+    "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Vehicle_Activate",
+   "address": "0x004F43E0",
+   "module": "vehicle",
+   "source": "src/vehicle/Vehicle_Activate.c",
+   "signature": "void Vehicle_Activate(Vehicle * vehicle, void * msg)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Vehicle_Activate.py::test_Vehicle_Activate_dispatches_the_object_and_the_carrier_list",
+    "tests/native/test_Vehicle_Activate.py::test_Vehicle_Activate_dispatches_without_a_carrier"
+   ],
+   "test_files": [
+    "tests/native/test_Vehicle_Activate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Vehicle_Activate.py::test_Vehicle_Activate_dispatches_the_object_and_the_carrier_list": "handwritten",
+    "tests/native/test_Vehicle_Activate.py::test_Vehicle_Activate_dispatches_without_a_carrier": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_Vehicle_Activate.py"
+    ],
+    "setup": [
+     "tests/native/test_Vehicle_Activate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Vehicle_Activate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Vehicle_Activate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F43E0: Vehicle_Activate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/vehicle/Vehicle_Activate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "d13ad1a34",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Vehicle_Activate.py::test_Vehicle_Activate_dispatches_the_object_and_the_carrier_list",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F43E0: .",
+    "fixture_provenance": "Seeds World_GetEvent0 at 0x00548176, RigidDynCubeObj_GetType at 0x00547F42, the 0x00A96AE0 slots for the vehicle dispatch and the carrier walk, a carrier at vehicle+0xe8 and a head/node list; a second case omits the carrier.",
+    "observables": [
+     "the vehicle itself is dispatched with the message pointer, the activation byte +0x745 becomes 1, and the carrier list walk passes the list head and the message pointer."
+    ],
+    "side_effects": [
+     "stores the +0x745 byte, dispatches the vehicle through the 0x00A96AE0 table at event0*0x180 + type, reads the carrier head at [vehicle+0xe8]+8, then walks it with the same handler table."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Vehicle_Deactivate",
+   "address": "0x004F44A0",
+   "module": "vehicle",
+   "source": "src/vehicle/Vehicle_Deactivate.c",
+   "signature": "void Vehicle_Deactivate(Vehicle * vehicle, void * msg)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Vehicle_Deactivate.py::test_Vehicle_Deactivate_dispatches_the_object_and_the_carrier_list",
+    "tests/native/test_Vehicle_Deactivate.py::test_Vehicle_Deactivate_dispatches_without_a_carrier"
+   ],
+   "test_files": [
+    "tests/native/test_Vehicle_Deactivate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Vehicle_Deactivate.py::test_Vehicle_Deactivate_dispatches_the_object_and_the_carrier_list": "handwritten",
+    "tests/native/test_Vehicle_Deactivate.py::test_Vehicle_Deactivate_dispatches_without_a_carrier": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_Vehicle_Deactivate.py"
+    ],
+    "setup": [
+     "tests/native/test_Vehicle_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Vehicle_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Vehicle_Deactivate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F44A0: Vehicle_Deactivate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/vehicle/Vehicle_Deactivate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "d13ad1a34",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Vehicle_Deactivate.py::test_Vehicle_Deactivate_dispatches_the_object_and_the_carrier_list",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F44A0: .",
+    "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177, RigidDynCubeObj_GetType at 0x00547F42, the 0x00A96AE0 slots for the carrier walk and the vehicle dispatch, a carrier at vehicle+0xe8 and a head/node list; a second case omits the carrier.",
+    "observables": [
+     "the carrier list walk passes the list head and the message pointer, then the vehicle itself is dispatched with the message pointer; the activation byte +0x745 becomes 0."
+    ],
+    "side_effects": [
+     "clears the +0x745 byte, reads the carrier head at [vehicle+0xe8]+8 and walks it through the 0x00A96AE0 table with event 1, then dispatches the vehicle at event1*0x180 + type."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ExplodeObject_LeaveWorldHandler",
+   "address": "0x004824C0",
+   "module": "fx",
+   "source": "src/fx/ExplodeObject_LeaveWorldHandler.c",
+   "signature": "void ExplodeObject_LeaveWorldHandler(ExplodeObject * explodeObject, void ** dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ExplodeObject_LeaveWorldHandler.py::test_ExplodeObject_LeaveWorldHandler_forwards_then_removes_the_object",
+    "tests/native/test_ExplodeObject_LeaveWorldHandler.py::test_ExplodeObject_LeaveWorldHandler_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_ExplodeObject_LeaveWorldHandler.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ExplodeObject_LeaveWorldHandler.py::test_ExplodeObject_LeaveWorldHandler_forwards_then_removes_the_object": "handwritten",
+    "tests/native/test_ExplodeObject_LeaveWorldHandler.py::test_ExplodeObject_LeaveWorldHandler_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_ExplodeObject_LeaveWorldHandler.py"
+    ],
+    "setup": [
+     "tests/native/test_ExplodeObject_LeaveWorldHandler.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ExplodeObject_LeaveWorldHandler.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004824C0: ExplodeObject_LeaveWorldHandler"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/ExplodeObject_LeaveWorldHandler.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "d13ad1a34",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_ExplodeObject_LeaveWorldHandler.py::test_ExplodeObject_LeaveWorldHandler_forwards_then_removes_the_object",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004824C0: .",
+    "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer and the caller data pointer; the object is removed from the world afterwards and its +0x234 byte is cleared."
+    ],
+    "side_effects": [
+     "walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs Sector_RemoveObject, DynCube_Remove(*dataPtr, object) and clears the +0x234 byte."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "DynCubeObj_DeactivateHandler",
+   "address": "0x004C5A10",
+   "module": "object",
+   "source": "src/object/DynCubeObj_DeactivateHandler.c",
+   "signature": "void DynCubeObj_DeactivateHandler(Task * task2, void ** dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_DynCubeObj_DeactivateHandler.py::test_DynCubeObj_DeactivateHandler_forwards_then_removes_the_object",
+    "tests/native/test_DynCubeObj_DeactivateHandler.py::test_DynCubeObj_DeactivateHandler_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_DynCubeObj_DeactivateHandler.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_DynCubeObj_DeactivateHandler.py::test_DynCubeObj_DeactivateHandler_forwards_then_removes_the_object": "handwritten",
+    "tests/native/test_DynCubeObj_DeactivateHandler.py::test_DynCubeObj_DeactivateHandler_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_DynCubeObj_DeactivateHandler.py"
+    ],
+    "setup": [
+     "tests/native/test_DynCubeObj_DeactivateHandler.py"
+    ],
+    "direct_check": [
+     "tests/native/test_DynCubeObj_DeactivateHandler.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004C5A10: DynCubeObj_DeactivateHandler"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/object/DynCubeObj_DeactivateHandler.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "d13ad1a34",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_DynCubeObj_DeactivateHandler.py::test_DynCubeObj_DeactivateHandler_forwards_then_removes_the_object",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C5A10: .",
+    "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer and the caller data pointer; the object is removed from the world afterwards."
+    ],
+    "side_effects": [
+     "walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs DynCube_Remove(*dataPtr, task)."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SCamera_WorldRemove",
+   "address": "0x00443450",
+   "module": "scamera",
+   "source": "src/scamera/SCamera_WorldRemove.c",
+   "signature": "void SCamera_WorldRemove(RigidDynCubeObj * rigidDynCubeObj, void ** dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SCamera_WorldRemove.py::test_SCamera_WorldRemove_forwards_then_removes_the_object",
+    "tests/native/test_SCamera_WorldRemove.py::test_SCamera_WorldRemove_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_SCamera_WorldRemove.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SCamera_WorldRemove.py::test_SCamera_WorldRemove_forwards_then_removes_the_object": "handwritten",
+    "tests/native/test_SCamera_WorldRemove.py::test_SCamera_WorldRemove_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_SCamera_WorldRemove.py"
+    ],
+    "setup": [
+     "tests/native/test_SCamera_WorldRemove.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SCamera_WorldRemove.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00443450: SCamera_WorldRemove"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/scamera/SCamera_WorldRemove.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "d13ad1a34",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SCamera_WorldRemove.py::test_SCamera_WorldRemove_forwards_then_removes_the_object",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00443450: .",
+    "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer and the caller data pointer; the object is removed from the sector and the world afterwards."
+    ],
+    "side_effects": [
+     "walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs Sector_RemoveObject and DynCube_Remove(*dataPtr, object)."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Sector_WorldRemove",
+   "address": "0x004DE800",
+   "module": "world",
+   "source": "src/world/Sector_WorldRemove.c",
+   "signature": "void Sector_WorldRemove(Sector * sector, void ** dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Sector_WorldRemove.py::test_Sector_WorldRemove_forwards_then_removes_the_object",
+    "tests/native/test_Sector_WorldRemove.py::test_Sector_WorldRemove_skips_an_empty_list"
+   ],
+   "test_files": [
+    "tests/native/test_Sector_WorldRemove.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Sector_WorldRemove.py::test_Sector_WorldRemove_forwards_then_removes_the_object": "handwritten",
+    "tests/native/test_Sector_WorldRemove.py::test_Sector_WorldRemove_skips_an_empty_list": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_Sector_WorldRemove.py"
+    ],
+    "setup": [
+     "tests/native/test_Sector_WorldRemove.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Sector_WorldRemove.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004DE800: Sector_WorldRemove"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/Sector_WorldRemove.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "d13ad1a34",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Sector_WorldRemove.py::test_Sector_WorldRemove_forwards_then_removes_the_object",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DE800: .",
+    "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a carrier at sector+0xe8 holding the list head at carrier+8, and a head/node list; a second case leaves the list empty.",
+    "observables": [
+     "the handler receives the list-head pointer and the caller data pointer; the sector objects are removed first and the empty list calls nothing."
+    ],
+    "side_effects": [
+     "runs Sector_RemoveAllObjects, then walks the carrier+8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -309774,8 +310726,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1029,
-  "VERIFIED_oracle_bucket": 1029,
+  "VERIFIED_total": 1037,
+  "VERIFIED_oracle_bucket": 1037,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -309783,7 +310735,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2679
+  "total_records": 2687
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -309797,7 +310749,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1029,
+  "VERIFIED": 1037,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,
