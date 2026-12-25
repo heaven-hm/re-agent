@@ -1,0 +1,236 @@
+{
+ "cases": [
+  {
+   "case_id": "test_MenuItemTask_ForwardSyncEvent1_forwards_to_the_event_handler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5564465,
+      "bytes": "17"
+     },
+     {
+      "addr": 11138284,
+      "bytes": "40f14800"
+     },
+     {
+      "addr": 11511776,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000006000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554556,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00000000000000000000000000000000000000000000000000000000070000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554636,
+      "bytes": "07000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "03c2afa04dd9212db3f24263c8e6e4de6d1e54404737deae4d779ce46e1c6044",
+   "inputs": {
+    "args": [
+     33554448,
+     4194304
+    ],
+    "mem": [
+     {
+      "addr": 5564465,
+      "bytes": "17"
+     },
+     {
+      "addr": 11138284,
+      "bytes": "40f14800"
+     },
+     {
+      "addr": 11511776,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554556,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554636,
+      "bytes": "07000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MenuItemTask_ForwardSyncEvent1:0",
+    "test_node": "tests/native/test_MenuItemTask_ForwardSyncEvent1.py::test_MenuItemTask_ForwardSyncEvent1_forwards_to_the_event_handler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_MenuItemTask_ForwardSyncEvent1_skips_an_empty_list-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5564465,
+      "bytes": "17"
+     },
+     {
+      "addr": 11138284,
+      "bytes": "40f14800"
+     },
+     {
+      "addr": 11511776,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000006000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "00000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554556,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f19d8d439ce755d9c79a2b096c63e8645ca671c34d587b5f50803e0455649a7a",
+   "inputs": {
+    "args": [
+     33554448,
+     4194304
+    ],
+    "mem": [
+     {
+      "addr": 5564465,
+      "bytes": "17"
+     },
+     {
+      "addr": 11138284,
+      "bytes": "40f14800"
+     },
+     {
+      "addr": 11511776,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554456,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554556,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MenuItemTask_ForwardSyncEvent1:1",
+    "test_node": "tests/native/test_MenuItemTask_ForwardSyncEvent1.py::test_MenuItemTask_ForwardSyncEvent1_skips_an_empty_list"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a887cab1afc1bf6f9e6263825b1aa6f7beb245f214cbe27aa85e20f416642645",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T06:26:38Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "0f0a63f68320c55cf925d70ff174d96cef3114c1ceba706798c41ef854446426",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@751c10932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5264368,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "menu",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void MenuItemTask_ForwardSyncEvent1(MenuItemTask * obj, void * dataPtr)",
+  "source": "src/menu/MenuItemTask_ForwardSyncEvent1.c",
+  "symbol": "MenuItemTask_ForwardSyncEvent1"
+ }
+}
