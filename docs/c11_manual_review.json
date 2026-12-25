@@ -5342,6 +5342,48 @@
    "test_node": "tests/native/test_Config_PlayerGetActiveMission.py::test_Config_PlayerGetActiveMission_writes_the_script_value",
    "test_result": "passes at the submitted head: 3 differential case(s) IDENTICAL against retail in tests/native/test_Config_PlayerGetActiveMission.py."
   },
+  "Config_ResetGraphicOptions": {
+   "accepted": true,
+   "fixture_provenance": "One case passes a 0x40-byte ScriptValue buffer and watches the 0x40-byte out region against retail.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "Six-pointer stack table moved to guest scratch as six 32-bit guest values; return value restored to the caller pointer (retail leaves it in eax).",
+   "observables": [
+    "eax (returned ScriptValue pointer) versus retail",
+    "the 0x40-byte out buffer versus retail"
+   ],
+   "oracle_provenance": "US retail 0x00403B70 writes the default graphic options through Profile_GetActive, builds a six-word table on the stack (0,0,0,0x567C74,0,0), copies it to the caller buffer with rep movsl, and returns the caller buffer in eax.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "writes the default graphic options into the active profile and the caller buffer",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_ResetGraphicOptions.py::test_Config_ResetGraphicOptions",
+   "test_result": "1 dedicated case passed against the US retail oracle at this head; golden vector recorded."
+  },
+  "Config_ResetProfiles": {
+   "accepted": true,
+   "fixture_provenance": "One case pins a small guest region and exercises Config_ResetProfiles with the default globals.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "The 24-byte local buffer passed to Config_ResetGraphicOptions lives in guest scratch; the pointer-to-pointer local was reduced to a single pointer with an igi_ptr wrapper.",
+   "observables": [
+    "the reset profile globals versus retail",
+    "the stack-backed Graph options buffer versus retail"
+   ],
+   "oracle_provenance": "US retail 0x00405300 resets the profile counters, calls Config_ResetGraphicOptions with a 24-byte stack buffer, clears the global option area, and returns.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "resets profile global state and copies default graphic options",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_ResetProfiles.py::test_Config_ResetProfiles",
+   "test_result": "1 dedicated case passed against the US retail oracle at this head; golden vector recorded."
+  },
   "Config_SetActivePlayerProfileIndex": {
    "accepted": true,
    "fixture_provenance": "Retail stores script argument 0 into the active profile index at 0x00bc2384. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
@@ -6031,6 +6073,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_D3DTex_Unregister.py::test_D3DTex_Unregister",
    "test_result": "1 dedicated case passed against the retail oracle; golden vector recorded."
+  },
+  "DateTime_Compare": {
+   "accepted": true,
+   "fixture_provenance": "Three cases pass two 0x40-byte DateTime buffers (zero, simple flag bytes, and two dated records) to the two DateTime_Format paths; the two 256-byte formatting buffers are guest scratch.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "Both 256-byte local buffers replaced with guest scratch allocation; comparison loop preserved.",
+   "observables": [
+    "eax (comparison result) versus retail",
+    "the two DateTime inputs, byte for byte, versus retail"
+   ],
+   "oracle_provenance": "US retail 0x0052D630 calls DateTime_Format (0x0052D4B0) twice with 0x100-byte stack text buffers and compares the formatted strings byte by byte, returning -1/0/1.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "none: formats into scratch buffers and compares them",
+   "source_inspected": true,
+   "test_node": "tests/native/test_DateTime_Compare.py::test_DateTime_Compare",
+   "test_result": "3 dedicated cases passed against the US retail oracle at this head; golden vector recorded."
   },
   "DateTime_FormatMs": {
    "accepted": true,
@@ -15605,6 +15668,27 @@
    "test_node": "tests/native/test_MoveRigidObj_Shutdown.py::test_MoveRigidObj_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "Movie_OpenSound": {
+   "accepted": true,
+   "fixture_provenance": "One case passes a zeroed 0x40-byte Movie and an empty path string and watches the Movie region.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "The two 1024-byte path/sound buffers moved to guest scratch.",
+   "observables": [
+    "eax (open result) versus retail",
+    "the Movie region versus retail"
+   ],
+   "oracle_provenance": "US retail 0x00490B80 checks Sound_IsReady, strips the extension from the movie path into a 0x400-byte stack buffer, derives a sound name, and opens it when sound is ready.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "may look up and open a sound resource",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Movie_OpenSound.py::test_Movie_OpenSound",
+   "test_result": "1 dedicated case passed against the US retail oracle at this head; golden vector recorded."
+  },
   "Mp5sd_Unzoom": {
    "accepted": true,
    "fixture_provenance": "Seeds the gun type global 0x005BE3C6 = 6, deselect event global 0x00A76C04 = 2 and the slot at 0x00A96AE0 + (2*0x180 + 6)*4 with AppContext_SethWnd; asserts the witness equals the gun and the gun field at +0x1B0 is zero.",
@@ -18056,6 +18140,31 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Regex_Push.py::test_Regex_Push_pushes_first_frame",
    "test_result": ""
+  },
+  "Regex_Substitute": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Regex_Substitute.py seeds the capture-group state at 0x009422E0 (a table of start/length dwords plus the group count at 0x009422E4), a template, a source string and an output buffer, and sweeps five shapes.",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).",
+   "observables": [
+    "the whole output buffer for byte for byte versus retail",
+    "the capture-group globals and the source string for byte for byte versus retail (they must be unchanged)",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B0A80: retail at 0x004B0A80 walks the template byte by byte, copies literals into the output, and for a `/` followed by a digit calls Regex_GetGroup at 0x004B0A10 with the output tail, the remaining size, the source and the digit - 0x30, then re-measures the output length with a repne scasb scan before continuing.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
+   "side_effects": [
+    "the substituted text lands in the output buffer for a matched digit, an out-of-range group yields an empty group, a slash without a digit stays literal, and a buffer of size 1 yields an empty string"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Regex_Substitute.py::test_Regex_Substitute",
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
   "RenderMode_Init": {
    "accepted": true,
@@ -21173,6 +21282,27 @@
    "test_node": "tests/native/test_SoundDefTriggerOnce_Reset.py::test_SoundDefTriggerOnce_Reset_writes_the_default_fields",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
   },
+  "SoundFree_File": {
+   "accepted": true,
+   "fixture_provenance": "One case seeds a FileInfo whose path points at a short filename and watches the FileInfo region.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "The 12-byte extension stack buffer moved to guest scratch.",
+   "observables": [
+    "the FileInfo region versus retail",
+    "the extension-derived sound lookup result versus retail"
+   ],
+   "oracle_provenance": "US retail 0x004E69E0 extracts the file extension into a 12-byte stack buffer, upper-cases it, and releases the matching sound resource for the file.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "may unload a sound resource for the file",
+   "source_inspected": true,
+   "test_node": "tests/native/test_SoundFree_File.py::test_SoundFree_File",
+   "test_result": "1 dedicated case passed against the US retail oracle at this head; golden vector recorded."
+  },
   "SoundGraph_Eval": {
    "accepted": true,
    "fixture_provenance": "The graph table at 0x00B01000 holds 0..10: position 0.25 rounds to index 2 (0.25 * 10.0f), the lower node is at 0.2 and the upper at 0.3, so the interpolated value is 2.5.",
@@ -21604,6 +21734,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Sound_ListPush.py::test_Sound_ListPush_existing_head",
    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "Sound_PlayName": {
+   "accepted": true,
+   "fixture_provenance": "One case supplies a short sound name and null params pointer, exercising the default parameter-initialization path.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "The 88-byte SoundParams stack buffer moved to guest scratch; the result follows retail return behavior.",
+   "observables": [
+    "eax (play result) versus retail",
+    "the sound-name globals and request counter versus retail"
+   ],
+   "oracle_provenance": "US retail 0x004E7180 hashes the sound name, either copies the caller params or initializes defaults in an 88-byte stack buffer, increments the request counter, and calls SoundInst_Request.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "increments the sound request counter and requests one sound instance",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Sound_PlayName.py::test_Sound_PlayName",
+   "test_result": "1 dedicated case passed against the US retail oracle at this head; golden vector recorded."
   },
   "Sound_RemoveTask": {
    "accepted": true,
@@ -25432,31 +25583,6 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
-  },
-  "Regex_Substitute": {
-   "test_node": "tests/native/test_Regex_Substitute.py::test_Regex_Substitute",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B0A80: retail at 0x004B0A80 walks the template byte by byte, copies literals into the output, and for a `/` followed by a digit calls Regex_GetGroup at 0x004B0A10 with the output tail, the remaining size, the source and the digit - 0x30, then re-measures the output length with a repne scasb scan before continuing.",
-   "fixture_provenance": "tests/native/test_Regex_Substitute.py seeds the capture-group state at 0x009422E0 (a table of start/length dwords plus the group count at 0x009422E4), a template, a source string and an output buffer, and sweeps five shapes.",
-   "observables": [
-    "the whole output buffer for byte for byte versus retail",
-    "the capture-group globals and the source string for byte for byte versus retail (they must be unchanged)",
-    "the return (eax) versus retail",
-    "eflags after the call (not compared by the harness)"
-   ],
-   "side_effects": [
-    "the substituted text lands in the output buffer for a matched digit, an out-of-range group yields an empty group, a slash without a digit stays literal, and a buffer of size 1 yields an empty string"
-   ],
-   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
-   "limitations": [
-    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
-   ],
-   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).",
-   "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
-   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",

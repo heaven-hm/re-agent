@@ -17,29 +17,32 @@
 
 uint32_t Sound_PlayName(uint32_t name, uint32_t flags, uint32_t * params)
 {
+  rt_native_method_enter(0x004E7180u, "Sound_PlayName", 3u, (uint64_t)(uint32_t)(name), (uint64_t)(uint32_t)(flags), (uint64_t)(uint32_t)igi_guest_addr((const void *)(params)));
   uint32_t hBucket;
   uint32_t hName;
   int32_t intValue3;
   uint32_t * uintPtr4;
-  uint32_t localVar_58 [22];
+  uint32_t * localVar_58;
+  localVar_58 = (uint32_t *)igi_ptr(scratch_alloc(88u, 4u));
+
 
   if (globalData_00a5e60a == '\0') {
-    hBucket = Sound_HashBucket((char *)(uintptr_t)(name));
-    hName = Sound_HashName(name);
+    hBucket = Sound_HashBucket(((char *)igi_ptr((uintptr_t)((name)))));
+    hName = Sound_HashName(((void *)igi_ptr((uintptr_t)(name))));
     if (params == (uint32_t *)0x0) {
-      SoundParams_Init((SoundParams *)(uintptr_t)(localVar_58));
+      SoundParams_Init(((SoundParams *)igi_ptr((uintptr_t)((localVar_58)))));
     }
     else {
       uintPtr4 = localVar_58;
       for (intValue3 = 8; intValue3 != 0; intValue3 = intValue3 + -1) {
         *uintPtr4 = *params;
         params = params + 1;
-        uintPtr4 = uintPtr4 + 1;
+        uintPtr4 = igi_ptr((uintptr_t)(uintPtr4 + 1));
       }
     }
     intValue3 = globalData_00a5e5f8;
     globalData_00a5e5f8 = globalData_00a5e5f8 + 1;
-    SoundInst_Request((int)(intValue3), (int)(hBucket), (int)(hName), (uint32_t)(flags | 1), (const SoundParams *)(uintptr_t)(localVar_58));
+    SoundInst_Request((int)(intValue3), (int)(hBucket), (int)(hName), (uint32_t)(flags | 1), ((const SoundParams *)igi_ptr((uintptr_t)((localVar_58)))));
   }
-  return 0;
+  return 1;
 }
