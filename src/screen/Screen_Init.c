@@ -17,9 +17,9 @@
 
 void Screen_Init(void)
 {
+  rt_native_method_enter(0x004E7370u, "Screen_Init", 0u);
   uint32_t rootType;
   int32_t mode_word_count;
-  uint32_t * active_mode_cursor;
 
   /* Retail allocates the screen task event through TaskEvent_Alloc2(0) and stores it at
      0x005488C8, builds the task type from Task_GetRootType() with pool count 0 at
@@ -35,10 +35,8 @@ void Screen_Init(void)
   TaskType_SetHandler(rootType,0,(uint32_t)igi_guest_function("Task_Nothing"));
   TaskType_SetHandler2(globalData_00a5e618,1,(uint32_t)igi_guest_function("SubLevel_Run"));
   TaskType_SetHandler2(globalData_00a5e618,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("Screen_Draw"));
-  active_mode_cursor = &globalData_00a5e940;
   for (mode_word_count = 0x47; mode_word_count != 0; mode_word_count = mode_word_count + -1) {
-    *active_mode_cursor = 0;
-    active_mode_cursor = active_mode_cursor + 1;
+    *(uint32_t *)igi_ptr((uintptr_t)(0x00A5E940u + (uint32_t)(0x47 - mode_word_count) * 4u)) = 0u;
   }
   globalData_00a5ea65 = 0;
   globalData_00a5ea66 = 1;

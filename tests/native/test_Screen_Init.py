@@ -26,7 +26,6 @@ from tests.unicorn_oracle import HEAP_IMPORT_STUBS
 ROOT_TYPE_GLOBAL = 0x0054F928
 DRAW_EVENT_GLOBAL = 0x005488C8
 TYPE_GLOBAL = 0x00A5E618
-UNUSED_EVENT_GLOBAL
 EVENT_TABLE = 0x0054F930
 EVENT_COUNT = 254
 EVENT_STRIDE = 6
@@ -38,7 +37,7 @@ HANDLER_TABLE = 0x00A96AE0
 HANDLER_SLOT_STRIDE = 0x600
 HANDLER_FLAG_TABLE = 0x0054FF34
 HANDLER_FLAG_STRIDE = 0x180
-SLOTS = (0, 1, 7)
+SLOTS = (0, 1, 0x20)
 
 
 def _mem() -> dict[int, bytes]:
@@ -74,5 +73,5 @@ def test_Screen_Init_registers_its_task_type_and_handlers(h) -> None:
     assert struct.unpack("<I", h.emu.read(DRAW_EVENT_GLOBAL, 4))[0] == 0x20
     run = struct.unpack("<I", h.emu.read(HANDLER_TABLE + 1 * HANDLER_SLOT_STRIDE, 4))[0]
     assert run == 0x00488700, f"slot 1 must hold SubLevel_Run, got {run:#x}"
-    draw = struct.unpack("<I", h.emu.read(HANDLER_TABLE + 7 * HANDLER_SLOT_STRIDE, 4))[0]
-    assert draw == 0x004E7400, f"the draw slot must hold Screen_Draw, got {draw:#x}"
+    draw = struct.unpack("<I", h.emu.read(HANDLER_TABLE + 0x20 * HANDLER_SLOT_STRIDE, 4))[0]
+    assert draw == 0x004E7400, f"the allocated draw slot must hold Screen_Draw, got {draw:#x}"

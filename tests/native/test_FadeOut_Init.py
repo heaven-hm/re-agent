@@ -41,7 +41,7 @@ HANDLER_TABLE = 0x00A96AE0
 HANDLER_SLOT_STRIDE = 0x600
 HANDLER_FLAG_TABLE = 0x0054FF34
 HANDLER_FLAG_STRIDE = 0x180
-SLOTS = (DRAW_EVENT_SLOT, 2)
+SLOT_TYPES = [(DRAW_EVENT_SLOT, 0), (DRAW_EVENT_SLOT, 1), (2, 0), (2, 1)]
 
 
 def _mem() -> dict[int, bytes]:
@@ -65,9 +65,9 @@ def _watch() -> dict[int, int]:
                 TYPE_TABLE + 0x54: 2,
                 TYPE_TABLE + 0x58: 2,
     }
-    for slot in SLOTS:
-        windows[HANDLER_TABLE + slot * HANDLER_SLOT_STRIDE] = 4
-        windows[HANDLER_FLAG_TABLE + slot * HANDLER_FLAG_STRIDE] = 1
+    for slot, type_index in SLOT_TYPES:
+        windows[HANDLER_TABLE + slot * HANDLER_SLOT_STRIDE + type_index * 4] = 4
+        windows[HANDLER_FLAG_TABLE + slot * HANDLER_FLAG_STRIDE + type_index] = 1
     return windows
 
 
@@ -75,8 +75,10 @@ def test_FadeOut_Init_registers_its_task_type_and_handlers(h) -> None:
     result = h.check("FadeOut_Init", mem=_mem(), watch=_watch(),
                      import_stubs=HEAP_IMPORT_STUBS)
     assert result.status == "IDENTICAL", f"{result.status}: {result.detail}"
-    draw = struct.unpack("<I", h.emu.read(HANDLER_TABLE + DRAW_EVENT_SLOT * HANDLER_SLOT_STRIDE, 4))[0]
-    assert draw == 0x004E93B0, f"the last draw registration must win, got {draw:#x}"
+    start_draw = struct.unpack("<I", h.emu.read(HANDLER_TABLE + DRAW_EVENT_SLOT * HANDLER_SLOT_STRIDE, 4))[0]
+    assert start_draw == 0x004E9360, f"type 0 slot 7 must hold FadeOutStart_Draw, got {start_draw:#x}"
+    end_draw = struct.unpack("<I", h.emu.read(HANDLER_TABLE + DRAW_EVENT_SLOT * HANDLER_SLOT_STRIDE + 4, 4))[0]
+    assert end_draw == 0x004E93B0, f"type 1 slot 7 must hold FadeOutEnd_Draw, got {end_draw:#x}"
     delete = struct.unpack("<I", h.emu.read(HANDLER_TABLE + 2 * HANDLER_SLOT_STRIDE, 4))[0]
     assert delete == 0x004E93A0, f"slot 2 must hold FadeOutStart_Delete, got {delete:#x}"
     assert h.emu.read(FADE_FLAG, 4) == b"\0\0\0\0", "the fade flag must be cleared"
