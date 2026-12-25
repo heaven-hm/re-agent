@@ -17,18 +17,19 @@
 
 void HandiCamFilter_Run(HandiCamFilter * handiCamFilter)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(handiCamFilter));
-  float floatValue1;
-  int32_t intValue2;
-
-  intValue2 = Timer_GetMs();
-  _globalData_00936038 = (float)(intValue2 - *(int32_t *)(task + 0x50)) * 0.024 + _globalData_00936038;
-  floatValue1 = (float)(intValue2 - *(int32_t *)(task + 0x50)) * 0.001 + *(float *)(task + 0x4c);
-  *(float *)(task + 0x4c) = floatValue1;
-  if (1.5 < floatValue1) {
-    *(uint32_t *)(task + 0x4c) = 0;
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(handiCamFilter));
+  int32_t now = (int32_t)Timer_GetMs();
+  int32_t elapsed_ms = now - *(int32_t *)igi_ptr((uintptr_t)(task + 0x50u));
+  __typeof__(0.0L) animation_time = (__typeof__(0.0L))elapsed_ms * (__typeof__(0.0L))(__typeof__(0.0f))0.024 +
+                                    (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00936038u));
+  *(__typeof__(0.0f) *)igi_ptr((uintptr_t)0x00936038u) = (__typeof__(0.0f))animation_time;
+  __typeof__(0.0L) visibility = (__typeof__(0.0L))elapsed_ms * (__typeof__(0.0L))(__typeof__(0.0f))0.001 +
+                                (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(task + 0x4cu)));
+  *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(task + 0x4cu)) = (__typeof__(0.0f))visibility;
+  if (visibility > (__typeof__(0.0L))(__typeof__(0.0f))1.5) {
+    *(uint32_t *)igi_ptr((uintptr_t)(task + 0x4cu)) = 0u;
   }
-  *(int32_t *)(task + 0x50) = intValue2;
+  *(int32_t *)igi_ptr((uintptr_t)(task + 0x50u)) = now;
   return;
 
 }
