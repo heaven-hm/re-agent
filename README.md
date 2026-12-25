@@ -109,8 +109,8 @@ Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
 | :------- | --------: | ----: |
 | Total recovered | **5,724** | 100% |
 | C11 source compiled | **5,724** | 100% |
-| ✅ Active direct-native C11 | **2,722** | 47.6% |
-| 🔄 Recompiled x86 fallback | **3,002** | 52.4% |
+| ✅ Active direct-native C11 | **2,723** | 47.6% |
+| 🔄 Recompiled x86 fallback | **3,001** | 52.4% |
 | Trampolines generated | **220** | 186 natives exercised |
 
 | Independent review | Records | Share of active |
@@ -122,7 +122,7 @@ Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
 | REVIEW_FAILED | **0** | 0.0% |
 | NOT_REVIEWED | **0** | 0.0% |
 
-*Counts read from the dispatch totals re-measured at `53ef654f7 merge of develop with wave2/gate-fail-7-proj32` and the review ledger's records; commit `8ed9a38ad`, 2026-12-25. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
+*Counts read from the dispatch totals re-measured at `604cbc43d merge of develop with wave2/gate-fail-7-proj32` and the review ledger's records; commit `1877a54b1`, 2026-12-25. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
 
 <!-- status-table:end -->
 
