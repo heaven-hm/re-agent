@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 979 |
-| - oracle bucket | 979 |
+| VERIFIED (total) | 985 |
+| - oracle bucket | 985 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 979 |
+| VERIFIED | 985 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11800,6 +11800,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer.
 - Notes: 
 
+### `Lzss_InitTree` @ `0x00530470`
+
+- Source: `src/lzss/Lzss_InitTree.c`
+- Test: `tests/native/test_Lzss_InitTree.py::test_Lzss_InitTree_clears_the_tree_and_marks_the_root`
+- Oracle provenance: Retail clears 0xc01 dwords plus one word of the tree, writes the root index word at +0x3004 and marks the node at index `value` (6 bytes each) as a 0x800 leaf. 00530470 mov edx, dword ptr [esp + 4]; 00530474 push edi; 00530475 mov ecx, 0xc01; 0053047a xor eax, eax; 0053047c mov edi, edx; 0053047e rep stosd dword ptr es:[edi], eax; 00530480 stosw word ptr es:[edi], ax; 00530482 mov ax, word ptr [esp + 0xc]; 00530487 xor ecx, ecx; 00530489 mov word ptr [edx + 0x3004], ax; 00530490 pop edi; 00530491 movsx eax, ax; 00530494 lea eax, [eax + eax*2]; 00530497 lea eax, [edx + eax*2]; 0053049a mov word ptr [eax], 0x800; 0053049f mov word ptr [eax + 4], cx; 005304a3 mov word ptr [eax + 2], cx; 005304a7 ret
+- Fixture provenance: tests/native/test_Lzss_InitTree.py passes a 0x3010 byte tree prefilled 0xAA and root index 5, then checks the cleared tree, the root word and the leaf fields.
+- Observables compared: the cleared tree and root word versus retail, eax not compared (void signature)
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One root index is exercised.
+- Notes: 
+
+### `Lzss_ReplaceNode` @ `0x00530580`
+
+- Source: `src/lzss/Lzss_ReplaceNode.c`
+- Test: `tests/native/test_Lzss_ReplaceNode.py::test_Lzss_ReplaceNode_relinks_the_tree`
+- Oracle provenance: Retail relinks the parent slot that pointed at `old`, copies the old node into the `new` index, points both of the new node's children back at it and clears the old sibling field. 00530580 mov dx, word ptr [esp + 8]; 00530585 push ebx; 00530586 movsx eax, dx; 00530589 push ebp; 0053058a push esi; 0053058b lea ecx, [eax + eax*2]; 0053058e mov eax, dword ptr [esp + 0x10]; 00530592 push edi; 00530593 lea esi, [eax + ecx*2]; 00530596 movsx ecx, word ptr [eax + ecx*2]; 0053059a lea ecx, [ecx + ecx*2]; 0053059d cmp word ptr [eax + ecx*2 + 2], dx; 005305a2 mov dx, word ptr [esp + 0x1c]; 005305a7 lea ecx, [eax + ecx*2]; 005305aa jne 0x5305b2; 005305ac mov word ptr [ecx + 2], dx; 005305b0 jmp 0x5305b6
+- Fixture provenance: tests/native/test_Lzss_ReplaceNode.py seeds a 0x60 byte tree whose old node 3 has sibling 4 and links 6 and 7, with node 4's +2 link pointing at 3, and calls with old=3, new=5.
+- Observables compared: the relinked tree bytes versus retail, eax not compared (void signature)
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One node move is exercised.
+- Notes: 
+
+### `Screen_RequestMode` @ `0x004E7540`
+
+- Source: `src/screen/Screen_RequestMode.c`
+- Test: `tests/native/test_Screen_RequestMode.py::test_Screen_RequestMode_copies_a_pending_mode`
+- Oracle provenance: Retail returns 0 while the pending byte at 0x00A5EA65 is set; otherwise it copies 0x47 dwords of the requested mode to 0x00A5E620, stores the flag byte at 0x00A5EA64 and sets the pending byte, returning 1. 004e7540 mov al, byte ptr [0xa5ea65]; 004e7545 test al, al; 004e7547 je 0x4e754c; 004e7549 xor eax, eax; 004e754b ret
+- Fixture provenance: tests/native/test_Screen_RequestMode.py seeds the pending byte clear and set, passes a 0x47-dword mode buffer with the pattern u32(0x5100 + i) and a flag byte 0x5A, and watches the pending-mode buffer and both flag bytes.
+- Observables compared: eax (1 when the request is latched, 0 while a request is pending) versus retail, the 0x47-dword pending mode buffer and the two flag bytes versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The refusal branch never writes the mode buffer.
+- Notes: 
+
+### `Task_FindChild` @ `0x00401BE0`
+
+- Source: `src/qtask/Task_FindChild.c`
+- Test: `tests/native/test_Task_FindChild.py::test_Task_FindChild_returns_null_when_no_child_matches`
+- Oracle provenance: Retail starts at *(task+8), stops with eax = 0 when the next pointer is null, and returns the first node whose type word at +0x1c matches the argument. 00401be0 mov eax, dword ptr [esp + 4]; 00401be4 mov eax, dword ptr [eax + 8]; 00401be7 mov ecx, dword ptr [eax]; 00401be9 test ecx, ecx; 00401beb je 0x401c00; 00401bed mov dx, word ptr [esp + 8]; 00401bf2 cmp word ptr [eax + 0x1c], dx; 00401bf6 je 0x401c02; 00401bf8 mov eax, ecx; 00401bfa mov ecx, dword ptr [ecx]; 00401bfc test ecx, ecx; 00401bfe jne 0x401bf2; 00401c00 xor eax, eax; 00401c02 ret
+- Fixture provenance: tests/native/test_Task_FindChild.py builds a task record whose child list is two nodes (types 0x1234 then 0x2222) and calls with a matching type and with 0x3333.
+- Observables compared: eax (the matching child pointer, or 0 when no child matches) versus retail, the task and child records versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The walk stops at the first node whose next pointer is null.
+- Notes: 
+
+### `File_ParseMode` @ `0x004B1620`
+
+- Source: `src/core/File_ParseMode.c`
+- Test: `tests/native/test_File_ParseMode.py::test_File_ParseMode_second_entry`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B1620: walk the NULL-terminated name table at 0x00546F04 comparing the argument byte by byte with each entry, and return the mode id from the parallel table at 0x00534A70 for the first match, or 0 when the table ends.
+- Fixture provenance: tests/native/test_File_ParseMode.py seeds the name table with two entries (single, multi), the mode table with ids 11 and 22, and the three argument strings, covering the first match, the second match and a miss.
+- Observables compared: eax (the mode id, or 0 on a miss) versus retail for all three cases, the argument string, both name strings, the name table and the mode table, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: none: the body only reads guest memory
+- Test result: passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Only three name-table entries are seeded; a table of many entries is not swept.
+- Notes: The table walk uses guest addresses through igi_ptr instead of the decompiler's pointer-to-pointer local, which is what the bridge rejected as multi-level-ptr.
+
+### `Regex_GetGroup` @ `0x004B0A10`
+
+- Source: `src/script/Regex_GetGroup.c`
+- Test: `tests/native/test_Regex_GetGroup.py::test_Regex_GetGroup_full_copy`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B0A10: when the group index is below the count at 0x009422E4 and the buffer size is non-zero, copy up to min(size-1, length-1) bytes from the source at the offset the match table at 0x009422E0 records for that group and NUL-terminate; a group index at or past the count writes a single NUL when the size is non-zero.
+- Fixture provenance: tests/native/test_Regex_GetGroup.py seeds a two-group match table (offsets 1 and 6, lengths 4 and 3) over a ten-byte source and checks a truncated copy, a full copy, the second group, an out-of-range group and a zero-sized buffer.
+- Observables compared: eax (1 on a copy, 0 otherwise) versus retail for all five cases, the output buffer and the source region, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the copied group text and its terminator into the caller's buffer
+- Test result: passed at 6fc8efe21: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: A group whose recorded length exceeds the buffer size is only covered by the truncated case, which stops on the size bound.
+- Notes: Both tables are read through igi_ptr with 32-bit index arithmetic, replacing the decompiler's int64_t casts.
+
 ### `Keys_Install` @ `0x0048A710`
 
 - Source: `src/keys/Keys_Install.c`
@@ -11926,7 +11998,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2382 retail-evidenced functions; only the entries
+1. Manually inspect the 2388 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
