@@ -15482,6 +15482,27 @@
    "test_node": "tests/native/test_Soldier_ToCrouchRun.py::test_Soldier_ToCrouchRun_first_branch",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the table handler through igi_call_guest."
   },
+  "SortRender_Add": {
+   "accepted": true,
+   "fixture_provenance": "Two cases seed the table pointer at 0x00A43E50 with a guest buffer (count 0 and count 2, tail filled 0xA5) and the running offset at 0x00A43E54 (0 and 5), pass (param1, param2, param3), and watch the whole 0x40-byte table plus the offset dword.",
+   "limitations": [],
+   "notes": "The decompiled body used pointer arithmetic (p + count*3 + 2 and p[1]) that the bridge flagged as a local-stack-array; the rewritten body computes the entry from the guest address directly and keeps the retail order (id word read before the offset grows).",
+   "observables": [
+    "eax (the appended entry's id word) versus retail",
+    "the table head count and the appended three-dword entry",
+    "the running offset at 0x00A43E54"
+   ],
+   "oracle_provenance": "US retail 0x004B72E0: mov edx,[0xa43e50]; mov ecx,[edx]; lea eax,[ecx+ecx*2]; inc ecx; mov [edx],ecx; mov ecx,[0xa43e54]; lea eax,[edx+eax*4+8]; lea edx,[ecx+0x943e4c]; mov [eax+4],edx; add [0xa43e54],param2; mov [eax],param1; mov [eax+8],param3; mov eax,[eax+4]; ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-8 local-stack-array slice",
+   "side_effects": [
+    "appends a three-dword entry to the sort-render list at 0x00A43E50 and advances the byte offset at 0x00A43E54"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SortRender_Add.py::test_SortRender_Add",
+   "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head; golden vector recorded."
+  },
   "SortRender_NewList": {
    "accepted": true,
    "fixture_provenance": "The fixture calls the constructor with a capacity and asserts the allocated block's header fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
