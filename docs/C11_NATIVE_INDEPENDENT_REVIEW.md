@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1152 |
-| - oracle bucket | 1152 |
+| VERIFIED (total) | 1158 |
+| - oracle bucket | 1158 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1152 |
+| VERIFIED | 1158 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13900,6 +13900,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).
 
+### `BitStream_ReadBit` @ `0x005308B0`
+
+- Source: `src/misc/BitStream_ReadBit.c`
+- Test: `tests/native/test_BitStream_ReadBit.py::test_BitStream_ReadBit_reads_the_buffered_mask_bit_and_wraps`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005308B0, executed in the Unicorn oracle.
+- Fixture provenance: BitStream reader state {cursor, mask, byte} seeded at every mask position; byte buffer seeded to exercise reload and no-reload paths.
+- Observables compared: eax, stream state, cursor byte buffer
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BitStream_ReadBits` @ `0x005308F0`
+
+- Source: `src/misc/BitStream_ReadBits.c`
+- Test: `tests/native/test_BitStream_ReadBits.py::test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005308F0, executed in the Unicorn oracle.
+- Fixture provenance: BitStream reader state seeded with fixed data bytes; counts 0, 1, 3 and 8 cover the zero-bit early return and byte refills.
+- Observables compared: eax, stream state, cursor byte buffer
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BitStream_WriteBits` @ `0x00530850`
+
+- Source: `src/misc/BitStream_WriteBits.c`
+- Test: `tests/native/test_BitStream_WriteBits.py::test_BitStream_WriteBits_writes_bits_and_flushes_a_full_byte`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00530850, executed in the Unicorn oracle.
+- Fixture provenance: BitStream writer state with an eight-bit write that flushes one full byte into the guest cursor buffer.
+- Observables compared: eax, guest output bytes, writer state
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `D3DTex_GetTextureSize` @ `0x0050A830`
+
+- Source: `src/core/D3DTex_GetTextureSize.c`
+- Test: `tests/native/test_D3DTex_GetTextureSize.py::test_D3DTex_GetTextureSize_clamps_and_computes_texture_sizes`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0050A830, executed in the Unicorn oracle.
+- Fixture provenance: TexSize input words with min/max texture globals seeded across clamp, compute and ratio branches.
+- Observables compared: guest TexSize output words, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Str_ToInt` @ `0x00517510`
+
+- Source: `src/misc/Str_ToInt.c`
+- Test: `tests/native/test_Str_ToInt.py::test_Str_ToInt_parses_decimal_and_hex_literals`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00517510, executed in the Unicorn oracle.
+- Fixture provenance: Four decimal and hexadecimal string forms in guest memory, covering the 0x/$ prefix branches and Crt_AsciiToInt fallback.
+- Observables compared: eax, input text bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ControlsMenu_FindKey` @ `0x00423860`
+
+- Source: `src/menu/ControlsMenu_FindKey.c`
+- Test: `tests/native/test_ControlsMenu_FindKey.py::test_ControlsMenu_FindKey_finds_a_key_binding_by_scancode`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00423860, executed in the Unicorn oracle.
+- Fixture provenance: Config key table at 0x005369B8 seeded with stride 9 dwords; a matching binding at indices 0 and 3, and a no-match scan.
+- Observables compared: eax, guest key table
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14002,7 +14074,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2549 retail-evidenced functions; only the entries
+1. Manually inspect the 2555 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
