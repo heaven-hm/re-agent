@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1122 |
-| - oracle bucket | 1122 |
+| VERIFIED (total) | 1127 |
+| - oracle bucket | 1127 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1122 |
+| VERIFIED | 1127 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13516,29 +13516,89 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
-### `AnimData_Copy` @ `0x004F3630`
+### `Body_AddForce` @ `0x004ECF50`
 
-- Source: `src/anim/AnimData_Copy.c`
-- Test: `tests/native/test_AnimData_Copy.py::test_AnimData_Copy`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3630: retail at 0x004F3630 writes task+0x20150 into the buffer head, copies 0x22 dwords from task+0x6C into buffer+4 and 0x8000 dwords from task+0xF4 into buffer+0x8C with rep movsd (three instructions covering 0x208C buffer bytes), then returns.
-- Fixture provenance: tests/native/test_AnimData_Copy.py seeds a 0x21000-byte AnimTask filled with 0xCC (its three source dwords pinned to 0x11111111/0x22222222/0x33333333) and a 0x21000-byte AnimData buffer filled with 0xDD, then passes the buffer through a pointer slot.
-- Observables compared: the whole 0x21000-byte AnimData buffer for byte for byte versus retail, the whole 0x21000-byte AnimTask for byte for byte versus retail (it must be unchanged), the return (eax) versus retail, eflags after the call (not compared by the harness)
-- Side effects: the three source blocks land at the buffer head, +4 and +0x8C, and nothing else in either 0x21000-byte region changes
-- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
-- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
-- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the copy went through raw integer locals).
+- Source: `src/human/Body_AddForce.c`
+- Test: `tests/native/test_Body_AddForce.py::test_Body_AddForce_copies_the_force_record_into_the_slot_and_counts_it`
+- Oracle provenance: The body 004ecf50 mov eax, dword ptr [esp + 4]; 004ecf54 push esi; 004ecf55 mov esi, dword ptr [esp + 0xc]; 004ecf59 push edi; 004ecf5a mov ecx, dword ptr [eax + 0x5c]; 004ecf5d mov edx, dword ptr [eax + 0x54]; 004ecf60 lea ecx, [ecx + ecx*2]; 004ecf63 lea edi, [edx + ecx*8]; 004ecf66 mov ecx, 6; 004ecf6b rep movsd dword ptr es:[edi], dword ptr [esi]; 004ecf6d mov ecx, dword ptr [eax + 0x5c]; 004ecf70 pop edi; 004ecf71 inc ecx; 004ecf72 pop esi; 004ecf73 mov dword ptr [eax + 0x5c], ecx; 004ecf76 ret
+- Fixture provenance: tests/native/test_Body_AddForce.py seeds a 0x70-byte Body (matrix pointer at +0x54, force count 1 at +0x5c), a 0x18-byte force record and a 0x40-byte matrix table; the non-zero count puts the copy at the second 0x18-byte slot.
+- Observables compared: the six dwords copied into matrix slot 1 versus retail, the incremented force count at Body+0x5c versus retail, the untouched earlier matrix slot versus retail
+- Side effects: writes the matrix slot and increments the Body force count
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded Body at force slot 1 is swept.
+- Notes: 
 
-### `AnimData_Paste` @ `0x004F3670`
+### `Bone_Init` @ `0x004D2F80`
 
-- Source: `src/anim/AnimData_Paste.c`
-- Test: `tests/native/test_AnimData_Paste.py::test_AnimData_Paste`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3670: retail at 0x004F3670 reads the buffer head into task+0x20150, copies 0x22 dwords from buffer+4 into task+0x6C and 0x8000 dwords from buffer+0x8C into task+0xF4 with rep movsd (three instructions covering 0x2008C task bytes), then returns.
-- Fixture provenance: tests/native/test_AnimData_Paste.py seeds a 0x21000-byte AnimData buffer filled with 0xCC (its head and two block heads pinned to 0x33333333/0x11111111/0x22222222) and a 0x21000-byte AnimTask filled with 0xDD, then passes the buffer through a pointer slot.
-- Observables compared: the whole 0x21000-byte AnimTask for byte for byte versus retail, the whole 0x21000-byte AnimData buffer for byte for byte versus retail (it must be unchanged), the return (eax) versus retail, eflags after the call (not compared by the harness)
-- Side effects: the three buffer blocks land at task+0x20150, +0x6C and +0xF4, and nothing else in either 0x21000-byte region changes
-- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
-- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
-- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the copy went through raw integer locals).
+- Source: `src/anim/Bone_Init.c`
+- Test: `tests/native/test_Bone_Init.py::test_Bone_Init_zeroes_the_bone_and_links_it_under_its_parent`
+- Oracle provenance: The body 004d2f80 mov edx, dword ptr [esp + 4]; 004d2f84 push edi; 004d2f85 mov ecx, 0x21; 004d2f8a xor eax, eax; 004d2f8c mov edi, edx; 004d2f8e rep stosd dword ptr es:[edi], eax; 004d2f90 mov eax, dword ptr [esp + 0xc]; 004d2f94 mov dword ptr [edx + 0x78], 0; 004d2f9b mov dword ptr [edx + 0x74], eax; 004d2f9e pop edi; 004d2f9f mov ecx, dword ptr [eax + 0x78]; 004d2fa2 mov dword ptr [edx + 0x7c], ecx; 004d2fa5 mov dword ptr [eax + 0x78], edx; 004d2fa8 ret
+- Fixture provenance: tests/native/test_Bone_Init.py seeds a 0x90-byte bone with 0x55 and a parent whose first child pointer at +0x78 is a non-zero sentinel; both regions are watched.
+- Observables compared: the zeroed 0x21 dwords of the bone versus retail, the parent/child links at +0x74, +0x78 and +0x7c versus retail
+- Side effects: zeroes the bone and links it into the parent's child list
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded bone and parent are swept.
+- Notes: 
+
+### `DynCubeNode_Init` @ `0x004C5C90`
+
+- Source: `src/object/DynCubeNode_Init.c`
+- Test: `tests/native/test_DynCubeNode_Init.py::test_DynCubeNode_Init_initialises_the_node_and_returns_the_node`
+- Oracle provenance: The body 004c5c90 mov eax, dword ptr [esp + 8]; 004c5c94 mov edx, 0x8000; 004c5c99 xor ecx, ecx; 004c5c9b mov word ptr [eax + 0x38], dx; 004c5c9f mov word ptr [eax + 0x3a], dx; 004c5ca3 mov edx, dword ptr [esp + 0xc]; 004c5ca7 mov byte ptr [eax + 0x30], cl; 004c5caa mov dword ptr [eax + 4], edx; 004c5cad mov edx, dword ptr [esp + 0x10]; 004c5cb1 mov dword ptr [eax], edx; 004c5cb3 mov edx, dword ptr [esp + 0x14]; 004c5cb7 mov dword ptr [eax + 8], ecx; 004c5cba mov dword ptr [eax + 0xc], ecx; 004c5cbd mov dword ptr [eax + 0x10], ecx; 004c5cc0 mov dword ptr [eax + 0x14], ecx; 004c5cc3 mov dword ptr [eax + 0x18], ecx; 004c5cc6 mov dword ptr [eax + 0x1c], ecx; 004c5cc9 mov dword ptr [eax + 0x20], ecx; 004c5ccc mov dword ptr [eax + 0x24], ecx; 004c5ccf mov dword ptr [eax + 0x28], ecx; 004c5cd2 mov dword ptr [eax + 0x2c], ecx; 004c5cd5 mov dword ptr [eax + 0x34], edx; 004c5cd8 mov dword ptr [eax + 0x3c], ecx; 004c5cdb ret
+- Fixture provenance: tests/native/test_DynCubeNode_Init.py seeds a 0x40-byte node with 0xEE and distinct scalar arguments (including a non-zero index) and watches the whole node.
+- Observables compared: every field written by the body versus retail, eax (0) versus retail
+- Side effects: initialises the node fields
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded node is swept.
+- Notes: 
+
+### `SCamera_GetDetectInfo` @ `0x00442A30`
+
+- Source: `src/scamera/SCamera_GetDetectInfo.c`
+- Test: `tests/native/test_SCamera_GetDetectInfo.py::test_SCamera_GetDetectInfo_publishes_the_mask_flags_and_six_dwords`
+- Oracle provenance: The body 00442a30 push ebx; 00442a31 push esi; 00442a32 push edi; 00442a33 call 0x443670; 00442a38 mov ecx, dword ptr [esp + 0x14]; 00442a3c mov edx, 1; 00442a41 mov dword ptr [ecx], eax; 00442a43 mov eax, dword ptr [esp + 0x10]; 00442a47 mov dword ptr [ecx + 0x20], edx; 00442a4a lea edi, [ecx + 8]; 00442a4d mov bl, byte ptr [eax + 0x170]; 00442a53 mov byte ptr [ecx + 0x25], dl; 00442a56 test bl, bl; 00442a58 sete bl; 00442a5b mov byte ptr [ecx + 0x24], bl; 00442a5e lea esi, [eax + 0x20]; 00442a61 mov ecx, 6; 00442a66 rep movsd dword ptr es:[edi], dword ptr [esi]; 00442a68 pop edi; 00442a69 pop esi; 00442a6a pop ebx; 00442a6b ret
+- Fixture provenance: tests/native/test_SCamera_GetDetectInfo.py seeds a 0x180-byte camera, a 0x40-byte output buffer, the detect-mask global 0x0057C198 and both values of the hidden flag at +0x170.
+- Observables compared: the detect mask returned by SCamera_GetDetectMask and stored in the output versus retail, the two flag bytes and the six copied dwords versus retail
+- Side effects: calls SCamera_GetDetectMask and writes the caller's output
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Both values of the hidden flag are swept.
+- Notes: 
+
+### `OffscreenBuffer_InitTextures` @ `0x0050BD80`
+
+- Source: `src/render/OffscreenBuffer_InitTextures.c`
+- Test: `tests/native/test_OffscreenBuffer_InitTextures.py::test_OffscreenBuffer_InitTextures_installs_the_texture_handlers`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0050BD80: push esi; call 0x498370 (Offscreen_GetMode); mov esi,eax; then six mov/push/push/push/call 0x4b0ec0 (RenderMode_SetMethod) blocks; xor eax,eax at 0x0050BDF2; ret at 0x0050BE02.
+- Fixture provenance: tests/native/test_OffscreenBuffer_InitTextures.py seeds the current render mode at 0x006E5BB8 (1), the six method-index globals (0x00546FA8, 0x00546FAC, 0x00546FB0, 0x00A84A48, 0x00A84A40, 0x00A84A44) with 0..5, a zeroed 2-mode render-mode table at 0x00A950A0 and the two offscreen flags at 0x00A7CEC8/0x00A7CECC at 0xFFFFFFFF, then watches the mode table, the flags and the mode global.
+- Observables compared: the six method-table words written into the active render mode (0x00A952A8..0x00A952BF) versus retail, the two offscreen flags at 0x00A7CEC8 and 0x00A7CECC versus retail
+- Side effects: i, n, s, t, a, l, l, s,  , t, h, e,  , s, i, x,  , t, e, x, t, u, r, e,  , h, a, n, d, l, e, r, s,  , a, s,  , m, e, t, h, o, d, s,  , o, f,  , t, h, e,  , c, u, r, r, e, n, t,  , r, e, n, d, e, r,  , m, o, d, e,  , a, n, d,  , c, l, e, a, r, s,  , t, h, e,  , t, w, o,  , o, f, f, s, c, r, e, e, n,  , f, l, a, g, s
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one handler given another recovered function (mem@00A952AC src=0050BE70 retail=0050BE10) and the second offscreen flag set to 1 (mem@00A7CECC src=00000001 retail=00000000).
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the six bare callback names were replaced by (uint32_t)igi_guest_function("Name") -- retail pushes 0x50BE10, 0x50BE70, 0x4D3710, 0x50BE90, 0x50BF10, 0x4D3710 before each RenderMode_SetMethod call at 0x004B0EC0.
+
+### `WaterMesh_Open` @ `0x0052DD70`
+
+- Source: `src/fx/WaterMesh_Open.c`
+- Test: `tests/native/test_WaterMesh_Open.py::test_WaterMesh_Open_registers_the_draw_primitive`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052DD70: push 0x54f75c; call 0x4978d0 (Primitive_Register); push 0x52dd90; push eax; mov [0xa84578],eax; call 0x4978f0 (Primitive_SetHandler); add esp,0xc; ret at 0x0052DD8D.
+- Fixture provenance: tests/native/test_WaterMesh_Open.py seeds the 'WaterMesh' name text at 0x0054F75C, the zeroed 128-entry render-mode method table at 0x00A94A80, two 0x208-byte render-mode records at 0x00A950A0 with mode 1 marked active (id at +0, used byte at +0x204) and the handler global 0x00A84578 at 0xFFFFFFFF, then watches the method table, the render-mode records, the handler global and the name text.
+- Observables compared: the method table entry (name pointer, used byte) at 0x00A94A80 after registration versus retail, the callback word stored into the active render mode's method table (0x00A952AC) versus retail, the handler id stored at 0x00A84578 versus retail
+- Side effects: r, e, g, i, s, t, e, r, s,  , t, h, e,  , W, a, t, e, r, M, e, s, h,  , p, r, i, m, i, t, i, v, e,  , a, n, d,  , s, t, o, r, e, s,  , t, h, e,  , W, a, t, e, r, M, e, s, h, _, D, r, a, w,  , g, u, e, s, t,  , a, d, d, r, e, s, s,  , 0, x, 0, 0, 5, 2, D, D, 9, 0,  , i, n, t, o,  , e, a, c, h,  , a, c, t, i, v, e,  , r, e, n, d, e, r,  , m, o, d, e, ', s,  , m, e, t, h, o, d,  , t, a, b, l, e
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function (mem@00A952AC src=0052E2D0 retail=0052DD90) and the Primitive_SetHandler call dropped (mem@00A952AC src=00000000 retail=0052DD90).
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare callback name WaterMesh_Draw was replaced by (void *)igi_ptr((uintptr_t)igi_guest_function("WaterMesh_Draw")), the 32-bit guest address retail pushes at 0x0052DD7A before calling Primitive_SetHandler (0x004978F0).
+
+### `SlideBar_NewVertical` @ `0x004201E0`
+
+- Source: `src/menu/SlideBar_NewVertical.c`
+- Test: `tests/native/test_SlideBar_NewVertical.py::test_SlideBar_NewVertical_creates_a_vertical_slider_label_and_initial_state`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004201E0, executed in the Unicorn oracle.
+- Fixture provenance: A task-type table entry for type 0x21 with a 0x280-byte unpooled block, the task-type global at 0x0053B6BC, and zero parent/menu arguments.
+- Observables compared: returned task pointer, task block bytes and capacity
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
 
 ## Faulted functions
 
@@ -13642,7 +13702,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2519 retail-evidenced functions; only the entries
+1. Manually inspect the 2524 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

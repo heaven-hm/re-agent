@@ -17,27 +17,22 @@
 
 void SCamera_GetDetectInfo(SCamera * sCamera, char * text)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(sCamera));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(text));
-  char charValue1;
-  uint32_t detectMask;
-  int32_t intValue3;
-  uint32_t * uintPtr4;
-  uint32_t * uintPtr5;
+  rt_native_method_enter(0x00442A30u, "SCamera_GetDetectInfo", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sCamera)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t camera_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sCamera)))));
+  uint32_t out_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
+  uint32_t detect_mask;
+  uint8_t hidden_flag;
+  int32_t word_index;
 
-  detectMask = SCamera_GetDetectMask();
-  *out = detectMask;
-  out[8] = 1;
-  charValue1 = *(char *)(count + 0x170);
-  *(uint8_t *)igi_ptr((uintptr_t)((intptr_t)out + 0x25)) = 1;
-  *(bool *)(out + 9) = charValue1 == '\0';
-  uintPtr4 = (uint32_t *)(count + 0x20);
-  uintPtr5 = out + 2;
-  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *uintPtr5 = *uintPtr4;
-    uintPtr4 = uintPtr4 + 1;
-    uintPtr5 = uintPtr5 + 1;
+  detect_mask = SCamera_GetDetectMask();
+  *(uint32_t *)igi_ptr((uintptr_t)(out_address)) = detect_mask;
+  *(uint32_t *)igi_ptr((uintptr_t)(out_address + 0x20)) = 1;
+  hidden_flag = *(uint8_t *)igi_ptr((uintptr_t)(camera_address + 0x170));
+  *(uint8_t *)igi_ptr((uintptr_t)(out_address + 0x25)) = 1;
+  *(uint8_t *)igi_ptr((uintptr_t)(out_address + 0x24)) = (hidden_flag == 0) ? 1 : 0;
+  for (word_index = 0; word_index < 6; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(out_address + 8 + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(camera_address + 0x20 + word_index * 4));
   }
   return;
-
 }

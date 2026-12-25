@@ -1087,5 +1087,12 @@ HumanPlayer_BodyLeanRun	0x0040DFC0	cdecl	c3 at 0x0040E295 -- `ret` with no immed
 BoneObj_AnimCollectEvents	0x004D4DC0	cdecl	c3 at 0x004D4F07 -- `ret` with no immediate, cdecl
 WaterMesh_SetEdgeFlags	0x0052FBA0	cdecl	c3 at 0x0052FBDA -- `ret` with no immediate, cdecl
 Vec3_TriangleCoords	0x004B2D90	cdecl	c3 at 0x004B30AE -- `ret` with no immediate, cdecl
+Body_AddForce	0x004ECF50	cdecl	bare ret at 0x004ecf76 -- the arguments are popped by the caller (copies the six force dwords into the matrix slot and increments the count)
+Bone_Init	0x004D2F80	cdecl	bare ret at 0x004d2fa8 -- the arguments are popped by the caller (zeroes the bone and links it as the parent's first child)
+DynCubeNode_Init	0x004C5C90	cdecl	bare ret at 0x004c5cdb -- the arguments are popped by the caller (initialises the node fields and returns zero)
+SCamera_GetDetectInfo	0x00442A30	cdecl	bare ret at 0x00442a6b -- the arguments are popped by the caller (publishes the detect mask, the two flags and six camera dwords)
+WaterMesh_Open	0x0052DD70	cdecl	c3 at 0x0052DD8D -- `ret` with no immediate, cdecl (void WaterMesh_Open(void))
+OffscreenBuffer_InitTextures	0x0050BD80	cdecl	c3 at 0x0050BE02 -- `ret` with no immediate, cdecl (void OffscreenBuffer_InitTextures(void))
+SlideBar_NewVertical	0x004201E0	cdecl	c3 at 0x00420234 -- `ret` with no immediate, cdecl
 AnimData_Copy	0x004F3630	cdecl	ret at 0x004F3668 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 AnimData_Paste	0x004F3670	cdecl	ret at 0x004F36A8 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
