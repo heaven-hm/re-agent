@@ -1015,6 +1015,10 @@ ExplodeObject_LeaveWorldHandler	0x004824C0	cdecl	c3 (`ret`) at 0048255B -- cdecl
 DynCubeObj_DeactivateHandler	0x004C5A10	cdecl	c3 (`ret`) at 004C5A9E -- cdecl return with no immediate; the callee pops no arguments
 SCamera_WorldRemove	0x00443450	cdecl	c3 (`ret`) at 004434E4 -- cdecl return with no immediate; the callee pops no arguments
 Sector_WorldRemove	0x004DE800	cdecl	c3 (`ret`) at 004DE893 -- cdecl return with no immediate; the callee pops no arguments
+Grenade_MakeNoise	0x00476D40	cdecl	c3 at 0x00476D87 -- bare `ret`, caller pops the 4 argument(s)
+DynCubeObj_Init	0x004E5370	cdecl	c3 at the end of the body -- `ret` with no immediate, cdecl (void DynCubeObj_Init(void))
+Lod_SendChanged	0x004EDCC0	cdecl	c3 at 0x004EDCDF -- `ret` with no immediate, cdecl (void Lod_SendChanged(void))
+GunCasing_DeleteHandler	0x004784F0	cdecl	c3 at 0x00478505 after `add esp,0xc` -- `ret` with no immediate, cdecl (void GunCasing_DeleteHandler(GunCasing * gunCasing))
 Device_SetName	0x004B1290	cdecl	c3 at 0x004B12CC -- `ret` with no immediate, cdecl (void Device_SetName(int device_index, const char * text))
 Model_SetDir	0x004CFBD0	cdecl	c3 at 0x004CFBF8 -- `ret` with no immediate, cdecl (void Model_SetDir(const char * dir))
 Model_SetAnimDir	0x004CFC00	cdecl	c3 at 0x004CFC28 -- `ret` with no immediate, cdecl (void Model_SetAnimDir(const char * dir))
