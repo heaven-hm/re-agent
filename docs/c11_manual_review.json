@@ -703,6 +703,24 @@
    "test_node": "tests/native/test_AIFunction_GetScriptIntegerValue.py::test_AIFunction_GetScriptIntegerValue_writes_the_script_value",
    "test_result": "passes at the submitted head: 3 differential case(s) IDENTICAL against retail in tests/native/test_AIFunction_GetScriptIntegerValue.py."
   },
+  "AIFunction_IsEventBehind": {
+   "accepted": true,
+   "fixture_provenance": "The AI plane is state (0x5BDA58) at (1,0,0) with direction (1,0,0) at +0x7c/+0x88/+0x94; the node list at 0x5BDA60 holds a sentinel head (node1) whose next is node2, and node2's next is null. node1 sits at 0.0 on x, so the dot product behind = 1*(x - 1) is negative: retail takes the behind path.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out+0x00..out+0x17",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E860, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIFunction_IsEventBehind.py::test_AIFunction_IsEventBehind_event_ahead_returns_zero",
+   "test_result": ""
+  },
   "AIFunction_SetAlarmAccess": {
    "accepted": true,
    "fixture_provenance": "Retail reads script argument 0 and stores it as the HumanAI alarm-access  word at human+0x3acc, then copies the six-word ScriptValue to the out pointer. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
@@ -9434,6 +9452,25 @@
    "test_node": "tests/native/test_HumanPlayerInput_Close.py::test_HumanPlayerInput_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "HumanPlayer_BodyComputerRun": {
+   "accepted": true,
+   "fixture_provenance": "Machine timer +0x230 is zero and the body flag +0x190 is non-zero, so retail deletes the computer, unlocks the view at +0x4ec, clears the three body words at +0x670..+0x678 and calls handler table[0] with (stateMachine, human).",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "sm+0x0c..sm+0x17",
+    "human+0x670..human+0x67b",
+    "0x005C8C18..0x005C8C1f"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040E3C0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanPlayer_BodyComputerRun.py::test_HumanPlayer_BodyComputerRun_busy_machine_returns_early",
+   "test_result": ""
+  },
   "HumanPlayer_CheckDeath": {
    "accepted": true,
    "fixture_provenance": "Current health 2.0f above threshold 1.0f, so the death branch is skipped.",
@@ -9773,6 +9810,25 @@
    "test_node": "tests/native/test_HumanPlayer_UpdateWeaponInput.py::test_HumanPlayer_UpdateWeaponInput_builds_flags_from_weapon_state",
    "test_result": ""
   },
+  "HumanPlayer_Use33Update": {
+   "accepted": true,
+   "fixture_provenance": "The use timer +0x1d4 is zero while the +0x134 flag is non-zero, so the use has finished: retail sets the +0x4d0 byte, clears the use state, releases the climb object and calls handler table[0] with (stateMachine, human).",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "sm+0x0c..sm+0x17",
+    "human+0x4d0",
+    "0x005C8C18..0x005C8C1f"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040CAE0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanPlayer_Use33Update.py::test_HumanPlayer_Use33Update_finished_use_clears_and_switches",
+   "test_result": ""
+  },
   "HumanPlayer_WeaponComputerEnter": {
    "accepted": true,
    "fixture_provenance": "Seeds human+0x2FC = 0x55, human+0x4D0 = 0xAA and human+0x2F0 pointing to an owner whose +0xB4 holds AppContext_SetActiveCallback (0x0048F180); asserts the recorded arguments, human+0x2F8 = 0x55, human+0x2FC = 0x2D, human+0x300 = the handler, human+0x4D0 = 0 and state machine +0x14 = igi_guest_function(\"HumanPlayer_WeaponComputerRun\") == 0x0040FDF0.",
@@ -9835,6 +9891,24 @@
    "source_inspected": true,
    "test_node": "tests/native/test_HumanPlayer_WeaponDisabledRun.py::test_HumanPlayer_WeaponDisabledRun_advances_a_ready_human",
    "test_result": "1 differential case(s) passing at the build of this head; the call goes through igi_call_guest and resolves to a real active native callee."
+  },
+  "HumanPlayer_WeaponDryFireRun": {
+   "accepted": true,
+   "fixture_provenance": "Human dry-fire byte +0xd44 is set, so retail moves the current state (+0x10 = 9) into +0x0c, clears +0x10 and calls handler table[0] with (stateMachine, human); the handler is AppContext_SetActiveCallback, which records the two arguments.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "sm+0x0c..sm+0x17",
+    "0x005C8C18..0x005C8C1f"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040F100, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanPlayer_WeaponDryFireRun.py::test_HumanPlayer_WeaponDryFireRun_dry_fire_flag_switches_state",
+   "test_result": ""
   },
   "HumanPlayer_WeaponIdleEnter": {
    "accepted": true,
@@ -17955,6 +18029,24 @@
    "test_node": "tests/native/test_Soldier_LowerRun.py::test_Soldier_LowerRun_first_branch",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the table handler through igi_call_guest."
   },
+  "Soldier_MountRun": {
+   "accepted": true,
+   "fixture_provenance": "The mount timer +0x210 is zero and the +0x170 flag is non-zero, so the soldier has finished mounting: retail releases the climb object, unfreezes the view and calls handler table[0] with (stateMachine, human).",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "sm+0x0c..sm+0x17",
+    "0x005C8C18..0x005C8C1f"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C9B0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Soldier_MountRun.py::test_Soldier_MountRun_forced_exit_bit_releases_gun",
+   "test_result": ""
+  },
   "Soldier_RaiseRun": {
    "accepted": true,
    "fixture_provenance": "Seeds a state machine whose +4 points to a 0x400-byte handler table with the real active recorder AppContext_SetActiveCallback (0x0048F180) at the selected slot, flag word +8, +0x10 = 0x55 and a zeroed actor buffer. flags 0x0 selects slot 0x74 and next state 0x1d; flags 0x20004 selects slot 0x88 and next state 0x22. Asserts the recorded (state machine, actor) arguments, the +0xC prior-state rotation, the new state at +0x10 and the handler installed at +0x14.",
@@ -19035,6 +19127,24 @@
    "source_inspected": true,
    "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete",
    "test_result": "passed on d7010cc03: 5 dedicated cases green; the ledger records oracle_verified with oracle_ok=5. The test fails if QTaskList_Remove loses the last-entry move or miscounts, which I confirmed by mutating the shared callee."
+  },
+  "SplinePathGuide_ParamsChanged": {
+   "accepted": true,
+   "fixture_provenance": "A spline group with pace 0.5, a null flag word at +0x34 (bit 0 cleared in +0x2c), a positive +0x3c value, and a task id 7 whose task exposes handler index 5 (word at +0x1c): retail clamps, updates the flags and calls that handler with (task, 0).",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "group+0x2c..group+0x43",
+    "0x005C8C18..0x005C8C1f"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051B2C0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SplinePathGuide_ParamsChanged.py::test_SplinePathGuide_ParamsChanged_pace_high_clamps_to_one",
+   "test_result": ""
   },
   "SplinePathGuide_SetStart": {
    "accepted": true,
@@ -22429,6 +22539,118 @@
    "source_inspected": true,
    "test_node": "tests/native/test_GraphNode_ParamsChanged.py::test_GraphNode_ParamsChanged",
    "test_result": "passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_GraphNode_ParamsChanged.py."
+  },
+  "Offscreen_Blit": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Offscreen_Blit.py seeds the screen globals (0x00BCAAA0 width 32, 0x00BCAAA4 height 24, 0x00BCAAA8 base 0x00D00000), a blit primitive at 0x00B00000 with pitch, x, y, width, height and the source pointer, a 0x400-byte source pattern and a 0x1800-byte zeroed screen.",
+   "limitations": [
+    "The screen is a stub buffer; no real framebuffer is present."
+   ],
+   "notes": "Every screen/pointer access goes through igi_ptr with 32-bit addresses; the row copy is the same byte count as retail's rep movsd + movsb sequence.",
+   "observables": [
+    "the prim block, the source and the whole screen buffer versus retail, byte for byte",
+    "eax (void) and eflags not compared by the harness"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00498290: clips width to min(screen_width - x, width) and height to min(screen_height - y, height) when the requested extent is non-negative, computes the destination at base + (y*width + x)*4, copies the rows advancing the destination by screen_width*4 bytes and the source by pitch/4 dwords.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "writes the blit rectangle into the screen buffer at 0x00BCAAA8"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Offscreen_Blit.py::test_Offscreen_Blit_rect_inside_screen",
+   "test_result": "passed at 078bc8ee2: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+   "review_commit": "078bc8ee2"
+  },
+  "MenuManager_AddItems": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_MenuManager_AddItems.py seeds the window-type global 0x0053B90C (0x20), the type graph node for type 0x30 with parent 0x20, the manager block (count at +0xbc) and task records with child links and flag bytes at 0x00B00000..0x00B03000.",
+   "limitations": [
+    "Uses the one-hop type chain; deeper parent chains are covered by the TaskType_IsA test."
+   ],
+   "notes": "The task, the manager and every child/sibling pointer are 32-bit guest addresses translated through igi_ptr; the recursion passes the guest pointers directly.",
+   "observables": [
+    "the manager block (count and item list), the task blocks and the type table versus retail, byte for byte"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00418840: reads the window type from MenuWindow_GetType (0x0053B90C), tests the task's type word at +0x1c through TaskType_IsA, and when it matches and byte +0x4c is set stores the task at menu+0x3c+count*4 and increments the count at menu+0xbc; otherwise it recurses into the first child at task+8 and follows the sibling link.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "appends a matching task to the manager list at menu+0x3c and bumps the count at menu+0xbc"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuManager_AddItems.py::test_MenuManager_AddItems_appends_matching_task",
+   "test_result": "passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+   "review_commit": "078bc8ee2"
+  },
+  "HumanAI_FreeEvents": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_HumanAI_FreeEvents.py seeds a 0x900-byte HumanAI block at 0x00C00000 with the free list at +0x810 initialised to ai+0x814, the 24 event slots at +0x6F0 pointing to a zero-link sentinel, and one slot holding a two- or three-event chain with valid links at 0x00B01000..0x00B01200.",
+   "limitations": [
+    "The event records carry no task references, so the TaskRef_Remove path of the callee is not exercised here."
+   ],
+   "notes": "The AI block, the slot table and the event chain are 32-bit guest addresses; the callee (HumanAI_FreeEvent) receives guest pointers from igi_ptr.",
+   "observables": [
+    "the whole 0x900-byte HumanAI block, the sentinel, each event block and the scratch links versus retail, byte for byte"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004500C0: walks the 24 event slots at ai+0x6F0 (0xC stride); for each slot whose first event carries a non-zero successor link it calls HumanAI_FreeEvent down the chain until the link is null, then zeroes the counter at ai+0x8E0.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "unlinks the event records, appends them to the free list at ai+0x810 and zeroes the event counter"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanAI_FreeEvents.py::test_HumanAI_FreeEvents_frees_first_of_two",
+   "test_result": "passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+   "review_commit": "078bc8ee2"
+  },
+  "CarAI_UpdateChase": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_CarAI_UpdateChase.py seeds a CarAI block at 0x00C00000 (context at +0x4c, target at +0x74, timer at +0x78), a 0x2F00-byte context block with the enabled byte at +0x91d, forced target at +0x2ed0 and candidate head at +0xaa8, a Human record with the dead byte at +0xcf5, and candidate nodes with their +8 data pointers.",
+   "limitations": [
+    "The target Human record is a stub carrying only the dead byte."
+   ],
+   "notes": "The CarAI, the context, the candidate chain and the Human record are 32-bit guest addresses; the Human_IsDead callee receives the guest address.",
+   "observables": [
+    "the CarAI target and timer cells, the context and candidate blocks versus retail, byte for byte",
+    "eax (the chase result 0 or 1)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00426000: clears target and timer and returns 0 when context+0x91d is clear; clears them when Human_IsDead(target) is set; returns 1 with timer 600 and the forced target when context+0x2ed0 is set; otherwise scans the chain at context+0xaa8 for the first node whose +0x29 flag is set and whose +8 data word is non-zero (storing that value and 600), else counts the timer down or clears the target and returns 0.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "writes the chase target at carAI+0x74 and the chase timer at carAI+0x78"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_CarAI_UpdateChase.py::test_CarAI_UpdateChase_found_candidate",
+   "test_result": "passed at 078bc8ee2: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+   "review_commit": "078bc8ee2"
+  },
+  "SectorObject_AddChildSpheres": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_SectorObject_AddChildSpheres.py seeds a pool block at 0x00B00000 (base 0x00D00000, table 0x00B10000, index, stride 0x10, index table 0x00B20000), the pool slot region, the task block at 0x00C00000, three child records with successor links at +0 and chain pointers at +0x6c and the sphere records behind the two-level chain.",
+   "limitations": [
+    "Both children resolve to the same two-layer chain shape; deeper pointer chains are not exercised."
+   ],
+   "notes": "The pool, the task, the children, the chain and the sphere records are all 32-bit guest addresses; the recursive call passes guest pointers from igi_ptr.",
+   "observables": [
+    "the pool block and index, the pool slot contents, the index table cells, the task and child records versus retail, byte for byte"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DCBA0: walks the child chain at task+8; for each child with a non-zero successor link it resolves the sphere through child+0x6c, allocates slot = table[index]*stride + base, stores the index at index_base + slot, copies four dwords from sphere+0x50 into the slot, recurses into the child's own children at child+8 and follows the sibling link.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "writes a pool slot, its index cell and bumps the pool index counter"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SectorObject_AddChildSpheres.py::test_SectorObject_AddChildSpheres_two_of_three_children",
+   "test_result": "passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+   "review_commit": "078bc8ee2"
   },
   "LocalDevice_Seek": {
    "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",

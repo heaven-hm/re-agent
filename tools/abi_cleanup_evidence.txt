@@ -970,4 +970,15 @@ MenuItem_Commit	0x00505710	cdecl	c3 (`ret`) at 005057AB -- cdecl return with no 
 MenuItem_ForwardPointer	0x00505850	cdecl	c3 (`ret`) at 005058D0 -- cdecl return with no immediate; the callee pops no arguments
 Script_GetArgLine	0x004B8AD0	cdecl	c3 at 0x004B8AE9 and 0x004B8AF7 -- `ret` with no immediate, cdecl (int Script_GetArgLine(ScriptArgs * scriptArgs, int intValue))
 GraphNode_ParamsChanged	0x00518890	cdecl	c3 at 0x005188AD -- `ret` with no immediate after `pop esi`, cdecl (void GraphNode_ParamsChanged(GraphNodeTask * graphNodeTask))
+Offscreen_Blit	0x00498290	cdecl	c3 at 0x00498342 -- `ret` with no immediate, cdecl (void Offscreen_Blit(BlitPrim * blitPrim))
+MenuManager_AddItems	0x00418840	cdecl	c3 at 0x004188AD -- `ret` with no immediate, cdecl (void MenuManager_AddItems(MenuManager * menuManager, Task * task2))
+HumanAI_FreeEvents	0x004500C0	cdecl	c3 at 0x00450101 -- `ret` with no immediate, cdecl (void HumanAI_FreeEvents(HumanAI * humanAI))
+CarAI_UpdateChase	0x00426000	cdecl	c3 at 0x004260B8 -- `ret` with no immediate, cdecl (int CarAI_UpdateChase(CarAI * carAI))
+SectorObject_AddChildSpheres	0x004DCBA0	cdecl	c3 at 0x004DCC19 -- `ret` with no immediate, cdecl (void SectorObject_AddChildSpheres(Pool * pool2, Task * task2))
+HumanPlayer_WeaponDryFireRun	0x0040F100	cdecl	c3 at 0x0040F12E -- `ret` with no immediate, cdecl
+HumanPlayer_BodyComputerRun	0x0040E3C0	cdecl	c3 at 0x0040E46B -- `ret` with no immediate, cdecl
+HumanPlayer_Use33Update	0x0040CAE0	cdecl	c3 at 0x0040CB8B -- `ret` with no immediate, cdecl
+Soldier_MountRun	0x0045C9B0	cdecl	c3 at 0x0045CA40 -- `ret` with no immediate, cdecl
+SplinePathGuide_ParamsChanged	0x0051B2C0	cdecl	c3 at 0x0051B38A -- `ret` with no immediate, cdecl
+AIFunction_IsEventBehind	0x0044E860	cdecl	c3 at 0x0044E92F -- `ret` with no immediate, cdecl
 LocalDevice_Seek	0x0050A4D0	cdecl	c3 at 0x0050A501 -- bare `ret`, caller pops the 4 argument(s)

@@ -1,0 +1,444 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Soldier_MountRun_mount_finished_releases_gun-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5667896,
+      "bytes": "0070b000"
+     },
+     {
+      "addr": 5667900,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667904,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "10000000"
+     },
+     {
+      "addr": 5667916,
+      "bytes": "00b00f00"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0000b0000010b000"
+     },
+     {
+      "addr": 11534340,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11534348,
+      "bytes": "180000000000000080f14800"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11538800,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11538960,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11539664,
+      "bytes": "00"
+     },
+     {
+      "addr": 11539692,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11540404,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11542532,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11542716,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11551240,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11554840,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12582912,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "334929743f43dcb6516d056f6216bfda1da0548381aeb90cc1d79b4ed55b0258",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432
+    ],
+    "mem": [
+     {
+      "addr": 5667896,
+      "bytes": "0070b000"
+     },
+     {
+      "addr": 5667900,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667904,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "10000000"
+     },
+     {
+      "addr": 5667916,
+      "bytes": "00b00f00"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b0df0ad0b"
+     },
+     {
+      "addr": 11534340,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "18000000"
+     },
+     {
+      "addr": 11538800,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11538960,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11539692,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11540404,
+      "bytes": "0050b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11542532,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11542716,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11551240,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11554840,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12582912,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Soldier_MountRun:0",
+    "test_node": "tests/native/test_Soldier_MountRun.py::test_Soldier_MountRun_mount_finished_releases_gun"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Soldier_MountRun_forced_exit_bit_releases_gun-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5667896,
+      "bytes": "0070b000"
+     },
+     {
+      "addr": 5667900,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667904,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "10000000"
+     },
+     {
+      "addr": 5667916,
+      "bytes": "00b00f00"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0000b0000010b000"
+     },
+     {
+      "addr": 11534340,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "00000200"
+     },
+     {
+      "addr": 11534348,
+      "bytes": "180000000000000080f14800"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11538800,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11538960,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11539664,
+      "bytes": "00"
+     },
+     {
+      "addr": 11539692,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11540404,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11542532,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11542716,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11551240,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11554840,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12582912,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f416a9ba36508e3812116c329cdd4f0af06b812e9e3a37f21101443caf7dde47",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432
+    ],
+    "mem": [
+     {
+      "addr": 5667896,
+      "bytes": "0070b000"
+     },
+     {
+      "addr": 5667900,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5667904,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 5667912,
+      "bytes": "10000000"
+     },
+     {
+      "addr": 5667916,
+      "bytes": "00b00f00"
+     },
+     {
+      "addr": 6065176,
+      "bytes": "0df0ad0b0df0ad0b"
+     },
+     {
+      "addr": 11534340,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11534344,
+      "bytes": "00000200"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "18000000"
+     },
+     {
+      "addr": 11538800,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11538960,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11539692,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11540404,
+      "bytes": "0050b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11542532,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11542716,
+      "bytes": "80f14800"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11551240,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11554840,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12582912,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Soldier_MountRun:1",
+    "test_node": "tests/native/test_Soldier_MountRun.py::test_Soldier_MountRun_forced_exit_bit_releases_gun"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "25f07df1e60bbea1213369180e6bffe4e3687983eac6e0be8896178ffd529fe4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T09:20:11Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "3c5a955b89270cf7e42e65a7501608ae2e15d8fecab355b0a7f0ddd2e98ea702",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@2aec8e9b0"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4573616,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Soldier_MountRun(HumanSM * humanStateMachine, Human * human2)",
+  "source": "src/human/Soldier_MountRun.c",
+  "symbol": "Soldier_MountRun"
+ }
+}

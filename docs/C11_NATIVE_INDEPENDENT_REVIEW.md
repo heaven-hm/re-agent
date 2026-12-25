@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1004 |
-| - oracle bucket | 1004 |
+| VERIFIED (total) | 1015 |
+| - oracle bucket | 1015 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1004 |
+| VERIFIED | 1015 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -12112,6 +12112,138 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: call-arity rule: Task_Nothing is declared (void) and reads no stack slot; retail pushes two words before the call and cleans 0x10 bytes after. The trailing pure arguments are dropped at the call site (tools/call_arity_drop_verified.txt row 0x00518890).
 
+### `Offscreen_Blit` @ `0x00498290`
+
+- Source: `src/offscreen/Offscreen_Blit.c`
+- Test: `tests/native/test_Offscreen_Blit.py::test_Offscreen_Blit_rect_inside_screen`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00498290: clips width to min(screen_width - x, width) and height to min(screen_height - y, height) when the requested extent is non-negative, computes the destination at base + (y*width + x)*4, copies the rows advancing the destination by screen_width*4 bytes and the source by pitch/4 dwords.
+- Fixture provenance: tests/native/test_Offscreen_Blit.py seeds the screen globals (0x00BCAAA0 width 32, 0x00BCAAA4 height 24, 0x00BCAAA8 base 0x00D00000), a blit primitive at 0x00B00000 with pitch, x, y, width, height and the source pointer, a 0x400-byte source pattern and a 0x1800-byte zeroed screen.
+- Observables compared: the prim block, the source and the whole screen buffer versus retail, byte for byte, eax (void) and eflags not compared by the harness
+- Side effects: writes the blit rectangle into the screen buffer at 0x00BCAAA8
+- Test result: passed at 078bc8ee2: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: The screen is a stub buffer; no real framebuffer is present.
+- Notes: Every screen/pointer access goes through igi_ptr with 32-bit addresses; the row copy is the same byte count as retail's rep movsd + movsb sequence.
+
+### `MenuManager_AddItems` @ `0x00418840`
+
+- Source: `src/menu/MenuManager_AddItems.c`
+- Test: `tests/native/test_MenuManager_AddItems.py::test_MenuManager_AddItems_appends_matching_task`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00418840: reads the window type from MenuWindow_GetType (0x0053B90C), tests the task's type word at +0x1c through TaskType_IsA, and when it matches and byte +0x4c is set stores the task at menu+0x3c+count*4 and increments the count at menu+0xbc; otherwise it recurses into the first child at task+8 and follows the sibling link.
+- Fixture provenance: tests/native/test_MenuManager_AddItems.py seeds the window-type global 0x0053B90C (0x20), the type graph node for type 0x30 with parent 0x20, the manager block (count at +0xbc) and task records with child links and flag bytes at 0x00B00000..0x00B03000.
+- Observables compared: the manager block (count and item list), the task blocks and the type table versus retail, byte for byte
+- Side effects: appends a matching task to the manager list at menu+0x3c and bumps the count at menu+0xbc
+- Test result: passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Uses the one-hop type chain; deeper parent chains are covered by the TaskType_IsA test.
+- Notes: The task, the manager and every child/sibling pointer are 32-bit guest addresses translated through igi_ptr; the recursion passes the guest pointers directly.
+
+### `HumanAI_FreeEvents` @ `0x004500C0`
+
+- Source: `src/human/HumanAI_FreeEvents.c`
+- Test: `tests/native/test_HumanAI_FreeEvents.py::test_HumanAI_FreeEvents_frees_first_of_two`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004500C0: walks the 24 event slots at ai+0x6F0 (0xC stride); for each slot whose first event carries a non-zero successor link it calls HumanAI_FreeEvent down the chain until the link is null, then zeroes the counter at ai+0x8E0.
+- Fixture provenance: tests/native/test_HumanAI_FreeEvents.py seeds a 0x900-byte HumanAI block at 0x00C00000 with the free list at +0x810 initialised to ai+0x814, the 24 event slots at +0x6F0 pointing to a zero-link sentinel, and one slot holding a two- or three-event chain with valid links at 0x00B01000..0x00B01200.
+- Observables compared: the whole 0x900-byte HumanAI block, the sentinel, each event block and the scratch links versus retail, byte for byte
+- Side effects: unlinks the event records, appends them to the free list at ai+0x810 and zeroes the event counter
+- Test result: passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: The event records carry no task references, so the TaskRef_Remove path of the callee is not exercised here.
+- Notes: The AI block, the slot table and the event chain are 32-bit guest addresses; the callee (HumanAI_FreeEvent) receives guest pointers from igi_ptr.
+
+### `CarAI_UpdateChase` @ `0x00426000`
+
+- Source: `src/vehicle/CarAI_UpdateChase.c`
+- Test: `tests/native/test_CarAI_UpdateChase.py::test_CarAI_UpdateChase_found_candidate`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00426000: clears target and timer and returns 0 when context+0x91d is clear; clears them when Human_IsDead(target) is set; returns 1 with timer 600 and the forced target when context+0x2ed0 is set; otherwise scans the chain at context+0xaa8 for the first node whose +0x29 flag is set and whose +8 data word is non-zero (storing that value and 600), else counts the timer down or clears the target and returns 0.
+- Fixture provenance: tests/native/test_CarAI_UpdateChase.py seeds a CarAI block at 0x00C00000 (context at +0x4c, target at +0x74, timer at +0x78), a 0x2F00-byte context block with the enabled byte at +0x91d, forced target at +0x2ed0 and candidate head at +0xaa8, a Human record with the dead byte at +0xcf5, and candidate nodes with their +8 data pointers.
+- Observables compared: the CarAI target and timer cells, the context and candidate blocks versus retail, byte for byte, eax (the chase result 0 or 1)
+- Side effects: writes the chase target at carAI+0x74 and the chase timer at carAI+0x78
+- Test result: passed at 078bc8ee2: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: The target Human record is a stub carrying only the dead byte.
+- Notes: The CarAI, the context, the candidate chain and the Human record are 32-bit guest addresses; the Human_IsDead callee receives the guest address.
+
+### `SectorObject_AddChildSpheres` @ `0x004DCBA0`
+
+- Source: `src/object/SectorObject_AddChildSpheres.c`
+- Test: `tests/native/test_SectorObject_AddChildSpheres.py::test_SectorObject_AddChildSpheres_two_of_three_children`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DCBA0: walks the child chain at task+8; for each child with a non-zero successor link it resolves the sphere through child+0x6c, allocates slot = table[index]*stride + base, stores the index at index_base + slot, copies four dwords from sphere+0x50 into the slot, recurses into the child's own children at child+8 and follows the sibling link.
+- Fixture provenance: tests/native/test_SectorObject_AddChildSpheres.py seeds a pool block at 0x00B00000 (base 0x00D00000, table 0x00B10000, index, stride 0x10, index table 0x00B20000), the pool slot region, the task block at 0x00C00000, three child records with successor links at +0 and chain pointers at +0x6c and the sphere records behind the two-level chain.
+- Observables compared: the pool block and index, the pool slot contents, the index table cells, the task and child records versus retail, byte for byte
+- Side effects: writes a pool slot, its index cell and bumps the pool index counter
+- Test result: passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Both children resolve to the same two-layer chain shape; deeper pointer chains are not exercised.
+- Notes: The pool, the task, the children, the chain and the sphere records are all 32-bit guest addresses; the recursive call passes guest pointers from igi_ptr.
+
+### `HumanPlayer_WeaponDryFireRun` @ `0x0040F100`
+
+- Source: `src/human/HumanPlayer_WeaponDryFireRun.c`
+- Test: `tests/native/test_HumanPlayer_WeaponDryFireRun.py::test_HumanPlayer_WeaponDryFireRun_dry_fire_flag_switches_state`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040F100, executed in the Unicorn oracle.
+- Fixture provenance: Human dry-fire byte +0xd44 is set, so retail moves the current state (+0x10 = 9) into +0x0c, clears +0x10 and calls handler table[0] with (stateMachine, human); the handler is AppContext_SetActiveCallback, which records the two arguments.
+- Observables compared: sm+0x0c..sm+0x17, 0x005C8C18..0x005C8C1f
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanPlayer_BodyComputerRun` @ `0x0040E3C0`
+
+- Source: `src/human/HumanPlayer_BodyComputerRun.c`
+- Test: `tests/native/test_HumanPlayer_BodyComputerRun.py::test_HumanPlayer_BodyComputerRun_busy_machine_returns_early`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040E3C0, executed in the Unicorn oracle.
+- Fixture provenance: Machine timer +0x230 is zero and the body flag +0x190 is non-zero, so retail deletes the computer, unlocks the view at +0x4ec, clears the three body words at +0x670..+0x678 and calls handler table[0] with (stateMachine, human).
+- Observables compared: sm+0x0c..sm+0x17, human+0x670..human+0x67b, 0x005C8C18..0x005C8C1f
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanPlayer_Use33Update` @ `0x0040CAE0`
+
+- Source: `src/human/HumanPlayer_Use33Update.c`
+- Test: `tests/native/test_HumanPlayer_Use33Update.py::test_HumanPlayer_Use33Update_finished_use_clears_and_switches`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040CAE0, executed in the Unicorn oracle.
+- Fixture provenance: The use timer +0x1d4 is zero while the +0x134 flag is non-zero, so the use has finished: retail sets the +0x4d0 byte, clears the use state, releases the climb object and calls handler table[0] with (stateMachine, human).
+- Observables compared: sm+0x0c..sm+0x17, human+0x4d0, 0x005C8C18..0x005C8C1f
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Soldier_MountRun` @ `0x0045C9B0`
+
+- Source: `src/human/Soldier_MountRun.c`
+- Test: `tests/native/test_Soldier_MountRun.py::test_Soldier_MountRun_forced_exit_bit_releases_gun`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C9B0, executed in the Unicorn oracle.
+- Fixture provenance: The mount timer +0x210 is zero and the +0x170 flag is non-zero, so the soldier has finished mounting: retail releases the climb object, unfreezes the view and calls handler table[0] with (stateMachine, human).
+- Observables compared: sm+0x0c..sm+0x17, 0x005C8C18..0x005C8C1f
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SplinePathGuide_ParamsChanged` @ `0x0051B2C0`
+
+- Source: `src/anim/SplinePathGuide_ParamsChanged.c`
+- Test: `tests/native/test_SplinePathGuide_ParamsChanged.py::test_SplinePathGuide_ParamsChanged_pace_high_clamps_to_one`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051B2C0, executed in the Unicorn oracle.
+- Fixture provenance: A spline group with pace 0.5, a null flag word at +0x34 (bit 0 cleared in +0x2c), a positive +0x3c value, and a task id 7 whose task exposes handler index 5 (word at +0x1c): retail clamps, updates the flags and calls that handler with (task, 0).
+- Observables compared: group+0x2c..group+0x43, 0x005C8C18..0x005C8C1f
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `AIFunction_IsEventBehind` @ `0x0044E860`
+
+- Source: `src/ai/AIFunction_IsEventBehind.c`
+- Test: `tests/native/test_AIFunction_IsEventBehind.py::test_AIFunction_IsEventBehind_event_ahead_returns_zero`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E860, executed in the Unicorn oracle.
+- Fixture provenance: The AI plane is state (0x5BDA58) at (1,0,0) with direction (1,0,0) at +0x7c/+0x88/+0x94; the node list at 0x5BDA60 holds a sentinel head (node1) whose next is node2, and node2's next is null. node1 sits at 0.0 on x, so the dot product behind = 1*(x - 1) is negative: retail takes the behind path.
+- Observables compared: out+0x00..out+0x17, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `LocalDevice_Seek` @ `0x0050A4D0`
 
 - Source: `src/localdevice/LocalDevice_Seek.c`
@@ -12226,7 +12358,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2407 retail-evidenced functions; only the entries
+1. Manually inspect the 2418 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
