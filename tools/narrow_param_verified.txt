@@ -38,3 +38,7 @@
 0x004FA4E0 GraphStream_WriteUByte src/graphstream/GraphStream_WriteUByte.c  # mov al, byte [esp+0xc] -- the byteValue argument is read as one byte
 0x004FA560 GraphStream_WriteUShort src/graphstream/GraphStream_WriteUShort.c  # mov ax, word [esp+0xc] -- the uint16Value argument is read as one 16-bit word
 0x004FA5A0 GraphStream_WriteShort src/graphstream/GraphStream_WriteShort.c  # mov ax, word [esp+0xc] -- the int16Value argument is read as one 16-bit word
+004E7540 Screen_RequestMode src/screen/Screen_RequestMode.c  # mov al, byte [esp+8] -- the mode_flags argument is read as one byte
+00401BE0 Task_FindChild src/qtask/Task_FindChild.c  # mov dx, word [esp+8] -- the type argument is read as one 16-bit word
+00530470 Lzss_InitTree src/lzss/Lzss_InitTree.c  # mov ax, word [esp+0xc] -- the int16Value argument is read as one 16-bit word
+00530580 Lzss_ReplaceNode src/lzss/Lzss_ReplaceNode.c  # mov dx, word [esp+8]; mov dx, word [esp+0x1c] -- both node arguments are read as 16-bit words

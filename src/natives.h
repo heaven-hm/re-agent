@@ -4119,7 +4119,7 @@ int Screen_GetFrame(void);
 uint16_t Screen_GetType();
 void Screen_Init(void);
 Task * Screen_New(void * dataPtr);
-uint32_t Screen_RequestMode();
+uint32_t Screen_RequestMode(uint32_t * requested_mode, uint8_t mode_flags);
 void Screen_Shutdown(void);
 uint32_t ScriptInit(uint32_t file, uint8_t taskNewEnabled, uint32_t line, uint8_t insertHead);
 void Script_AllocRefs(int intValue);
