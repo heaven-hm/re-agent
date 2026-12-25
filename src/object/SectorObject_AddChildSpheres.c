@@ -18,8 +18,8 @@
 void SectorObject_AddChildSpheres(Pool * pool2, Task * task2)
 {
   rt_native_method_enter(0x004DCBA0u, "SectorObject_AddChildSpheres", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(pool2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
-  uint32_t pool_address = (uint32_t)igi_guest_addr((const void *)(pool2));
-  uint32_t task_address = (uint32_t)igi_guest_addr((const void *)(task2));
+  uint32_t pool_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((pool2)))));
+  uint32_t task_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   uint32_t child_address = *((uint32_t *)igi_ptr((uintptr_t)(task_address + 8u)));
   if (*((uint32_t *)igi_ptr((uintptr_t)(child_address))) == 0u || child_address == 0u) {
     return;

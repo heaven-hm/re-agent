@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1037 |
-| - oracle bucket | 1037 |
+| VERIFIED (total) | 1043 |
+| - oracle bucket | 1043 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1037 |
+| VERIFIED | 1043 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12472,6 +12472,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
 - Notes: 
 
+### `SkyDome_SetAngle` @ `0x0052D350`
+
+- Source: `src/fx/SkyDome_SetAngle.c`
+- Test: `tests/native/test_SkyDome_SetAngle.py::test_SkyDome_SetAngle_stores_the_sky_dome_angle`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052D350, executed in the Unicorn oracle.
+- Fixture provenance: A skydome block filled with 0xA5 and two float angle arguments (2.5 and -1.25) passed as IEEE bits.
+- Observables compared: stored angle dword, shadow bytes around it
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanView_SetDip` @ `0x004659B0`
+
+- Source: `src/human/HumanView_SetDip.c`
+- Test: `tests/native/test_HumanView_SetDip.py::test_HumanView_SetDip_stores_the_dip_angle_and_clears_the_flag`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004659B0, executed in the Unicorn oracle.
+- Fixture provenance: A HumanView block filled with 0xA5, seed with float dip values 0.125 and 3.0 passed as IEEE bits.
+- Observables compared: stored dip dword, cleared +0x1c8 dword, shadow bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanView_SetWeaponAngles` @ `0x004647A0`
+
+- Source: `src/human/HumanView_SetWeaponAngles.c`
+- Test: `tests/native/test_HumanView_SetWeaponAngles.py::test_HumanView_SetWeaponAngles_stores_pitch_and_yaw_in_the_two_pairs`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647A0, executed in the Unicorn oracle.
+- Fixture provenance: A HumanView block filled with 0xA5 and two float pairs (0.5/-0.25 and 1.0/2.0) passed as IEEE bits.
+- Observables compared: four stored angle dwords, shadow bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerButtonItem_SetPos` @ `0x0046B7D0`
+
+- Source: `src/menu/ComputerButtonItem_SetPos.c`
+- Test: `tests/native/test_ComputerButtonItem_SetPos.py::test_ComputerButtonItem_SetPos_stores_the_button_coordinates_in_both_pairs`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046B7D0, executed in the Unicorn oracle.
+- Fixture provenance: A ComputerButtonItem block filled with 0xA5 and two coordinate pairs (12.5/3.75 and -2.0/0.5) passed as IEEE bits.
+- Observables compared: four stored coordinate dwords, shadow bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Rain_SetAlpha` @ `0x00499FA0`
+
+- Source: `src/fx/Rain_SetAlpha.c`
+- Test: `tests/native/test_Rain_SetAlpha.py::test_Rain_SetAlpha_grey_scales_the_alpha_from_minus_255`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00499FA0, executed in the Unicorn oracle.
+- Fixture provenance: A rain block zeroed and a 0.25 alpha argument passed as IEEE bits; ROUND(0.25 * -255.0) is -64.
+- Observables compared: stored grey dword, shadow bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Mtp_FindChunk` @ `0x004CEAA0`
+
+- Source: `src/misc/Mtp_FindChunk.c`
+- Test: `tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004CEAA0: retail walks the chunks from offset 0xC, byte-swapping the id and size dwords, and returns the pointer to the chunk payload (chunk + 8) while storing the plain size in *uintPtr when the id matches; the walk stops with NULL once the cursor passes the declared file size. The decompiled body advanced a raw pointer (uintPtr1 = (uint32_t *)((int32_t)uintPtr1 + ...)) and was rewritten to a guest-address cursor with igi_ptr().
+- Fixture provenance: tests/native/test_Mtp_FindChunk.py builds a two-chunk MTP file (declared size at +4, chunks from +0xC with byte-swapped id and size and padded payload) and sweeps a hit on each chunk, a miss and a NULL size pointer.
+- Observables compared: the return (eax, the chunk payload pointer or NULL) versus retail, the size dword the call stores in *uintPtr versus retail, the seeded file bytes for byte versus retail
+- Side effects: the size output dword is written when the chunk matches and a size pointer was given
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr1 = (uint32_t *)((int32_t)uintPtr1 + ...)).
+
 ### `Device_SetName` @ `0x004b1290`
 
 - Source: `src/device/Device_SetName.c`
@@ -12622,7 +12694,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2434 retail-evidenced functions; only the entries
+1. Manually inspect the 2440 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

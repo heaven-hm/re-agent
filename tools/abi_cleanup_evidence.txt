@@ -1000,6 +1000,12 @@ CameraControl_Init	0x004E7C50	cdecl	c3 at 0x004E7C8F -- bare `ret`, the caller p
 FreeCamera_Init	0x005310E0	cdecl	c3 at 0x00531122 -- bare `ret`, the caller pops the leftover words (void FreeCamera_Init(void))
 FlashTask_Init	0x00530A80	cdecl	c3 at 0x00530AC9 -- bare `ret`, the caller pops the leftover words (void FlashTask_Init(void))
 HazeLayer_Open	0x004DA1D0	cdecl	c3 at 0x004DA23B -- bare `ret`, the caller pops the leftover words (void HazeLayer_Open(void))
+SkyDome_SetAngle	0x0052D350	cdecl	c3 at 0x0052D35B -- `ret` with no immediate, cdecl
+HumanView_SetDip	0x004659B0	cdecl	c3 at 0x004659C8 -- `ret` with no immediate, cdecl
+HumanView_SetWeaponAngles	0x004647A0	cdecl	c3 at 0x004647C8 -- `ret` with no immediate, cdecl
+ComputerButtonItem_SetPos	0x0046B7D0	cdecl	c3 at 0x0046B7EC -- `ret` with no immediate, cdecl
+Rain_SetAlpha	0x00499FA0	cdecl	c3 at 0x00499FCC -- `ret` with no immediate, cdecl
+Mtp_FindChunk	0x004CEAA0	cdecl	ret at 0x004CEB98 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 Device_SetName	0x004B1290	cdecl	c3 at 0x004B12CC -- `ret` with no immediate, cdecl (void Device_SetName(int device_index, const char * text))
 Model_SetDir	0x004CFBD0	cdecl	c3 at 0x004CFBF8 -- `ret` with no immediate, cdecl (void Model_SetDir(const char * dir))
 Model_SetAnimDir	0x004CFC00	cdecl	c3 at 0x004CFC28 -- `ret` with no immediate, cdecl (void Model_SetAnimDir(const char * dir))

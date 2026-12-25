@@ -17,10 +17,9 @@
 
 void HumanView_SetDip(HumanView * humanView, float floatValue)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
-  uint32_t dip = (uint32_t)(floatValue);
-  *(uint32_t *)(vector + 0x1c4) = dip;
-  *(uint32_t *)(vector + 0x1c8) = 0;
+  rt_native_method_enter(0x004659B0u, "HumanView_SetDip", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanView)), (uint64_t)(uint32_t)(floatValue));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanView)))));
+  *(uint32_t *)igi_ptr((uintptr_t)(vector + 0x1c4)) = igi_float_bits(floatValue);
+  *(uint32_t *)igi_ptr((uintptr_t)(vector + 0x1c8)) = 0;
   return;
-
 }
