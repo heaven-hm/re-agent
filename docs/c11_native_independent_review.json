@@ -292181,6 +292181,1131 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "AlarmLight_Deactivate",
+   "address": "0x0043A790",
+   "module": "world",
+   "source": "src/world/AlarmLight_Deactivate.c",
+   "signature": "void AlarmLight_Deactivate(AlarmLight * alarmLight)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AlarmLight_Deactivate.py::test_AlarmLight_Deactivate_keeps_symbols_when_inactive",
+    "tests/native/test_AlarmLight_Deactivate.py::test_AlarmLight_Deactivate_removes_its_symbols"
+   ],
+   "test_files": [
+    "tests/native/test_AlarmLight_Deactivate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AlarmLight_Deactivate.py::test_AlarmLight_Deactivate_keeps_symbols_when_inactive": "handwritten",
+    "tests/native/test_AlarmLight_Deactivate.py::test_AlarmLight_Deactivate_removes_its_symbols": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AlarmLight_Deactivate.py"
+    ],
+    "fakes": [
+     "tests/native/test_AlarmLight_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AlarmLight_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AlarmLight_Deactivate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 2,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0043A790: AlarmLight_Deactivate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/AlarmLight_Deactivate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "338cab0c6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_AlarmLight_Deactivate.py::test_AlarmLight_Deactivate_removes_its_symbols",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0043a790: 0043a790 sub esp, 0xc0; 0043a796 push esi; 0043a797 mov esi, dword ptr [esp + 0xc8]; 0043a79e mov al, byte ptr [esi + 0x1a2]; 0043a7a4 test al, al; 0043a7a6 je 0x43a7f9; 0043a7a8 lea eax, [esp + 4]; 0043a7ac push esi; 0043a7ad push eax; 0043a7ae call 0x4f1270; 0043a7b3 lea ecx, [esp + 0xc]; 0043a7b7 lea edx, [esp + 0x4c]; 0043a7bb push ecx; 0043a7bc push 0x53b68c; 0043a7c1 push edx; 0043a7c2 mov byte ptr [esi + 0x1a2], 0; 0043a7c9 call 0x4a53b3; 0043a7ce lea eax, [esp + 0x58]; 0043a7d2 push eax; 0043a7d3 call 0x4b80a0; 0043a7d8 lea ecx, [esp + 0x1c]; 0043a7dc lea edx, [esp + 0x5c]; 0043a7e0 push ecx; 0043a7e1 push 0x53c2c0; 0043a7e6 push edx; 0043a7e7 call 0x4a53b3; 0043a7ec lea eax, [esp + 0x68]; 0043a7f0 push eax; 0043a7f1 call 0x4b80a0; 0043a7f6 add esp, 0x28; 0043a7f9 pop esi; 0043a7fa add esp, 0xc0; 0043a800 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+    "fixture_provenance": "tests/native/test_AlarmLight_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isOn, GuardGeneratorTask_-1.isDestroyed and one unrelated symbol, a Mem-block task whose +0x1a2 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+    "observables": [
+     "eax (void return) versus retail",
+     "the activation flag at task+0x1a2",
+     "the seeded script symbol table entries removed and the unrelated symbol kept"
+    ],
+    "side_effects": [
+     "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+     "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isOn, GuardGeneratorTask_-1.isDestroyed script symbols from the seeded table"
+    ],
+    "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0).",
+    "limitations": [
+     "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AnimTask_RemoveSymbols",
+   "address": "0x004F3C20",
+   "module": "anim",
+   "source": "src/anim/AnimTask_RemoveSymbols.c",
+   "signature": "void AnimTask_RemoveSymbols(AnimTask * animTask)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AnimTask_RemoveSymbols.py::test_AnimTask_RemoveSymbols_keeps_symbols_when_inactive",
+    "tests/native/test_AnimTask_RemoveSymbols.py::test_AnimTask_RemoveSymbols_removes_its_symbols"
+   ],
+   "test_files": [
+    "tests/native/test_AnimTask_RemoveSymbols.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AnimTask_RemoveSymbols.py::test_AnimTask_RemoveSymbols_keeps_symbols_when_inactive": "handwritten",
+    "tests/native/test_AnimTask_RemoveSymbols.py::test_AnimTask_RemoveSymbols_removes_its_symbols": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AnimTask_RemoveSymbols.py"
+    ],
+    "fakes": [
+     "tests/native/test_AnimTask_RemoveSymbols.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AnimTask_RemoveSymbols.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AnimTask_RemoveSymbols.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 2,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F3C20: AnimTask_RemoveSymbols"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/AnimTask_RemoveSymbols.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "338cab0c6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_AnimTask_RemoveSymbols.py::test_AnimTask_RemoveSymbols_removes_its_symbols",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004f3c20: 004f3c20 sub esp, 0xc0; 004f3c26 push esi; 004f3c27 mov esi, dword ptr [esp + 0xc8]; 004f3c2e mov al, byte ptr [esi + 0x200f5]; 004f3c34 test al, al; 004f3c36 je 0x4f3c89; 004f3c38 lea eax, [esp + 4]; 004f3c3c push esi; 004f3c3d push eax; 004f3c3e call 0x4f1270; 004f3c43 lea ecx, [esp + 0xc]; 004f3c47 lea edx, [esp + 0x4c]; 004f3c4b push ecx; 004f3c4c push 0x53ba44; 004f3c51 push edx; 004f3c52 mov byte ptr [esi + 0x200f5], 0; 004f3c59 call 0x4a53b3; 004f3c5e lea eax, [esp + 0x58]; 004f3c62 push eax; 004f3c63 call 0x4b80a0; 004f3c68 lea ecx, [esp + 0x1c]; 004f3c6c lea edx, [esp + 0x5c]; 004f3c70 push ecx; 004f3c71 push 0x541254; 004f3c76 push edx; 004f3c77 call 0x4a53b3; 004f3c7c lea eax, [esp + 0x68]; 004f3c80 push eax; 004f3c81 call 0x4b80a0; 004f3c86 add esp, 0x28; 004f3c89 pop esi; 004f3c8a add esp, 0xc0; 004f3c90 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+    "fixture_provenance": "tests/native/test_AnimTask_RemoveSymbols.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.nTick and one unrelated symbol, a Mem-block task whose +0x200f5 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+    "observables": [
+     "eax (void return) versus retail",
+     "the activation flag at task+0x200f5",
+     "the seeded script symbol table entries removed and the unrelated symbol kept"
+    ],
+    "side_effects": [
+     "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+     "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.nTick script symbols from the seeded table"
+    ],
+    "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0).",
+    "limitations": [
+     "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "AreaActivate_Deactivate",
+   "address": "0x00504590",
+   "module": "world",
+   "source": "src/world/AreaActivate_Deactivate.c",
+   "signature": "void AreaActivate_Deactivate(AreaActivate * areaActivate)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AreaActivate_Deactivate.py::test_AreaActivate_Deactivate_keeps_symbols_when_inactive",
+    "tests/native/test_AreaActivate_Deactivate.py::test_AreaActivate_Deactivate_removes_its_symbols"
+   ],
+   "test_files": [
+    "tests/native/test_AreaActivate_Deactivate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AreaActivate_Deactivate.py::test_AreaActivate_Deactivate_keeps_symbols_when_inactive": "handwritten",
+    "tests/native/test_AreaActivate_Deactivate.py::test_AreaActivate_Deactivate_removes_its_symbols": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AreaActivate_Deactivate.py"
+    ],
+    "fakes": [
+     "tests/native/test_AreaActivate_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AreaActivate_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AreaActivate_Deactivate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 2,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00504590: AreaActivate_Deactivate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/AreaActivate_Deactivate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "338cab0c6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_AreaActivate_Deactivate.py::test_AreaActivate_Deactivate_removes_its_symbols",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00504590: 00504590 sub esp, 0xc0; 00504596 push esi; 00504597 mov esi, dword ptr [esp + 0xc8]; 0050459e mov al, byte ptr [esi + 0xb5]; 005045a4 test al, al; 005045a6 je 0x5045db; 005045a8 lea eax, [esp + 4]; 005045ac push esi; 005045ad push eax; 005045ae call 0x4f1270; 005045b3 lea ecx, [esp + 0xc]; 005045b7 lea edx, [esp + 0x4c]; 005045bb push ecx; 005045bc push 0x54e6b0; 005045c1 push edx; 005045c2 mov byte ptr [esi + 0xb5], 0; 005045c9 call 0x4a53b3; 005045ce lea eax, [esp + 0x58]; 005045d2 push eax; 005045d3 call 0x4b80a0; 005045d8 add esp, 0x18; 005045db pop esi; 005045dc add esp, 0xc0; 005045e2 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+    "fixture_provenance": "tests/native/test_AreaActivate_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.nActive and one unrelated symbol, a Mem-block task whose +0xb5 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+    "observables": [
+     "eax (void return) versus retail",
+     "the activation flag at task+0xb5",
+     "the seeded script symbol table entries removed and the unrelated symbol kept"
+    ],
+    "side_effects": [
+     "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+     "Script_RemoveSymbol removes the GuardGeneratorTask_-1.nActive script symbols from the seeded table"
+    ],
+    "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0).",
+    "limitations": [
+     "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Cabinet_RemoveSymbols",
+   "address": "0x00444A70",
+   "module": "world",
+   "source": "src/world/Cabinet_RemoveSymbols.c",
+   "signature": "void Cabinet_RemoveSymbols(Cabinet * cabinet)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Cabinet_RemoveSymbols.py::test_Cabinet_RemoveSymbols_keeps_symbols_when_inactive",
+    "tests/native/test_Cabinet_RemoveSymbols.py::test_Cabinet_RemoveSymbols_removes_its_symbols"
+   ],
+   "test_files": [
+    "tests/native/test_Cabinet_RemoveSymbols.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Cabinet_RemoveSymbols.py::test_Cabinet_RemoveSymbols_keeps_symbols_when_inactive": "handwritten",
+    "tests/native/test_Cabinet_RemoveSymbols.py::test_Cabinet_RemoveSymbols_removes_its_symbols": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Cabinet_RemoveSymbols.py"
+    ],
+    "fakes": [
+     "tests/native/test_Cabinet_RemoveSymbols.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Cabinet_RemoveSymbols.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Cabinet_RemoveSymbols.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 2,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00444A70: Cabinet_RemoveSymbols"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/Cabinet_RemoveSymbols.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "338cab0c6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Cabinet_RemoveSymbols.py::test_Cabinet_RemoveSymbols_removes_its_symbols",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00444a70: 00444a70 sub esp, 0xc0; 00444a76 push esi; 00444a77 mov esi, dword ptr [esp + 0xc8]; 00444a7e mov al, byte ptr [esi + 0x129]; 00444a84 test al, al; 00444a86 je 0x444af7; 00444a88 lea eax, [esp + 4]; 00444a8c push esi; 00444a8d push eax; 00444a8e call 0x4f1270; 00444a93 lea ecx, [esp + 0xc]; 00444a97 lea edx, [esp + 0x4c]; 00444a9b push ecx; 00444a9c push 0x53c4f4; 00444aa1 push edx; 00444aa2 mov byte ptr [esi + 0x129], 0; 00444aa9 call 0x4a53b3; 00444aae lea eax, [esp + 0x58]; 00444ab2 push eax; 00444ab3 call 0x4b80a0; 00444ab8 lea ecx, [esp + 0x1c]; 00444abc lea edx, [esp + 0x5c]; 00444ac0 push ecx; 00444ac1 push 0x53c4e4; 00444ac6 push edx; 00444ac7 call 0x4a53b3; 00444acc lea eax, [esp + 0x68]; 00444ad0 push eax; 00444ad1 call 0x4b80a0; 00444ad6 lea ecx, [esp + 0x2c]; 00444ada lea edx, [esp + 0x6c]; 00444ade push ecx; 00444adf push 0x53c6dc; 00444ae4 push edx; 00444ae5 call 0x4a53b3; 00444aea lea eax, [esp + 0x78]; 00444aee push eax; 00444aef call 0x4b80a0; 00444af4 add esp, 0x38; 00444af7 pop esi; 00444af8 add esp, 0xc0; 00444afe ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+    "fixture_provenance": "tests/native/test_Cabinet_RemoveSymbols.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isInUse, GuardGeneratorTask_-1.isLastInUse, GuardGeneratorTask_-1.isSearched and one unrelated symbol, a Mem-block task whose +0x129 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+    "observables": [
+     "eax (void return) versus retail",
+     "the activation flag at task+0x129",
+     "the seeded script symbol table entries removed and the unrelated symbol kept"
+    ],
+    "side_effects": [
+     "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+     "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isInUse, GuardGeneratorTask_-1.isLastInUse, GuardGeneratorTask_-1.isSearched script symbols from the seeded table"
+    ],
+    "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0).",
+    "limitations": [
+     "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Car_RemoveSymbols",
+   "address": "0x0042FD40",
+   "module": "vehicle",
+   "source": "src/vehicle/Car_RemoveSymbols.c",
+   "signature": "void Car_RemoveSymbols(Car * car)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Car_RemoveSymbols.py::test_Car_RemoveSymbols_keeps_symbols_when_inactive",
+    "tests/native/test_Car_RemoveSymbols.py::test_Car_RemoveSymbols_removes_its_symbols"
+   ],
+   "test_files": [
+    "tests/native/test_Car_RemoveSymbols.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Car_RemoveSymbols.py::test_Car_RemoveSymbols_keeps_symbols_when_inactive": "handwritten",
+    "tests/native/test_Car_RemoveSymbols.py::test_Car_RemoveSymbols_removes_its_symbols": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Car_RemoveSymbols.py"
+    ],
+    "fakes": [
+     "tests/native/test_Car_RemoveSymbols.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Car_RemoveSymbols.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Car_RemoveSymbols.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 2,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0042FD40: Car_RemoveSymbols"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/vehicle/Car_RemoveSymbols.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "338cab0c6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Car_RemoveSymbols.py::test_Car_RemoveSymbols_removes_its_symbols",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0042fd40: 0042fd40 sub esp, 0xc0; 0042fd46 push esi; 0042fd47 mov esi, dword ptr [esp + 0xc8]; 0042fd4e mov al, byte ptr [esi + 0x2ed4]; 0042fd54 test al, al; 0042fd56 je 0x42fd92; 0042fd58 lea eax, [esp + 4]; 0042fd5c push esi; 0042fd5d push eax; 0042fd5e call 0x4f1270; 0042fd63 lea ecx, [esp + 0xc]; 0042fd67 lea edx, [esp + 0x4c]; 0042fd6b push ecx; 0042fd6c push 0x53be2c; 0042fd71 push edx; 0042fd72 mov byte ptr [esi + 0x2ed4], 0; 0042fd79 call 0x4a53b3; 0042fd7e lea eax, [esp + 0x58]; 0042fd82 push eax; 0042fd83 call 0x4b80a0; 0042fd88 add esp, 0x18; 0042fd8b mov byte ptr [esi + 0x2ed4], 0; 0042fd92 pop esi; 0042fd93 add esp, 0xc0; 0042fd99 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+    "fixture_provenance": "tests/native/test_Car_RemoveSymbols.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isExploded and one unrelated symbol, a Mem-block task whose +0x2ed4 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+    "observables": [
+     "eax (void return) versus retail",
+     "the activation flag at task+0x2ed4",
+     "the seeded script symbol table entries removed and the unrelated symbol kept"
+    ],
+    "side_effects": [
+     "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+     "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isExploded script symbols from the seeded table"
+    ],
+    "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0).",
+    "limitations": [
+     "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ConditionalContainer_Deactivate",
+   "address": "0x00487980",
+   "module": "sound",
+   "source": "src/sound/ConditionalContainer_Deactivate.c",
+   "signature": "void ConditionalContainer_Deactivate(ConditionalContainer * conditionalContainer)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ConditionalContainer_Deactivate.py::test_ConditionalContainer_Deactivate_keeps_symbols_when_inactive",
+    "tests/native/test_ConditionalContainer_Deactivate.py::test_ConditionalContainer_Deactivate_removes_its_symbols"
+   ],
+   "test_files": [
+    "tests/native/test_ConditionalContainer_Deactivate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ConditionalContainer_Deactivate.py::test_ConditionalContainer_Deactivate_keeps_symbols_when_inactive": "handwritten",
+    "tests/native/test_ConditionalContainer_Deactivate.py::test_ConditionalContainer_Deactivate_removes_its_symbols": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_ConditionalContainer_Deactivate.py"
+    ],
+    "fakes": [
+     "tests/native/test_ConditionalContainer_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ConditionalContainer_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ConditionalContainer_Deactivate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 2,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00487980: ConditionalContainer_Deactivate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/ConditionalContainer_Deactivate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "338cab0c6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_ConditionalContainer_Deactivate.py::test_ConditionalContainer_Deactivate_removes_its_symbols",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00487980: 00487980 sub esp, 0xc0; 00487986 push esi; 00487987 mov esi, dword ptr [esp + 0xc8]; 0048798e mov al, byte ptr [esi + 0x111]; 00487994 test al, al; 00487996 je 0x4879d2; 00487998 lea eax, [esp + 4]; 0048799c push esi; 0048799d push eax; 0048799e call 0x4f1270; 004879a3 lea ecx, [esp + 0xc]; 004879a7 lea edx, [esp + 0x4c]; 004879ab push ecx; 004879ac push 0x53ba44; 004879b1 push edx; 004879b2 mov byte ptr [esi + 0x111], 0; 004879b9 call 0x4a53b3; 004879be lea eax, [esp + 0x58]; 004879c2 push eax; 004879c3 call 0x4b80a0; 004879c8 add esp, 0x18; 004879cb mov byte ptr [esi + 0x111], 0; 004879d2 pop esi; 004879d3 add esp, 0xc0; 004879d9 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+    "fixture_provenance": "tests/native/test_ConditionalContainer_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isRun and one unrelated symbol, a Mem-block task whose +0x111 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+    "observables": [
+     "eax (void return) versus retail",
+     "the activation flag at task+0x111",
+     "the seeded script symbol table entries removed and the unrelated symbol kept"
+    ],
+    "side_effects": [
+     "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+     "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isRun script symbols from the seeded table"
+    ],
+    "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0).",
+    "limitations": [
+     "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ConditionalSound_Deactivate",
+   "address": "0x004254A0",
+   "module": "sound",
+   "source": "src/sound/ConditionalSound_Deactivate.c",
+   "signature": "void ConditionalSound_Deactivate(ConditionalSound * conditionalSound)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ConditionalSound_Deactivate.py::test_ConditionalSound_Deactivate_keeps_symbols_when_inactive",
+    "tests/native/test_ConditionalSound_Deactivate.py::test_ConditionalSound_Deactivate_removes_its_symbols"
+   ],
+   "test_files": [
+    "tests/native/test_ConditionalSound_Deactivate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ConditionalSound_Deactivate.py::test_ConditionalSound_Deactivate_keeps_symbols_when_inactive": "handwritten",
+    "tests/native/test_ConditionalSound_Deactivate.py::test_ConditionalSound_Deactivate_removes_its_symbols": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_ConditionalSound_Deactivate.py"
+    ],
+    "fakes": [
+     "tests/native/test_ConditionalSound_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ConditionalSound_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ConditionalSound_Deactivate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 2,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004254A0: ConditionalSound_Deactivate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/ConditionalSound_Deactivate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "338cab0c6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_ConditionalSound_Deactivate.py::test_ConditionalSound_Deactivate_removes_its_symbols",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004254a0: 004254a0 sub esp, 0xc0; 004254a6 push esi; 004254a7 mov esi, dword ptr [esp + 0xc8]; 004254ae mov al, byte ptr [esi + 0xb4]; 004254b4 test al, al; 004254b6 je 0x42554c; 004254bc lea eax, [esp + 4]; 004254c0 push esi; 004254c1 push eax; 004254c2 call 0x4f1270; 004254c7 lea ecx, [esp + 0xc]; 004254cb lea edx, [esp + 0x4c]; 004254cf push ecx; 004254d0 push 0x53ba44; 004254d5 push edx; 004254d6 mov byte ptr [esi + 0xb4], 0; 004254dd call 0x4a53b3; 004254e2 lea eax, [esp + 0x58]; 004254e6 push eax; 004254e7 call 0x4b80a0; 004254ec lea ecx, [esp + 0x1c]; 004254f0 lea edx, [esp + 0x5c]; 004254f4 push ecx; 004254f5 push 0x53ba34; 004254fa push edx; 004254fb call 0x4a53b3; 00425500 lea eax, [esp + 0x68]; 00425504 push eax; 00425505 call 0x4b80a0; 0042550a lea ecx, [esp + 0x2c]; 0042550e lea edx, [esp + 0x6c]; 00425512 push ecx; 00425513 push 0x53ba24; 00425518 push edx; 00425519 call 0x4a53b3; 0042551e lea eax, [esp + 0x78]; 00425522 push eax; 00425523 call 0x4b80a0; 00425528 lea ecx, [esp + 0x3c]; 0042552c lea edx, [esp + 0x7c]; 00425530 push ecx; 00425531 push 0x53ba14; 00425536 push edx; 00425537 call 0x4a53b3; 0042553c add esp, 0x44; 0042553f lea eax, [esp + 0x44]; 00425543 push eax; 00425544 call 0x4b80a0; 00425549 add esp, 4; 0042554c pop esi; 0042554d add esp, 0xc0; 00425553 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+    "fixture_provenance": "tests/native/test_ConditionalSound_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.isLastRun, GuardGeneratorTask_-1.isPlaying, GuardGeneratorTask_-1.nPlayTick and one unrelated symbol, a Mem-block task whose +0xb4 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+    "observables": [
+     "eax (void return) versus retail",
+     "the activation flag at task+0xb4",
+     "the seeded script symbol table entries removed and the unrelated symbol kept"
+    ],
+    "side_effects": [
+     "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+     "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.isLastRun, GuardGeneratorTask_-1.isPlaying, GuardGeneratorTask_-1.nPlayTick script symbols from the seeded table"
+    ],
+    "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0).",
+    "limitations": [
+     "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ControlsMenu_Deactivate",
+   "address": "0x00423D30",
+   "module": "menu",
+   "source": "src/menu/ControlsMenu_Deactivate.c",
+   "signature": "void ControlsMenu_Deactivate(ControlsMenu * controlsMenu)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ControlsMenu_Deactivate.py::test_ControlsMenu_Deactivate_keeps_symbols_when_inactive",
+    "tests/native/test_ControlsMenu_Deactivate.py::test_ControlsMenu_Deactivate_removes_its_symbols"
+   ],
+   "test_files": [
+    "tests/native/test_ControlsMenu_Deactivate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ControlsMenu_Deactivate.py::test_ControlsMenu_Deactivate_keeps_symbols_when_inactive": "handwritten",
+    "tests/native/test_ControlsMenu_Deactivate.py::test_ControlsMenu_Deactivate_removes_its_symbols": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_ControlsMenu_Deactivate.py"
+    ],
+    "fakes": [
+     "tests/native/test_ControlsMenu_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ControlsMenu_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ControlsMenu_Deactivate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 2,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00423D30: ControlsMenu_Deactivate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ControlsMenu_Deactivate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "338cab0c6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_ControlsMenu_Deactivate.py::test_ControlsMenu_Deactivate_removes_its_symbols",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00423d30: 00423d30 sub esp, 0xc0; 00423d36 push esi; 00423d37 mov esi, dword ptr [esp + 0xc8]; 00423d3e mov al, byte ptr [esi + 0x358]; 00423d44 test al, al; 00423d46 je 0x423d99; 00423d48 lea eax, [esp + 4]; 00423d4c push esi; 00423d4d push eax; 00423d4e call 0x4f1270; 00423d53 lea ecx, [esp + 0xc]; 00423d57 lea edx, [esp + 0x4c]; 00423d5b push ecx; 00423d5c push 0x53b900; 00423d61 push edx; 00423d62 call 0x4a53b3; 00423d67 lea eax, [esp + 0x58]; 00423d6b push eax; 00423d6c call 0x4b80a0; 00423d71 lea ecx, [esp + 0x1c]; 00423d75 lea edx, [esp + 0x5c]; 00423d79 push ecx; 00423d7a push 0x53b8f4; 00423d7f push edx; 00423d80 call 0x4a53b3; 00423d85 lea eax, [esp + 0x68]; 00423d89 push eax; 00423d8a call 0x4b80a0; 00423d8f add esp, 0x28; 00423d92 mov byte ptr [esi + 0x358], 0; 00423d99 pop esi; 00423d9a add esp, 0xc0; 00423da0 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+    "fixture_provenance": "tests/native/test_ControlsMenu_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.nOffset, GuardGeneratorTask_-1.isReset and one unrelated symbol, a Mem-block task whose +0x358 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+    "observables": [
+     "eax (void return) versus retail",
+     "the activation flag at task+0x358",
+     "the seeded script symbol table entries removed and the unrelated symbol kept"
+    ],
+    "side_effects": [
+     "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+     "Script_RemoveSymbol removes the GuardGeneratorTask_-1.nOffset, GuardGeneratorTask_-1.isReset script symbols from the seeded table"
+    ],
+    "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0).",
+    "limitations": [
+     "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "CutScene_UnregisterVarsHandler",
+   "address": "0x004F5050",
+   "module": "cutscene",
+   "source": "src/cutscene/CutScene_UnregisterVarsHandler.c",
+   "signature": "void CutScene_UnregisterVarsHandler(CutScene * cutScene)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_CutScene_UnregisterVarsHandler.py::test_CutScene_UnregisterVarsHandler_keeps_symbols_when_inactive",
+    "tests/native/test_CutScene_UnregisterVarsHandler.py::test_CutScene_UnregisterVarsHandler_removes_its_symbols"
+   ],
+   "test_files": [
+    "tests/native/test_CutScene_UnregisterVarsHandler.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_CutScene_UnregisterVarsHandler.py::test_CutScene_UnregisterVarsHandler_keeps_symbols_when_inactive": "handwritten",
+    "tests/native/test_CutScene_UnregisterVarsHandler.py::test_CutScene_UnregisterVarsHandler_removes_its_symbols": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_CutScene_UnregisterVarsHandler.py"
+    ],
+    "fakes": [
+     "tests/native/test_CutScene_UnregisterVarsHandler.py"
+    ],
+    "direct_check": [
+     "tests/native/test_CutScene_UnregisterVarsHandler.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_CutScene_UnregisterVarsHandler.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 2,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F5050: CutScene_UnregisterVarsHandler"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/cutscene/CutScene_UnregisterVarsHandler.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "338cab0c6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_CutScene_UnregisterVarsHandler.py::test_CutScene_UnregisterVarsHandler_removes_its_symbols",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004f5050: 004f5050 sub esp, 0xc0; 004f5056 push esi; 004f5057 mov esi, dword ptr [esp + 0xc8]; 004f505e mov al, byte ptr [esi + 0x62]; 004f5061 test al, al; 004f5063 je 0x4f50d5; 004f5065 lea eax, [esp + 4]; 004f5069 push esi; 004f506a push eax; 004f506b call 0x4f1270; 004f5070 lea ecx, [esp + 0xc]; 004f5074 lea edx, [esp + 0x4c]; 004f5078 push ecx; 004f5079 push 0x53ba44; 004f507e push edx; 004f507f mov byte ptr [esi + 0x62], 0; 004f5083 call 0x4a53b3; 004f5088 lea eax, [esp + 0x58]; 004f508c push eax; 004f508d call 0x4b80a0; 004f5092 lea ecx, [esp + 0x1c]; 004f5096 lea edx, [esp + 0x5c]; 004f509a push ecx; 004f509b push 0x53c804; 004f50a0 push edx; 004f50a1 call 0x4a53b3; 004f50a6 lea eax, [esp + 0x68]; 004f50aa push eax; 004f50ab call 0x4b80a0; 004f50b0 lea ecx, [esp + 0x2c]; 004f50b4 lea edx, [esp + 0x6c]; 004f50b8 push ecx; 004f50b9 push 0x541254; 004f50be push edx; 004f50bf call 0x4a53b3; 004f50c4 lea eax, [esp + 0x78]; 004f50c8 push eax; 004f50c9 call 0x4b80a0; 004f50ce add esp, 0x38; 004f50d1 mov byte ptr [esi + 0x62], 0; 004f50d5 pop esi; 004f50d6 add esp, 0xc0; 004f50dc ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+    "fixture_provenance": "tests/native/test_CutScene_UnregisterVarsHandler.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.isFinished, GuardGeneratorTask_-1.nTick and one unrelated symbol, a Mem-block task whose +0x62 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+    "observables": [
+     "eax (void return) versus retail",
+     "the activation flag at task+0x62",
+     "the seeded script symbol table entries removed and the unrelated symbol kept"
+    ],
+    "side_effects": [
+     "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+     "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.isFinished, GuardGeneratorTask_-1.nTick script symbols from the seeded table"
+    ],
+    "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0).",
+    "limitations": [
+     "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -294461,8 +295586,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 897,
-  "VERIFIED_oracle_bucket": 897,
+  "VERIFIED_total": 906,
+  "VERIFIED_oracle_bucket": 906,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -294470,7 +295595,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2553
+  "total_records": 2562
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -294484,7 +295609,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 897,
+  "VERIFIED": 906,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
