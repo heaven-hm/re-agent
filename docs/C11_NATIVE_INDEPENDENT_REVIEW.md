@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1062 |
-| - oracle bucket | 1062 |
+| VERIFIED (total) | 1070 |
+| - oracle bucket | 1070 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1062 |
+| VERIFIED | 1070 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12820,6 +12820,102 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `AlarmControl_Deactivate` @ `0x00440B20`
+
+- Source: `src/world/AlarmControl_Deactivate.c`
+- Test: `tests/native/test_AlarmControl_Deactivate.py::test_AlarmControl_Deactivate_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x00440B20 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2A8, clears it after Task_GetName and removes the 3 script symbol(s) isTrigger, isAlarm, nTriggerLastTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00440BDC.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `Elevator_Deactivate` @ `0x0043E0A0`
+
+- Source: `src/world/Elevator_Deactivate.c`
+- Test: `tests/native/test_Elevator_Deactivate.py::test_Elevator_Deactivate_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x0043E0A0 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x1C0, clears it after Task_GetName and removes the 8 script symbol(s) vFloor, vLastFloor, isWantedFloor0..9, nInactive, nWantedFloor, isMoving, isStart, isStop through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043E1E6.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `Generator_Deactivate` @ `0x0043B790`
+
+- Source: `src/generator/Generator_Deactivate.c`
+- Test: `tests/native/test_Generator_Deactivate.py::test_Generator_Deactivate_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x0043B790 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x23D, clears it after Task_GetName and removes the 2 script symbol(s) isOn, nBackupTimer through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043B827.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `GenericTBA_RemoveSymbols` @ `0x004483F0`
+
+- Source: `src/object/GenericTBA_RemoveSymbols.c`
+- Test: `tests/native/test_GenericTBA_RemoveSymbols.py::test_GenericTBA_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x004483F0 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x248, clears it after Task_GetName and removes the 5 script symbol(s) isInUse, isLastInUse, isOn, isFinished, isFinishedThisTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x004484EE.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `Radio_Deactivate` @ `0x0043B250`
+
+- Source: `src/radio/Radio_Deactivate.c`
+- Test: `tests/native/test_Radio_Deactivate.py::test_Radio_Deactivate_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x0043B250 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x241, clears it after Task_GetName and removes the 1 script symbol(s) isOn through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043B2C9.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `SCameraControl_RemoveSymbols` @ `0x00440F30`
+
+- Source: `src/scameracontrol/SCameraControl_RemoveSymbols.c`
+- Test: `tests/native/test_SCameraControl_RemoveSymbols.py::test_SCameraControl_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x00440F30 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2A1, clears it after Task_GetName and removes the 1 script symbol(s) isDetection through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00440FA9.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `Siren_RemoveSymbols` @ `0x00449710`
+
+- Source: `src/world/Siren_RemoveSymbols.c`
+- Test: `tests/native/test_Siren_RemoveSymbols.py::test_Siren_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x00449710 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2D2, clears it after Task_GetName and removes the 2 script symbol(s) isOn, isLastOn through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x004497A7.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `Terminal_RemoveSymbols` @ `0x00443B80`
+
+- Source: `src/terminal/Terminal_RemoveSymbols.c`
+- Test: `tests/native/test_Terminal_RemoveSymbols.py::test_Terminal_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x00443B80 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x248, clears it after Task_GetName and removes the 5 script symbol(s) isInUse, isLastInUse, isOn, isHacked, isHackedThisTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00443C7E.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -12922,7 +13018,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2459 retail-evidenced functions; only the entries
+1. Manually inspect the 2467 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

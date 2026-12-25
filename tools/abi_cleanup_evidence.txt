@@ -1029,3 +1029,11 @@ GlowTask_Init	0x004E9480	cdecl	c3 at 0x004E94CD -- bare ret, the caller pops the
 TerraDraw_Init	0x004E82C0	cdecl	c3 at 0x004E830D -- bare ret, the caller pops the leftover words (void TerraDraw_Init(void))
 ParticleSystem_Init	0x00530C80	cdecl	c3 at 0x00530CCE -- bare ret, the caller pops the leftover words (void ParticleSystem_Init(void))
 SoundSysMicrophone_Init	0x004EBC60	cdecl	c3 at 0x004EBCC6 -- bare ret, the caller pops the leftover words (void SoundSysMicrophone_Init(void))
+AlarmControl_Deactivate	0x00440B20	cdecl	c3 at 0x00440BDC -- plain ret, caller cleans the one argument
+Elevator_Deactivate	0x0043E0A0	cdecl	c3 at 0x0043E1E6 -- plain ret, caller cleans the one argument
+Generator_Deactivate	0x0043B790	cdecl	c3 at 0x0043B827 -- plain ret, caller cleans the one argument
+GenericTBA_RemoveSymbols	0x004483F0	cdecl	c3 at 0x004484EE -- plain ret, caller cleans the one argument
+Radio_Deactivate	0x0043B250	cdecl	c3 at 0x0043B2C9 -- plain ret, caller cleans the one argument
+SCameraControl_RemoveSymbols	0x00440F30	cdecl	c3 at 0x00440FA9 -- plain ret, caller cleans the one argument
+Siren_RemoveSymbols	0x00449710	cdecl	c3 at 0x004497A7 -- plain ret, caller cleans the one argument
+Terminal_RemoveSymbols	0x00443B80	cdecl	c3 at 0x00443C7E -- plain ret, caller cleans the one argument
