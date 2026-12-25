@@ -17,8 +17,9 @@
 
 void Sound_LoadResourceEntry(ResourceEntry * resourceEntry)
 {
+  rt_native_method_enter(0x004E67B0u, "Sound_LoadResourceEntry", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(resourceEntry)));
   uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(resourceEntry));
-  Sound_Load(((void *)igi_ptr((uintptr_t)(*entry))),entry[1]);
+  Sound_Load(((void *)igi_ptr((uintptr_t)(*entry))));
   return;
 
 }

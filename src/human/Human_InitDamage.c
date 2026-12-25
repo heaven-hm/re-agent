@@ -17,12 +17,13 @@
 
 void Human_InitDamage(Human * human2, HitAnims * hitAnims)
 {
-  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
-  uint32_t zones = (uint32_t)igi_guest_addr((const void *)(hitAnims));
+  rt_native_method_enter(0x00489C30u, "Human_InitDamage", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(hitAnims)));
+  int32_t human = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
+  uint32_t zones = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((hitAnims)))));
   *((uint32_t *)igi_ptr((uintptr_t)((human + 600)))) = 0x3f800000;
   *((uint32_t *)igi_ptr((uintptr_t)((human + 0x25c)))) = zones;
-  Human_ResetDamage((Human *)(uintptr_t)(human));
-  *(uint32_t *)(uintptr_t)(int64_t)((human + 0x2e8)) = 0xffffffff;
+  Human_ResetDamage(((Human *)igi_ptr((uintptr_t)((human)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((human + 0x2e8)))) = 0xffffffff;
   return;
 
 }

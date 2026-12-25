@@ -1,0 +1,127 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ComputerMenu_Init_registers_its_task_type_and_handlers-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 5568808,
+      "bytes": "8101"
+     },
+     {
+      "addr": 5570356,
+      "bytes": "01"
+     },
+     {
+      "addr": 5570740,
+      "bytes": "01"
+     },
+     {
+      "addr": 5571124,
+      "bytes": "01"
+     },
+     {
+      "addr": 5573044,
+      "bytes": "01"
+     },
+     {
+      "addr": 6020520,
+      "bytes": "0000"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "e0ab4600"
+     },
+     {
+      "addr": 11104480,
+      "bytes": "30ac4600"
+     },
+     {
+      "addr": 11106016,
+      "bytes": "20ae4600"
+     },
+     {
+      "addr": 11113696,
+      "bytes": "30ae4600"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "08fa53003c00000081010000"
+     },
+     {
+      "addr": 11493108,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11493124,
+      "bytes": "0001"
+     },
+     {
+      "addr": 11493128,
+      "bytes": "ffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "070c2d413c8766f87b1552a06ec24edac78dbf80fbcd4c0eeebc49a04c146bcd",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 5568808,
+      "bytes": "8101"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMenu_Init:0",
+    "test_node": "tests/native/test_ComputerMenu_Init.py::test_ComputerMenu_Init_registers_its_task_type_and_handlers"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "d1dc302083ccbaee64c2e277cc30a50856e9e0621915c5adf45aa776b61272b1",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T18:58:13Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "86327b3e2207517021c00df382fae7f2146e2aa06dc3904885786ed9574f11b4",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@be507e45c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4631392,
+  "arg_is_ptr": [],
+  "module": "menu",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void ComputerMenu_Init(void)",
+  "source": "src/menu/ComputerMenu_Init.c",
+  "symbol": "ComputerMenu_Init"
+ }
+}

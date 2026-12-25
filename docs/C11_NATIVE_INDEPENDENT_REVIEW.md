@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1166 |
-| - oracle bucket | 1166 |
+| VERIFIED (total) | 1178 |
+| - oracle bucket | 1178 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1166 |
+| VERIFIED | 1178 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14068,6 +14068,150 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Single menu type and handler.
 - Notes: 
 
+### `ComputerStartup_Open` @ `0x004663D0`
+
+- Source: `src/menu/ComputerStartup_Open.c`
+- Test: `tests/native/test_ComputerStartup_Open.py::test_ComputerStartup_Open_registers_its_task_type_and_render_method`
+- Oracle provenance: Retail 004663D0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x90 and name 0x53F540 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x53F520, registers the draw event through Screen_GetDrawEvent (0x4E7530) with 0x466CF0 (ComputerStartup_Draw), slot 1 (0x466C90 ComputerStartup_Run) and slot 2 (0x466360 ComputerStartup_Delete), creates the render method at 0x5BDC54 through RenderMode_CreateMethod (0x4B0E70), pushes the mode, method and 0x466480 (ComputerStartup_Render) to RenderMode_SetMethod (0x4B0EC0) using Direct3D_GetRenderMode (0x4950E0) for the mode, and registers the primitive at 0x5BDC50 through Primitive_Register (0x4978D0) with the handler 0x466C60 (ComputerStartup_SortDraw) through Primitive_SetHandler (0x4978F0). The decompiled body built the slot types from uninitialised host locals, passed one argument to RenderMode_SetMethod where retail pushes three, and passed bare callbacks; the body now passes the 16-bit type global, the three arguments and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerStartup_Open.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7, the Direct3D render-mode global 0x005CA0E0 to mode 1 and render mode 1 active (id word plus used byte at 0x00A950A0 + 0x208 + 0x204), then compares the type global 0x0053F520, the method and primitive handles 0x005BDC54 / 0x005BDC50, the render-method and render-mode tables, the type-table fields and the handler rows/flags for slots 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail, the render-method and render-mode tables for the two natives that install a method
+- Side effects: TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerMenu_Init` @ `0x0046AB60`
+
+- Source: `src/menu/ComputerMenu_Init.c`
+- Test: `tests/native/test_ComputerMenu_Init.py::test_ComputerMenu_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0046AB60 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x3C and name 0x53FA08 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BDDA8, registers slot 0 (0x46ABE0 ComputerMenu_Create), slot 1 (0x46AC30 ComputerMenu_Run), slot 2 (0x46AE20 ComputerMenu_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46AE30 (ComputerMenu_Draw), then calls Alias_Set (0x4B12F0) with the COMPUTER and LOCAL:\computer strings at 0x53F9EC and 0x53F9F8. The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerMenu_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7 with an empty file-device table, then compares the type global 0x005BDDA8, the type-table fields and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail, the render-method and render-mode tables for the two natives that install a method
+- Side effects: TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerButtonItem_Init` @ `0x0046B510`
+
+- Source: `src/menu/ComputerButtonItem_Init.c`
+- Test: `tests/native/test_ComputerButtonItem_Init.py::test_ComputerButtonItem_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0046B510 calls MenuItem_GetType (0x505C80), pushes the parent, size 0x94 and name 0x53FD70 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BE2B4, registers slot 0 and slot 1 with 0x4D3710 (Task_Nothing), slot 2 with 0x46B5A0 (ComputerButtonItem_Delete), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46B5C0 (ComputerButtonItem_Draw) and the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x46B940 (ComputerItem_AddToList). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerButtonItem_Init.py seeds the menu-item type global 0x0054E720 to 0x0181, the list-event byte 0x0054E70B to 0x12 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BE2B4, the type-table fields and the handler rows/flags for slots 0, 1, 2, 7 and 0x12.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail, the render-method and render-mode tables for the two natives that install a method
+- Side effects: TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `TransparencyList_Init` @ `0x00531FA0`
+
+- Source: `src/transparencylist/TransparencyList_Init.c`
+- Test: `tests/native/test_TransparencyList_Init.py::test_TransparencyList_Init_registers_its_task_type_and_primitives`
+- Oracle provenance: Retail 00531FA0 loads the parent word from 0x54875C, pushes 0,0,parent,size 0x80 and name 0x54F8C4 to TaskType_New (0x401900) and stores the type at 0x54F884, registers slot 4 (0x532140 TransparencyList_Render) and slot 2 (0x531F60 TransparencyList_Delete), registers the primitives at 0x54F8A8 and 0x54F888 through Primitive_Register (0x4978D0) into 0xC28F90 and 0xC28F94, installs 0x532100 (TransparencyList_Start) as the handler of the second primitive through Primitive_SetHandler (0x4978F0), and pushes the mode, the first primitive handle and 0x532030 (TransparencyList_Draw) to RenderMode_SetMethod (0x4B0EC0) with the mode from Direct3D_GetRenderMode (0x4950E0). The decompiled body built the slot types from uninitialised host locals, passed one argument to RenderMode_SetMethod where retail pushes three, and passed bare callbacks; the body now passes the 16-bit type global, the three arguments and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_TransparencyList_Init.py seeds the parent type global 0x0054875C to 0x0181, the Direct3D render-mode global 0x005CA0E0 to mode 1, render mode 1 active, the two primitive name strings at 0x0054F8A8 and 0x0054F888 and an empty render-method table, then compares the type global 0x0054F884, the primitive handles 0x00C28F90 / 0x00C28F94, the render-method and render-mode tables, the type-table fields and the handler rows/flags for slots 2 and 4.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail, the render-method and render-mode tables for the two natives that install a method
+- Side effects: TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Human_SendPosition` @ `0x00463080`
+
+- Source: `src/human/Human_SendPosition.c`
+- Test: `tests/native/test_Human_SendPosition.py::test_Human_SendPosition_dispatches_the_position_message`
+- Oracle provenance: 00463080 sub esp, 0x28; 00463083 mov eax, dword ptr [esp + 0x2c]; 00463087 push esi; 00463088 push edi; 00463089 mov ecx, 6; 0046308e lea esi, [eax + 0x20]; 00463091 lea edi, [esp + 0x10]; 00463095 mov dword ptr [esp + 8], eax; 00463099 mov eax, dword ptr [eax + 0xa0]; 0046309f rep movsd dword ptr es:[edi], dword ptr [esi]; 004630a1 mov dword ptr [esp + 0x28], eax; 004630a5 xor edi, edi; 004630a7 call 0x4168b0; 004630ac cmp dword ptr [eax], 0; 004630af jle 0x463101; 004630b1 push ebx; 004630b2 mov esi, 8; 004630b7 call 0x4168b0; 004630bc mov ecx, dword ptr [eax + esi]; 004630bf xor edx, edx; 004630c1 mov dx, word ptr [ecx + 0x1c]; 004630c5 mov ebx, edx; 004630c7 call 0x4167d0; 004630cc and eax, 0xff; 004630d1 lea ecx, [esp + 0xc]; 004630d5 push ecx; 004630d6 lea eax, [eax + eax*2]; 004630d9 shl eax, 7; 004630dc add ebx, eax; 004630de mov ebx, dword ptr [ebx*4 + 0xa96ae0]; 004630e5 call 0x4168b0; 004630ea mov edx, dword ptr [eax + esi]; 004630ed push edx; 004630ee call ebx; 004630f0 add esp, 8; 004630f3 inc edi; 004630f4 add esi, 4; 004630f7 call 0x4168b0; 004630fc cmp edi, dword ptr [eax]; 004630fe jl 0x4630b7; 00463100 pop ebx; 00463101 pop edi; 00463102 pop esi; 00463103 add esp, 0x28; 00463106 ret
+- Fixture provenance: tests/native/test_Human_SendPosition.py seeds a 0x100-byte human (position dwords at +0x20..0x34, world id at +0xa0), a task list at globalData_0057baa0 (count 1, task pointer at slot 8), a task with its 16-bit type at +0x1c, the game event byte at 0x00539540, and the 0x00A96AE0 handler-table entry for (event & 0xff)*0x180 + type pointing at AppContext_SethWnd. Two cases change the event slot and type.
+- Observables compared: eax vs retail, handler table entry dispatched with (task, message) - AppContext_SethWnd records the task at 0x005C8BC4, watched recorder global 0x005C8BC4 equals the task on both sides
+- Side effects: task-list iteration reads the count from globalData_0057baa0
+- Test result: 6 cases pass against US retail Unicorn oracle at this head
+- Limitations: the position message frame at the guest stack is not compared byte-wise; the handler observes only the task pointer
+- Notes: Body recovered onto a 0x28-byte guest stack frame (sub esp,0x28); the decompiled body passed the host stack array and dropped the second handler argument (retail pushes the frame before the task: 0x4630D1-0x4630EE).
+
+### `ComputerMap_LookAtTask` @ `0x00469CC0`
+
+- Source: `src/menu/ComputerMap_LookAtTask.c`
+- Test: `tests/native/test_ComputerMap_LookAtTask.py::test_ComputerMap_LookAtTask_dispatches_and_looks_at_the_map`
+- Oracle provenance: 00469cc0 sub esp, 0x58; 00469cc3 mov eax, dword ptr [esp + 0x60]; 00469cc7 xor ecx, ecx; 00469cc9 lea edx, [esp]; 00469ccd mov dword ptr [esp + 0x50], 0; 00469cd5 mov cx, word ptr [eax + 0x1c]; 00469cd9 push edx; 00469cda push eax; 00469cdb call dword ptr [ecx*4 + 0xa994e0]; 00469ce2 mov ecx, dword ptr [esp + 0x64]; 00469ce6 lea eax, [esp + 8]; 00469cea push eax; 00469ceb push ecx; 00469cec call 0x469d00; 00469cf1 add esp, 0x68; 00469cf4 ret
+- Fixture provenance: tests/native/test_ComputerMap_LookAtTask.py seeds an 0x80-byte computer map with floats at +0x4c/+0x58/+0x64, a task with its 16-bit type at +0x1c, and the 0x00A994E0 table slot for that type pointing at AppContext_SethWnd (records the task at 0x005C8BC4); ComputerMap_LookAt runs on the frame's Vec3d and its three double globals at 0x005BDD78 are watched.
+- Observables compared: eax vs retail, 0x00A994E0 handler entry dispatched with (task, frame) - AppContext_SethWnd records the task, the three ComputerMap_LookAt output doubles at 0x005BDD78 vs retail
+- Side effects: frame dword at +0x50 cleared before the handler call
+- Test result: 6 cases pass against US retail Unicorn oracle at this head
+- Limitations: the 0x58-byte frame is a guest stack address; the handler observes only the task and the frame's Vec3d is zero on both sides in this fixture, so a store into the frame would not be distinguished from an untouched one
+- Notes: Body recovered onto a 0x58-byte guest stack frame; the decompiled body used a host array and a raw indirect call through the 0x00A994E0 table (0x469CDB).
+
+### `Grid_UpdateRow` @ `0x004B7730`
+
+- Source: `src/render/Grid_UpdateRow.c`
+- Test: `tests/native/test_Grid_UpdateRow.py::test_Grid_UpdateRow_advance_row`
+- Oracle provenance: Retail recomputes the x offset of one grid row: a fixed-width grid (mode 0) advances by the sprite frame width, an advance grid (mode 1) advances by the frame advance or the glyph table, and the result is stored into the row's width word. The host-width cell read was rewritten through igi_ptr. 004b7730 push ecx; 004b7731 push ebx; 004b7732 mov ebx, dword ptr [esp + 0xc]; 004b7736 push ebp; 004b7737 push esi; 004b7738 push edi; 004b7739 mov eax, dword ptr [ebx + 8]; 004b773c movsx edi, word ptr [ebx + 4]; 004b7740 mov edx, edi; 004b7742 mov ecx, dword ptr [eax + 8]; 004b7745 imul edx, dword ptr [esp + 0x1c]; 004b774a mov dword ptr [esp + 0x10], ecx; 004b774e xor esi, esi; 004b7750 lea ecx, [edx + ebx + 0x10]; 004b7754 xor ebp, ebp; 004b7756 mov dword ptr [esp + 0x18], ecx; 004b775a mov ecx, dword ptr [ebx]; 004b775c test ecx, ecx; 004b775e jne 0x4b7797; 004b7760 push eax; 004b7761 call 0x4b6ce0; 004b7766 add esp, 4; 004b7769 xor ecx, ecx; 004b776b test edi, edi; 004b776d jle 0x4b7786; 004b776f mov edx, dword ptr [esp + 0x18]; 004b7773 cmp byte ptr [ecx + edx], 0; 004b7777 je 0x4b777f; 004b7779 add esi, eax; 004b777b mov ebp, esi; 004b777d jmp 0x4b7781
+- Fixture provenance: tests/native/test_Grid_UpdateRow.py builds a two-column grid over a one-frame sprite (width 5, advance 3) with a mixed zero/non-zero cell row, run in both modes.
+- Observables compared: eax versus retail, the grid row width word after the call versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Two rows only; the glyph table behind the advance mode is zeroed.
+- Notes: 
+
+### `HumanAI_ClearMove` @ `0x0044FF40`
+
+- Source: `src/human/HumanAI_ClearMove.c`
+- Test: `tests/native/test_HumanAI_ClearMove.py::test_HumanAI_ClearMove_clears_the_queued_move_flag`
+- Oracle provenance: Retail empties the move queue through HumanAI_ClearMoveQueue, then when the queued-move flag at +0x3e4a is set it drops the task reference at +0x3e4c and clears both fields. The host-width accesses were rewritten through igi_ptr. 0044ff40 push esi; 0044ff41 mov esi, dword ptr [esp + 8]; 0044ff45 push esi; 0044ff46 call 0x44ff80; 0044ff4b mov al, byte ptr [esi + 0x3e4a]; 0044ff51 add esp, 4; 0044ff54 test al, al; 0044ff56 je 0x44ff7c; 0044ff58 mov eax, dword ptr [esi + 0x3e4c]; 0044ff5e test eax, eax; 0044ff60 je 0x44ff75; 0044ff62 push eax; 0044ff63 call 0x401b20; 0044ff68 add esp, 4; 0044ff6b mov dword ptr [esi + 0x3e4c], 0; 0044ff75 mov byte ptr [esi + 0x3e4a], 0; 0044ff7c pop esi; 0044ff7d ret
+- Fixture provenance: tests/native/test_HumanAI_ClearMove.py seeds a 0x4000-byte HumanAI with an empty queue head at +0xe0, plus a second case with the queued-move flag set.
+- Observables compared: eax versus retail, the HumanAI queue and move fields after the call versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: An empty move queue; a populated queue would need the free-list at 0x0058A9C8 seeded.
+- Notes: 
+
+### `Human_InitDamage` @ `0x00489C30`
+
+- Source: `src/human/Human_InitDamage.c`
+- Test: `tests/native/test_Human_InitDamage.py::test_Human_InitDamage_initialises_the_damage_fields`
+- Oracle provenance: Retail stores 1.0f at +0x258, the HitAnims pointer at +0x25c, runs Human_ResetDamage over the 17 damage zones and marks the zone id at +0x2e8 as empty (-1). The host-width store was rewritten through igi_ptr. 00489c30 mov eax, dword ptr [esp + 8]; 00489c34 push esi; 00489c35 mov esi, dword ptr [esp + 8]; 00489c39 push esi; 00489c3a mov dword ptr [esi + 0x258], 0x3f800000; 00489c44 mov dword ptr [esi + 0x25c], eax; 00489c4a call 0x489e30; 00489c4f add esp, 4; 00489c52 mov dword ptr [esi + 0x2e8], 0xffffffff; 00489c5c pop esi; 00489c5d ret
+- Fixture provenance: tests/native/test_Human_InitDamage.py seeds a 0x400-byte Human and a 0x200-byte HitAnims block of zeroed zone records.
+- Observables compared: eax versus retail, the Human damage fields after the call versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Zeroed HitAnims zones: the zone table holds no real damage records.
+- Notes: 
+
+### `Script_ClearRefs` @ `0x004BAA90`
+
+- Source: `src/script/Script_ClearRefs.c`
+- Test: `tests/native/test_Script_ClearRefs.py::test_Script_ClearRefs_clears_the_matching_reference`
+- Oracle provenance: Retail walks the symbol reference list headed by the pointer word at 0x00A43E90 and zeroes the reference word at +8 of every node that names the given symbol. The host-width pointer casts were rewritten through igi_ptr. 004baa90 mov ecx, dword ptr [0xa43e90]; 004baa96 xor edx, edx; 004baa98 mov eax, dword ptr [ecx]; 004baa9a cmp eax, edx; 004baa9c je 0x4baab4; 004baa9e push esi; 004baa9f mov esi, dword ptr [esp + 8]; 004baaa3 cmp dword ptr [ecx + 8], esi; 004baaa6 jne 0x4baaab; 004baaa8 mov dword ptr [ecx + 8], edx; 004baaab mov ecx, eax; 004baaad mov eax, dword ptr [eax]; 004baaaf cmp eax, edx; 004baab1 jne 0x4baaa3; 004baab3 pop esi; 004baab4 ret
+- Fixture provenance: tests/native/test_Script_ClearRefs.py seeds a two-node list whose head names 0x0045A2B0 and passes that symbol.
+- Observables compared: eax versus retail, the reference list words after the walk versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: A two-node list with one matching reference.
+- Notes: 
+
+### `crt_strncat` @ `0x005169B0`
+
+- Source: `src/core/crt_strncat.c`
+- Test: `tests/native/test_crt_strncat.py::test_crt_strncat_appends_at_most_num_bytes`
+- Oracle provenance: Retail returns destination untouched when num is 0; otherwise it scans to the end of destination, copies at most num bytes of source stopping at its NUL, writes the terminator and returns destination. The size_t count was retyped uint32_t (the 32-bit Win32 size_t) and the misdecompiled dword-copy body was replaced with the byte-equivalent loop. 005169b0 mov ecx, dword ptr [esp + 0xc]; 005169b4 push edi; 005169b5 test ecx, ecx; 005169b7 je 0x516a64; 005169bd mov edi, dword ptr [esp + 8]; 005169c1 push esi; 005169c2 test edi, 3; 005169c8 push ebx; 005169c9 je 0x5169da; 005169cb mov al, byte ptr [edi]; 005169cd inc edi; 005169ce test al, al; 005169d0 je 0x516a0b; 005169d2 test edi, 3; 005169d8 jne 0x5169cb; 005169da mov eax, dword ptr [edi]; 005169dc mov edx, 0x7efefeff; 005169e1 add edx, eax; 005169e3 xor eax, 0xffffffff; 005169e6 xor eax, edx; 005169e8 add edi, 4; 005169eb test eax, 0x81010100; 005169f0 je 0x5169da; 005169f2 mov eax, dword ptr [edi - 4]; 005169f5 test al, al; 005169f7 je 0x516a18; 005169f9 test ah, ah; 005169fb je 0x516a13; 005169fd test eax, 0xff0000; 00516a02 je 0x516a0e; 00516a04 test eax, 0xff000000; 00516a09 jne 0x5169da; 00516a0b dec edi; 00516a0c jmp 0x516a1b
+- Fixture provenance: tests/native/test_crt_strncat.py appends "defg" to "abc" with num 3, and repeats with num 0.
+- Observables compared: eax (destination) versus retail, the destination buffer after the append versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Two cases: one truncated append and the num 0 guard.
+- Notes: 
+
+### `Sound_LoadResourceEntry` @ `0x004E67B0`
+
+- Source: `src/sound/Sound_LoadResourceEntry.c`
+- Test: `tests/native/test_Sound_LoadResourceEntry.py::test_Sound_LoadResourceEntry`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E67B0: `mov eax,[esp+4]` (the entry) / `mov ecx,[eax+4]` / `mov edx,[eax]` / `push ecx` / `push edx` / `call 0x495F70` (Sound_Load, declared with one parameter) / `add esp,8` / `ret` at 0x004E67C3.
+- Fixture provenance: tests/native/test_Sound_LoadResourceEntry.py seeds a resource entry whose name word points at "gunshot1.wav" and whose second word is 7, then calls with the entry address and watches the entry and the name.
+- Observables compared: the entry and name memory left as retail leaves them, return (void) versus retail
+- Side effects: calls Sound_Load (guest trampoline) with the entry's name pointer
+- Test result: passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_Sound_LoadResourceEntry.py.
+- Limitations: none recorded
+- Notes: call-arity rule: Sound_Load declares one parameter, so the second pushed word is pure and dropped at the call site (tools/call_arity_drop_verified.txt row 0x004E67B0). The drop now cuts at the comma itself, so a wrapped argument list stays a valid call.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14170,7 +14314,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2563 retail-evidenced functions; only the entries
+1. Manually inspect the 2575 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
