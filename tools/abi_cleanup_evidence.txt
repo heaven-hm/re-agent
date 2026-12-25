@@ -854,3 +854,10 @@ Mesh3D_GetModelVertex	0x004D09E0	cdecl	c3 at 0x004D0A4A -- `ret` with no immedia
 ModelLODSettings_Changed	0x004EDB60	cdecl	c3 at 0x004EDBC2 -- `ret` with no immediate, cdecl
 Scene_SetRect	0x00497680	cdecl	c3 at 0x004976FC -- `ret` with no immediate, cdecl
 Contact_Classify	0x004FC870	cdecl	c3 at 0x004FC8DD -- `ret` with no immediate, cdecl
+GraphStream_WriteUByte	0x004FA4E0	cdecl	c3 at 0x004FA513 -- bare `ret`, caller pops the 2 argument(s)
+GraphStream_WriteUShort	0x004FA560	cdecl	c3 at 0x004FA595 -- bare `ret`, caller pops the 2 argument(s)
+GraphStream_WriteShort	0x004FA5A0	cdecl	c3 at 0x004FA5D5 -- bare `ret`, caller pops the 2 argument(s)
+GraphStream_WriteUInt	0x004FA5E0	cdecl	c3 at 0x004FA617 -- bare `ret`, caller pops the 2 argument(s)
+GraphStream_WriteDouble	0x004FA6A0	cdecl	c3 at 0x004FA6DF -- bare `ret`, caller pops the 3 argument(s)
+GraphStream_WriteVec3d	0x004FA6E0	cdecl	c3 at 0x004FA720 -- bare `ret`, caller pops the 2 argument(s)
+GraphStream_ReadVec3d	0x004FA910	cdecl	c3 at 0x004FA94B -- bare `ret`, caller pops the 2 argument(s)
