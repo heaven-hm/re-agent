@@ -1104,3 +1104,9 @@ HumanState_Update10	0x00409C90	cdecl	c3 at 0x00409CBF -- `ret` with no immediate
 Human_LinesHitBounds	0x0045F580	cdecl	c3 at 0x0045F7EC -- `ret` with no immediate, cdecl
 BoneObj_AnimPositionCB	0x004D4840	cdecl	c3 at 0x004D4B5A -- `ret` with no immediate, cdecl
 HumanState_Update11	0x00409E80	cdecl	c3 at 0x00409EAF -- `ret` with no immediate, cdecl
+Hermite_Init	0x00518130	cdecl	c3 at 0x00518186 -- `ret` with no immediate, cdecl
+PointLightObj_Push	0x00531200	cdecl	c3 at 0x00531218 -- `ret` with no immediate, cdecl
+SkyDome_Color	0x0052CE90	cdecl	c3 at 0x0052CF92 -- `ret` with no immediate, cdecl
+SoundGraph_Eval	0x004E7030	cdecl	c3 at 0x004E7128 -- `ret` with no immediate, cdecl
+CellMask_TestRect	0x004E5BA0	cdecl	c3 at 0x004E5C85 -- `ret` with no immediate, cdecl
+Matrix_SetYAxis	0x00414A60	cdecl	c3 at 0x00414E1F -- `ret` with no immediate, cdecl

@@ -320118,6 +320118,691 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "Hermite_Init",
+   "address": "0x00518130",
+   "module": "misc",
+   "source": "src/misc/Hermite_Init.c",
+   "signature": "uint32_t Hermite_Init(double * param1, uint32_t param2, uint32_t param3, double param4, double param5, double param6)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Hermite_Init.py::test_Hermite_Init_hermite_curve_through_unit_tangents",
+    "tests/native/test_Hermite_Init.py::test_Hermite_Init_hermite_curve_with_half_steps"
+   ],
+   "test_files": [
+    "tests/native/test_Hermite_Init.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Hermite_Init.py::test_Hermite_Init_hermite_curve_through_unit_tangents": "handwritten",
+    "tests/native/test_Hermite_Init.py::test_Hermite_Init_hermite_curve_with_half_steps": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Hermite_Init.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Hermite_Init.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Hermite_Init.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00518130: Hermite_Init"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/Hermite_Init.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "1d6563f3e",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Hermite_Init.py::test_Hermite_Init_hermite_curve_through_unit_tangents",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518130, executed in the Unicorn oracle.",
+    "fixture_provenance": "The output buffer at 0x00B00000 receives the four end values: retail stores the third double at +0x00, the two 32-bit halves of the first double at +0x08/+0x0C, (2*first - 2*second) + third + fourth at +0x10 and (3*second - 3*first) - 2*third - fourth at +0x18.",
+    "observables": [
+     "out+0x00..out+0x1F",
+     "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "PointLightObj_Push",
+   "address": "0x00531200",
+   "module": "misc",
+   "source": "src/misc/PointLightObj_Push.c",
+   "signature": "void PointLightObj_Push(PointLightObj * pointLightObj)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_PointLightObj_Push.py::test_PointLightObj_Push_push_forwards_position_colour_and_range",
+    "tests/native/test_PointLightObj_Push.py::test_PointLightObj_Push_push_into_occupied_pool_slot"
+   ],
+   "test_files": [
+    "tests/native/test_PointLightObj_Push.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_PointLightObj_Push.py::test_PointLightObj_Push_push_forwards_position_colour_and_range": "handwritten",
+    "tests/native/test_PointLightObj_Push.py::test_PointLightObj_Push_push_into_occupied_pool_slot": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_PointLightObj_Push.py"
+    ],
+    "watch": [
+     "tests/native/test_PointLightObj_Push.py"
+    ],
+    "direct_check": [
+     "tests/native/test_PointLightObj_Push.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_PointLightObj_Push.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00531200: PointLightObj_Push"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/PointLightObj_Push.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "1d6563f3e",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_PointLightObj_Push.py::test_PointLightObj_Push_push_forwards_position_colour_and_range",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00531200, executed in the Unicorn oracle.",
+    "fixture_provenance": "PointLightObj at 0x00B00000 with the Vec3d at +0x20, the Vec3f at +0x68 and the float at +0x74; the active Light_PushPoint at 0x004DA8D0 receives them and fills the pool entry, so the watch covers the pool block and its counters.",
+    "observables": [
+     "0xB03DF0",
+     "0xB03F90",
+     "0xB04200..0xB04227",
+     "0xB04260",
+     "0xB03E00..0xB03E27"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SkyDome_Color",
+   "address": "0x0052CE90",
+   "module": "fx",
+   "source": "src/fx/SkyDome_Color.c",
+   "signature": "uint32_t SkyDome_Color(const float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, float floatValue, float floatValue4)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SkyDome_Color.py::test_SkyDome_Color_skydome_blend_midway_returns_packed_colour",
+    "tests/native/test_SkyDome_Color.py::test_SkyDome_Color_skydome_full_blend_clamps_each_channel"
+   ],
+   "test_files": [
+    "tests/native/test_SkyDome_Color.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SkyDome_Color.py::test_SkyDome_Color_skydome_blend_midway_returns_packed_colour": "handwritten",
+    "tests/native/test_SkyDome_Color.py::test_SkyDome_Color_skydome_full_blend_clamps_each_channel": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SkyDome_Color.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SkyDome_Color.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0052CE90: SkyDome_Color"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/SkyDome_Color.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "1d6563f3e",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SkyDome_Color.py::test_SkyDome_Color_skydome_blend_midway_returns_packed_colour",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052CE90, executed in the Unicorn oracle.",
+    "fixture_provenance": "Four colour triples with blend 0.25 and depth 0.5: retail lerps (c0,c1) and (c2,c3) in single precision, lerps those two by depth and scales each channel by 255.0f before fistp qword. The returned packed colour is checked.",
+    "observables": [
+     "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundGraph_Eval",
+   "address": "0x004E7030",
+   "module": "sound",
+   "source": "src/sound/SoundGraph_Eval.c",
+   "signature": "void SoundGraph_Eval(float * floatPtr, const float * floatPtr2, float floatValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_soundgraph_interpolates_between_neighbours",
+    "tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_soundgraph_position_at_or_above_one_reads_the_last_node"
+   ],
+   "test_files": [
+    "tests/native/test_SoundGraph_Eval.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_soundgraph_interpolates_between_neighbours": "handwritten",
+    "tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_soundgraph_position_at_or_above_one_reads_the_last_node": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SoundGraph_Eval.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundGraph_Eval.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_SoundGraph_Eval.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E7030: SoundGraph_Eval"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundGraph_Eval.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "1d6563f3e",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_soundgraph_interpolates_between_neighbours",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E7030, executed in the Unicorn oracle.",
+    "fixture_provenance": "The graph table at 0x00B01000 holds 0..10: position 0.25 rounds to index 2 (0.25 * 10.0f), the lower node is at 0.2 and the upper at 0.3, so the interpolated value is 2.5.",
+    "observables": [
+     "out+0x00..0x03"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "CellMask_TestRect",
+   "address": "0x004E5BA0",
+   "module": "ai",
+   "source": "src/ai/CellMask_TestRect.c",
+   "signature": "int CellMask_TestRect(CellMask * cellMask, float floatValue, float floatValue2, float floatValue3, float floatValue4)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_cellmask_hit_on_the_seeded_bit",
+    "tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_cellmask_miss_returns_zero_before_the_edge"
+   ],
+   "test_files": [
+    "tests/native/test_CellMask_TestRect.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_cellmask_hit_on_the_seeded_bit": "handwritten",
+    "tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_cellmask_miss_returns_zero_before_the_edge": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_CellMask_TestRect.py"
+    ],
+    "direct_check": [
+     "tests/native/test_CellMask_TestRect.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E5BA0: CellMask_TestRect"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/CellMask_TestRect.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "1d6563f3e",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_cellmask_hit_on_the_seeded_bit",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E5BA0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A CellMask with shift 3 and size 16 whose first bit byte at mask+0x0C is 0x01: the rectangle at (0,0) with zero size lands on column 0, row 0, which is bit 0 of that byte, so retail returns 1.",
+    "observables": [
+     "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Matrix_SetYAxis",
+   "address": "0x00414A60",
+   "module": "core",
+   "source": "src/core/Matrix_SetYAxis.c",
+   "signature": "void Matrix_SetYAxis(float * floatPtr, const Vec3f * dir)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Matrix_SetYAxis.py::test_Matrix_SetYAxis_set_y_axis_for_a_diagonal_direction",
+    "tests/native/test_Matrix_SetYAxis.py::test_Matrix_SetYAxis_set_y_axis_for_a_sideways_direction",
+    "tests/native/test_Matrix_SetYAxis.py::test_Matrix_SetYAxis_set_y_axis_for_a_vertical_direction"
+   ],
+   "test_files": [
+    "tests/native/test_Matrix_SetYAxis.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Matrix_SetYAxis.py::test_Matrix_SetYAxis_set_y_axis_for_a_diagonal_direction": "handwritten",
+    "tests/native/test_Matrix_SetYAxis.py::test_Matrix_SetYAxis_set_y_axis_for_a_sideways_direction": "handwritten",
+    "tests/native/test_Matrix_SetYAxis.py::test_Matrix_SetYAxis_set_y_axis_for_a_vertical_direction": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Matrix_SetYAxis.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Matrix_SetYAxis.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00414A60: Matrix_SetYAxis"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/Matrix_SetYAxis.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "1d6563f3e",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Matrix_SetYAxis.py::test_Matrix_SetYAxis_set_y_axis_for_a_diagonal_direction",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00414A60, executed in the Unicorn oracle.",
+    "fixture_provenance": "Direction (0,0,1) has |z| above 0.95, which takes retail's steep branch: the helper axis is the X axis rotated onto Y and the cross product is normalised through fsqrt and fdivr before the nine matrix dwords are written.",
+    "observables": [
+     "matrix+0x00..matrix+0x23"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -322398,8 +323083,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1137,
-  "VERIFIED_oracle_bucket": 1137,
+  "VERIFIED_total": 1143,
+  "VERIFIED_oracle_bucket": 1143,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -322407,7 +323092,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2787
+  "total_records": 2793
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -322421,7 +323106,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1137,
+  "VERIFIED": 1143,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,
