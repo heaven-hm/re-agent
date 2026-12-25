@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1070 |
-| - oracle bucket | 1070 |
+| VERIFIED (total) | 1076 |
+| - oracle bucket | 1076 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1070 |
+| VERIFIED | 1076 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12916,6 +12916,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
 - Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
 
+### `Graph_GetNodePos` @ `0x004F9770`
+
+- Source: `src/graph/Graph_GetNodePos.c`
+- Test: `tests/native/test_Graph_GetNodePos.py::test_Graph_GetNodePos_rops_and_translates_with_a_quarter_turn`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F9770, executed in the Unicorn oracle.
+- Fixture provenance: Node at (1,2,3) with a holder whose rotation block is the identity and whose origin is (10,20,30) at holder+0x20; the holder's +0x64 flag is set so retail takes the rotation path and adds the matrix origin (100,200,300) at matrix+0x20.
+- Observables compared: out+0x00..out+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Graph_GetWorldPos` @ `0x004F92E0`
+
+- Source: `src/graph/Graph_GetWorldPos.c`
+- Test: `tests/native/test_Graph_GetWorldPos.py::test_Graph_GetWorldPos_plain_group_origin_is_copied`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F92E0, executed in the Unicorn oracle.
+- Fixture provenance: group+0x64 set so retail rotates the group origin (10,20,30) by the identity block at matrix+0x70 and adds the matrix origin (100,200,300).
+- Observables compared: out+0x00..out+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Graph_SetWorldPos` @ `0x004F93B0`
+
+- Source: `src/graph/Graph_SetWorldPos.c`
+- Test: `tests/native/test_Graph_SetWorldPos.py::test_Graph_SetWorldPos_rotated_position_relative_to_the_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F93B0, executed in the Unicorn oracle.
+- Fixture provenance: group+0x64 clear so retail copies the six dwords of pos to group+0x20.
+- Observables compared: group+0x20..group+0x37
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Human_GetBonePos` @ `0x0048A340`
+
+- Source: `src/human/Human_GetBonePos.c`
+- Test: `tests/native/test_Human_GetBonePos.py::test_Human_GetBonePos_identity_bone_transform_adds_the_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0048A340, executed in the Unicorn oracle.
+- Fixture provenance: Bone 0 of the model at human+0x70 sits at (2,4,8); the identity rotation block at human+0x78/+0x84/+0x90 keeps it and the human position at +0x514 adds (0.5,1.5,2.5).
+- Observables compared: out+0x00..out+0x0b
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Smoke_Move` @ `0x00437AD0`
+
+- Source: `src/fx/Smoke_Move.c`
+- Test: `tests/native/test_Smoke_Move.py::test_Smoke_Move_matrix_product_then_delta`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00437AD0, executed in the Unicorn oracle.
+- Fixture provenance: The factor matrix at the MoveArg's +4 slot is the identity, so the smoke axes at smoke+0x130 (2,3,5) pass through unchanged and the delta at the +0 slot (10,20,30) is added into smoke+0x40.
+- Observables compared: smoke+0x40..smoke+0x57
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `FlatWater_ParamsChanged` @ `0x0051D8F0`
+
+- Source: `src/flatwater/FlatWater_ParamsChanged.c`
+- Test: `tests/native/test_FlatWater_ParamsChanged.py::test_FlatWater_ParamsChanged_averages_two_typed_children_and_clamps`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051D8F0, executed in the Unicorn oracle.
+- Fixture provenance: Task 0xBA2018 selects type 7; the child chain head -> child1 -> child2 -> child3 makes Task_FindChild and Task_FindNext visit child1 and child2, whose sums (4,4,4) are divided by the count 2 into 0xBA2008..0xBA2010; the three weights at water+0x80 are clamped: -1.0 to 0.0, 2.0 to 1.0, 0.25 unchanged.
+- Observables compared: 0x00BA2000..0x00BA2013, water+0x80..water+0x8b
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13018,7 +13090,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2467 retail-evidenced functions; only the entries
+1. Manually inspect the 2473 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

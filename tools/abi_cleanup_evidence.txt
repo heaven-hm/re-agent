@@ -1037,3 +1037,9 @@ Radio_Deactivate	0x0043B250	cdecl	c3 at 0x0043B2C9 -- plain ret, caller cleans t
 SCameraControl_RemoveSymbols	0x00440F30	cdecl	c3 at 0x00440FA9 -- plain ret, caller cleans the one argument
 Siren_RemoveSymbols	0x00449710	cdecl	c3 at 0x004497A7 -- plain ret, caller cleans the one argument
 Terminal_RemoveSymbols	0x00443B80	cdecl	c3 at 0x00443C7E -- plain ret, caller cleans the one argument
+Graph_GetNodePos	0x004F9770	cdecl	c3 at 0x004F9852 -- `ret` with no immediate, cdecl
+Graph_GetWorldPos	0x004F92E0	cdecl	c3 at 0x004F9390 -- `ret` with no immediate, cdecl
+Graph_SetWorldPos	0x004F93B0	cdecl	c3 at 0x004F9449 -- `ret` with no immediate, cdecl
+Human_GetBonePos	0x0048A340	cdecl	c3 at 0x0048A438 -- `ret` with no immediate, cdecl
+Smoke_Move	0x00437AD0	cdecl	c3 at 0x00437B81 -- `ret` with no immediate, cdecl
+FlatWater_ParamsChanged	0x0051D8F0	cdecl	c3 at 0x0051DA5D -- `ret` with no immediate, cdecl
