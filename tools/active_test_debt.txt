@@ -20,7 +20,11 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
+<<<<<<< HEAD
 ceiling_active_untested	233
+=======
+ceiling_active_untested	232
+>>>>>>> origin/develop
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -114,9 +118,8 @@ FlatSky_Delete	no tests/native/test_FlatSky_Delete.py and no evidence record; no
 # flatwater: 1
 FlatWater_Delete	no tests/native/test_FlatWater_Delete.py and no evidence record; nothing compares this body against retail
 
-# fx: 10
+# fx: 9
 BandFilter_Delete	no tests/native/test_BandFilter_Delete.py and no evidence record; nothing compares this body against retail
-BulletHole_Delete	no tests/native/test_BulletHole_Delete.py and no evidence record; nothing compares this body against retail
 GlowTask_New	no tests/native/test_GlowTask_New.py and no evidence record; nothing compares this body against retail
 HazeLayer_Delete	no tests/native/test_HazeLayer_Delete.py and no evidence record; nothing compares this body against retail
 LightmapTex_Free	no tests/native/test_LightmapTex_Free.py and no evidence record; nothing compares this body against retail
@@ -240,7 +243,7 @@ PhysicsObj_CreateHandler	no tests/native/test_PhysicsObj_CreateHandler.py and no
 PhysicsObj_DeleteHandler	no tests/native/test_PhysicsObj_DeleteHandler.py and no evidence record; nothing compares this body against retail
 PhysicsObj_RunHandler	no tests/native/test_PhysicsObj_RunHandler.py and no evidence record; nothing compares this body against retail
 
-# qtask: 11
+# qtask: 10
 QTaskList_Add	no tests/native/test_QTaskList_Add.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 QTaskList_New	no tests/native/test_QTaskList_New.py and no evidence record; nothing compares this body against retail
 QvmDis_OpPlain	no tests/native/test_QvmDis_OpPlain.py and no evidence record; nothing compares this body against retail
@@ -248,7 +251,6 @@ Qvm_Free	no tests/native/test_Qvm_Free.py and no evidence record; nothing compar
 Qvm_OpNotImplemented	no tests/native/test_Qvm_OpNotImplemented.py and no evidence record; nothing compares this body against retail
 Qvm_OpPushB	no tests/native/test_Qvm_OpPushB.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 Qvm_OpPushW	no tests/native/test_Qvm_OpPushW.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
-TaskRef_Remove	no tests/native/test_TaskRef_Remove.py and no evidence record; nothing compares this body against retail
 Task_RunScript	no tests/native/test_Task_RunScript.py and no evidence record; nothing compares this body against retail
 Timer_GetMs	no tests/native/test_Timer_GetMs.py and no evidence record; nothing compares this body against retail
 Timer_Open	no tests/native/test_Timer_Open.py and no evidence record; nothing compares this body against retail

@@ -138,30 +138,6 @@ zero passing retail evidence:
 
 - **Stage:** local-stack-array
 
-## FPU_SetTruncate — 0x00498460 — BLOCKED
-
-- **Status:** BLOCKED for activation — withdrawn from `tools/x87_verified_functions.txt`
-  in this change. It *is* differential-tested against the retail x86; what it lacks is
-  the independent review AGENTS.md §11 requires before a manifest may claim it.
-- **Source:** `src/misc/FPU_SetTruncate.c`.
-- **Why:** its retail differential test passes
-  (`tests/test_x87_native_batch.py::test_FPU_SetTruncate_sets_truncate_rounding`,
-  control word `0x037F` -> `0x0F7F`, x87 stack effect 0), and
-  `tests/native/test_FPU_SetTruncate.py` runs that evidence. No record for it exists in
-  `docs/c11_native_independent_review.json`, and an implementation agent may not record
-  its own review. Separately, activating it correlates with a failure in the live-check
-  harness under `IGI_NATIVE_CHECK` (see the capture.c restore analysis), which is another
-  reason not to activate it before review.
-- **Repro:** `python3 tools/igi_verify.py --strict` then
-  `python3 -m pytest tests/native/test_FPU_SetTruncate.py -q`.
-- **Phase:** PERMANENTLY BLOCKED at `x87 / manifest withdrawal` — the native is withdrawn from `tools/x87_verified_functions.txt`; no C11 implementation is compiled,
-  so activation cannot be tested until that stage stops rejecting the body.
-- **Reviewed-by:** Particle-1 (AI agent, Capy) — independent review lane, 2026-12-22. No C11 implementation is compiled for this native: it is withdrawn from `tools/x87_verified_functions.txt`,
-  and the source bridge rejects the body on the `uses-x87` stage, so no differential can exist. Its dedicated
-  test now fails only on the stamp requirement, which is why this record, not a test, is the evidence.
-
-- **Stage:** uses-x87
-
 ## AppContext_SetCompileScripts — 0x0048F1C0 — BLOCKED
 
 - **Status:** BLOCKED — pending independent review (AGENTS.md §11). *Not* blocked on
@@ -3996,16 +3972,6 @@ Members (1):
   about it.
 - **Waits on:** no loop and no call, read from the retail instructions and declared in
   `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004c7290).
-
-## Batch `other` — 1 function(s)
-
-No sample read needed: this batch is one withdrawn native whose
-state is stated in its own section (withdrawal from `tools/x87_verified_functions.txt` plus the
-`uses-x87` rejection).
-
-Members (1):
-
-- `FPU_SetTruncate`
 
 ## Error_SetHandler — 0x004AF860 — BLOCKED
 
