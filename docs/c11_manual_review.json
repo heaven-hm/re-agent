@@ -21524,6 +21524,30 @@
    "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-25"
+  },
+  "FPU_SetTruncate": {
+   "test_node": "tests/native/test_FPU_SetTruncate.py::test_FPU_SetTruncate_sets_truncate_rounding",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00498460: 9b wait; d93d fnstcw word [0x006E5BC4]; 66810d or word [0x006E5BC4], 0x0C00; d92d fldcw word [0x006E5BC4]; c3 ret. Seeded control word 0x037F becomes 0x0F7F in both the saved global and the live FPCW.",
+   "fixture_provenance": "tests/native/test_FPU_SetTruncate.py seeds the saved control-word global 0x006E5BC4 with 0x037F and watches the two bytes at that address; h.check compares the C11 body against the recompiled retail bytes for eax, the watched memory and the FPCW, and the dedicated test then asserts the live FPCW after the C11 call and after the retail Unicorn run are both 0x0F7F. A golden vector tests/golden/misc/FPU_SetTruncate.json recorded from the same run replays the comparison in CI without IGI.EXE.",
+   "observables": [
+    "the two-byte saved control word at 0x006E5BC4 (0x037F -> 0x0F7F) compared against retail",
+    "the live x87 control word (FPCW) of the C11 call and of the retail Unicorn run, both 0x0F7F",
+    "eax is not compared: the recovered signature is void (ret_mask 0)"
+   ],
+   "side_effects": [
+    "the live x87 control word is switched to truncate rounding (bits 10-11 set) and the copy at 0x006E5BC4 is stored with the same value"
+   ],
+   "test_result": "passed at 738a5a2c0: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "only the control word is compared; no floating-point value is computed by this function",
+    "eflags is not compared by the differential harness"
+   ],
+   "notes": "The body reads the live x87 control word, ORs 0x0C00 (truncate rounding) into it, sets it and mirrors it into the guest global 0x006E5BC4, matching retail's fnstcw/or-word/fldcw sequence.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - x87 ledger lane",
+   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",

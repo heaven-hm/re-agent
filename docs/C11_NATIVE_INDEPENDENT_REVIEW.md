@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 962 |
-| - oracle bucket | 962 |
+| VERIFIED (total) | 963 |
+| - oracle bucket | 963 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 962 |
+| VERIFIED | 963 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11620,6 +11620,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `FPU_SetTruncate` @ `0x00498460`
+
+- Source: `src/misc/FPU_SetTruncate.c`
+- Test: `tests/native/test_FPU_SetTruncate.py::test_FPU_SetTruncate_sets_truncate_rounding`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00498460: 9b wait; d93d fnstcw word [0x006E5BC4]; 66810d or word [0x006E5BC4], 0x0C00; d92d fldcw word [0x006E5BC4]; c3 ret. Seeded control word 0x037F becomes 0x0F7F in both the saved global and the live FPCW.
+- Fixture provenance: tests/native/test_FPU_SetTruncate.py seeds the saved control-word global 0x006E5BC4 with 0x037F and watches the two bytes at that address; h.check compares the C11 body against the recompiled retail bytes for eax, the watched memory and the FPCW, and the dedicated test then asserts the live FPCW after the C11 call and after the retail Unicorn run are both 0x0F7F. A golden vector tests/golden/misc/FPU_SetTruncate.json recorded from the same run replays the comparison in CI without IGI.EXE.
+- Observables compared: the two-byte saved control word at 0x006E5BC4 (0x037F -> 0x0F7F) compared against retail, the live x87 control word (FPCW) of the C11 call and of the retail Unicorn run, both 0x0F7F, eax is not compared: the recovered signature is void (ret_mask 0)
+- Side effects: the live x87 control word is switched to truncate rounding (bits 10-11 set) and the copy at 0x006E5BC4 is stored with the same value
+- Test result: passed at 738a5a2c0: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: only the control word is compared; no floating-point value is computed by this function; eflags is not compared by the differential harness
+- Notes: The body reads the live x87 control word, ORs 0x0C00 (truncate rounding) into it, sets it and mirrors it into the guest global 0x006E5BC4, matching retail's fnstcw/or-word/fldcw sequence.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -11722,7 +11734,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2365 retail-evidenced functions; only the entries
+1. Manually inspect the 2366 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
