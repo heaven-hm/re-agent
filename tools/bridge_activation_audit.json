@@ -401,6 +401,34 @@
    "measured": "activated by this rule change only: 2539 -> 2540 active (+1), unsafe-param-type 15 -> 2, with the guard for float-param-converted-to-int holding 12 rows out; standalone bridge runs on IGI.EXE at 484807ef4",
    "test": "tests/native/test_Anim_SetTime.py"
   },
+  "MoveRigidObj_Deactivate": {
+   "address": "0x0051F9E0",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2576)",
+   "test": "tests/native/test_MoveRigidObj_Deactivate.py"
+  },
+  "NoiseQTask_Unregister": {
+   "address": "0x00520350",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2576)",
+   "test": "tests/native/test_NoiseQTask_Unregister.py"
+  },
+  "LevelFlow_Deactivate": {
+   "address": "0x004890F0",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2576)",
+   "test": "tests/native/test_LevelFlow_Deactivate.py"
+  },
+  "MenuScreen_Activate": {
+   "address": "0x00422190",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2576)",
+   "test": "tests/native/test_MenuScreen_Activate.py"
+  },
   "Keys_Install": {
    "address": "0x0048A710",
    "reason": "takes-func-ptr",

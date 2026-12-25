@@ -158,3 +158,7 @@
 0x004FA6E0 GraphStream_WriteVec3d src/graphstream/GraphStream_WriteVec3d.c
 0x004FA560 GraphStream_WriteUShort src/graphstream/GraphStream_WriteUShort.c
 0x004FA5A0 GraphStream_WriteShort src/graphstream/GraphStream_WriteShort.c
+0x004B8A80 Script_GetArgString src/script/Script_GetArgString.c
+0x004298E0 Missile_ReadModelArg src/vehicle/Missile_ReadModelArg.c
+0x00424260 MenuWindow_Changed src/menu/MenuWindow_Changed.c
+0x00419090 MenuManager_RefreshScreen src/menu/MenuManager_RefreshScreen.c

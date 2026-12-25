@@ -15,34 +15,29 @@
  */
 #include "menu.h"
 
-void MenuWindow_ForwardSave(Task * task2)
+void MenuWindow_ForwardSave(Task * obj)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
-  int32_t * ptrVal1;
-  uint32_t uintValue2;
-  int32_t saveEvent;
-  uint32_t * uintPtr4;
-
-  uintPtr4 = *(uint32_t **)(task + 8);
-  if ((*uintPtr4 != 0) && (uintPtr4 != (uint32_t *)0x0)) {
+  rt_native_method_enter(0x0041A120u, "MenuWindow_ForwardSave", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(obj)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
+  uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(task + 8u));
+  if (node != 0u && *(uint32_t *)igi_ptr((uintptr_t)node) != 0u) {
     do {
-      ptrVal1 = (int32_t *)*uintPtr4;
-      if (ptrVal1 == (int32_t *)0x0) {
-        uintValue2 = 0;
+      uint32_t first = *(uint32_t *)igi_ptr((uintptr_t)node);
+      uint32_t value = 0u;
+      if (first != 0u && *(uint32_t *)igi_ptr((uintptr_t)first) != 0u)
+        value = first;
+      *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6E0u + globalData_00afa7e0 * 4u)) = value;
+      globalData_00afa7e0 = globalData_00afa7e0 + 1u;
+      uint32_t event_id = MenuWindow_GetSaveEvent();
+      uint32_t event_slot = event_id * 0x180u + (uint32_t)(uint16_t)*(uint32_t *)igi_ptr((uintptr_t)(node + 0x1cu));
+      GuestCodePointer handler = igi_guest_code_pointer(0x00A96AE0u + event_slot * 4u);
+      if (handler != 0u) {
+        uint32_t arguments[1] = { node };
+        (void)igi_call_guest(handler, 1u, arguments);
       }
-      else {
-        uintValue2 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
-      }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue2;
-      globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      saveEvent = MenuWindow_GetSaveEvent();
-      if ((CodePointer *)(&globalData_00a96ae0)[saveEvent * 0x180 + (uint32_t)(uint16_t)uintPtr4[7]] != (CodePointer *)0x0) {
-        (*(CodePointer *)(&globalData_00a96ae0)[saveEvent * 0x180 + (uint32_t)(uint16_t)uintPtr4[7]])(uintPtr4);
-      }
-      globalData_00afa7e0 = globalData_00afa7e0 + -1;
-      uintPtr4 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-    } while (uintPtr4 != (uint32_t *)0x0);
+      globalData_00afa7e0 = globalData_00afa7e0 - 1u;
+      node = *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6E0u + globalData_00afa7e0 * 4u));
+    } while (node != 0u);
   }
   return;
-
 }

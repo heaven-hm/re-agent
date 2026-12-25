@@ -900,5 +900,42 @@ Asm_Unescape	0x004BB110	cdecl	jmp at 0x004BB147 -- the function returns through 
 WeaponConfigContainer_Create	0x00407B50	cdecl	ret at 0x00407B81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 SoundSysDefParent_Create	0x004E6000	cdecl	ret at 0x004E602C -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 Anim_SetTime	0x004D65B0	cdecl	c3 at 0x004D65C9 -- `ret` with no immediate, cdecl (void Anim_SetTime(BoneObj * boneObj, int intValue, float floatValue))
+MoveRigidObj_Deactivate	0x0051F9E0	cdecl	c3 at 0x0051FA2F -- `ret` with no immediate, cdecl (void MoveRigidObj_Deactivate(MoveRigidObj * moveRigidObj))
+NoiseQTask_Unregister	0x00520350	cdecl	c3 at 0x0052039F -- `ret` with no immediate, cdecl (void NoiseQTask_Unregister(NoiseQTask * noiseQTask))
+LevelFlow_Deactivate	0x004890F0	cdecl	c3 at 0x004891FA -- `ret` with no immediate, cdecl (void LevelFlow_Deactivate(LevelFlow * levelFlow))
+MenuScreen_Activate	0x00422190	cdecl	c3 at 0x004221F2 -- `ret` with no immediate, cdecl (void MenuScreen_Activate(MenuScreen * menuScreen))
+MenuWindow_Draw	0x00424280	cdecl	c3 (`ret`) at 004242F4 -- cdecl return with no immediate; the callee pops no arguments
+MenuWindow_ForwardLoad	0x00424300	cdecl	c3 (`ret`) at 00424374 -- cdecl return with no immediate; the callee pops no arguments
+MenuWindow_ForwardSave	0x0041A120	cdecl	c3 (`ret`) at 0041A194 -- cdecl return with no immediate; the callee pops no arguments
+MenuWindow_ForwardUpdateText	0x00424380	cdecl	c3 (`ret`) at 004243F4 -- cdecl return with no immediate; the callee pops no arguments
+MenuItemTask_ForwardSyncEvent0	0x00505480	cdecl	c3 (`ret`) at 00505500 -- cdecl return with no immediate; the callee pops no arguments
+MenuItemTask_ForwardSyncEvent1	0x005053F0	cdecl	c3 (`ret`) at 00505470 -- cdecl return with no immediate; the callee pops no arguments
+MenuItemTask_ForwardList	0x00505510	cdecl	c3 (`ret`) at 00505590 -- cdecl return with no immediate; the callee pops no arguments
+SoundDefGroup_GetDuration	0x004EB9C0	cdecl	c3 (`ret`) at 004EBA40 -- cdecl return with no immediate; the callee pops no arguments
+HumanCamera_MovementControlInput	0x00483390	cdecl	c3 at 0x004834C5 -- `ret` with no immediate, cdecl
+PatrolPath_Find	0x00453840	cdecl	c3 at 0x0045386D -- `ret` with no immediate, cdecl (PatrolPath * PatrolPath_Find(int item_id)): walks the node list from global 0x005BDA70, node-0x20 is each path, id at path+0x28
+Car_ReadKeys	0x0042F8A0	cdecl	ret at 0x0042FA57 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Plane_ReadKeys	0x00434A80	cdecl	ret at 0x00434CC4 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Heli_ReadKeys	0x00432C10	cdecl	ret at 0x00432F1F -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+GuardGenerator_ComputerEvent	0x00488560	cdecl	c3 (`ret`) at 004885E7 -- cdecl return with no immediate; the callee pops no arguments
+ConditionalContainer_ComputerEvent	0x004877D0	cdecl	c3 (`ret`) at 0048785A -- cdecl return with no immediate; the callee pops no arguments
+ConditionalContainer_WorldAdd	0x00487A70	cdecl	c3 (`ret`) at 00487B15 -- cdecl return with no immediate; the callee pops no arguments
+ConditionalContainer_WorldRemove	0x00487B20	cdecl	c3 (`ret`) at 00487BB7 -- cdecl return with no immediate; the callee pops no arguments
+GuardGenerator_WorldAdd	0x00487D90	cdecl	c3 (`ret`) at 00487E10 -- cdecl return with no immediate; the callee pops no arguments
+GuardGenerator_WorldRemove	0x00487E20	cdecl	c3 (`ret`) at 00487EA0 -- cdecl return with no immediate; the callee pops no arguments
+MagicObjContainer_Event	0x004E0890	cdecl	c3 (`ret`) at 004E0910 -- cdecl return with no immediate; the callee pops no arguments
+ConditionalContainer_ForwardEvent4	0x004879E0	cdecl	c3 (`ret`) at 00487A60 -- cdecl return with no immediate; the callee pops no arguments
+SoundDefGroup_GetRange	0x004EB930	cdecl	c3 (`ret`) at 004EB9B0 -- cdecl return with no immediate; the callee pops no arguments
+FPU_SetTruncate	0x00498460	cdecl	ret at 0x00498476 -- the function takes no arguments and returns through a plain ret (9b wait / d93d fnstcw / 66810d or word / d92d fldcw); signature from symbols/symbols.tsv
+FadeOut_SetRect	0x004E90C0	cdecl	c3 at 0x004E9100 -- `ret` with no immediate, cdecl
+Soldier_DieRun	0x0045C700	cdecl	c3 at 0x0045C739 -- `ret` with no immediate, cdecl
+SoldierRPG_DieUpdate	0x00456920	cdecl	c3 at 0x00456959 -- `ret` with no immediate, cdecl
+SoldierFemale_DieUpdate	0x004547B0	cdecl	c3 at 0x004547E9 -- `ret` with no immediate, cdecl
+SoldierPistol_DieUpdate	0x00459680	cdecl	c3 at 0x004596B9 -- `ret` with no immediate, cdecl
+PolyList_Render	0x0049A3C0	cdecl	c3 at 0x0049A42D -- `ret` with no immediate, cdecl
+Script_GetArgString	0x004B8A80	cdecl	c3 at 0x004B8AA3 and 0x004B8AC1 -- `ret` with no immediate, caller pops the arguments
+Missile_ReadModelArg	0x004298E0	cdecl	c3 at 0x00429902 -- `ret` with no immediate, caller pops the arguments
+MenuWindow_Changed	0x00424260	cdecl	c3 at 0x0042427F -- `ret` with no immediate, caller pops the arguments
+MenuManager_RefreshScreen	0x00419090	cdecl	c3 at 0x004190A5 -- `ret` with no immediate, caller pops the arguments
 Keys_Install	0x0048A710	cdecl	c3 at 0x0048A72E -- `ret` with no immediate, cdecl (void Keys_Install(void))
 Keys_Uninstall	0x0048A8A0	cdecl	c3 at 0x0048A8B4 -- `ret` with no immediate, cdecl (void Keys_Uninstall(void))
