@@ -1151,3 +1151,5 @@ BitStream_ReadBits	0x005308F0	cdecl	c3 at 0x00530941 -- `ret` with no immediate,
 Str_ToInt	0x00517510	cdecl	c3 at 0x00517534 -- `ret` with no immediate, cdecl (int32_t Str_ToInt(char * text))
 D3DTex_GetTextureSize	0x0050A830	cdecl	c3 at 0x0050A90D -- `ret` with no immediate, cdecl (void D3DTex_GetTextureSize(TexSize * texSize))
 ControlsMenu_FindKey	0x00423860	cdecl	c3 at 0x004238AA -- `ret` with no immediate, cdecl (int ControlsMenu_FindKey(int intValue, int intValue3))
+AmbientArea_Set	0x0044C860	cdecl	c3 at 0x0044C8B9 -- `ret` with no immediate, cdecl (void AmbientArea_Set(AmbientArea * ambientArea, const Vec3d * pos, const Matrix * matrix2, const Vec3d * vec3D, const char * text))
+Scene_Select	0x00497620	cdecl	c3 at 0x00497666 -- `ret` with no immediate, cdecl (void Scene_Select(Scene * scene, int intValue))
