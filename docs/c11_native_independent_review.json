@@ -307496,6 +307496,481 @@
    "status": "VERIFIED"
   },
   {
+   "symbol": "HazeLayer_Open",
+   "address": "0x004DA1D0",
+   "module": "fx",
+   "source": "src/fx/HazeLayer_Open.c",
+   "signature": "void HazeLayer_Open(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HazeLayer_Open.py::test_HazeLayer_Open_registers_its_task_type_and_handlers"
+   ],
+   "test_files": [
+    "tests/native/test_HazeLayer_Open.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HazeLayer_Open.py::test_HazeLayer_Open_registers_its_task_type_and_handlers": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HazeLayer_Open.py"
+    ],
+    "watch": [
+     "tests/native/test_HazeLayer_Open.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HazeLayer_Open.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004DA1D0: HazeLayer_Open"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/HazeLayer_Open.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "18089bb6c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_HazeLayer_Open.py::test_HazeLayer_Open_registers_its_task_type_and_handlers",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 004DA1D0 loads the parent from the word at 0x548638, calls TaskType_New(name 0x54866c, size 0x90, parent, 0) and stores the type at 0xA5E304, then registers slots 0x11 (0x4da240 HazeLayer_Push), 0x12 (0x4da2a0 HazeLayer_Pop), 4 (0x4da270 HazeLayer_Enter) and 5 (0x4da2c0 HazeLayer_Leave) through TaskType_SetHandler (0x401400). The decompiled body built each slot type from extraOutVar<<16 | global&0xffff and passed bare names; the body now passes the 16-bit global and igi_guest_function callbacks.",
+    "fixture_provenance": "tests/native/test_HazeLayer_Open.py seeds the parent type global 0x00548638 to 0x0181, then compares the type global 0x00A5E304, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 0x11, 0x12, 4 and 5.",
+    "observables": [
+     "the seeded task-type global after the call versus retail",
+     "the type-table entry fields at 0x00AF5EE0 versus retail",
+     "the handler rows and registration flags written for each slot versus retail"
+    ],
+    "side_effects": [
+     "TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides"
+    ],
+    "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+    "limitations": [
+     "FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "CameraControl_Init",
+   "address": "0x004E7C50",
+   "module": "camera",
+   "source": "src/camera/CameraControl_Init.c",
+   "signature": "void CameraControl_Init(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_CameraControl_Init.py::test_CameraControl_Init_registers_its_task_type_and_handlers"
+   ],
+   "test_files": [
+    "tests/native/test_CameraControl_Init.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_CameraControl_Init.py::test_CameraControl_Init_registers_its_task_type_and_handlers": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_CameraControl_Init.py"
+    ],
+    "watch": [
+     "tests/native/test_CameraControl_Init.py"
+    ],
+    "direct_check": [
+     "tests/native/test_CameraControl_Init.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E7C50: CameraControl_Init"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/camera/CameraControl_Init.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "18089bb6c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_CameraControl_Init.py::test_CameraControl_Init_registers_its_task_type_and_handlers",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 004E7C50 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent and 0x2c and the name 0x54d978 to Task_New_type (0x401900) with pool_count 0 (leftover stack word), stores the returned type at 0x54d974, then registers slot 1 (0x4e7c90 CameraControl_Run) and slot 2 (0x4d3710 Task_Nothing) through TaskType_SetHandler2. The decompiled body built the type from extraOutVar<<16 | global&0xffff and passed bare names; the body now passes the 16-bit global, pool_count 0 and igi_guest_function callbacks.",
+    "fixture_provenance": "tests/native/test_CameraControl_Init.py seeds the root type global 0x0054F928 to 0x0181 (root path, type index 0), then compares the type global 0x0054D974, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 1 and 2.",
+    "observables": [
+     "the seeded task-type global after the call versus retail",
+     "the type-table entry fields at 0x00AF5EE0 versus retail",
+     "the handler rows and registration flags written for each slot versus retail"
+    ],
+    "side_effects": [
+     "TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides"
+    ],
+    "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+    "limitations": [
+     "FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "FlashTask_Init",
+   "address": "0x00530A80",
+   "module": "misc",
+   "source": "src/misc/FlashTask_Init.c",
+   "signature": "void FlashTask_Init(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_FlashTask_Init.py::test_FlashTask_Init_registers_its_task_type_and_handlers"
+   ],
+   "test_files": [
+    "tests/native/test_FlashTask_Init.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_FlashTask_Init.py::test_FlashTask_Init_registers_its_task_type_and_handlers": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_FlashTask_Init.py"
+    ],
+    "watch": [
+     "tests/native/test_FlashTask_Init.py"
+    ],
+    "direct_check": [
+     "tests/native/test_FlashTask_Init.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_FlashTask_Init.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00530A80: FlashTask_Init"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/FlashTask_Init.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "18089bb6c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_FlashTask_Init.py::test_FlashTask_Init_registers_its_task_type_and_handlers",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 00530A80 pushes 0,2 and calls Task_GetRootType, then TaskType_New(name 0x54f7a4, size 0x88, parent from 0x54f7a0 context) with the fourth argument read from the leftover stack word 2 (so a two-entry pool), stores the type at 0x54f7a0, registers slot 2 (0x530c40 FlashTask_Delete) and slot 1 (0x530ad0 FlashTask_LoadParameters) via TaskType_SetHandler2 and sets byte 0x00A845EC to 1. The decompiled body built the type from extraOutVar and dropped the pool count; the body now passes pool_count 2 and igi_guest_function callbacks.",
+    "fixture_provenance": "tests/native/test_FlashTask_Init.py seeds the root type global 0x0054F928 to 0x0181 and compares the type global 0x0054F7A0, the flash flag, the deterministic type-entry fields (name, size, parent, pool scalar parameters, flags, mask) and the handler rows/flags for slots 1 and 2. The two pool pointers name each side own arena and are not compared.",
+    "observables": [
+     "the seeded task-type global after the call versus retail",
+     "the type-table entry fields at 0x00AF5EE0 versus retail",
+     "the handler rows and registration flags written for each slot versus retail"
+    ],
+    "side_effects": [
+     "TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides"
+    ],
+    "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+    "limitations": [
+     "FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "FreeCamera_Init",
+   "address": "0x005310E0",
+   "module": "misc",
+   "source": "src/misc/FreeCamera_Init.c",
+   "signature": "void FreeCamera_Init(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_FreeCamera_Init.py::test_FreeCamera_Init_registers_its_task_type_and_handlers"
+   ],
+   "test_files": [
+    "tests/native/test_FreeCamera_Init.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_FreeCamera_Init.py::test_FreeCamera_Init_registers_its_task_type_and_handlers": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_FreeCamera_Init.py"
+    ],
+    "watch": [
+     "tests/native/test_FreeCamera_Init.py"
+    ],
+    "direct_check": [
+     "tests/native/test_FreeCamera_Init.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 005310E0: FreeCamera_Init"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/FreeCamera_Init.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "18089bb6c",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_FreeCamera_Init.py::test_FreeCamera_Init_registers_its_task_type_and_handlers",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 005310E0 pushes 0,0 and calls Task_GetRootType, pushes the parent and 0x90 and the name 0x54f7d4 to TaskType_New (0x401900) with pool_count 0, stores the type at 0x54f7d0, then registers slot 1 (0x531130 FreeCamera_Run) and slot 2 (0x4d3710 Task_Nothing) through TaskType_SetHandler2. The decompiled body built the type from extraOutVar<<16 | global&0xffff and passed bare names; the body now loads 0x0054F7D0 and resolves callbacks with igi_guest_function.",
+    "fixture_provenance": "tests/native/test_FreeCamera_Init.py seeds the root type global 0x0054F928 to 0x0181, then compares the type global 0x0054F7D0, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 1 and 2.",
+    "observables": [
+     "the seeded task-type global after the call versus retail",
+     "the type-table entry fields at 0x00AF5EE0 versus retail",
+     "the handler rows and registration flags written for each slot versus retail"
+    ],
+    "side_effects": [
+     "TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides"
+    ],
+    "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+    "limitations": [
+     "FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "Device_SetName",
    "address": "0x004b1290",
    "module": "device",
@@ -310235,8 +310710,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1033,
-  "VERIFIED_oracle_bucket": 1033,
+  "VERIFIED_total": 1037,
+  "VERIFIED_oracle_bucket": 1037,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -310244,7 +310719,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2683
+  "total_records": 2687
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -310258,7 +310733,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1033,
+  "VERIFIED": 1037,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,
