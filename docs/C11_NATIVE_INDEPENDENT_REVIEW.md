@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1196 |
-| - oracle bucket | 1196 |
+| VERIFIED (total) | 1197 |
+| - oracle bucket | 1197 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1196 |
+| VERIFIED | 1197 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14428,6 +14428,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Non-queueing branch only.
 - Notes: 
 
+### `Graph_PreDelete` @ `0x004FADB0`
+
+- Source: `src/graph/Graph_PreDelete.c`
+- Test: `tests/native/test_Graph_PreDelete.py::test_Graph_PreDelete`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004FADB0: retail at 0x004FADB0 walks the graph list from 0x00A77248 looking for the node whose task reference names the graph (calling TaskRef_Remove, List_Remove and Mem_Free on a hit), then walks node_index up to the capacity at graph+0x58, fetching each node through Graph_GetNode and calling GraphLink_Free on each non-empty slot at node+0x13C.
+- Fixture provenance: tests/native/test_Graph_PreDelete.py seeds the graph type/size registry at 0x00A77228, an empty graph list head whose sentinel sits at 0x10200000, and a graph whose capacity is 1 with one node whose 0x40 link slots are empty, then repeats with capacity 0.
+- Observables compared: the whole graph block and the node array for byte for byte versus retail (they must be unchanged), the registry and list-head globals for byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the graph list scan and the node/link sweep run and leave every seeded region untouched when the graph is not listed and every link slot is empty
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the list cursors and the link slot were raw pointer locals).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14530,7 +14542,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2593 retail-evidenced functions; only the entries
+1. Manually inspect the 2594 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
