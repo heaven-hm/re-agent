@@ -42,8 +42,8 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2681,
-  "measured_head": "develop 595070a37 merged with x87 body-float batch 14",
+  "active": 2689,
+  "measured_head": "develop 140262a32 merged with x87 body-float batch 14",
   "measured_at": "2026-12-25",
   "source": "build/gen/src_dispatch.c from the bridge on the merged tree (g_src_compiled_total, g_src_active_total)"
  }
