@@ -1080,3 +1080,5 @@ CameraControl_Init	0x004E7C50	cdecl	ret with no immediate -- caller pops argumen
 GlowTask_Init	0x004E9480	cdecl	ret with no immediate -- caller pops arguments
 FlashTask_Init	0x00530A80	cdecl	ret with no immediate -- caller pops arguments
 HumanAI_NewMoveItem	0x00452080	cdecl	ret at 0x004520B5 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+AnimData_Copy	0x004F3630	cdecl	ret at 0x004F3668 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+AnimData_Paste	0x004F3670	cdecl	ret at 0x004F36A8 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
