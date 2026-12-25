@@ -817,3 +817,11 @@ RocketPod_ParseArgs	0x00427D40	cdecl	c3 at 0x00427D62 -- `ret` with no immediate
 HumanAI_FreeParam	0x00451050	cdecl	c3 at 0x00451074 -- `ret` with no immediate, caller pops the arguments
 Anim_GetId	0x004D64C0	cdecl	c3 at 0x004D64D5 -- `ret` with no immediate, caller pops the arguments
 AreaActivate_Run	0x005048A0	cdecl	c3 (`ret`) at 00504966 -- cdecl return with no immediate; the callee pops no arguments
+Stream_Close	0x00495C80	cdecl	c3 (`ret`) at 00495CA8 -- cdecl return with no immediate; the callee pops no arguments
+Texture_SetActiveTMU	0x004B2610	cdecl	c3 (`ret`) at 004B2631 -- cdecl return with no immediate; the callee pops no arguments
+Texture_BeginList	0x004B25B0	cdecl	c3 (`ret`) at 004B25E1 -- cdecl return with no immediate; the callee pops no arguments
+Texture_GetActiveTMU	0x004B2640	cdecl	c3 (`ret`) at 004B2667 -- cdecl return with no immediate; the callee pops no arguments
+Texture_GetTMUs	0x004B2670	cdecl	c3 (`ret`) at 004B269A -- cdecl return with no immediate; the callee pops no arguments
+Iff_FindForm	0x00517890	cdecl	c3 (`ret`) at 005178D4 -- cdecl return with no immediate; the callee pops no arguments
+DynCube_CountSlots	0x004CE530	cdecl	c3 (`ret`) at 004CE5B2 -- cdecl return with no immediate; the callee pops no arguments
+Cabinet_Run	0x00444590	cdecl	c3 (`ret`) at 00444644 -- cdecl return with no immediate; the callee pops no arguments
