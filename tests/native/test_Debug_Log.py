@@ -17,4 +17,4 @@ def test_Debug_Log(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Debug_Log", setup=setup)
+    h.check("Debug_Log", setup=setup, mem={0x00B00000: bytes(4)})

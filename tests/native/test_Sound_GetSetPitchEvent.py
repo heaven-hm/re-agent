@@ -17,4 +17,4 @@ def test_Sound_GetSetPitchEvent(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Sound_GetSetPitchEvent", setup=setup)
+    h.check("Sound_GetSetPitchEvent", setup=setup, mem={0x00B00000: bytes(4)})
