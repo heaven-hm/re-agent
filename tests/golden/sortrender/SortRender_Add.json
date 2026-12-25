@@ -1,0 +1,147 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SortRender_Add-0",
+   "expected": {
+    "eax": 9715276,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10763856,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 10763860,
+      "bytes": "10000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "01000000a5a5a5a5010000004c3e940002000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "082081f20ed687834fca62342fe8de243f1efd187bbdc215d603ebf20ef3e8f8",
+   "inputs": {
+    "args": [
+     1,
+     16,
+     2
+    ],
+    "mem": [
+     {
+      "addr": 10763856,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 10763860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "00000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SortRender_Add:0",
+    "test_node": "tests/native/test_SortRender_Add.py::test_SortRender_Add"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SortRender_Add-1",
+   "expected": {
+    "eax": 9715281,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10763856,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 10763860,
+      "bytes": "25000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "03000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a511111111513e940022222222a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "673e17ca5f42df05ef10d52250d124aef980b2b690fc00b96a0d90e3d3094cff",
+   "inputs": {
+    "args": [
+     286331153,
+     32,
+     572662306
+    ],
+    "mem": [
+     {
+      "addr": 10763856,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 10763860,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "02000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SortRender_Add:1",
+    "test_node": "tests/native/test_SortRender_Add.py::test_SortRender_Add"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "aa7ae0b548cc98384790f55fb2a78a45b7800ca31e98bd21586b0159d405637b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:19:51Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "39d3557cb76a338bfcae71957902ab14e2993bd451c77c45b9c4217aec583377",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@76625bdc9"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4944608,
+  "arg_is_ptr": [],
+  "module": "sortrender",
+  "nargs": 3,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/sortrender/SortRender_Add.c",
+  "symbol": "SortRender_Add"
+ }
+}
