@@ -21,15 +21,15 @@ void M203_DeleteHandler(M203 * m203)
   uint32_t cutsceneList;
 
   cutsceneList = Game_GetCutsceneList();
-  QTaskList_Remove(((QTaskList *)igi_ptr((uintptr_t)((((QTaskList *)igi_ptr((uintptr_t)((cutsceneList)))))))), ((void *)igi_ptr((uintptr_t)((m203)))));
+  QTaskList_Remove((QTaskList *)(uintptr_t)((QTaskList *)(cutsceneList)), (void *)(uintptr_t)(m203));
   cutsceneList = Game_GetWorld(group);
   DynCube_Remove(cutsceneList);
   if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x114)))) != 0) {
-    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((group + 0x114)))))))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((group + 0x114))))));
     *((uint32_t *)igi_ptr((uintptr_t)((group + 0x114)))) = 0;
   }
   if (*((int32_t *)igi_ptr((uintptr_t)((group + 0x118)))) != 0) {
-    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((*((int32_t *)igi_ptr((uintptr_t)((group + 0x118)))))))));
+    TaskRef_Remove((Task **)(uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((group + 0x118))))));
     *((uint32_t *)igi_ptr((uintptr_t)((group + 0x118)))) = 0;
   }
   return;
