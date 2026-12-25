@@ -18,8 +18,8 @@
 void ExplodeObject_LeaveWorldHandler(ExplodeObject * explodeObject, void ** dataPtr)
 {
   rt_native_method_enter(0x004824C0u, "ExplodeObject_LeaveWorldHandler", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(explodeObject)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
-  uint32_t object = (uint32_t)igi_guest_addr((const void *)(explodeObject));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((explodeObject)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(object + 8u));
   if (node != 0u && *(uint32_t *)igi_ptr((uintptr_t)node) != 0u) {
     do {

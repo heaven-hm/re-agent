@@ -1,0 +1,151 @@
+{
+ "cases": [
+  {
+   "case_id": "test_FadeOut_Init_registers_its_task_type_and_handlers-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 5568808,
+      "bytes": "8101"
+     },
+     {
+      "addr": 5571124,
+      "bytes": "01"
+     },
+     {
+      "addr": 5571125,
+      "bytes": "00"
+     },
+     {
+      "addr": 5573044,
+      "bytes": "01"
+     },
+     {
+      "addr": 5573045,
+      "bytes": "01"
+     },
+     {
+      "addr": 10873968,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10873972,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10873976,
+      "bytes": "0100"
+     },
+     {
+      "addr": 11106016,
+      "bytes": "a0934e00"
+     },
+     {
+      "addr": 11106020,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11113696,
+      "bytes": "60934e00"
+     },
+     {
+      "addr": 11113700,
+      "bytes": "b0934e00"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "40da54007c00000081010000"
+     },
+     {
+      "addr": 11493108,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11493124,
+      "bytes": "0001"
+     },
+     {
+      "addr": 11493128,
+      "bytes": "0080"
+     },
+     {
+      "addr": 11493136,
+      "bytes": "34da54007c00000081010000"
+     },
+     {
+      "addr": 11493156,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11493172,
+      "bytes": "0001"
+     },
+     {
+      "addr": 11493176,
+      "bytes": "0080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "070c2d413c8766f87b1552a06ec24edac78dbf80fbcd4c0eeebc49a04c146bcd",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5540040,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 5568808,
+      "bytes": "8101"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "FadeOut_Init:0",
+    "test_node": "tests/native/test_FadeOut_Init.py::test_FadeOut_Init_registers_its_task_type_and_handlers"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a444f24e5d8acea90fcb57ddd74caaf4c766c236c7622ef0f7637561ebc3472c",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T13:08:34Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "bb6cb6c50f54a864b1b608652bdf9e3a9c30df0bba41460d62a3ac474f08bfc5",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@806a5ddca"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5149376,
+  "arg_is_ptr": [],
+  "module": "fadeout",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void FadeOut_Init(void)",
+  "source": "src/fadeout/FadeOut_Init.c",
+  "symbol": "FadeOut_Init"
+ }
+}
