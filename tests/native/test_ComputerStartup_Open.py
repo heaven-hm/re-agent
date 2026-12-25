@@ -92,6 +92,6 @@ def test_ComputerStartup_Open_registers_its_task_type_and_render_method(h) -> No
     assert _row(h, 1) == 0x00466C90, "slot 1 must hold ComputerStartup_Run"
     assert _row(h, 2) == 0x00466360, "slot 2 must hold ComputerStartup_Delete"
     active_entry = MODES_BASE + ACTIVE_MODE * MODE_STRIDE
-    method_row = struct.unpack("<QQ", h.emu.read(active_entry + 4, 16))
+    method_row = struct.unpack("<32I", h.emu.read(active_entry + 4, 128))
     assert 0x00466480 in method_row, "the active render mode must hold ComputerStartup_Render"
     assert 0x00466C60 in method_row, "the active render mode must hold ComputerStartup_SortDraw"

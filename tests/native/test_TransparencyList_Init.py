@@ -89,5 +89,5 @@ def test_TransparencyList_Init_registers_its_task_type_and_primitives(h) -> None
     assert _row(h, 4) == 0x00532140, "slot 4 must hold TransparencyList_Render"
     assert _row(h, 2) == 0x00531F60, "slot 2 must hold TransparencyList_Delete"
     active_entry = MODES_BASE + ACTIVE_MODE * MODE_STRIDE
-    method_row = struct.unpack("<QQ", h.emu.read(active_entry + 4, 16))
+    method_row = struct.unpack("<32I", h.emu.read(active_entry + 4, 128))
     assert 0x00532030 in method_row, "the active render mode must hold TransparencyList_Draw"
