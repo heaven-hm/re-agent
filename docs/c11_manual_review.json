@@ -24596,6 +24596,51 @@
    "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
+  },
+  "WaterMesh_Open": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_WaterMesh_Open.py seeds the 'WaterMesh' name text at 0x0054F75C, the zeroed 128-entry render-mode method table at 0x00A94A80, two 0x208-byte render-mode records at 0x00A950A0 with mode 1 marked active (id at +0, used byte at +0x204) and the handler global 0x00A84578 at 0xFFFFFFFF, then watches the method table, the render-mode records, the handler global and the name text.",
+   "limitations": [
+    "The recovered signature is void with no arguments, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare callback name WaterMesh_Draw was replaced by (void *)igi_ptr((uintptr_t)igi_guest_function(\"WaterMesh_Draw\")), the 32-bit guest address retail pushes at 0x0052DD7A before calling Primitive_SetHandler (0x004978F0).",
+   "observables": [
+    "the method table entry (name pointer, used byte) at 0x00A94A80 after registration versus retail",
+    "the callback word stored into the active render mode's method table (0x00A952AC) versus retail",
+    "the handler id stored at 0x00A84578 versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052DD70: push 0x54f75c; call 0x4978d0 (Primitive_Register); push 0x52dd90; push eax; mov [0xa84578],eax; call 0x4978f0 (Primitive_SetHandler); add esp,0xc; ret at 0x0052DD8D.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "registers the WaterMesh primitive and stores the WaterMesh_Draw guest address 0x0052DD90 into each active render mode's method table",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_WaterMesh_Open.py::test_WaterMesh_Open_registers_the_draw_primitive",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function (mem@00A952AC src=0052E2D0 retail=0052DD90) and the Primitive_SetHandler call dropped (mem@00A952AC src=00000000 retail=0052DD90)."
+  },
+  "OffscreenBuffer_InitTextures": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_OffscreenBuffer_InitTextures.py seeds the current render mode at 0x006E5BB8 (1), the six method-index globals (0x00546FA8, 0x00546FAC, 0x00546FB0, 0x00A84A48, 0x00A84A40, 0x00A84A44) with 0..5, a zeroed 2-mode render-mode table at 0x00A950A0 and the two offscreen flags at 0x00A7CEC8/0x00A7CECC at 0xFFFFFFFF, then watches the mode table, the flags and the mode global.",
+   "limitations": [
+    "The recovered signature is void with no arguments, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the six bare callback names were replaced by (uint32_t)igi_guest_function(\"Name\") -- retail pushes 0x50BE10, 0x50BE70, 0x4D3710, 0x50BE90, 0x50BF10, 0x4D3710 before each RenderMode_SetMethod call at 0x004B0EC0.",
+   "observables": [
+    "the six method-table words written into the active render mode (0x00A952A8..0x00A952BF) versus retail",
+    "the two offscreen flags at 0x00A7CEC8 and 0x00A7CECC versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0050BD80: push esi; call 0x498370 (Offscreen_GetMode); mov esi,eax; then six mov/push/push/push/call 0x4b0ec0 (RenderMode_SetMethod) blocks; xor eax,eax at 0x0050BDF2; ret at 0x0050BE02.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "installs the six texture handlers as methods of the current render mode and clears the two offscreen flags",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_OffscreenBuffer_InitTextures.py::test_OffscreenBuffer_InitTextures_installs_the_texture_handlers",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one handler given another recovered function (mem@00A952AC src=0050BE70 retail=0050BE10) and the second offscreen flag set to 1 (mem@00A7CECC src=00000001 retail=00000000)."
   }
  },
  "reviewed_at": "2026-12-25",
