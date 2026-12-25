@@ -115,24 +115,14 @@ Decompilers and disassemblers used while recovering and checking `IGI.EXE`:
 
 | Independent review | Records | Share of active |
 | :----------------- | ------: | --------------: |
-<<<<<<< HEAD
-| VERIFIED | **938** | 36.4% |
-| ENTRY_POINT_BLOCKED | **1** | 0.0% |
-| INSUFFICIENT_EVIDENCE | **1,400** | 54.3% |
-=======
-| VERIFIED | **969** | 37.1% |
+| VERIFIED | **970** | 37.2% |
 | ENTRY_POINT_BLOCKED | **1** | 0.0% |
 | INSUFFICIENT_EVIDENCE | **1,402** | 53.7% |
->>>>>>> origin/develop
 | BLOCKED | **0** | 0.0% |
 | REVIEW_FAILED | **0** | 0.0% |
 | NOT_REVIEWED | **0** | 0.0% |
 
-<<<<<<< HEAD
-*Counts read from the dispatch totals re-measured at `develop dde0e69c3 + int-to-ptr batch 16` and the review ledger's records; commit `751c10932`, 2026-12-25. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
-=======
-*Counts read from the dispatch totals re-measured at `merge of develop b0db37304 with x87 batch 12 proj30` and the review ledger's records; commit `b8c271405`, 2026-12-25. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
->>>>>>> origin/develop
+*Counts read from the dispatch totals re-measured at `merge of develop b0db37304 with x87 batch 12 proj30` and the review ledger's records; commit `f08f697b1`, 2026-12-25. Generated, not typed: a hand-maintained count is how this table said 1,665 while the build carried 1,710.*
 
 <!-- status-table:end -->
 
