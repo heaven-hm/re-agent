@@ -1087,3 +1087,9 @@ HumanPlayer_BodyLeanRun	0x0040DFC0	cdecl	c3 at 0x0040E295 -- `ret` with no immed
 BoneObj_AnimCollectEvents	0x004D4DC0	cdecl	c3 at 0x004D4F07 -- `ret` with no immediate, cdecl
 WaterMesh_SetEdgeFlags	0x0052FBA0	cdecl	c3 at 0x0052FBDA -- `ret` with no immediate, cdecl
 Vec3_TriangleCoords	0x004B2D90	cdecl	c3 at 0x004B30AE -- `ret` with no immediate, cdecl
+Soldier_FireRun	0x0045C0C0	cdecl	c3 at 0x0045C0EF -- `ret` with no immediate, cdecl
+SoldierPistol_State22Update	0x00458EB0	cdecl	c3 at 0x00458EDF -- `ret` with no immediate, cdecl
+HumanState_Update10	0x00409C90	cdecl	c3 at 0x00409CBF -- `ret` with no immediate, cdecl
+Human_LinesHitBounds	0x0045F580	cdecl	c3 at 0x0045F7EC -- `ret` with no immediate, cdecl
+BoneObj_AnimPositionCB	0x004D4840	cdecl	c3 at 0x004D4B5A -- `ret` with no immediate, cdecl
+HumanState_Update11	0x00409E80	cdecl	c3 at 0x00409EAF -- `ret` with no immediate, cdecl

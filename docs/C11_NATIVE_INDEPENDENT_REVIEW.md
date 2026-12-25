@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1120 |
-| - oracle bucket | 1120 |
+| VERIFIED (total) | 1126 |
+| - oracle bucket | 1126 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1120 |
+| VERIFIED | 1126 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13516,6 +13516,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Soldier_FireRun` @ `0x0045C0C0`
+
+- Source: `src/human/Soldier_FireRun.c`
+- Test: `tests/native/test_Soldier_FireRun.py::test_Soldier_FireRun_fire_flag_clear_moves_to_state_1d`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C0C0, executed in the Unicorn oracle.
+- Fixture provenance: The state machine at 0x00B00000 has its handler table at 0x00B02000 with the 0x74 slot pointing at the 0x0048F180 callback, the current state 0x77 and no flag bits: retail saves 0x77 into +0x0C, writes state 0x1D, stores the handler in +0x14 and calls it with the machine and the human.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoldierPistol_State22Update` @ `0x00458EB0`
+
+- Source: `src/human/SoldierPistol_State22Update.c`
+- Test: `tests/native/test_SoldierPistol_State22Update.py::test_SoldierPistol_State22Update_aim_flag_selects_state_18_and_the_0x60_handler`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00458EB0, executed in the Unicorn oracle.
+- Fixture provenance: State machine at 0x00B00000 with handler slot 0x74 holding 0x0048F180, state 0x77 and no flags: retail writes state 0x1D and calls the handler.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanState_Update10` @ `0x00409C90`
+
+- Source: `src/human/HumanState_Update10.c`
+- Test: `tests/native/test_HumanState_Update10.py::test_HumanState_Update10_update10_clear_flag_moves_to_state_1d`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00409C90, executed in the Unicorn oracle.
+- Fixture provenance: Player state machine at 0x00B00000 with the 0x74 handler slot at 0x0048F180 and no flags: retail saves state 0x77 and moves to 0x1D through the 0x74 handler.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanState_Update11` @ `0x00409E80`
+
+- Source: `src/human/HumanState_Update11.c`
+- Test: `tests/native/test_HumanState_Update11.py::test_HumanState_Update11_update11_clear_flag_moves_to_state_1d`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00409E80, executed in the Unicorn oracle.
+- Fixture provenance: Player state machine at 0x00B00000 with handler slot 0x74 holding 0x0048F180 and no flags: retail saves state 0x77 and moves to 0x1D.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Human_LinesHitBounds` @ `0x0045F580`
+
+- Source: `src/human/Human_LinesHitBounds.c`
+- Test: `tests/native/test_Human_LinesHitBounds.py::test_Human_LinesHitBounds_segment_outside_the_radius_fails_the_x_bound`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045F580, executed in the Unicorn oracle.
+- Fixture provenance: Human centre (0,0,0) with radius 10 at human+0xA0 and one segment from (1,0,0) to (1.5,0,0): the closest approach is zero distance and the segment's bounds all sit inside the radius, so retail returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BoneObj_AnimPositionCB` @ `0x004D4840`
+
+- Source: `src/anim/BoneObj_AnimPositionCB.c`
+- Test: `tests/native/test_BoneObj_AnimPositionCB.py::test_BoneObj_AnimPositionCB_single_key_track_copies_the_key_and_clears_the_delta`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4840, executed in the Unicorn oracle.
+- Fixture provenance: An animation instance whose track at 0x00B02200 holds two 0x28-byte keys at times 0.0 and 2.0, with the instance clock at 1.0: the linear branch blends the two positions to (3,4,5), stores the delta against the previous instance position (0,0,0) and returns 1.
+- Observables compared: pos, delta, inst+0x10..inst+0x27, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13618,7 +13690,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2517 retail-evidenced functions; only the entries
+1. Manually inspect the 2523 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
