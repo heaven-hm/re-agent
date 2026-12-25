@@ -1133,6 +1133,17 @@ SectorObject_WorldRemove	0x004DEA80	cdecl	c3 (`ret`) at 004DEB8F -- cdecl return
 SectorInteriorObject_WorldRemove	0x004DED30	cdecl	c3 (`ret`) at 004DEE3C -- cdecl return with no immediate; the callee pops no arguments
 EditRigidObj_Deactivate	0x004F3240	cdecl	c3 (`ret`) at 004F3356 -- cdecl return with no immediate; the callee pops no arguments
 MenuFrame_Update	0x004225F0	cdecl	c3 at 0x0042263F -- `ret` with no immediate, cdecl (uint32_t MenuFrame_Update(int32_t param1, uint32_t param2))
+ComputerButtonItem_Init	0x0046B510	cdecl	c3 at 0x0046B59B -- bare ret, the caller pops the leftover words (void ComputerButtonItem_Init(void))
+ComputerMenu_Init	0x0046AB60	cdecl	c3 at 0x0046ABDD -- bare ret, the caller pops the leftover words (void ComputerMenu_Init(void))
+ComputerStartup_Open	0x004663D0	cdecl	c3 at 0x00466471 -- bare ret, the caller pops the leftover words (void ComputerStartup_Open(void))
+TransparencyList_Init	0x00531FA0	cdecl	c3 at 0x00532027 -- bare ret, the caller pops the leftover words (void TransparencyList_Init(void))
+Human_SendPosition	0x00463080	cdecl	c3 at 0x00463106 -- `ret` with no immediate, cdecl (void Human_SendPosition(Human * human2))
+ComputerMap_LookAtTask	0x00469CC0	cdecl	c3 at 0x00469CF4 -- `ret` with no immediate, cdecl (void ComputerMap_LookAtTask(ComputerMap * computerMap, Task * task2))
+crt_strncat	0x005169B0	cdecl	c3 at 0x00516A69 -- bare `ret`, caller pops the 3 argument(s)
+Human_InitDamage	0x00489C30	cdecl	c3 at 0x00489C5D -- bare `ret`, caller pops the 2 argument(s)
+HumanAI_ClearMove	0x0044FF40	cdecl	c3 at 0x0044FF7D -- bare `ret`, caller pops the 1 argument(s)
+Grid_UpdateRow	0x004B7730	cdecl	c3 at 0x004B7796 -- bare `ret`, caller pops the 2 argument(s)
+Script_ClearRefs	0x004BAA90	cdecl	c3 at 0x004BAAB4 -- bare `ret`, caller pops the 1 argument(s)
 BitStream_WriteBits	0x00530850	cdecl	c3 at 0x005308A5 -- `ret` with no immediate, cdecl (void BitStream_WriteBits(BitStream * bitStream, uint32_t uintValue, int intValue))
 BitStream_ReadBit	0x005308B0	cdecl	c3 at 0x005308E7 -- `ret` with no immediate, cdecl (int BitStream_ReadBit(BitStream * bitStream))
 BitStream_ReadBits	0x005308F0	cdecl	c3 at 0x00530941 -- `ret` with no immediate, cdecl (uint32_t BitStream_ReadBits(BitStream * bitStream, int intValue))
