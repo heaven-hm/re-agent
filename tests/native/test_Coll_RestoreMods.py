@@ -17,4 +17,4 @@ def test_Coll_RestoreMods(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Coll_RestoreMods", setup=setup)
+    h.check("Coll_RestoreMods", setup=setup, mem={0x00B00000: bytes(4)})
