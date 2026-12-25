@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch15` at `28e398444` - 28e398444 Restore Direct3DRender tests from develop
-**Integration base:** `origin/develop` at `d89e28a7a` (merge-base `b674007c9`)
+**Branch:** branch `swarm2700/indirect-call-batch15` at `8a73a35d3` - 8a73a35d3 Refresh coverage ledger count after Task_Broadcast
+**Integration base:** `origin/develop` at `a4d4ba0bc` (merge-base `d89e28a7a`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -12,12 +12,12 @@
 | Quantity | Value | Source |
 |---|---:|---|
 | Active C11 natives | 2606 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 404 (404 names, 404 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Verified manifest entries | 406 (406 names, 406 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2621 | tree |
+| `tests/native/test_*.py` files | 2623 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 99 | tree |
-| Test modules reaching the retail oracle | 2599 of 2780 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2601 of 2782 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **404 / 404**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **401 / 404**
-- Entries without any recorded passing retail comparison in the last session: **404** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **406 / 406**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **403 / 406**
+- Entries without any recorded passing retail comparison in the last session: **406** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -66,10 +66,10 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/core/File_ParseMode.json` | test module | 279209d7b Evidence for pointer-width batch 8: File_ParseMode and Regex_GetGroup |
-| `tests/golden/script/Regex_GetGroup.json` | test module | 279209d7b Evidence for pointer-width batch 8: File_ParseMode and Regex_GetGroup |
-| `tests/native/test_File_ParseMode.py` | per-function test | bc4adbd43 Pointer-width batch 8 (unbuilt): File_ParseMode and Regex_GetGroup bodies and tests |
-| `tests/native/test_Regex_GetGroup.py` | per-function test | bc4adbd43 Pointer-width batch 8 (unbuilt): File_ParseMode and Regex_GetGroup bodies and tests |
+| `tests/golden/misc/Spas12_Create.json` | test module | 5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType |
+| `tests/golden/weapon/Weapon_GetType.json` | test module | 5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType |
+| `tests/native/test_Spas12_Create.py` | per-function test | 5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType |
+| `tests/native/test_Weapon_GetType.py` | per-function test | 5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType |
 
 ## Test modules in this tree
 
@@ -77,8 +77,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 99 | 99 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2621 | 2621 | 2497 |
-| **total** | **2780** | **2780** | **2599** |
+| `native` | 2623 | 2623 | 2499 |
+| **total** | **2782** | **2782** | **2601** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -2282,6 +2282,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Sound_Stop.py` | 2 | 2 | yes |
 | `tests/native/test_Sound_StopAll.py` | 1 | 1 | yes |
 | `tests/native/test_Spas12_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Spas12_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SplineCache_Remove.py` | 1 | 5 | yes |
 | `tests/native/test_SplineCache_Reset.py` | 1 | 1 | yes |
 | `tests/native/test_SplineObjSegment_Delete.py` | 1 | 1 | yes |
@@ -2648,6 +2649,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Weapon_GetSlotsEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Weapon_GetStateEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Weapon_GetTriggerEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Weapon_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Weapon_GetTypeEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Weapon_GetUnusedPointsEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Weapon_InitEvents.py` | 1 | 1 | yes |

@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "28e398444504cf4356173be7354702376411e377",
+  "head": "8a73a35d3ec221656f17fc48765ed8465868d3f2",
   "branch": "swarm2700/indirect-call-batch15",
-  "describe": "28e398444 Restore Direct3DRender tests from develop",
-  "base": "b674007c9438389a83dd9260244077a23d184cbf",
-  "develop": "d89e28a7a33a6d0936573418416e6a04b254f65b"
+  "describe": "8a73a35d3 Refresh coverage ledger count after Task_Broadcast",
+  "base": "d89e28a7a33a6d0936573418416e6a04b254f65b",
+  "develop": "a4d4ba0bca1550c117e804c95737d4d6099bc223"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -17,16 +17,16 @@
  },
  "scope": {
   "active_natives": 2606,
-  "manifest_entries": 404,
-  "manifest_unique_names": 404,
-  "manifest_unique_addresses": 404,
+  "manifest_entries": 406,
+  "manifest_unique_names": 406,
+  "manifest_unique_addresses": 406,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2621,
+  "native_test_files": 2623,
   "module_test_files": 60,
   "runtime_test_files": 99,
-  "test_modules_total": 2780,
-  "test_modules_reaching_oracle": 2599
+  "test_modules_total": 2782,
+  "test_modules_reaching_oracle": 2601
  },
  "suite": null,
  "verified_manifest": {
@@ -4474,10 +4474,32 @@
     "retail_oracle_test": "tests/native/test_Heli_ReadKeys.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
+   },
+   {
+    "name": "Spas12_Create",
+    "addr": "0x00472CA0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/misc/Spas12_Create.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Spas12_Create.py",
+    "retail_oracle_test": "tests/native/test_Spas12_Create.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Weapon_GetType",
+    "addr": "0x00413C80",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/weapon/Weapon_GetType.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Weapon_GetType.py",
+    "retail_oracle_test": "tests/native/test_Weapon_GetType.py",
+    "ledger_status": null,
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 404,
-  "with_dedicated_file": 401,
+  "with_retail_oracle_test": 406,
+  "with_dedicated_file": 403,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -4882,7 +4904,9 @@
    "HumanCamera_MovementControlInput",
    "Car_ReadKeys",
    "Plane_ReadKeys",
-   "Heli_ReadKeys"
+   "Heli_ReadKeys",
+   "Spas12_Create",
+   "Weapon_GetType"
   ]
  },
  "targets": {
@@ -18539,28 +18563,28 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/core/File_ParseMode.json",
+   "path": "tests/golden/misc/Spas12_Create.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "279209d7b Evidence for pointer-width batch 8: File_ParseMode and Regex_GetGroup"
+   "introduced_on_base": "5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType"
   },
   {
-   "path": "tests/golden/script/Regex_GetGroup.json",
+   "path": "tests/golden/weapon/Weapon_GetType.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "279209d7b Evidence for pointer-width batch 8: File_ParseMode and Regex_GetGroup"
+   "introduced_on_base": "5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType"
   },
   {
-   "path": "tests/native/test_File_ParseMode.py",
+   "path": "tests/native/test_Spas12_Create.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "bc4adbd43 Pointer-width batch 8 (unbuilt): File_ParseMode and Regex_GetGroup bodies and tests"
+   "introduced_on_base": "5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType"
   },
   {
-   "path": "tests/native/test_Regex_GetGroup.py",
+   "path": "tests/native/test_Weapon_GetType.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "bc4adbd43 Pointer-width batch 8 (unbuilt): File_ParseMode and Regex_GetGroup bodies and tests"
+   "introduced_on_base": "5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType"
   }
  ]
 }
