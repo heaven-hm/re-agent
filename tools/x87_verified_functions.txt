@@ -210,3 +210,7 @@
 0x004D3160 BoneObj_LerpVec src/anim/BoneObj_LerpVec.c  # x87: fld m32, fsub m32, fmul m32, fstp m32, fadd m32
 0x004A2800 BandFilter_SetColor src/fx/BandFilter_SetColor.c  # x87: fld m32, fcomp m32, fstp m32
 0x0050FD20 TerrainMesh_SetFog src/render/TerrainMesh_SetFog.c  # x87: fld m32, fcomp m32, fstp m32
+0x004B3BE0 Matrix_SetRotZ src/core/Matrix_SetRotZ.c  # x87: fld m32, fsin, fcos, fstp m32, fchs
+0x004192E0 BackgroundFX_SetTransform src/fx/BackgroundFX_SetTransform.c  # x87: fld m32, fmul m32, fcos, fsin, fstp m32
+0x004EC5E0 Body_SetMass src/human/Body_SetMass.c  # x87: fld m32, fdiv m32, fstp m32
+0x004ECED0 Body_SetBox src/human/Body_SetBox.c  # x87: fld m32, fmul m32, fadd, fstp m32
