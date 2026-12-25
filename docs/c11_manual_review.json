@@ -1839,27 +1839,27 @@
    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
   "AnimObj_SaveState": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "d8ebc7073",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_AnimObj_SaveState.py::test_AnimObj_SaveState_copies_the_blocks_into_both_message_targets",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The body 0052ac10 push ebx; 0052ac11 mov ebx, dword ptr [esp + 8]; 0052ac15 push esi; 0052ac16 push edi; 0052ac17 mov edi, dword ptr [esp + 0x14]; 0052ac1b lea edx, [ebx + 0x20]; 0052ac1e mov ecx, 6; 0052ac23 mov esi, edx; 0052ac25 mov eax, dword ptr [edi]; 0052ac27 mov edi, dword ptr [edi + 8]; 0052ac2a rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac2c lea esi, [ebx + 0x70]; 0052ac2f lea edi, [eax + 0x18]; 0052ac32 mov ecx, 0xa; 0052ac37 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac39 mov ecx, 6; 0052ac3e mov esi, edx; 0052ac40 mov edi, eax; 0052ac42 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac44 pop edi; 0052ac45 pop esi; 0052ac46 pop ebx; 0052ac47 ret",
    "fixture_provenance": "tests/native/test_AnimObj_SaveState.py seeds a 0x100-byte AnimObj and a message record naming a 0x60-byte primary and 0x20-byte secondary block, both watched.",
-   "limitations": [
-    "One seeded AnimObj and two output blocks are swept."
-   ],
-   "notes": "",
    "observables": [
     "the 0x20-section copied to both message targets versus retail",
     "the 0x70-section copied at primary+0x18 versus retail"
    ],
-   "oracle_provenance": "The body 0052ac10 push ebx; 0052ac11 mov ebx, dword ptr [esp + 8]; 0052ac15 push esi; 0052ac16 push edi; 0052ac17 mov edi, dword ptr [esp + 0x14]; 0052ac1b lea edx, [ebx + 0x20]; 0052ac1e mov ecx, 6; 0052ac23 mov esi, edx; 0052ac25 mov eax, dword ptr [edi]; 0052ac27 mov edi, dword ptr [edi + 8]; 0052ac2a rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac2c lea esi, [ebx + 0x70]; 0052ac2f lea edi, [eax + 0x18]; 0052ac32 mov ecx, 0xa; 0052ac37 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac39 mov ecx, 6; 0052ac3e mov esi, edx; 0052ac40 mov edi, eax; 0052ac42 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac44 pop edi; 0052ac45 pop esi; 0052ac46 pop ebx; 0052ac47 ret",
-   "retail_disassembly_inspected": true,
-   "review_commit": "d8ebc7073",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "writes the two message blocks"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_AnimObj_SaveState.py::test_AnimObj_SaveState_copies_the_blocks_into_both_message_targets",
-   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "One seeded AnimObj and two output blocks are swept."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "AnimScaleTask_Close": {
    "accepted": true,
@@ -2953,63 +2953,6 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Binocular_StopSound.py::test_Binocular_StopSound_clears_task_slot",
    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
-  },
-  "BitStream_ReadBit": {
-   "accepted": true,
-   "fixture_provenance": "BitStream reader state {cursor, mask, byte} seeded at every mask position; byte buffer seeded to exercise reload and no-reload paths.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "eax",
-    "stream state",
-    "cursor byte buffer"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005308B0, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_BitStream_ReadBit.py::test_BitStream_ReadBit_reads_the_buffered_mask_bit_and_wraps",
-   "test_result": ""
-  },
-  "BitStream_ReadBits": {
-   "accepted": true,
-   "fixture_provenance": "BitStream reader state seeded with fixed data bytes; counts 0, 1, 3 and 8 cover the zero-bit early return and byte refills.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "eax",
-    "stream state",
-    "cursor byte buffer"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005308F0, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_BitStream_ReadBits.py::test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries",
-   "test_result": ""
-  },
-  "BitStream_WriteBits": {
-   "accepted": true,
-   "fixture_provenance": "BitStream writer state with an eight-bit write that flushes one full byte into the guest cursor buffer.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "eax",
-    "guest output bytes",
-    "writer state"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00530850, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_BitStream_WriteBits.py::test_BitStream_WriteBits_writes_bits_and_flushes_a_full_byte",
-   "test_result": ""
   },
   "Body_AddForce": {
    "accepted": true,
@@ -4290,27 +4233,27 @@
    "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
   "ComputerButtonItem_Init": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "a493988c4",
+   "reviewed_at": "2026-12-26",
+   "test_node": "tests/native/test_ComputerButtonItem_Init.py::test_ComputerButtonItem_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 0046B510 calls MenuItem_GetType (0x505C80), pushes the parent, size 0x94 and name 0x53FD70 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BE2B4, registers slot 0 and slot 1 with 0x4D3710 (Task_Nothing), slot 2 with 0x46B5A0 (ComputerButtonItem_Delete), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46B5C0 (ComputerButtonItem_Draw) and the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x46B940 (ComputerItem_AddToList). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
    "fixture_provenance": "tests/native/test_ComputerButtonItem_Init.py seeds the menu-item type global 0x0054E720 to 0x0181, the list-event byte 0x0054E70B to 0x12 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BE2B4, the type-table fields and the handler rows/flags for slots 0, 1, 2, 7 and 0x12.",
-   "limitations": [],
-   "notes": "",
    "observables": [
     "the seeded task-type global after the call versus retail",
     "the type-table entry fields at 0x00AF5EE0 versus retail",
     "the handler rows and registration flags written for each slot versus retail",
     "the render-method and render-mode tables for the two natives that install a method"
    ],
-   "oracle_provenance": "Retail 0046B510 calls MenuItem_GetType (0x505C80), pushes the parent, size 0x94 and name 0x53FD70 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BE2B4, registers slot 0 and slot 1 with 0x4D3710 (Task_Nothing), slot 2 with 0x46B5A0 (ComputerButtonItem_Delete), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46B5C0 (ComputerButtonItem_Draw) and the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x46B940 (ComputerItem_AddToList). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
-   "retail_disassembly_inspected": true,
-   "review_commit": "a493988c4",
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_ComputerButtonItem_Init.py::test_ComputerButtonItem_Init_registers_its_task_type_and_handlers",
-   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
   },
   "ComputerButtonItem_SetPos": {
    "accepted": true,
@@ -4617,29 +4560,6 @@
    "test_node": "tests/native/test_ComputerMap_LookAt.py::test_ComputerMap_LookAt_maps_and_offsets_position",
    "test_result": ""
   },
-  "ComputerMap_LookAtTask": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_ComputerMap_LookAtTask.py seeds an 0x80-byte computer map with floats at +0x4c/+0x58/+0x64, a task with its 16-bit type at +0x1c, and the 0x00A994E0 table slot for that type pointing at AppContext_SethWnd (records the task at 0x005C8BC4); ComputerMap_LookAt runs on the frame's Vec3d and its three double globals at 0x005BDD78 are watched.",
-   "limitations": [
-    "the 0x58-byte frame is a guest stack address; the handler observes only the task and the frame's Vec3d is zero on both sides in this fixture, so a store into the frame would not be distinguished from an untouched one"
-   ],
-   "notes": "Body recovered onto a 0x58-byte guest stack frame; the decompiled body used a host array and a raw indirect call through the 0x00A994E0 table (0x469CDB).",
-   "observables": [
-    "eax vs retail",
-    "0x00A994E0 handler entry dispatched with (task, frame) - AppContext_SethWnd records the task",
-    "the three ComputerMap_LookAt output doubles at 0x005BDD78 vs retail"
-   ],
-   "oracle_provenance": "00469cc0 sub esp, 0x58; 00469cc3 mov eax, dword ptr [esp + 0x60]; 00469cc7 xor ecx, ecx; 00469cc9 lea edx, [esp]; 00469ccd mov dword ptr [esp + 0x50], 0; 00469cd5 mov cx, word ptr [eax + 0x1c]; 00469cd9 push edx; 00469cda push eax; 00469cdb call dword ptr [ecx*4 + 0xa994e0]; 00469ce2 mov ecx, dword ptr [esp + 0x64]; 00469ce6 lea eax, [esp + 8]; 00469cea push eax; 00469ceb push ecx; 00469cec call 0x469d00; 00469cf1 add esp, 0x68; 00469cf4 ret",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy)",
-   "side_effects": [
-    "frame dword at +0x50 cleared before the handler call"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_ComputerMap_LookAtTask.py::test_ComputerMap_LookAtTask_dispatches_and_looks_at_the_map",
-   "test_result": "6 cases pass against US retail Unicorn oracle at this head"
-  },
   "ComputerMap_SetNoise": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_ComputerMap_SetNoise.py places the map at 0x00A00000 and 0x00B00000, sweeps the level over 0, 1, 0x3F800000, 0x3FC00000, 0xBF800000, 0xFFFFFFFF and the time over 0, 1, 0xF0, 0x7FFFFFFF, and asserts the two dwords at +0x78 and +0x7C; a third case asserts the neighbouring dwords are untouched.",
@@ -4681,27 +4601,27 @@
    "test_result": ""
   },
   "ComputerMenu_Init": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "a493988c4",
+   "reviewed_at": "2026-12-26",
+   "test_node": "tests/native/test_ComputerMenu_Init.py::test_ComputerMenu_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 0046AB60 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x3C and name 0x53FA08 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BDDA8, registers slot 0 (0x46ABE0 ComputerMenu_Create), slot 1 (0x46AC30 ComputerMenu_Run), slot 2 (0x46AE20 ComputerMenu_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46AE30 (ComputerMenu_Draw), then calls Alias_Set (0x4B12F0) with the COMPUTER and LOCAL:\\computer strings at 0x53F9EC and 0x53F9F8. The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
    "fixture_provenance": "tests/native/test_ComputerMenu_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7 with an empty file-device table, then compares the type global 0x005BDDA8, the type-table fields and the handler rows/flags for slots 0, 1, 2 and 7.",
-   "limitations": [],
-   "notes": "",
    "observables": [
     "the seeded task-type global after the call versus retail",
     "the type-table entry fields at 0x00AF5EE0 versus retail",
     "the handler rows and registration flags written for each slot versus retail",
     "the render-method and render-mode tables for the two natives that install a method"
    ],
-   "oracle_provenance": "Retail 0046AB60 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x3C and name 0x53FA08 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BDDA8, registers slot 0 (0x46ABE0 ComputerMenu_Create), slot 1 (0x46AC30 ComputerMenu_Run), slot 2 (0x46AE20 ComputerMenu_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46AE30 (ComputerMenu_Draw), then calls Alias_Set (0x4B12F0) with the COMPUTER and LOCAL:\\computer strings at 0x53F9EC and 0x53F9F8. The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
-   "retail_disassembly_inspected": true,
-   "review_commit": "a493988c4",
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_ComputerMenu_Init.py::test_ComputerMenu_Init_registers_its_task_type_and_handlers",
-   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
   },
   "ComputerObject_Close": {
    "accepted": true,
@@ -4917,27 +4837,27 @@
    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
   "ComputerStartup_Open": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "a493988c4",
+   "reviewed_at": "2026-12-26",
+   "test_node": "tests/native/test_ComputerStartup_Open.py::test_ComputerStartup_Open_registers_its_task_type_and_render_method",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 004663D0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x90 and name 0x53F540 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x53F520, registers the draw event through Screen_GetDrawEvent (0x4E7530) with 0x466CF0 (ComputerStartup_Draw), slot 1 (0x466C90 ComputerStartup_Run) and slot 2 (0x466360 ComputerStartup_Delete), creates the render method at 0x5BDC54 through RenderMode_CreateMethod (0x4B0E70), pushes the mode, method and 0x466480 (ComputerStartup_Render) to RenderMode_SetMethod (0x4B0EC0) using Direct3D_GetRenderMode (0x4950E0) for the mode, and registers the primitive at 0x5BDC50 through Primitive_Register (0x4978D0) with the handler 0x466C60 (ComputerStartup_SortDraw) through Primitive_SetHandler (0x4978F0). The decompiled body built the slot types from uninitialised host locals, passed one argument to RenderMode_SetMethod where retail pushes three, and passed bare callbacks; the body now passes the 16-bit type global, the three arguments and igi_guest_function callbacks.",
    "fixture_provenance": "tests/native/test_ComputerStartup_Open.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7, the Direct3D render-mode global 0x005CA0E0 to mode 1 and render mode 1 active (id word plus used byte at 0x00A950A0 + 0x208 + 0x204), then compares the type global 0x0053F520, the method and primitive handles 0x005BDC54 / 0x005BDC50, the render-method and render-mode tables, the type-table fields and the handler rows/flags for slots 1, 2 and 7.",
-   "limitations": [],
-   "notes": "",
    "observables": [
     "the seeded task-type global after the call versus retail",
     "the type-table entry fields at 0x00AF5EE0 versus retail",
     "the handler rows and registration flags written for each slot versus retail",
     "the render-method and render-mode tables for the two natives that install a method"
    ],
-   "oracle_provenance": "Retail 004663D0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x90 and name 0x53F540 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x53F520, registers the draw event through Screen_GetDrawEvent (0x4E7530) with 0x466CF0 (ComputerStartup_Draw), slot 1 (0x466C90 ComputerStartup_Run) and slot 2 (0x466360 ComputerStartup_Delete), creates the render method at 0x5BDC54 through RenderMode_CreateMethod (0x4B0E70), pushes the mode, method and 0x466480 (ComputerStartup_Render) to RenderMode_SetMethod (0x4B0EC0) using Direct3D_GetRenderMode (0x4950E0) for the mode, and registers the primitive at 0x5BDC50 through Primitive_Register (0x4978D0) with the handler 0x466C60 (ComputerStartup_SortDraw) through Primitive_SetHandler (0x4978F0). The decompiled body built the slot types from uninitialised host locals, passed one argument to RenderMode_SetMethod where retail pushes three, and passed bare callbacks; the body now passes the 16-bit type global, the three arguments and igi_guest_function callbacks.",
-   "retail_disassembly_inspected": true,
-   "review_commit": "a493988c4",
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_ComputerStartup_Open.py::test_ComputerStartup_Open_registers_its_task_type_and_render_method",
-   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
   },
   "ComputerStartup_SetCallback": {
    "accepted": true,
@@ -4984,28 +4904,28 @@
    "test_result": "3 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
   "ComputerTextItem_Init": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "52145bdca",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_ComputerTextItem_Init.py::test_ComputerTextItem_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 0046B7F0 pushes 0,0 and calls MenuItem_GetType (0x505C80), pushes the parent, size 0x90 and name 0x53FD84 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BE2BC, registers slot 0 and slot 1 with 0x4D3710 (Task_Nothing), slot 2 with 0x46B880 (ComputerTextItem_Delete), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46B890 (ComputerTextItem_Draw) and the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x46B940 (ComputerItem_AddToList). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
    "fixture_provenance": "tests/native/test_ComputerTextItem_Init.py seeds the menu-item type global 0x0054E720 to 0x0181, the list-event byte 0x0054E70B to 0x12 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BE2BC, the type-table fields and the handler rows/flags for slots 0, 1, 2, 7 and 0x12.",
-   "limitations": [
-    "Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
-   ],
-   "notes": "",
    "observables": [
     "the seeded task-type global after the call versus retail",
     "the type-table entry fields at 0x00AF5EE0 versus retail",
     "the handler rows and registration flags written for each slot versus retail"
    ],
-   "oracle_provenance": "Retail 0046B7F0 pushes 0,0 and calls MenuItem_GetType (0x505C80), pushes the parent, size 0x90 and name 0x53FD84 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BE2BC, registers slot 0 and slot 1 with 0x4D3710 (Task_Nothing), slot 2 with 0x46B880 (ComputerTextItem_Delete), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46B890 (ComputerTextItem_Draw) and the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x46B940 (ComputerItem_AddToList). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
-   "retail_disassembly_inspected": true,
-   "review_commit": "52145bdca",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_ComputerTextItem_Init.py::test_ComputerTextItem_Init_registers_its_task_type_and_handlers",
-   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "Computer_New": {
    "accepted": true,
@@ -5863,24 +5783,6 @@
    "test_node": "tests/native/test_ControlsMenu_Deactivate.py::test_ControlsMenu_Deactivate_removes_its_symbols",
    "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0)."
   },
-  "ControlsMenu_FindKey": {
-   "accepted": true,
-   "fixture_provenance": "Config key table at 0x005369B8 seeded with stride 9 dwords; a matching binding at indices 0 and 3, and a no-match scan.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "eax",
-    "guest key table"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00423860, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_ControlsMenu_FindKey.py::test_ControlsMenu_FindKey_finds_a_key_binding_by_scancode",
-   "test_result": ""
-  },
   "ControlsMenu_GetKeyValue": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_ControlsMenu_GetKeyValue.py seeds the key table at 0x005369B8 with the pattern u32(0x7000 + word) across 0x120 bytes and calls the native with indices 0, 2 and 7 (stride 9 dwords), asserting eax equals the word at the read offset.",
@@ -6202,24 +6104,6 @@
    "source_inspected": true,
    "test_node": "tests/native/test_D3DTex_GetTMUs.py::test_D3DTex_GetTMUs",
    "test_result": "6 dedicated cases passed against retail; golden vector recorded."
-  },
-  "D3DTex_GetTextureSize": {
-   "accepted": true,
-   "fixture_provenance": "TexSize input words with min/max texture globals seeded across clamp, compute and ratio branches.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "guest TexSize output words",
-    "eax"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0050A830, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_D3DTex_GetTextureSize.py::test_D3DTex_GetTextureSize_clamps_and_computes_texture_sizes",
-   "test_result": ""
   },
   "D3DTex_MipLevels": {
    "accepted": true,
@@ -7347,25 +7231,25 @@
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
   "EditRigidObj_Deactivate": {
-   "accepted": true,
+   "test_node": "tests/native/test_EditRigidObj_Deactivate.py::test_EditRigidObj_Deactivate_walks_the_seeded_lists",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F3240: .",
    "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a +0x50 node for DynCube_Remove, a world pointer in the message slot and a non-zero +0x198; a second case leaves both lists empty.",
+   "observables": [
+    "the handler receives the +8 list head and the +0xe8 list head with the message pointer, then the object is removed from the sector and the DynCube and +0x198 is cleared."
+   ],
+   "side_effects": [
+    "walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack with the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c], then calls Sector_RemoveObject(obj), DynCube_Remove(*msg, obj) and clears obj+0x198."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
    "limitations": [
     "Recorded from the dedicated differential fixture on this head."
    ],
    "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
-   "observables": [
-    "the handler receives the +8 list head and the +0xe8 list head with the message pointer, then the object is removed from the sector and the DynCube and +0x198 is cleared."
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F3240: .",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
+   "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "side_effects": [
-    "walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack with the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c], then calls Sector_RemoveObject(obj), DynCube_Remove(*msg, obj) and clears obj+0x198."
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_EditRigidObj_Deactivate.py::test_EditRigidObj_Deactivate_walks_the_seeded_lists",
-   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+   "reviewed_at": "2026-12-25"
   },
   "EditVariable_Activate": {
    "accepted": true,
@@ -8154,25 +8038,25 @@
    "test_result": "passed (ledger oracle_ok=5, diff_identical=5, diff_fault=4 from the synthetic parity sweep)"
   },
   "FreeCamera_Init": {
-   "accepted": true,
+   "test_node": "tests/native/test_FreeCamera_Init.py::test_FreeCamera_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005310E0: US retail disassembly inspected for FreeCamera_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..",
    "fixture_provenance": "Seeds the free-camera task type state and compares the resulting type table.",
+   "observables": [
+    "TaskType_New result and free-camera globals are compared between retail and C11."
+   ],
+   "side_effects": [
+    "registers the free-camera task type and its handlers."
+   ],
+   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
    "limitations": [
     "Recorded from the dedicated differential fixture on this head."
    ],
    "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
-   "observables": [
-    "TaskType_New result and free-camera globals are compared between retail and C11."
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005310E0: US retail disassembly inspected for FreeCamera_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-24",
+   "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "side_effects": [
-    "registers the free-camera task type and its handlers."
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_FreeCamera_Init.py::test_FreeCamera_Init_registers_its_task_type_and_handlers",
-   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+   "reviewed_at": "2026-12-24"
   },
   "GFXCapsViewer_GetCaps": {
    "accepted": true,
@@ -9609,29 +9493,6 @@
    "test_node": "tests/native/test_Grid_Set.py::test_Grid_Set_writes_one_byte_at_the_strided_offset",
    "test_result": "3 dedicated differential case(s) green against the US retail oracle on this head."
   },
-  "Grid_UpdateRow": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_Grid_UpdateRow.py builds a two-column grid over a one-frame sprite (width 5, advance 3) with a mixed zero/non-zero cell row, run in both modes.",
-   "limitations": [
-    "Two rows only; the glyph table behind the advance mode is zeroed."
-   ],
-   "notes": "",
-   "observables": [
-    "eax versus retail",
-    "the grid row width word after the call versus retail"
-   ],
-   "oracle_provenance": "Retail recomputes the x offset of one grid row: a fixed-width grid (mode 0) advances by the sprite frame width, an advance grid (mode 1) advances by the frame advance or the glyph table, and the result is stored into the row's width word. The host-width cell read was rewritten through igi_ptr. 004b7730 push ecx; 004b7731 push ebx; 004b7732 mov ebx, dword ptr [esp + 0xc]; 004b7736 push ebp; 004b7737 push esi; 004b7738 push edi; 004b7739 mov eax, dword ptr [ebx + 8]; 004b773c movsx edi, word ptr [ebx + 4]; 004b7740 mov edx, edi; 004b7742 mov ecx, dword ptr [eax + 8]; 004b7745 imul edx, dword ptr [esp + 0x1c]; 004b774a mov dword ptr [esp + 0x10], ecx; 004b774e xor esi, esi; 004b7750 lea ecx, [edx + ebx + 0x10]; 004b7754 xor ebp, ebp; 004b7756 mov dword ptr [esp + 0x18], ecx; 004b775a mov ecx, dword ptr [ebx]; 004b775c test ecx, ecx; 004b775e jne 0x4b7797; 004b7760 push eax; 004b7761 call 0x4b6ce0; 004b7766 add esp, 4; 004b7769 xor ecx, ecx; 004b776b test edi, edi; 004b776d jle 0x4b7786; 004b776f mov edx, dword ptr [esp + 0x18]; 004b7773 cmp byte ptr [ecx + edx], 0; 004b7777 je 0x4b777f; 004b7779 add esi, eax; 004b777b mov ebp, esi; 004b777d jmp 0x4b7781",
-   "retail_disassembly_inspected": true,
-   "review_commit": "656e25d33",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "side_effects": [
-    "writes into guest memory only (see observable list)"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Grid_UpdateRow.py::test_Grid_UpdateRow_advance_row",
-   "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head."
-  },
   "Grid_Width": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Grid_Width.py seeds a grid at 0x00B00000 with the count at +6, the width table pointer at +0xc and the table at 0x00B01000: (5,9,4,7), (-5,-1,-9) and an empty grid.",
@@ -10545,29 +10406,6 @@
    "source_inspected": true,
    "test_node": "tests/native/test_HumanAI_AllocParam.py::test_HumanAI_AllocParam_returns_unlinked_node",
    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
-  },
-  "HumanAI_ClearMove": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_HumanAI_ClearMove.py seeds a 0x4000-byte HumanAI with an empty queue head at +0xe0, plus a second case with the queued-move flag set.",
-   "limitations": [
-    "An empty move queue; a populated queue would need the free-list at 0x0058A9C8 seeded."
-   ],
-   "notes": "",
-   "observables": [
-    "eax versus retail",
-    "the HumanAI queue and move fields after the call versus retail"
-   ],
-   "oracle_provenance": "Retail empties the move queue through HumanAI_ClearMoveQueue, then when the queued-move flag at +0x3e4a is set it drops the task reference at +0x3e4c and clears both fields. The host-width accesses were rewritten through igi_ptr. 0044ff40 push esi; 0044ff41 mov esi, dword ptr [esp + 8]; 0044ff45 push esi; 0044ff46 call 0x44ff80; 0044ff4b mov al, byte ptr [esi + 0x3e4a]; 0044ff51 add esp, 4; 0044ff54 test al, al; 0044ff56 je 0x44ff7c; 0044ff58 mov eax, dword ptr [esi + 0x3e4c]; 0044ff5e test eax, eax; 0044ff60 je 0x44ff75; 0044ff62 push eax; 0044ff63 call 0x401b20; 0044ff68 add esp, 4; 0044ff6b mov dword ptr [esi + 0x3e4c], 0; 0044ff75 mov byte ptr [esi + 0x3e4a], 0; 0044ff7c pop esi; 0044ff7d ret",
-   "retail_disassembly_inspected": true,
-   "review_commit": "656e25d33",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "side_effects": [
-    "writes into guest memory only (see observable list)"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_HumanAI_ClearMove.py::test_HumanAI_ClearMove_clears_the_queued_move_flag",
-   "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head."
   },
   "HumanAI_ClearMoveQueue": {
    "accepted": true,
@@ -12340,29 +12178,6 @@
    "test_node": "tests/native/test_Human_HideShadow.py::test_Human_HideShadow",
    "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
-  "Human_InitDamage": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_Human_InitDamage.py seeds a 0x400-byte Human and a 0x200-byte HitAnims block of zeroed zone records.",
-   "limitations": [
-    "Zeroed HitAnims zones: the zone table holds no real damage records."
-   ],
-   "notes": "",
-   "observables": [
-    "eax versus retail",
-    "the Human damage fields after the call versus retail"
-   ],
-   "oracle_provenance": "Retail stores 1.0f at +0x258, the HitAnims pointer at +0x25c, runs Human_ResetDamage over the 17 damage zones and marks the zone id at +0x2e8 as empty (-1). The host-width store was rewritten through igi_ptr. 00489c30 mov eax, dword ptr [esp + 8]; 00489c34 push esi; 00489c35 mov esi, dword ptr [esp + 8]; 00489c39 push esi; 00489c3a mov dword ptr [esi + 0x258], 0x3f800000; 00489c44 mov dword ptr [esi + 0x25c], eax; 00489c4a call 0x489e30; 00489c4f add esp, 4; 00489c52 mov dword ptr [esi + 0x2e8], 0xffffffff; 00489c5c pop esi; 00489c5d ret",
-   "retail_disassembly_inspected": true,
-   "review_commit": "656e25d33",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "side_effects": [
-    "writes into guest memory only (see observable list)"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Human_InitDamage.py::test_Human_InitDamage_initialises_the_damage_fields",
-   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
-  },
   "Human_LinesHitBounds": {
    "accepted": true,
    "fixture_provenance": "Human centre (0,0,0) with radius 10 at human+0xA0 and one segment from (1,0,0) to (1.5,0,0): the closest approach is zero distance and the segment's bounds all sit inside the radius, so retail returns 1.",
@@ -12486,29 +12301,6 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Human_ResetDamage.py::test_Human_ResetDamage_resets_the_seventeen_damage_zones",
    "test_result": ""
-  },
-  "Human_SendPosition": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_Human_SendPosition.py seeds a 0x100-byte human (position dwords at +0x20..0x34, world id at +0xa0), a task list at globalData_0057baa0 (count 1, task pointer at slot 8), a task with its 16-bit type at +0x1c, the game event byte at 0x00539540, and the 0x00A96AE0 handler-table entry for (event & 0xff)*0x180 + type pointing at AppContext_SethWnd. Two cases change the event slot and type.",
-   "limitations": [
-    "the position message frame at the guest stack is not compared byte-wise; the handler observes only the task pointer"
-   ],
-   "notes": "Body recovered onto a 0x28-byte guest stack frame (sub esp,0x28); the decompiled body passed the host stack array and dropped the second handler argument (retail pushes the frame before the task: 0x4630D1-0x4630EE).",
-   "observables": [
-    "eax vs retail",
-    "handler table entry dispatched with (task, message) - AppContext_SethWnd records the task at 0x005C8BC4",
-    "watched recorder global 0x005C8BC4 equals the task on both sides"
-   ],
-   "oracle_provenance": "00463080 sub esp, 0x28; 00463083 mov eax, dword ptr [esp + 0x2c]; 00463087 push esi; 00463088 push edi; 00463089 mov ecx, 6; 0046308e lea esi, [eax + 0x20]; 00463091 lea edi, [esp + 0x10]; 00463095 mov dword ptr [esp + 8], eax; 00463099 mov eax, dword ptr [eax + 0xa0]; 0046309f rep movsd dword ptr es:[edi], dword ptr [esi]; 004630a1 mov dword ptr [esp + 0x28], eax; 004630a5 xor edi, edi; 004630a7 call 0x4168b0; 004630ac cmp dword ptr [eax], 0; 004630af jle 0x463101; 004630b1 push ebx; 004630b2 mov esi, 8; 004630b7 call 0x4168b0; 004630bc mov ecx, dword ptr [eax + esi]; 004630bf xor edx, edx; 004630c1 mov dx, word ptr [ecx + 0x1c]; 004630c5 mov ebx, edx; 004630c7 call 0x4167d0; 004630cc and eax, 0xff; 004630d1 lea ecx, [esp + 0xc]; 004630d5 push ecx; 004630d6 lea eax, [eax + eax*2]; 004630d9 shl eax, 7; 004630dc add ebx, eax; 004630de mov ebx, dword ptr [ebx*4 + 0xa96ae0]; 004630e5 call 0x4168b0; 004630ea mov edx, dword ptr [eax + esi]; 004630ed push edx; 004630ee call ebx; 004630f0 add esp, 8; 004630f3 inc edi; 004630f4 add esi, 4; 004630f7 call 0x4168b0; 004630fc cmp edi, dword ptr [eax]; 004630fe jl 0x4630b7; 00463100 pop ebx; 00463101 pop edi; 00463102 pop esi; 00463103 add esp, 0x28; 00463106 ret",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy)",
-   "side_effects": [
-    "task-list iteration reads the count from globalData_0057baa0"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Human_SendPosition.py::test_Human_SendPosition_dispatches_the_position_message",
-   "test_result": "6 cases pass against US retail Unicorn oracle at this head"
   },
   "Human_SetClimbObject": {
    "accepted": true,
@@ -14297,23 +14089,6 @@
    "test_node": "tests/native/test_MagicObj_RunHandler.py::test_MagicObj_RunHandler_calls_the_list_handler",
    "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
-  "Matrix_SetAxisAngle": {
-   "accepted": true,
-   "fixture_provenance": "A 0x28-byte matrix block seeded with 0xA5, axis (0.6, 0.8, 1.0) and angle 1.0 as float bits.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "ten matrix floats"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B3EF0, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Matrix_SetAxisAngle.py::test_Matrix_SetAxisAngle_builds_an_axis_angle_rotation_matrix",
-   "test_result": ""
-  },
   "Matrix_SetRotX": {
    "accepted": true,
    "fixture_provenance": "A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.",
@@ -14668,28 +14443,28 @@
    "test_result": "The dedicated differential case passes against the retail oracle (h.check IDENTICAL on the compared state); a golden vector recorded from the same case rides with the activation."
   },
   "MenuItemTask_Open": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "52145bdca",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_MenuItemTask_Open.py::test_MenuItemTask_Open_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 00504E10 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x44 and name 0x54E70C to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54E708, allocates two task events through TaskEvent_Alloc (0x4017C0) storing the bytes at 0x54E70B and 0x54E70A, registers slot 1 (0x504EF0 MenuItemTask_Run), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424280 (MenuWindow_Draw), the sync events through Sync_GetEvent1 (0x508F70) with 0x5053F0 (MenuItemTask_ForwardSyncEvent1) and Sync_GetEvent0 (0x508F60) with 0x505480 (MenuItemTask_ForwardSyncEvent0), the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x505510 (MenuItemTask_ForwardList) and the pointer event through MenuItemTask_GetPointerEvent (0x504E00) with 0x5053B0 (MenuItemTask_SetPointer). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
    "fixture_provenance": "tests/native/test_MenuItemTask_Open.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7, the sync-event bytes 0x0054E830/0x0054E831 to slots 0x0A/0x0B and an empty task-event table at 0x0054F930, then compares the type global 0x0054E708, the allocated event bytes 0x0054E70B and 0x0054E70A (0x20 and 0x21), the event slot, the type-table fields and the handler rows/flags for slots 1, 7, 0x0A, 0x0B, 0x20 and 0x21.",
-   "limitations": [
-    "Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
-   ],
-   "notes": "",
    "observables": [
     "the seeded task-type global after the call versus retail",
     "the type-table entry fields at 0x00AF5EE0 versus retail",
     "the handler rows and registration flags written for each slot versus retail"
    ],
-   "oracle_provenance": "Retail 00504E10 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x44 and name 0x54E70C to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54E708, allocates two task events through TaskEvent_Alloc (0x4017C0) storing the bytes at 0x54E70B and 0x54E70A, registers slot 1 (0x504EF0 MenuItemTask_Run), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424280 (MenuWindow_Draw), the sync events through Sync_GetEvent1 (0x508F70) with 0x5053F0 (MenuItemTask_ForwardSyncEvent1) and Sync_GetEvent0 (0x508F60) with 0x505480 (MenuItemTask_ForwardSyncEvent0), the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x505510 (MenuItemTask_ForwardList) and the pointer event through MenuItemTask_GetPointerEvent (0x504E00) with 0x5053B0 (MenuItemTask_SetPointer). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
-   "retail_disassembly_inspected": true,
-   "review_commit": "52145bdca",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_MenuItemTask_Open.py::test_MenuItemTask_Open_registers_its_task_type_and_handlers",
-   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "MenuItemTask_SendPointer": {
    "accepted": true,
@@ -16864,28 +16639,28 @@
    "test_result": ""
   },
   "Particle2D_Open": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "52145bdca",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Particle2D_Open.py::test_Particle2D_Open_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 004FCF50 loads the parent word from 0x54875C, pushes 0,0x19,parent,0x100,0x54E56C to TaskType_New (0x401900) with pool_count 0x19 and stores the type at 0x54E568, allocates a task event through TaskEvent_Alloc (0x4017C0) at 0x54E56A, registers slot 0 (0x4FD5E0 Particle2D_Create), slot 1 (0x4FD660 Particle2D_Run), slot 2 (0x4FDD70 Particle2D_Delete), slot 4 (0x4FD020 Particle2D_Draw) and the world event through World_GetEvent0 (0x4CEA10) with 0x4FDE00 (Particle2D_AddToWorld), initialises the Random at 0x00A7A4C0 with Random_Init (0x4B4720) and Random_Seed (0x4B47E0) 0x12332153, and clears 0x00A7A4D0 and 0x00A7A4D4. The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
    "fixture_provenance": "tests/native/test_Particle2D_Open.py seeds the parent type global 0x0054875C to 0x0181, the world-event byte 0x00548176 to slot 0x0B and an empty task-event table at 0x0054F930, then compares the type global 0x0054E568, the event byte 0x0054E56A, the event slot, the Random state at 0x00A7A4C0 and the two cleared globals, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2, 4 and 0x0B. The two pool pointer words name each side own arena and are not compared.",
-   "limitations": [
-    "Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
-   ],
-   "notes": "",
    "observables": [
     "the seeded task-type global after the call versus retail",
     "the type-table entry fields at 0x00AF5EE0 versus retail",
     "the handler rows and registration flags written for each slot versus retail"
    ],
-   "oracle_provenance": "Retail 004FCF50 loads the parent word from 0x54875C, pushes 0,0x19,parent,0x100,0x54E56C to TaskType_New (0x401900) with pool_count 0x19 and stores the type at 0x54E568, allocates a task event through TaskEvent_Alloc (0x4017C0) at 0x54E56A, registers slot 0 (0x4FD5E0 Particle2D_Create), slot 1 (0x4FD660 Particle2D_Run), slot 2 (0x4FDD70 Particle2D_Delete), slot 4 (0x4FD020 Particle2D_Draw) and the world event through World_GetEvent0 (0x4CEA10) with 0x4FDE00 (Particle2D_AddToWorld), initialises the Random at 0x00A7A4C0 with Random_Init (0x4B4720) and Random_Seed (0x4B47E0) 0x12332153, and clears 0x00A7A4D0 and 0x00A7A4D4. The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
-   "retail_disassembly_inspected": true,
-   "review_commit": "52145bdca",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Particle2D_Open.py::test_Particle2D_Open_registers_its_task_type_and_handlers",
-   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "Particle2D_Remove": {
    "accepted": true,
@@ -17584,25 +17359,25 @@
    "test_result": ""
   },
   "PushButton_Init": {
-   "accepted": true,
+   "test_node": "tests/native/test_PushButton_Init.py::test_PushButton_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052CA70: US retail disassembly inspected for PushButton_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..",
    "fixture_provenance": "Seeds the push-button task type state and compares the resulting type table.",
+   "observables": [
+    "TaskType_New result and push-button globals are compared between retail and C11."
+   ],
+   "side_effects": [
+    "registers the push-button task type and its handlers."
+   ],
+   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
    "limitations": [
     "Recorded from the dedicated differential fixture on this head."
    ],
    "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
-   "observables": [
-    "TaskType_New result and push-button globals are compared between retail and C11."
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0052CA70: US retail disassembly inspected for PushButton_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-24",
+   "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "side_effects": [
-    "registers the push-button task type and its handlers."
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_PushButton_Init.py::test_PushButton_Init_registers_its_task_type_and_handlers",
-   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+   "reviewed_at": "2026-12-24"
   },
   "QCube_AddCallback": {
    "accepted": true,
@@ -17826,23 +17601,6 @@
    "test_node": "tests/native/test_Quat_SetAxisAngle.py::test_Quat_SetAxisAngle_builds_the_axis_angle_quaternion",
    "test_result": ""
   },
-  "Quat_SetEuler": {
-   "accepted": true,
-   "fixture_provenance": "A 0x14-byte quaternion block seeded with 0xA5 and Euler angles 0.5, -0.25 and 1.0 as float bits.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "four quaternion floats"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B45A0, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Quat_SetEuler.py::test_Quat_SetEuler_builds_a_quaternion_from_euler_angles",
-   "test_result": ""
-  },
   "QvmAsm_Init": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_QvmAsm_Init.py pre-fills the six assembler state words with 0xDEADBEEF and watches them; QvmAsm_RegisterOps (the retail tail jump at 0x004BBCA0) runs for real on both sides.",
@@ -18057,27 +17815,27 @@
    "test_result": "3 dedicated cases passed against the retail oracle; golden vector recorded."
   },
   "Qvm_PushString": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "d8ebc7073",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Qvm_PushString.py::test_Qvm_PushString_pushes_the_type_and_the_string_with_its_word_count",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The body 004bce40 push ebx; 004bce41 push ebp; 004bce42 push esi; 004bce43 mov esi, dword ptr [esp + 0x14]; 004bce47 push edi; 004bce48 mov edi, esi; 004bce4a or ecx, 0xffffffff; 004bce4d xor eax, eax; 004bce4f repne scasb al, byte ptr es:[edi]; 004bce51 mov edx, dword ptr [esp + 0x14]; 004bce55 mov ebx, dword ptr [esp + 0x1c]; 004bce59 not ecx; 004bce5b mov eax, dword ptr [edx + 0x1c]; 004bce5e mov edi, dword ptr [edx + 0x28]; 004bce61 add ecx, 3; 004bce64 and ecx, 0xfffffffc; 004bce67 dec eax; 004bce68 mov dword ptr [edx + 0x1c], eax; 004bce6b mov dword ptr [edi + eax*4], ebx; 004bce6e mov edi, dword ptr [edx + 0x18]; 004bce71 mov ebx, ecx; 004bce73 mov ecx, dword ptr [edx + 0x24]; 004bce76 shr ebx, 2; 004bce79 sub edi, ebx; 004bce7b mov eax, edi; 004bce7d mov dword ptr [edx + 0x18], edi; 004bce80 mov edi, esi; 004bce82 lea ebp, [ecx + eax*4]; 004bce85 or ecx, 0xffffffff; 004bce88 xor eax, eax; 004bce8a repne scasb al, byte ptr es:[edi]; 004bce8c not ecx; 004bce8e sub edi, ecx; 004bce90 mov eax, ecx; 004bce92 mov esi, edi; 004bce94 mov edi, ebp; 004bce96 shr ecx, 2; 004bce99 rep movsd dword ptr es:[edi], dword ptr [esi]; 004bce9b mov ecx, eax; 004bce9d and ecx, 3; 004bcea0 rep movsb byte ptr es:[edi], byte ptr [esi]; 004bcea2 mov eax, dword ptr [edx + 0x18]; 004bcea5 mov ecx, dword ptr [edx + 0x24]; 004bcea8 dec eax; 004bcea9 pop edi; 004bceaa mov dword ptr [edx + 0x18], eax; 004bcead pop esi; 004bceae mov dword ptr [ecx + eax*4], ebx; 004bceb1 pop ebp; 004bceb2 pop ebx; 004bceb3 ret",
    "fixture_provenance": "tests/native/test_Qvm_PushString.py seeds a 0x40-byte Qvm with a type cursor at 3 and a string index at 4, a 0x60-byte string arena, a 0x20-byte type arena and the text buffer.",
-   "limitations": [
-    "One seeded Qvm state and one five-byte string are swept."
-   ],
-   "notes": "",
    "observables": [
     "the decremented type index and stored type word versus retail",
     "the string index, the copied string bytes and the word count versus retail"
    ],
-   "oracle_provenance": "The body 004bce40 push ebx; 004bce41 push ebp; 004bce42 push esi; 004bce43 mov esi, dword ptr [esp + 0x14]; 004bce47 push edi; 004bce48 mov edi, esi; 004bce4a or ecx, 0xffffffff; 004bce4d xor eax, eax; 004bce4f repne scasb al, byte ptr es:[edi]; 004bce51 mov edx, dword ptr [esp + 0x14]; 004bce55 mov ebx, dword ptr [esp + 0x1c]; 004bce59 not ecx; 004bce5b mov eax, dword ptr [edx + 0x1c]; 004bce5e mov edi, dword ptr [edx + 0x28]; 004bce61 add ecx, 3; 004bce64 and ecx, 0xfffffffc; 004bce67 dec eax; 004bce68 mov dword ptr [edx + 0x1c], eax; 004bce6b mov dword ptr [edi + eax*4], ebx; 004bce6e mov edi, dword ptr [edx + 0x18]; 004bce71 mov ebx, ecx; 004bce73 mov ecx, dword ptr [edx + 0x24]; 004bce76 shr ebx, 2; 004bce79 sub edi, ebx; 004bce7b mov eax, edi; 004bce7d mov dword ptr [edx + 0x18], edi; 004bce80 mov edi, esi; 004bce82 lea ebp, [ecx + eax*4]; 004bce85 or ecx, 0xffffffff; 004bce88 xor eax, eax; 004bce8a repne scasb al, byte ptr es:[edi]; 004bce8c not ecx; 004bce8e sub edi, ecx; 004bce90 mov eax, ecx; 004bce92 mov esi, edi; 004bce94 mov edi, ebp; 004bce96 shr ecx, 2; 004bce99 rep movsd dword ptr es:[edi], dword ptr [esi]; 004bce9b mov ecx, eax; 004bce9d and ecx, 3; 004bcea0 rep movsb byte ptr es:[edi], byte ptr [esi]; 004bcea2 mov eax, dword ptr [edx + 0x18]; 004bcea5 mov ecx, dword ptr [edx + 0x24]; 004bcea8 dec eax; 004bcea9 pop edi; 004bceaa mov dword ptr [edx + 0x18], eax; 004bcead pop esi; 004bceae mov dword ptr [ecx + eax*4], ebx; 004bceb1 pop ebp; 004bceb2 pop ebx; 004bceb3 ret",
-   "retail_disassembly_inspected": true,
-   "review_commit": "d8ebc7073",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "pushes the type word and the string onto the Qvm stacks"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Qvm_PushString.py::test_Qvm_PushString_pushes_the_type_and_the_string_with_its_word_count",
-   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "One seeded Qvm state and one five-byte string are swept."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "RadarDish_ParamsChanged": {
    "accepted": true,
@@ -18312,25 +18070,25 @@
    "test_result": ""
   },
   "Rain_Init": {
-   "accepted": true,
+   "test_node": "tests/native/test_Rain_Init.py::test_Rain_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00498AB0: US retail disassembly inspected for Rain_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..",
    "fixture_provenance": "Seeds the rain task type state and compares the resulting type table.",
+   "observables": [
+    "TaskType_New result and rain globals are compared between retail and C11."
+   ],
+   "side_effects": [
+    "registers the rain task type and its handlers."
+   ],
+   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
    "limitations": [
     "Recorded from the dedicated differential fixture on this head."
    ],
    "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
-   "observables": [
-    "TaskType_New result and rain globals are compared between retail and C11."
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00498AB0: US retail disassembly inspected for Rain_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-24",
+   "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "side_effects": [
-    "registers the rain task type and its handlers."
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Rain_Init.py::test_Rain_Init_registers_its_task_type_and_handlers",
-   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+   "reviewed_at": "2026-12-24"
   },
   "Rain_SetAlpha": {
    "accepted": true,
@@ -18524,29 +18282,29 @@
    "test_result": ""
   },
   "Regex_Substitute": {
-   "accepted": true,
+   "test_node": "tests/native/test_Regex_Substitute.py::test_Regex_Substitute",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B0A80: retail at 0x004B0A80 walks the template byte by byte, copies literals into the output, and for a `/` followed by a digit calls Regex_GetGroup at 0x004B0A10 with the output tail, the remaining size, the source and the digit - 0x30, then re-measures the output length with a repne scasb scan before continuing.",
    "fixture_provenance": "tests/native/test_Regex_Substitute.py seeds the capture-group state at 0x009422E0 (a table of start/length dwords plus the group count at 0x009422E4), a template, a source string and an output buffer, and sweeps five shapes.",
-   "limitations": [
-    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
-   ],
-   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).",
    "observables": [
     "the whole output buffer for byte for byte versus retail",
     "the capture-group globals and the source string for byte for byte versus retail (they must be unchanged)",
     "the return (eax) versus retail",
     "eflags after the call (not compared by the harness)"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B0A80: retail at 0x004B0A80 walks the template byte by byte, copies literals into the output, and for a `/` followed by a digit calls Regex_GetGroup at 0x004B0A10 with the output tail, the remaining size, the source and the digit - 0x30, then re-measures the output length with a repne scasb scan before continuing.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
    "side_effects": [
     "the substituted text lands in the output buffer for a matched digit, an out-of-range group yields an empty group, a slash without a digit stays literal, and a buffer of size 1 yields an empty string"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Regex_Substitute.py::test_Regex_Substitute",
-   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
+   "reviewed_at": "2026-12-25"
   },
   "RenderMode_Init": {
    "accepted": true,
@@ -19245,29 +19003,6 @@
    "test_node": "tests/native/test_Script_Bool8Value.py::test_Script_Bool8Value_writes_the_script_value",
    "test_result": "passes at the submitted head: 5 differential case(s) IDENTICAL against retail in tests/native/test_Script_Bool8Value.py."
   },
-  "Script_ClearRefs": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_Script_ClearRefs.py seeds a two-node list whose head names 0x0045A2B0 and passes that symbol.",
-   "limitations": [
-    "A two-node list with one matching reference."
-   ],
-   "notes": "",
-   "observables": [
-    "eax versus retail",
-    "the reference list words after the walk versus retail"
-   ],
-   "oracle_provenance": "Retail walks the symbol reference list headed by the pointer word at 0x00A43E90 and zeroes the reference word at +8 of every node that names the given symbol. The host-width pointer casts were rewritten through igi_ptr. 004baa90 mov ecx, dword ptr [0xa43e90]; 004baa96 xor edx, edx; 004baa98 mov eax, dword ptr [ecx]; 004baa9a cmp eax, edx; 004baa9c je 0x4baab4; 004baa9e push esi; 004baa9f mov esi, dword ptr [esp + 8]; 004baaa3 cmp dword ptr [ecx + 8], esi; 004baaa6 jne 0x4baaab; 004baaa8 mov dword ptr [ecx + 8], edx; 004baaab mov ecx, eax; 004baaad mov eax, dword ptr [eax]; 004baaaf cmp eax, edx; 004baab1 jne 0x4baaa3; 004baab3 pop esi; 004baab4 ret",
-   "retail_disassembly_inspected": true,
-   "review_commit": "656e25d33",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "side_effects": [
-    "writes into guest memory only (see observable list)"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Script_ClearRefs.py::test_Script_ClearRefs_clears_the_matching_reference",
-   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
-  },
   "Script_ConstantValue": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Script_ConstantValue.py calls with the integer argument set to 0, 5, -1, 123456789 and both int32 extremes and compares the whole 24-byte ScriptValue.",
@@ -19574,25 +19309,25 @@
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
   "SectorInteriorObject_WorldRemove": {
-   "accepted": true,
+   "test_node": "tests/native/test_SectorInteriorObject_WorldRemove.py::test_SectorInteriorObject_WorldRemove_walks_the_seeded_lists",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DED30: .",
    "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a world pointer in the caller data slot and a node at +0x50 for DynCube_Remove; a second case leaves both lists empty.",
+   "observables": [
+    "the handler receives the +8 list head and the +0xe8 list head with the caller data pointer, and the object is removed from the sector and the DynCube before the walk."
+   ],
+   "side_effects": [
+    "calls Sector_RemoveObject(obj) and DynCube_Remove(*dataPtr, obj), then walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
    "limitations": [
     "Recorded from the dedicated differential fixture on this head."
    ],
    "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
-   "observables": [
-    "the handler receives the +8 list head and the +0xe8 list head with the caller data pointer, and the object is removed from the sector and the DynCube before the walk."
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DED30: .",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
+   "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "side_effects": [
-    "calls Sector_RemoveObject(obj) and DynCube_Remove(*dataPtr, obj), then walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer."
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_SectorInteriorObject_WorldRemove.py::test_SectorInteriorObject_WorldRemove_walks_the_seeded_lists",
-   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+   "reviewed_at": "2026-12-25"
   },
   "SectorObject_AddChildSpheres": {
    "accepted": true,
@@ -19766,46 +19501,46 @@
    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
   "SectorObject_WorldAdd": {
-   "accepted": true,
+   "test_node": "tests/native/test_SectorObject_WorldAdd.py::test_SectorObject_WorldAdd_walks_the_seeded_lists",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DE970: .",
    "fixture_provenance": "Seeds World_GetEvent0 at 0x00548176 with a non-zero event byte, the 0x00A96AE0 handler slot, two carriers at +0xe8 and +0x148 each pointing at a head, and a caller data slot; a second case leaves both lists empty.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
    "observables": [
     "the handler receives each list head with the caller data pointer, the +0xe8 list first and the +0x148 list second, and nothing is called when both lists are empty."
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DE970: .",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "side_effects": [
     "walks the +0xe8 carrier list and the +0x148 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent0&0xff * 0x180 + node[0x1c] with the node and the data pointer."
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_SectorObject_WorldAdd.py::test_SectorObject_WorldAdd_walks_the_seeded_lists",
-   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
-  },
-  "SectorObject_WorldRemove": {
-   "accepted": true,
-   "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a zeroed sector for Sector_RemoveAllObjects, two carriers at +0x148 and +0xe8 each pointing at a head, and a caller data slot; a second case leaves both lists empty.",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
    "limitations": [
     "Recorded from the dedicated differential fixture on this head."
    ],
    "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
+  },
+  "SectorObject_WorldRemove": {
+   "test_node": "tests/native/test_SectorObject_WorldRemove.py::test_SectorObject_WorldRemove_walks_the_seeded_lists",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DEA80: .",
+   "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a zeroed sector for Sector_RemoveAllObjects, two carriers at +0x148 and +0xe8 each pointing at a head, and a caller data slot; a second case leaves both lists empty.",
    "observables": [
     "the handler receives each list head with the caller data pointer, the +0x148 list first and the +0xe8 list second, after Sector_RemoveAllObjects ran on the sector."
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DEA80: .",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "side_effects": [
     "calls Sector_RemoveAllObjects(sector), then walks the +0x148 carrier list and the +0xe8 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer."
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_SectorObject_WorldRemove.py::test_SectorObject_WorldRemove_walks_the_seeded_lists",
-   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
   },
   "Sector_Close": {
    "accepted": true,
@@ -20373,27 +20108,27 @@
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
   "SmoothQTask_Create": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "d8ebc7073",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_SmoothQTask_Create.py::test_SmoothQTask_Create_initialises_the_embedded_string_and_fields",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The body 0051f140 push esi; 0051f141 mov esi, dword ptr [esp + 8]; 0051f145 lea eax, [esi + 0xa8]; 0051f14b push eax; 0051f14c call 0x4f1320; 0051f151 mov ecx, 0x3f800000; 0051f156 xor eax, eax; 0051f158 mov dword ptr [esi + 0x38], ecx; 0051f15b mov dword ptr [esi + 0x48], ecx; 0051f15e mov dword ptr [esi + 0x58], ecx; 0051f161 add esp, 4; 0051f164 mov ecx, 0x3ff00000; 0051f169 mov dword ptr [esi + 0x20], eax; 0051f16c mov dword ptr [esi + 0x28], eax; 0051f16f mov dword ptr [esi + 0x30], eax; 0051f172 mov dword ptr [esi + 0x60], eax; 0051f175 mov dword ptr [esi + 0x68], eax; 0051f178 mov dword ptr [esi + 0x88], eax; 0051f17e mov dword ptr [esi + 0x80], eax; 0051f184 mov dword ptr [esi + 0x70], eax; 0051f187 mov dword ptr [esi + 0x78], eax; 0051f18a mov dword ptr [esi + 0x90], eax; 0051f190 mov dword ptr [esi + 0x98], eax; 0051f196 mov dword ptr [esi + 0xa0], eax; 0051f19c mov dword ptr [esi + 0x24], eax; 0051f19f mov dword ptr [esi + 0x2c], eax; 0051f1a2 mov dword ptr [esi + 0x34], eax; 0051f1a5 mov dword ptr [esi + 0x3c], eax; 0051f1a8 mov dword ptr [esi + 0x40], eax; 0051f1ab mov dword ptr [esi + 0x44], eax; 0051f1ae mov dword ptr [esi + 0x4c], eax; 0051f1b1 mov dword ptr [esi + 0x50], eax; 0051f1b4 mov dword ptr [esi + 0x54], eax; 0051f1b7 mov dword ptr [esi + 0x5c], eax; 0051f1ba mov byte ptr [esi + 0xf8], al; 0051f1c0 mov dword ptr [esi + 0x64], eax; 0051f1c3 mov dword ptr [esi + 0x6c], eax; 0051f1c6 mov dword ptr [esi + 0x8c], eax; 0051f1cc mov dword ptr [esi + 0x84], eax; 0051f1d2 mov dword ptr [esi + 0x74], eax; 0051f1d5 mov dword ptr [esi + 0x7c], eax; 0051f1d8 mov dword ptr [esi + 0x94], eax; 0051f1de mov dword ptr [esi + 0x9c], ecx; 0051f1e4 mov dword ptr [esi + 0xa4], ecx; 0051f1ea pop esi; 0051f1eb ret",
    "fixture_provenance": "tests/native/test_SmoothQTask_Create.py seeds a 0x110-byte SmoothQTask with 0xEE and watches the whole task; VarString_Init runs for real on both sides.",
-   "limitations": [
-    "One seeded SmoothQTask is swept."
-   ],
-   "notes": "",
    "observables": [
     "the cleared fields, the three 0x3f800000 and two 0x3ff00000 constants versus retail",
     "the VarString fields initialised at +0xa8 versus retail"
    ],
-   "oracle_provenance": "The body 0051f140 push esi; 0051f141 mov esi, dword ptr [esp + 8]; 0051f145 lea eax, [esi + 0xa8]; 0051f14b push eax; 0051f14c call 0x4f1320; 0051f151 mov ecx, 0x3f800000; 0051f156 xor eax, eax; 0051f158 mov dword ptr [esi + 0x38], ecx; 0051f15b mov dword ptr [esi + 0x48], ecx; 0051f15e mov dword ptr [esi + 0x58], ecx; 0051f161 add esp, 4; 0051f164 mov ecx, 0x3ff00000; 0051f169 mov dword ptr [esi + 0x20], eax; 0051f16c mov dword ptr [esi + 0x28], eax; 0051f16f mov dword ptr [esi + 0x30], eax; 0051f172 mov dword ptr [esi + 0x60], eax; 0051f175 mov dword ptr [esi + 0x68], eax; 0051f178 mov dword ptr [esi + 0x88], eax; 0051f17e mov dword ptr [esi + 0x80], eax; 0051f184 mov dword ptr [esi + 0x70], eax; 0051f187 mov dword ptr [esi + 0x78], eax; 0051f18a mov dword ptr [esi + 0x90], eax; 0051f190 mov dword ptr [esi + 0x98], eax; 0051f196 mov dword ptr [esi + 0xa0], eax; 0051f19c mov dword ptr [esi + 0x24], eax; 0051f19f mov dword ptr [esi + 0x2c], eax; 0051f1a2 mov dword ptr [esi + 0x34], eax; 0051f1a5 mov dword ptr [esi + 0x3c], eax; 0051f1a8 mov dword ptr [esi + 0x40], eax; 0051f1ab mov dword ptr [esi + 0x44], eax; 0051f1ae mov dword ptr [esi + 0x4c], eax; 0051f1b1 mov dword ptr [esi + 0x50], eax; 0051f1b4 mov dword ptr [esi + 0x54], eax; 0051f1b7 mov dword ptr [esi + 0x5c], eax; 0051f1ba mov byte ptr [esi + 0xf8], al; 0051f1c0 mov dword ptr [esi + 0x64], eax; 0051f1c3 mov dword ptr [esi + 0x6c], eax; 0051f1c6 mov dword ptr [esi + 0x8c], eax; 0051f1cc mov dword ptr [esi + 0x84], eax; 0051f1d2 mov dword ptr [esi + 0x74], eax; 0051f1d5 mov dword ptr [esi + 0x7c], eax; 0051f1d8 mov dword ptr [esi + 0x94], eax; 0051f1de mov dword ptr [esi + 0x9c], ecx; 0051f1e4 mov dword ptr [esi + 0xa4], ecx; 0051f1ea pop esi; 0051f1eb ret",
-   "retail_disassembly_inspected": true,
-   "review_commit": "d8ebc7073",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "initialises the embedded VarString and the task fields"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_SmoothQTask_Create.py::test_SmoothQTask_Create_initialises_the_embedded_string_and_fields",
-   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "One seeded SmoothQTask is swept."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "SmoothQTask_Deactivate": {
    "accepted": true,
@@ -22205,27 +21940,6 @@
    "test_node": "tests/native/test_Sound_ListPush.py::test_Sound_ListPush_existing_head",
    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
-  "Sound_LoadResourceEntry": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_Sound_LoadResourceEntry.py seeds a resource entry whose name word points at \"gunshot1.wav\" and whose second word is 7, then calls with the entry address and watches the entry and the name.",
-   "limitations": [],
-   "notes": "call-arity rule: Sound_Load declares one parameter, so the second pushed word is pure and dropped at the call site (tools/call_arity_drop_verified.txt row 0x004E67B0). The drop now cuts at the comma itself, so a wrapped argument list stays a valid call.",
-   "observables": [
-    "the entry and name memory left as retail leaves them",
-    "return (void) versus retail"
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E67B0: `mov eax,[esp+4]` (the entry) / `mov ecx,[eax+4]` / `mov edx,[eax]` / `push ecx` / `push edx` / `call 0x495F70` (Sound_Load, declared with one parameter) / `add esp,8` / `ret` at 0x004E67C3.",
-   "retail_disassembly_inspected": true,
-   "review_commit": "b83947057",
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
-   "side_effects": [
-    "calls Sound_Load (guest trampoline) with the entry's name pointer"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Sound_LoadResourceEntry.py::test_Sound_LoadResourceEntry",
-   "test_result": "passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_Sound_LoadResourceEntry.py."
-  },
   "Sound_RemoveTask": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Sound_RemoveTask.py::test_Sound_RemoveTask seeds the 0x00A5E60C global with the address of a real QTaskList {count, max, items[8]} at 0x00B00000 with distinct entries and 0xC0FFEE00 padding, then calls the dependent with the node address. Five cases place the node first, last, in the middle of three, and first and second of two, so the removal index and the last-entry move both matter. The dependent, the shared QTaskList_Remove and the retail x86 all run over the same memory; nothing is faked.",
@@ -23192,24 +22906,6 @@
    "test_node": "tests/native/test_StatusScreen_ResetBlink.py::test_StatusScreen_ResetBlink",
    "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
-  "Str_ToInt": {
-   "accepted": true,
-   "fixture_provenance": "Four decimal and hexadecimal string forms in guest memory, covering the 0x/$ prefix branches and Crt_AsciiToInt fallback.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "eax",
-    "input text bytes"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00517510, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Str_ToInt.py::test_Str_ToInt_parses_decimal_and_hex_literals",
-   "test_result": ""
-  },
   "Stream_Close": {
    "accepted": true,
    "fixture_provenance": "Seeds 0x005CA194 with the global-file sentinel 0x00943980 so File_Close early-returns and clears 0x00943988, and 0x005CA190 with a stream whose vtable slots +0x48 and +8 point at a faked active native; a second case clears 0x005CA194.",
@@ -24069,25 +23765,25 @@
    "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: table end cut by one record and the entry stride 0xc -> 0x10, both as DiffResult comparisons."
   },
   "TerraDraw_Init": {
-   "accepted": true,
+   "test_node": "tests/native/test_TerraDraw_Init.py::test_TerraDraw_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E82C0: US retail disassembly inspected for TerraDraw_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..",
    "fixture_provenance": "Seeds the terrain-draw task type state and compares the resulting type table.",
+   "observables": [
+    "TaskType_New result and terrain-draw globals are compared between retail and C11."
+   ],
+   "side_effects": [
+    "registers the terrain-draw task type and its handlers."
+   ],
+   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
    "limitations": [
     "Recorded from the dedicated differential fixture on this head."
    ],
    "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
-   "observables": [
-    "TaskType_New result and terrain-draw globals are compared between retail and C11."
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E82C0: US retail disassembly inspected for TerraDraw_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-24",
+   "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "side_effects": [
-    "registers the terrain-draw task type and its handlers."
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_TerraDraw_Init.py::test_TerraDraw_Init_registers_its_task_type_and_handlers",
-   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+   "reviewed_at": "2026-12-24"
   },
   "TerrainLightMap_SetDrawInfo": {
    "accepted": true,
@@ -24867,27 +24563,27 @@
    "test_result": ""
   },
   "TransparencyList_Init": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "a493988c4",
+   "reviewed_at": "2026-12-26",
+   "test_node": "tests/native/test_TransparencyList_Init.py::test_TransparencyList_Init_registers_its_task_type_and_primitives",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 00531FA0 loads the parent word from 0x54875C, pushes 0,0,parent,size 0x80 and name 0x54F8C4 to TaskType_New (0x401900) and stores the type at 0x54F884, registers slot 4 (0x532140 TransparencyList_Render) and slot 2 (0x531F60 TransparencyList_Delete), registers the primitives at 0x54F8A8 and 0x54F888 through Primitive_Register (0x4978D0) into 0xC28F90 and 0xC28F94, installs 0x532100 (TransparencyList_Start) as the handler of the second primitive through Primitive_SetHandler (0x4978F0), and pushes the mode, the first primitive handle and 0x532030 (TransparencyList_Draw) to RenderMode_SetMethod (0x4B0EC0) with the mode from Direct3D_GetRenderMode (0x4950E0). The decompiled body built the slot types from uninitialised host locals, passed one argument to RenderMode_SetMethod where retail pushes three, and passed bare callbacks; the body now passes the 16-bit type global, the three arguments and igi_guest_function callbacks.",
    "fixture_provenance": "tests/native/test_TransparencyList_Init.py seeds the parent type global 0x0054875C to 0x0181, the Direct3D render-mode global 0x005CA0E0 to mode 1, render mode 1 active, the two primitive name strings at 0x0054F8A8 and 0x0054F888 and an empty render-method table, then compares the type global 0x0054F884, the primitive handles 0x00C28F90 / 0x00C28F94, the render-method and render-mode tables, the type-table fields and the handler rows/flags for slots 2 and 4.",
-   "limitations": [],
-   "notes": "",
    "observables": [
     "the seeded task-type global after the call versus retail",
     "the type-table entry fields at 0x00AF5EE0 versus retail",
     "the handler rows and registration flags written for each slot versus retail",
     "the render-method and render-mode tables for the two natives that install a method"
    ],
-   "oracle_provenance": "Retail 00531FA0 loads the parent word from 0x54875C, pushes 0,0,parent,size 0x80 and name 0x54F8C4 to TaskType_New (0x401900) and stores the type at 0x54F884, registers slot 4 (0x532140 TransparencyList_Render) and slot 2 (0x531F60 TransparencyList_Delete), registers the primitives at 0x54F8A8 and 0x54F888 through Primitive_Register (0x4978D0) into 0xC28F90 and 0xC28F94, installs 0x532100 (TransparencyList_Start) as the handler of the second primitive through Primitive_SetHandler (0x4978F0), and pushes the mode, the first primitive handle and 0x532030 (TransparencyList_Draw) to RenderMode_SetMethod (0x4B0EC0) with the mode from Direct3D_GetRenderMode (0x4950E0). The decompiled body built the slot types from uninitialised host locals, passed one argument to RenderMode_SetMethod where retail pushes three, and passed bare callbacks; the body now passes the 16-bit type global, the three arguments and igi_guest_function callbacks.",
-   "retail_disassembly_inspected": true,
-   "review_commit": "a493988c4",
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_TransparencyList_Init.py::test_TransparencyList_Init_registers_its_task_type_and_primitives",
-   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
   },
   "TransparencyList_Start": {
    "accepted": true,
@@ -25268,26 +24964,26 @@
    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
   "Vehicle_LoadState": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "d8ebc7073",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Vehicle_LoadState.py::test_Vehicle_LoadState_restores_the_three_blocks",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The body 004f4780 mov eax, dword ptr [esp + 8]; 004f4784 mov edx, dword ptr [esp + 4]; 004f4788 push esi; 004f4789 push edi; 004f478a mov eax, dword ptr [eax]; 004f478c lea ecx, [edx + 0x108]; 004f4792 mov esi, eax; 004f4794 mov edi, dword ptr [esi]; 004f4796 mov dword ptr [ecx], edi; 004f4798 mov edi, dword ptr [esi + 4]; 004f479b mov dword ptr [ecx + 4], edi; 004f479e lea edi, [edx + 0x70]; 004f47a1 mov esi, dword ptr [esi + 8]; 004f47a4 mov dword ptr [ecx + 8], esi; 004f47a7 lea esi, [eax + 0x28]; 004f47aa mov ecx, 0xa; 004f47af rep movsd dword ptr es:[edi], dword ptr [esi]; 004f47b1 mov ecx, dword ptr [eax + 0x50]; 004f47b4 pop edi; 004f47b5 mov dword ptr [edx + 0x720], ecx; 004f47bb mov ecx, dword ptr [eax + 0x54]; 004f47be mov dword ptr [edx + 0x724], ecx; 004f47c4 mov ecx, dword ptr [eax + 0x58]; 004f47c7 mov dword ptr [edx + 0x728], ecx; 004f47cd mov ecx, dword ptr [eax + 0x5c]; 004f47d0 mov dword ptr [edx + 0x72c], ecx; 004f47d6 mov ecx, dword ptr [eax + 0x60]; 004f47d9 mov dword ptr [edx + 0x730], ecx; 004f47df mov ecx, dword ptr [eax + 0x64]; 004f47e2 mov dword ptr [edx + 0x734], ecx; 004f47e8 mov ecx, dword ptr [eax + 0x68]; 004f47eb mov dword ptr [edx + 0x738], ecx; 004f47f1 mov eax, dword ptr [eax + 0x6c]; 004f47f4 mov dword ptr [edx + 0x73c], eax; 004f47fa pop esi; 004f47fb ret",
    "fixture_provenance": "tests/native/test_Vehicle_LoadState.py seeds a 0x740-byte Vehicle with 0xCC, a message slot holding a 0x80-byte state block, and watches the whole Vehicle.",
+   "observables": [
+    "the three restored dwords at +0x108, the ten at +0x70 and the eight at +0x720 versus retail"
+   ],
+   "side_effects": [
+    "writes the three Vehicle state blocks"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
    "limitations": [
     "One seeded Vehicle and state block are swept."
    ],
    "notes": "",
-   "observables": [
-    "the three restored dwords at +0x108, the ten at +0x70 and the eight at +0x720 versus retail"
-   ],
-   "oracle_provenance": "The body 004f4780 mov eax, dword ptr [esp + 8]; 004f4784 mov edx, dword ptr [esp + 4]; 004f4788 push esi; 004f4789 push edi; 004f478a mov eax, dword ptr [eax]; 004f478c lea ecx, [edx + 0x108]; 004f4792 mov esi, eax; 004f4794 mov edi, dword ptr [esi]; 004f4796 mov dword ptr [ecx], edi; 004f4798 mov edi, dword ptr [esi + 4]; 004f479b mov dword ptr [ecx + 4], edi; 004f479e lea edi, [edx + 0x70]; 004f47a1 mov esi, dword ptr [esi + 8]; 004f47a4 mov dword ptr [ecx + 8], esi; 004f47a7 lea esi, [eax + 0x28]; 004f47aa mov ecx, 0xa; 004f47af rep movsd dword ptr es:[edi], dword ptr [esi]; 004f47b1 mov ecx, dword ptr [eax + 0x50]; 004f47b4 pop edi; 004f47b5 mov dword ptr [edx + 0x720], ecx; 004f47bb mov ecx, dword ptr [eax + 0x54]; 004f47be mov dword ptr [edx + 0x724], ecx; 004f47c4 mov ecx, dword ptr [eax + 0x58]; 004f47c7 mov dword ptr [edx + 0x728], ecx; 004f47cd mov ecx, dword ptr [eax + 0x5c]; 004f47d0 mov dword ptr [edx + 0x72c], ecx; 004f47d6 mov ecx, dword ptr [eax + 0x60]; 004f47d9 mov dword ptr [edx + 0x730], ecx; 004f47df mov ecx, dword ptr [eax + 0x64]; 004f47e2 mov dword ptr [edx + 0x734], ecx; 004f47e8 mov ecx, dword ptr [eax + 0x68]; 004f47eb mov dword ptr [edx + 0x738], ecx; 004f47f1 mov eax, dword ptr [eax + 0x6c]; 004f47f4 mov dword ptr [edx + 0x73c], eax; 004f47fa pop esi; 004f47fb ret",
-   "retail_disassembly_inspected": true,
-   "review_commit": "d8ebc7073",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "side_effects": [
-    "writes the three Vehicle state blocks"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Vehicle_LoadState.py::test_Vehicle_LoadState_restores_the_three_blocks",
-   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+   "accepted": true
   },
   "Vehicle_ResetControls": {
    "accepted": true,
@@ -25313,27 +25009,27 @@
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
   },
   "Vehicle_SaveState": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "d8ebc7073",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Vehicle_SaveState.py::test_Vehicle_SaveState_writes_both_message_blocks",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "The body 004f46e0 mov edx, dword ptr [esp + 4]; 004f46e4 push ebx; 004f46e5 push ebp; 004f46e6 mov ebp, dword ptr [esp + 0x10]; 004f46ea lea ecx, [edx + 0x108]; 004f46f0 push esi; 004f46f1 mov eax, dword ptr [ebp]; 004f46f4 push edi; 004f46f5 mov edi, dword ptr [ecx]; 004f46f7 mov esi, eax; 004f46f9 lea ebx, [edx + 0x20]; 004f46fc mov dword ptr [esi], edi; 004f46fe mov edi, dword ptr [ecx + 4]; 004f4701 mov dword ptr [esi + 4], edi; 004f4704 mov ecx, dword ptr [ecx + 8]; 004f4707 lea edi, [eax + 0x10]; 004f470a mov dword ptr [esi + 8], ecx; 004f470d mov ecx, 6; 004f4712 mov esi, ebx; 004f4714 rep movsd dword ptr es:[edi], dword ptr [esi]; 004f4716 mov edi, dword ptr [ebp + 8]; 004f4719 mov ecx, 6; 004f471e mov esi, ebx; 004f4720 rep movsd dword ptr es:[edi], dword ptr [esi]; 004f4722 lea esi, [edx + 0x70]; 004f4725 lea edi, [eax + 0x28]; 004f4728 mov ecx, 0xa; 004f472d rep movsd dword ptr es:[edi], dword ptr [esi]; 004f472f mov ecx, dword ptr [edx + 0x720]; 004f4735 pop edi; 004f4736 mov dword ptr [eax + 0x50], ecx; 004f4739 mov ecx, dword ptr [edx + 0x724]; 004f473f mov dword ptr [eax + 0x54], ecx; 004f4742 mov ecx, dword ptr [edx + 0x728]; 004f4748 mov dword ptr [eax + 0x58], ecx; 004f474b mov ecx, dword ptr [edx + 0x72c]; 004f4751 mov dword ptr [eax + 0x5c], ecx; 004f4754 mov ecx, dword ptr [edx + 0x730]; 004f475a mov dword ptr [eax + 0x60], ecx; 004f475d mov ecx, dword ptr [edx + 0x734]; 004f4763 mov dword ptr [eax + 0x64], ecx; 004f4766 mov ecx, dword ptr [edx + 0x738]; 004f476c mov dword ptr [eax + 0x68], ecx; 004f476f mov edx, dword ptr [edx + 0x73c]; 004f4775 pop esi; 004f4776 pop ebp; 004f4777 mov dword ptr [eax + 0x6c], edx; 004f477a pop ebx; 004f477b ret",
    "fixture_provenance": "tests/native/test_Vehicle_SaveState.py seeds a 0x740-byte Vehicle and a message record naming two output blocks (0x80 and 0x40 bytes), both pre-filled and watched.",
-   "limitations": [
-    "One seeded Vehicle and two output blocks are swept."
-   ],
-   "notes": "",
    "observables": [
     "the primary block fields at +0x00..+0x6c versus retail",
     "the six dwords copied to the secondary block versus retail"
    ],
-   "oracle_provenance": "The body 004f46e0 mov edx, dword ptr [esp + 4]; 004f46e4 push ebx; 004f46e5 push ebp; 004f46e6 mov ebp, dword ptr [esp + 0x10]; 004f46ea lea ecx, [edx + 0x108]; 004f46f0 push esi; 004f46f1 mov eax, dword ptr [ebp]; 004f46f4 push edi; 004f46f5 mov edi, dword ptr [ecx]; 004f46f7 mov esi, eax; 004f46f9 lea ebx, [edx + 0x20]; 004f46fc mov dword ptr [esi], edi; 004f46fe mov edi, dword ptr [ecx + 4]; 004f4701 mov dword ptr [esi + 4], edi; 004f4704 mov ecx, dword ptr [ecx + 8]; 004f4707 lea edi, [eax + 0x10]; 004f470a mov dword ptr [esi + 8], ecx; 004f470d mov ecx, 6; 004f4712 mov esi, ebx; 004f4714 rep movsd dword ptr es:[edi], dword ptr [esi]; 004f4716 mov edi, dword ptr [ebp + 8]; 004f4719 mov ecx, 6; 004f471e mov esi, ebx; 004f4720 rep movsd dword ptr es:[edi], dword ptr [esi]; 004f4722 lea esi, [edx + 0x70]; 004f4725 lea edi, [eax + 0x28]; 004f4728 mov ecx, 0xa; 004f472d rep movsd dword ptr es:[edi], dword ptr [esi]; 004f472f mov ecx, dword ptr [edx + 0x720]; 004f4735 pop edi; 004f4736 mov dword ptr [eax + 0x50], ecx; 004f4739 mov ecx, dword ptr [edx + 0x724]; 004f473f mov dword ptr [eax + 0x54], ecx; 004f4742 mov ecx, dword ptr [edx + 0x728]; 004f4748 mov dword ptr [eax + 0x58], ecx; 004f474b mov ecx, dword ptr [edx + 0x72c]; 004f4751 mov dword ptr [eax + 0x5c], ecx; 004f4754 mov ecx, dword ptr [edx + 0x730]; 004f475a mov dword ptr [eax + 0x60], ecx; 004f475d mov ecx, dword ptr [edx + 0x734]; 004f4763 mov dword ptr [eax + 0x64], ecx; 004f4766 mov ecx, dword ptr [edx + 0x738]; 004f476c mov dword ptr [eax + 0x68], ecx; 004f476f mov edx, dword ptr [edx + 0x73c]; 004f4775 pop esi; 004f4776 pop ebp; 004f4777 mov dword ptr [eax + 0x6c], edx; 004f477a pop ebx; 004f477b ret",
-   "retail_disassembly_inspected": true,
-   "review_commit": "d8ebc7073",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy gate-fail-bucket lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "writes the two message blocks"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Vehicle_SaveState.py::test_Vehicle_SaveState_writes_both_message_blocks",
-   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "One seeded Vehicle and two output blocks are swept."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "VertexLights_Free": {
    "accepted": true,
@@ -25437,28 +25133,28 @@
    "test_result": ""
   },
   "Viewport_Init": {
-   "accepted": true,
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "52145bdca",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Viewport_Init.py::test_Viewport_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 004E7D90 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0xC8 and name 0x54D990 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54D98C, registers slot 1 (0x488700 SubLevel_Run), slot 2 (0x4E8090 Viewport_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E7E30 (ViewportQTask_DrawHandler), sets the byte 0x00A5EC64 to 1, adds 0x4E7E20 (Viewport_ResetFrame) through Display_AddFrameCallback (0x4916C0), calls Viewport_ResetFrame and zeroes 15 dwords at 0x00A5EBE0. The decompiled body built the slot types from uninitialised host locals and walked the clear loop with a pointer local; the body now passes the 16-bit type global, igi_guest_function callbacks and igi_ptr stores.",
    "fixture_provenance": "tests/native/test_Viewport_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x0054D98C, the flag byte 0x00A5EC64, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 1, 2 and 7.",
-   "limitations": [
-    "Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
-   ],
-   "notes": "",
    "observables": [
     "the seeded task-type global after the call versus retail",
     "the type-table entry fields at 0x00AF5EE0 versus retail",
     "the handler rows and registration flags written for each slot versus retail"
    ],
-   "oracle_provenance": "Retail 004E7D90 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0xC8 and name 0x54D990 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54D98C, registers slot 1 (0x488700 SubLevel_Run), slot 2 (0x4E8090 Viewport_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E7E30 (ViewportQTask_DrawHandler), sets the byte 0x00A5EC64 to 1, adds 0x4E7E20 (Viewport_ResetFrame) through Display_AddFrameCallback (0x4916C0), calls Viewport_ResetFrame and zeroes 15 dwords at 0x00A5EBE0. The decompiled body built the slot types from uninitialised host locals and walked the clear loop with a pointer local; the body now passes the 16-bit type global, igi_guest_function callbacks and igi_ptr stores.",
-   "retail_disassembly_inspected": true,
-   "review_commit": "52145bdca",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "TaskType_New writes the type table; Particle2D_Open and MenuItemTask_Open allocate task-event slots; Particle2D_Open seeds a Random; Viewport_Init zeroes 15 dwords"
    ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Viewport_Init.py::test_Viewport_Init_registers_its_task_type_and_handlers",
-   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "Viewport_Shutdown": {
    "accepted": true,
@@ -26163,28 +25859,332 @@
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
   },
-  "crt_strncat": {
+  "Human_SendPosition": {
    "accepted": true,
-   "fixture_provenance": "tests/native/test_crt_strncat.py appends \"defg\" to \"abc\" with num 3, and repeats with num 0.",
+   "fixture_provenance": "tests/native/test_Human_SendPosition.py seeds a 0x100-byte human (position dwords at +0x20..0x34, world id at +0xa0), a task list at globalData_0057baa0 (count 1, task pointer at slot 8), a task with its 16-bit type at +0x1c, the game event byte at 0x00539540, and the 0x00A96AE0 handler-table entry for (event & 0xff)*0x180 + type pointing at AppContext_SethWnd. Two cases change the event slot and type.",
    "limitations": [
-    "Two cases: one truncated append and the num 0 guard."
+    "the position message frame at the guest stack is not compared byte-wise; the handler observes only the task pointer"
+   ],
+   "notes": "Body recovered onto a 0x28-byte guest stack frame (sub esp,0x28); the decompiled body passed the host stack array and dropped the second handler argument (retail pushes the frame before the task: 0x4630D1-0x4630EE).",
+   "observables": [
+    "eax vs retail",
+    "handler table entry dispatched with (task, message) - AppContext_SethWnd records the task at 0x005C8BC4",
+    "watched recorder global 0x005C8BC4 equals the task on both sides"
+   ],
+   "oracle_provenance": "00463080 sub esp, 0x28; 00463083 mov eax, dword ptr [esp + 0x2c]; 00463087 push esi; 00463088 push edi; 00463089 mov ecx, 6; 0046308e lea esi, [eax + 0x20]; 00463091 lea edi, [esp + 0x10]; 00463095 mov dword ptr [esp + 8], eax; 00463099 mov eax, dword ptr [eax + 0xa0]; 0046309f rep movsd dword ptr es:[edi], dword ptr [esi]; 004630a1 mov dword ptr [esp + 0x28], eax; 004630a5 xor edi, edi; 004630a7 call 0x4168b0; 004630ac cmp dword ptr [eax], 0; 004630af jle 0x463101; 004630b1 push ebx; 004630b2 mov esi, 8; 004630b7 call 0x4168b0; 004630bc mov ecx, dword ptr [eax + esi]; 004630bf xor edx, edx; 004630c1 mov dx, word ptr [ecx + 0x1c]; 004630c5 mov ebx, edx; 004630c7 call 0x4167d0; 004630cc and eax, 0xff; 004630d1 lea ecx, [esp + 0xc]; 004630d5 push ecx; 004630d6 lea eax, [eax + eax*2]; 004630d9 shl eax, 7; 004630dc add ebx, eax; 004630de mov ebx, dword ptr [ebx*4 + 0xa96ae0]; 004630e5 call 0x4168b0; 004630ea mov edx, dword ptr [eax + esi]; 004630ed push edx; 004630ee call ebx; 004630f0 add esp, 8; 004630f3 inc edi; 004630f4 add esi, 4; 004630f7 call 0x4168b0; 004630fc cmp edi, dword ptr [eax]; 004630fe jl 0x4630b7; 00463100 pop ebx; 00463101 pop edi; 00463102 pop esi; 00463103 add esp, 0x28; 00463106 ret",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy)",
+   "side_effects": [
+    "task-list iteration reads the count from globalData_0057baa0"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Human_SendPosition.py::test_Human_SendPosition_dispatches_the_position_message",
+   "test_result": "6 cases pass against US retail Unicorn oracle at this head"
+  },
+  "ComputerMap_LookAtTask": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ComputerMap_LookAtTask.py seeds an 0x80-byte computer map with floats at +0x4c/+0x58/+0x64, a task with its 16-bit type at +0x1c, and the 0x00A994E0 table slot for that type pointing at AppContext_SethWnd (records the task at 0x005C8BC4); ComputerMap_LookAt runs on the frame's Vec3d and its three double globals at 0x005BDD78 are watched.",
+   "limitations": [
+    "the 0x58-byte frame is a guest stack address; the handler observes only the task and the frame's Vec3d is zero on both sides in this fixture, so a store into the frame would not be distinguished from an untouched one"
+   ],
+   "notes": "Body recovered onto a 0x58-byte guest stack frame; the decompiled body used a host array and a raw indirect call through the 0x00A994E0 table (0x469CDB).",
+   "observables": [
+    "eax vs retail",
+    "0x00A994E0 handler entry dispatched with (task, frame) - AppContext_SethWnd records the task",
+    "the three ComputerMap_LookAt output doubles at 0x005BDD78 vs retail"
+   ],
+   "oracle_provenance": "00469cc0 sub esp, 0x58; 00469cc3 mov eax, dword ptr [esp + 0x60]; 00469cc7 xor ecx, ecx; 00469cc9 lea edx, [esp]; 00469ccd mov dword ptr [esp + 0x50], 0; 00469cd5 mov cx, word ptr [eax + 0x1c]; 00469cd9 push edx; 00469cda push eax; 00469cdb call dword ptr [ecx*4 + 0xa994e0]; 00469ce2 mov ecx, dword ptr [esp + 0x64]; 00469ce6 lea eax, [esp + 8]; 00469cea push eax; 00469ceb push ecx; 00469cec call 0x469d00; 00469cf1 add esp, 0x68; 00469cf4 ret",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy)",
+   "side_effects": [
+    "frame dword at +0x50 cleared before the handler call"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ComputerMap_LookAtTask.py::test_ComputerMap_LookAtTask_dispatches_and_looks_at_the_map",
+   "test_result": "6 cases pass against US retail Unicorn oracle at this head"
+  },
+  "Grid_UpdateRow": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "656e25d33",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Grid_UpdateRow.py::test_Grid_UpdateRow_advance_row",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail recomputes the x offset of one grid row: a fixed-width grid (mode 0) advances by the sprite frame width, an advance grid (mode 1) advances by the frame advance or the glyph table, and the result is stored into the row's width word. The host-width cell read was rewritten through igi_ptr. 004b7730 push ecx; 004b7731 push ebx; 004b7732 mov ebx, dword ptr [esp + 0xc]; 004b7736 push ebp; 004b7737 push esi; 004b7738 push edi; 004b7739 mov eax, dword ptr [ebx + 8]; 004b773c movsx edi, word ptr [ebx + 4]; 004b7740 mov edx, edi; 004b7742 mov ecx, dword ptr [eax + 8]; 004b7745 imul edx, dword ptr [esp + 0x1c]; 004b774a mov dword ptr [esp + 0x10], ecx; 004b774e xor esi, esi; 004b7750 lea ecx, [edx + ebx + 0x10]; 004b7754 xor ebp, ebp; 004b7756 mov dword ptr [esp + 0x18], ecx; 004b775a mov ecx, dword ptr [ebx]; 004b775c test ecx, ecx; 004b775e jne 0x4b7797; 004b7760 push eax; 004b7761 call 0x4b6ce0; 004b7766 add esp, 4; 004b7769 xor ecx, ecx; 004b776b test edi, edi; 004b776d jle 0x4b7786; 004b776f mov edx, dword ptr [esp + 0x18]; 004b7773 cmp byte ptr [ecx + edx], 0; 004b7777 je 0x4b777f; 004b7779 add esi, eax; 004b777b mov ebp, esi; 004b777d jmp 0x4b7781",
+   "fixture_provenance": "tests/native/test_Grid_UpdateRow.py builds a two-column grid over a one-frame sprite (width 5, advance 3) with a mixed zero/non-zero cell row, run in both modes.",
+   "observables": [
+    "eax versus retail",
+    "the grid row width word after the call versus retail"
+   ],
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "Two rows only; the glyph table behind the advance mode is zeroed."
    ],
    "notes": "",
+   "accepted": true
+  },
+  "HumanAI_ClearMove": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "656e25d33",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_HumanAI_ClearMove.py::test_HumanAI_ClearMove_clears_the_queued_move_flag",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail empties the move queue through HumanAI_ClearMoveQueue, then when the queued-move flag at +0x3e4a is set it drops the task reference at +0x3e4c and clears both fields. The host-width accesses were rewritten through igi_ptr. 0044ff40 push esi; 0044ff41 mov esi, dword ptr [esp + 8]; 0044ff45 push esi; 0044ff46 call 0x44ff80; 0044ff4b mov al, byte ptr [esi + 0x3e4a]; 0044ff51 add esp, 4; 0044ff54 test al, al; 0044ff56 je 0x44ff7c; 0044ff58 mov eax, dword ptr [esi + 0x3e4c]; 0044ff5e test eax, eax; 0044ff60 je 0x44ff75; 0044ff62 push eax; 0044ff63 call 0x401b20; 0044ff68 add esp, 4; 0044ff6b mov dword ptr [esi + 0x3e4c], 0; 0044ff75 mov byte ptr [esi + 0x3e4a], 0; 0044ff7c pop esi; 0044ff7d ret",
+   "fixture_provenance": "tests/native/test_HumanAI_ClearMove.py seeds a 0x4000-byte HumanAI with an empty queue head at +0xe0, plus a second case with the queued-move flag set.",
+   "observables": [
+    "eax versus retail",
+    "the HumanAI queue and move fields after the call versus retail"
+   ],
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "An empty move queue; a populated queue would need the free-list at 0x0058A9C8 seeded."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "Human_InitDamage": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "656e25d33",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Human_InitDamage.py::test_Human_InitDamage_initialises_the_damage_fields",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail stores 1.0f at +0x258, the HitAnims pointer at +0x25c, runs Human_ResetDamage over the 17 damage zones and marks the zone id at +0x2e8 as empty (-1). The host-width store was rewritten through igi_ptr. 00489c30 mov eax, dword ptr [esp + 8]; 00489c34 push esi; 00489c35 mov esi, dword ptr [esp + 8]; 00489c39 push esi; 00489c3a mov dword ptr [esi + 0x258], 0x3f800000; 00489c44 mov dword ptr [esi + 0x25c], eax; 00489c4a call 0x489e30; 00489c4f add esp, 4; 00489c52 mov dword ptr [esi + 0x2e8], 0xffffffff; 00489c5c pop esi; 00489c5d ret",
+   "fixture_provenance": "tests/native/test_Human_InitDamage.py seeds a 0x400-byte Human and a 0x200-byte HitAnims block of zeroed zone records.",
+   "observables": [
+    "eax versus retail",
+    "the Human damage fields after the call versus retail"
+   ],
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "Zeroed HitAnims zones: the zone table holds no real damage records."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "Script_ClearRefs": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "656e25d33",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Script_ClearRefs.py::test_Script_ClearRefs_clears_the_matching_reference",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail walks the symbol reference list headed by the pointer word at 0x00A43E90 and zeroes the reference word at +8 of every node that names the given symbol. The host-width pointer casts were rewritten through igi_ptr. 004baa90 mov ecx, dword ptr [0xa43e90]; 004baa96 xor edx, edx; 004baa98 mov eax, dword ptr [ecx]; 004baa9a cmp eax, edx; 004baa9c je 0x4baab4; 004baa9e push esi; 004baa9f mov esi, dword ptr [esp + 8]; 004baaa3 cmp dword ptr [ecx + 8], esi; 004baaa6 jne 0x4baaab; 004baaa8 mov dword ptr [ecx + 8], edx; 004baaab mov ecx, eax; 004baaad mov eax, dword ptr [eax]; 004baaaf cmp eax, edx; 004baab1 jne 0x4baaa3; 004baab3 pop esi; 004baab4 ret",
+   "fixture_provenance": "tests/native/test_Script_ClearRefs.py seeds a two-node list whose head names 0x0045A2B0 and passes that symbol.",
+   "observables": [
+    "eax versus retail",
+    "the reference list words after the walk versus retail"
+   ],
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "A two-node list with one matching reference."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "crt_strncat": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "656e25d33",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_crt_strncat.py::test_crt_strncat_appends_at_most_num_bytes",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail returns destination untouched when num is 0; otherwise it scans to the end of destination, copies at most num bytes of source stopping at its NUL, writes the terminator and returns destination. The size_t count was retyped uint32_t (the 32-bit Win32 size_t) and the misdecompiled dword-copy body was replaced with the byte-equivalent loop. 005169b0 mov ecx, dword ptr [esp + 0xc]; 005169b4 push edi; 005169b5 test ecx, ecx; 005169b7 je 0x516a64; 005169bd mov edi, dword ptr [esp + 8]; 005169c1 push esi; 005169c2 test edi, 3; 005169c8 push ebx; 005169c9 je 0x5169da; 005169cb mov al, byte ptr [edi]; 005169cd inc edi; 005169ce test al, al; 005169d0 je 0x516a0b; 005169d2 test edi, 3; 005169d8 jne 0x5169cb; 005169da mov eax, dword ptr [edi]; 005169dc mov edx, 0x7efefeff; 005169e1 add edx, eax; 005169e3 xor eax, 0xffffffff; 005169e6 xor eax, edx; 005169e8 add edi, 4; 005169eb test eax, 0x81010100; 005169f0 je 0x5169da; 005169f2 mov eax, dword ptr [edi - 4]; 005169f5 test al, al; 005169f7 je 0x516a18; 005169f9 test ah, ah; 005169fb je 0x516a13; 005169fd test eax, 0xff0000; 00516a02 je 0x516a0e; 00516a04 test eax, 0xff000000; 00516a09 jne 0x5169da; 00516a0b dec edi; 00516a0c jmp 0x516a1b",
+   "fixture_provenance": "tests/native/test_crt_strncat.py appends \"defg\" to \"abc\" with num 3, and repeats with num 0.",
    "observables": [
     "eax (destination) versus retail",
     "the destination buffer after the append versus retail"
    ],
-   "oracle_provenance": "Retail returns destination untouched when num is 0; otherwise it scans to the end of destination, copies at most num bytes of source stopping at its NUL, writes the terminator and returns destination. The size_t count was retyped uint32_t (the 32-bit Win32 size_t) and the misdecompiled dword-copy body was replaced with the byte-equivalent loop. 005169b0 mov ecx, dword ptr [esp + 0xc]; 005169b4 push edi; 005169b5 test ecx, ecx; 005169b7 je 0x516a64; 005169bd mov edi, dword ptr [esp + 8]; 005169c1 push esi; 005169c2 test edi, 3; 005169c8 push ebx; 005169c9 je 0x5169da; 005169cb mov al, byte ptr [edi]; 005169cd inc edi; 005169ce test al, al; 005169d0 je 0x516a0b; 005169d2 test edi, 3; 005169d8 jne 0x5169cb; 005169da mov eax, dword ptr [edi]; 005169dc mov edx, 0x7efefeff; 005169e1 add edx, eax; 005169e3 xor eax, 0xffffffff; 005169e6 xor eax, edx; 005169e8 add edi, 4; 005169eb test eax, 0x81010100; 005169f0 je 0x5169da; 005169f2 mov eax, dword ptr [edi - 4]; 005169f5 test al, al; 005169f7 je 0x516a18; 005169f9 test ah, ah; 005169fb je 0x516a13; 005169fd test eax, 0xff0000; 00516a02 je 0x516a0e; 00516a04 test eax, 0xff000000; 00516a09 jne 0x5169da; 00516a0b dec edi; 00516a0c jmp 0x516a1b",
-   "retail_disassembly_inspected": true,
-   "review_commit": "656e25d33",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
    "side_effects": [
     "writes into guest memory only (see observable list)"
    ],
+   "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "Two cases: one truncated append and the num 0 guard."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "Sound_LoadResourceEntry": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Sound_LoadResourceEntry.py seeds a resource entry whose name word points at \"gunshot1.wav\" and whose second word is 7, then calls with the entry address and watches the entry and the name.",
+   "limitations": [],
+   "notes": "call-arity rule: Sound_Load declares one parameter, so the second pushed word is pure and dropped at the call site (tools/call_arity_drop_verified.txt row 0x004E67B0). The drop now cuts at the comma itself, so a wrapped argument list stays a valid call.",
+   "observables": [
+    "the entry and name memory left as retail leaves them",
+    "return (void) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E67B0: `mov eax,[esp+4]` (the entry) / `mov ecx,[eax+4]` / `mov edx,[eax]` / `push ecx` / `push edx` / `call 0x495F70` (Sound_Load, declared with one parameter) / `add esp,8` / `ret` at 0x004E67C3.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "b83947057",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "calls Sound_Load (guest trampoline) with the entry's name pointer"
+   ],
    "source_inspected": true,
-   "test_node": "tests/native/test_crt_strncat.py::test_crt_strncat_appends_at_most_num_bytes",
-   "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head."
+   "test_node": "tests/native/test_Sound_LoadResourceEntry.py::test_Sound_LoadResourceEntry",
+   "test_result": "passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_Sound_LoadResourceEntry.py."
+  },
+  "BitStream_ReadBit": {
+   "accepted": true,
+   "fixture_provenance": "BitStream reader state {cursor, mask, byte} seeded at every mask position; byte buffer seeded to exercise reload and no-reload paths.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax",
+    "stream state",
+    "cursor byte buffer"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005308B0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BitStream_ReadBit.py::test_BitStream_ReadBit_reads_the_buffered_mask_bit_and_wraps",
+   "test_result": ""
+  },
+  "BitStream_ReadBits": {
+   "accepted": true,
+   "fixture_provenance": "BitStream reader state seeded with fixed data bytes; counts 0, 1, 3 and 8 cover the zero-bit early return and byte refills.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax",
+    "stream state",
+    "cursor byte buffer"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005308F0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BitStream_ReadBits.py::test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries",
+   "test_result": ""
+  },
+  "BitStream_WriteBits": {
+   "accepted": true,
+   "fixture_provenance": "BitStream writer state with an eight-bit write that flushes one full byte into the guest cursor buffer.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax",
+    "guest output bytes",
+    "writer state"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00530850, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BitStream_WriteBits.py::test_BitStream_WriteBits_writes_bits_and_flushes_a_full_byte",
+   "test_result": ""
+  },
+  "ControlsMenu_FindKey": {
+   "accepted": true,
+   "fixture_provenance": "Config key table at 0x005369B8 seeded with stride 9 dwords; a matching binding at indices 0 and 3, and a no-match scan.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax",
+    "guest key table"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00423860, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ControlsMenu_FindKey.py::test_ControlsMenu_FindKey_finds_a_key_binding_by_scancode",
+   "test_result": ""
+  },
+  "D3DTex_GetTextureSize": {
+   "accepted": true,
+   "fixture_provenance": "TexSize input words with min/max texture globals seeded across clamp, compute and ratio branches.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "guest TexSize output words",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0050A830, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_D3DTex_GetTextureSize.py::test_D3DTex_GetTextureSize_clamps_and_computes_texture_sizes",
+   "test_result": ""
+  },
+  "Str_ToInt": {
+   "accepted": true,
+   "fixture_provenance": "Four decimal and hexadecimal string forms in guest memory, covering the 0x/$ prefix branches and Crt_AsciiToInt fallback.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax",
+    "input text bytes"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00517510, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Str_ToInt.py::test_Str_ToInt_parses_decimal_and_hex_literals",
+   "test_result": ""
+  },
+  "Quat_SetEuler": {
+   "accepted": true,
+   "fixture_provenance": "A 0x14-byte quaternion block seeded with 0xA5 and Euler angles 0.5, -0.25 and 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "four quaternion floats"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B45A0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Quat_SetEuler.py::test_Quat_SetEuler_builds_a_quaternion_from_euler_angles",
+   "test_result": ""
+  },
+  "Matrix_SetAxisAngle": {
+   "accepted": true,
+   "fixture_provenance": "A 0x28-byte matrix block seeded with 0xA5, axis (0.6, 0.8, 1.0) and angle 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "ten matrix floats"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B3EF0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Matrix_SetAxisAngle.py::test_Matrix_SetAxisAngle_builds_an_axis_angle_rotation_matrix",
+   "test_result": ""
   }
  },
  "reviewed_at": "2026-12-25",
