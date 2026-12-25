@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	232
+ceiling_active_untested	231
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -314,7 +314,6 @@ Heli_Create	no tests/native/test_Heli_Create.py and no evidence record; nothing 
 Heli_ParseArgs	no tests/native/test_Heli_ParseArgs.py and no evidence record; nothing compares this body against retail
 Heli_ParseConfig	no tests/native/test_Heli_ParseConfig.py and no evidence record; nothing compares this body against retail
 Missile_Init	no tests/native/test_Missile_Init.py and no evidence record; nothing compares this body against retail
-Missile_ReadModelArg	no tests/native/test_Missile_ReadModelArg.py and no evidence record; nothing compares this body against retail
 Missile_StartSound	no tests/native/test_Missile_StartSound.py and no evidence record; nothing compares this body against retail
 Plane_Create	no tests/native/test_Plane_Create.py and no evidence record; nothing compares this body against retail
 Train_Close	no tests/native/test_Train_Close.py and no evidence record; nothing compares this body against retail
