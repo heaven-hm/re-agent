@@ -193,6 +193,83 @@
    "rule": "body fix: igi_guest_function(\"Name\") for the callback argument",
    "measured": "activated by this body fix only: 2376 -> 2379 active with no native removed, standalone bridge run on IGI.EXE at 27416bf03",
    "test": "tests/native/test_LocalDevice_Register.py"
+  },
+  "Afterburner_DrawPrim": {
+   "address": "0x0042C4B0",
+   "reason": "unsafe-callee-abi",
+   "rule": "a callee registered in tools/no_stack_arg_callees.txt reads no stack argument and returns with a plain ret, so a caller pushing any argument count is cdecl-compatible",
+   "measured": "activated by this rule change only: 3355 -> 3344 rejected bodies (11 callers) and none newly blocked, measured at a18099db9 on the US retail executable",
+   "test": "tests/native/test_Afterburner_DrawPrim.py"
+  },
+  "AICombat_StandFire": {
+   "address": "0x0048D8B0",
+   "reason": "unsafe-callee-abi",
+   "rule": "a callee registered in tools/no_stack_arg_callees.txt reads no stack argument and returns with a plain ret, so a caller pushing any argument count is cdecl-compatible",
+   "measured": "activated by this rule change only: 3355 -> 3344 rejected bodies (11 callers) and none newly blocked, measured at a18099db9 on the US retail executable",
+   "test": "tests/native/test_AICombat_StandFire.py"
+  },
+  "AICombat_StandRollLeft": {
+   "address": "0x0048D830",
+   "reason": "unsafe-callee-abi",
+   "rule": "a callee registered in tools/no_stack_arg_callees.txt reads no stack argument and returns with a plain ret, so a caller pushing any argument count is cdecl-compatible",
+   "measured": "activated by this rule change only: 3355 -> 3344 rejected bodies (11 callers) and none newly blocked, measured at a18099db9 on the US retail executable",
+   "test": "tests/native/test_AICombat_StandRollLeft.py"
+  },
+  "AICombat_StandRollRight": {
+   "address": "0x0048D870",
+   "reason": "unsafe-callee-abi",
+   "rule": "a callee registered in tools/no_stack_arg_callees.txt reads no stack argument and returns with a plain ret, so a caller pushing any argument count is cdecl-compatible",
+   "measured": "activated by this rule change only: 3355 -> 3344 rejected bodies (11 callers) and none newly blocked, measured at a18099db9 on the US retail executable",
+   "test": "tests/native/test_AICombat_StandRollRight.py"
+  },
+  "AIMoveToEvent_Update": {
+   "address": "0x0048E020",
+   "reason": "unsafe-callee-abi",
+   "rule": "a callee registered in tools/no_stack_arg_callees.txt reads no stack argument and returns with a plain ret, so a caller pushing any argument count is cdecl-compatible",
+   "measured": "activated by this rule change only: 3355 -> 3344 rejected bodies (11 callers) and none newly blocked, measured at a18099db9 on the US retail executable",
+   "test": "tests/native/test_AIMoveToEvent_Update.py"
+  },
+  "SkyTask_Render": {
+   "address": "0x0052C7A0",
+   "reason": "unsafe-callee-abi",
+   "rule": "a callee registered in tools/no_stack_arg_callees.txt reads no stack argument and returns with a plain ret, so a caller pushing any argument count is cdecl-compatible",
+   "measured": "activated by this rule change only: 3355 -> 3344 rejected bodies (11 callers) and none newly blocked, measured at a18099db9 on the US retail executable",
+   "test": "tests/native/test_SkyTask_Render.py"
+  },
+  "HumanAttach_Run": {
+   "address": "0x00465AE0",
+   "reason": "unsafe-callee-abi",
+   "rule": "a callee registered in tools/no_stack_arg_callees.txt reads no stack argument and returns with a plain ret, so a caller pushing any argument count is cdecl-compatible",
+   "measured": "activated by this rule change only: 3355 -> 3344 rejected bodies (11 callers) and none newly blocked, measured at a18099db9 on the US retail executable",
+   "test": "tests/native/test_HumanAttach_Run.py"
+  },
+  "Computer_Destroy": {
+   "address": "0x0046BF80",
+   "reason": "unsafe-callee-abi",
+   "rule": "a callee registered in tools/no_stack_arg_callees.txt reads no stack argument and returns with a plain ret, so a caller pushing any argument count is cdecl-compatible",
+   "measured": "activated by this rule change only: 3355 -> 3344 rejected bodies (11 callers) and none newly blocked, measured at a18099db9 on the US retail executable",
+   "test": "tests/native/test_Computer_Destroy.py"
+  },
+  "ParamQTaskNote_Paste": {
+   "address": "0x004EF830",
+   "reason": "unsafe-callee-abi",
+   "rule": "a callee registered in tools/no_stack_arg_callees.txt reads no stack argument and returns with a plain ret, so a caller pushing any argument count is cdecl-compatible",
+   "measured": "activated by this rule change only: 3355 -> 3344 rejected bodies (11 callers) and none newly blocked, measured at a18099db9 on the US retail executable",
+   "test": "tests/native/test_ParamQTaskNote_Paste.py"
+  },
+  "GunCasing_DeleteHandler": {
+   "address": "0x004784F0",
+   "reason": "unsafe-callee-abi",
+   "rule": "a callee registered in tools/no_stack_arg_callees.txt reads no stack argument and returns with a plain ret, so a caller pushing any argument count is cdecl-compatible",
+   "measured": "activated by this rule change only: 3355 -> 3344 rejected bodies (11 callers) and none newly blocked, measured at a18099db9 on the US retail executable",
+   "test": "tests/native/test_GunCasing_DeleteHandler.py"
+  },
+  "GunShot_Delete": {
+   "address": "0x0047C3D0",
+   "reason": "unsafe-callee-abi",
+   "rule": "a callee registered in tools/no_stack_arg_callees.txt reads no stack argument and returns with a plain ret, so a caller pushing any argument count is cdecl-compatible",
+   "measured": "activated by this rule change only: 3355 -> 3344 rejected bodies (11 callers) and none newly blocked, measured at a18099db9 on the US retail executable",
+   "test": "tests/native/test_GunShot_Delete.py"
   }
  },
  "rule_changes": [
@@ -404,6 +481,33 @@
     }
    },
    "rejected_by_this_rule": []
+  },
+  {
+   "rule": "no-stack-arg callee arity (tools/no_stack_arg_callees.txt + gen_src_bridge.call_arity_acceptable)",
+   "branch": "swarm2700/return-value-batch1",
+   "activating": true,
+   "measured_with": "two standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01 at a18099db9, base and head: the rejected set is src_native_rejections.json and the newly active set is the 11 callers named in records",
+   "measurement": {
+    "commit": "a18099db9",
+    "rejected_before": 3355,
+    "rejected_after": 3344,
+    "delta_rejected": -11,
+    "newly_active": [
+     "AICombat_StandFire",
+     "AICombat_StandRollLeft",
+     "AICombat_StandRollRight",
+     "AIMoveToEvent_Update",
+     "Afterburner_DrawPrim",
+     "Computer_Destroy",
+     "GunCasing_DeleteHandler",
+     "GunShot_Delete",
+     "HumanAttach_Run",
+     "ParamQTaskNote_Paste",
+     "SkyTask_Render"
+    ],
+    "newly_blocked": 0,
+    "conclusion": "activates 11 callers of Game_GetWorld (0x00416920) and Debug_Log (0x004C1780), whose C declarations declare zero parameters while retail call sites push one to eight argument words; both callees read no stack argument and end in a plain ret, so the arity refusal is the only thing that held them."
+   }
   }
  ]
 }
