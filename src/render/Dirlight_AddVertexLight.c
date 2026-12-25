@@ -17,8 +17,9 @@
 
 void Dirlight_AddVertexLight(Dirlight * dirlight, VertexLightArg * vertexLightArg)
 {
-  uint32_t light = (uint32_t)igi_guest_addr((const void *)(dirlight));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(vertexLightArg));
+  rt_native_method_enter(0x00526150u, "Dirlight_AddVertexLight", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dirlight)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vertexLightArg)));
+  uint32_t light = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dirlight)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vertexLightArg)))));
   uint32_t arg1 = *(uint32_t *)igi_ptr((uintptr_t)(arg + 4u));
   uint32_t base = *(uint32_t *)igi_ptr((uintptr_t)(arg1 + 0xc8u));
   uint32_t index = *(uint32_t *)igi_ptr((uintptr_t)arg);

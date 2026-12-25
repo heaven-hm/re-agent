@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 839 |
-| - oracle bucket | 839 |
+| VERIFIED (total) | 841 |
+| - oracle bucket | 841 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 839 |
+| VERIFIED | 841 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10144,6 +10144,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The symbols.tsv CFG gate row is FAIL (slot scan plus a rep movsd clone) and the tools/gate_fail_differential_evidence.txt row clears it as DIFFERENTIAL_VERIFIED; the decompiled body assigned pointer arithmetic (entryOffset = entryOffset + 1) and returned 0 where retail leaves the slot index in eax, so the body was rewritten to igi_ptr() indexing and returns the slot.
 
+### `HumanCamera_ThirdPersonControlInput` @ `0x00482C30`
+
+- Source: `src/human/HumanCamera_ThirdPersonControlInput.c`
+- Test: `tests/native/test_HumanCamera_ThirdPersonControlInput.py::test_HumanCamera_ThirdPersonControlInput_clamps_camera_distance_and_pitch`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00482C30, executed in the Unicorn oracle.
+- Fixture provenance: A camera with out-of-range pitch and distance and a mid-range yaw, with no cheat keys down.
+- Observables compared: clamped camera angles and distance
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Dirlight_AddVertexLight` @ `0x00526150`
+
+- Source: `src/render/Dirlight_AddVertexLight.c`
+- Test: `tests/native/test_Dirlight_AddVertexLight.py::test_Dirlight_AddVertexLight_adds_weighted_light_to_two_vertices`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00526150, executed in the Unicorn oracle.
+- Fixture provenance: One light entry with weight, target vertex index and two destination vertex buffers, with a seeded color and model factor.
+- Observables compared: two vertex color buffers
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10246,7 +10270,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2242 retail-evidenced functions; only the entries
+1. Manually inspect the 2244 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
