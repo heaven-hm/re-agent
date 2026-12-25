@@ -5,7 +5,7 @@
  * Module    : anim
  * Signature : float * SplinePath_GetTangent(float * floatPtr, SplinePath * splinePath, int intValue, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,47 +17,33 @@
 
 float * SplinePath_GetTangent(float * floatPtr, SplinePath * splinePath, int intValue, float floatValue)
 {
-  float * out = (float *)igi_ptr((uintptr_t)(floatPtr));
-  int32_t param = (int32_t)igi_guest_addr((const void *)(splinePath));
+  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePath)))));
+  uint32_t * path = (uint32_t *)igi_ptr((uintptr_t)param);
   int32_t index = (int32_t)(intValue);
-  double unsignedValue = (double)(floatValue);
-  double doubleValue1;
-  double doubleValue2;
-  double doubleValue3;
-  double doubleValue4;
-  double doubleValue5;
-  double doubleValue6;
-  double doubleValue7;
-  double doubleValue8;
-  int32_t intValue9;
-  int32_t intValue10;
-  float floatValue11;
-  float floatValue12;
-  float floatValue13;
-  float floatValue14;
-
-  floatValue11 = unsignedValue * unsignedValue;
-  intValue9 = *(int32_t *)(param + 0x68 + index * 4);
-  intValue10 = *(int32_t *)(param + 0x6c + index * 4);
-  floatValue14 = (floatValue11 * 3.0 - unsignedValue * 4.0) + 1.0;
-  floatValue13 = floatValue11 * -6.0 + unsignedValue * 6.0;
-  floatValue12 = floatValue11 * 6.0 - unsignedValue * 6.0;
-  floatValue11 = floatValue11 * 3.0 - (unsignedValue + unsignedValue);
-  doubleValue1 = *(double *)(intValue9 + 0x28);
-  doubleValue2 = *(double *)(intValue10 + 0x28);
-  doubleValue3 = *(double *)(intValue10 + 0x80);
-  doubleValue4 = *(double *)(intValue9 + 0x80);
-  doubleValue5 = *(double *)(intValue9 + 0x30);
-  doubleValue6 = *(double *)(intValue10 + 0x30);
-  doubleValue7 = *(double *)(intValue10 + 0x88);
-  doubleValue8 = *(double *)(intValue9 + 0x88);
-  *out = (float)*(double *)(intValue9 + 0x78) * floatValue14 +
-             (float)*(double *)(intValue10 + 0x78) * floatValue11 +
-             floatValue13 * (float)*(double *)(intValue10 + 0x20) + floatValue12 * (float)*(double *)(intValue9 + 0x20);
-  out[1] = (float)doubleValue4 * floatValue14 +
-               (float)doubleValue3 * floatValue11 + floatValue13 * (float)doubleValue2 + floatValue12 * (float)doubleValue1;
-  out[2] = (float)doubleValue8 * floatValue14 +
-               (float)doubleValue7 * floatValue11 + floatValue13 * (float)doubleValue6 + floatValue12 * (float)doubleValue5;
-  return (float *)igi_guest_ptr((uint32_t)(0));
-
+  __typeof__(1.0) unsignedValue = (__typeof__(1.0))(floatValue);
+  __typeof__(1.0f) u2 = (__typeof__(1.0f))(unsignedValue * unsignedValue);
+  int32_t intValue9 = (int32_t)path[0x68 / 4 + index];
+  int32_t intValue10 = (int32_t)path[0x6c / 4 + index];
+  __typeof__(1.0f) w0 = (__typeof__(1.0f))(((__typeof__(1.0))u2 * 3.0 - unsignedValue * 4.0) + 1.0);
+  __typeof__(1.0f) w1 = (__typeof__(1.0f))((__typeof__(1.0))u2 * -6.0 + unsignedValue * 6.0);
+  __typeof__(1.0f) w2 = (__typeof__(1.0f))((__typeof__(1.0))u2 * 6.0 - unsignedValue * 6.0);
+  __typeof__(1.0f) w3 = (__typeof__(1.0f))((__typeof__(1.0))u2 * 3.0 - (unsignedValue + unsignedValue));
+  union { uint64_t bits; __typeof__(1.0) value; } d20, d30, d28, d32, d33, d25, d31, d29, d34, d26, d27, d24;
+  d24.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue9 + 0x20));
+  d20.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue10 + 0x20));
+  d25.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue9 + 0x28));
+  d26.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue10 + 0x28));
+  d27.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue9 + 0x30));
+  d28.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue10 + 0x30));
+  d29.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue9 + 0x78));
+  d30.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue10 + 0x78));
+  d31.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue9 + 0x80));
+  d32.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue10 + 0x80));
+  d33.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue9 + 0x88));
+  d34.bits = *(uint64_t *)igi_ptr((uintptr_t)(intValue10 + 0x88));
+  out[0] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))((__typeof__(1.0f))d29.value) * (__typeof__(1.0))w0 + (__typeof__(1.0))((__typeof__(1.0f))d30.value) * (__typeof__(1.0))w3 + (__typeof__(1.0))w1 * (__typeof__(1.0))((__typeof__(1.0f))d20.value) + (__typeof__(1.0))w2 * (__typeof__(1.0))((__typeof__(1.0f))d24.value)));
+  out[1] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))((__typeof__(1.0f))d31.value) * (__typeof__(1.0))w0 + (__typeof__(1.0))((__typeof__(1.0f))d32.value) * (__typeof__(1.0))w3 + (__typeof__(1.0))w1 * (__typeof__(1.0))((__typeof__(1.0f))d26.value) + (__typeof__(1.0))w2 * (__typeof__(1.0))((__typeof__(1.0f))d25.value)));
+  out[2] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))((__typeof__(1.0f))d33.value) * (__typeof__(1.0))w0 + (__typeof__(1.0))((__typeof__(1.0f))d34.value) * (__typeof__(1.0))w3 + (__typeof__(1.0))w1 * (__typeof__(1.0))((__typeof__(1.0f))d28.value) + (__typeof__(1.0))w2 * (__typeof__(1.0))((__typeof__(1.0f))d27.value)));
+  return igi_ptr((uintptr_t)(floatPtr));
 }

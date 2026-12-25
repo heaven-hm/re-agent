@@ -5,7 +5,7 @@
  * Module    : fx
  * Signature : int ParticleSystem_IsVisible(const Vec3d * vec3D, float floatValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,40 +17,51 @@
 
 int ParticleSystem_IsVisible(const Vec3d * vec3D, float floatValue)
 {
-  uint32_t * point = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
-  union { uint64_t bits; __typeof__(1.0) value; } px, py, pz;
-  union { uint64_t bits; __typeof__(1.0) value; } gx, gy, gz;
-  px.bits = *(uint64_t *)igi_ptr((uintptr_t)(point));
-  py.bits = *(uint64_t *)igi_ptr((uintptr_t)(point + 2));
-  pz.bits = *(uint64_t *)igi_ptr((uintptr_t)(point + 4));
-  gx.bits = *(uint64_t *)igi_ptr((uintptr_t)0x00BCAB08u);
-  gy.bits = *(uint64_t *)igi_ptr((uintptr_t)0x00BCAB10u);
-  gz.bits = *(uint64_t *)igi_ptr((uintptr_t)0x00BCAB18u);
-  __typeof__(1.0) dx = px.value - gx.value;
-  __typeof__(1.0) dy = py.value - gy.value;
-  __typeof__(1.0) dz = pz.value - gz.value;
-  __typeof__(1.0f) rowX0 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAE0u));
-  __typeof__(1.0f) rowX1 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAE4u));
-  __typeof__(1.0f) rowX2 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAE8u));
-  __typeof__(1.0f) rowY0 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAECu));
-  __typeof__(1.0f) rowY1 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAF0u));
-  __typeof__(1.0f) rowY2 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAF4u));
-  __typeof__(1.0f) rowZ0 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAF8u));
-  __typeof__(1.0f) rowZ1 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAAFCu));
-  __typeof__(1.0f) rowZ2 = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAB00u));
-  __typeof__(1.0f) visibleScaleX = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAB20u));
-  __typeof__(1.0f) visibleScaleY = (__typeof__(1.0f))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00BCAB24u));
+  rt_native_method_enter(0x00530F20u, "ParticleSystem_IsVisible", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)), (uint64_t)(uint32_t)(floatValue));
+  uint8_t * point = (uint8_t *)igi_ptr((uintptr_t)vec3D);
   __typeof__(1.0) radius = (__typeof__(1.0))(floatValue);
-  __typeof__(1.0f) value1 = (__typeof__(1.0f))((__typeof__(1.0))rowX0 * dx + (__typeof__(1.0))rowX1 * dy + (__typeof__(1.0))rowX2 * dz);
-  __typeof__(1.0f) value2 = (__typeof__(1.0f))((__typeof__(1.0))rowY0 * dx + (__typeof__(1.0))rowY1 * dy + (__typeof__(1.0))rowY2 * dz);
-  __typeof__(1.0f) depth = (__typeof__(1.0f))((__typeof__(1.0))rowZ0 * dx + (__typeof__(1.0))rowZ1 * dy + (__typeof__(1.0))rowZ2 * dz);
-  __typeof__(1.0) value3 = (__typeof__(1.0))depth + radius;
-  if (value1 < 0) value1 = -value1;
-  if (value2 < 0) value2 = -value2;
-  if (value3 < 0) return 0;
-  __typeof__(1.0) spanX = (__typeof__(1.0))value1 - radius;
-  if ((0.0 <= spanX) && ((__typeof__(1.0))visibleScaleX * value3 < spanX)) return 0;
-  __typeof__(1.0) spanY = (__typeof__(1.0))value2 - radius;
-  if ((0.0 <= spanY) && ((__typeof__(1.0))visibleScaleY * value3 < spanY)) return 0;
+  __typeof__(1.0) relX;
+  __typeof__(1.0) relY;
+  __typeof__(1.0) relZ;
+  __typeof__(1.0) axisX;
+  __typeof__(1.0) axisY;
+  __typeof__(1.0) depth;
+  __typeof__(1.0) limitX;
+  __typeof__(1.0) limitY;
+
+  relX = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(point + 0x00))) - *((__typeof__(1.0) *)igi_ptr((uintptr_t)0x00BCAB08u));
+  relY = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(point + 0x08))) - *((__typeof__(1.0) *)igi_ptr((uintptr_t)0x00BCAB10u));
+  relZ = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(point + 0x10))) - *((__typeof__(1.0) *)igi_ptr((uintptr_t)0x00BCAB18u));
+  /* Each dot product is kept in a single-precision temporary, exactly as retail stores it
+   * to its stack slots before the absolute-value and bound tests. */
+  axisX = (__typeof__(1.0))igi_bits_float(igi_float_bits(
+      (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00BCAAE0u))) * relX
+      + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00BCAAE4u))) * relY
+      + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00BCAAE8u))) * relZ));
+  axisY = (__typeof__(1.0))igi_bits_float(igi_float_bits(
+      (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00BCAAECu))) * relX
+      + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00BCAAF0u))) * relY
+      + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00BCAAF4u))) * relZ));
+  depth = (__typeof__(1.0))igi_bits_float(igi_float_bits(
+      (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00BCAAF8u))) * relX
+      + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00BCAAFCu))) * relY
+      + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00BCAB00u))) * relZ)) + radius;
+  if (axisX < 0.0) {
+    axisX = -axisX;
+  }
+  if (axisY < 0.0) {
+    axisY = -axisY;
+  }
+  if (depth < 0.0) {
+    return 0;
+  }
+  limitX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00BCAB20u))) * depth;
+  if ((0.0 <= axisX - radius) && (limitX < axisX - radius)) {
+    return 0;
+  }
+  limitY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)0x00BCAB24u))) * depth;
+  if ((0.0 <= axisY - radius) && (limitY < axisY - radius)) {
+    return 0;
+  }
   return 1;
 }

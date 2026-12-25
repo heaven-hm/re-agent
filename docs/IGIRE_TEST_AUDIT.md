@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/camtask-init-batch1` at `3166c268b` - 3166c268b Merge remote-tracking branch 'origin/develop' into swarm2700/camtask-init-batch1
-**Integration base:** `origin/develop` at `53ef654f7` (merge-base `7047fecdf`)
+**Branch:** branch `swarm2700/tasktype-callers-2` at `604cbc43d` - 604cbc43d Merge pull request #435 from heaven-hm/swarm2700/camtask-init-batch1
+**Integration base:** `origin/develop` at `604cbc43d` (merge-base `604cbc43d`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,7 +11,7 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2704 | `build/gen/active_src_files.txt` |
+| Active C11 natives | 2734 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 450 (450 names, 450 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
 | `tests/native/test_*.py` files | 2745 | tree |
@@ -52,7 +52,7 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 1. **218 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2703 of 2704 active hooks have no passing retail comparison** in the last recorded session: 1 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2731 of 2734 active hooks have no passing retail comparison** in the last recorded session: 3 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,28 +62,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-17 test files exist on the integration base and are absent from this branch: **10** per-function native tests and **7** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
-
-| File | Kind | Introduced on base by |
-|---|---|---|
-| `tests/golden/anim/BoneObj_NewOrientationSource.json` | test module | da25c01b1 Align the BoneObj source fixtures with the pool layout and record the three golden vectors |
-| `tests/golden/anim/BoneObj_NewParentSource.json` | test module | da25c01b1 Align the BoneObj source fixtures with the pool layout and record the three golden vectors |
-| `tests/golden/core/Matrix_SetRotZ.json` | test module | ca47d9598 x87 float batch 21: activate five x87 store natives |
-| `tests/golden/fx/BackgroundFX_SetTransform.json` | test module | ca47d9598 x87 float batch 21: activate five x87 store natives |
-| `tests/golden/human/Body_SetBox.json` | test module | ca47d9598 x87 float batch 21: activate five x87 store natives |
-| `tests/golden/human/Body_SetMass.json` | test module | ca47d9598 x87 float batch 21: activate five x87 store natives |
-| `tests/golden/sortrender/SortRender_Init.json` | test module | da25c01b1 Align the BoneObj source fixtures with the pool layout and record the three golden vectors |
-| `tests/native/test_BackgroundFX_SetTransform.py` | per-function test | ca47d9598 x87 float batch 21: activate five x87 store natives |
-| `tests/native/test_Body_SetBox.py` | per-function test | ca47d9598 x87 float batch 21: activate five x87 store natives |
-| `tests/native/test_Body_SetMass.py` | per-function test | ca47d9598 x87 float batch 21: activate five x87 store natives |
-| `tests/native/test_BoneObj_NewOrientationSource.py` | per-function test | da25c01b1 Align the BoneObj source fixtures with the pool layout and record the three golden vectors |
-| `tests/native/test_BoneObj_NewParentSource.py` | per-function test | da25c01b1 Align the BoneObj source fixtures with the pool layout and record the three golden vectors |
-| `tests/native/test_Matrix_SetRotZ.py` | per-function test | ca47d9598 x87 float batch 21: activate five x87 store natives |
-| `tests/native/test_SortRender_Init.py` | per-function test | df3e60e78 Pass the guest handler addresses so SortRender_Init and the BoneObj source constructors can activate |
-| `tests/native/test_SoundDefSound_Delete.py` | per-function test | 28a3130ca tests: line-debt batch 11 — sound-def deletes and StationaryGun_Release |
-| `tests/native/test_SoundDefTriggerOnce_Delete.py` | per-function test | 28a3130ca tests: line-debt batch 11 — sound-def deletes and StationaryGun_Release |
-| `tests/native/test_StationaryGun_Release.py` | per-function test | 28a3130ca tests: line-debt batch 11 — sound-def deletes and StationaryGun_Release |
-
+None: every test file that exists on the integration base exists here too (measured with `git diff --diff-filter=D <base> HEAD -- tests/`). A file that disappears from the base branch will be listed here with its reason.
 ## Test modules in this tree
 
 | Directory | modules | with test functions | reaching retail oracle |

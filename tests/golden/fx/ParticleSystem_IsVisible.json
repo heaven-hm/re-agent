@@ -1,7 +1,7 @@
 {
  "cases": [
   {
-   "case_id": "test_ParticleSystem_IsVisible_tests_particle_visibility_against_the_view_frustum-0",
+   "case_id": "test_ParticleSystem_IsVisible_identity_projection_accepts_a_point_inside_the_cone-0",
    "expected": {
     "eax": 1,
     "ebp": "uncompared",
@@ -11,12 +11,44 @@
     "esp_delta": "uncompared",
     "mem": [
      {
-      "addr": 11669504,
-      "bytes": "000000000000f03f000000000000f03f000000000000f03f"
+      "addr": 11534336,
+      "bytes": "000000000000244000000000000034400000000000003e40"
      },
      {
       "addr": 12364512,
-      "bytes": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f"
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364516,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364520,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364524,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364528,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364532,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364536,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364540,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364544,
+      "bytes": "0000803f"
      },
      {
       "addr": 12364552,
@@ -24,26 +56,62 @@
      },
      {
       "addr": 12364576,
-      "bytes": "0000004000000040"
+      "bytes": "0000003f"
+     },
+     {
+      "addr": 12364580,
+      "bytes": "0000003f"
      }
     ],
     "status": "IDENTICAL",
     "x87": null
    },
-   "fixture_sha256": "bf228906bb7f93e4883717647fd07ae6f0e391d3a2a58afcc5ab9d9f2c5f57c6",
+   "fixture_sha256": "24e6d9e54eba9268e1a1127565d51fea8962eefe417df52112714f5b3f8195ac",
    "inputs": {
     "args": [
-     11669504,
-     1056964608
+     11534336,
+     1084227584
     ],
     "mem": [
      {
-      "addr": 11669504,
-      "bytes": "000000000000f03f000000000000f03f000000000000f03f"
+      "addr": 11534336,
+      "bytes": "000000000000244000000000000034400000000000003e40"
      },
      {
       "addr": 12364512,
-      "bytes": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f"
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364516,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364520,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364524,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364528,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364532,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364536,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364540,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364544,
+      "bytes": "0000803f"
      },
      {
       "addr": 12364552,
@@ -51,13 +119,17 @@
      },
      {
       "addr": 12364576,
-      "bytes": "0000004000000040"
+      "bytes": "0000003f"
+     },
+     {
+      "addr": 12364580,
+      "bytes": "0000003f"
      }
     ]
    },
    "provenance": {
     "fixture_id": "ParticleSystem_IsVisible:0",
-    "test_node": "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_tests_particle_visibility_against_the_view_frustum"
+    "test_node": "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_identity_projection_accepts_a_point_inside_the_cone"
    },
    "uncompared": {
     "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
@@ -68,9 +140,9 @@
    }
   },
   {
-   "case_id": "test_ParticleSystem_IsVisible_tests_particle_visibility_against_the_view_frustum-1",
+   "case_id": "test_ParticleSystem_IsVisible_wide_offset_fails_the_x_bound-1",
    "expected": {
-    "eax": 1,
+    "eax": 0,
     "ebp": "uncompared",
     "ebx": "uncompared",
     "edi": "uncompared",
@@ -78,12 +150,44 @@
     "esp_delta": "uncompared",
     "mem": [
      {
-      "addr": 11669504,
-      "bytes": "000000000000144000000000000014400000000000001440"
+      "addr": 11534336,
+      "bytes": "000000000000594000000000000000000000000000002440"
      },
      {
       "addr": 12364512,
-      "bytes": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f"
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364516,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364520,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364524,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364528,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364532,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364536,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364540,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364544,
+      "bytes": "0000803f"
      },
      {
       "addr": 12364552,
@@ -91,26 +195,62 @@
      },
      {
       "addr": 12364576,
-      "bytes": "0000004000000040"
+      "bytes": "0000003f"
+     },
+     {
+      "addr": 12364580,
+      "bytes": "0000003f"
      }
     ],
     "status": "IDENTICAL",
     "x87": null
    },
-   "fixture_sha256": "4e0005dd68864a44bdede5783e3d1e7579e9b94242024c8d823f4032233cf7ec",
+   "fixture_sha256": "b0a4e2103fc604012db04a157032207c650c563025f2d4f535a3450d96c4ad0f",
    "inputs": {
     "args": [
-     11669504,
-     1056964608
+     11534336,
+     1065353216
     ],
     "mem": [
      {
-      "addr": 11669504,
-      "bytes": "000000000000144000000000000014400000000000001440"
+      "addr": 11534336,
+      "bytes": "000000000000594000000000000000000000000000002440"
      },
      {
       "addr": 12364512,
-      "bytes": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f"
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364516,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364520,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364524,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364528,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364532,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364536,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364540,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364544,
+      "bytes": "0000803f"
      },
      {
       "addr": 12364552,
@@ -118,13 +258,156 @@
      },
      {
       "addr": 12364576,
-      "bytes": "0000004000000040"
+      "bytes": "0000003f"
+     },
+     {
+      "addr": 12364580,
+      "bytes": "0000003f"
      }
     ]
    },
    "provenance": {
     "fixture_id": "ParticleSystem_IsVisible:1",
-    "test_node": "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_tests_particle_visibility_against_the_view_frustum"
+    "test_node": "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_wide_offset_fails_the_x_bound"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ParticleSystem_IsVisible_point_behind_the_camera_is_rejected-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000000000000000000000000000000024c0"
+     },
+     {
+      "addr": 12364512,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364516,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364520,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364524,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364528,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364532,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364536,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364540,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364544,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364552,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 12364576,
+      "bytes": "0000003f"
+     },
+     {
+      "addr": 12364580,
+      "bytes": "0000003f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4013d2b6578c48aaa821dd020034801ac9d92606f2148a05716b05661e16d0ab",
+   "inputs": {
+    "args": [
+     11534336,
+     1065353216
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000000000000000000000000000000024c0"
+     },
+     {
+      "addr": 12364512,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364516,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364520,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364524,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364528,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364532,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364536,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364540,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364544,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 12364552,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 12364576,
+      "bytes": "0000003f"
+     },
+     {
+      "addr": 12364580,
+      "bytes": "0000003f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ParticleSystem_IsVisible:2",
+    "test_node": "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_point_behind_the_camera_is_rejected"
    },
    "uncompared": {
     "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
@@ -135,17 +418,17 @@
    }
   }
  ],
- "content_hash": "c6441fd04cdb9c573f932369b427e677a697746d3f72c49ceed474c444c76021",
+ "content_hash": "e0daa50bdad395240cd8d0d5a18e95d2106094d374954e0e8ba378db5e7a329d",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-25T15:34:36Z",
+  "at": "2026-12-25T15:03:47Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "c66b9d567114bd51312f40d81a40ca4bdd57ac1f09211e296b16e1eebad82c08",
+  "igi1_sha256": "60871439b2d7c7952a32db418faf329ad89c6b59d41734e1e07647a9ad9381e8",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@604cbc43d"
+  "tree": "HEAD@f420d1897"
  },
  "schema": "igi-golden-vector/1",
  "target": {

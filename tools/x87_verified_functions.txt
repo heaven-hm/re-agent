@@ -214,8 +214,15 @@
 0x004192E0 BackgroundFX_SetTransform src/fx/BackgroundFX_SetTransform.c  # x87: fld m32, fmul m32, fcos, fsin, fstp m32
 0x004EC5E0 Body_SetMass src/human/Body_SetMass.c  # x87: fld m32, fdiv m32, fstp m32
 0x004ECED0 Body_SetBox src/human/Body_SetBox.c  # x87: fld m32, fmul m32, fadd, fstp m32
+# --- x87 batch 16 proj30 (2026-12-25) ---
+0x00530F20 ParticleSystem_IsVisible src/fx/ParticleSystem_IsVisible.c  # x87: fld m64, fsub m64, fld m32, fmul st, faddp, fstp m32, fcomp m32, fchs
+0x0051A370 SplinePath_GetTangent src/anim/SplinePath_GetTangent.c  # x87: fld m32, fmul m32, fsub, fadd m32, fld m64, fmul m64, fstp m32
+0x0040DFC0 HumanPlayer_BodyLeanRun src/human/HumanPlayer_BodyLeanRun.c  # x87: fld m32, fcomp m32, fild m32, fdivr, fsub m32, fadd m32, fchs
+0x004D4DC0 BoneObj_AnimCollectEvents src/anim/BoneObj_AnimCollectEvents.c  # x87: fld m32, fcomp m32, fcom m32
+0x0052FBA0 WaterMesh_SetEdgeFlags src/fx/WaterMesh_SetEdgeFlags.c  # x87: fld m64, fcomp m64, fld m64, fadd m64
+0x004B2D90 Vec3_TriangleCoords src/core/Vec3_TriangleCoords.c  # x87: fld m32, fmul m32, fsub m32, fdiv m32, fcomp m32, fchs
 0x004E7030 SoundGraph_Eval src/sound/SoundGraph_Eval.c  # x87: fld m32, fmul m32, fild m32, fmul m32, fsub, fdiv, fstp m32
 0x0052CE90 SkyDome_Color src/fx/SkyDome_Color.c  # x87: fld m32, fsub m32, fmul m32, fadd m32, fmul m32, fistp m32
 0x004B45A0 Quat_SetEuler src/misc/Quat_SetEuler.c  # x87: fld m32, fmul m32, fsin, fcos, fmul m32, fstp m32
 0x004B3EF0 Matrix_SetAxisAngle src/core/Matrix_SetAxisAngle.c  # x87: fld m32, fmul m32, fsin, fcos, fstp m32
-0x00530F20 ParticleSystem_IsVisible src/fx/ParticleSystem_IsVisible.c  # x87: fld m64, fsub m64, fld m32, fmul, faddp, fstp m32, fcomp, fnstsw
+0x0051A370 SplinePath_GetTangent src/anim/SplinePath_GetTangent.c  # x87: fld m32, fmul m32, fstp m32, fld m64, fstp m32
