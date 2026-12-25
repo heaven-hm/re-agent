@@ -43,8 +43,8 @@
  "dispatch_current": {
   "compiled": 5724,
   "active": 2701,
-  "measured_head": "merge of develop 604cbc43d with int-to-ptr batch 20",
+  "measured_head": "merge of develop with this branch",
   "measured_at": "2026-12-25",
-  "source": "develop 604cbc43d session record 2700 plus this branch measured +1 (HumanAI_NewMoveItem: 2715 active at the branch head)"
+  "source": "develop session count plus this branch measured +1"
  }
 }

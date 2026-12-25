@@ -28,7 +28,7 @@ void FlashTask_Init(void)
      and the fourth TaskType_New argument is the leftover 2 from the
      Task_GetRootType push, so the type is created with a two-entry pool. */
   rootType = Task_GetRootType();
-  rootType = TaskType_New(string_FlashTask_0054f7a4,0x88,rootType,2);
+  rootType = TaskType_New(string_FlashTask_0054f7a4,0x88,rootType,2, 0);
   globalData_0054f7a0 = (uint16_t)rootType;
   TaskType_SetHandler2(rootType,2,(uint32_t)igi_guest_function("FlashTask_Delete"));
   TaskType_SetHandler2(globalData_0054f7a0,1,(uint32_t)igi_guest_function("FlashTask_LoadParameters"));
