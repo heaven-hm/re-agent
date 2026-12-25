@@ -17,35 +17,36 @@
 
 void SoundDefSound_Reset(SoundDefSound * soundDefSound)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(soundDefSound));
-  *(uint32_t *)(text + 0xb8) = 0xffffffff;
-  *(uint32_t *)(text + 0xbc) = 0xffffffff;
-  *(uint32_t *)(text + 0xc0) = 0xffffffff;
-  *(uint32_t *)(text + 0xa0) = 0;
-  *(uint32_t *)(text + 0xa8) = 0;
-  *(uint32_t *)(text + 0xb0) = 0;
-  *(uint32_t *)(text + 0x88) = 0;
-  *(uint32_t *)(text + 0x90) = 0;
-  *(uint32_t *)(text + 0x98) = 0;
-  *(uint32_t *)(text + 0xa4) = 0;
-  *(uint32_t *)(text + 0xac) = 0;
-  *(uint32_t *)(text + 0xb4) = 0;
-  *(uint32_t *)(text + 0x8c) = 0;
-  *(uint32_t *)(text + 0x94) = 0;
-  *(uint32_t *)(text + 0x9c) = 0;
-  *(uint32_t *)(text + 0xc4) = 0x3f800000;
-  *(uint32_t *)(text + 200) = 0x3f800000;
-  *(uint32_t *)(text + 0xcc) = 0x3f800000;
-  *(uint32_t *)(text + 0xd0) = 0;
-  *(uint32_t *)(text + 0xd4) = 0x3f800000;
-  *(uint32_t *)(text + 0xd8) = 0x3f800000;
-  *(uint32_t *)(text + 0x124) = 0xbf800000;
-  *(uint8_t *)(text + 0xdc) = 0;
-  *(uint8_t *)(text + 0xdd) = 0;
-  *(uint8_t *)(text + 0xdf) = 0;
-  *(uint8_t *)(text + 0xff) = 0;
-  *(uint32_t *)(text + 0x128) = 0;
-  *(uint32_t *)(text + 300) = 0;
+  rt_native_method_enter(0x004E8780u, "SoundDefSound_Reset", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundDefSound)));
+  int32_t text = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundDefSound)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xb8)))) = 0xffffffff;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xbc)))) = 0xffffffff;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xc0)))) = 0xffffffff;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xa0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xa8)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xb0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x88)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x90)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x98)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xa4)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xac)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xb4)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x8c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x94)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x9c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xc4)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 200)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xcc)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xd0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xd4)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0xd8)))) = 0x3f800000;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x124)))) = 0xbf800000;
+  *((uint8_t *)igi_ptr((uintptr_t)((text + 0xdc)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((text + 0xdd)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((text + 0xdf)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((text + 0xff)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 0x128)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((text + 300)))) = 0;
   return;
 
 }
