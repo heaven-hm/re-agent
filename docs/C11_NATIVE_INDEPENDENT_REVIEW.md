@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1043 |
-| - oracle bucket | 1043 |
+| VERIFIED (total) | 1052 |
+| - oracle bucket | 1052 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1043 |
+| VERIFIED | 1052 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12556,6 +12556,114 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `ToggleBox_Save` @ `0x0041E500`
+
+- Source: `src/menu/ToggleBox_Save.c`
+- Test: `tests/native/test_ToggleBox_Save.py::test_ToggleBox_Save_forwards_the_list_with_one_argument`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041E500: .
+- Fixture provenance: Seeds MenuWindow_GetSaveEvent at 0x0053B918 with a non-zero event byte, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer alone; the empty list calls nothing.
+- Side effects: checks VarString_HasExpr on the control +0xfc, evaluates through MenuExpr_Eval when set, then walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with one argument.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Human_AIEventHandler` @ `0x0045FDA0`
+
+- Source: `src/human/Human_AIEventHandler.c`
+- Test: `tests/native/test_Human_AIEventHandler.py::test_Human_AIEventHandler_forwards_when_the_human_differs`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0045FDA0: .
+- Fixture provenance: Seeds HumanAI_GetEventSlot at 0x0053C922 with a non-0xFF event byte, the 0x00A96AE0 handler slot, a head/node list and a message whose +0x14/+0x18 slots do not match the human; further cases match both slots (skip) and leave the list empty.
+- Observables compared: the handler receives the list-head pointer and the message pointer; a message whose two slots both equal the human calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments only when the human differs from message+0x14 or message+0x18.
+- Test result: 3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Vehicle_Activate` @ `0x004F43E0`
+
+- Source: `src/vehicle/Vehicle_Activate.c`
+- Test: `tests/native/test_Vehicle_Activate.py::test_Vehicle_Activate_dispatches_the_object_and_the_carrier_list`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F43E0: .
+- Fixture provenance: Seeds World_GetEvent0 at 0x00548176, RigidDynCubeObj_GetType at 0x00547F42, the 0x00A96AE0 slots for the vehicle dispatch and the carrier walk, a carrier at vehicle+0xe8 and a head/node list; a second case omits the carrier.
+- Observables compared: the vehicle itself is dispatched with the message pointer, the activation byte +0x745 becomes 1, and the carrier list walk passes the list head and the message pointer.
+- Side effects: stores the +0x745 byte, dispatches the vehicle through the 0x00A96AE0 table at event0*0x180 + type, reads the carrier head at [vehicle+0xe8]+8, then walks it with the same handler table.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Vehicle_Deactivate` @ `0x004F44A0`
+
+- Source: `src/vehicle/Vehicle_Deactivate.c`
+- Test: `tests/native/test_Vehicle_Deactivate.py::test_Vehicle_Deactivate_dispatches_the_object_and_the_carrier_list`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F44A0: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, RigidDynCubeObj_GetType at 0x00547F42, the 0x00A96AE0 slots for the carrier walk and the vehicle dispatch, a carrier at vehicle+0xe8 and a head/node list; a second case omits the carrier.
+- Observables compared: the carrier list walk passes the list head and the message pointer, then the vehicle itself is dispatched with the message pointer; the activation byte +0x745 becomes 0.
+- Side effects: clears the +0x745 byte, reads the carrier head at [vehicle+0xe8]+8 and walks it through the 0x00A96AE0 table with event 1, then dispatches the vehicle at event1*0x180 + type.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `ExplodeObject_LeaveWorldHandler` @ `0x004824C0`
+
+- Source: `src/fx/ExplodeObject_LeaveWorldHandler.c`
+- Test: `tests/native/test_ExplodeObject_LeaveWorldHandler.py::test_ExplodeObject_LeaveWorldHandler_forwards_then_removes_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004824C0: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer; the object is removed from the world afterwards and its +0x234 byte is cleared.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs Sector_RemoveObject, DynCube_Remove(*dataPtr, object) and clears the +0x234 byte.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `DynCubeObj_DeactivateHandler` @ `0x004C5A10`
+
+- Source: `src/object/DynCubeObj_DeactivateHandler.c`
+- Test: `tests/native/test_DynCubeObj_DeactivateHandler.py::test_DynCubeObj_DeactivateHandler_forwards_then_removes_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004C5A10: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer; the object is removed from the world afterwards.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs DynCube_Remove(*dataPtr, task).
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SCamera_WorldRemove` @ `0x00443450`
+
+- Source: `src/scamera/SCamera_WorldRemove.c`
+- Test: `tests/native/test_SCamera_WorldRemove.py::test_SCamera_WorldRemove_forwards_then_removes_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00443450: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer; the object is removed from the sector and the world afterwards.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs Sector_RemoveObject and DynCube_Remove(*dataPtr, object).
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Sector_WorldRemove` @ `0x004DE800`
+
+- Source: `src/world/Sector_WorldRemove.c`
+- Test: `tests/native/test_Sector_WorldRemove.py::test_Sector_WorldRemove_forwards_then_removes_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DE800: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a carrier at sector+0xe8 holding the list head at carrier+8, and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer; the sector objects are removed first and the empty list calls nothing.
+- Side effects: runs Sector_RemoveAllObjects, then walks the carrier+8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Grenade_MakeNoise` @ `0x00476D40`
+
+- Source: `src/weapon/Grenade_MakeNoise.c`
+- Test: `tests/native/test_Grenade_MakeNoise.py::test_Grenade_MakeNoise_broadcasts_to_an_empty_human_list`
+- Oracle provenance: Retail builds the seven-dword AIMessage on its own stack (kind, -1, unk8, the radius float bits, group+0x20, group, 0) and calls HumanAI_Broadcast. The decompiled body passed a host stack address and truncated the float to an integer; the message now lives in guest scratch and the radius is stored as igi_float_bits. 00476d40 sub esp, 0x1c; 00476d43 mov eax, dword ptr [esp + 0x24]; 00476d47 mov edx, dword ptr [esp + 0x2c]; 00476d4b mov ecx, dword ptr [esp + 0x28]; 00476d4f mov dword ptr [esp], eax; 00476d53 mov eax, dword ptr [esp + 0x20]; 00476d57 mov dword ptr [esp + 0xc], edx; 00476d5b mov dword ptr [esp + 8], ecx; 00476d5f lea edx, [esp]; 00476d63 lea ecx, [eax + 0x20]; 00476d66 push edx; 00476d67 mov dword ptr [esp + 8], 0xffffffff; 00476d6f mov dword ptr [esp + 0x14], ecx; 00476d73 mov dword ptr [esp + 0x18], eax; 00476d77 mov dword ptr [esp + 0x1c], 0; 00476d7f call 0x450ce0; 00476d84 add esp, 0x20; 00476d87 ret
+- Fixture provenance: tests/native/test_Grenade_MakeNoise.py seeds an empty human list (count word 0 at 0x005BDC24) so HumanAI_Broadcast has nobody to notify, and passes kind 3, unk8 7 and radius 20.0.
+- Observables compared: eax versus retail, the guest message block built before the broadcast versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Only the empty-list path is compared: a populated human list needs HumanAI_Broadcast's CodePointer table seeded.
+- Notes: 
+
 ### `DynCubeObj_Init` @ `0x004E5370`
 
 - Source: `src/object/DynCubeObj_Init.c`
@@ -12694,7 +12802,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2440 retail-evidenced functions; only the entries
+1. Manually inspect the 2449 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
