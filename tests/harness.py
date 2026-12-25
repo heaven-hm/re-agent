@@ -23,11 +23,28 @@ import pytest
 from tests.emu import Emu, SessionLost, find_retail_exe, verify_retail_sha256
 
 try:
-    from tests.unicorn_oracle import UnicornOracle
+    from tests.unicorn_oracle import SCRATCH_HEAP_BASE, SCRATCH_HEAP_SIZE, UnicornOracle
 except ImportError:
     UnicornOracle = None
+    SCRATCH_HEAP_BASE = 0x31000000
+    SCRATCH_HEAP_SIZE = 1 << 20
 
 WATCH = 256   # bytes compared at the start of every pointer-argument buffer
+# The C11 process heap arena (GUEST_HEAP_BASE, runtime/include/runtime.h). The
+# oracle's arena is SCRATCH_HEAP_BASE from tests/unicorn_oracle.py. A fixture
+# that returns an allocated block declares normalise_heap_ptr=True so the two
+# returns are compared by their offset in their own arena; the block itself is
+# compared by its capacity and by its contents with in-arena pointers rebased.
+SRC_HEAP_BASE = 0x02000000
+SRC_HEAP_HEADER = 16                       # boundary-tag header before the payload
+SRC_HEAP_SIZE = 0x40000000 - SRC_HEAP_BASE
+# Offsets are measured from where the first payload of each arena starts: the
+# boundary-tag heap returns the payload after its 16-byte header, the oracle's
+# bump heap returns the block itself. Two first allocations therefore compare
+# equal at offset 0 even though their arenas carry a different header.
+SRC_HEAP_PAYLOAD_BASE = SRC_HEAP_BASE + SRC_HEAP_HEADER
+ORACLE_HEAP_PAYLOAD_BASE = SCRATCH_HEAP_BASE
+HEAP_BLOCK_WINDOW = 0x20
 PAGE = 0x1000
 # Pages of extra window compared on either side of every registered buffer. The
 # buffer comparison alone cannot see a write that lands just past a buffer, which
@@ -171,6 +188,92 @@ def resolve_ret_mask(name: str, table_mask: int, override: int | None) -> int:
     return mask
 
 
+def heap_block_capacity(block_reader, address: int, *, heap_base: int = SRC_HEAP_BASE,
+                        heap_limit: int = SRC_HEAP_BASE + SRC_HEAP_SIZE) -> int | None:
+    """Payload capacity of the C11 boundary-tag block that contains an address.
+
+    Walks the heap from its base through the 16-byte header size words (the low
+    four bits are the used flag), so a returned pointer can sit anywhere inside
+    the payload (Mem_Alloc hands back an aligned user pointer inside the block)
+    and still name its block with no assumption about the offset.
+    """
+    block = heap_base
+    while block + 16 <= heap_limit:
+        word = int.from_bytes(block_reader(block, 4), "little")
+        block_size = word & ~15
+        if block_size < 32 or block_size % 16 or block + block_size > heap_limit:
+            return None
+        payload = block + 16
+        if payload <= address < payload + block_size - 16:
+            return block_size - 16
+        block += block_size
+    return None
+
+
+def heap_pointer_offset(value: int, *, base: int, size: int) -> int | None:
+    """Offset of a pointer inside its own heap arena, else None."""
+    return value - base if base <= value < base + size else None
+
+
+def rebase_heap_pointers(block: bytes, *, base: int, size: int) -> bytes:
+    """Replace every dword that points into the arena with its offset from the base.
+
+    The two heaps give an allocated block different addresses; a self- or
+    sibling-pointer stored in the block is the only pointer a fixture normalises,
+    and it is rewritten here to the offset it names on either side.
+    """
+    rebased = bytearray(block)
+    for offset in range(0, len(block) - len(block) % 4, 4):
+        value = int.from_bytes(block[offset:offset + 4], "little")
+        arena_offset = heap_pointer_offset(value, base=base, size=size)
+        if arena_offset is not None:
+            rebased[offset:offset + 4] = arena_offset.to_bytes(4, "little")
+    return bytes(rebased)
+
+
+def heap_pointer_mismatches(*, src_eax: int, oracle_eax: int, src_block: bytes | None,
+                            oracle_block: bytes | None, src_capacity: int | None,
+                            oracle_capacity: int | None, window: int) -> list[str]:
+    """Compare two heap-block returns after normalising only their arena base.
+
+    The C11 boundary-tag heap and the oracle's bump heap cannot return the same
+    address, so the return is compared as an offset in its own arena and the block
+    as its capacity plus its first ``window`` bytes with in-arena dwords rebased to
+    their offset. Size and contents are never normalised: a block of the wrong
+    size, at the wrong offset, or carrying a wrong word still reports a mismatch.
+    """
+    problems: list[str] = []
+    src_in_arena = heap_pointer_offset(src_eax, base=SRC_HEAP_BASE, size=SRC_HEAP_SIZE) is not None
+    oracle_in_arena = heap_pointer_offset(oracle_eax, base=SCRATCH_HEAP_BASE, size=SCRATCH_HEAP_SIZE) is not None
+    if not (src_in_arena and oracle_in_arena):
+        if src_eax != oracle_eax:
+            problems.append(f"eax src={src_eax:08X} x86={oracle_eax:08X} "
+                            f"(outside its own heap arena, so not normalised)")
+        return problems
+    src_offset = src_eax - SRC_HEAP_PAYLOAD_BASE
+    oracle_offset = oracle_eax - ORACLE_HEAP_PAYLOAD_BASE
+    if src_offset != oracle_offset:
+        problems.append(f"allocated block offset src=+0x{src_offset:X} x86=+0x{oracle_offset:X}")
+    if src_block is None:
+        problems.append(f"src block at 0x{src_eax:08X} could not be read")
+    if oracle_block is None:
+        problems.append(f"retail returned 0x{oracle_eax:08X}, which no stubbed allocation matches")
+    if src_block is None or oracle_block is None:
+        return problems
+    if src_capacity != oracle_capacity:
+        problems.append(f"allocated block size src={src_capacity} x86={oracle_capacity}")
+        return problems
+    if src_capacity is None or src_capacity < window:
+        problems.append(f"allocated block size {src_capacity} is smaller than the {window}-byte window")
+        return problems
+    src_rebased = rebase_heap_pointers(src_block[:window], base=SRC_HEAP_PAYLOAD_BASE, size=SRC_HEAP_SIZE)
+    oracle_rebased = rebase_heap_pointers(oracle_block[:window], base=ORACLE_HEAP_PAYLOAD_BASE, size=SCRATCH_HEAP_SIZE)
+    if src_rebased != oracle_rebased:
+        problems.append(f"allocated block differs after rebasing in-arena pointers: "
+                        f"src={src_rebased.hex()} x86={oracle_rebased.hex()}")
+    return problems
+
+
 def u32(*vals: int) -> bytes:
     return b"".join(struct.pack("<I", v & 0xFFFFFFFF) for v in vals)
 
@@ -234,7 +337,7 @@ class Harness:
 
     def check(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
               ptr_args=None, setup=None, ret_mask=None, import_stubs=None,
-              unrecorded_input_ok=False):
+              unrecorded_input_ok=False, normalise_heap_ptr=False):
         """Compare one call, and keep a lost session to one case.
 
         The guard has to cover the whole case, not only the src call: the child dies
@@ -247,7 +350,8 @@ class Harness:
             return self._check_case(name, args, mem=mem, watch=watch, fakes=fakes,
                                     check_eax=check_eax, ptr_args=ptr_args, setup=setup,
                                     ret_mask=ret_mask, import_stubs=import_stubs,
-                                    unrecorded_input_ok=unrecorded_input_ok)
+                                    unrecorded_input_ok=unrecorded_input_ok,
+                                    normalise_heap_ptr=normalise_heap_ptr)
         except SessionLost as lost:
             self.session_losses.append({"native": str(name), "detail": str(lost)})
             self.emu.restart()
@@ -258,7 +362,7 @@ class Harness:
 
     def _check_case(self, name, args=(), *, mem=None, watch=None, fakes=None, check_eax=True,
                     ptr_args=None, setup=None, ret_mask=None, import_stubs=None,
-                    unrecorded_input_ok=False):
+                    unrecorded_input_ok=False, normalise_heap_ptr=False):
         """Compare the C11 native with US retail for this call.
 
         Registered buffers are compared directly. Beyond them, the pages around
@@ -291,7 +395,12 @@ class Harness:
                   record covers and this call is not one of them, so the skip must
                   not suppress it. Without this the function-level declaration hides
                   every input, including the ones the sweep would otherwise compare
-                  (Qvm_OpPop and ParamString16_Parse record only seed 2)."""
+                  (Qvm_OpPop and ParamString16_Parse record only seed 2).
+        normalise_heap_ptr: the native returns a block from its own allocator, so the
+                  two returns cannot share an address. True (or a byte window size)
+                  compares the return as an offset in each side's arena and the block
+                  by capacity and by that many bytes with in-arena pointers rebased to
+                  their offset (see heap_pointer_mismatches)."""
         declared = declared_non_terminating.reason_for(name) if isinstance(name, str) else None
         if declared is not None and not unrecorded_input_ok:
             declared_non_terminating.note_skip(name, f"h.check({name})")
@@ -344,14 +453,37 @@ class Harness:
         emu.unfake()
 
         oracle_pages: dict[int, bytes] = {}
+        oracle_scratch: dict[int, bytes] = {}
         ref, ref_mem = self.oracle.run(fn.addr, list(args), regions, mask, fakes, oracle_pages,
-                                       import_stubs)
+                                       import_stubs, scratch_out=oracle_scratch)
         if ref.status != "OK":
             pytest.skip(f"Unicorn oracle: {ref.status} {ref.detail}")
         if check_eax:
-            assert res.eax == ref.eax, (
-                f"eax src={res.eax:08X} x86={ref.eax:08X} mask={mask:08X}"
-            )
+            if normalise_heap_ptr:
+                window = HEAP_BLOCK_WINDOW if normalise_heap_ptr is True else int(normalise_heap_ptr)
+                src_in_arena = heap_pointer_offset(
+                    res.eax, base=SRC_HEAP_BASE, size=SRC_HEAP_SIZE) is not None
+                src_block = emu.read(res.eax, window) if src_in_arena else None
+                src_capacity = heap_block_capacity(emu.read, res.eax) if src_in_arena else None
+                oracle_allocation = next(
+                    ((address, contents) for address, contents in oracle_scratch.items()
+                     if address <= ref.eax < address + len(contents)), None)
+                oracle_block = None
+                oracle_capacity = None
+                if oracle_allocation is not None:
+                    oracle_address, oracle_contents = oracle_allocation
+                    oracle_block = oracle_contents[ref.eax - oracle_address:]
+                    oracle_capacity = len(oracle_contents)
+                problems = heap_pointer_mismatches(
+                    src_eax=res.eax, oracle_eax=ref.eax, src_block=src_block,
+                    oracle_block=oracle_block, src_capacity=src_capacity,
+                    oracle_capacity=oracle_capacity, window=window,
+                )
+                assert not problems, "heap-pointer parity: " + "; ".join(problems)
+            else:
+                assert res.eax == ref.eax, (
+                    f"eax src={res.eax:08X} x86={ref.eax:08X} mask={mask:08X}"
+                )
         if res.fcw is not None and ref.fcw is not None:
             assert res.fcw == ref.fcw, f"fpcw src={res.fcw:04X} x86={ref.fcw:04X}"
         for a in regions:
@@ -367,7 +499,8 @@ class Harness:
         # can pin the inputs of a fixture that seeds through `setup`.
         return dataclasses.replace(res, oracle_eax=ref.eax,
                                    compared_args=tuple(int(a) for a in args),
-                                   compared_regions=dict(regions))
+                                   compared_regions=dict(regions),
+                                   heap_pointer_normalised=bool(normalise_heap_ptr))
 
 
 _shared: Harness | None = None
