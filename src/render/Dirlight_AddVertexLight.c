@@ -17,68 +17,59 @@
 
 void Dirlight_AddVertexLight(Dirlight * dirlight, VertexLightArg * vertexLightArg)
 {
-  int32_t delta = (int32_t)igi_guest_addr((const void *)(dirlight));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(vertexLightArg));
-  int32_t intValue1;
-  int32_t intValue2;
-  float * floatPtr3;
-  float * floatPtr4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  int32_t * ptrVal8;
-  int32_t intValue9;
-  int32_t * ptrVal10;
-  float stackFloat_24;
-  float stackFloat_20;
-  float stackFloat_1c;
+  rt_native_method_enter(0x00526150u, "Dirlight_AddVertexLight", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dirlight)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vertexLightArg)));
+  int32_t delta = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dirlight)))));
+  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(vertexLightArg));
+  uint32_t light_index = arg[0];
+  uint32_t group_address = *(uint32_t *)igi_ptr((uintptr_t)(arg[1] + 0xc8u)) + 4u + light_index * 0xcu;
+  uint32_t intensity_address = *(uint32_t *)igi_ptr((uintptr_t)(arg[1] + 0x88u)) + 8u;
+  __typeof__(1.0) red;
+  __typeof__(1.0) green;
+  __typeof__(1.0) blue;
+  __typeof__(1.0) scale;
+  __typeof__(1.0) weight;
+  __typeof__(1.0) vertex_red;
+  __typeof__(1.0) vertex_green;
+  __typeof__(1.0) vertex_blue;
+  int32_t vertex_count;
+  int32_t vertex;
+  uint32_t weight_address;
+  uint32_t index_address;
+  uint32_t vertex_index;
+  uint32_t first_out;
+  uint32_t second_out;
 
-  ptrVal8 = arg;
-  ptrVal10 = (int32_t *)(*(int32_t *)(arg[1] + 200) + 4 + *arg * 0xc);
-  arg = (int32_t *)0x0;
-  do {
-    if (arg == (int32_t *)0x0) {
-      stackFloat_24 = *(float *)(delta + 0x30);
-      stackFloat_20 = *(float *)(delta + 0x34);
-      stackFloat_1c = *(float *)(delta + 0x38);
-    }
-    else if (arg == (int32_t *)0x1) {
-      stackFloat_24 = *(float *)(delta + 0x3c);
-      stackFloat_20 = *(float *)(delta + 0x40);
-      stackFloat_1c = *(float *)(delta + 0x44);
-    }
-    intValue9 = 0;
-    floatValue5 = *(float *)(*(int32_t *)(ptrVal8[1] + 0x88) + 8) * 0.00024414062;
-    intValue1 = ptrVal10[2];
-    floatValue5 = floatValue5 + floatValue5;
-    floatValue5 = floatValue5 * floatValue5;
-    stackFloat_24 = floatValue5 * stackFloat_24;
-    stackFloat_20 = floatValue5 * stackFloat_20;
-    stackFloat_1c = floatValue5 * stackFloat_1c;
-    if (0 < intValue1) {
-      do {
-        intValue2 = *ptrVal10;
-        floatValue5 = stackFloat_24 * *(float *)(intValue2 + intValue9 * 4);
-        floatValue6 = stackFloat_20 * *(float *)(intValue2 + intValue9 * 4);
-        floatValue7 = stackFloat_1c * *(float *)(intValue2 + intValue9 * 4);
-        intValue2 = *(int32_t *)(ptrVal10[1] + intValue9 * 4);
-        intValue9 = intValue9 + 1;
-        floatPtr3 = *(float **)(ptrVal8[2] + intValue2 * 4);
-        floatPtr4 = *(float **)(ptrVal8[3] + intValue2 * 4);
-        floatValue6 = floatValue6 + floatValue6;
-        floatValue7 = floatValue7 + floatValue7;
-        floatValue5 = (floatValue5 + floatValue5) * 0.5;
-        *floatPtr3 = floatValue5 + *floatPtr3;
-        floatPtr3[1] = floatValue6 * 0.5 + floatPtr3[1];
-        floatPtr3[2] = floatValue7 * 0.5 + floatPtr3[2];
-        *floatPtr4 = floatValue5 + *floatPtr4;
-        floatPtr4[1] = floatValue6 * 0.5 + floatPtr4[1];
-        floatPtr4[2] = floatValue7 * 0.5 + floatPtr4[2];
-      } while (intValue9 < intValue1);
-    }
-    ptrVal10 = ptrVal10 + 3;
-    arg = (int32_t *)((int32_t)arg + 1);
-  } while ((int32_t)arg < 1);
+  red = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(delta + 0x30)));
+  green = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(delta + 0x34)));
+  blue = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(delta + 0x38)));
+  scale = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)intensity_address)) * (__typeof__(1.0))igi_bits_float(0x39800000u);
+  scale = scale + scale;
+  scale = scale * scale;
+  red = scale * red;
+  green = scale * green;
+  blue = scale * blue;
+  vertex_count = *(int32_t *)igi_ptr((uintptr_t)(group_address + 8u));
+  vertex = 0;
+  while (vertex < vertex_count) {
+    weight_address = *(uint32_t *)igi_ptr((uintptr_t)group_address);
+    index_address = *(uint32_t *)igi_ptr((uintptr_t)(group_address + 4u));
+    weight = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(weight_address + (uint32_t)vertex * 4u)));
+    vertex_red = red * weight;
+    vertex_green = green * weight;
+    vertex_blue = blue * weight;
+    vertex_index = *(uint32_t *)igi_ptr((uintptr_t)(index_address + (uint32_t)vertex * 4u));
+    first_out = *(uint32_t *)igi_ptr((uintptr_t)(arg[2] + vertex_index * 4u));
+    second_out = *(uint32_t *)igi_ptr((uintptr_t)(arg[3] + vertex_index * 4u));
+    vertex_green = vertex_green + vertex_green;
+    vertex_blue = vertex_blue + vertex_blue;
+    vertex_red = (vertex_red + vertex_red) * (__typeof__(1.0))0.5;
+    *(uint32_t *)igi_ptr((uintptr_t)first_out) = igi_float_bits(vertex_red + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)first_out)));
+    *(uint32_t *)igi_ptr((uintptr_t)(first_out + 4u)) = igi_float_bits(vertex_green * (__typeof__(1.0))0.5 + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(first_out + 4u))));
+    *(uint32_t *)igi_ptr((uintptr_t)(first_out + 8u)) = igi_float_bits(vertex_blue * (__typeof__(1.0))0.5 + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(first_out + 8u))));
+    *(uint32_t *)igi_ptr((uintptr_t)second_out) = igi_float_bits(vertex_red + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)second_out)));
+    *(uint32_t *)igi_ptr((uintptr_t)(second_out + 4u)) = igi_float_bits(vertex_green * (__typeof__(1.0))0.5 + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(second_out + 4u))));
+    *(uint32_t *)igi_ptr((uintptr_t)(second_out + 8u)) = igi_float_bits(vertex_blue * (__typeof__(1.0))0.5 + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(second_out + 8u))));
+    vertex = vertex + 1;
+  }
   return;
-
 }

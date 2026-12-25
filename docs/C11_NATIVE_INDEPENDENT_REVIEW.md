@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 853 |
-| - oracle bucket | 853 |
+| VERIFIED (total) | 858 |
+| - oracle bucket | 858 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 853 |
+| VERIFIED | 858 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10312,6 +10312,66 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `RainObj_FindCell` @ `0x004F65E0`
+
+- Source: `src/fx/RainObj_FindCell.c`
+- Test: `tests/native/test_RainObj_FindCell.py::test_RainObj_FindCell_finds_the_matching_rain_cell`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F65E0, executed in the Unicorn oracle.
+- Fixture provenance: A rain grid carrying a matching cell at +0x68 and one on the second layer at +0x8a8, a half-radius of 1.0, and point vectors that hit the first cell, nothing, and the deep cell.
+- Observables compared: returned cell pointer, rain grid memory, point memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `RainObj_IsCameraCellVisible` @ `0x004F7C20`
+
+- Source: `src/fx/RainObj_IsCameraCellVisible.c`
+- Test: `tests/native/test_RainObj_IsCameraCellVisible.py::test_RainObj_IsCameraCellVisible_collects_flags_of_cells_near_the_camera`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F7C20, executed in the Unicorn oracle.
+- Fixture provenance: A rain grid with a radius of 2.0, camera at (1,2,3), two cells inside the box with flags 0x10 and 0x20, and one cell outside with flag 0x40.
+- Observables compared: combined visibility mask, rain grid memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Dirlight_AddVertexLight` @ `0x00526150`
+
+- Source: `src/render/Dirlight_AddVertexLight.c`
+- Test: `tests/native/test_Dirlight_AddVertexLight.py::test_Dirlight_AddVertexLight_adds_two_weighted_vertex_lights`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00526150, executed in the Unicorn oracle.
+- Fixture provenance: A light with an exact 4096.0 intensity, one light group with two weighted vertices and two output colour triples, and distinct per-vertex weight/index entries.
+- Observables compared: four vertex colour triples, light and group memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `WaterMesh_Light` @ `0x0052E180`
+
+- Source: `src/fx/WaterMesh_Light.c`
+- Test: `tests/native/test_WaterMesh_Light.py::test_WaterMesh_Light_adds_weighted_fog_colours_to_the_water_colour`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052E180, executed in the Unicorn oracle.
+- Fixture provenance: A single fog layer entry at stride 0x20, a water colour base at +0x4a54, and two normals: a unit z-normal scaled by 0.1 that normalises exactly to the layer and a zero normal that leaves the fog total at zero.
+- Observables compared: water colour triple, globals, layer record
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Missile_CopyParts` @ `0x00429EF0`
+
+- Source: `src/vehicle/Missile_CopyParts.c`
+- Test: `tests/native/test_Missile_CopyParts.py::test_Missile_CopyParts_copies_part_records_and_negates_two_axes`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00429EF0, executed in the Unicorn oracle.
+- Fixture provenance: A two-part missile model record with fourteen distinct float bit patterns and a zeroed destination matrix block so every copied dword is observable.
+- Observables compared: missile part and axis blocks, negated axis fields
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10414,7 +10474,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2256 retail-evidenced functions; only the entries
+1. Manually inspect the 2261 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

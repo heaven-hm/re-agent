@@ -1536,6 +1536,26 @@
    "test_node": "tests/native/test_AnimCam_SaveState.py::test_AnimCam_SaveState_copies_block",
    "test_result": "passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
+  "AnimData_ArgCount": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a message with index 1 into a ScriptArgs expression returning 7; watches the computed count dword.",
+   "limitations": [
+    "Single expression path."
+   ],
+   "notes": "",
+   "observables": [
+    "computed count dword",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AnimData_ArgCount.py::test_AnimData_ArgCount_writes_count_from_expression",
+   "test_result": ""
+  },
   "AnimScaleTask_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_AnimScaleTask_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -1616,6 +1636,26 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_Anim_Exists.py::test_Anim_Exists_finds_nonzero_animation_at_index_one",
+   "test_result": ""
+  },
+  "Anim_GetId": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a BoneObj track table entry flagged 0x30000 with a target instance pointer and a non-zero id at instance+4.",
+   "limitations": [
+    "Track 0 with a directly-flagged instance node only."
+   ],
+   "notes": "",
+   "observables": [
+    "return value",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Anim_GetId.py::test_Anim_GetId_reads_id_from_flagged_instance",
    "test_result": ""
   },
   "Anim_GetLengthTicks": {
@@ -2120,6 +2160,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_AreaActivate_Delete.py::test_AreaActivate_Delete",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
+  "AreaActivate_Run": {
+   "accepted": true,
+   "fixture_provenance": "Seeds an area whose +8 points to a list-head cell with event index 7 and a terminal node, with the 0x00A970E0 handler slot faked and the activation flag word at +0xAC left clear. A second case makes the list head terminal only.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
+   "observables": [
+    "the list handler receives the list-head pointer; the empty-list case makes no handler call."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005048A0: 5048a0: 83 ec 08                     \tsub\tesp, 0x8; 5048a3: 53                           \tpush\tebx; 5048a4: 55                           \tpush\tebp; 5048a5: 56                           \tpush\tesi; 5048a6: 8b 74 24 18                  \tmov\tesi, dword ptr [esp + 0x18]; 5048aa: 33 ed                        \txor\tebp, ebp; 5048ac: 57                           \tpush\tedi; 5048ad: 89 ae a8 00 00 00            \tmov\tdword ptr [esi + 0xa8], ebp; 5048b3: 89 74 24 10                  \tmov\tdword ptr [esp + 0x10], esi; 5048b7: 89 6c 24 14                  \tmov\tdword ptr [esp + 0x14], ebp; 5048bb: 33 db                        \txor\tebx, ebx; 5048bd: bf 48 a6 a7 00               \tmov\tedi, 0xa7a648; 5048c2: b8 01 00 00 00               \tmov\teax, 0x1; 5048c7: 8b cb                        \tmov\tecx, ebx; 5048c9: d3 e0                        \tshl\teax, cl; 5048cb: 85 86 ac 00 00 00            \ttest\tdword ptr [esi + 0xac], eax; 5048d1: 74 20                        \tje\t0x5048f3 <.text+0x1038f3>; 5048d3: 8d 4c 24 10                  \tlea\tecx, [esp + 0x10]; 5048d7: 51                           \tpush\tecx; 5048d8: ff 17                        \tcall\tdword ptr [edi]; 5048da: 8b 54 24 18                  \tmov\tedx, dword ptr [esp + 0x18]; 5048de: 8b 86 a8 00 00 00            \tmov\teax, dword ptr [esi + 0xa8]; 5048e4: 83 c4 04                     \tadd\tesp, 0x4; 5048e7: 03 c2                        \tadd\teax, edx; 5048e9: 89 86 a8 00 00 00            \tmov\tdword ptr [esi + 0xa8], eax; 5048ef: 89 6c 24 14                  \tmov\tdword ptr [esp + 0x14], ebp; 5048f3: 83 c7 0c                     \tadd\tedi, 0xc; 5048f6: 43                           \tinc\tebx; 5048f7: 81 ff bc a7 a7 00            \tcmp\tedi, 0xa7a7bc; 5048fd: 7c c3                        \tjl\t0x5048c2 <.text+0x1038c2>; 5048ff: 8b 4e 08                     \tmov\tecx, dword ptr [esi + 0x8]; 504902: 39 29                        \tcmp\tdword ptr [ecx], ebp; 504904: 74 59                        \tje\t0x50495f <.text+0x10395f>; 504906: 3b cd                        \tcmp\tecx, ebp; 504908: 74 55                        \tje\t0x50495f <.text+0x10395f>; 50490a: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 504910: 8b 31                        \tmov\tesi, dword ptr [ecx]; 504912: 3b f5                        \tcmp\tesi, ebp; 504914: 74 0a                        \tje\t0x504920 <.text+0x103920>; 504916: 8b 06                        \tmov\teax, dword ptr [esi]; 504918: f7 d8                        \tneg\teax; 50491a: 1b c0                        \tsbb\teax, eax; 50491c: 23 c6                        \tand\teax, esi; 50491e: eb 02                        \tjmp\t0x504922 <.text+0x103922>; 504920: 33 c0                        \txor\teax, eax; 504922: 89 04 95 e0 a6 af 00         \tmov\tdword ptr [4*edx + 0xafa6e0], eax; 504929: 42                           \tinc\tedx; 50492a: 33 c0                        \txor\teax, eax; 50492c: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 504932: 66 8b 41 1c                  \tmov\tax, word ptr [ecx + 0x1c]; 504936: 8b 04 85 e0 70 a9 00         \tmov\teax, dword ptr [4*eax + 0xa970e0]; 50493d: 3b c5                        \tcmp\teax, ebp; 50493f: 74 0c                        \tje\t0x50494d <.text+0x10394d>; 504941: 51                           \tpush\tecx; 504942: ff d0                        \tcall\teax; 504944: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 50494a: 83 c4 04                     \tadd\tesp, 0x4; 50494d: 8b 0c 95 dc a6 af 00         \tmov\tecx, dword ptr [4*edx + 0xafa6dc]; 504954: 4a                           \tdec\tedx; 504955: 3b cd                        \tcmp\tecx, ebp; 504957: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 50495d: 75 b1                        \tjne\t0x504910 <.text+0x103910>; 50495f: 5f                           \tpop\tedi; 504960: 5e                           \tpop\tesi; 504961: 5d                           \tpop\tebp; 504962: 5b                           \tpop\tebx; 504963: 83 c4 08                     \tadd\tesp, 0x8; 504966: c3                           \tret; 504967: 90                           \tnop; 504968: 90                           \tnop; 504969: 90                           \tnop; 50496a: 90                           \tnop; 50496b: 90                           \tnop; 50496c: 90                           \tnop; 50496d: 90                           \tnop; 50496e: 90                           \tnop; 50496f: 90                           \tnop.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-24",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "uses scratch_alloc for the activation callback pointer, walks the 0x00A7A648 flag table, then walks the object+8 list through the 0x00A970E0 table with the 0x00AFA6E0 depth stack."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AreaActivate_Run.py::test_AreaActivate_Run_calls_list_handler",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
   "AsciiBox_Shutdown": {
    "accepted": true,
@@ -4804,6 +4865,24 @@
    "source_inspected": true,
    "test_node": "tests/test_all_active_functions.py::test_function_matches_retail_x86[d3d/Direct3D_RemoveRestoreCallback-1]",
    "test_result": "Reviewer-measured, full mask: OLD body `return 0;` -> DIFFERENT, eax(mask=FFFFFFFF,src=00000000,retail=00C30001). NEW body -> IDENTICAL, eax 0x00C30001 (the unlinked head 0x00C30000 | 1). The five committed sweep cases for the batch pass (5 passed) and the reviewer's own full-mask probe passes 8/8 across the four natives and both IsOther seeds. Before-measurement configuration, stated because it matters: with the holds removed and the OLD body in place the bridge refuses the file (unrecorded-ret-mask-shrink), the native deactivates and there is nothing to compare \u2014 measured, all four source_files landed in build/gen/src_native_rejections.json and none was in _funcs_by_name. So the failing case was taken in DEVELOP's configuration (holds present, old body) with the mask forced to full, and the passing case in this branch's configuration. Both were reconfigured builds; the mask is baked at configure time. The native is active in this branch's build (source_file absent from src_native_rejections.json)."
+  },
+  "Dirlight_AddVertexLight": {
+   "accepted": true,
+   "fixture_provenance": "A light with an exact 4096.0 intensity, one light group with two weighted vertices and two output colour triples, and distinct per-vertex weight/index entries.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "four vertex colour triples",
+    "light and group memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00526150, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Dirlight_AddVertexLight.py::test_Dirlight_AddVertexLight_adds_two_weighted_vertex_lights",
+   "test_result": ""
   },
   "Dirlight_Close": {
    "accepted": true,
@@ -7640,6 +7719,27 @@
    "test_node": "tests/native/test_HumanAI_FindFreeAction.py::test_HumanAI_FindFreeAction",
    "test_result": "dedicated case green against the retail oracle at 7dbc98201; two mutation rounds reddened every case while the native stayed active"
   },
+  "HumanAI_FreeParam": {
+   "accepted": true,
+   "fixture_provenance": "Seeds an AI state with an empty tail list and a zeroed parameter node; watches the list and node links.",
+   "limitations": [
+    "Empty list insertion only."
+   ],
+   "notes": "",
+   "observables": [
+    "returned node links",
+    "list tail pointers",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanAI_FreeParam.py::test_HumanAI_FreeParam_returns_param_node_to_ai_list",
+   "test_result": ""
+  },
   "HumanAI_GetDoorSlot": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_HumanAI_GetDoorSlot.py seeds the byte at 0x0053C923 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
@@ -9334,6 +9434,27 @@
    "test_node": "tests/native/test_Keyboard_SetBlocked.py::test_Keyboard_SetBlocked_stores_the_byte",
    "test_result": "Dedicated differential cases pass against the retail oracle (h.check IDENTICAL); the same run recorded a golden vector for the native."
   },
+  "Keyboard_WinProcCB": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Keyboard_WinProcCB.py seeds the scancode table at 0x00C28E80 with 0x5A sentinels and drives messages 0x100/0x104/0x101/0x105 with virtual key 0x41 and scan code 0x1E, comparing the written byte and the return value.",
+   "limitations": [],
+   "notes": "host-width-type fix: the table base was taken as (int32_t)&globalData_00c28e80, a truncated host pointer; the body now writes through igi_ptr at the guest address 0x00C28E80 + scan code.",
+   "observables": [
+    "the scancode table byte written for each key message versus retail",
+    "eax (1) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00490120: it calls Keyboard_VKToDIK (0x00490190) with wparam/lparam, then sets the byte at 0x00C28E80 + scan code to 0x80 for WM_KEYDOWN (0x100) / WM_SYSKEYDOWN (0x104) and to 0 for WM_KEYUP (0x101) / WM_SYSKEYUP (0x105), returning 1 (rets at 0x00490153 and 0x00490172).",
+   "retail_disassembly_inspected": true,
+   "review_commit": "76625bdc9",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes one byte of the scancode table through the guest pointer; calls Keyboard_VKToDIK natively"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte",
+   "test_result": "passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Keyboard_WinProcCB.py."
+  },
   "LODSettings_Changed": {
    "accepted": true,
    "fixture_provenance": "Seven float fields and one dword; retail scales six of them by 0.02f, copies the dword and scales the last float by 4096.0f.",
@@ -9636,6 +9757,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Level_SetTaskId.py::test_Level_SetTaskId_allocates_and_stores_a_task_reference",
    "test_result": ""
+  },
+  "Lexer_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Lexer_Init.py seeds a sentinel-filled 16-word header and sweeps reader/buffer/size boundary values, comparing eax and the whole header.",
+   "limitations": [],
+   "notes": "host-width-type fix: the header base is taken with igi_guest_addr on the caller's pointer, and the body returns that pointer (retail leaves it in eax) instead of 0.",
+   "observables": [
+    "the header words retail writes (reader, buffer, size, the two cursor pointers and the zeroed cursor) and every untouched word",
+    "eax (the returned header pointer) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C0200: `mov eax,[esp+4]` (the lexer header), `mov ecx,[esp+8]` (reader) -> `[eax]`, `mov edx,[esp+0xc]` (buffer) -> `[eax+0x1c]`, `mov ecx,[esp+0x10]` (size) -> `[eax+0x2c]`, `lea ecx,[eax+0xc]`, `lea edx,[eax+8]`, `[eax+0x10]=edx`, `[edx]=ecx`, `[ecx]=0`, `ret` at 0x004C0229 with eax = the header pointer.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "76625bdc9",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "writes seven words of the caller's lexer header; no callee is invoked"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Lexer_Init.py::test_Lexer_Init",
+   "test_result": "passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Lexer_Init.py."
   },
   "Lexer_IsInteger": {
    "accepted": true,
@@ -11266,6 +11408,24 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Missile_Close.py::test_Missile_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "Missile_CopyParts": {
+   "accepted": true,
+   "fixture_provenance": "A two-part missile model record with fourteen distinct float bit patterns and a zeroed destination matrix block so every copied dword is observable.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "missile part and axis blocks",
+    "negated axis fields"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00429EF0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Missile_CopyParts.py::test_Missile_CopyParts_copies_part_records_and_negates_two_axes",
+   "test_result": ""
   },
   "Missile_SteerKeyboard": {
    "accepted": true,
@@ -13149,6 +13309,43 @@
    "test_node": "tests/native/test_RainEffect_Close.py::test_RainEffect_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "RainObj_FindCell": {
+   "accepted": true,
+   "fixture_provenance": "A rain grid carrying a matching cell at +0x68 and one on the second layer at +0x8a8, a half-radius of 1.0, and point vectors that hit the first cell, nothing, and the deep cell.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "returned cell pointer",
+    "rain grid memory",
+    "point memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F65E0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_RainObj_FindCell.py::test_RainObj_FindCell_finds_the_matching_rain_cell",
+   "test_result": ""
+  },
+  "RainObj_IsCameraCellVisible": {
+   "accepted": true,
+   "fixture_provenance": "A rain grid with a radius of 2.0, camera at (1,2,3), two cells inside the box with flags 0x10 and 0x20, and one cell outside with flag 0x40.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "combined visibility mask",
+    "rain grid memory"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F7C20, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_RainObj_IsCameraCellVisible.py::test_RainObj_IsCameraCellVisible_collects_flags_of_cells_near_the_camera",
+   "test_result": ""
+  },
   "RainObj_IsCameraOutside": {
    "accepted": true,
    "fixture_provenance": "A camera between the seeded rain bounds; retail returns zero.",
@@ -13481,6 +13678,26 @@
    "source_inspected": true,
    "test_node": "tests/native/test_RigidDynCubeObj_GetEvent3.py::test_RigidDynCubeObj_GetEvent3",
    "test_result": "5 dedicated cases passed against retail; golden vector recorded."
+  },
+  "RocketPod_ParseArgs": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a part argument buffer pointing at an output dword and a ScriptArgs expression returning 7; watches the scaled output.",
+   "limitations": [
+    "Single expression path."
+   ],
+   "notes": "",
+   "observables": [
+    "scaled output dword",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_RocketPod_ParseArgs.py::test_RocketPod_ParseArgs_stores_scaled_expression_value",
+   "test_result": ""
   },
   "RotatingObject_Close": {
    "accepted": true,
@@ -18555,6 +18772,25 @@
    "test_node": "tests/native/test_Warning_SetHandler.py::test_Warning_SetHandler",
    "test_result": "passed on a from-scratch build of 0e661b48f: 4 cases per native, 16 green across the five. Two mutations, each applied to all five bodies in one build and each confirmed on disk afterwards: return 0 -> all 16 cases fail with eax(src=00000000, retail=<callback>); cross-wiring the store target to a neighbouring handler global -> all 16 fail with mem@<slot>(src=..., retail=...) on the right slot. Restored and re-run green."
   },
+  "WaterMesh_Light": {
+   "accepted": true,
+   "fixture_provenance": "A single fog layer entry at stride 0x20, a water colour base at +0x4a54, and two normals: a unit z-normal scaled by 0.1 that normalises exactly to the layer and a zero normal that leaves the fog total at zero.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "water colour triple",
+    "globals",
+    "layer record"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052E180, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_WaterMesh_Light.py::test_WaterMesh_Light_adds_weighted_fog_colours_to_the_water_colour",
+   "test_result": ""
+  },
   "Water_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Water_Close.py seeds a real Mem block behind the task list, a small parameter-type index, a flag word with the cleared bit set and the task-type table entry (pooled=0, used=1) for each id, then sweeps boundary ids against US retail through igi1 DIFF + Unicorn.",
@@ -18952,150 +19188,6 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
-  },
-  "Lexer_Init": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_Lexer_Init.py seeds a sentinel-filled 16-word header and sweeps reader/buffer/size boundary values, comparing eax and the whole header.",
-   "limitations": [],
-   "notes": "host-width-type fix: the header base is taken with igi_guest_addr on the caller's pointer, and the body returns that pointer (retail leaves it in eax) instead of 0.",
-   "observables": [
-    "the header words retail writes (reader, buffer, size, the two cursor pointers and the zeroed cursor) and every untouched word",
-    "eax (the returned header pointer) versus retail"
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C0200: `mov eax,[esp+4]` (the lexer header), `mov ecx,[esp+8]` (reader) -> `[eax]`, `mov edx,[esp+0xc]` (buffer) -> `[eax+0x1c]`, `mov ecx,[esp+0x10]` (size) -> `[eax+0x2c]`, `lea ecx,[eax+0xc]`, `lea edx,[eax+8]`, `[eax+0x10]=edx`, `[edx]=ecx`, `[ecx]=0`, `ret` at 0x004C0229 with eax = the header pointer.",
-   "retail_disassembly_inspected": true,
-   "review_commit": "76625bdc9",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
-   "side_effects": [
-    "writes seven words of the caller's lexer header; no callee is invoked"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Lexer_Init.py::test_Lexer_Init",
-   "test_result": "passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Lexer_Init.py."
-  },
-  "Keyboard_WinProcCB": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_Keyboard_WinProcCB.py seeds the scancode table at 0x00C28E80 with 0x5A sentinels and drives messages 0x100/0x104/0x101/0x105 with virtual key 0x41 and scan code 0x1E, comparing the written byte and the return value.",
-   "limitations": [],
-   "notes": "host-width-type fix: the table base was taken as (int32_t)&globalData_00c28e80, a truncated host pointer; the body now writes through igi_ptr at the guest address 0x00C28E80 + scan code.",
-   "observables": [
-    "the scancode table byte written for each key message versus retail",
-    "eax (1) versus retail"
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00490120: it calls Keyboard_VKToDIK (0x00490190) with wparam/lparam, then sets the byte at 0x00C28E80 + scan code to 0x80 for WM_KEYDOWN (0x100) / WM_SYSKEYDOWN (0x104) and to 0 for WM_KEYUP (0x101) / WM_SYSKEYUP (0x105), returning 1 (rets at 0x00490153 and 0x00490172).",
-   "retail_disassembly_inspected": true,
-   "review_commit": "76625bdc9",
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
-   "side_effects": [
-    "writes one byte of the scancode table through the guest pointer; calls Keyboard_VKToDIK natively"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte",
-   "test_result": "passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Keyboard_WinProcCB.py."
-  },
-  "AnimData_ArgCount": {
-   "accepted": true,
-   "fixture_provenance": "Seeds a message with index 1 into a ScriptArgs expression returning 7; watches the computed count dword.",
-   "limitations": [
-    "Single expression path."
-   ],
-   "notes": "",
-   "observables": [
-    "computed count dword",
-    "return and ABI state"
-   ],
-   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_AnimData_ArgCount.py::test_AnimData_ArgCount_writes_count_from_expression",
-   "test_result": ""
-  },
-  "RocketPod_ParseArgs": {
-   "accepted": true,
-   "fixture_provenance": "Seeds a part argument buffer pointing at an output dword and a ScriptArgs expression returning 7; watches the scaled output.",
-   "limitations": [
-    "Single expression path."
-   ],
-   "notes": "",
-   "observables": [
-    "scaled output dword",
-    "return and ABI state"
-   ],
-   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_RocketPod_ParseArgs.py::test_RocketPod_ParseArgs_stores_scaled_expression_value",
-   "test_result": ""
-  },
-  "HumanAI_FreeParam": {
-   "accepted": true,
-   "fixture_provenance": "Seeds an AI state with an empty tail list and a zeroed parameter node; watches the list and node links.",
-   "limitations": [
-    "Empty list insertion only."
-   ],
-   "notes": "",
-   "observables": [
-    "returned node links",
-    "list tail pointers",
-    "return and ABI state"
-   ],
-   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_HumanAI_FreeParam.py::test_HumanAI_FreeParam_returns_param_node_to_ai_list",
-   "test_result": ""
-  },
-  "Anim_GetId": {
-   "accepted": true,
-   "fixture_provenance": "Seeds a BoneObj track table entry flagged 0x30000 with a target instance pointer and a non-zero id at instance+4.",
-   "limitations": [
-    "Track 0 with a directly-flagged instance node only."
-   ],
-   "notes": "",
-   "observables": [
-    "return value",
-    "return and ABI state"
-   ],
-   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Anim_GetId.py::test_Anim_GetId_reads_id_from_flagged_instance",
-   "test_result": ""
-  },
-  "AreaActivate_Run": {
-   "test_node": "tests/native/test_AreaActivate_Run.py::test_AreaActivate_Run_calls_list_handler",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005048A0: 5048a0: 83 ec 08                     \tsub\tesp, 0x8; 5048a3: 53                           \tpush\tebx; 5048a4: 55                           \tpush\tebp; 5048a5: 56                           \tpush\tesi; 5048a6: 8b 74 24 18                  \tmov\tesi, dword ptr [esp + 0x18]; 5048aa: 33 ed                        \txor\tebp, ebp; 5048ac: 57                           \tpush\tedi; 5048ad: 89 ae a8 00 00 00            \tmov\tdword ptr [esi + 0xa8], ebp; 5048b3: 89 74 24 10                  \tmov\tdword ptr [esp + 0x10], esi; 5048b7: 89 6c 24 14                  \tmov\tdword ptr [esp + 0x14], ebp; 5048bb: 33 db                        \txor\tebx, ebx; 5048bd: bf 48 a6 a7 00               \tmov\tedi, 0xa7a648; 5048c2: b8 01 00 00 00               \tmov\teax, 0x1; 5048c7: 8b cb                        \tmov\tecx, ebx; 5048c9: d3 e0                        \tshl\teax, cl; 5048cb: 85 86 ac 00 00 00            \ttest\tdword ptr [esi + 0xac], eax; 5048d1: 74 20                        \tje\t0x5048f3 <.text+0x1038f3>; 5048d3: 8d 4c 24 10                  \tlea\tecx, [esp + 0x10]; 5048d7: 51                           \tpush\tecx; 5048d8: ff 17                        \tcall\tdword ptr [edi]; 5048da: 8b 54 24 18                  \tmov\tedx, dword ptr [esp + 0x18]; 5048de: 8b 86 a8 00 00 00            \tmov\teax, dword ptr [esi + 0xa8]; 5048e4: 83 c4 04                     \tadd\tesp, 0x4; 5048e7: 03 c2                        \tadd\teax, edx; 5048e9: 89 86 a8 00 00 00            \tmov\tdword ptr [esi + 0xa8], eax; 5048ef: 89 6c 24 14                  \tmov\tdword ptr [esp + 0x14], ebp; 5048f3: 83 c7 0c                     \tadd\tedi, 0xc; 5048f6: 43                           \tinc\tebx; 5048f7: 81 ff bc a7 a7 00            \tcmp\tedi, 0xa7a7bc; 5048fd: 7c c3                        \tjl\t0x5048c2 <.text+0x1038c2>; 5048ff: 8b 4e 08                     \tmov\tecx, dword ptr [esi + 0x8]; 504902: 39 29                        \tcmp\tdword ptr [ecx], ebp; 504904: 74 59                        \tje\t0x50495f <.text+0x10395f>; 504906: 3b cd                        \tcmp\tecx, ebp; 504908: 74 55                        \tje\t0x50495f <.text+0x10395f>; 50490a: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 504910: 8b 31                        \tmov\tesi, dword ptr [ecx]; 504912: 3b f5                        \tcmp\tesi, ebp; 504914: 74 0a                        \tje\t0x504920 <.text+0x103920>; 504916: 8b 06                        \tmov\teax, dword ptr [esi]; 504918: f7 d8                        \tneg\teax; 50491a: 1b c0                        \tsbb\teax, eax; 50491c: 23 c6                        \tand\teax, esi; 50491e: eb 02                        \tjmp\t0x504922 <.text+0x103922>; 504920: 33 c0                        \txor\teax, eax; 504922: 89 04 95 e0 a6 af 00         \tmov\tdword ptr [4*edx + 0xafa6e0], eax; 504929: 42                           \tinc\tedx; 50492a: 33 c0                        \txor\teax, eax; 50492c: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 504932: 66 8b 41 1c                  \tmov\tax, word ptr [ecx + 0x1c]; 504936: 8b 04 85 e0 70 a9 00         \tmov\teax, dword ptr [4*eax + 0xa970e0]; 50493d: 3b c5                        \tcmp\teax, ebp; 50493f: 74 0c                        \tje\t0x50494d <.text+0x10394d>; 504941: 51                           \tpush\tecx; 504942: ff d0                        \tcall\teax; 504944: 8b 15 e0 a7 af 00            \tmov\tedx, dword ptr [0xafa7e0]; 50494a: 83 c4 04                     \tadd\tesp, 0x4; 50494d: 8b 0c 95 dc a6 af 00         \tmov\tecx, dword ptr [4*edx + 0xafa6dc]; 504954: 4a                           \tdec\tedx; 504955: 3b cd                        \tcmp\tecx, ebp; 504957: 89 15 e0 a7 af 00            \tmov\tdword ptr [0xafa7e0], edx; 50495d: 75 b1                        \tjne\t0x504910 <.text+0x103910>; 50495f: 5f                           \tpop\tedi; 504960: 5e                           \tpop\tesi; 504961: 5d                           \tpop\tebp; 504962: 5b                           \tpop\tebx; 504963: 83 c4 08                     \tadd\tesp, 0x8; 504966: c3                           \tret; 504967: 90                           \tnop; 504968: 90                           \tnop; 504969: 90                           \tnop; 50496a: 90                           \tnop; 50496b: 90                           \tnop; 50496c: 90                           \tnop; 50496d: 90                           \tnop; 50496e: 90                           \tnop; 50496f: 90                           \tnop.",
-   "fixture_provenance": "Seeds an area whose +8 points to a list-head cell with event index 7 and a terminal node, with the 0x00A970E0 handler slot faked and the activation flag word at +0xAC left clear. A second case makes the list head terminal only.",
-   "observables": [
-    "the list handler receives the list-head pointer; the empty-list case makes no handler call."
-   ],
-   "side_effects": [
-    "uses scratch_alloc for the activation callback pointer, walks the 0x00A7A648 flag table, then walks the object+8 list through the 0x00A970E0 table with the 0x00AFA6E0 depth stack."
-   ],
-   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
-   "limitations": [
-    "Recorded from the dedicated differential fixture on this head."
-   ],
-   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
-   "accepted": true,
-   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
-   "reviewed_at": "2026-12-24"
   }
  },
  "reviewed_at": "2026-12-25",
