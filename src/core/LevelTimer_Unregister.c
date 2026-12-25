@@ -17,16 +17,17 @@
 
 void LevelTimer_Unregister(LevelTimer * levelTimer)
 {
-  int32_t timeValue = (int32_t)igi_guest_addr((const void *)(levelTimer));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
+  rt_native_method_enter(0x0051BD40u, "LevelTimer_Unregister", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(levelTimer)));
+  int32_t timeValue = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((levelTimer)))));
+  uint8_t * stackBytes_c0 = igi_guest_ptr(scratch_alloc(64u, 4u));
+  uint8_t * stackBytes_80 = igi_guest_ptr(scratch_alloc(128u, 4u));
 
-  Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(timeValue));
+  Task_GetName(((char *)igi_ptr((uintptr_t)((stackBytes_c0)))), ((Task *)igi_ptr((uintptr_t)((timeValue)))));
   *((uint8_t *)igi_ptr((uintptr_t)((timeValue + 0x68)))) = 0;
-  Game_DataSymbolLoad(stackBytes_80,string_s_isRun_0053ba44,stackBytes_c0);
-  Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-  Game_DataSymbolLoad(stackBytes_80,string_s_nTick_00541254,stackBytes_c0);
-  Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_isRun_0053ba44,stackBytes_c0);
+  Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
+  Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_nTick_00541254,stackBytes_c0);
+  Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
   *((uint8_t *)igi_ptr((uintptr_t)((timeValue + 0x68)))) = 0;
   return;
 

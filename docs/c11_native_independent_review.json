@@ -289121,6 +289121,128 @@
    "status": "VERIFIED"
   },
   {
+   "symbol": "LevelTimer_Unregister",
+   "address": "0x0051BD40",
+   "module": "core",
+   "source": "src/core/LevelTimer_Unregister.c",
+   "signature": "void LevelTimer_Unregister(LevelTimer * levelTimer)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_LevelTimer_Unregister.py::test_LevelTimer_Unregister_removes_run_and_tick_symbols"
+   ],
+   "test_files": [
+    "tests/native/test_LevelTimer_Unregister.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_LevelTimer_Unregister.py::test_LevelTimer_Unregister_removes_run_and_tick_symbols": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_LevelTimer_Unregister.py"
+    ],
+    "fakes": [
+     "tests/native/test_LevelTimer_Unregister.py"
+    ],
+    "direct_check": [
+     "tests/native/test_LevelTimer_Unregister.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_LevelTimer_Unregister.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 1,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0051BD40: LevelTimer_Unregister"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/LevelTimer_Unregister.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "75dce3155",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_LevelTimer_Unregister.py::test_LevelTimer_Unregister_removes_run_and_tick_symbols",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail reserves a 0xc0 frame (0051bd40 sub esp, 0xc0; 0051bd46 lea eax, [esp]; 0051bd4b mov esi, [esp+0xc8]; 0051bd54 call 0x4f1270 Task_GetName; 0051bd68 mov byte ptr [esi+0x68], 0; 0051bd6c call 0x4a53b3 Game_DataSymbolLoad with 0x53ba44 \"%s.isRun\"; 0051bd76 call 0x4b80a0 Script_RemoveSymbol; 0051bd8a call 0x4a53b3 with 0x541254 \"%s.nTick\"; 0051bd94 call 0x4b80a0; 0051bd9c mov byte ptr [esi+0x68], 0; 0051bda7 ret). The rewritten body backs the two frame buffers with guest scratch_alloc so the callees write guest addresses.",
+    "fixture_provenance": "tests/native/test_LevelTimer_Unregister.py seeds a Mem-block symbol table with GuardGeneratorTask_-1.isRun and GuardGeneratorTask_-1.nTick, a Mem-block task whose +0x68 active flag starts at 1, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls LevelTimer_Unregister and asserts the flag ends at 0.",
+    "observables": [
+     "eax (void return) versus retail",
+     "the task active flag at task+0x68",
+     "the script symbol table entries removed for .isRun and .nTick"
+    ],
+    "side_effects": [
+     "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+     "Script_RemoveSymbol removes the .isRun and .nTick script symbols from the seeded table"
+    ],
+    "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+    "limitations": [
+     "One case covers the single unconditional path; only the two symbols the body removes are seeded."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "Stream_Close",
    "address": "0x00495C80",
    "module": "misc",
@@ -292346,8 +292468,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 879,
-  "VERIFIED_oracle_bucket": 879,
+  "VERIFIED_total": 880,
+  "VERIFIED_oracle_bucket": 880,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -292355,7 +292477,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2535
+  "total_records": 2536
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -292369,7 +292491,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 879,
+  "VERIFIED": 880,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
