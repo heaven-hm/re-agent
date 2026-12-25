@@ -26,9 +26,9 @@ void Grid_Clear(Grid * grid)
   uint32_t inline_bytes = (uint32_t)((int32_t)grid_columns * (int32_t)pixel_row_bytes);
   uint32_t index;
 
-  /* Retail zeroes `*(int16 *)(grid+6) * 2` bytes at the pointer held in grid+0xC and
-     then `*(int16 *)(grid+4) * *(int16 *)(grid+6)` bytes inline at grid+0x10, with
-     the dword-then-byte-tail `rep stos` shape. */
+  /* Retail zeroes twice the word at grid+6 (as bytes) at the pointer held in grid+0xC,
+     then the product of the words at grid+4 and grid+6 (as bytes) inline at grid+0x10,
+     each fill in the dword-then-byte-tail `rep stos` shape. */
   for (index = 0; index != (pixel_bytes >> 2); index = index + 1)
     *(uint32_t *)igi_ptr((uintptr_t)(pixel_buffer + index * 4u)) = 0;
   for (index = 0; index != (pixel_bytes & 3u); index = index + 1)
