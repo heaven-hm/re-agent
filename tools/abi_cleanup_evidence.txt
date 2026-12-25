@@ -1025,3 +1025,7 @@ View_ScaleSize	0x00470F70	cdecl	c3 at 0x00470F9C -- `ret` with no immediate, cde
 Quat_SetAxisAngle	0x004B4660	cdecl	c3 at 0x004B4696 -- `ret` with no immediate, cdecl
 Matrix_SetRotX	0x004B3B60	cdecl	c3 at 0x004B3B9F -- `ret` with no immediate, cdecl
 Matrix_SetRotY	0x004B3BA0	cdecl	c3 at 0x004B3BDB -- `ret` with no immediate, cdecl
+GlowTask_Init	0x004E9480	cdecl	c3 at 0x004E94CD -- bare ret, the caller pops the leftover words (void GlowTask_Init(void))
+TerraDraw_Init	0x004E82C0	cdecl	c3 at 0x004E830D -- bare ret, the caller pops the leftover words (void TerraDraw_Init(void))
+ParticleSystem_Init	0x00530C80	cdecl	c3 at 0x00530CCE -- bare ret, the caller pops the leftover words (void ParticleSystem_Init(void))
+SoundSysMicrophone_Init	0x004EBC60	cdecl	c3 at 0x004EBCC6 -- bare ret, the caller pops the leftover words (void SoundSysMicrophone_Init(void))
