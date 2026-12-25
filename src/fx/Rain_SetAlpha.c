@@ -17,12 +17,11 @@
 
 void Rain_SetAlpha(Rain * rain, float floatValue)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(rain));
-  double alpha = (double)(floatValue);
+  rt_native_method_enter(0x00499FA0u, "Rain_SetAlpha", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rain)), (uint64_t)(uint32_t)(floatValue));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rain)))));
   int32_t localVar_8;
 
-  localVar_8 = (int32_t)(int64_t)ROUND(alpha * -255.0);
-  *(int32_t *)(result + 0x56c8) = localVar_8 * -0x1000000 + 0xffffff;
+  localVar_8 = (int32_t)(int64_t)ROUND((__typeof__(1.0))floatValue * (__typeof__(1.0))igi_bits_float(0xc37f0000u));
+  *(uint32_t *)igi_ptr((uintptr_t)(result + 0x56c8)) = 0x00ffffffu - ((uint32_t)localVar_8 << 24);
   return;
-
 }
