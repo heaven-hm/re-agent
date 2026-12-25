@@ -17,6 +17,7 @@
 
 void FadeOut_Init(void)
 {
+  rt_native_method_enter(0x004E92C0u, "FadeOut_Init", 0u);
   uint32_t rootType;
 
   /* Retail creates two task types from Task_GetRootType() with pool count 0, stores

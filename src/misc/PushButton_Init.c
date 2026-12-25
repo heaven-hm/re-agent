@@ -17,6 +17,7 @@
 
 void PushButton_Init(void)
 {
+  rt_native_method_enter(0x0052CA70u, "PushButton_Init", 0u);
   uint32_t type;
 
   /* Retail takes the parent from MenuItem_GetType(), creates the task type with pool
