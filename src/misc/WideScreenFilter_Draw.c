@@ -17,23 +17,20 @@
 
 void WideScreenFilter_Draw(WideScreenFilter * wideScreenFilter)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(wideScreenFilter));
+  rt_native_method_enter(0x004A3650u, "WideScreenFilter_Draw", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(wideScreenFilter)));
+  int32_t task = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((wideScreenFilter)))));
   int32_t alloc;
-  uint8_t stackBytes_24 [12];
-  uint32_t stackUint_18;
-  uint32_t stackUint_14;
-  uint32_t stackUint_10;
-  uint32_t stackUint_c;
+  uint8_t * stackBytes_24 = igi_guest_ptr(scratch_alloc(0x24u, 4u));
 
   alloc = Frame_Alloc((int)(0x10));
   *((uint32_t *)igi_ptr((uintptr_t)((alloc + 4)))) = globalData_00936018;
   *((int32_t *)igi_ptr((uintptr_t)((alloc + 0xc)))) = task;
-  RenderQueue_Add((int)(0), (void *)(uintptr_t)(alloc));
-  stackUint_14 = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x3c))));
-  stackUint_18 = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x38))));
-  stackUint_10 = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x30))));
-  stackUint_c = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x34))));
-  Scene_QueueClipWindow((const void *)(uintptr_t)(stackBytes_24), (int)(0));
+  RenderQueue_Add((int)(0), ((void *)igi_ptr((uintptr_t)((alloc)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((stackBytes_24 + 0xc)))) = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x38))));
+  *((uint32_t *)igi_ptr((uintptr_t)((stackBytes_24 + 0x10)))) = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x3c))));
+  *((uint32_t *)igi_ptr((uintptr_t)((stackBytes_24 + 0x14)))) = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x30))));
+  *((uint32_t *)igi_ptr((uintptr_t)((stackBytes_24 + 0x18)))) = *((uint32_t *)igi_ptr((uintptr_t)((task + 0x34))));
+  Scene_QueueClipWindow(((const void *)igi_ptr((uintptr_t)((stackBytes_24)))), (int)(0));
   return;
 
 }
