@@ -952,3 +952,4 @@ File_ParseMode	0x004B1620	cdecl	c3 at 0x004B1679 -- `ret` with no immediate, cde
 Regex_GetGroup	0x004B0A10	cdecl	c3 at 0x004B0A65 -- `ret` with no immediate, cdecl
 Spas12_Create	0x00472CA0	cdecl	c3 at 0x00472CEF -- `ret` with no immediate, cdecl
 Weapon_GetType	0x00413C80	cdecl	c3 at 0x00413CBE -- `ret` with no immediate, cdecl
+Task_Broadcast	0x00401D80	cdecl	ret at 0x00401E3D -- plain ret, caller pops arguments
