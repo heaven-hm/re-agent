@@ -495,6 +495,32 @@ class TestDroppedIgnoredCallArguments(unittest.TestCase):
         body = "  task = Task_New(parent, type);\n"
         self.assertEqual(bridge.drop_ignored_call_args(body, sigs), body)
 
+    def test_a_multiline_argument_list_keeps_a_valid_call(self) -> None:
+        sigs = {"Game_DataSymbolLoad": (0x004A53B3, "void",
+                                       [("void *", "path"), ("void *", "fmt"), ("void *", "name")], None)}
+        body = "  Game_DataSymbolLoad(buffer, format_string, name,\n                     extra_res);\n"
+        self.assertEqual(
+            bridge.drop_ignored_call_args(body, sigs),
+            "  Game_DataSymbolLoad(buffer, format_string, name);\n",
+        )
+
+    def test_a_callee_that_ignores_its_trailing_parameter_is_padded(self) -> None:
+        sigs = {"TaskType_New": (0x00401900, "uint32_t",
+                                [("uint32_t", "name"), ("uint32_t", "size"), ("uint32_t", "parent"),
+                                 ("int32_t", "pool_count"), ("uint32_t", "reserved")],
+                                "src/qtask/TaskType_New.c")}
+        body = "  type = TaskType_New(name, 0x68, parent, 0);\n"
+        self.assertEqual(
+            bridge.drop_ignored_call_args(body, sigs),
+            "  type = TaskType_New(name, 0x68, parent, 0, 0);\n",
+        )
+
+    def test_a_callee_that_reads_its_trailing_parameter_is_left_alone(self) -> None:
+        sigs = {"Graph_GetNode": (0x004F9720, "void *",
+                                  [("void *", "graph"), ("int", "intValue")], "src/graph/Graph_GetNode.c")}
+        body = "  node = Graph_GetNode(graph);\n"
+        self.assertEqual(bridge.drop_ignored_call_args(body, sigs), body)
+
     def test_the_drop_is_refused_unless_the_caller_is_registered(self) -> None:
         body = "  world = Game_GetWorld(localVar);\n"
         self.assertEqual(

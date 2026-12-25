@@ -17,6 +17,7 @@
 
 void D3DTex_GetTextureSize(TexSize * texSize)
 {
+  rt_native_method_enter(0x0050A830u, "D3DTex_GetTextureSize", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(texSize)));
   uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(texSize));
   int32_t intValue1;
   uint32_t uintValue2;
@@ -31,7 +32,7 @@ void D3DTex_GetTextureSize(TexSize * texSize)
   }
   uintValue4 = *text;
   uintValue5 = text[1];
-  if ((~(uintValue4 - 1) & uintValue4) != uintValue4) {
+  if ((~(uintValue4 - 1) & (uintValue4)) != uintValue4) {
     intValue1 = 0x1f;
     if (uintValue4 != 0) {
       for (; uintValue4 >> intValue1 == 0; intValue1 = intValue1 + -1) {
@@ -39,7 +40,7 @@ void D3DTex_GetTextureSize(TexSize * texSize)
     }
     uintValue4 = 1 << ((char)intValue1 + 1U & 0x1f);
   }
-  if ((~(uintValue5 - 1) & uintValue5) != uintValue5) {
+  if ((~(uintValue5 - 1) & (uintValue5)) != uintValue5) {
     intValue1 = 0x1f;
     if (uintValue5 != 0) {
       for (; uintValue5 >> intValue1 == 0; intValue1 = intValue1 + -1) {
