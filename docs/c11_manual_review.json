@@ -22721,6 +22721,134 @@
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
    "reviewed_at": "2026-12-25"
+  },
+  "ComputerLog_Add": {
+   "test_node": "tests/igire/compmap_log_test.py::test_add[50]",
+   "oracle_provenance": "Retail 00468de0 mov ecx,[0x5bdd6c]; cmp ecx,0x32; jge 00468dfe. Below 50 it stores the argument at [ecx*4+0x5bdc9c], increments the count and returns. At 50 or above it copies entries 1..49 down over 0..48 (eax walks 0x5bdc9c until 0x5bdd60) and writes the argument at [ecx*4+0x5bdc98], leaving the count at 50.",
+   "fixture_provenance": "tests/igire/compmap_log_test.py seeds the count at 0x005BDD6C with IGI-RE's boundary matrix 0/1/49/50/51 and the 50 entry words at 0x005BDC9C, then calls with 0xABCD and compares the count global and the whole entry table.",
+   "observables": [
+    "the entry table at 0x005BDC9C shifted or appended versus retail",
+    "the count global at 0x005BDD6C after the call"
+   ],
+   "side_effects": [
+    "none beyond the table and count writes"
+   ],
+   "limitations": [],
+   "test_result": "5 differential cases green against the US retail oracle on this head.",
+   "accepted": true,
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "526b35d79",
+   "reviewed_at": "2026-12-25",
+   "notes": ""
+  },
+  "ComputerLog_Clear": {
+   "test_node": "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown",
+   "oracle_provenance": "Retail 00468dd0 mov dword [0x5bdd6c], 0; ret at 00468dda.",
+   "fixture_provenance": "tests/igire/compmap_log_test.py seeds the count at 0x005BDD6C (7 as IGI-RE did) and the log pointer; the count is watched.",
+   "observables": [
+    "the store of 0 to 0x005BDD6C and the untouched log pointer"
+   ],
+   "side_effects": [
+    "none beyond the global store"
+   ],
+   "limitations": [],
+   "test_result": "1 differential case green against the US retail oracle on this head.",
+   "accepted": true,
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "526b35d79",
+   "reviewed_at": "2026-12-25",
+   "notes": ""
+  },
+  "ComputerLog_Delete": {
+   "test_node": "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown",
+   "oracle_provenance": "Retail 00468bb0 mov dword [0x5bdd68], 0; ret at 00468bba.",
+   "fixture_provenance": "tests/igire/compmap_log_test.py seeds the log pointer at 0x005BDD68 (0x1234 as IGI-RE did), the count at 0x005BDD6C and the task-type slot; the log pointer is watched.",
+   "observables": [
+    "the store of 0 to 0x005BDD68 and the untouched count/test-bit globals"
+   ],
+   "side_effects": [
+    "none beyond the global store"
+   ],
+   "limitations": [],
+   "test_result": "1 differential case green against the US retail oracle on this head.",
+   "accepted": true,
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "526b35d79",
+   "reviewed_at": "2026-12-25",
+   "notes": ""
+  },
+  "ComputerLog_OnScroll": {
+   "test_node": "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-False-3]",
+   "oracle_provenance": "Retail 00468b30 mov ecx,[esp+8]; push esi/edi; mov esi,[esp+8]; mov edx,[ecx]; mov edi,[0x5bdd68]; mov eax,[esi+0x38]; cmp eax,edx; jne 00468ba1; call ComputerMenu_GetButtons (0x46b4f0); mov dl,[esi+0x80]; and al,0x10; mov [esi+0x81],dl; mov [esi+0x80],al; je 00468ba1. For id==3 (sub eax,3; je 00468b8c) it reads the old byte at [esi+0x81] and decrements [edi+0x20] when it is zero and the scroll word is positive; for id==4 it compares [edi+0x20] against count-0xf and increments when below.",
+   "fixture_provenance": "tests/igire/compmap_log_test.py seeds the menu task behind 0x005BE2B0 with buttons at +0x30, the log pointer at 0x005BDD68 with scroll at log+0x20, the count at 0x005BDD6C, the button task with id at +0x38 and the IGI-RE [was,0x77] pair at +0x80, and the id pointer cell; all of them are compared.",
+   "observables": [
+    "the id-match and button-bit branches versus retail",
+    "the old-button byte stored at button+0x81 and the masked buttons byte at +0x80",
+    "the scroll word at log+0x20 and the count global"
+   ],
+   "side_effects": [
+    "ComputerMenu_GetButtons reads the seeded menu on our side; the writes land on the seeded button task and log task in both runs"
+   ],
+   "limitations": [],
+   "test_result": "120 differential cases green against the US retail oracle on this head.",
+   "accepted": true,
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "526b35d79",
+   "reviewed_at": "2026-12-25",
+   "notes": ""
+  },
+  "ComputerLog_OnTab": {
+   "test_node": "tests/igire/compmap_log_test.py::test_on_tab[16-0]",
+   "oracle_provenance": "Retail 00468b00 call ComputerMenu_GetPressed (0x46b500); test al,0x10 (00468b05); je 00468b28. With the bit set it reads the int pointer argument at [esp+8], loads its dword and dec eax: equal to zero (id 1) pushes 1 and calls ComputerMenu_SetScreen (0x46b4e0), then pop ecx; the second dec (id 2) pushes 2 and calls 0x46b4e0 then add esp,4; both return; any other id returns without a store.",
+   "fixture_provenance": "tests/igire/compmap_log_test.py seeds the computer-menu task behind 0x005BE2B0 with the pressed mask at +0x34, an item task at +0x90 and a pointer cell holding the item id; the whole menu task, the item task and the id cell are compared against retail.",
+   "observables": [
+    "return (void, eax compared with check_eax=False as IGI-RE's case did)",
+    "the menu screen word at menu+0x38 written by ComputerMenu_SetScreen versus retail",
+    "the pressed mask at menu+0x34 and the item/id buffers versus retail"
+   ],
+   "side_effects": [
+    "ComputerMenu_GetPressed reads now, the ComputerMenu_Get2 call chain runs on our side and the screen switch lands on the same seeded menu task in both runs"
+   ],
+   "limitations": [
+    "The computerItem argument's task body is not walked; the body never reads it."
+   ],
+   "test_result": "16 differential cases green against the US retail oracle on this head.",
+   "accepted": true,
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "526b35d79",
+   "reviewed_at": "2026-12-25",
+   "notes": ""
+  },
+  "ComputerLog_Shutdown": {
+   "test_node": "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown",
+   "oracle_provenance": "Retail 00468da0 mov ax,[0x5bdc98]; push eax; call TaskType_Free (0x401a20); pop ecx; ret at 00468dad. The 16-bit task type is passed zero-extended.",
+   "fixture_provenance": "tests/igire/compmap_log_test.py seeds the task-type id 0x55 at 0x005BDC98 and its 0x30-byte entry at 0x00AF5EE0 + id*0x30 with used=1 and pooled=0 so the real TaskType_Free runs on our side; the entry is compared after the call.",
+   "observables": [
+    "the task-type entry's used byte at entry+0x25 cleared versus retail",
+    "the type global at 0x005BDC98 unchanged"
+   ],
+   "side_effects": [
+    "TaskType_Free runs on both sides and clears the same entry"
+   ],
+   "limitations": [],
+   "test_result": "1 differential case green against the US retail oracle on this head.",
+   "accepted": true,
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "526b35d79",
+   "reviewed_at": "2026-12-25",
+   "notes": ""
   }
  },
  "reviewed_at": "2026-12-25",
