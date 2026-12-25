@@ -894,3 +894,7 @@ Switch_RemoveSymbols	0x00445980	cdecl	c3 at 0x00445A76 -- `ret` with no immediat
 ToggleBox_Deactivate	0x0041E600	cdecl	c3 at 0x0041E652 -- `ret` with no immediate, cdecl (void ToggleBox_Deactivate(ToggleBox * toggleBox))
 Wire_Deactivate	0x0043F780	cdecl	c3 at 0x0043F7F7 -- `ret` with no immediate, cdecl (void Wire_Deactivate(Wire * wire))
 MenuScreen_Deactivate	0x00422200	cdecl	c3 at 0x0042225B -- `ret` with no immediate, cdecl (void MenuScreen_Deactivate(MenuScreen * menuScreen))
+MoveRigidObj_Deactivate	0x0051F9E0	cdecl	c3 at 0x0051FA2F -- `ret` with no immediate, cdecl (void MoveRigidObj_Deactivate(MoveRigidObj * moveRigidObj))
+NoiseQTask_Unregister	0x00520350	cdecl	c3 at 0x0052039F -- `ret` with no immediate, cdecl (void NoiseQTask_Unregister(NoiseQTask * noiseQTask))
+LevelFlow_Deactivate	0x004890F0	cdecl	c3 at 0x004891FA -- `ret` with no immediate, cdecl (void LevelFlow_Deactivate(LevelFlow * levelFlow))
+MenuScreen_Activate	0x00422190	cdecl	c3 at 0x004221F2 -- `ret` with no immediate, cdecl (void MenuScreen_Activate(MenuScreen * menuScreen))
