@@ -366,7 +366,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_anim.py"
+   "retail_oracle_tests": "tests/native/test_AnimTask_Seek.py"
   },
   {
    "name": "AnimTrigger_ParseConfigFile",
@@ -800,7 +800,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_fx.py"
+   "retail_oracle_tests": "tests/native/test_BulletHole_Delete.py"
   },
   {
    "name": "Cabinet_DrawIcon",
@@ -1689,21 +1689,21 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_Direct3DRender_CopyUV.py"
+   "retail_oracle_tests": "tests/native/test_d3d.py"
   },
   {
    "name": "Direct3DRender_InitModels",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_Direct3DRender_InitModels.py"
+   "retail_oracle_tests": "tests/native/test_d3d.py"
   },
   {
    "name": "Direct3DRender_Shutdown",
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_Direct3DRender_Shutdown.py"
+   "retail_oracle_tests": "tests/native/test_d3d.py"
   },
   {
    "name": "Direct3D_AddRestoreCallback",
@@ -6925,7 +6925,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_qtask.py"
+   "retail_oracle_tests": "tests/native/test_TaskRef_Remove.py"
   },
   {
    "name": "Task_ClearPair",

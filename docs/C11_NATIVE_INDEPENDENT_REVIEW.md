@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 963 |
-| - oracle bucket | 963 |
+| VERIFIED (total) | 964 |
+| - oracle bucket | 964 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 963 |
+| VERIFIED | 964 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11632,6 +11632,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: only the control word is compared; no floating-point value is computed by this function; eflags is not compared by the differential harness
 - Notes: The body reads the live x87 control word, ORs 0x0C00 (truncate rounding) into it, sets it and mirrors it into the guest global 0x006E5BC4, matching retail's fnstcw/or-word/fldcw sequence.
 
+### `Task_Broadcast` @ `0x00401D80`
+
+- Source: `src/qtask/Task_Broadcast.c`
+- Test: `tests/native/test_Task_Broadcast.py::test_Task_Broadcast_calls_slot_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00401D80: 0x00401D80..0x00401E3D: push depth; store task on depth stack; look up event handler in 0x00A96AE0 table using task+0x1C event and masked slot; call handler with task and data; recurse over task+8 children; pop depth..
+- Fixture provenance: Seeds a task with a terminal child sentinel at +0x08 and event index 7 at +0x1C, depth global 0x00AFA7E0 to 0, and the event-table slot for slot 2/index 7 with a fake two-arg handler. A second case uses a zero handler entry.
+- Observables compared: the slot handler receives the task and data arguments; the zero-handler case makes no handler call.
+- Side effects: writes the task to the 0x00AFA6E0 depth stack, dispatches through the 0x00A96AE0 event table, and restores the depth on exit.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -11734,7 +11746,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2366 retail-evidenced functions; only the entries
+1. Manually inspect the 2367 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
