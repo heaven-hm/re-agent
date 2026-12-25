@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch15` at `8e03c5fb0` - 8e03c5fb0 Activate Task_Broadcast native with differential coverage
-**Integration base:** `origin/develop` at `b674007c9` (merge-base `2aec8e9b0`)
+**Branch:** branch `swarm2700/indirect-call-batch15` at `28e398444` - 28e398444 Restore Direct3DRender tests from develop
+**Integration base:** `origin/develop` at `d89e28a7a` (merge-base `b674007c9`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -14,10 +14,10 @@
 | Active C11 natives | 2606 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 404 (404 names, 404 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2614 | tree |
+| `tests/native/test_*.py` files | 2621 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 99 | tree |
-| Test modules reaching the retail oracle | 2592 of 2773 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2599 of 2780 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -27,7 +27,7 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
 - Entries with a retail-oracle test: **404 / 404**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **399 / 404**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **401 / 404**
 - Entries without any recorded passing retail comparison in the last session: **404** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
@@ -43,14 +43,14 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 
 `docs/igire_gap_classification.json` carries the per-name classification; `docs/igire_test_audit.json` carries the same entries with their ledger status.
 
-- Targets with their own `tests/native/test_<Name>.py`: **868**; without: **234** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
-- Those 234 gap targets: NO_TEST 2, PARTIALLY_TESTED 232; with a passing retail comparison anywhere: **0**.
+- Targets with their own `tests/native/test_<Name>.py`: **871**; without: **231** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
+- Those 231 gap targets: NO_TEST 2, PARTIALLY_TESTED 229; with a passing retail comparison anywhere: **0**.
 
 - Targets with a passing retail-verified execution anywhere: **0 / 1102**; without: **1102** (named in the JSON ledger).
 
 ## Documented limits (recorded, not fixed)
 
-1. **234 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
+1. **231 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
 2. **2605 of 2606 active hooks have no passing retail comparison** in the last recorded session: 1 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
@@ -62,22 +62,14 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-12 test files exist on the integration base and are absent from this branch: **9** per-function native tests and **3** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+4 test files exist on the integration base and are absent from this branch: **2** per-function native tests and **2** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/lzss/Lzss_InitTree.json` | test module | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
-| `tests/golden/lzss/Lzss_ReplaceNode.json` | test module | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
-| `tests/golden/qtask/Task_FindChild.json` | test module | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
-| `tests/native/test_Direct3DRender_CopyUV.py` | per-function test | d0eef8573 test(d3d): add Direct3DRender_CopyUV dedicated differential test |
-| `tests/native/test_Direct3DRender_DeinitModels.py` | per-function test | 213294799 Activate D3DQVertex_SetTextureStates and Direct3DRender_DeinitModels |
-| `tests/native/test_Direct3DRender_InitModels.py` | per-function test | ff217d652 test(igire): add dedicated tests for 736 remaining active natives |
-| `tests/native/test_Direct3DRender_Shutdown.py` | per-function test | c532e32e5 test(igire): add seeded-pointer tests for 68 more active natives |
-| `tests/native/test_Direct3DRender_UnloadModel.py` | per-function test | 50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records |
-| `tests/native/test_Lzss_InitTree.py` | per-function test | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
-| `tests/native/test_Lzss_ReplaceNode.py` | per-function test | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
-| `tests/native/test_Screen_RequestMode.py` | per-function test | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
-| `tests/native/test_Task_FindChild.py` | per-function test | 0bc01184e Activate four narrow-argument natives by declaring the width retail reads |
+| `tests/golden/core/File_ParseMode.json` | test module | 279209d7b Evidence for pointer-width batch 8: File_ParseMode and Regex_GetGroup |
+| `tests/golden/script/Regex_GetGroup.json` | test module | 279209d7b Evidence for pointer-width batch 8: File_ParseMode and Regex_GetGroup |
+| `tests/native/test_File_ParseMode.py` | per-function test | bc4adbd43 Pointer-width batch 8 (unbuilt): File_ParseMode and Regex_GetGroup bodies and tests |
+| `tests/native/test_Regex_GetGroup.py` | per-function test | bc4adbd43 Pointer-width batch 8 (unbuilt): File_ParseMode and Regex_GetGroup bodies and tests |
 
 ## Test modules in this tree
 
@@ -85,8 +77,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 99 | 99 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2614 | 2614 | 2490 |
-| **total** | **2773** | **2773** | **2592** |
+| `native` | 2621 | 2621 | 2497 |
+| **total** | **2780** | **2780** | **2599** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -730,6 +722,11 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_DialogWindow_IsHorizontal.py` | 1 | 1 | yes |
 | `tests/native/test_DialogWindow_Run.py` | 1 | 1 | yes |
 | `tests/native/test_DialogWindow_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3DRender_CopyUV.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3DRender_DeinitModels.py` | 2 | 2 | yes |
+| `tests/native/test_Direct3DRender_InitModels.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3DRender_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Direct3DRender_UnloadModel.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3D_AddCallback.py` | 2 | 2 | yes |
 | `tests/native/test_Direct3D_AddRestoreCallback.py` | 1 | 1 | yes |
 | `tests/native/test_Direct3D_AddSetModeCallback.py` | 1 | 1 | yes |
@@ -893,6 +890,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_File_GetExpandedPath.py` | 1 | 3 | yes |
 | `tests/native/test_File_Init.py` | 1 | 1 | yes |
 | `tests/native/test_File_Open_004B1510.py` | 1 | 1 | no |
+| `tests/native/test_File_ParseMode.py` | 3 | 3 | yes |
 | `tests/native/test_File_ResolvePath.py` | 1 | 1 | no |
 | `tests/native/test_FlashBang_Close.py` | 1 | 1 | yes |
 | `tests/native/test_FlashBang_GetEvent.py` | 1 | 1 | yes |
@@ -1975,6 +1973,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Reader_Refill.py` | 1 | 1 | yes |
 | `tests/native/test_Regex_ClassHas.py` | 1 | 1 | yes |
 | `tests/native/test_Regex_Find.py` | 1 | 1 | yes |
+| `tests/native/test_Regex_GetGroup.py` | 5 | 5 | yes |
 | `tests/native/test_Regex_InitClasses.py` | 1 | 1 | yes |
 | `tests/native/test_Regex_Match.py` | 1 | 2 | yes |
 | `tests/native/test_Regex_Next.py` | 1 | 1 | yes |

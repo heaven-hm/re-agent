@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "8e03c5fb022c8575d1c50527aa5bde785703ced0",
+  "head": "28e398444504cf4356173be7354702376411e377",
   "branch": "swarm2700/indirect-call-batch15",
-  "describe": "8e03c5fb0 Activate Task_Broadcast native with differential coverage",
-  "base": "2aec8e9b03553643a976f1af6943907d8f413db0",
-  "develop": "b674007c9438389a83dd9260244077a23d184cbf"
+  "describe": "28e398444 Restore Direct3DRender tests from develop",
+  "base": "b674007c9438389a83dd9260244077a23d184cbf",
+  "develop": "d89e28a7a33a6d0936573418416e6a04b254f65b"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -22,11 +22,11 @@
   "manifest_unique_addresses": 404,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2614,
+  "native_test_files": 2621,
   "module_test_files": 60,
   "runtime_test_files": 99,
-  "test_modules_total": 2773,
-  "test_modules_reaching_oracle": 2592
+  "test_modules_total": 2780,
+  "test_modules_reaching_oracle": 2599
  },
  "suite": null,
  "verified_manifest": {
@@ -180,8 +180,8 @@
     "manifest": "us_verified_catalog.txt",
     "source": "src/d3d/Direct3DRender_InitModels.c",
     "source_exists": true,
-    "dedicated_file": null,
-    "retail_oracle_test": "tests/native/test_d3d.py",
+    "dedicated_file": "tests/native/test_Direct3DRender_InitModels.py",
+    "retail_oracle_test": "tests/native/test_Direct3DRender_InitModels.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
    },
@@ -1027,8 +1027,8 @@
     "manifest": "us_verified_catalog.txt",
     "source": "src/d3d/Direct3DRender_UnloadModel.c",
     "source_exists": true,
-    "dedicated_file": null,
-    "retail_oracle_test": "tests/test_us_verified_igire.py",
+    "dedicated_file": "tests/native/test_Direct3DRender_UnloadModel.py",
+    "retail_oracle_test": "tests/native/test_Direct3DRender_UnloadModel.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
    },
@@ -4477,7 +4477,7 @@
    }
   ],
   "with_retail_oracle_test": 404,
-  "with_dedicated_file": 399,
+  "with_dedicated_file": 401,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -4889,7 +4889,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 234,
+  "without_dedicated_test_file": 231,
   "classes": {
    "PARTIALLY_TESTED": 1100,
    "NO_TEST": 2
@@ -7917,26 +7917,26 @@
    {
     "name": "Direct3DRender_CopyUV",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Direct3DRender_CopyUV.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_d3d.py"
+    "retail_oracle_tests": "tests/native/test_Direct3DRender_CopyUV.py"
    },
    {
     "name": "Direct3DRender_InitModels",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Direct3DRender_InitModels.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_d3d.py"
+    "retail_oracle_tests": "tests/native/test_Direct3DRender_InitModels.py"
    },
    {
     "name": "Direct3DRender_Shutdown",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Direct3DRender_Shutdown.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_d3d.py"
+    "retail_oracle_tests": "tests/native/test_Direct3DRender_Shutdown.py"
    },
    {
     "name": "Direct3D_AddRestoreCallback",
@@ -18539,76 +18539,28 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/lzss/Lzss_InitTree.json",
+   "path": "tests/golden/core/File_ParseMode.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "0bc01184e Activate four narrow-argument natives by declaring the width retail reads"
+   "introduced_on_base": "279209d7b Evidence for pointer-width batch 8: File_ParseMode and Regex_GetGroup"
   },
   {
-   "path": "tests/golden/lzss/Lzss_ReplaceNode.json",
+   "path": "tests/golden/script/Regex_GetGroup.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "0bc01184e Activate four narrow-argument natives by declaring the width retail reads"
+   "introduced_on_base": "279209d7b Evidence for pointer-width batch 8: File_ParseMode and Regex_GetGroup"
   },
   {
-   "path": "tests/golden/qtask/Task_FindChild.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "0bc01184e Activate four narrow-argument natives by declaring the width retail reads"
-  },
-  {
-   "path": "tests/native/test_Direct3DRender_CopyUV.py",
-   "kind": "per-function test",
-   "ever_committed_here": true,
-   "introduced_on_base": "d0eef8573 test(d3d): add Direct3DRender_CopyUV dedicated differential test"
-  },
-  {
-   "path": "tests/native/test_Direct3DRender_DeinitModels.py",
-   "kind": "per-function test",
-   "ever_committed_here": true,
-   "introduced_on_base": "213294799 Activate D3DQVertex_SetTextureStates and Direct3DRender_DeinitModels"
-  },
-  {
-   "path": "tests/native/test_Direct3DRender_InitModels.py",
-   "kind": "per-function test",
-   "ever_committed_here": true,
-   "introduced_on_base": "ff217d652 test(igire): add dedicated tests for 736 remaining active natives"
-  },
-  {
-   "path": "tests/native/test_Direct3DRender_Shutdown.py",
-   "kind": "per-function test",
-   "ever_committed_here": true,
-   "introduced_on_base": "c532e32e5 test(igire): add seeded-pointer tests for 68 more active natives"
-  },
-  {
-   "path": "tests/native/test_Direct3DRender_UnloadModel.py",
-   "kind": "per-function test",
-   "ever_committed_here": true,
-   "introduced_on_base": "50c435234 Activate 16 verified-manifest natives with fixtures, golden vectors and review records"
-  },
-  {
-   "path": "tests/native/test_Lzss_InitTree.py",
+   "path": "tests/native/test_File_ParseMode.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "0bc01184e Activate four narrow-argument natives by declaring the width retail reads"
+   "introduced_on_base": "bc4adbd43 Pointer-width batch 8 (unbuilt): File_ParseMode and Regex_GetGroup bodies and tests"
   },
   {
-   "path": "tests/native/test_Lzss_ReplaceNode.py",
+   "path": "tests/native/test_Regex_GetGroup.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "0bc01184e Activate four narrow-argument natives by declaring the width retail reads"
-  },
-  {
-   "path": "tests/native/test_Screen_RequestMode.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "0bc01184e Activate four narrow-argument natives by declaring the width retail reads"
-  },
-  {
-   "path": "tests/native/test_Task_FindChild.py",
-   "kind": "per-function test",
-   "ever_committed_here": false,
-   "introduced_on_base": "0bc01184e Activate four narrow-argument natives by declaring the width retail reads"
+   "introduced_on_base": "bc4adbd43 Pointer-width batch 8 (unbuilt): File_ParseMode and Regex_GetGroup bodies and tests"
   }
  ]
 }
