@@ -1016,3 +1016,9 @@ DynCubeObj_DeactivateHandler	0x004C5A10	cdecl	c3 (`ret`) at 004C5A9E -- cdecl re
 SCamera_WorldRemove	0x00443450	cdecl	c3 (`ret`) at 004434E4 -- cdecl return with no immediate; the callee pops no arguments
 Sector_WorldRemove	0x004DE800	cdecl	c3 (`ret`) at 004DE893 -- cdecl return with no immediate; the callee pops no arguments
 Grenade_MakeNoise	0x00476D40	cdecl	c3 at 0x00476D87 -- bare `ret`, caller pops the 4 argument(s)
+Body_AddForce	0x004ECF50	cdecl	bare ret at 0x004ecf76 -- the arguments are popped by the caller (copies the six force dwords into the matrix slot and increments the count)
+Bone_Init	0x004D2F80	cdecl	bare ret at 0x004d2fa8 -- the arguments are popped by the caller (zeroes the bone and links it as the parent's first child)
+DynCubeNode_Init	0x004C5C90	cdecl	bare ret at 0x004c5cdb -- the arguments are popped by the caller (initialises the node fields and returns zero)
+SCamera_GetDetectInfo	0x00442A30	cdecl	bare ret at 0x00442a6b -- the arguments are popped by the caller (publishes the detect mask, the two flags and six camera dwords)
+BoneObj_SetOrientation	0x004D5790	cdecl	bare ret at 0x004d57b3 -- the arguments are popped by the caller (stores the bone index and mode and copies the five quaternion dwords)
+Model_SetDir	0x004CFBD0	cdecl	bare ret at 0x004cfbf8 -- the arguments are popped by the caller (copies the NUL-terminated model directory into the global path buffer)

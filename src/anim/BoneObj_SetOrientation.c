@@ -17,21 +17,16 @@
 
 void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2)
 {
-  uint32_t * data = (uint32_t *)igi_ptr((uintptr_t)(orientData));
-  uint32_t bone = (uint32_t)(intValue);
-  uint32_t mode = (uint32_t)(intValue2);
-  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(quat2));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x004D5790u, "BoneObj_SetOrientation", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(orientData)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2), (uint64_t)(uint32_t)igi_guest_addr((const void *)(quat2)));
+  uint32_t data_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((orientData)))));
+  uint32_t quat_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((quat2)))));
+  int32_t word_index;
 
-  *data = bone;
-  data[1] = mode;
-  uintPtr2 = data + 2;
-  for (intValue1 = 5; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *quat;
-    quat = quat + 1;
-    uintPtr2 = uintPtr2 + 1;
+  *(uint32_t *)igi_ptr((uintptr_t)(data_address)) = (uint32_t)(intValue);
+  *(uint32_t *)igi_ptr((uintptr_t)(data_address + 4)) = (uint32_t)(intValue2);
+  for (word_index = 0; word_index < 5; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(data_address + 8 + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(quat_address + word_index * 4));
   }
   return;
-
 }

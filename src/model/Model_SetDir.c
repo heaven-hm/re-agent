@@ -17,35 +17,17 @@
 
 void Model_SetDir(const char * dir)
 {
-  char * path_cursor = (char *)igi_ptr((uintptr_t)(dir));
-  char path_char;
-  uint32_t path_length;
-  uint32_t dword_count;
-  char * path_source;
-  char * path_target;
+  rt_native_method_enter(0x004CFBD0u, "Model_SetDir", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dir)));
+  uint32_t source_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dir)))));
+  uint32_t path_length = 0;
+  uint32_t byte_index;
 
-  path_length = 0xffffffff;
-  do {
-    path_source = path_cursor;
-    if (path_length == 0) break;
-    path_length = path_length - 1;
-    path_source = path_cursor + 1;
-    path_char = *path_cursor;
-    path_cursor = path_source;
-  } while (path_char != '\0');
-  path_length = ~path_length;
-  path_source = path_source - path_length;
-  path_target = (char *)&globalData_00a4ed6c;
-  for (dword_count = path_length >> 2; dword_count != 0; dword_count = dword_count - 1) {
-    *(uint32_t *)path_target = *(uint32_t *)path_source;
-    path_source = path_source + 4;
-    path_target = path_target + 4;
+  while (*(uint8_t *)igi_ptr((uintptr_t)(source_address + path_length)) != 0) {
+    path_length = path_length + 1;
   }
-  for (path_length = path_length & 3; path_length != 0; path_length = path_length - 1) {
-    *path_target = *path_source;
-    path_source = path_source + 1;
-    path_target = path_target + 1;
+  for (byte_index = 0; byte_index <= path_length; byte_index = byte_index + 1) {
+    *(uint8_t *)igi_ptr((uintptr_t)(0x00a4ed6c + byte_index)) =
+        *(uint8_t *)igi_ptr((uintptr_t)(source_address + byte_index));
   }
   return;
-
 }
