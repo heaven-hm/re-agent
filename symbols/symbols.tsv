@@ -5196,7 +5196,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 0050A430	LocalDevice_Close	int LocalDevice_Close(int intValue, LocalFile * localFile)	localdevice	PASS	5/6	callgraph	1.000	AnimSpline_Invoke4_50A430	LocalDevice_Close	us-multisignal-verified
 0050A450	LocalDevice_Read	int LocalDevice_Read(int intValue, LocalFile * localFile, void * buf, int intValue2)	localdevice	PASS	5/6	callgraph	1.0	Physics_ApplyImpulse_10	LocalDevice_Read	reference-placeholder-resolution
 0050A490	LocalDevice_Write	int LocalDevice_Write(int intValue, LocalFile * localFile, const void * buf, int intValue2)	localdevice	PASS	5/6	callgraph	1.0	Physics_UpdateForces_10	LocalDevice_Write	reference-placeholder-resolution
-0050A4D0	LocalDevice_Seek	int LocalDevice_Seek(int intValue, LocalFile * localFile, long longValue, int intValue2)	localdevice	PASS	5/6	callgraph	1.000	AnimSpline_Invoke4_50A4D0	LocalDevice_Seek	us-multisignal-verified
+0050A4D0	LocalDevice_Seek	int LocalDevice_Seek(int intValue, LocalFile * localFile, int32_t longValue, int intValue2)	localdevice	PASS	5/6	callgraph	1.000	AnimSpline_Invoke4_50A4D0	LocalDevice_Seek	us-multisignal-verified
 0050A510	LocalDevice_Size	int LocalDevice_Size(int intValue, LocalFile * localFile)	localdevice	PASS	5/6	callgraph	1.000	Physics_SolveConstraints_10	LocalDevice_Size	us-multisignal-verified
 0050A550	LocalDevice_Tell	int LocalDevice_Tell(int intValue, LocalFile * localFile)	localdevice	PASS	5/6	callgraph	1.000	Physics_CalculateSplineLength_11	LocalDevice_Tell	us-multisignal-verified
 0050A570	LocalDevice_Eof	int LocalDevice_Eof(int intValue, LocalFile * localFile)	localdevice	PASS	5/6	callgraph	1.0	AnimSpline_Invoke11	LocalDevice_Eof	reference-verified-callgraph

@@ -17,33 +17,39 @@
 
 void HumanPlayer_Use33Update(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
-  CodePointer * charPtr1;
-  bool byteValue2;
+  rt_native_method_enter(0x0040CAE0u, "HumanPlayer_Use33Update", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)));
+  uint8_t * stateMachine = (uint8_t *)igi_ptr((uintptr_t)humanPlayerStateMachine);
+  uint8_t * human = (uint8_t *)igi_ptr((uintptr_t)humanPlayer);
   uint32_t climbObject;
+  uint32_t previousState;
+  uint32_t table;
+  GuestCodePointer handler;
+  uint32_t arguments[2] = { (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(humanPlayerStateMachine)))), (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(humanPlayer)))) };
+  __typeof__(1.0) useTimer = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x1d4))));
+  __typeof__(1.0) useFlag = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x134))));
+  int32_t timerZero = !(useTimer > 0.0 || useTimer < 0.0);
+  int32_t flagZero = !(useFlag > 0.0 || useFlag < 0.0);
+  int32_t useFinished = (timerZero == 0 ? flagZero : 0);
 
-  climbObject = Human_GetClimbObject((Human *)(uintptr_t)(human));
-  byteValue2 = false;
-  if ((*(float *)(human + 0x1d4) != 0.0) && (*(float *)(human + 0x134) == 0.0)) {
-    byteValue2 = true;
+  climbObject = (uint32_t)Human_GetClimbObject((Human *)igi_ptr((uintptr_t)humanPlayer));
+  if (!(useFinished || (*((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x08))) & 0x20000u) != 0u)) {
+    return;
   }
-  if (((*(uint32_t *)(stateMachine + 8) & 0x20000) != 0) || (byteValue2)) {
-    *(uint8_t *)(human + 0x4d0) = 1;
-    HumanPlayer_ClearFlagD44((HumanPlayer *)(uintptr_t)(human));
-    HumanView_UnlockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
-    Human_UnfreezeView((Human *)(uintptr_t)(human));
-    StationaryGun_Release((StatGun *)(uintptr_t)(climbObject));
-    Human_EndUse((Human *)(uintptr_t)(human));
-    Human_SetClimbObject(human,0);
-    Human_ClearPlatform((Human *)(uintptr_t)(human));
-    Human_ClearExactMotion((Human *)(uintptr_t)(human));
-    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
-    *(uint32_t *)(stateMachine + 0x10) = 0;
-    charPtr1 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
-    *(CodePointer **)(stateMachine + 0x14) = charPtr1;
-    (*charPtr1)(stateMachine,human);
-  }
+  *((uint8_t *)igi_ptr((uintptr_t)(human + 0x4d0))) = 1u;
+  HumanPlayer_ClearFlagD44((HumanPlayer *)igi_ptr((uintptr_t)humanPlayer));
+  HumanView_UnlockPitch(((HumanView *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)(human + 0x4ec))))))));
+  Human_UnfreezeView((Human *)igi_ptr((uintptr_t)humanPlayer));
+  StationaryGun_Release(((StatGun *)igi_ptr((uintptr_t)(climbObject))));
+  Human_EndUse((Human *)igi_ptr((uintptr_t)humanPlayer));
+  Human_SetClimbObject((int32_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(humanPlayer)))), 0);
+  Human_ClearPlatform((Human *)igi_ptr((uintptr_t)humanPlayer));
+  Human_ClearExactMotion((Human *)igi_ptr((uintptr_t)humanPlayer));
+  previousState = *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10)));
+  *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x0c))) = previousState;
+  *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10))) = 0u;
+  table = *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x04)));
+  handler = igi_guest_code_pointer(table);
+  *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x14))) = handler;
+  (void)igi_call_guest(handler, 2u, arguments);
   return;
-
 }
