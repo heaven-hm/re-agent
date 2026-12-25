@@ -43,8 +43,8 @@
  "dispatch_current": {
   "compiled": 5724,
   "active": 2722,
-  "measured_head": "b296dbae3 merge of develop with wave2/gate-fail-7-proj32",
+  "measured_head": "7538f2d74 merge of develop with wave2/gate-fail-7-proj32",
   "measured_at": "2026-12-25",
-  "source": "build/gen/src_dispatch.c from a configure of wave2/gate-fail-7-proj32 after merging origin/develop b296dbae3 (g_src_compiled_total 5724, g_src_active_total 2722; the four gate-fail batch-7 natives included)"
+  "source": "build/gen/src_dispatch.c from a configure of wave2/gate-fail-7-proj32 after merging origin/develop 7538f2d74 (g_src_compiled_total 5724, g_src_active_total 2722; the four gate-fail batch-7 natives included)"
  }
 }
