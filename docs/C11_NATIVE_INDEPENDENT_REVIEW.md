@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1194 |
-| - oracle bucket | 1194 |
+| VERIFIED (total) | 1196 |
+| - oracle bucket | 1196 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1194 |
+| VERIFIED | 1196 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14404,6 +14404,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `AmbientArea_Set` @ `0x0044C860`
+
+- Source: `src/ambientarea/AmbientArea_Set.c`
+- Test: `tests/native/test_AmbientArea_Set.py::test_AmbientArea_Set_copies_vectors_matrix_and_sound_name`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a 0x100-byte ambient area and distinct position, size, matrix and sound-name inputs; watches the whole area.
+- Observables compared: copied fields at +0x20, +0x38, +0x50 and +0x94, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single non-empty sound name.
+- Notes: 
+
+### `Scene_Select` @ `0x00497620`
+
+- Source: `src/render/Scene_Select.c`
+- Test: `tests/native/test_Scene_Select.py::test_Scene_Select_copies_scene_without_queueing`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a scene block with 0x13 dwords and the increment counter; watches the copy target and counter.
+- Observables compared: copied 0x13 dwords at 0x00bcaba0, counter increment
+- Side effects: none observed
+- Test result: 
+- Limitations: Non-queueing branch only.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14506,7 +14530,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2591 retail-evidenced functions; only the entries
+1. Manually inspect the 2593 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
