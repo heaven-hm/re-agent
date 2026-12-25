@@ -1788,6 +1788,56 @@
    "test_node": "tests/native/test_AnimData_ArgCount.py::test_AnimData_ArgCount_writes_count_from_expression",
    "test_result": ""
   },
+  "AnimData_Copy": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_AnimData_Copy.py seeds a 0x21000-byte AnimTask filled with 0xCC (its three source dwords pinned to 0x11111111/0x22222222/0x33333333) and a 0x21000-byte AnimData buffer filled with 0xDD, then passes the buffer through a pointer slot.",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the copy went through raw integer locals).",
+   "observables": [
+    "the whole 0x21000-byte AnimData buffer for byte for byte versus retail",
+    "the whole 0x21000-byte AnimTask for byte for byte versus retail (it must be unchanged)",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F3630: retail at 0x004F3630 writes task+0x20150 into the buffer head, copies 0x22 dwords from task+0x6C into buffer+4 and 0x8000 dwords from task+0xF4 into buffer+0x8C with rep movsd (three instructions covering 0x208C buffer bytes), then returns.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
+   "side_effects": [
+    "the three source blocks land at the buffer head, +4 and +0x8C, and nothing else in either 0x21000-byte region changes"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AnimData_Copy.py::test_AnimData_Copy",
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "AnimData_Paste": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_AnimData_Paste.py seeds a 0x21000-byte AnimData buffer filled with 0xCC (its head and two block heads pinned to 0x33333333/0x11111111/0x22222222) and a 0x21000-byte AnimTask filled with 0xDD, then passes the buffer through a pointer slot.",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the copy went through raw integer locals).",
+   "observables": [
+    "the whole 0x21000-byte AnimTask for byte for byte versus retail",
+    "the whole 0x21000-byte AnimData buffer for byte for byte versus retail (it must be unchanged)",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F3670: retail at 0x004F3670 reads the buffer head into task+0x20150, copies 0x22 dwords from buffer+4 into task+0x6C and 0x8000 dwords from buffer+0x8C into task+0xF4 with rep movsd (three instructions covering 0x2008C task bytes), then returns.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
+   "side_effects": [
+    "the three buffer blocks land at task+0x20150, +0x6C and +0xF4, and nothing else in either 0x21000-byte region changes"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AnimData_Paste.py::test_AnimData_Paste",
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
   "AnimScaleTask_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_AnimScaleTask_Close.py seeds the globals the body reads, a real Mem block behind the task list pointer, the task-type table entry (pooled=0, used=1) for each id, and every event or render-method slot the seeded globals point at, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -2836,6 +2886,27 @@
    "test_node": "tests/native/test_Binocular_ParseArg.py::test_Binocular_ParseArg_stores_three_binocular_tangents_from_script_arguments",
    "test_result": ""
   },
+  "Binocular_StatusDisplay": {
+   "accepted": true,
+   "fixture_provenance": "Seeds StatusScreen_GetEvent at 0x00540B5C with a non-zero event byte, the 0x00A96AE0 handler slot and a head/node list with the +0x1b0 word clear.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "a disarmed binocular (+0x1b0 zero) calls nothing, matching the retail guard that skips the overlay update and the walk."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00470BC0: .",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "updates the overlay position and direction when +0x1b0 is set, then walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with the node and the caller data pointer."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Binocular_StatusDisplay.py::test_Binocular_StatusDisplay_skips_the_walk_while_disarmed",
+   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
   "Binocular_StopSound": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Binocular_StopSound.py seeds a binocular with no task and one with a task whose first word is zero, with TaskRef_Remove's registry globals seeded so the reference swap runs on both sides.",
@@ -3511,6 +3582,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Building_Close.py::test_Building_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "Building_WorldRemove": {
+   "accepted": true,
+   "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177 and SectorObject_GetType at 0x00548696, the 0x00A96AE0 slots for the walk and the direct dispatch, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "the walk handler receives the list head and the caller data pointer, the building itself is dispatched next at event1*0x180 + type, and the object is removed from the world with DynCube_Remove."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00448A90: .",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler at event1*0x180 + SectorObject_GetType with the building, then runs DynCube_Remove(*dataPtr, building)."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Building_WorldRemove.py::test_Building_WorldRemove_forwards_then_dispatches_the_building",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
   "BulletHole_Close": {
    "accepted": true,
@@ -14500,6 +14592,27 @@
    "test_node": "tests/native/test_MenuManager_PushScreen.py::test_MenuManager_PushScreen",
    "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head."
   },
+  "MenuManager_Refresh": {
+   "accepted": true,
+   "fixture_provenance": "Seeds MenuWindow_GetUpdateTextEvent at 0x0053B91C and MenuWindow_GetArrangeEvent at 0x0053B910 with the same event byte, the 0x00A96AE0 handler slot, a +0x30 window and a head/node list; a second case leaves the list empty.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "the walk handler receives the list head, then MenuManager_ArrangeWindow dispatches the +0x30 window at arrangeEvent*0x180 + window[0x1c]."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00417590: .",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack with the update-text event, then calls MenuManager_ArrangeWindow(manager, window[+0x30])."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuManager_Refresh.py::test_MenuManager_Refresh_forwards_the_list_then_arranges_the_window",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
   "MenuManager_RefreshScreen": {
    "accepted": true,
    "fixture_provenance": "Seeds a menu manager with no attached window pointer at +0x30.",
@@ -17376,6 +17489,27 @@
    "test_node": "tests/native/test_Qvm_CallHandler.py::test_Qvm_CallHandler_calls_handler_with_args",
    "test_result": "4 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
+  "Qvm_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Qvm_Init.py seeds the zeroed 0x500-byte QVM handler table at 0x00A96108 and watches it, so every opcode/slot handler word written by the two default loops and the specific registrations is compared byte for byte.",
+   "limitations": [
+    "The recovered signature is void with no arguments, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the 51 bare handler names passed to Qvm_SetHandler were replaced by (void *)igi_ptr((uintptr_t)igi_guest_function(\"Name\")), the 32-bit guest addresses retail pushes before each call at 0x004BD3D0.",
+   "observables": [
+    "the QVM handler table at 0x00A96108 (opcode/slot words for the 0x31 opcodes and 4 slots) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BD430: push ebx/esi/edi; two nested loops calling 0x4BD3D0 (Qvm_SetHandler) with the default Qvm_OpNotImplemented address 0x004BC950; then the slot-0 0x004BEC90 and slot-1 0x004BECB0 defaults and the specific handlers; ret at 0x004BD726.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "fills the QVM handler table with the default and specific opcode handlers",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_Qvm_Init.py::test_Qvm_Init_installs_the_opcode_handlers",
+   "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one handler given another recovered function (mem@00A96150 src=004BE8B0 retail=004BE870) and the slot loop bound lowered to 3 (mem@00A96114 src=00000000 retail=004BC950)."
+  },
   "Qvm_OpBlk": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Qvm_OpBlk.py seeds a 0x40-byte VM state at 0x00B00000 (code pointer at +0, pc at +0x14) and a 0x200-byte code block at 0x00B01000; four cases cover positive, zero and negative skips and a second pc, asserting the new pc each time.",
@@ -17477,6 +17611,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Qvm_PushFloat.py::test_Qvm_PushFloat",
    "test_result": "3 dedicated cases passed against the retail oracle; golden vector recorded."
+  },
+  "RadarDish_ParamsChanged": {
+   "accepted": true,
+   "fixture_provenance": "Seeds Param_GetChangedEvent at 0x0054E0E5 with a non-zero event byte, the 0x00A96AE0 handler slot, ten distinct dwords at +0x70 and a head/node list; cases cover an empty text, a non-empty text and an empty list.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "the handler receives the list-head pointer and a zero second argument; the +0x70 block is copied to +0x148 and a non-empty text skips the walk."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00449180: .",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "copies ten dwords from +0x70 to +0x148, then walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments when the text is null or empty."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_RadarDish_ParamsChanged.py::test_RadarDish_ParamsChanged_forwards_when_the_text_is_empty",
+   "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
   "Radio_Close": {
    "accepted": true,
@@ -18834,6 +18989,25 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ScrollListBox_Activate.py::test_ScrollListBox_Activate",
    "test_result": "2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared)."
+  },
+  "ScrollListBox_AddItem": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a scroll list with one existing id at index 0 and count 1; appends id 42 and text at index 1 through the 0x48-stride layout.",
+   "limitations": [
+    "One append after one existing row."
+   ],
+   "notes": "",
+   "observables": [
+    "list count and appended record"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ScrollListBox_AddItem.py::test_ScrollListBox_AddItem_appends_new_item",
+   "test_result": ""
   },
   "ScrollListBox_Deactivate": {
    "accepted": true,

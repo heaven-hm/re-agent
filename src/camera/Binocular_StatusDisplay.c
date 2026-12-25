@@ -17,38 +17,33 @@
 
 void Binocular_StatusDisplay(Binocular * binocular, void * dataPtr)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(binocular));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  int32_t * ptrVal1;
-  uint32_t event;
-  uint32_t * uintPtr3;
-
-  if (*(int32_t *)(valueB + 0x1b0) != 0) {
-    BinocularOverlay_SetPos((BinocularOverlay *)(uintptr_t)(**(uint32_t **)(valueB + 0x1c0)), (const Vec3d *)(uintptr_t)(valueB + 0x150));
-    BinocularOverlay_SetDir((BinocularOverlay *)(uintptr_t)(**(uint32_t **)(valueB + 0x1c0)), (const Vec3f *)(uintptr_t)(valueB + 0x168));
-    uintPtr3 = *(uint32_t **)(valueB + 8);
-    if ((*uintPtr3 != 0) && (uintPtr3 != (uint32_t *)0x0)) {
-      do {
-        ptrVal1 = (int32_t *)*uintPtr3;
-        if (ptrVal1 == (int32_t *)0x0) {
-          event = 0;
-        }
-        else {
-          event = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
-        }
-        (&globalData_00afa6e0)[globalData_00afa7e0] = event;
-        globalData_00afa7e0 = globalData_00afa7e0 + 1;
-        event = StatusScreen_GetEvent();
-        if ((CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr3[7]] != (CodePointer *)0x0
-           ) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(event & 0xff) * 0x180 + (uint32_t)(uint16_t)uintPtr3[7]])
-                    (uintPtr3,arg);
-        }
-        globalData_00afa7e0 = globalData_00afa7e0 + -1;
-        uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((&globalData_00afa6e0)[globalData_00afa7e0]);
-      } while (uintPtr3 != (uint32_t *)0x0);
+  rt_native_method_enter(0x00470BC0u, "Binocular_StatusDisplay", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(binocular)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((binocular)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  if (*(uint32_t *)igi_ptr((uintptr_t)(object + 0x1b0u)) != 0u) {
+    uint32_t overlay = *(uint32_t *)igi_ptr((uintptr_t)*(uint32_t *)igi_ptr((uintptr_t)(object + 0x1c0u)));
+    BinocularOverlay_SetPos((BinocularOverlay *)igi_ptr((uintptr_t)overlay), (const Vec3d *)igi_ptr((uintptr_t)(object + 0x150u)));
+    BinocularOverlay_SetDir((BinocularOverlay *)igi_ptr((uintptr_t)overlay), (const Vec3f *)igi_ptr((uintptr_t)(object + 0x168u)));
+    uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(object + 8u));
+    if (node != 0u && *(uint32_t *)igi_ptr((uintptr_t)node) != 0u) {
+    do {
+      uint32_t first = *(uint32_t *)igi_ptr((uintptr_t)node);
+      uint32_t value = 0u;
+      if (first != 0u && *(uint32_t *)igi_ptr((uintptr_t)first) != 0u)
+        value = first;
+      *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6E0u + globalData_00afa7e0 * 4u)) = value;
+      globalData_00afa7e0 = globalData_00afa7e0 + 1u;
+      uint32_t event_id = StatusScreen_GetEvent() & 0xffu;
+      uint32_t event_slot = event_id * 0x180u + (uint32_t)(uint16_t)*(uint32_t *)igi_ptr((uintptr_t)(node + 0x1cu));
+      GuestCodePointer handler = igi_guest_code_pointer(0x00A96AE0u + event_slot * 4u);
+      if (handler != 0u) {
+        uint32_t arguments[2] = { node, arg };
+        (void)igi_call_guest(handler, 2u, arguments);
+      }
+      globalData_00afa7e0 = globalData_00afa7e0 - 1u;
+      node = *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6E0u + globalData_00afa7e0 * 4u));
+    } while (node != 0u);
     }
   }
   return;
-
 }

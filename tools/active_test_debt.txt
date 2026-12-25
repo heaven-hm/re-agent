@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	217
+ceiling_active_untested	215
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -107,8 +107,7 @@ FadeOut_InitTask	no tests/native/test_FadeOut_InitTask.py and no evidence record
 FlatSky_Create	no tests/native/test_FlatSky_Create.py and no evidence record; nothing compares this body against retail
 FlatSky_Delete	no tests/native/test_FlatSky_Delete.py and no evidence record; nothing compares this body against retail
 
-# flatwater: 1
-FlatWater_Delete	no tests/native/test_FlatWater_Delete.py and no evidence record; nothing compares this body against retail
+# flatwater: 0
 
 # fx: 8
 BandFilter_Delete	no tests/native/test_BandFilter_Delete.py and no evidence record; nothing compares this body against retail
@@ -210,8 +209,7 @@ Model_Shutdown	no tests/native/test_Model_Shutdown.py and no evidence record; no
 # modelfile: 1
 ModelFile_Free	no tests/native/test_ModelFile_Free.py and no evidence record; nothing compares this body against retail
 
-# object: 5
-DynCube_UpdateSlotCounts	no tests/native/test_DynCube_UpdateSlotCounts.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
+# object: 4
 MineField_Changed	no tests/native/test_MineField_Changed.py and no evidence record; nothing compares this body against retail
 SectorObject_Delete	no tests/native/test_SectorObject_Delete.py and no evidence record; nothing compares this body against retail
 SectorObject_SetModel	no tests/native/test_SectorObject_SetModel.py and no evidence record; nothing compares this body against retail
