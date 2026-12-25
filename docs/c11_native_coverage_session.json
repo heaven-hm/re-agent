@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2715,
-  "measured_head": "int-to-ptr batch 20 branch (HumanAI_NewMoveItem activated)",
+  "active": 2701,
+  "measured_head": "merge of develop 604cbc43d with int-to-ptr batch 20",
   "measured_at": "2026-12-25",
-  "source": "build/gen/src_dispatch.c from a configure+build of the branch (g_src_active_total 2715)"
+  "source": "develop 604cbc43d session record 2700 plus this branch measured +1 (HumanAI_NewMoveItem: 2715 active at the branch head)"
  }
 }

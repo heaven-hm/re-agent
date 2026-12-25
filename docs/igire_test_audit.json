@@ -2,11 +2,11 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "6393326eace97852bd412513a1e4ec65e945e046",
-  "branch": "swarm2700/tasktype-arity-batch1",
-  "describe": "6393326ea Activate QObj_Open via TaskType_New arity fix",
-  "base": "198ff67e35ae32fc78bc5c8336afbcc913166751",
-  "develop": "a27023847193889096a3593d528707240c08a18f"
+  "head": "3166c268b1ba08c7cac1a6f7f042bc3305a2e7fb",
+  "branch": "swarm2700/camtask-init-batch1",
+  "describe": "3166c268b Merge remote-tracking branch 'origin/develop' into swarm2700/camtask-init-batch1",
+  "base": "7047fecdf05085da3067799d4f3f582d56866a69",
+  "develop": "53ef654f76783311edf7720b3a9442250a52b2a5"
  },
  "artifacts": {
   "active_list": "build/gen/active_src_files.txt",
@@ -17,16 +17,16 @@
  },
  "scope": {
   "active_natives": 2704,
-  "manifest_entries": 440,
-  "manifest_unique_names": 440,
-  "manifest_unique_addresses": 440,
+  "manifest_entries": 450,
+  "manifest_unique_names": 450,
+  "manifest_unique_addresses": 450,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2716,
+  "native_test_files": 2745,
   "module_test_files": 60,
   "runtime_test_files": 99,
-  "test_modules_total": 2875,
-  "test_modules_reaching_oracle": 2702
+  "test_modules_total": 2904,
+  "test_modules_reaching_oracle": 2731
  },
  "suite": null,
  "verified_manifest": {
@@ -4870,10 +4870,120 @@
     "retail_oracle_test": "tests/native/test_FlatWater_ParamsChanged.py",
     "ledger_status": "not_tested",
     "oracle_ok": 0
+   },
+   {
+    "name": "CarAI_IsNear",
+    "addr": "0x004260C0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/vehicle/CarAI_IsNear.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_CarAI_IsNear.py",
+    "retail_oracle_test": "tests/native/test_CarAI_IsNear.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "ComputerMap_InBounds",
+    "addr": "0x0046A970",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/menu/ComputerMap_InBounds.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_ComputerMap_InBounds.py",
+    "retail_oracle_test": "tests/native/test_ComputerMap_InBounds.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "CutScene_UnwrapAngles",
+    "addr": "0x004F4940",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/cutscene/CutScene_UnwrapAngles.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_CutScene_UnwrapAngles.py",
+    "retail_oracle_test": "tests/native/test_CutScene_UnwrapAngles.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "BoneObj_LerpVec",
+    "addr": "0x004D3160",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/anim/BoneObj_LerpVec.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_BoneObj_LerpVec.py",
+    "retail_oracle_test": "tests/native/test_BoneObj_LerpVec.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "BandFilter_SetColor",
+    "addr": "0x004A2800",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/fx/BandFilter_SetColor.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_BandFilter_SetColor.py",
+    "retail_oracle_test": "tests/native/test_BandFilter_SetColor.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "TerrainMesh_SetFog",
+    "addr": "0x0050FD20",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/render/TerrainMesh_SetFog.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_TerrainMesh_SetFog.py",
+    "retail_oracle_test": "tests/native/test_TerrainMesh_SetFog.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Matrix_SetRotZ",
+    "addr": "0x004B3BE0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/core/Matrix_SetRotZ.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Matrix_SetRotZ.py",
+    "retail_oracle_test": "tests/native/test_Matrix_SetRotZ.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "BackgroundFX_SetTransform",
+    "addr": "0x004192E0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/fx/BackgroundFX_SetTransform.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_BackgroundFX_SetTransform.py",
+    "retail_oracle_test": "tests/native/test_BackgroundFX_SetTransform.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Body_SetMass",
+    "addr": "0x004EC5E0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/Body_SetMass.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Body_SetMass.py",
+    "retail_oracle_test": "tests/native/test_Body_SetMass.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Body_SetBox",
+    "addr": "0x004ECED0",
+    "manifest": "x87_verified_functions.txt",
+    "source": "src/human/Body_SetBox.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Body_SetBox.py",
+    "retail_oracle_test": "tests/native/test_Body_SetBox.py",
+    "ledger_status": null,
+    "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 440,
-  "with_dedicated_file": 437,
+  "with_retail_oracle_test": 450,
+  "with_dedicated_file": 447,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -5314,14 +5424,24 @@
    "Graph_SetWorldPos",
    "Human_GetBonePos",
    "Smoke_Move",
-   "FlatWater_ParamsChanged"
+   "FlatWater_ParamsChanged",
+   "CarAI_IsNear",
+   "ComputerMap_InBounds",
+   "CutScene_UnwrapAngles",
+   "BoneObj_LerpVec",
+   "BandFilter_SetColor",
+   "TerrainMesh_SetFog",
+   "Matrix_SetRotZ",
+   "BackgroundFX_SetTransform",
+   "Body_SetMass",
+   "Body_SetBox"
   ]
  },
  "targets": {
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 226,
+  "without_dedicated_test_file": 218,
   "classes": {
    "PARTIALLY_TESTED": 1101,
    "NO_TEST": 1
@@ -9021,7 +9141,7 @@
    {
     "name": "FadeOutEnd_New",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_FadeOutEnd_New.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
     "retail_oracle_tests": "tests/igire/define_fade_test.py"
@@ -9213,10 +9333,10 @@
    {
     "name": "Flow_New",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Flow_New.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_core.py"
+    "retail_oracle_tests": "tests/native/test_Flow_New.py"
    },
    {
     "name": "FreeCamera_Shutdown",
@@ -9333,10 +9453,10 @@
    {
     "name": "Game_New",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Game_New.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_core.py"
+    "retail_oracle_tests": "tests/native/test_Game_New.py"
    },
    {
     "name": "Game_ParseLevelArg",
@@ -9493,7 +9613,7 @@
    {
     "name": "GlowTask_New",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_GlowTask_New.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
     "retail_oracle_tests": "tests/igire/define_fade_test.py"
@@ -13501,10 +13621,10 @@
    {
     "name": "SoundDefSound_Delete",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_SoundDefSound_Delete.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_sound.py"
+    "retail_oracle_tests": "tests/native/test_SoundDefSound_Delete.py"
    },
    {
     "name": "SoundDefSound_GetName",
@@ -13541,10 +13661,10 @@
    {
     "name": "SoundDefTriggerOnce_Delete",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_SoundDefTriggerOnce_Delete.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_sound.py"
+    "retail_oracle_tests": "tests/native/test_SoundDefTriggerOnce_Delete.py"
    },
    {
     "name": "SoundDefTriggerOnce_GetName",
@@ -13685,10 +13805,10 @@
    {
     "name": "SoundSys_NewController",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_SoundSys_NewController.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_sound.py"
+    "retail_oracle_tests": "tests/native/test_SoundSys_NewController.py"
    },
    {
     "name": "SoundSys_NewDef",
@@ -14053,7 +14173,7 @@
    {
     "name": "StationaryGun_Release",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_StationaryGun_Release.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
     "retail_oracle_tests": "tests/modules/test_world_handlers.py"
@@ -15585,7 +15705,6 @@
    "Cabinet_SetSearched",
    "Cabinet_Use",
    "CamTask_GetType",
-   "CamTask_Init",
    "CamTask_Shutdown",
    "CameraBase_Create",
    "CameraBase_Delete",
@@ -17117,6 +17236,7 @@
    "QObj_Close",
    "QObj_GetEvent",
    "QObj_GetRenderData",
+   "QObj_Open",
    "QObj_SetRenderData",
    "QTaskList_Add",
    "QTaskList_Free",
@@ -19069,112 +19189,106 @@
  "oracle_free_pass_classes": [],
  "absent_relative_to_base": [
   {
-   "path": "tests/golden/anim/BoneObj_SetOrientation.json",
+   "path": "tests/golden/anim/BoneObj_NewOrientationSource.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "dd6996ed5 Add golden vectors, abi rows, manual review and review records for the gate-fail batch 3"
+   "introduced_on_base": "da25c01b1 Align the BoneObj source fixtures with the pool layout and record the three golden vectors"
   },
   {
-   "path": "tests/golden/device/Device_SetName.json",
+   "path": "tests/golden/anim/BoneObj_NewParentSource.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "cde4a6025 Activate four gate-held natives with retail differential evidence"
+   "introduced_on_base": "da25c01b1 Align the BoneObj source fixtures with the pool layout and record the three golden vectors"
   },
   {
-   "path": "tests/golden/light/Light_PushPoint.json",
+   "path": "tests/golden/core/Matrix_SetRotZ.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "cde4a6025 Activate four gate-held natives with retail differential evidence"
+   "introduced_on_base": "ca47d9598 x87 float batch 21: activate five x87 store natives"
   },
   {
-   "path": "tests/golden/menu/InputBox_SetText.json",
+   "path": "tests/golden/fx/BackgroundFX_SetTransform.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "06342f58d Activate four gate-held menu list natives with retail evidence"
+   "introduced_on_base": "ca47d9598 x87 float batch 21: activate five x87 store natives"
   },
   {
-   "path": "tests/golden/menu/ListBox_AddItem.json",
+   "path": "tests/golden/human/Body_SetBox.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "06342f58d Activate four gate-held menu list natives with retail evidence"
+   "introduced_on_base": "ca47d9598 x87 float batch 21: activate five x87 store natives"
   },
   {
-   "path": "tests/golden/menu/PictureBox_AddItem.json",
+   "path": "tests/golden/human/Body_SetMass.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "06342f58d Activate four gate-held menu list natives with retail evidence"
+   "introduced_on_base": "ca47d9598 x87 float batch 21: activate five x87 store natives"
   },
   {
-   "path": "tests/golden/menu/TextBox_AddItem.json",
+   "path": "tests/golden/sortrender/SortRender_Init.json",
    "kind": "test module",
    "ever_committed_here": false,
-   "introduced_on_base": "06342f58d Activate four gate-held menu list natives with retail evidence"
+   "introduced_on_base": "da25c01b1 Align the BoneObj source fixtures with the pool layout and record the three golden vectors"
   },
   {
-   "path": "tests/golden/misc/Path_StripExtension.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "4445f8a1e Evidence for pointer-width batch 10: Path_StripExtension and Mtp_FindChunk"
-  },
-  {
-   "path": "tests/golden/model/Model_SetAnimDir.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "cde4a6025 Activate four gate-held natives with retail differential evidence"
-  },
-  {
-   "path": "tests/golden/model/Model_SetDir.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "cde4a6025 Activate four gate-held natives with retail differential evidence"
-  },
-  {
-   "path": "tests/golden/render/Grid_Clear.json",
-   "kind": "test module",
-   "ever_committed_here": false,
-   "introduced_on_base": "dd6996ed5 Add golden vectors, abi rows, manual review and review records for the gate-fail batch 3"
-  },
-  {
-   "path": "tests/native/test_AIDetection_Add.py",
+   "path": "tests/native/test_BackgroundFX_SetTransform.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "17e1736b5 tests: line-debt batch 10 \u2014 AIDetection_Add, Sound_AddTask, Random_Int"
+   "introduced_on_base": "ca47d9598 x87 float batch 21: activate five x87 store natives"
   },
   {
-   "path": "tests/native/test_BoneObj_SetOrientation.py",
+   "path": "tests/native/test_Body_SetBox.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "266af73bd Activate BoneObj_SetOrientation and Grid_Clear from the gate-fail bucket with differential tests"
+   "introduced_on_base": "ca47d9598 x87 float batch 21: activate five x87 store natives"
   },
   {
-   "path": "tests/native/test_Grid_Clear.py",
+   "path": "tests/native/test_Body_SetMass.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "0c5f40739 Fix the Grid_Clear fixture header so the pixel pointer sits at grid+0xC"
+   "introduced_on_base": "ca47d9598 x87 float batch 21: activate five x87 store natives"
   },
   {
-   "path": "tests/native/test_Light_PushPoint.py",
+   "path": "tests/native/test_BoneObj_NewOrientationSource.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "cde4a6025 Activate four gate-held natives with retail differential evidence"
+   "introduced_on_base": "da25c01b1 Align the BoneObj source fixtures with the pool layout and record the three golden vectors"
   },
   {
-   "path": "tests/native/test_Path_StripExtension.py",
+   "path": "tests/native/test_BoneObj_NewParentSource.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "c1208cfdb Pointer-width batch 10 (unbuilt): Path_StripExtension and Mtp_FindChunk bodies and tests"
+   "introduced_on_base": "da25c01b1 Align the BoneObj source fixtures with the pool layout and record the three golden vectors"
   },
   {
-   "path": "tests/native/test_Random_Int.py",
+   "path": "tests/native/test_Matrix_SetRotZ.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "17e1736b5 tests: line-debt batch 10 \u2014 AIDetection_Add, Sound_AddTask, Random_Int"
+   "introduced_on_base": "ca47d9598 x87 float batch 21: activate five x87 store natives"
   },
   {
-   "path": "tests/native/test_Sound_AddTask.py",
+   "path": "tests/native/test_SortRender_Init.py",
    "kind": "per-function test",
    "ever_committed_here": false,
-   "introduced_on_base": "17e1736b5 tests: line-debt batch 10 \u2014 AIDetection_Add, Sound_AddTask, Random_Int"
+   "introduced_on_base": "df3e60e78 Pass the guest handler addresses so SortRender_Init and the BoneObj source constructors can activate"
+  },
+  {
+   "path": "tests/native/test_SoundDefSound_Delete.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "28a3130ca tests: line-debt batch 11 \u2014 sound-def deletes and StationaryGun_Release"
+  },
+  {
+   "path": "tests/native/test_SoundDefTriggerOnce_Delete.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "28a3130ca tests: line-debt batch 11 \u2014 sound-def deletes and StationaryGun_Release"
+  },
+  {
+   "path": "tests/native/test_StationaryGun_Release.py",
+   "kind": "per-function test",
+   "ever_committed_here": false,
+   "introduced_on_base": "28a3130ca tests: line-debt batch 11 \u2014 sound-def deletes and StationaryGun_Release"
   }
  ]
 }

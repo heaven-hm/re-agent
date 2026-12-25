@@ -17,17 +17,14 @@
 
 uint32_t HumanAI_SendSimple(uint32_t task, uint32_t type, uint32_t flags)
 {
-  uint32_t localVar_1c [2];
-  uint32_t localVar_14;
-  uint32_t localVar_c;
-  uint32_t localVar_8;
-  uint32_t localVar_4;
+  rt_native_method_enter(0x00450D80u, "HumanAI_SendSimple", 3u, (uint64_t)(uint32_t)(task), (uint64_t)(uint32_t)(type), (uint64_t)(uint32_t)(flags));
+  uint8_t * message = igi_guest_ptr(scratch_alloc(0x1cu, 4u));
 
-  localVar_1c[0] = type;
-  localVar_4 = 0;
-  localVar_8 = 0;
-  localVar_c = 0;
-  localVar_14 = flags;
-  HumanAI_Send((Task *)(uintptr_t)(task), (AIMessage *)(uintptr_t)(localVar_1c));
+  *((uint32_t *)igi_ptr((uintptr_t)((message + 0)))) = type;
+  *((uint32_t *)igi_ptr((uintptr_t)((message + 8)))) = flags;
+  *((uint32_t *)igi_ptr((uintptr_t)((message + 0x10)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((message + 0x14)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((message + 0x18)))) = 0;
+  HumanAI_Send(((Task *)igi_ptr((uintptr_t)((task)))), ((AIMessage *)igi_ptr((uintptr_t)((message)))));
   return 0;
 }
