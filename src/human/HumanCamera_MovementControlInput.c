@@ -17,49 +17,58 @@
 
 void HumanCamera_MovementControlInput(HumanCamera * humanCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(humanCamera));
-  float floatValue1;
-  int32_t active;
-  int32_t intValue3;
+  rt_native_method_enter(0x00483390u, "HumanCamera_MovementControlInput", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanCamera)));
+  uint32_t camera = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanCamera)))));
+  uint32_t profile = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(Profile_GetActive()))));
+  __typeof__(0.0L) target;
+  __typeof__(0.0L) distance;
+  __typeof__(0.0L) pitch;
 
-  active = Profile_GetActive();
-  if (*(float *)(count + 0x114) <= *(float *)(count + 0x110)) {
-    if ((*(float *)(count + 0x114) < *(float *)(count + 0x110)) &&
-       (floatValue1 = *(float *)(count + 0x110) - 341.33334, *(float *)(count + 0x110) = floatValue1,
-       floatValue1 < *(float *)(count + 0x114))) {
-      *(uint32_t *)(count + 0x110) = *(uint32_t *)(count + 0x114);
+  distance = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x114u)));
+  target = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x110u)));
+  if (target <= distance) {
+    if (target < distance) {
+      target -= (__typeof__(0.0L))(__typeof__(0.0f))341.33334;
+      *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x110u)) = (__typeof__(0.0f))target;
+      if (target < distance) {
+        *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x110u)) = (__typeof__(0.0f))distance;
+      }
+    }
+  } else {
+    target += (__typeof__(0.0L))(__typeof__(0.0f))341.33334;
+    *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x114u)) = (__typeof__(0.0f))target;
+    if (distance < target) {
+      *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x110u)) = (__typeof__(0.0f))distance;
     }
   }
-  else {
-    floatValue1 = *(float *)(count + 0x110) + 341.33334;
-    *(float *)(count + 0x110) = floatValue1;
-    if (*(float *)(count + 0x114) < floatValue1) {
-      *(uint32_t *)(count + 0x110) = *(uint32_t *)(count + 0x114);
+  if (Game_CheatKeyDown(0x49) != 0) {
+    distance = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x114u)));
+    distance -= (__typeof__(0.0L))(__typeof__(0.0f))512.0;
+    *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x114u)) = (__typeof__(0.0f))distance;
+  }
+  if (Game_CheatKeyDown(0x51) != 0) {
+    distance = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x114u)));
+    distance += (__typeof__(0.0L))(__typeof__(0.0f))512.0;
+    *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x114u)) = (__typeof__(0.0f))distance;
+  }
+  __typeof__(0.0L) tilt = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00bc20f8u));
+  if (*(int32_t *)igi_ptr((uintptr_t)(profile + 0x538u)) != 0) {
+    tilt = -tilt;
+  }
+  pitch = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x108u)));
+  pitch = tilt * (__typeof__(0.0L))(__typeof__(0.0f))0.69813174 + pitch;
+  *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x108u)) = (__typeof__(0.0f))pitch;
+  if (-(__typeof__(0.0L))(__typeof__(0.0f))1.3089969 <= pitch) {
+    if ((__typeof__(0.0L))(__typeof__(0.0f))1.3089969 < pitch) {
+      *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x108u)) = 0x3fa78d36u;
     }
+  } else {
+    *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x108u)) = 0xbfa78d36u;
   }
-  intValue3 = Game_CheatKeyDown((int)(0x49));
-  if (intValue3 != 0) {
-    *(float *)(count + 0x114) = *(float *)(count + 0x114) - 512.0;
-  }
-  intValue3 = Game_CheatKeyDown((int)(0x51));
-  if (intValue3 != 0) {
-    *(float *)(count + 0x114) = *(float *)(count + 0x114) + 512.0;
-  }
-  floatValue1 = globalData_00bc20f8;
-  if (*(int32_t *)(active + 0x538) != 0) {
-    floatValue1 = -globalData_00bc20f8;
-  }
-  floatValue1 = floatValue1 * 0.69813174 + *(float *)(count + 0x108);
-  *(float *)(count + 0x108) = floatValue1;
-  if (-1.3089969 <= floatValue1) {
-    if (1.3089969 < floatValue1) {
-      *(uint32_t *)(count + 0x108) = 0x3fa78d36;
-    }
-  }
-  else {
-    *(uint32_t *)(count + 0x108) = 0xbfa78d36;
-  }
-  *(float *)(count + 0x10c) = globalData_00bc20f4 * -0.69813174 + *(float *)(count + 0x10c);
+  __typeof__(0.0L) yaw = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x10cu)));
+  yaw += (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)0x00bc20f4u)) *
+         -(__typeof__(0.0L))(__typeof__(0.0f))0.69813174;
+  *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x10cu)) = (__typeof__(0.0f))yaw;
   return;
 
 }
