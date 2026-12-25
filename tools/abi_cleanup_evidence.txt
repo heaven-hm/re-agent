@@ -1108,3 +1108,4 @@ RadarDish_ParamsChanged	0x00449180	cdecl	c3 (`ret`) at 0044921A -- cdecl return 
 Building_WorldRemove	0x00448A90	cdecl	c3 (`ret`) at 00448B45 -- cdecl return with no immediate; the callee pops no arguments
 Binocular_StatusDisplay	0x00470BC0	cdecl	c3 (`ret`) at 00470C7B -- cdecl return with no immediate; the callee pops no arguments
 MenuManager_Refresh	0x00417590	cdecl	c3 (`ret`) at 00417627 -- cdecl return with no immediate; the callee pops no arguments
+Qvm_Init	0x004BD430	cdecl	c3 at 0x004BD726 -- `ret` with no immediate, cdecl (void Qvm_Init(void))

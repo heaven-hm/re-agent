@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1141 |
-| - oracle bucket | 1141 |
+| VERIFIED (total) | 1142 |
+| - oracle bucket | 1142 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1141 |
+| VERIFIED | 1142 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13768,6 +13768,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Qvm_Init` @ `0x004BD430`
+
+- Source: `src/qtask/Qvm_Init.c`
+- Test: `tests/native/test_Qvm_Init.py::test_Qvm_Init_installs_the_opcode_handlers`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BD430: push ebx/esi/edi; two nested loops calling 0x4BD3D0 (Qvm_SetHandler) with the default Qvm_OpNotImplemented address 0x004BC950; then the slot-0 0x004BEC90 and slot-1 0x004BECB0 defaults and the specific handlers; ret at 0x004BD726.
+- Fixture provenance: tests/native/test_Qvm_Init.py seeds the zeroed 0x500-byte QVM handler table at 0x00A96108 and watches it, so every opcode/slot handler word written by the two default loops and the specific registrations is compared byte for byte.
+- Observables compared: the QVM handler table at 0x00A96108 (opcode/slot words for the 0x31 opcodes and 4 slots) versus retail
+- Side effects: f, i, l, l, s,  , t, h, e,  , Q, V, M,  , h, a, n, d, l, e, r,  , t, a, b, l, e,  , w, i, t, h,  , t, h, e,  , d, e, f, a, u, l, t,  , a, n, d,  , s, p, e, c, i, f, i, c,  , o, p, c, o, d, e,  , h, a, n, d, l, e, r, s
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one handler given another recovered function (mem@00A96150 src=004BE8B0 retail=004BE870) and the slot loop bound lowered to 3 (mem@00A96114 src=00000000 retail=004BC950).
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the 51 bare handler names passed to Qvm_SetHandler were replaced by (void *)igi_ptr((uintptr_t)igi_guest_function("Name")), the 32-bit guest addresses retail pushes before each call at 0x004BD3D0.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13870,7 +13882,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2538 retail-evidenced functions; only the entries
+1. Manually inspect the 2539 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
