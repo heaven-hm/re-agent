@@ -17,46 +17,42 @@
 
 uint32_t AIFunction_IsEventBehind(uint32_t * param1)
 {
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-  int32_t intValue3;
-  uint8_t ** uintPtrPtr4;
-  uint8_t * localVar_20 [7];
+  rt_native_method_enter(0x0044E860u, "AIFunction_IsEventBehind", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(param1)));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)param1);
+  uint8_t * state = (uint8_t *)igi_ptr((uintptr_t)globalData_005bda58);
+  uint32_t node = *((uint32_t *)igi_ptr((uintptr_t)*((uint32_t *)igi_ptr((uintptr_t)0x005bda60u))));
+  uint32_t next;
+  union { __typeof__(1.0) value; uint64_t bits; } nx, ny, nz, sx, sy, sz;
+  __typeof__(1.0) behind;
+  int32_t isBehind = 0;
 
-  uintPtr1 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60));
-  uintPtr2 = *(uint32_t **)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda60));
-  while( true ) {
-    if (uintPtr2 == (uint32_t *)0x0) {
-      localVar_20[0] = (uint8_t *)0x0;
-      localVar_20[2] = (uint8_t *)0x0;
-      localVar_20[3] = (uint8_t *)0x0;
-      localVar_20[4] = &globalData_00567c74;
-      uintPtrPtr4 = localVar_20;
-      for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
-        *param1 = *uintPtrPtr4;
-        uintPtrPtr4 = uintPtrPtr4 + 1;
-        param1 = param1 + 1;
-      }
-      return 0;
+  if (node == 0u) {
+    next = 0u;
+  } else {
+    next = *((uint32_t *)igi_ptr((uintptr_t)node));
+  }
+  while (next != 0u) {
+    nx.bits = *((uint64_t *)igi_ptr((uintptr_t)(node + 0x10)));
+    ny.bits = *((uint64_t *)igi_ptr((uintptr_t)(node + 0x18)));
+    nz.bits = *((uint64_t *)igi_ptr((uintptr_t)(node + 0x20)));
+    sx.bits = *((uint64_t *)igi_ptr((uintptr_t)(state + 0x38)));
+    sy.bits = *((uint64_t *)igi_ptr((uintptr_t)(state + 0x40)));
+    sz.bits = *((uint64_t *)igi_ptr((uintptr_t)(state + 0x48)));
+    behind = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(state + 0x7c)))) * (nx.value - sx.value)
+           + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(state + 0x88)))) * (ny.value - sy.value)
+           + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(state + 0x94)))) * (nz.value - sz.value);
+    if (!(behind >= 0.0)) {
+      isBehind = 1;
+      break;
     }
-    if ((double)*(float *)(globalData_005bda58 + 0x88) *
-        (*(double *)(uintPtr1 + 6) - *(double *)(globalData_005bda58 + 0x40)) +
-        (double)*(float *)(globalData_005bda58 + 0x7c) *
-        (*(double *)(uintPtr1 + 4) - *(double *)(globalData_005bda58 + 0x38)) +
-        (double)*(float *)(globalData_005bda58 + 0x94) *
-        (*(double *)(uintPtr1 + 8) - *(double *)(globalData_005bda58 + 0x48)) < 0.0) break;
-    uintPtr1 = uintPtr2;
-    uintPtr2 = (uint32_t *)*uintPtr2;
+    node = next;
+    next = *((uint32_t *)igi_ptr((uintptr_t)node));
   }
-  localVar_20[0] = (uint8_t *)0x1;
-  localVar_20[2] = (uint8_t *)0x0;
-  localVar_20[3] = (uint8_t *)0x3ff00000;
-  localVar_20[4] = &globalData_00567c74;
-  uintPtrPtr4 = localVar_20;
-  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *param1 = *uintPtrPtr4;
-    uintPtrPtr4 = uintPtrPtr4 + 1;
-    param1 = param1 + 1;
-  }
-  return 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x00))) = (uint32_t)isBehind;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x04))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x08))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x0c))) = isBehind != 0 ? 0x3ff00000u : 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x10))) = 0x00567c74u;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x14))) = 0u;
+  return igi_guest_addr(((const void *)igi_ptr((uintptr_t)(param1))));
 }
