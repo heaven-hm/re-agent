@@ -81,6 +81,9 @@ class DiffResult:
     # recorder never has to reconstruct seeding it did not see.
     compared_args: tuple[int, ...] | None = None
     compared_regions: dict[int, bytes] | None = None
+    # True when the harness compared the return as an offset in each side's own
+    # heap arena rather than as an address (Harness.check(normalise_heap_ptr=...)).
+    heap_pointer_normalised: bool = False
 
 
 def find_igi1_binary() -> Path:
