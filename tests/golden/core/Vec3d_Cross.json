@@ -1,0 +1,151 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Vec3d_Cross_cross_product_of_integer_triples-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000008c0000000000000184000000000000008c0"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "000000000000f03f00000000000000400000000000000840"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "000000000000104000000000000014400000000000001840"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "eee738ba845ee446e344eb4f458aac123ce12d80a7a5bcac332dde80dbb36ab1",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432,
+     11542528
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "000000000000f03f00000000000000400000000000000840"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "000000000000104000000000000014400000000000001840"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Cross:0",
+    "test_node": "tests/native/test_Vec3d_Cross.py::test_Vec3d_Cross_cross_product_of_integer_triples"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3d_Cross_cross_product_of_binary_fractions-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "000000000000e83f0000000000001a400000000000000f40"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "000000000000e03f000000000000f4bf0000000000000040"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0000000000000840000000000000d03f000000000000f0bf"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0eb6f9761e21e24ae2f599df7736ca0b04f2393cfb52f0e3caacc924d91ed1cd",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432,
+     11542528
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "000000000000e03f000000000000f4bf0000000000000040"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0000000000000840000000000000d03f000000000000f0bf"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3d_Cross:1",
+    "test_node": "tests/native/test_Vec3d_Cross.py::test_Vec3d_Cross_cross_product_of_binary_fractions"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "90a610a0f100802591f1fa24229bf49783f92754be498ce2f83f91c809cdee6d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:20:51Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "073eaf1e3cb436ae54146223bdf4e16921526315b866ac3f12d32fc5ed692116",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@76625bdc9"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4927888,
+  "arg_is_ptr": [
+   0,
+   1,
+   2
+  ],
+  "module": "core",
+  "nargs": 3,
+  "ret_mask": 0,
+  "signature": "void Vec3d_Cross(Vec3d * vec3D, const Vec3d * vec3D2, const Vec3d * vec3D3)",
+  "source": "src/core/Vec3d_Cross.c",
+  "symbol": "Vec3d_Cross"
+ }
+}

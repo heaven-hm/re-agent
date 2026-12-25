@@ -155,7 +155,7 @@ EVIDENCE_BATCH_NAMES = [
 
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
-    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval', 'HitZone_ClearHit', 'Regex_Push', 'Regex_Pop', 'MenuManager_SetFocus', 'SectorObject_MatchLightmaps', 'Particle2D_Remove', 'SlideBar_SetRange', 'GlobalLightKeyframe_Delete', 'TransparencyList_Start'}
+    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval', 'HitZone_ClearHit', 'Regex_Push', 'Regex_Pop', 'MenuManager_SetFocus', 'SectorObject_MatchLightmaps', 'Particle2D_Remove', 'SlideBar_SetRange', 'GlobalLightKeyframe_Delete', 'TransparencyList_Start', 'Script_GetArgInt', 'AnimData_ArgCount', 'RocketPod_ParseArgs', 'HumanAI_FreeParam', 'Anim_GetId'}
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
@@ -169,6 +169,13 @@ GUEST_COMPARED_NAMES = (
         "SoundDefGroup_Create",
         "DynCube_UpdateSlotCounts",
         *SOUND_FINDS,
+    }
+    | {
+        "GraphStream_WriteUInt",
+        "GraphStream_WriteUShort",
+        "GraphStream_WriteShort",
+        "GraphStream_WriteDouble",
+        "GraphStream_WriteVec3d",
     }
 )
 
@@ -390,6 +397,36 @@ def test_ai_target_remove_guest_parity(emu: Emu) -> None:
 def test_status_screen_get_action_sprites_guest_parity(emu: Emu) -> None:
     emu.reset()
     _assert_guest_identical(emu, "StatusScreen_GetActionSprites", [])
+
+
+GRAPHSTREAM_WRITES = [
+    ("GraphStream_WriteUInt", 0x11223344, 0),
+    ("GraphStream_WriteUShort", 0xBEEF, 0),
+    ("GraphStream_WriteShort", 0xFFFE, 0),
+    ("GraphStream_WriteDouble", 0x11223344, 0x3FF00000),
+    ("GraphStream_WriteVec3d", 0, 0),
+]
+
+
+@pytest.mark.parametrize("name,low,high", GRAPHSTREAM_WRITES, ids=[n for n, _, _ in GRAPHSTREAM_WRITES])
+def test_graphstream_write_guest_parity(emu: Emu, name: str, low: int, high: int) -> None:
+    emu.reset()
+    for slot in (0x009436C0, 0x009436C4, 0x009436C8, 0x009436E4):
+        emu.u32(slot, 0x0048F1B0)
+    emu.u32(0x005C8BF8, 0)
+    file_desc = emu.alloc(4)
+    emu.u32(file_desc, 0)
+    stream = emu.alloc(8)
+    emu.u32(stream, 0)
+    emu.u32(stream + 4, file_desc)
+    if name == "GraphStream_WriteVec3d":
+        vector = emu.alloc(24)
+        emu.write(vector, bytes(range(1, 25)))
+        _assert_guest_identical(emu, name, [stream, vector])
+    elif name == "GraphStream_WriteDouble":
+        _assert_guest_identical(emu, name, [stream, low, high])
+    else:
+        _assert_guest_identical(emu, name, [stream, low])
 
 
 @pytest.mark.parametrize("name, slot_global", EVENT_SLOT_GETTERS)
@@ -832,3 +869,43 @@ def test_transparency_list_start_guest_parity(emu: Emu) -> None:
     emu.u32(node + 0xC, state); emu.u32(state + 0x6C, 0x10)
     emu.u32(state + 0x70, 0x20); emu.u32(state + 0x74, 0x30); emu.u32(state + 0x78, 0x40)
     _assert_guest_identical(emu, "TransparencyList_Start", [node])
+
+
+def test_script_get_arg_int_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    args = emu.alloc(0x20); arr = emu.alloc(0x20); expr = emu.alloc(0x20)
+    emu.u32(args + 8, arr); emu.u32(arr + 4, expr)
+    emu.write(expr, b"\x01\x00" + bytes(6) + struct.pack("<I", 7))
+    _assert_guest_identical(emu, "Script_GetArgInt", [args, 1])
+
+
+def test_anim_data_arg_count_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    msg = emu.alloc(0x20); args = emu.alloc(0x20); arr = emu.alloc(0x20); expr = emu.alloc(0x20)
+    emu.u32(msg + 4, 1); emu.u32(msg + 8, args); emu.u32(args + 8, arr); emu.u32(arr + 4, expr)
+    emu.write(expr, b"\x01\x00" + bytes(6) + struct.pack("<I", 7))
+    _assert_guest_identical(emu, "AnimData_ArgCount", [0, msg])
+
+
+def test_rocket_pod_parse_args_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    part = emu.alloc(0x20); out = emu.alloc(4); args = emu.alloc(0x20); arr = emu.alloc(0x20); expr = emu.alloc(0x20)
+    emu.u32(part, out); emu.u32(part + 4, args); emu.u32(part + 8, 1)
+    emu.u32(args + 8, arr); emu.u32(arr + 4, expr)
+    emu.write(expr, b"\x01\x00" + bytes(6) + struct.pack("<I", 7))
+    _assert_guest_identical(emu, "RocketPod_ParseArgs", [0, part])
+
+
+def test_human_ai_free_param_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    ai = emu.alloc(0x1600); node = emu.alloc(8)
+    emu.u32(ai + 0x1508 + 8, ai + 0x1508 + 4)
+    _assert_guest_identical(emu, "HumanAI_FreeParam", [ai, node])
+
+
+def test_anim_get_id_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    obj = emu.alloc(0x20); table = emu.alloc(0x90); node = emu.alloc(0x40); ptr = emu.alloc(0x20); inst = emu.alloc(0x10)
+    emu.u32(obj + 8, table); emu.u32(table + 4, 0x30000); emu.u32(table + 0x80, node)
+    emu.u32(node + 0x24, 1); emu.u32(node + 0x28, ptr); emu.u32(ptr + 0x10, inst); emu.u32(inst + 4, 0x99)
+    _assert_guest_identical(emu, "Anim_GetId", [obj, 0])

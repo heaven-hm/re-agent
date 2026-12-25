@@ -17,46 +17,43 @@
 
 AIEvent * HumanAI_NewEvent(HumanAI * humanAI, AIMessage * aiMessage)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
-  int32_t * matrix = (int32_t *)igi_ptr((uintptr_t)(aiMessage));
-  int32_t * ptrVal1;
-  int32_t intValue2;
-  int32_t * ptrVal3;
-  int32_t * ptrVal4;
-
-  ptrVal1 = *((int32_t **)igi_ptr((uintptr_t)((aiState + 0x810))));
-  if ((*ptrVal1 == 0) || (ptrVal1 == (int32_t *)0x0)) {
-    return (AIEvent *)((int32_t *)0x0);
+  rt_native_method_enter(0x00450520u, "HumanAI_NewEvent", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiMessage)));
+  uint32_t ai_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  uint32_t message_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((aiMessage)))));
+  uint32_t event_address = *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x810u)));
+  if (event_address == 0u) {
+    return (AIEvent *)0;
   }
-  List_Remove((Node *)(uintptr_t)(ptrVal1));
-  ptrVal1[1] = 0;
-  *ptrVal1 = 0;
-  ptrVal1[2] = *matrix;
-  ptrVal1[3] = matrix[1];
-  if (((int32_t *)igi_ptr((uintptr_t)(matrix[4]))) != (int32_t *)0x0) {
-    ptrVal3 = ((int32_t *)igi_ptr((uintptr_t)(matrix[4])));
-    ptrVal4 = ptrVal1 + 4;
-    for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
-      *ptrVal4 = *ptrVal3;
-      ptrVal3 = ptrVal3 + 1;
-      ptrVal4 = ptrVal4 + 1;
+  if (*((uint32_t *)igi_ptr((uintptr_t)(event_address))) == 0u) {
+    return (AIEvent *)0;
+  }
+  List_Remove((Node *)igi_ptr((uintptr_t)(event_address)));
+  *((uint32_t *)igi_ptr((uintptr_t)(event_address + 4u))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(event_address))) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)(event_address + 8u))) = *((uint32_t *)igi_ptr((uintptr_t)(message_address)));
+  *((uint32_t *)igi_ptr((uintptr_t)(event_address + 0xcu))) = *((uint32_t *)igi_ptr((uintptr_t)(message_address + 4u)));
+  uint32_t payload_block = *((uint32_t *)igi_ptr((uintptr_t)(message_address + 0x10u)));
+  if (payload_block != 0u) {
+    for (uint32_t word_index = 0u; word_index < 6u; word_index = word_index + 1u) {
+      *((uint32_t *)igi_ptr((uintptr_t)(event_address + 0x10u + word_index * 4u))) =
+          *((uint32_t *)igi_ptr((uintptr_t)(payload_block + word_index * 4u)));
     }
   }
-  if (matrix[6] == 0) {
-    ptrVal1[0xb] = 0;
+  uint32_t owner_task = *((uint32_t *)igi_ptr((uintptr_t)(message_address + 0x18u)));
+  if (owner_task != 0u) {
+    *((uint32_t *)igi_ptr((uintptr_t)(event_address + 0x2cu))) =
+        (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(TaskRef_Add((Task *)igi_ptr((uintptr_t)(owner_task)))))));
+  } else {
+    *((uint32_t *)igi_ptr((uintptr_t)(event_address + 0x2cu))) = 0u;
   }
-  else {
-    intValue2 = TaskRef_Add((Task *)(uintptr_t)(matrix[6]));
-    ptrVal1[0xb] = intValue2;
+  uint32_t target_task = *((uint32_t *)igi_ptr((uintptr_t)(message_address + 0x14u)));
+  if (target_task != 0u) {
+    *((uint32_t *)igi_ptr((uintptr_t)(event_address + 0x28u))) =
+        (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(TaskRef_Add((Task *)igi_ptr((uintptr_t)(target_task)))))));
+  } else {
+    *((uint32_t *)igi_ptr((uintptr_t)(event_address + 0x28u))) = 0u;
   }
-  if (matrix[5] == 0) {
-    ptrVal1[10] = 0;
-  }
-  else {
-    intValue2 = TaskRef_Add((Task *)(uintptr_t)(matrix[5]));
-    ptrVal1[10] = intValue2;
-  }
-  *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x8e0)) = *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x8e0)) + 1;
-  return (AIEvent *)(ptrVal1);
-
+  *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x8e0u))) =
+      *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x8e0u))) + 1u;
+  return (AIEvent *)igi_ptr((uintptr_t)(event_address));
 }

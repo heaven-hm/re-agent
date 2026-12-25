@@ -17,68 +17,52 @@
 
 void Dirlight_AddVertexLight(Dirlight * dirlight, VertexLightArg * vertexLightArg)
 {
-  int32_t delta = (int32_t)igi_guest_addr((const void *)(dirlight));
-  int32_t * arg = (int32_t *)igi_ptr((uintptr_t)(vertexLightArg));
-  int32_t intValue1;
-  int32_t intValue2;
-  float * floatPtr3;
-  float * floatPtr4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  int32_t * ptrVal8;
-  int32_t intValue9;
-  int32_t * ptrVal10;
-  float stackFloat_24;
-  float stackFloat_20;
-  float stackFloat_1c;
+  rt_native_method_enter(0x00526150u, "Dirlight_AddVertexLight", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dirlight)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vertexLightArg)));
+  uint32_t light = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dirlight)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vertexLightArg)))));
+  uint32_t light_context = *(uint32_t *)igi_ptr((uintptr_t)(arg + 4u));
+  uint32_t base = *(uint32_t *)igi_ptr((uintptr_t)(light_context + 0xc8u));
+  uint32_t index = *(uint32_t *)igi_ptr((uintptr_t)arg);
+  uint32_t entry = base + index * 12u + 4u;
+  uint32_t count = *(uint32_t *)igi_ptr((uintptr_t)(entry + 8u));
+  __typeof__(0.0L) color_x = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(light + 0x30u)));
+  __typeof__(0.0L) color_y = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(light + 0x34u)));
+  __typeof__(0.0L) color_z = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(light + 0x38u)));
+  uint32_t model = *(uint32_t *)igi_ptr((uintptr_t)(light_context + 0x88u));
+  __typeof__(0.0L) factor = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(model + 8u))) *
+                            (__typeof__(0.0L))(__typeof__(0.0f))0.00024414062;
 
-  ptrVal8 = arg;
-  ptrVal10 = (int32_t *)(*(int32_t *)(arg[1] + 200) + 4 + *arg * 0xc);
-  arg = (int32_t *)0x0;
-  do {
-    if (arg == (int32_t *)0x0) {
-      stackFloat_24 = *(float *)(delta + 0x30);
-      stackFloat_20 = *(float *)(delta + 0x34);
-      stackFloat_1c = *(float *)(delta + 0x38);
+  factor = factor + factor;
+  factor = factor * factor;
+  color_x = factor * color_x;
+  color_y = factor * color_y;
+  color_z = factor * color_z;
+  if ((int32_t)count > 0) {
+    uint32_t weights = *(uint32_t *)igi_ptr((uintptr_t)entry);
+    uint32_t targets = *(uint32_t *)igi_ptr((uintptr_t)(entry + 4u));
+    uint32_t pointers_a = *(uint32_t *)igi_ptr((uintptr_t)(arg + 8u));
+    uint32_t pointers_b = *(uint32_t *)igi_ptr((uintptr_t)(arg + 12u));
+    for (uint32_t item = 0; item < count; item++) {
+      __typeof__(0.0L) weight = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(weights + item * 4u)));
+      __typeof__(0.0L) value_x = color_x * weight;
+      __typeof__(0.0L) value_y = color_y * weight;
+      __typeof__(0.0L) value_z = color_z * weight;
+      uint32_t target = *(uint32_t *)igi_ptr((uintptr_t)(targets + item * 4u));
+      uint32_t target_a = *(uint32_t *)igi_ptr((uintptr_t)(pointers_a + target * 4u));
+      uint32_t target_b = *(uint32_t *)igi_ptr((uintptr_t)(pointers_b + target * 4u));
+      value_y = value_y + value_y;
+      value_z = value_z + value_z;
+      value_x = (value_x + value_x) * (__typeof__(0.0L))(__typeof__(0.0f))0.5;
+      for (uint32_t component = 0; component < 3u; component++) {
+        __typeof__(0.0L) existing = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(target_a + component * 4u)));
+        __typeof__(0.0L) add = component == 0u ? value_x : (component == 1u ? value_y * (__typeof__(0.0L))(__typeof__(0.0f))0.5
+                                                                             : value_z * (__typeof__(0.0L))(__typeof__(0.0f))0.5);
+        *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(target_a + component * 4u)) = (__typeof__(0.0f))(existing + add);
+        existing = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(target_b + component * 4u)));
+        *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(target_b + component * 4u)) = (__typeof__(0.0f))(existing + add);
+      }
     }
-    else if (arg == (int32_t *)0x1) {
-      stackFloat_24 = *(float *)(delta + 0x3c);
-      stackFloat_20 = *(float *)(delta + 0x40);
-      stackFloat_1c = *(float *)(delta + 0x44);
-    }
-    intValue9 = 0;
-    floatValue5 = *(float *)(*(int32_t *)(ptrVal8[1] + 0x88) + 8) * 0.00024414062;
-    intValue1 = ptrVal10[2];
-    floatValue5 = floatValue5 + floatValue5;
-    floatValue5 = floatValue5 * floatValue5;
-    stackFloat_24 = floatValue5 * stackFloat_24;
-    stackFloat_20 = floatValue5 * stackFloat_20;
-    stackFloat_1c = floatValue5 * stackFloat_1c;
-    if (0 < intValue1) {
-      do {
-        intValue2 = *ptrVal10;
-        floatValue5 = stackFloat_24 * *(float *)(intValue2 + intValue9 * 4);
-        floatValue6 = stackFloat_20 * *(float *)(intValue2 + intValue9 * 4);
-        floatValue7 = stackFloat_1c * *(float *)(intValue2 + intValue9 * 4);
-        intValue2 = *(int32_t *)(ptrVal10[1] + intValue9 * 4);
-        intValue9 = intValue9 + 1;
-        floatPtr3 = *(float **)(ptrVal8[2] + intValue2 * 4);
-        floatPtr4 = *(float **)(ptrVal8[3] + intValue2 * 4);
-        floatValue6 = floatValue6 + floatValue6;
-        floatValue7 = floatValue7 + floatValue7;
-        floatValue5 = (floatValue5 + floatValue5) * 0.5;
-        *floatPtr3 = floatValue5 + *floatPtr3;
-        floatPtr3[1] = floatValue6 * 0.5 + floatPtr3[1];
-        floatPtr3[2] = floatValue7 * 0.5 + floatPtr3[2];
-        *floatPtr4 = floatValue5 + *floatPtr4;
-        floatPtr4[1] = floatValue6 * 0.5 + floatPtr4[1];
-        floatPtr4[2] = floatValue7 * 0.5 + floatPtr4[2];
-      } while (intValue9 < intValue1);
-    }
-    ptrVal10 = ptrVal10 + 3;
-    arg = (int32_t *)((int32_t)arg + 1);
-  } while ((int32_t)arg < 1);
+  }
   return;
 
 }

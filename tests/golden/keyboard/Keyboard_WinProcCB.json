@@ -1,0 +1,223 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12750464,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a805a"
+     },
+     {
+      "addr": 12750494,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f02007d77af56c37f30e96d358d99f9b6869538e8e8790d2e891b74455411cdf",
+   "inputs": {
+    "args": [
+     0,
+     256,
+     65,
+     1966080
+    ],
+    "mem": [
+     {
+      "addr": 12750464,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_WinProcCB:0",
+    "test_node": "tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12750464,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a805a"
+     },
+     {
+      "addr": 12750494,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b0caa3a0520a464c34b01c84a581116f77ed246929e069632bc162012f2bcc56",
+   "inputs": {
+    "args": [
+     0,
+     260,
+     65,
+     1966080
+    ],
+    "mem": [
+     {
+      "addr": 12750464,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_WinProcCB:1",
+    "test_node": "tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte-2",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12750464,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a005a"
+     },
+     {
+      "addr": 12750494,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fa0f46b5d868f1497a8e3d3988a50be58e877aa3d68635145ffd01b20afca8b9",
+   "inputs": {
+    "args": [
+     0,
+     257,
+     65,
+     1966080
+    ],
+    "mem": [
+     {
+      "addr": 12750464,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_WinProcCB:2",
+    "test_node": "tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte-3",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12750464,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a005a"
+     },
+     {
+      "addr": 12750494,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "814a2a39e003086f79b7bfe34fb707c1d4ce0a699b1f14caa05f9337f8e28a3b",
+   "inputs": {
+    "args": [
+     0,
+     261,
+     65,
+     1966080
+    ],
+    "mem": [
+     {
+      "addr": 12750464,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_WinProcCB:3",
+    "test_node": "tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "54e9622484bddf4716ffe8ecf74bc6ef92de92113be1b7b0ca6e03ee3dfc92d3",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:04:12Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "ab5b28c823e32f4385580cfc5bd5fcfe3135e2c003ebd4607dba114af0fad98e",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@76625bdc9"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4784416,
+  "arg_is_ptr": [],
+  "module": "keyboard",
+  "nargs": 4,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/keyboard/Keyboard_WinProcCB.c",
+  "symbol": "Keyboard_WinProcCB"
+ }
+}

@@ -17,8 +17,8 @@
 
 const char * Path_SkipDevice(const char * text)
 {
+  rt_native_method_enter(0x004B1E70u, "Path_SkipDevice", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
   uint32_t path = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
-  Path_CopyNoDevice(((char *)igi_ptr((uintptr_t)((0)))), (int)(0), ((const char *)igi_ptr((uintptr_t)((path)))));
-  return ((const char *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
+  return Path_CopyNoDevice(((char *)igi_ptr((uintptr_t)((0)))), (int)(0), ((const char *)igi_ptr((uintptr_t)((path)))));
 
 }

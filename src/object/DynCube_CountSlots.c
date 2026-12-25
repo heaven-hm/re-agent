@@ -17,36 +17,24 @@
 
 void DynCube_CountSlots(Terrain * terrain, DynCubeNode * dynCubeNode)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(terrain));
-  int32_t node = (int32_t)igi_guest_addr((const void *)(dynCubeNode));
-  int16_t * shortPtr1;
-  int32_t intValue2;
-  int32_t intValue3;
-  int32_t * ptrVal4;
-  int32_t intValue5;
-  int32_t intValue6;
-
-  ptrVal4 = ((int32_t *)igi_ptr((uintptr_t)((node + 0xc))));
-  intValue6 = 8;
-  do {
-    if (*ptrVal4 != 0) {
-      ((uint32_t (*)())DynCube_CountSlots)(task,*ptrVal4);
+  rt_native_method_enter(0x004CE530u, "DynCube_CountSlots", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(terrain)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dynCubeNode)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((terrain)))));
+  uint32_t node = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dynCubeNode)))));
+  for (uint32_t child_index = 0; child_index < 8u; child_index++) {
+    uint32_t child = *(uint32_t *)igi_ptr((uintptr_t)(node + 0xcu + child_index * 4u));
+    if (child != 0u)
+      DynCube_CountSlots((Terrain *)igi_ptr((uintptr_t)task), (DynCubeNode *)igi_ptr((uintptr_t)child));
+  }
+  uint32_t cell_index = *(uint32_t *)igi_ptr((uintptr_t)(node + 0x34u));
+  uint32_t object = *(uint32_t *)igi_ptr((uintptr_t)(node + 0x2cu));
+  while (object != 0u) {
+    uint16_t event_type = *(uint16_t *)igi_ptr((uintptr_t)(object + 0x1cu));
+    for (uint32_t slot = 0; slot < 0xfeu; slot++) {
+      uint32_t mask_word = *(uint32_t *)igi_ptr((uintptr_t)(0x00A96AE0u + (event_type + 0x180u * slot) * 4u));
+      uint16_t *count = (uint16_t *)igi_ptr((uintptr_t)(task + 0x118u + (slot + cell_index * 0xfeu) * 2u));
+      *count = (uint16_t)(*count + ((mask_word != 0u) ? 1u : 0u));
     }
-    ptrVal4 = ptrVal4 + 1;
-    intValue6 = intValue6 + -1;
-  } while (intValue6 != 0);
-  for (intValue6 = *((int32_t *)igi_ptr((uintptr_t)((node + 0x2c)))); intValue6 != 0; intValue6 = *((int32_t *)igi_ptr((uintptr_t)((intValue6 + 0x58))))) {
-    intValue2 = 0;
-    intValue5 = 0;
-    intValue3 = 0xfe;
-    do {
-      shortPtr1 = ((int16_t *)igi_ptr((uintptr_t)((task + 0x118 + (intValue2 + *(int32_t *)(node + 0x34) * 0xfe) * 2))));
-      *shortPtr1 = *shortPtr1 + (uint16_t)((&globalData_00a96ae0)[(uint32_t)*((uint16_t *)igi_ptr((uintptr_t)((intValue6 + 0x1c)))) + intValue5] != 0);
-      intValue2 = intValue2 + 1;
-      intValue5 = intValue5 + 0x180;
-      intValue3 = intValue3 + -1;
-    } while (intValue3 != 0);
+    object = *(uint32_t *)igi_ptr((uintptr_t)(object + 0x58u));
   }
   return;
-
 }

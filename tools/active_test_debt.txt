@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	237
+ceiling_active_untested	232
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -36,11 +36,10 @@ GuardGenerator_Changed	no tests/native/test_GuardGenerator_Changed.py and no evi
 GuardGenerator_Close	no tests/native/test_GuardGenerator_Close.py and no evidence record; nothing compares this body against retail
 GuardTemplate_New	no tests/native/test_GuardTemplate_New.py and no evidence record; nothing compares this body against retail
 
-# anim: 10
+# anim: 9
 AnimCam_Run	no tests/native/test_AnimCam_Run.py and no evidence record; nothing compares this body against retail
 AnimSound_Fire	no tests/native/test_AnimSound_Fire.py and no evidence record; nothing compares this body against retail
 AnimTask_Close	no tests/native/test_AnimTask_Close.py and no evidence record; nothing compares this body against retail
-AnimTask_Seek	no tests/native/test_AnimTask_Seek.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 AnimTrigger_ParseConfigFile	no tests/native/test_AnimTrigger_ParseConfigFile.py and no evidence record; nothing compares this body against retail
 BoneMagicObj_Delete	no tests/native/test_BoneMagicObj_Delete.py and no evidence record; nothing compares this body against retail
 BoneMagicObj_ReadArgs	no tests/native/test_BoneMagicObj_ReadArgs.py and no evidence record; nothing compares this body against retail
@@ -115,9 +114,8 @@ FlatSky_Delete	no tests/native/test_FlatSky_Delete.py and no evidence record; no
 # flatwater: 1
 FlatWater_Delete	no tests/native/test_FlatWater_Delete.py and no evidence record; nothing compares this body against retail
 
-# fx: 10
+# fx: 9
 BandFilter_Delete	no tests/native/test_BandFilter_Delete.py and no evidence record; nothing compares this body against retail
-BulletHole_Delete	no tests/native/test_BulletHole_Delete.py and no evidence record; nothing compares this body against retail
 GlowTask_New	no tests/native/test_GlowTask_New.py and no evidence record; nothing compares this body against retail
 HazeLayer_Delete	no tests/native/test_HazeLayer_Delete.py and no evidence record; nothing compares this body against retail
 LightmapTex_Free	no tests/native/test_LightmapTex_Free.py and no evidence record; nothing compares this body against retail
@@ -151,7 +149,6 @@ HandiCamFilter_Delete	no tests/native/test_HandiCamFilter_Delete.py and no evide
 
 # human: 8
 HumanAIConfigItem_Update	no tests/native/test_HumanAIConfigItem_Update.py and no evidence record; nothing compares this body against retail
-HumanAI_FreeParam	no tests/native/test_HumanAI_FreeParam.py and no evidence record; nothing compares this body against retail
 HumanAI_InPose	no tests/native/test_HumanAI_InPose.py and no evidence record; nothing compares this body against retail
 HumanAI_UnregisterFunctions	no tests/native/test_HumanAI_UnregisterFunctions.py and no evidence record; nothing compares this body against retail
 HumanPlayer_LoadParameters	no tests/native/test_HumanPlayer_LoadParameters.py and no evidence record; nothing compares this body against retail
@@ -242,7 +239,7 @@ PhysicsObj_CreateHandler	no tests/native/test_PhysicsObj_CreateHandler.py and no
 PhysicsObj_DeleteHandler	no tests/native/test_PhysicsObj_DeleteHandler.py and no evidence record; nothing compares this body against retail
 PhysicsObj_RunHandler	no tests/native/test_PhysicsObj_RunHandler.py and no evidence record; nothing compares this body against retail
 
-# qtask: 11
+# qtask: 10
 QTaskList_Add	no tests/native/test_QTaskList_Add.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 QTaskList_New	no tests/native/test_QTaskList_New.py and no evidence record; nothing compares this body against retail
 QvmDis_OpPlain	no tests/native/test_QvmDis_OpPlain.py and no evidence record; nothing compares this body against retail
@@ -250,7 +247,6 @@ Qvm_Free	no tests/native/test_Qvm_Free.py and no evidence record; nothing compar
 Qvm_OpNotImplemented	no tests/native/test_Qvm_OpNotImplemented.py and no evidence record; nothing compares this body against retail
 Qvm_OpPushB	no tests/native/test_Qvm_OpPushB.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 Qvm_OpPushW	no tests/native/test_Qvm_OpPushW.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
-TaskRef_Remove	no tests/native/test_TaskRef_Remove.py and no evidence record; nothing compares this body against retail
 Task_RunScript	no tests/native/test_Task_RunScript.py and no evidence record; nothing compares this body against retail
 Timer_GetMs	no tests/native/test_Timer_GetMs.py and no evidence record; nothing compares this body against retail
 Timer_Open	no tests/native/test_Timer_Open.py and no evidence record; nothing compares this body against retail
@@ -339,7 +335,6 @@ VirModel_Find	no tests/native/test_VirModel_Find.py and no evidence record; noth
 # weapon: 4
 GunHolder_Destroy	no tests/native/test_GunHolder_Destroy.py and no evidence record; nothing compares this body against retail
 Gunx2_Destroy	no tests/native/test_Gunx2_Destroy.py and no evidence record; nothing compares this body against retail
-RocketPod_ParseArgs	no tests/native/test_RocketPod_ParseArgs.py and no evidence record; nothing compares this body against retail
 WeaponAmmoPickup	no tests/native/test_WeaponAmmoPickup.py and no evidence record; nothing compares this body against retail
 
 # world: 13

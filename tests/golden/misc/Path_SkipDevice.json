@@ -1,0 +1,281 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Path_SkipDevice-0",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00cccccccccccccccc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5f545317f583083e81677e0a22db886c0275c217347a6f8721dc5f2318d95ba6",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00cccccccccccccccc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_SkipDevice:0",
+    "test_node": "tests/native/test_Path_SkipDevice.py::test_Path_SkipDevice"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Path_SkipDevice-1",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6c6576656c2e64617400cccccccccccccccc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b4515fbab76c0b92fa25aa2b101e038f0f2fe6dad48c64f1db51002ad10a7cef",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6c6576656c2e64617400cccccccccccccccc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_SkipDevice:1",
+    "test_node": "tests/native/test_Path_SkipDevice.py::test_Path_SkipDevice"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Path_SkipDevice-2",
+   "expected": {
+    "eax": 33554450,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "433a5c6c6576656c735c6c6576656c2e64617400cccccccccccccccc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9572ac4d87509ae6b3956253afb39c5c9e19f1cd6808668fbf48ca68f265503c",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "433a5c6c6576656c735c6c6576656c2e64617400cccccccccccccccc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_SkipDevice:2",
+    "test_node": "tests/native/test_Path_SkipDevice.py::test_Path_SkipDevice"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Path_SkipDevice-3",
+   "expected": {
+    "eax": 33554450,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "613a6200cccccccccccccccc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f0812011e2ac0da81489e5d3f9ab6816c7eb9cdcf781a0e731c8aa3f1f8e4347",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "613a6200cccccccccccccccc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_SkipDevice:3",
+    "test_node": "tests/native/test_Path_SkipDevice.py::test_Path_SkipDevice"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Path_SkipDevice-4",
+   "expected": {
+    "eax": 33554455,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6465766963653a00cccccccccccccccc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9a6859a26aa518f385fe43fbed353ab2caf0eb09819062fe34e437f246dcefff",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6465766963653a00cccccccccccccccc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_SkipDevice:4",
+    "test_node": "tests/native/test_Path_SkipDevice.py::test_Path_SkipDevice"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Path_SkipDevice-5",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6e6f2d64657669636500cccccccccccccccc"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d93e30e846b3bdda96d7db8de742eeffd6fe553ff7ec75dcff08dd0b18e12b3c",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6e6f2d64657669636500cccccccccccccccc"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_SkipDevice:5",
+    "test_node": "tests/native/test_Path_SkipDevice.py::test_Path_SkipDevice"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "bd7d979eea8a9b4f4bfb3ed229f8fc0892c59387b2f64135a3333e457aeedae8",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:58:03Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "4d664b7a950eeef594555f33e31e665dd755785cc94318ab0d40ea8e144e562c",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@76625bdc9"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4922992,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/Path_SkipDevice.c",
+  "symbol": "Path_SkipDevice"
+ }
+}

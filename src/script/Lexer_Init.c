@@ -30,7 +30,7 @@ enum {
 uint32_t Lexer_Init(uint32_t * lex, uint32_t reader, uint32_t buffer, uint32_t bufsize)
 {
   rt_native_method_enter(0x004C0200u, "Lexer_Init", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(lex)), (uint64_t)(uint32_t)(reader), (uint64_t)(uint32_t)(buffer), (uint64_t)(uint32_t)(bufsize));
-  uint32_t base = (uint32_t)(uintptr_t)lex;
+  uint32_t base = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lex)))));
 
   lex[LEX_READER] = reader;
   lex[LEX_BUFFER] = buffer;
@@ -38,5 +38,5 @@ uint32_t Lexer_Init(uint32_t * lex, uint32_t reader, uint32_t buffer, uint32_t b
   lex[LEX_CURSOR_4] = base + 2 * sizeof(uint32_t);
   lex[LEX_CURSOR_2] = base + 3 * sizeof(uint32_t);
   lex[LEX_CURSOR_3] = 0;
-  return 0;
+  return (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((lex)))));
 }

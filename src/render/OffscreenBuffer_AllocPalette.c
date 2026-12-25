@@ -17,39 +17,31 @@
 
 void OffscreenBuffer_AllocPalette(PaletteDesc * paletteDesc)
 {
-  int32_t * data = (int32_t *)igi_ptr((uintptr_t)(paletteDesc));
-  uint8_t * bytePtr1;
-  uint8_t * bytePtr2;
-  uint8_t byteValue3;
-  uint8_t * bytePtr4;
-  int32_t intValue5;
-  uint16_t * uintPtr6;
-  uint32_t * uintPtr7;
-  uint32_t * uintPtr8;
-
-  intValue5 = *data;
-  do {
-  } while (globalData_00a7cec8 != '\0');
-  globalData_00a7cec8 = 1;
-  *((uint32_t *)igi_ptr((uintptr_t)((intValue5 + 4)))) = 1;
-  *((uint16_t **)igi_ptr((uintptr_t)((intValue5 + 8)))) = &globalData_00bc7a00;
-  uintPtr7 = ((uint32_t *)igi_ptr((uintptr_t)(data[2])));
-  uintPtr8 = &globalData_00bc8a00;
-  for (intValue5 = 0x100; intValue5 != 0; intValue5 = intValue5 + -1) {
-    *uintPtr8 = *uintPtr7;
-    uintPtr7 = uintPtr7 + 1;
-    uintPtr8 = uintPtr8 + 1;
+  rt_native_method_enter(0x0050BE90u, "OffscreenBuffer_AllocPalette", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(paletteDesc)));
+  uint32_t descriptor_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((paletteDesc)))));
+  uint32_t context_address = *((uint32_t *)igi_ptr((uintptr_t)(descriptor_address)));
+  uint8_t busy_snapshot = *((uint8_t *)igi_ptr((uintptr_t)(0x00A7CEC8u)));
+  while (busy_snapshot != 0u) {
   }
-  uintPtr6 = &globalData_00bc7a00;
-  bytePtr4 = (uint8_t *)((int32_t)&globalData_00bc8a00 + 1);
-  do {
-    bytePtr1 = bytePtr4 + 1;
-    bytePtr2 = bytePtr4 + -1;
-    byteValue3 = *bytePtr4;
-    bytePtr4 = bytePtr4 + 4;
-    *uintPtr6 = ((uint16_t)(*bytePtr1 & 0xf8) << 5 | byteValue3 & 0xfffc) << 3 | (uint16_t)(*bytePtr2 >> 3);
-    uintPtr6 = uintPtr6 + 1;
-  } while ((int32_t)bytePtr4 < 0xbc8e01);
+  *((uint8_t *)igi_ptr((uintptr_t)(0x00A7CEC8u))) = 1u;
+  *((uint32_t *)igi_ptr((uintptr_t)(context_address + 4u))) = 1u;
+  *((uint32_t *)igi_ptr((uintptr_t)(context_address + 8u))) = 0x00BC7A00u;
+  uint32_t source_palette = *((uint32_t *)igi_ptr((uintptr_t)(descriptor_address + 8u)));
+  for (uint32_t entry_index = 0u; entry_index < 0x100u; entry_index = entry_index + 1u) {
+    *((uint32_t *)igi_ptr((uintptr_t)(0x00BC8A00u + entry_index * 4u))) =
+        *((uint32_t *)igi_ptr((uintptr_t)(source_palette + entry_index * 4u)));
+  }
+  uint32_t source_cursor = 0x00BC8A01u;
+  uint32_t palette_cursor = 0x00BC7A00u;
+  while (source_cursor < 0x00BC8E01u) {
+    uint16_t high_bits = (uint16_t)(*((uint8_t *)igi_ptr((uintptr_t)(source_cursor + 1u))) & 0xF8u);
+    uint16_t value_bits = (uint16_t)(*((uint8_t *)igi_ptr((uintptr_t)(source_cursor))) & 0xFCu);
+    uint16_t low_bits = (uint16_t)(*((uint8_t *)igi_ptr((uintptr_t)(source_cursor - 1u))) >> 3);
+    uint32_t packed = ((uint32_t)high_bits << 5) | (uint32_t)value_bits;
+    packed = (packed << 3) | (uint32_t)low_bits;
+    *((uint16_t *)igi_ptr((uintptr_t)(palette_cursor))) = (uint16_t)packed;
+    source_cursor = source_cursor + 4u;
+    palette_cursor = palette_cursor + 2u;
+  }
   return;
-
 }

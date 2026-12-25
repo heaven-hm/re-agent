@@ -17,46 +17,45 @@
 
 PhysicsObjType * PhysicsObjType_Find(const char * text)
 {
-  uint8_t * model = (uint8_t *)igi_ptr((uintptr_t)(text));
+  rt_native_method_enter(0x004EE140u, "PhysicsObjType_Find", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t model = igi_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   uint8_t byteValue1;
   int32_t count;
-  uint8_t * bytePtr3;
+  uint32_t entry;
+  uint32_t name;
+  uint32_t offset;
   int32_t intValue4;
   int32_t intValue5;
-  uint8_t * bytePtr6;
   bool byteValue7;
 
   intValue5 = 0;
   count = PhysicsObjType_GetCount();
-  if (0 < count) {
+  while (intValue5 < count) {
+    entry = igi_addr(((const void *)igi_ptr((uintptr_t)(PhysicsObjType_Get((int)(intValue5))))));
+    name = entry + 0x138;
+    offset = 0;
     do {
-      count = PhysicsObjType_Get((int)(intValue5));
-      bytePtr3 = ((uint8_t *)igi_ptr((uintptr_t)((count + 0x138))));
-      bytePtr6 = model;
-      do {
-        byteValue1 = *bytePtr3;
-        byteValue7 = byteValue1 < *bytePtr6;
-        if (byteValue1 != *bytePtr6) {
-label_004ee18a:
-          intValue4 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
-          goto label_004ee18f;
-        }
-        if (byteValue1 == 0) break;
-        byteValue1 = bytePtr3[1];
-        byteValue7 = byteValue1 < bytePtr6[1];
-        if (byteValue1 != bytePtr6[1]) goto label_004ee18a;
-        bytePtr3 = bytePtr3 + 2;
-        bytePtr6 = bytePtr6 + 2;
-      } while (byteValue1 != 0);
-      intValue4 = 0;
-label_004ee18f:
-      if (intValue4 == 0) {
-        return (PhysicsObjType *)igi_guest_ptr((uint32_t)(count));
+      byteValue1 = *(uint8_t *)igi_ptr((uintptr_t)(name + offset));
+      byteValue7 = byteValue1 < *(const uint8_t *)igi_ptr((uintptr_t)(model + offset));
+      if (byteValue1 != *(const uint8_t *)igi_ptr((uintptr_t)(model + offset))) {
+        intValue4 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
+        goto compared;
       }
-      intValue5 = intValue5 + 1;
-      count = PhysicsObjType_GetCount();
-    } while (intValue5 < count);
+      if (byteValue1 == 0) break;
+      byteValue1 = *(uint8_t *)igi_ptr((uintptr_t)(name + offset + 1));
+      byteValue7 = byteValue1 < *(const uint8_t *)igi_ptr((uintptr_t)(model + offset + 1));
+      if (byteValue1 != *(const uint8_t *)igi_ptr((uintptr_t)(model + offset + 1))) {
+        intValue4 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
+        goto compared;
+      }
+      offset = offset + 2;
+    } while (byteValue1 != 0);
+    intValue4 = 0;
+compared:
+    if (intValue4 == 0) {
+      return ((PhysicsObjType *)igi_ptr((uintptr_t)(igi_guest_ptr(entry))));
+    }
+    intValue5 = intValue5 + 1;
   }
-  return (PhysicsObjType *)igi_guest_ptr((uint32_t)(0));
-
+  return ((PhysicsObjType *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 }

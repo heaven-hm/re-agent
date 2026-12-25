@@ -1,0 +1,203 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Stream_Close_releases_the_stream-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070672,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6070676,
+      "bytes": "80399400"
+     },
+     {
+      "addr": 9714056,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "40000002"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "000000000000000040f1480000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040f148000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554504,
+      "bytes": "40f14800"
+     },
+     {
+      "addr": 33554568,
+      "bytes": "40f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dbcd938d5a442bee972fc96bc3ca7eb511343e4f4c16b4e86c0e8ca93753bda3",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6070672,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6070676,
+      "bytes": "80399400"
+     },
+     {
+      "addr": 9714056,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "40000002"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554504,
+      "bytes": "40f14800"
+     },
+     {
+      "addr": 33554568,
+      "bytes": "40f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Stream_Close:0",
+    "test_node": "tests/native/test_Stream_Close.py::test_Stream_Close_releases_the_stream"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Stream_Close_skips_when_no_file_is_open-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070672,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6070676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 9714056,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "40000002"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "000000000000000040f1480000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040f148000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554504,
+      "bytes": "40f14800"
+     },
+     {
+      "addr": 33554568,
+      "bytes": "40f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "762e874ac6b349aab6733eb63d96e5bc945811901d3b9276b6e5114b71c1b60e",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6070672,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 6070676,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 9714056,
+      "bytes": "a5a5a5a5"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "40000002"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554504,
+      "bytes": "40f14800"
+     },
+     {
+      "addr": 33554568,
+      "bytes": "40f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Stream_Close:1",
+    "test_node": "tests/native/test_Stream_Close.py::test_Stream_Close_skips_when_no_file_is_open"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "919e993520bf92e5d66697cfdb8e1db04d681f05f3e403bb01860f1eb741640a",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T02:02:47Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "4486120782f4af22ab80c8d9b5610a7e222671c85f246e6a09d0dd5cfb012132",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@e6f160029"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4807808,
+  "arg_is_ptr": [],
+  "module": "misc",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Stream_Close(void)",
+  "source": "src/misc/Stream_Close.c",
+  "symbol": "Stream_Close"
+ }
+}
