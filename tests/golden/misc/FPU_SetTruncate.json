@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_FPU_SetTruncate_sets_truncate_rounding-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232452,
+      "bytes": "7f0f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8b1f31fc9137c0ee957cbfdaa33490ea9438eb0910a4a0c7092cd601063677fb",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 7232452,
+      "bytes": "7f03"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "FPU_SetTruncate:0",
+    "test_node": "tests/native/test_FPU_SetTruncate.py::test_FPU_SetTruncate_sets_truncate_rounding"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ef4f8751ed775e59de55788fa55031b764b36d641ab18d6daf1b91eaca9aa9bc",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T06:41:32Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "65ef40da55878e691a131f432ffc05a3be577f32bb44fa23178195af378a466d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@751c10932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4818016,
+  "arg_is_ptr": [],
+  "module": "misc",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void FPU_SetTruncate(void)",
+  "source": "src/misc/FPU_SetTruncate.c",
+  "symbol": "FPU_SetTruncate"
+ }
+}
