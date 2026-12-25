@@ -900,5 +900,18 @@ Asm_Unescape	0x004BB110	cdecl	jmp at 0x004BB147 -- the function returns through 
 WeaponConfigContainer_Create	0x00407B50	cdecl	ret at 0x00407B81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 SoundSysDefParent_Create	0x004E6000	cdecl	ret at 0x004E602C -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 Anim_SetTime	0x004D65B0	cdecl	c3 at 0x004D65C9 -- `ret` with no immediate, cdecl (void Anim_SetTime(BoneObj * boneObj, int intValue, float floatValue))
+MoveRigidObj_Deactivate	0x0051F9E0	cdecl	c3 at 0x0051FA2F -- `ret` with no immediate, cdecl (void MoveRigidObj_Deactivate(MoveRigidObj * moveRigidObj))
+NoiseQTask_Unregister	0x00520350	cdecl	c3 at 0x0052039F -- `ret` with no immediate, cdecl (void NoiseQTask_Unregister(NoiseQTask * noiseQTask))
+LevelFlow_Deactivate	0x004890F0	cdecl	c3 at 0x004891FA -- `ret` with no immediate, cdecl (void LevelFlow_Deactivate(LevelFlow * levelFlow))
+MenuScreen_Activate	0x00422190	cdecl	c3 at 0x004221F2 -- `ret` with no immediate, cdecl (void MenuScreen_Activate(MenuScreen * menuScreen))
+MenuWindow_Draw	0x00424280	cdecl	c3 (`ret`) at 004242F4 -- cdecl return with no immediate; the callee pops no arguments
+MenuWindow_ForwardLoad	0x00424300	cdecl	c3 (`ret`) at 00424374 -- cdecl return with no immediate; the callee pops no arguments
+MenuWindow_ForwardSave	0x0041A120	cdecl	c3 (`ret`) at 0041A194 -- cdecl return with no immediate; the callee pops no arguments
+MenuWindow_ForwardUpdateText	0x00424380	cdecl	c3 (`ret`) at 004243F4 -- cdecl return with no immediate; the callee pops no arguments
+MenuItemTask_ForwardSyncEvent0	0x00505480	cdecl	c3 (`ret`) at 00505500 -- cdecl return with no immediate; the callee pops no arguments
+MenuItemTask_ForwardSyncEvent1	0x005053F0	cdecl	c3 (`ret`) at 00505470 -- cdecl return with no immediate; the callee pops no arguments
+MenuItemTask_ForwardList	0x00505510	cdecl	c3 (`ret`) at 00505590 -- cdecl return with no immediate; the callee pops no arguments
+SoundDefGroup_GetDuration	0x004EB9C0	cdecl	c3 (`ret`) at 004EBA40 -- cdecl return with no immediate; the callee pops no arguments
+HumanCamera_MovementControlInput	0x00483390	cdecl	c3 at 0x004834C5 -- `ret` with no immediate, cdecl
 Script_GetArgLine	0x004B8AD0	cdecl	c3 at 0x004B8AE9 and 0x004B8AF7 -- `ret` with no immediate, cdecl (int Script_GetArgLine(ScriptArgs * scriptArgs, int intValue))
 GraphNode_ParamsChanged	0x00518890	cdecl	c3 at 0x005188AD -- `ret` with no immediate after `pop esi`, cdecl (void GraphNode_ParamsChanged(GraphNodeTask * graphNodeTask))
