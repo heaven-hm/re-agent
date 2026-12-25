@@ -17,31 +17,35 @@
 
 Graph * Graph_Find(int intValue)
 {
+  rt_native_method_enter(0x004F9290u, "Graph_Find", 1u, (uint64_t)(uint32_t)(intValue));
   int32_t itemId = (int32_t)(intValue);
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
-  uint32_t * uintPtr4;
-  uint32_t uintValue5;
+  uint32_t node;
+  uint32_t next;
+  uint32_t reference;
+  uint32_t task;
+  int32_t task_id;
+  uint32_t assigned;
 
   if (itemId != -1) {
-    uintPtr4 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a77248));
-    uintPtr3 = globalData_00a77248;
-    while (uintPtr2 = uintPtr4, uintPtr2 != (uint32_t *)0x0) {
-      if ((int32_t *)uintPtr3[2] != (int32_t *)0x0) {
-        intValue1 = *(int32_t *)uintPtr3[2];
-        if (*(int32_t *)(intValue1 + 0x50) == -1) {
-          uintValue5 = Task_GetId((Task *)(uintptr_t)(intValue1));
-          *(uint32_t *)(intValue1 + 0x50) = uintValue5;
+    node = globalData_00a77248;
+    next = *(uint32_t *)igi_ptr((uintptr_t)node);
+    while (next != 0) {
+      reference = *(uint32_t *)igi_ptr((uintptr_t)(node + 8));
+      if (reference != 0) {
+        task = *(uint32_t *)igi_ptr((uintptr_t)reference);
+        task_id = *(int32_t *)igi_ptr((uintptr_t)(task + 0x50));
+        if (task_id == -1) {
+          assigned = (uint32_t)Task_GetId((Task *)igi_ptr((uintptr_t)task));
+          *(uint32_t *)igi_ptr((uintptr_t)(task + 0x50)) = assigned;
+          task_id = (int32_t)assigned;
         }
-        if (itemId == *(int32_t *)(intValue1 + 0x50)) {
-          return (Graph *)igi_guest_ptr((uint32_t)(intValue1));
+        if (itemId == task_id) {
+          return (Graph *)igi_ptr((uintptr_t)task);
         }
       }
-      uintPtr3 = uintPtr2;
-      uintPtr4 = (uint32_t *)*uintPtr2;
+      node = next;
+      next = *(uint32_t *)igi_ptr((uintptr_t)node);
     }
   }
-  return (Graph *)igi_guest_ptr((uint32_t)(0));
-
+  return ((Graph *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 }

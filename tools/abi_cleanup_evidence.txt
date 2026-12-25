@@ -1006,3 +1006,4 @@ HumanView_SetWeaponAngles	0x004647A0	cdecl	c3 at 0x004647C8 -- `ret` with no imm
 ComputerButtonItem_SetPos	0x0046B7D0	cdecl	c3 at 0x0046B7EC -- `ret` with no immediate, cdecl
 Rain_SetAlpha	0x00499FA0	cdecl	c3 at 0x00499FCC -- `ret` with no immediate, cdecl
 Mtp_FindChunk	0x004CEAA0	cdecl	ret at 0x004CEB98 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Graph_Find	0x004F9290	cdecl	ret at 0x004F92D4 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv

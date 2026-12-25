@@ -308666,6 +308666,122 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "Graph_Find",
+   "address": "0x004F9290",
+   "module": "graph",
+   "source": "src/graph/Graph_Find.c",
+   "signature": "Graph * Graph_Find(int intValue)",
+   "return_type": "Graph *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Graph_Find.py::test_Graph_Find"
+   ],
+   "test_files": [
+    "tests/native/test_Graph_Find.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Graph_Find.py::test_Graph_Find": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Graph_Find.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Graph_Find.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F9290: Graph_Find"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/graph/Graph_Find.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Graph_Find.py::test_Graph_Find",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F9290: retail walks the list from *0x00A77248, reads the task pointer through the reference at node+8, reads the id at task+0x50 (asking Task_GetId, which scans the task table at 0x00A71890, when it is -1 and storing the answer back), and returns the first task whose id matches; the decompiled body walked raw pointers and was rewritten to guest addresses with igi_ptr().",
+    "fixture_provenance": "tests/native/test_Graph_Find.py builds the graph list (head pointer at 0x00A77248, two nodes whose +8 holds a pointer to a slot with the task pointer), two task blocks with the id at +0x50 and the task table at 0x00A71890, and sweeps four lookups: a direct id match, a miss, the lazy Task_GetId path and -1.",
+    "observables": [
+     "the return (eax, the matching task pointer or NULL) versus retail",
+     "the task id dword the lazy Task_GetId path writes at task+0x50 versus retail",
+     "the seeded graph nodes, reference slots and task table for byte for byte versus retail"
+    ],
+    "side_effects": [
+     "a -1 task id is filled in from Task_GetId and stored back at task+0x50"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr3 = globalData_00a77248). The first rewrite read the task directly from node+8 and faulted; the retail instruction mov edi, dword ptr [eax] proved the extra indirection through the reference at node+8, and the fixture models it.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -310946,8 +311062,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1039,
-  "VERIFIED_oracle_bucket": 1039,
+  "VERIFIED_total": 1040,
+  "VERIFIED_oracle_bucket": 1040,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -310955,7 +311071,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2689
+  "total_records": 2690
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -310969,7 +311085,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1039,
+  "VERIFIED": 1040,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,
