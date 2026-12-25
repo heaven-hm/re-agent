@@ -503,6 +503,20 @@
    "rule": "body fix: (void *)igi_ptr((uintptr_t)igi_guest_function(\"Name\")) for both handler arguments",
    "measured": "activated by this body fix only: 2656 -> 2659 active with no native removed, standalone bridge run on IGI.EXE at the develop head be0ed974b",
    "test": "tests/native/test_BoneObj_NewOrientationSource.py"
+  },
+  "WaterMesh_Open": {
+   "address": "0x0052DD70",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: (void *)igi_ptr((uintptr_t)igi_guest_function(\"WaterMesh_Draw\")) for the handler argument",
+   "measured": "activated by this body fix only: 2731 -> 2733 active with no native removed, standalone bridge run on IGI.EXE at develop 604cbc43d",
+   "test": "tests/native/test_WaterMesh_Open.py"
+  },
+  "OffscreenBuffer_InitTextures": {
+   "address": "0x0050BD80",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: (uint32_t)igi_guest_function(\"Name\") for the six handler arguments",
+   "measured": "activated by this body fix only: 2731 -> 2733 active with no native removed, standalone bridge run on IGI.EXE at develop 604cbc43d",
+   "test": "tests/native/test_OffscreenBuffer_InitTextures.py"
   }
  },
  "rule_changes": [

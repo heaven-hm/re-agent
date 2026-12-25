@@ -5,7 +5,7 @@
  * Module    : anim
  * Signature : int BoneObj_AnimPositionCB(float * pos, float * floatPtr, AnimInst * animInst)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,104 +17,124 @@
 
 int BoneObj_AnimPositionCB(float * pos, float * floatPtr, AnimInst * animInst)
 {
-  uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
-  uint32_t * delta = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
-  double inst = (double)igi_guest_addr((const void *)(animInst));
-  int32_t * ptrVal1;
-  int32_t intValue2;
-  uint32_t * uintPtr3;
-  uint32_t uintValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  float floatValue10;
-  float floatValue11;
-  int32_t intValue12;
-  float * floatPtr13;
-  float localVar_4c;
-  float localVar_48;
-  float localVar_44;
+  rt_native_method_enter(0x004D4840u, "BoneObj_AnimPositionCB", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(animInst)));
+  uint8_t * position = (uint8_t *)igi_ptr((uintptr_t)pos);
+  uint8_t * delta = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
+  uint8_t * inst = (uint8_t *)igi_ptr((uintptr_t)animInst);
+  uint8_t * track;
+  uint8_t * keys;
+  uint8_t * entry;
+  int32_t count;
+  int32_t index;
+  __typeof__(1.0) currentTime;
+  __typeof__(1.0) nextTime;
+  __typeof__(1.0) blend;
+  __typeof__(1.0) blend2;
+  __typeof__(1.0) blend3;
+  __typeof__(1.0) span;
+  __typeof__(1.0) weightPrev;
+  __typeof__(1.0) weightNext;
+  __typeof__(1.0) weightTanPrev;
+  __typeof__(1.0) weightTanNext;
+  __typeof__(1.0) x;
+  __typeof__(1.0) y;
+  __typeof__(1.0) z;
+  __typeof__(1.0) prevX;
+  __typeof__(1.0) prevY;
+  __typeof__(1.0) prevZ;
 
-  floatValue11 = inst;
-  ptrVal1 = *(int32_t **)(uintptr_t)(int64_t)((*(int32_t *)igi_ptr((uintptr_t)((intptr_t)inst + 0xc)) + 8));
-  intValue2 = *ptrVal1;
-  uintPtr3 = (uint32_t *)ptrVal1[1];
-  if (intValue2 == 1) {
-    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x10)) = *uintPtr3;
-    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x14)) = uintPtr3[1];
-    uintValue4 = uintPtr3[2];
-    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x1c)) = 0;
-    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x20)) = 0;
-    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x18)) = uintValue4;
-    *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)inst + 0x24)) = 0;
+  track = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(inst + 0x0C))) + 0x08)))));
+  count = (int32_t)*((uint32_t *)igi_ptr((uintptr_t)track));
+  keys = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(track + 0x04)))));
+  if (count == 1) {
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x10))) = *((uint32_t *)igi_ptr((uintptr_t)(keys + 0x00)));
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x14))) = *((uint32_t *)igi_ptr((uintptr_t)(keys + 0x04)));
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x18))) = *((uint32_t *)igi_ptr((uintptr_t)(keys + 0x08)));
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x1C))) = 0u;
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x20))) = 0u;
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x24))) = 0u;
   }
   else {
-    floatValue5 = *(float *)(uintptr_t)(int64_t)(((int32_t)inst + 0x2c));
-    intValue12 = 0;
-    if (0 < intValue2) {
-      floatPtr13 = (float *)(uintPtr3 + 3);
+    currentTime = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(inst + 0x2C))));
+    index = 0;
+    nextTime = 0.0;
+    if (0 < count) {
+      entry = (uint8_t *)igi_ptr((uintptr_t)(keys + 0x0C));
       do {
-        inst = *floatPtr13;
-        if (floatValue5 <= inst) break;
-        intValue12 = intValue12 + 1;
-        floatPtr13 = floatPtr13 + 10;
-      } while (intValue12 < intValue2);
+        nextTime = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)entry)));
+        if (currentTime <= nextTime) {
+          break;
+        }
+        index = index + 1;
+        entry = (uint8_t *)igi_ptr((uintptr_t)(entry + 0x28));
+      } while (index < count);
     }
-    if (floatValue5 == inst) {
-      localVar_4c = (float)uintPtr3[intValue12 * 10];
-      localVar_48 = (float)uintPtr3[intValue12 * 10 + 1];
-      localVar_44 = (float)uintPtr3[intValue12 * 10 + 2];
+    if (currentTime == nextTime) {
+      x = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(keys + index * 0x28 + 0x00))));
+      y = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(keys + index * 0x28 + 0x04))));
+      z = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(keys + index * 0x28 + 0x08))));
     }
-    else if (intValue12 == intValue2) {
-      localVar_4c = (float)uintPtr3[intValue2 * 10 + -10];
-      localVar_48 = (float)uintPtr3[intValue2 * 10 + -9];
-      localVar_44 = (float)uintPtr3[intValue2 * 10 + -8];
+    else if (index == count) {
+      x = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(keys + (count - 1) * 0x28 + 0x00))));
+      y = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(keys + (count - 1) * 0x28 + 0x04))));
+      z = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(keys + (count - 1) * 0x28 + 0x08))));
     }
     else {
-      floatPtr13 = (float *)(uintPtr3 + intValue12 * 10);
-      if (globalData_00a54678 == 0) {
-        floatValue5 = (inst - floatValue5) / (inst - floatPtr13[-7]);
-        localVar_4c = (floatPtr13[-10] - *floatPtr13) * floatValue5 + *floatPtr13;
-        localVar_48 = (floatPtr13[-9] - floatPtr13[1]) * floatValue5 + floatPtr13[1];
-        localVar_44 = floatValue5 * (floatPtr13[-8] - floatPtr13[2]) + floatPtr13[2];
+      entry = (uint8_t *)igi_ptr((uintptr_t)(keys + index * 0x28));
+      x = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry + 0x00))));
+      y = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry + 0x04))));
+      z = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry + 0x08))));
+      prevX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry - 0x28))));
+      prevY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry - 0x24))));
+      prevZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry - 0x20))));
+      if (*((int32_t *)igi_ptr((uintptr_t)0x00A54678u)) == 0) {
+        nextTime = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry + 0x0C))));
+        span = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry - 0x1C))));
+        blend = (nextTime - currentTime) / (nextTime - span);
+        x = (prevX - x) * blend + x;
+        y = (prevY - y) * blend + y;
+        z = blend * (prevZ - z) + z;
       }
       else {
-        floatValue6 = inst - floatPtr13[-7];
-        floatValue5 = 1.0 - (inst - floatValue5) / floatValue6;
-        floatValue7 = floatValue5 * floatValue5;
-        floatValue8 = floatValue7 * floatValue5;
-        floatValue9 = (floatValue8 + floatValue8) - floatValue7 * 3.0;
-        floatValue10 = floatValue9 + 1.0;
-        floatValue9 = -floatValue9;
-        floatValue5 = (floatValue5 - (floatValue7 + floatValue7)) + floatValue8;
-        floatValue7 = floatValue7 - floatValue8;
-        localVar_4c = floatPtr13[-6] * floatValue6 * floatValue5 +
-                   floatPtr13[-10] * floatValue10 + floatPtr13[7] * floatValue6 * floatValue7 + *floatPtr13 * floatValue9;
-        localVar_48 = floatPtr13[-5] * floatValue6 * floatValue5 +
-                   floatPtr13[8] * floatValue6 * floatValue7 + floatPtr13[-9] * floatValue10 + floatPtr13[1] * floatValue9;
-        localVar_44 = floatPtr13[-4] * floatValue6 * floatValue5 +
-                   floatValue6 * floatPtr13[9] * floatValue7 + floatPtr13[-8] * floatValue10 + floatPtr13[2] * floatValue9;
+        span = nextTime - span;
+        blend = 1.0 - (nextTime - currentTime) / span;
+        blend2 = blend * blend;
+        blend3 = blend2 * blend;
+        weightPrev = (blend3 + blend3) - blend2 * 3.0;
+        weightNext = weightPrev + 1.0;
+        weightTanPrev = -weightPrev;
+        weightTanNext = (blend - (blend2 + blend2)) + blend3;
+        blend2 = blend2 - blend3;
+        x = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry - 0x18)))) * span * weightTanNext
+            + prevX * weightNext
+            + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry + 0x1C)))) * span * blend2
+            + x * weightTanPrev;
+        y = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry - 0x14)))) * span * weightTanNext
+            + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry + 0x20)))) * span * blend2
+            + prevY * weightNext
+            + y * weightTanPrev;
+        z = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry - 0x10)))) * span * weightTanNext
+            + span * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(entry + 0x24)))) * blend2
+            + prevZ * weightNext
+            + z * weightTanPrev;
       }
     }
-    *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x1c)) = localVar_4c - *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x10));
-    *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x20)) = localVar_48 - *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x14));
-    *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x24)) = localVar_44 - *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x18));
-    *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x10)) = localVar_4c;
-    *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x14)) = localVar_48;
-    *(float *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x18)) = localVar_44;
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x1C))) = igi_float_bits(x - (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(inst + 0x10)))));
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x20))) = igi_float_bits(y - (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(inst + 0x14)))));
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x24))) = igi_float_bits(z - (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(inst + 0x18)))));
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x10))) = igi_float_bits(x);
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x14))) = igi_float_bits(y);
+    *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x18))) = igi_float_bits(z);
   }
-  if (position != (uint32_t *)0x0) {
-    *position = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x10));
-    position[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x14));
-    position[2] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x18));
+  if (position != (uint8_t *)0) {
+    *((uint32_t *)igi_ptr((uintptr_t)(position + 0x00))) = *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x10)));
+    *((uint32_t *)igi_ptr((uintptr_t)(position + 0x04))) = *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x14)));
+    *((uint32_t *)igi_ptr((uintptr_t)(position + 0x08))) = *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x18)));
   }
-  if (delta != (uint32_t *)0x0) {
-    *delta = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x1c));
-    delta[1] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x20));
-    delta[2] = *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)floatValue11 + 0x24));
+  if (delta != (uint8_t *)0) {
+    *((uint32_t *)igi_ptr((uintptr_t)(delta + 0x00))) = *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x1C)));
+    *((uint32_t *)igi_ptr((uintptr_t)(delta + 0x04))) = *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x20)));
+    *((uint32_t *)igi_ptr((uintptr_t)(delta + 0x08))) = *((uint32_t *)igi_ptr((uintptr_t)(inst + 0x24)));
   }
-  return (int)(1);
-
+  return 1;
 }
