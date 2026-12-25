@@ -17,17 +17,16 @@
 
 MoveItem * HumanAI_NewMoveItem(HumanAI * humanAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
-  int32_t * ptrVal1;
+  rt_native_method_enter(0x00452080u, "HumanAI_NewMoveItem", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
+  uint32_t aiState = igi_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  uint32_t item = globalData_0058a9c8;
 
-  ptrVal1 = globalData_0058a9c8;
-  if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_0058a9c8)) == 0) {
+  if (*(const uint32_t *)igi_ptr((uintptr_t)item) == 0) {
     return (MoveItem *)((int32_t *)0x0);
   }
-  List_Remove((Node *)(uintptr_t)(globalData_0058a9c8));
-  ptrVal1[1] = 0;
-  *ptrVal1 = 0;
-  List_AddTail((List *)(uintptr_t)(aiState + 0xe0), (Node *)(uintptr_t)(ptrVal1));
-  return (MoveItem *)(ptrVal1);
-
+  List_Remove((Node *)igi_ptr((uintptr_t)item));
+  *(uint32_t *)igi_ptr((uintptr_t)(item + 4)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)item) = 0;
+  List_AddTail((List *)igi_ptr((uintptr_t)(aiState + 0xe0)), (Node *)igi_ptr((uintptr_t)item));
+  return (MoveItem *)igi_ptr((uintptr_t)item);
 }
