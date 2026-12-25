@@ -17,14 +17,15 @@
 
 void HumanAI_ClearMove(HumanAI * humanAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
-  HumanAI_ClearMoveQueue((HumanAI *)(uintptr_t)(aiState));
-  if (*(char *)(uintptr_t)(int64_t)((aiState + 0x3e4a)) != '\0') {
-    if (*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e4c)) != 0) {
-      TaskRef_Remove((Task **)(uintptr_t)(*(int32_t *)(uintptr_t)(int64_t)((aiState + 0x3e4c))));
-      *(uint32_t *)(uintptr_t)(int64_t)((aiState + 0x3e4c)) = 0;
+  rt_native_method_enter(0x0044FF40u, "HumanAI_ClearMove", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
+  HumanAI_ClearMoveQueue(((HumanAI *)igi_ptr((uintptr_t)((aiState)))));
+  if (*((uint8_t *)igi_ptr((uintptr_t)((aiState + 0x3e4a)))) != '\0') {
+    if (*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3e4c)))) != 0) {
+      TaskRef_Remove((Task **)igi_ptr((uintptr_t)(*((int32_t *)igi_ptr((uintptr_t)((aiState + 0x3e4c)))))));
+      *((uint32_t *)igi_ptr((uintptr_t)((aiState + 0x3e4c)))) = 0;
     }
-    *(uint8_t *)(uintptr_t)(int64_t)((aiState + 0x3e4a)) = 0;
+    *((uint8_t *)igi_ptr((uintptr_t)((aiState + 0x3e4a)))) = 0;
   }
   return;
 

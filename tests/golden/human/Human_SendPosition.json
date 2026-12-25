@@ -1,0 +1,209 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Human_SendPosition_dispatches_the_position_message-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "05"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "0052b300"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0051b300"
+     },
+     {
+      "addr": 11110888,
+      "bytes": "e0f04800"
+     },
+     {
+      "addr": 11751424,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000100000011000000210000003100000041000000510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700feca0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11751680,
+      "bytes": "00000000000000000000000000000000000000000000000000000000420000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11751936,
+      "bytes": "01000000000000000051b3000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "61814d1c2c81cf6c730c572b728ebf1d1f6a5fb53d2b33ae7c15bcc3824b3e7f",
+   "inputs": {
+    "args": [
+     11751424
+    ],
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "05"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "0052b300"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110888,
+      "bytes": "e0f04800"
+     },
+     {
+      "addr": 11751424,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000100000011000000210000003100000041000000510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700feca0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11751680,
+      "bytes": "00000000000000000000000000000000000000000000000000000000420000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11751936,
+      "bytes": "01000000000000000051b3000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_SendPosition:0",
+    "test_node": "tests/native/test_Human_SendPosition.py::test_Human_SendPosition_dispatches_the_position_message"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Human_SendPosition_uses_the_event_slot_and_task_type-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "2a"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "0052b300"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0051b300"
+     },
+     {
+      "addr": 11186096,
+      "bytes": "e0f04800"
+     },
+     {
+      "addr": 11751424,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000100000011000000210000003100000041000000510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700feca0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11751680,
+      "bytes": "00000000000000000000000000000000000000000000000000000000341200000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11751936,
+      "bytes": "01000000000000000051b3000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cf7f048c3094749527bddb4c30e205acb941c4fa2cf29643f1005c1da9262b53",
+   "inputs": {
+    "args": [
+     11751424
+    ],
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "2a"
+     },
+     {
+      "addr": 5749408,
+      "bytes": "0052b300"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11186096,
+      "bytes": "e0f04800"
+     },
+     {
+      "addr": 11751424,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000100000011000000210000003100000041000000510000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700feca0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11751680,
+      "bytes": "00000000000000000000000000000000000000000000000000000000341200000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11751936,
+      "bytes": "01000000000000000051b3000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_SendPosition:1",
+    "test_node": "tests/native/test_Human_SendPosition.py::test_Human_SendPosition_uses_the_event_slot_and_task_type"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0cbccdc400546ec65256f3b8417d5a810d19a57da97074e84344d72678799b78",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T15:15:40Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "2fb0d6b73b8407cd4323899d6a1a157c60884507915f8c8b17d6a76c6d74d9f8",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c4a86ed09"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4599936,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "human",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Human_SendPosition(Human * human2)",
+  "source": "src/human/Human_SendPosition.c",
+  "symbol": "Human_SendPosition"
+ }
+}
