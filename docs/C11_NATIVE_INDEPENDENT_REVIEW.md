@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 934 |
-| - oracle bucket | 934 |
+| VERIFIED (total) | 936 |
+| - oracle bucket | 936 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 934 |
+| VERIFIED | 936 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11236,6 +11236,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: 
 
+### `WeaponType_FindByKey` @ `0x00413C00`
+
+- Source: `src/weapon/WeaponType_FindByKey.c`
+- Test: `tests/native/test_WeaponType_FindByKey.py::test_WeaponType_FindByKey`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00413C00: walks the table from index 0 to the count, comparing the entry key with the lookup two bytes at a time and returning the first equal entry; the decompiled body advanced raw byte pointers (bytePtr4 = bytePtr4 + 2) and was rewritten to guest addresses with igi_ptr() and a byte offset.
+- Fixture provenance: tests/native/test_WeaponType_FindByKey.py seeds the weapon-type table (count at 0x0057B18C, two entries at 0x56E258 + index * 0x6E8 with the key at +0x61C set to AK47 and M16) and sweeps five lookups: each key, a miss, a longer key and an empty key.
+- Observables compared: the return (eax, the matching entry pointer or NULL) versus retail, the seeded table and lookup bytes for byte versus retail, eflags after the call (not compared by the harness)
+- Side effects: none: the function only reads the table and the lookup string
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (bytePtr4 = bytePtr4 + 2).
+
+### `PhysicsObjType_Find` @ `0x004EE140`
+
+- Source: `src/physics/PhysicsObjType_Find.c`
+- Test: `tests/native/test_PhysicsObjType_Find.py::test_PhysicsObjType_Find`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EE140: walks the table from index 0 to the count (re-reading the count each iteration), comparing the entry name with the lookup two bytes at a time and returning the first equal entry; the decompiled body advanced raw byte pointers (bytePtr3 = bytePtr3 + 2) and was rewritten to guest addresses with igi_ptr() and a byte offset.
+- Fixture provenance: tests/native/test_PhysicsObjType_Find.py seeds the physics-object-type table (count at 0x00A5EFD8, two entries at 0x00A5EFE0 + index * 0x2D8 with the name at +0x138 set to default and box) and sweeps five lookups: each name, a miss, a longer name and an empty name.
+- Observables compared: the return (eax, the matching entry pointer or NULL) versus retail, the seeded table and lookup bytes for byte versus retail, eflags after the call (not compared by the harness)
+- Side effects: none: the function only reads the table and the lookup string
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (bytePtr3 = bytePtr3 + 2).
+
 ### `MoveRigidObj_Deactivate` @ `0x0051F9E0`
 
 - Source: `src/physics/MoveRigidObj_Deactivate.c`
@@ -11386,7 +11410,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2337 retail-evidenced functions; only the entries
+1. Manually inspect the 2339 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
