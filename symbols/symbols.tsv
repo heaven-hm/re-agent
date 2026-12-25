@@ -19,7 +19,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004015D0	Task_Unlink	void Task_Unlink(Task * task)	qtask	PASS	5/6	callgraph	1.0	QTask_AllocateEvent	Task_Unlink	reference-verified-callgraph
 004015F0	Task_Delete	void Task_Delete(Task * task2)	qtask	PASS	5/6	callgraph	1.000	QTask_FindType	Task_Delete	us-multisignal-verified
 00401780	Task_DeleteChildren	void Task_DeleteChildren(Task * task2)	qtask	PASS	5/6	callgraph	1.0	QTask_CleanupTypes	Task_DeleteChildren	reference-verified-callgraph
-004017C0	TaskEvent_Alloc	uint32_t TaskEvent_Alloc(uint32_t type)	qtask	PASS	5/6	callgraph	0.986	QTask_UnableToAllocateEven	TaskEvent_Alloc	us-multisignal-verified
+004017C0	TaskEvent_Alloc	uint32_t TaskEvent_Alloc(uint16_t type)	qtask	PASS	5/6	callgraph	0.986	QTask_UnableToAllocateEven	TaskEvent_Alloc	us-multisignal-verified
 00401810	TaskEvent_Alloc2	int TaskEvent_Alloc2(uint16_t uint16Value)	qtask	PASS	5/6	callgraph	1.000	QTask_UnableToAllocateEven_2	TaskEvent_Alloc2	us-multisignal-verified
 00401860	TaskEvent_Set	void TaskEvent_Set(uint16_t uint16Value, uint8_t byteValue)	qtask	PASS	5/6	callgraph	1.0	QTask_CleanupEvents	TaskEvent_Set	reference-verified-callgraph
 00401890	TaskEvent_Set2	void TaskEvent_Set2(uint16_t uint16Value, int intValue)	qtask	PASS	5/6	callgraph	1.0	QTask_ProcessQueue	TaskEvent_Set2	reference-verified-callgraph
@@ -4396,9 +4396,9 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004E81F0	Viewport_GetCurrentCamera	Camera * Viewport_GetCurrentCamera(void)	camera	PASS	5/6	callgraph	1.0	SoundSys_InitSoundSys_12	Viewport_GetCurrentCamera	reference-placeholder-resolution
 004E8200	Viewport_GetRect	float * Viewport_GetRect(Viewport * viewport)	camera	PASS	5/6	callgraph	1.0	SoundSys_PlaySoundSample_12	Viewport_GetRect	reference-placeholder-resolution
 004E8210	Viewport_GetCamera	Camera * Viewport_GetCamera(Viewport * view)	camera	PASS	5/6	callgraph	1.0	SoundSys_Update3DPosition_12	Viewport_GetCamera	reference-placeholder-resolution
-004E8220	Viewport_SetList	uint32_t Viewport_SetList(int32_t vector, int32_t index, uint32_t enabled)	camera	PASS	5/6	callgraph	1.0	SoundSys_SetMasterVolume_12	Viewport_SetList	reference-placeholder-resolution
+004E8220	Viewport_SetList	uint32_t Viewport_SetList(int32_t vector, int32_t index, uint8_t enabled)	camera	PASS	5/6	callgraph	1.0	SoundSys_SetMasterVolume_12	Viewport_SetList	reference-placeholder-resolution
 004E8240	Viewport_GetLists	uint8_t * Viewport_GetLists(Viewport * view)	camera	PASS	5/6	callgraph	1.0	SoundSys_SetFrequency_12	Viewport_GetLists	reference-placeholder-resolution
-004E8250	Viewport_SetDrawWorld	uint32_t Viewport_SetDrawWorld(int32_t vector, int32_t enabled)	camera	PASS	5/6	callgraph	1.0	SoundSys_StopSoundSample_12	Viewport_SetDrawWorld	reference-placeholder-resolution
+004E8250	Viewport_SetDrawWorld	uint32_t Viewport_SetDrawWorld(int32_t vector, int8_t enabled)	camera	PASS	5/6	callgraph	1.0	SoundSys_StopSoundSample_12	Viewport_SetDrawWorld	reference-placeholder-resolution
 004E8260	Viewport_GetDrawWorld	int Viewport_GetDrawWorld(Viewport * view)	camera	PASS	5/6	callgraph	1.0	SoundSys_LoadSoundDef_12	Viewport_GetDrawWorld	reference-placeholder-resolution
 004E8270	Viewport_SetFog	void Viewport_SetFog(Viewport * view, int enabled)	camera	PASS	5/6	callgraph	1.0	SoundSys_EvaluateTrigger_12	Viewport_SetFog	reference-placeholder-resolution
 004E8280	Viewport_GetCurrent	Viewport * Viewport_GetCurrent(void)	camera	PASS	5/6	callgraph	1.0	SoundSys_AttachLipsync_12	Viewport_GetCurrent	reference-placeholder-resolution

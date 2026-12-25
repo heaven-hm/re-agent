@@ -1119,3 +1119,6 @@ SoundGraph_Eval	0x004E7030	cdecl	c3 at 0x004E7128 -- `ret` with no immediate, cd
 CellMask_TestRect	0x004E5BA0	cdecl	c3 at 0x004E5C85 -- `ret` with no immediate, cdecl
 Matrix_SetYAxis	0x00414A60	cdecl	c3 at 0x00414E1F -- `ret` with no immediate, cdecl
 Regex_Substitute	0x004B0A80	cdecl	jmp at 0x004B0AD7 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Viewport_SetDrawWorld	0x004E8250	cdecl	c3 at 0x004E825F -- bare ret, caller cleans the two arguments (int8_t enable flag)
+Viewport_SetList	0x004E8220	cdecl	c3 at 0x004E8233 -- bare ret, caller cleans the three arguments (uint8_t enable flag)
+TaskEvent_Alloc	0x004017C0	cdecl	c3 at 0x0040180B -- bare ret, caller cleans the one argument (uint16_t type)

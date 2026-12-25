@@ -321860,6 +321860,376 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "Viewport_SetDrawWorld",
+   "address": "0x004E8250",
+   "module": "camera",
+   "source": "src/camera/Viewport_SetDrawWorld.c",
+   "signature": "uint32_t Viewport_SetDrawWorld(int32_t vector, int8_t enabled)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Viewport_SetDrawWorld.py::test_Viewport_SetDrawWorld_sign_extends_a_narrow_flag",
+    "tests/native/test_Viewport_SetDrawWorld.py::test_Viewport_SetDrawWorld_stores_the_flag"
+   ],
+   "test_files": [
+    "tests/native/test_Viewport_SetDrawWorld.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Viewport_SetDrawWorld.py::test_Viewport_SetDrawWorld_sign_extends_a_narrow_flag": "handwritten",
+    "tests/native/test_Viewport_SetDrawWorld.py::test_Viewport_SetDrawWorld_stores_the_flag": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Viewport_SetDrawWorld.py"
+    ],
+    "watch": [
+     "tests/native/test_Viewport_SetDrawWorld.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Viewport_SetDrawWorld.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Viewport_SetDrawWorld.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E8250: Viewport_SetDrawWorld"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/camera/Viewport_SetDrawWorld.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy body-abi-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "804cf723c",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_Viewport_SetDrawWorld.py::test_Viewport_SetDrawWorld_stores_the_flag",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 0x004E8250 sign-extends the enable byte and stores the dword at viewport+0xC0, returning that value in eax: 004E8250 movsx eax, byte ptr [esp + 8]; 004E8255 mov ecx, dword ptr [esp + 4]; 004E8259 mov dword ptr [ecx + 0xc0], eax; 004E825F ret.",
+    "fixture_provenance": "tests/native/test_Viewport_SetDrawWorld.py allocates a 0x100-byte viewport block seeded with 0xA5 and runs two seeds: enabled 0x35 and enabled 0xFFFF00FF, so the upper three bytes of the argument slot carry garbage. It watches the whole block and asserts the stored dword and the return.",
+    "observables": [
+     "eax (the sign-extended enable flag) versus retail",
+     "the dword at viewport+0xC0 versus retail",
+     "the 0x100-byte viewport window byte for byte"
+    ],
+    "side_effects": [
+     "writes the dword at viewport+0xC0; no calls"
+    ],
+    "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "Two enable seeds are swept; the viewport block is a synthetic 0x100-byte region."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Viewport_SetList",
+   "address": "0x004E8220",
+   "module": "camera",
+   "source": "src/camera/Viewport_SetList.c",
+   "signature": "uint32_t Viewport_SetList(int32_t vector, int32_t index, uint8_t enabled)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Viewport_SetList.py::test_Viewport_SetList_keeps_the_other_entries",
+    "tests/native/test_Viewport_SetList.py::test_Viewport_SetList_stores_the_byte_at_the_index"
+   ],
+   "test_files": [
+    "tests/native/test_Viewport_SetList.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Viewport_SetList.py::test_Viewport_SetList_keeps_the_other_entries": "handwritten",
+    "tests/native/test_Viewport_SetList.py::test_Viewport_SetList_stores_the_byte_at_the_index": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Viewport_SetList.py"
+    ],
+    "watch": [
+     "tests/native/test_Viewport_SetList.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Viewport_SetList.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Viewport_SetList.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E8220: Viewport_SetList"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/camera/Viewport_SetList.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy body-abi-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "804cf723c",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_Viewport_SetList.py::test_Viewport_SetList_stores_the_byte_at_the_index",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 0x004E8220 stores the low byte of the enable argument at viewport+0xB1+index and leaves eax holding that byte (return mask 0xFF): 004E8220 mov ecx, dword ptr [esp + 8]; 004E8224 mov edx, dword ptr [esp + 4]; 004E8228 mov al, byte ptr [esp + 0xc]; 004E822C mov byte ptr [edx + ecx + 0xb1], al; 004E8233 ret.",
+    "fixture_provenance": "tests/native/test_Viewport_SetList.py allocates a 0x200-byte viewport block seeded with 0x5A and runs two seeds: index 5 with enabled 0x1AB, and index 0 with enabled 0. It watches the whole block and asserts the stored byte and the untouched neighbour.",
+    "observables": [
+     "eax low byte versus retail",
+     "the byte at viewport+0xB1+index versus retail",
+     "the 0x200-byte viewport window byte for byte"
+    ],
+    "side_effects": [
+     "writes the byte at viewport+0xB1+index; no calls"
+    ],
+    "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "Two index/enable seeds are swept; the viewport block is a synthetic 0x200-byte region."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "TaskEvent_Alloc",
+   "address": "0x004017C0",
+   "module": "qtask",
+   "source": "src/qtask/TaskEvent_Alloc.c",
+   "signature": "uint32_t TaskEvent_Alloc(uint16_t type)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_TaskEvent_Alloc.py::test_TaskEvent_Alloc_returns_the_first_free_slot",
+    "tests/native/test_TaskEvent_Alloc.py::test_TaskEvent_Alloc_skips_a_used_slot_and_truncates_the_type"
+   ],
+   "test_files": [
+    "tests/native/test_TaskEvent_Alloc.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_TaskEvent_Alloc.py::test_TaskEvent_Alloc_returns_the_first_free_slot": "handwritten",
+    "tests/native/test_TaskEvent_Alloc.py::test_TaskEvent_Alloc_skips_a_used_slot_and_truncates_the_type": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_TaskEvent_Alloc.py"
+    ],
+    "watch": [
+     "tests/native/test_TaskEvent_Alloc.py"
+    ],
+    "direct_check": [
+     "tests/native/test_TaskEvent_Alloc.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_TaskEvent_Alloc.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004017C0: TaskEvent_Alloc"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/TaskEvent_Alloc.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy body-abi-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "804cf723c",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_TaskEvent_Alloc.py::test_TaskEvent_Alloc_returns_the_first_free_slot",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 0x004017C0 scans the 6-byte event records from 0x0054F9F2 (slot 0x20) for a zero flag byte, and when found writes the 16-bit type to 0x0054F930+slot*6 with 1 at +2 and +3 and returns the slot index: 004017C0 mov eax, 0x20; 004017C5 mov ecx, 0x54f9f2; 004017CA cmp byte ptr [ecx], 0; 004017CD je 0x4017ea; 004017CF add ecx, 6; 004017D2 inc eax; 004017D3 cmp ecx, 0x54ff26; 004017D9 jl 0x4017ca; ... 004017EE mov si, word ptr [esp + 8]; 004017F7 mov byte ptr [ecx + 0x54f932], dl; 004017FD mov word ptr [ecx + 0x54f930], si; 00401804 mov byte ptr [ecx + 0x54f933], dl; 0040180B ret.",
+    "fixture_provenance": "tests/native/test_TaskEvent_Alloc.py seeds the 6-byte event record for slot 0x20 at 0x0054F9F0 as zeroed (free) and, in the second case, marks its flag byte at 0x0054F9F2 as used with slot 0x21 free. Both cases pass a type word in the argument slot (0x2345 and 0x12345 so the upper half is garbage), watch the record region and assert the returned slot and the written record.",
+    "observables": [
+     "eax (the allocated slot index) versus retail",
+     "the 16-bit type word at 0x0054F930+slot*6 versus retail",
+     "the flag bytes at +2 and +3 versus retail",
+     "the watched record region byte for byte"
+    ],
+    "side_effects": [
+     "writes the type word and two flag bytes of the allocated 6-byte record; no calls on the free-slot path (the full-table path calls Error_Show)"
+    ],
+    "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head.",
+    "limitations": [
+     "Two record-table rows are seeded; the 0x0054F930 event table is a synthetic region of the two records the scan touches."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -324140,8 +324510,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1152,
-  "VERIFIED_oracle_bucket": 1152,
+  "VERIFIED_total": 1155,
+  "VERIFIED_oracle_bucket": 1155,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -324149,7 +324519,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2802
+  "total_records": 2805
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -324163,7 +324533,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1152,
+  "VERIFIED": 1155,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,

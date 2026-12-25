@@ -3,7 +3,7 @@
  *
  * Name      : Viewport_SetDrawWorld
  * Module    : camera
- * Signature : uint32_t Viewport_SetDrawWorld(int32_t vector, int32_t enabled)
+ * Signature : uint32_t Viewport_SetDrawWorld(int32_t vector, int8_t enabled)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,8 +15,11 @@
  */
 #include "camera.h"
 
-uint32_t Viewport_SetDrawWorld(int32_t vector, int32_t enabled)
+uint32_t Viewport_SetDrawWorld(int32_t vector, int8_t enabled)
 {
-  *((int32_t *)igi_ptr((uintptr_t)((vector + 0xc0)))) = (int32_t)enabled;
-  return 0;
+  rt_native_method_enter(0x004E8250u, "Viewport_SetDrawWorld", 2u, (uint64_t)(uint32_t)(vector), (uint64_t)(uint32_t)(enabled));
+  int32_t enable_flag = (int32_t)enabled;
+
+  *((int32_t *)igi_ptr((uintptr_t)((vector + 0xc0)))) = enable_flag;
+  return (uint32_t)enable_flag;
 }

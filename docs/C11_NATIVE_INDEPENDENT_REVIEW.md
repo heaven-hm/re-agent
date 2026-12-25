@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1152 |
-| - oracle bucket | 1152 |
+| VERIFIED (total) | 1155 |
+| - oracle bucket | 1155 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1152 |
+| VERIFIED | 1155 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13900,6 +13900,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).
 
+### `Viewport_SetDrawWorld` @ `0x004E8250`
+
+- Source: `src/camera/Viewport_SetDrawWorld.c`
+- Test: `tests/native/test_Viewport_SetDrawWorld.py::test_Viewport_SetDrawWorld_stores_the_flag`
+- Oracle provenance: Retail 0x004E8250 sign-extends the enable byte and stores the dword at viewport+0xC0, returning that value in eax: 004E8250 movsx eax, byte ptr [esp + 8]; 004E8255 mov ecx, dword ptr [esp + 4]; 004E8259 mov dword ptr [ecx + 0xc0], eax; 004E825F ret.
+- Fixture provenance: tests/native/test_Viewport_SetDrawWorld.py allocates a 0x100-byte viewport block seeded with 0xA5 and runs two seeds: enabled 0x35 and enabled 0xFFFF00FF, so the upper three bytes of the argument slot carry garbage. It watches the whole block and asserts the stored dword and the return.
+- Observables compared: eax (the sign-extended enable flag) versus retail, the dword at viewport+0xC0 versus retail, the 0x100-byte viewport window byte for byte
+- Side effects: writes the dword at viewport+0xC0; no calls
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Two enable seeds are swept; the viewport block is a synthetic 0x100-byte region.
+- Notes: 
+
+### `Viewport_SetList` @ `0x004E8220`
+
+- Source: `src/camera/Viewport_SetList.c`
+- Test: `tests/native/test_Viewport_SetList.py::test_Viewport_SetList_stores_the_byte_at_the_index`
+- Oracle provenance: Retail 0x004E8220 stores the low byte of the enable argument at viewport+0xB1+index and leaves eax holding that byte (return mask 0xFF): 004E8220 mov ecx, dword ptr [esp + 8]; 004E8224 mov edx, dword ptr [esp + 4]; 004E8228 mov al, byte ptr [esp + 0xc]; 004E822C mov byte ptr [edx + ecx + 0xb1], al; 004E8233 ret.
+- Fixture provenance: tests/native/test_Viewport_SetList.py allocates a 0x200-byte viewport block seeded with 0x5A and runs two seeds: index 5 with enabled 0x1AB, and index 0 with enabled 0. It watches the whole block and asserts the stored byte and the untouched neighbour.
+- Observables compared: eax low byte versus retail, the byte at viewport+0xB1+index versus retail, the 0x200-byte viewport window byte for byte
+- Side effects: writes the byte at viewport+0xB1+index; no calls
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Two index/enable seeds are swept; the viewport block is a synthetic 0x200-byte region.
+- Notes: 
+
+### `TaskEvent_Alloc` @ `0x004017C0`
+
+- Source: `src/qtask/TaskEvent_Alloc.c`
+- Test: `tests/native/test_TaskEvent_Alloc.py::test_TaskEvent_Alloc_returns_the_first_free_slot`
+- Oracle provenance: Retail 0x004017C0 scans the 6-byte event records from 0x0054F9F2 (slot 0x20) for a zero flag byte, and when found writes the 16-bit type to 0x0054F930+slot*6 with 1 at +2 and +3 and returns the slot index: 004017C0 mov eax, 0x20; 004017C5 mov ecx, 0x54f9f2; 004017CA cmp byte ptr [ecx], 0; 004017CD je 0x4017ea; 004017CF add ecx, 6; 004017D2 inc eax; 004017D3 cmp ecx, 0x54ff26; 004017D9 jl 0x4017ca; ... 004017EE mov si, word ptr [esp + 8]; 004017F7 mov byte ptr [ecx + 0x54f932], dl; 004017FD mov word ptr [ecx + 0x54f930], si; 00401804 mov byte ptr [ecx + 0x54f933], dl; 0040180B ret.
+- Fixture provenance: tests/native/test_TaskEvent_Alloc.py seeds the 6-byte event record for slot 0x20 at 0x0054F9F0 as zeroed (free) and, in the second case, marks its flag byte at 0x0054F9F2 as used with slot 0x21 free. Both cases pass a type word in the argument slot (0x2345 and 0x12345 so the upper half is garbage), watch the record region and assert the returned slot and the written record.
+- Observables compared: eax (the allocated slot index) versus retail, the 16-bit type word at 0x0054F930+slot*6 versus retail, the flag bytes at +2 and +3 versus retail, the watched record region byte for byte
+- Side effects: writes the type word and two flag bytes of the allocated 6-byte record; no calls on the free-slot path (the full-table path calls Error_Show)
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Two record-table rows are seeded; the 0x0054F930 event table is a synthetic region of the two records the scan touches.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14002,7 +14038,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2549 retail-evidenced functions; only the entries
+1. Manually inspect the 2552 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
