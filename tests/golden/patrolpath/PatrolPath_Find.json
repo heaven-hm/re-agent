@@ -1,0 +1,297 @@
+{
+ "cases": [
+  {
+   "case_id": "test_PatrolPath_Find-0",
+   "expected": {
+    "eax": 11534592,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6019696,
+      "bytes": "2001b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "2002b000"
+     },
+     {
+      "addr": 11534632,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534880,
+      "bytes": "2003b000"
+     },
+     {
+      "addr": 11534888,
+      "bytes": "2b000000"
+     },
+     {
+      "addr": 11535136,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11535144,
+      "bytes": "77000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "637faf7fc08622bf44efaa522b9f339de633ca24b8f8d558fd9d02cc4f6462d5",
+   "inputs": {
+    "args": [
+     42
+    ],
+    "mem": [
+     {
+      "addr": 6019696,
+      "bytes": "2001b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "2002b000"
+     },
+     {
+      "addr": 11534632,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534880,
+      "bytes": "2003b000"
+     },
+     {
+      "addr": 11534888,
+      "bytes": "2b000000"
+     },
+     {
+      "addr": 11535136,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11535144,
+      "bytes": "77000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PatrolPath_Find:0",
+    "test_node": "tests/native/test_PatrolPath_Find.py::test_PatrolPath_Find"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PatrolPath_Find-1",
+   "expected": {
+    "eax": 11534848,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6019696,
+      "bytes": "2001b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "2002b000"
+     },
+     {
+      "addr": 11534632,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534880,
+      "bytes": "2003b000"
+     },
+     {
+      "addr": 11534888,
+      "bytes": "2b000000"
+     },
+     {
+      "addr": 11535136,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11535144,
+      "bytes": "77000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f17eb65c430f6690cb3f3630a1231f98992be2c8bc63b3ff3941673b917e47ac",
+   "inputs": {
+    "args": [
+     43
+    ],
+    "mem": [
+     {
+      "addr": 6019696,
+      "bytes": "2001b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "2002b000"
+     },
+     {
+      "addr": 11534632,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534880,
+      "bytes": "2003b000"
+     },
+     {
+      "addr": 11534888,
+      "bytes": "2b000000"
+     },
+     {
+      "addr": 11535136,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11535144,
+      "bytes": "77000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PatrolPath_Find:1",
+    "test_node": "tests/native/test_PatrolPath_Find.py::test_PatrolPath_Find"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PatrolPath_Find-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6019696,
+      "bytes": "2001b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "2002b000"
+     },
+     {
+      "addr": 11534632,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534880,
+      "bytes": "2003b000"
+     },
+     {
+      "addr": 11534888,
+      "bytes": "2b000000"
+     },
+     {
+      "addr": 11535136,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11535144,
+      "bytes": "77000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "673ca75481db7419991ec5662a0383de51db36b7ec092a9be6f84b805d10a0b2",
+   "inputs": {
+    "args": [
+     153
+    ],
+    "mem": [
+     {
+      "addr": 6019696,
+      "bytes": "2001b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "2002b000"
+     },
+     {
+      "addr": 11534632,
+      "bytes": "2a000000"
+     },
+     {
+      "addr": 11534880,
+      "bytes": "2003b000"
+     },
+     {
+      "addr": 11534888,
+      "bytes": "2b000000"
+     },
+     {
+      "addr": 11535136,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11535144,
+      "bytes": "77000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PatrolPath_Find:2",
+    "test_node": "tests/native/test_PatrolPath_Find.py::test_PatrolPath_Find"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "dd1e2105fbe27e2f1c6416cf346f04349d0ecdba1eadd2face69914a64eac9fe",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T06:52:48Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c2f34c6ed15a7cb8c5db5fa08cb81618c485c5660378774b5c5eb4526e11772b",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@3624507bb"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4536384,
+  "arg_is_ptr": [],
+  "module": "patrolpath",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/patrolpath/PatrolPath_Find.c",
+  "symbol": "PatrolPath_Find"
+ }
+}
