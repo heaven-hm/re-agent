@@ -1,0 +1,111 @@
+{
+ "cases": [
+  {
+   "case_id": "test_WideScreenFilter_Draw_queues_filter_and_clip_window-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "3400c000"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "1cbf5700"
+     },
+     {
+      "addr": 9658392,
+      "bytes": "55000000"
+     },
+     {
+      "addr": 11673600,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000220000003300000044000000"
+     },
+     {
+      "addr": 11673856,
+      "bytes": "1000c000"
+     },
+     {
+      "addr": 12364772,
+      "bytes": "0021b200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a6ccfbcd0d0798531246da8c6d75519d2e867c5710241dc6e14e01125b43c1a6",
+   "inputs": {
+    "args": [
+     11673600
+    ],
+    "mem": [
+     {
+      "addr": 7232408,
+      "bytes": "0000c000"
+     },
+     {
+      "addr": 7232416,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 9658392,
+      "bytes": "55000000"
+     },
+     {
+      "addr": 11673600,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011000000220000003300000044000000"
+     },
+     {
+      "addr": 11673856,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12364772,
+      "bytes": "0021b200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WideScreenFilter_Draw:0",
+    "test_node": "tests/native/test_WideScreenFilter_Draw.py::test_WideScreenFilter_Draw_queues_filter_and_clip_window"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "aff88cb8a6f4f2d453aab75915eeb65dd1dd782a663b4b607507ee0e87a4907a",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:08:36Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "6b6d11ffc754dca60e011d65d7ef8cc8bd2c122e9ab7ad624873eee91ef5e45b",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4863568,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void WideScreenFilter_Draw(WideScreenFilter * wideScreenFilter)",
+  "source": "src/misc/WideScreenFilter_Draw.c",
+  "symbol": "WideScreenFilter_Draw"
+ }
+}

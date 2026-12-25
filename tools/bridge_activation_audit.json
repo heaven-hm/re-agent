@@ -429,6 +429,27 @@
    "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2576)",
    "test": "tests/native/test_MenuScreen_Activate.py"
   },
+  "Graph_ParseParam": {
+   "address": "0x004FAE50",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2627)",
+   "test": "tests/native/test_Graph_ParseParam.py"
+  },
+  "PolyList_DrawItem": {
+   "address": "0x0049A390",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2627)",
+   "test": "tests/native/test_PolyList_DrawItem.py"
+  },
+  "WideScreenFilter_Draw": {
+   "address": "0x004A3650",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2627)",
+   "test": "tests/native/test_WideScreenFilter_Draw.py"
+  },
   "Keys_Install": {
    "address": "0x0048A710",
    "reason": "takes-func-ptr",
