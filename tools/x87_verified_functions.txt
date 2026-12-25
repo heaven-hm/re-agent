@@ -163,3 +163,7 @@
 0x00459680 SoldierPistol_DieUpdate src/human/SoldierPistol_DieUpdate.c  # x87: fld m64, fadd m64, fstp m64
 0x0049A3C0 PolyList_Render src/render/PolyList_Render.c  # x87: fld m64, fsub m64, fld m32, fmul st, faddp, fstp m32
 0x00483390 HumanCamera_MovementControlInput src/human/HumanCamera_MovementControlInput.c  # x87: fld m32, fsub/fadd m32, fmul m32, fcomp m32, fstp m32
+# --- vehicle read-keys batch 1 (2026-12-25) ---
+0x0042F8A0 Car_ReadKeys src/vehicle/Car_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
+0x00434A80 Plane_ReadKeys src/vehicle/Plane_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
+0x00432C10 Heli_ReadKeys src/vehicle/Heli_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
