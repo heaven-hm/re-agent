@@ -1766,6 +1766,472 @@ def test_vir_model_init_all_lods_returns_early_on_an_empty_lod_list(h) -> None:
 
 
 # ---------------------------------------------------------------------------
+# scenario entries for the 40 verified natives the coverage test reported
+# missing from this file
+# ---------------------------------------------------------------------------
+
+def test_anim_data_arg_count_scales_the_expression_value(h) -> None:
+    msg, args, array, expr = 0x00B00000, 0x00B10000, 0x00B11000, 0x00B12000
+    mem = {msg: _dwords(0, 1, args), args: _dwords(0, 0, array),
+           array: _dwords(0, expr), expr: b"\x01\x00" + bytes(6) + _dwords(7)}
+    res = h.check("AnimData_ArgCount", [0, msg], mem=mem, watch={msg: 12})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<i", h.emu.read(msg, 4))[0] == 15
+
+
+def test_anim_get_id_reads_the_animation_instance_id(h) -> None:
+    obj, table, node, ptr, inst = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000
+    mem = {obj: bytes(8) + _dwords(table),
+           table: bytes(4) + _dwords(0x30000) + bytes(0x78) + _dwords(node),
+           node: bytes(0x24) + _dwords(1) + _dwords(ptr),
+           ptr: bytes(0x10) + _dwords(inst), inst: bytes(4) + _dwords(0x99)}
+    res = h.check("Anim_GetId", [obj, 0], mem=mem)
+    assert res.eax == 0x99
+
+
+def test_global_light_keyframe_delete_marks_the_target_unlit(h) -> None:
+    item, target = 0x00B00000, 0x00B02000
+    mem = {item: bytes(0x14) + _dwords(target), target: bytes(0x198)}
+    res = h.check("GlobalLightKeyframe_Delete", [item], mem=mem, watch={target: 0x198})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(target + 0x194, 4))[0] == 0xFF7FFFFF
+
+
+def test_hit_zone_clear_hit_zeroes_the_three_hit_fields(h) -> None:
+    slot, arg, obj = 0x00B00000, 0x00B01000, 0x00B02000
+    mem = {slot: _dwords(arg), arg: bytes(0x20) + _dwords(obj), obj: b"\xAA" * 0x60}
+    res = h.check("HitZone_ClearHit", [slot, slot], mem=mem, watch={obj: 0x60})
+    assert res.status == "IDENTICAL"
+    for offset in (0x4C, 0x50, 0x58):
+        assert h.emu.read(obj + offset, 4) == bytes(4), f"field +{offset:#x} was not cleared"
+
+
+def test_human_ai_free_param_returns_the_node_to_the_ai_list(h) -> None:
+    ai, node = 0x00B00000, 0x00B02000
+    blob = bytearray(0x1600)
+    struct.pack_into("<I", blob, 0x1510, ai + 0x150C)
+    mem = {ai: bytes(blob), node: b"\xFF" * 8}
+    res = h.check("HumanAI_FreeParam", [ai, node], mem=mem,
+                  watch={ai + 0x1508: 0x10, node: 8})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(node, 8) == _dwords(ai + 0x150C, ai + 0x150C)
+    assert struct.unpack("<I", h.emu.read(ai + 0x1510, 4))[0] == node
+    assert struct.unpack("<I", h.emu.read(ai + 0x150C, 4))[0] == node
+
+
+def test_lexer_line_returns_the_current_line_plus_one(h) -> None:
+    lexer, memory = 0x00B00000, 0x00B01000
+    mem = {lexer: _dwords(memory), memory: _dwords(0x41, 0, 0, 0x1234)}
+    res = h.check("Lexer_Line", [lexer], mem=mem)
+    assert res.eax == 0x1235
+
+
+def test_lexer_text_line_returns_the_current_line(h) -> None:
+    lexer, memory = 0x00B00000, 0x00B01000
+    mem = {lexer: _dwords(memory), memory: _dwords(0x41, 0, 0, 0x1234)}
+    res = h.check("Lexer_TextLine", [lexer], mem=mem)
+    assert res.eax == 0x1234
+
+
+def test_list_remove_unlinks_the_middle_node(h) -> None:
+    node, nxt, prev = 0x00B00000, 0x00B01000, 0x00B02000
+    mem = {node: _dwords(nxt, prev), nxt: bytes(8), prev: bytes(8)}
+    res = h.check("List_Remove", [node], mem=mem, watch={node: 8, nxt: 8, prev: 8})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(node, 8) == bytes(8)
+    assert struct.unpack("<I", h.emu.read(prev, 4))[0] == nxt
+    assert struct.unpack("<I", h.emu.read(nxt + 4, 4))[0] == prev
+
+
+def test_lzss_add_string_links_the_node_into_the_tree(h) -> None:
+    node_buf, window_buf, match_buf = 0x00B01000, 0x00B10000, 0x00B03000
+    tree = bytearray(0x3008)
+    struct.pack_into("<h", tree, 0x3004, 1)
+    struct.pack_into("<hhh", tree, 6, 0, 0, 0)
+    window = bytearray(0x800)
+    window[1], window[2] = ord("A"), ord("B")
+    mem = {node_buf: bytes(tree), window_buf: bytes(window)}
+    result = h.check("Lzss_AddString", [node_buf, window_buf, 2, match_buf],
+                     mem=mem, watch={node_buf: 0x3008})
+    assert result.eax == 0
+    left = struct.unpack("<h", h.emu.read(node_buf + 6 + 4, 2))[0]
+    assert left == 2
+    parent = struct.unpack("<h", h.emu.read(node_buf + 2 * 6, 2))[0]
+    assert parent == 1
+    null_case = h.check("Lzss_AddString", [node_buf, window_buf, 0, match_buf],
+                        mem={node_buf: bytes(tree), window_buf: bytes(window)},
+                        watch={node_buf: 0x3008})
+    assert null_case.eax == 0
+
+
+def test_lzss_decompress_keeps_destination_for_an_empty_stream(h) -> None:
+    from tests.unicorn_oracle import HEAP_IMPORT_STUBS
+    data, bs, dst, out = 0x00B00000, 0x00B02000, 0x00B04000, 0x00B05000
+    mem = {data: bytes(0x40), bs: _dwords(data, 0x80), dst: _dwords(out), out: bytes(0x40)}
+    res = h.check("Lzss_Decompress", [data, bs, dst], mem=mem,
+                  watch={dst: 4, out: 0x40}, import_stubs=HEAP_IMPORT_STUBS)
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(dst, 4) == _dwords(out)
+    assert h.emu.read(out, 0x40) == bytes(0x40)
+
+
+def test_menu_expr_eval_returns_zero_without_an_expression(h) -> None:
+    entry = 0x00B00000
+    res = h.check("MenuExpr_Eval", [entry], mem={entry: _dwords(0, 0, 0)})
+    assert res.eax == 0
+
+
+def test_menu_item_task_add_to_list_appends_the_node(h) -> None:
+    slot, list_addr, node = 0x00B00000, 0x00B01000, 0x00B02000
+    mem = {slot: _dwords(list_addr), list_addr: _dwords(0, 0, list_addr + 4),
+           node: b"\xFF" * 8}
+    res = h.check("MenuItemTask_AddToList", [slot, node], mem=mem,
+                  watch={node: 8, list_addr: 0x10})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(list_addr + 8, 4))[0] == node
+    assert h.emu.read(node, 8) == _dwords(list_addr + 4, list_addr + 4)
+    assert struct.unpack("<I", h.emu.read(list_addr + 4, 4))[0] == node
+
+
+def test_menu_manager_set_focus_moves_the_focus_flag(h) -> None:
+    menu, old, new = 0x00B00000, 0x00B01000, 0x00B02000
+    blob = bytearray(0x250)
+    struct.pack_into("<I", blob, 0x38, old)
+    struct.pack_into("<I", blob, 0x40, new)
+    mem = {menu: bytes(blob), old: b"\xAA" * 0x50, new: bytes(0x50)}
+    res = h.check("MenuManager_SetFocus", [menu, 1], mem=mem,
+                  watch={menu: 0x250, old: 0x50, new: 0x50})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(old + 0x4D, 1) == b"\x00"
+    assert h.emu.read(new + 0x4D, 1) == b"\x01"
+    assert struct.unpack("<I", h.emu.read(menu + 0x38, 4))[0] == new
+    assert struct.unpack("<I", h.emu.read(menu + 0xC0, 4))[0] == 1
+
+
+def test_model_lod_get_tex_anim_frames_reads_the_indexed_frame(h) -> None:
+    lod, mesh, anims = 0x00B00000, 0x00B01000, 0x00B02000
+    mem = {lod: bytes(8) + _dwords(0, mesh),
+           mesh: bytes(0x14) + _dwords(anims),
+           anims: bytes(0x14 * 2) + _dwords(0x12345678)}
+    res = h.check("ModelLod_GetTexAnimFrames", [lod, 2], mem=mem)
+    assert res.eax == 0x12345678
+
+
+def test_model_lod_load_tex_anim_state_loads_each_frame(h) -> None:
+    lod, mesh, anims, inp = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000
+    mem = {lod: bytes(8) + _dwords(0, mesh),
+           mesh: bytes(0x10) + _dwords(2, anims),
+           anims: bytes(0x30), inp: _dwords(0x33333333, 0x44444444)}
+    res = h.check("ModelLod_LoadTexAnimState", [lod, inp], mem=mem, watch={anims: 0x30})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(anims + 4, 4))[0] == 0x33333333
+    assert struct.unpack("<I", h.emu.read(anims + 4 + 0x14, 4))[0] == 0x44444444
+
+
+def test_model_lod_save_tex_anim_state_writes_each_frame(h) -> None:
+    lod, mesh, anims, out = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000
+    anims_blob = (bytes(4) + _dwords(0x11111111) + bytes(0x10)
+                  + _dwords(0x22222222) + bytes(4))
+    mem = {lod: bytes(8) + _dwords(0, mesh),
+           mesh: bytes(0x10) + _dwords(2, anims),
+           anims: anims_blob, out: bytes(8)}
+    res = h.check("ModelLod_SaveTexAnimState", [lod, out], mem=mem, watch={out: 8})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(out, 8) == _dwords(0x11111111, 0x22222222)
+
+
+def test_model_lod_set_tex_anim_frame_writes_the_frame(h) -> None:
+    lod, mesh, anims = 0x00B00000, 0x00B01000, 0x00B02000
+    mem = {lod: bytes(8) + _dwords(0, mesh),
+           mesh: bytes(0x14) + _dwords(anims),
+           anims: bytes(0x14 * 2 + 4)}
+    res = h.check("ModelLod_SetTexAnimFrame", [lod, 2, 0x12345678], mem=mem,
+                  watch={anims: 0x14 * 2 + 4})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(anims + 4 + 2 * 0x14, 4))[0] == 0x12345678
+
+
+def test_param32_copy_writes_through_the_destination_slot(h) -> None:
+    src, dst, out = 0x00B00000, 0x00B01000, 0x00B02000
+    mem = {src: _dwords(0x11223344), dst: _dwords(out), out: _dwords(0xAAAAAAAA)}
+    res = h.check("Param32_Copy", [src, dst], mem=mem, watch={out: 4})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(out, 4) == _dwords(0x11223344)
+
+
+def test_param32_paste_reads_through_the_source_slot(h) -> None:
+    dst, src_slot, value = 0x00B00000, 0x00B01000, 0x00B02000
+    mem = {dst: _dwords(0xAAAAAAAA), src_slot: _dwords(value), value: _dwords(0x12345678)}
+    res = h.check("Param32_Paste", [dst, src_slot], mem=mem, watch={dst: 4})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(dst, 4) == _dwords(0x12345678)
+
+
+def test_param_bool8_copy_and_paste_move_the_byte(h) -> None:
+    src, dst, out = 0x00B00000, 0x00B01000, 0x00B02000
+    res = h.check("ParamBool8_Copy", [src, dst],
+                  mem={src: b"\x5A", dst: _dwords(out), out: bytes(4)}, watch={out: 4})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(out, 1) == b"\x5A"
+
+    field_addr, src_slot, value = 0x00B00000, 0x00B01000, 0x00B02000
+    res = h.check("ParamBool8_Paste", [field_addr, src_slot],
+                  mem={field_addr: bytes(4), src_slot: _dwords(value),
+                       value: b"\x5A" + bytes(3)}, watch={field_addr: 4})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(field_addr, 1) == b"\x5A"
+
+
+def test_param_int16_copy_and_paste_move_the_halfword(h) -> None:
+    src, dst, out = 0x00B00000, 0x00B01000, 0x00B02000
+    res = h.check("ParamInt16_Copy", [src, dst],
+                  mem={src: struct.pack("<H", 0x1234), dst: _dwords(out),
+                       out: _dwords(0xAAAAAAAA)}, watch={out: 4})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(out, 2) == struct.pack("<H", 0x1234)
+
+    field_addr, src_slot, value = 0x00B00000, 0x00B01000, 0x00B02000
+    res = h.check("ParamInt16_Paste", [field_addr, src_slot],
+                  mem={field_addr: _dwords(0xAAAAAAAA), src_slot: _dwords(value),
+                       value: struct.pack("<H", 0x1234) + bytes(2)}, watch={field_addr: 4})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(field_addr, 2) == struct.pack("<H", 0x1234)
+
+
+def test_particle2d_remove_swaps_the_last_particle_into_the_slot(h) -> None:
+    task, arr = 0x00B00000, 0x00B01000
+    blob = bytearray(0x100)
+    struct.pack_into("<I", blob, 0x6C, arr)
+    struct.pack_into("<I", blob, 0xF0, 3)
+    mem = {task: bytes(blob), arr: _dwords(0x10, 0x20, 0x30, 0x40)}
+    res = h.check("Particle2D_Remove", [task, 1], mem=mem,
+                  watch={task: 0x100, arr: 0x10})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(task + 0xF0, 4))[0] == 2
+    assert h.emu.read(arr, 0x10) == _dwords(0x10, 0x30, 0x20, 0x40)
+
+
+def test_regex_pop_empty_stack_reports_no_state(h) -> None:
+    stack, top, state, pos, groups, depth = (0x00B00000, 0x00B01000, 0x00B02000,
+                                            0x00B03000, 0x00B04000, 0x00B05000)
+    mem = {stack: bytes(0x20), top: _dwords(0), state: _dwords(0),
+           pos: _dwords(0), groups: _dwords(0), depth: _dwords(0)}
+    res = h.check("Regex_Pop", [stack, top, state, pos, groups, depth], mem=mem,
+                  watch={top: 4, state: 4})
+    assert res.eax == 0
+    assert struct.unpack("<I", h.emu.read(state, 4))[0] == 0xFFFFFFFF
+
+
+def test_regex_push_writes_the_first_frame(h) -> None:
+    stack, top = 0x00B00000, 0x00B02000
+    mem = {stack: bytes(0x40), top: _dwords(0), 0x0093AAD8: _dwords(0)}
+    res = h.check("Regex_Push", [stack, top, 0x11, 4, 2, 3], mem=mem,
+                  watch={stack: 0x20, top: 4, 0x0093AAD8: 4})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(stack, 0x14) == _dwords(3, 2, 4, 0x11, 0)
+    assert struct.unpack("<I", h.emu.read(top, 4))[0] == 1
+    assert struct.unpack("<I", h.emu.read(0x0093AAD8, 4))[0] == 1
+
+
+def test_rocket_pod_parse_args_scales_the_expression_value(h) -> None:
+    part, args, array, expr, out = (0x00B00000, 0x00B10000, 0x00B11000,
+                                    0x00B12000, 0x00B20000)
+    mem = {part: _dwords(out, args, 1), args: _dwords(0, 0, array),
+           array: _dwords(0, expr), expr: b"\x01\x00" + bytes(6) + _dwords(7),
+           out: bytes(4)}
+    res = h.check("RocketPod_ParseArgs", [0, part], mem=mem, watch={out: 4})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(out, 4))[0] == 7 * 0x1E
+
+
+def test_script_get_arg_int_evaluates_the_indexed_expression(h) -> None:
+    args, array, expr = 0x00B10000, 0x00B11000, 0x00B12000
+    mem = {args: _dwords(0, 0, array), array: _dwords(0, expr),
+           expr: b"\x01\x00" + bytes(6) + _dwords(7)}
+    res = h.check("Script_GetArgInt", [args, 1], mem=mem)
+    assert res.eax == 7
+
+
+def test_sector_object_match_lightmaps_compares_the_model_pointer(h) -> None:
+    obj, arg, model = 0x00B00000, 0x00B01000, 0x00B02000
+    obj_blob = bytearray(0x70)
+    struct.pack_into("<I", obj_blob, 0x6C, 0x1234)
+    mem = {obj: bytes(obj_blob), arg: _dwords(model, 0xFFFFFFFF),
+           model: bytes(4) + _dwords(0x1234)}
+    res = h.check("SectorObject_MatchLightmaps", [obj, arg], mem=mem, watch={arg: 8})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(arg + 4, 4))[0] == 1
+
+    mem = {obj: bytes(obj_blob), arg: _dwords(model, 0xFFFFFFFF),
+           model: bytes(4) + _dwords(0x5678)}
+    res = h.check("SectorObject_MatchLightmaps", [obj, arg], mem=mem, watch={arg: 8})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(arg + 4, 4))[0] == 0
+
+
+def test_slide_bar_set_range_writes_the_range_fields(h) -> None:
+    slide, p1, p2 = 0x00B00000, 0x00B01000, 0x00B02000
+    blob = bytearray(0x250)
+    struct.pack_into("<I", blob, 0x98, p1)
+    struct.pack_into("<I", blob, 0x9C, p2)
+    mem = {slide: bytes(blob), p1: bytes(0x2C) + _dwords(0x40),
+           p2: bytes(0x2C) + _dwords(0x50)}
+    res = h.check("SlideBar_SetRange", [slide, 0x10, 0x20, 0x30, 0x40, 0x50],
+                  mem=mem, watch={slide: 0x250})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(slide + 0x20, 4))[0] == 0x10
+    assert struct.unpack("<I", h.emu.read(slide + 0x24, 4))[0] == 0x20
+    assert struct.unpack("<I", h.emu.read(slide + 0x2C, 4))[0] == 0x40
+    assert struct.unpack("<i", h.emu.read(slide + 0xAC, 4))[0] == (0x40 - 0x50 - 0x40) - 6
+    assert struct.unpack("<i", h.emu.read(p1 + 0x2C, 4))[0] == 0x40
+    assert struct.unpack("<I", h.emu.read(slide + 0x248, 4))[0] == 0x50
+
+
+def test_sound_inst_push_links_the_node_at_the_head(h) -> None:
+    node, list_addr, old = 0x00B00000, 0x00B01000, 0x00B02000
+    mem = {node: b"\xFF" * 8, list_addr: _dwords(old),
+           old: _dwords(0x1234, 0x5678)}
+    res = h.check("SoundInst_Push", [node, list_addr], mem=mem,
+                  watch={node: 8, list_addr: 4, old: 8})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(node, 8) == _dwords(0, old)
+    assert struct.unpack("<I", h.emu.read(list_addr, 4))[0] == node
+    assert struct.unpack("<I", h.emu.read(old, 4))[0] == node
+
+
+def test_sound_inst_unlink_links_neighbours_past_the_node(h) -> None:
+    node, nxt, prev, list_addr = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000
+    mem = {node: _dwords(nxt, prev), nxt: _dwords(0x111, 0x222),
+           prev: _dwords(0x333, 0x444), list_addr: _dwords(node)}
+    res = h.check("SoundInst_Unlink", [node, list_addr], mem=mem,
+                  watch={node: 8, nxt: 8, prev: 8, list_addr: 4})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(prev, 4))[0] == nxt
+    assert struct.unpack("<I", h.emu.read(nxt + 4, 4))[0] == prev
+    assert struct.unpack("<I", h.emu.read(list_addr, 4))[0] == prev
+
+
+def test_sound_list_add_appends_the_sound_and_tags_the_keys(h) -> None:
+    base, node = 0x00B00000, 0x00B10000
+    list_addr = base + 0xC
+    mem = {base: bytes(0xC), list_addr: _dwords(0, 0, list_addr + 4), node: bytes(0x10)}
+    res = h.check("SoundList_Add", [base, 1, 0x4242, node], mem=mem,
+                  watch={list_addr: 0x10, node: 0x10})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(list_addr + 8, 4))[0] == node
+    assert struct.unpack("<I", h.emu.read(node + 8, 4))[0] == 1
+    assert struct.unpack("<I", h.emu.read(node + 0xC, 4))[0] == 0x4242
+
+
+def test_status_message_screen_remove_line_clears_the_slot(h) -> None:
+    from tests.fixtures.res_sprite import MEM_COUNT, build_text, link_mem_blocks
+
+    state: dict[str, int] = {}
+
+    def setup(e):
+        texts, bases = [], []
+        for _ in range(3):
+            fx = build_text(e, text=b"A")
+            texts.append(fx["text"])
+            bases += [fx["text_base"], fx["text_grid_base"], fx["text_widths_base"]]
+        link_mem_blocks(e, bases)
+        screen = e.alloc(0x1060)
+        slot = e.alloc(16)
+        message = e.alloc(0x200)
+        map_cell = e.alloc(16)
+        e.write(screen + 0x20, struct.pack("<I", slot))
+        for index, text in enumerate(texts):
+            e.write(screen + 0x30 + 4 * index, struct.pack("<I", text))
+        e.write(slot, struct.pack("<I", message))
+        e.write(message + 0x18, struct.pack("<I", 5))
+        e.write(message + 0x1CC, struct.pack("<I", 0xAAAAAAAA))
+        e.write(message + 0x1D0, struct.pack("<I", 0xBBBBBBBB))
+        e.write(0x00567C40, struct.pack("<I", 1))
+        e.write(0x00567C4C, struct.pack("<I", (map_cell - slot) & 0xFFFFFFFF))
+        e.write(map_cell, struct.pack("<I", 0))
+        e.write(0x00BC2360, struct.pack("<I", 0))
+        state.update(screen=screen, slot=slot, message=message)
+        return (screen, 0)
+
+    h.check("StatusMessageScreen_RemoveLine", setup=setup, fakes={0x004A6A50: (1, 0, 0)})
+    assert h.emu.read(MEM_COUNT, 4) == struct.pack("<i", 0)
+    assert h.emu.read(state["screen"] + 0x20, 4) == bytes(4)
+    assert h.emu.read(state["message"] + 0x1CC, 4) == bytes(4)
+    assert h.emu.read(state["message"] + 0x1D6, 1) == b"\x01"
+
+
+def test_task_event_warn_leaks_walks_the_event_table(h) -> None:
+    table, end = 0x0054F932, 0x0054FF26
+    quiet = h.check("TaskEvent_WarnLeaks",
+                    mem={table: bytes(end - table), 0x00936274: bytes(4)},
+                    watch={table: end - table})
+    assert quiet.status == "IDENTICAL"
+    armed = bytearray(end - table)
+    armed[6 * 7] = 1
+    loud = h.check("TaskEvent_WarnLeaks",
+                   mem={table: bytes(armed), 0x00936274: bytes(4)},
+                   watch={table: end - table})
+    assert loud.status == "IDENTICAL"
+    assert h.emu.read(table, end - table) == bytes(armed)
+
+
+def test_task_type_find_resolves_the_matching_name(h) -> None:
+    def setup(e):
+        name = e.alloc(b"TestType\0")
+        e.write(0x00AF5EE0, struct.pack("<I", name))
+        e.write(0x00AF5F05, b"\x01")
+        return [name]
+
+    result = h.check("TaskType_Find", setup=setup)
+    assert result.eax == 0
+
+
+def test_transparency_list_start_sets_the_global_state(h) -> None:
+    node, state = 0x00B00000, 0x00B02000
+    blob = bytearray(0x80)
+    struct.pack_into("<IIII", blob, 0x6C, 0x10, 0x20, 0x30, 0x40)
+    mem = {node: bytes(0xC) + _dwords(state), state: bytes(blob),
+           0x00A84620: bytes(0x18)}
+    res = h.check("TransparencyList_Start", [node], mem=mem, watch={0x00A84620: 0x18})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(0x00A84620, 4))[0] == 0x20 + 0x30
+    assert struct.unpack("<I", h.emu.read(0x00A84624, 4))[0] == 0x40 + 0x10 * 8
+    assert struct.unpack("<I", h.emu.read(0x00A8462C, 4))[0] == state + 0x70
+    assert struct.unpack("<I", h.emu.read(0x00A84630, 4))[0] == state + 0x6C
+
+
+def test_var_string_free_clears_an_empty_string(h) -> None:
+    vector = 0x00B00000
+    res = h.check("VarString_Free", [vector], mem={vector: bytes(0x80)},
+                  watch={vector: 0x80})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(vector + 0x4C, 4) == bytes(4)
+
+
+def test_var_string_has_expr_reports_the_presence(h) -> None:
+    obj, txt, exp = 0x00B00000, 0x00B01000, 0x00B02000
+    mem = {obj: _dwords(txt, exp, 1), txt: b"x\0", exp: b"y\0"}
+    res = h.check("VarString_HasExpr", [obj], mem=mem)
+    assert res.eax & 0xFF == 1
+
+    mem = {obj: _dwords(txt, exp, 1), txt: b"x\0", exp: b"\0"}
+    res = h.check("VarString_HasExpr", [obj], mem=mem)
+    assert res.eax & 0xFF == 0
+
+
+def test_voice_unlink_links_neighbours_past_the_voice(h) -> None:
+    node, nxt, prev, head = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000
+    mem = {node: _dwords(nxt, prev), nxt: _dwords(0x111, 0x222),
+           prev: _dwords(0x333, 0x444), head: _dwords(node)}
+    res = h.check("Voice_Unlink", [node, head], mem=mem,
+                  watch={node: 8, nxt: 8, prev: 8, head: 4})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(nxt + 4, 4))[0] == prev
+    assert struct.unpack("<I", h.emu.read(prev, 4))[0] == nxt
+    assert struct.unpack("<I", h.emu.read(head, 4))[0] == nxt
+
+
+# ---------------------------------------------------------------------------
 # graphstream
 # ---------------------------------------------------------------------------
 
