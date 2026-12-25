@@ -285293,6 +285293,242 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "address": "0x004C0200",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Lexer_Init.py"
+    ],
+    "mem": [
+     "tests/native/test_Lexer_Init.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Lexer_Init.py"
+    ],
+    "watch": [
+     "tests/native/test_Lexer_Init.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 3,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 7,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 7
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "76625bdc9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Lexer_Init.py::test_Lexer_Init",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004C0200: `mov eax,[esp+4]` (the lexer header), `mov ecx,[esp+8]` (reader) -> `[eax]`, `mov edx,[esp+0xc]` (buffer) -> `[eax+0x1c]`, `mov ecx,[esp+0x10]` (size) -> `[eax+0x2c]`, `lea ecx,[eax+0xc]`, `lea edx,[eax+8]`, `[eax+0x10]=edx`, `[edx]=ecx`, `[ecx]=0`, `ret` at 0x004C0229 with eax = the header pointer.",
+    "fixture_provenance": "tests/native/test_Lexer_Init.py seeds a sentinel-filled 16-word header and sweeps reader/buffer/size boundary values, comparing eax and the whole header.",
+    "observables": [
+     "the header words retail writes (reader, buffer, size, the two cursor pointers and the zeroed cursor) and every untouched word",
+     "eax (the returned header pointer) versus retail"
+    ],
+    "side_effects": [
+     "writes seven words of the caller's lexer header; no callee is invoked"
+    ],
+    "test_result": "passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Lexer_Init.py.",
+    "limitations": [],
+    "notes": "host-width-type fix: the header base is taken with igi_guest_addr on the caller's pointer, and the body returns that pointer (retail leaves it in eax) instead of 0.",
+    "accepted": true
+   },
+   "module": "script",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "uint32_t",
+   "signature": "uint32_t Lexer_Init(uint32_t * lex, uint32_t reader, uint32_t buffer, uint32_t bufsize)",
+   "source": "src/script/Lexer_Init.c",
+   "status": "VERIFIED",
+   "symbol": "Lexer_Init",
+   "test_files": [
+    "tests/native/test_Lexer_Init.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Lexer_Init.py::test_Lexer_Init": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Lexer_Init.py::test_Lexer_Init"
+   ]
+  },
+  {
+   "address": "0x00490120",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Keyboard_WinProcCB.py"
+    ],
+    "mem": [
+     "tests/native/test_Keyboard_WinProcCB.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Keyboard_WinProcCB.py"
+    ],
+    "watch": [
+     "tests/native/test_Keyboard_WinProcCB.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "76625bdc9",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00490120: it calls Keyboard_VKToDIK (0x00490190) with wparam/lparam, then sets the byte at 0x00C28E80 + scan code to 0x80 for WM_KEYDOWN (0x100) / WM_SYSKEYDOWN (0x104) and to 0 for WM_KEYUP (0x101) / WM_SYSKEYUP (0x105), returning 1 (rets at 0x00490153 and 0x00490172).",
+    "fixture_provenance": "tests/native/test_Keyboard_WinProcCB.py seeds the scancode table at 0x00C28E80 with 0x5A sentinels and drives messages 0x100/0x104/0x101/0x105 with virtual key 0x41 and scan code 0x1E, comparing the written byte and the return value.",
+    "observables": [
+     "the scancode table byte written for each key message versus retail",
+     "eax (1) versus retail"
+    ],
+    "side_effects": [
+     "writes one byte of the scancode table through the guest pointer; calls Keyboard_VKToDIK natively"
+    ],
+    "test_result": "passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Keyboard_WinProcCB.py.",
+    "limitations": [],
+    "notes": "host-width-type fix: the table base was taken as (int32_t)&globalData_00c28e80, a truncated host pointer; the body now writes through igi_ptr at the guest address 0x00C28E80 + scan code.",
+    "accepted": true
+   },
+   "module": "keyboard",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "uint32_t",
+   "signature": "uint32_t Keyboard_WinProcCB(uint32_t hwnd, uint32_t message, uint32_t wparam, uint32_t lparam)",
+   "source": "src/keyboard/Keyboard_WinProcCB.c",
+   "status": "VERIFIED",
+   "symbol": "Keyboard_WinProcCB",
+   "test_files": [
+    "tests/native/test_Keyboard_WinProcCB.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte"
+   ]
   }
  ],
  "harness": [
@@ -287573,8 +287809,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 839,
-  "VERIFIED_oracle_bucket": 839,
+  "VERIFIED_total": 841,
+  "VERIFIED_oracle_bucket": 841,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -287582,7 +287818,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2495
+  "total_records": 2497
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -287596,7 +287832,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 839,
+  "VERIFIED": 841,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
