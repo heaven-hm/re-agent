@@ -162,3 +162,9 @@
 0x004298E0 Missile_ReadModelArg src/vehicle/Missile_ReadModelArg.c
 0x00424260 MenuWindow_Changed src/menu/MenuWindow_Changed.c
 0x00419090 MenuManager_RefreshScreen src/menu/MenuManager_RefreshScreen.c
+0x0046B310 ComputerRes_Free src/menu/ComputerRes_Free.c
+0x00436CB0 EnvironmentSound_Reset src/sound/EnvironmentSound_Reset.c
+0x004C1400 QvmDis_OpPushIndexed src/qtask/QvmDis_OpPushIndexed.c
+0x00503CC0 SimpointObjContainer_Add src/misc/SimpointObjContainer_Add.c
+0x004E85E0 SoundDefSound_Create src/sound/SoundDefSound_Create.c
+0x005175A0 TexSet_Load src/misc/TexSet_Load.c
