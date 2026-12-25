@@ -899,3 +899,7 @@ PhysicsObjType_Find	0x004EE140	cdecl	jmp at 0x004EE188 -- the function returns t
 Asm_Unescape	0x004BB110	cdecl	jmp at 0x004BB147 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 WeaponConfigContainer_Create	0x00407B50	cdecl	ret at 0x00407B81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 SoundSysDefParent_Create	0x004E6000	cdecl	ret at 0x004E602C -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Script_GetArgString	0x004B8A80	cdecl	c3 at 0x004B8AA3 and 0x004B8AC1 -- `ret` with no immediate, caller pops the arguments
+Missile_ReadModelArg	0x004298E0	cdecl	c3 at 0x00429902 -- `ret` with no immediate, caller pops the arguments
+MenuWindow_Changed	0x00424260	cdecl	c3 at 0x0042427F -- `ret` with no immediate, caller pops the arguments
+MenuManager_RefreshScreen	0x00419090	cdecl	c3 at 0x004190A5 -- `ret` with no immediate, caller pops the arguments

@@ -38,11 +38,11 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 935 |
-| - oracle bucket | 935 |
+| VERIFIED (total) | 938 |
+| - oracle bucket | 938 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1469 |
-| - oracle bucket | 1402 |
+| INSUFFICIENT_EVIDENCE (total) | 1467 |
+| - oracle bucket | 1400 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -52,9 +52,9 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 935 |
+| VERIFIED | 938 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1402 |
+| INSUFFICIENT_EVIDENCE | 1400 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 | ENTRY_POINT_BLOCKED (register, never promoted) | 1 |
@@ -6508,18 +6508,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the expression branch (ScriptArgs.vm == 0) is exercised; no fixture sets vm != 0, so the Qvm_GetIntArg path at 0x004BCAB0 is covered by the disassembly and by the source's argument order, not by a differential case.; The harness compares only the faked-call log, and this test declares no fakes, so the fact that the callee is invoked is evidenced by the disassembly rather than by the test.; EFLAGS and callee-saved register state are not compared beyond what the igi1 DIFF leg checks for the compiled path.
 - Notes: Retail reads the discriminator at [args+4] and the array base at [args+8], which is the recovered ScriptArgs {int count; void *vm; Expr **argv} layout. The callee addresses come from the call rel32 operands at 0x004B8A31 (0x004BCAB0, Qvm_GetIntArg) and 0x004B8A45 (0x004B9120, Expr_EvalInt). A mutant restoring the v1 'discard the result' body fails this test.
 
-### `Script_GetArgString` @ `0x004B8A80`
-
-- Source: `src/script/Script_GetArgString.c`
-- Test: `tests/native/test_Script_GetArgString.py::test_Script_GetArgString`
-- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B8A80. The complete body is 8b442404 mov eax,[esp+4]; 8b4804 mov ecx,[eax+4]; 85c9 test ecx,ecx; 7419 je 0x4b8aa4; 8b4c2410 mov ecx,[esp+0x10]; 8b54240c mov edx,[esp+0xc]; 51 push ecx; 8b4c240c mov ecx,[esp+0xc]; 52 push edx; 51 push ecx; 50 push eax; e8a0450000 call 0x004BD040; 83c410 add esp,0x10; c3 ret. The je target 0x4b8aa4 is 8b542410 mov edx,[esp+0x10]; 8b4c240c mov ecx,[esp+0xc]; 52 push edx; 8b5008 mov edx,[eax+8]; 8b44240c mov eax,[esp+0xc]; 51 push ecx; 8b0c82 mov ecx,[edx+eax*4]; 51 push ecx; e8220200 call 0x004B8CE0; 83c40c add esp,0xc; c3 ret. Both branches tail-return the callee's eax, which is the destination buffer address.
-- Fixture provenance: tests/native/test_Script_GetArgString.py builds the real chain: ScriptArgs {count, vm=0, argv} at 0x00B00120, argv[] at 0x00B00100, Expr string-constant nodes (type=2 at +0, string pointer at +8) at 0x00B00000, a 16-byte sentinel-filled destination at 0x00B00200 and the call shape (args, index, buffer, size) that retail reads from [esp+4]/[esp+8]/[esp+0xc]/[esp+0x10]. Eight cases cover empty, one-byte, 'hello, world', a 15-character string, an over-long string, non-ASCII bytes, and indices 0, 1 and 2 of multi-argument arrays; both sides run the real Expr_EvalString chain, with nothing faked.
-- Observables compared: eax versus retail for all 8 cases (the destination buffer address), destination buffer 0x00B00200..+16 versus retail, byte for byte, guest memory 0x00B00000..+0x210 (ScriptArgs, argv, Expr nodes) versus retail, faked-call log versus retail (both empty: this test uses no fakes)
-- Side effects: writes the caller buffer: retail zero-fills it and copies the value truncated to size-1, so the padding is NUL rather than the sentinel, which the test asserts explicitly
-- Test result: passed on b33f893ce: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases
-- Limitations: Only the expression branch (ScriptArgs.vm == 0) is exercised; no fixture sets vm != 0, so the Qvm_GetStringArg path at 0x004BD040 is covered by the disassembly, not by a differential case.; The harness compares only the faked-call log, and this test declares no fakes, so the callee invocation is evidenced by the disassembly rather than by the test.; The buffer comparison proves the copy; the argument order on the vm path rests on the disassembly's push sequence rather than on execution.
-- Notes: Retail's push order in the vm branch is arg0, arg1, arg2, arg3; it recomputes [esp+0xc] after each push, which is why the constant-branch reads look shifted. The C11 call Qvm_GetStringArg(args, index, buffer, size) matches it. Callee addresses come from the call rel32 operands at 0x004B8A9B (0x004BD040) and 0x004B8AB9 (0x004B8CE0).
-
 ### `Script_SetWarningLevelCmd` @ `0x004B8C60`
 
 - Source: `src/script/Script_SetWarningLevelCmd.c`
@@ -11296,6 +11284,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr4 = path).
 
+### `Script_GetArgString` @ `0x004B8A80`
+
+- Source: `src/script/Script_GetArgString.c`
+- Test: `tests/native/test_Script_GetArgString.py::test_Script_GetArgString_evaluates_string_expression_at_index_zero`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a ScriptArgs string expression at index 0 with literal name and a zeroed output buffer.
+- Observables compared: copied output buffer, return value, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Non-qvm string expression path only; index 0.
+- Notes: 
+
+### `Missile_ReadModelArg` @ `0x004298E0`
+
+- Source: `src/vehicle/Missile_ReadModelArg.c`
+- Test: `tests/native/test_Missile_ReadModelArg.py::test_Missile_ReadModelArg_reads_model_string_and_advances_index`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a parse message whose ScriptArgs string expression at index 0 yields model.
+- Observables compared: output string buffer, advanced index, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single model string and index.
+- Notes: 
+
+### `MenuWindow_Changed` @ `0x00424260`
+
+- Source: `src/menu/MenuWindow_Changed.c`
+- Test: `tests/native/test_MenuWindow_Changed.py::test_MenuWindow_Changed_empty_text_without_manager_is_noop`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a menu window with a null text pointer and zero manager reference at +0x44.
+- Observables compared: menu window remains unchanged, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: No-manager branch only; refresh screen call path is not exercised.
+- Notes: 
+
+### `MenuManager_RefreshScreen` @ `0x00419090`
+
+- Source: `src/menu/MenuManager_RefreshScreen.c`
+- Test: `tests/native/test_MenuManager_RefreshScreen.py::test_MenuManager_RefreshScreen_no_attached_window_is_noop`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a menu manager with no attached window pointer at +0x30.
+- Observables compared: menu manager remains unchanged, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: No-window branch only; arrange-window call path is not exercised.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -11398,7 +11434,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2338 retail-evidenced functions; only the entries
+1. Manually inspect the 2339 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
