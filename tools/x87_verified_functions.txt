@@ -230,3 +230,14 @@
 0x0045F580 Human_LinesHitBounds src/human/Human_LinesHitBounds.c  # x87: fld m64, fsub m64, fld m32, fmul st, fsub m32, fcomp m32
 0x004D4840 BoneObj_AnimPositionCB src/anim/BoneObj_AnimPositionCB.c  # x87: fld m32, fcomp m32, fadd m32, fsub m32, fmul m32
 0x00409E80 HumanState_Update11 src/human/HumanState_Update11.c  # x87: fld m32, fcomp m32
+# --- x87 batch 18 proj30 (2026-12-26) ---
+0x00518130 Hermite_Init src/misc/Hermite_Init.c  # x87: fld m64, fmul m64, fadd st(0), st(1), fsubp st(1)
+0x00531200 PointLightObj_Push src/misc/PointLightObj_Push.c  # x87: single-precision range argument forwarded to Light_PushPoint
+0x0052CE90 SkyDome_Color src/fx/SkyDome_Color.c  # x87: fld m32, fsub m32, fmul m32, fadd m32, fistp qword
+0x004E7030 SoundGraph_Eval src/sound/SoundGraph_Eval.c  # x87: fld m32, fcomp m64, fmul m32, fistp qword
+0x004E5BA0 CellMask_TestRect src/ai/CellMask_TestRect.c  # x87: fld m32, fadd m32, fistp qword
+0x00414A60 Matrix_SetYAxis src/core/Matrix_SetYAxis.c  # x87: fld m32, fmul m32, fsubp, fsqrt, fdivr, fchs
+# --- unsupported-token batch 22 (2026-12-25) ---
+0x00488000 GuardGenerator_Spawn src/ai/GuardGenerator_Spawn.c  # unsupported-token: subpiece event pointer
+0x004B45A0 Quat_SetEuler src/misc/Quat_SetEuler.c  # x87: fld m32, fmul m32, fsin, fcos, fmul m32, fstp m32
+0x004B3EF0 Matrix_SetAxisAngle src/core/Matrix_SetAxisAngle.c  # x87: fld m32, fmul m32, fsin, fcos, fstp m32

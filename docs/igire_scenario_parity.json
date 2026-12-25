@@ -6,11 +6,11 @@
  "igire_note": "IGI-RE is GPL-2.0 and EU-derived. This report records which behaviours its suite exercises so our own tests can cover the same scenarios with US-retail evidence. No test code, address or expected value is imported; an address match is a candidate and must be confirmed against the US retail executable.",
  "problems": [],
  "scope": {
-  "active_natives": 2718,
-  "undersized": 818,
-  "no_scenarios": 801,
-  "covered": 982,
-  "missing": 117
+  "active_natives": 2780,
+  "undersized": 835,
+  "no_scenarios": 815,
+  "covered": 1010,
+  "missing": 120
  },
  "per_module": {
   "addammo": {
@@ -28,11 +28,11 @@
    "covered": 1
   },
   "ai": {
-   "active": 109,
+   "active": 110,
    "no_scenarios": 47,
    "missing": 5,
    "undersized": 33,
-   "covered": 24
+   "covered": 25
   },
   "ambientarea": {
    "active": 5,
@@ -42,11 +42,11 @@
    "covered": 4
   },
   "anim": {
-   "active": 124,
-   "no_scenarios": 30,
+   "active": 134,
+   "no_scenarios": 35,
    "missing": 2,
-   "undersized": 41,
-   "covered": 51
+   "undersized": 43,
+   "covered": 54
   },
   "asm": {
    "active": 5,
@@ -56,9 +56,9 @@
    "covered": 1
   },
   "camera": {
-   "active": 47,
-   "no_scenarios": 6,
-   "missing": 0,
+   "active": 49,
+   "no_scenarios": 7,
+   "missing": 1,
    "undersized": 10,
    "covered": 31
   },
@@ -77,24 +77,24 @@
    "covered": 0
   },
   "core": {
-   "active": 210,
-   "no_scenarios": 88,
+   "active": 214,
+   "no_scenarios": 90,
    "missing": 6,
    "undersized": 67,
-   "covered": 49
+   "covered": 51
   },
   "cursor": {
-   "active": 6,
+   "active": 7,
    "no_scenarios": 0,
    "missing": 0,
    "undersized": 1,
-   "covered": 5
+   "covered": 6
   },
   "cutscene": {
-   "active": 12,
+   "active": 13,
    "no_scenarios": 0,
    "missing": 0,
-   "undersized": 3,
+   "undersized": 4,
    "covered": 9
   },
   "d3d": {
@@ -140,11 +140,11 @@
    "covered": 3
   },
   "display": {
-   "active": 28,
+   "active": 29,
    "no_scenarios": 17,
    "missing": 0,
    "undersized": 5,
-   "covered": 6
+   "covered": 7
   },
   "dragunov": {
    "active": 1,
@@ -196,11 +196,11 @@
    "covered": 1
   },
   "fadeout": {
-   "active": 4,
+   "active": 5,
    "no_scenarios": 0,
    "missing": 0,
    "undersized": 2,
-   "covered": 2
+   "covered": 3
   },
   "flashbang": {
    "active": 2,
@@ -220,15 +220,15 @@
    "active": 5,
    "no_scenarios": 2,
    "missing": 1,
-   "undersized": 2,
-   "covered": 0
+   "undersized": 1,
+   "covered": 1
   },
   "fx": {
-   "active": 120,
-   "no_scenarios": 15,
+   "active": 127,
+   "no_scenarios": 16,
    "missing": 8,
-   "undersized": 43,
-   "covered": 54
+   "undersized": 48,
+   "covered": 55
   },
   "gear": {
    "active": 2,
@@ -280,10 +280,10 @@
    "covered": 3
   },
   "graph": {
-   "active": 28,
+   "active": 29,
    "no_scenarios": 16,
    "missing": 0,
-   "undersized": 8,
+   "undersized": 9,
    "covered": 4
   },
   "graphnode": {
@@ -322,11 +322,11 @@
    "covered": 4
   },
   "human": {
-   "active": 243,
-   "no_scenarios": 85,
+   "active": 254,
+   "no_scenarios": 89,
    "missing": 16,
-   "undersized": 64,
-   "covered": 78
+   "undersized": 65,
+   "covered": 84
   },
   "iff": {
    "active": 7,
@@ -413,18 +413,18 @@
    "covered": 2
   },
   "menu": {
-   "active": 271,
-   "no_scenarios": 89,
-   "missing": 11,
-   "undersized": 67,
-   "covered": 104
+   "active": 281,
+   "no_scenarios": 90,
+   "missing": 12,
+   "undersized": 69,
+   "covered": 110
   },
   "misc": {
-   "active": 157,
+   "active": 159,
    "no_scenarios": 45,
    "missing": 8,
-   "undersized": 49,
-   "covered": 55
+   "undersized": 50,
+   "covered": 56
   },
   "model": {
    "active": 8,
@@ -532,16 +532,16 @@
    "covered": 1
   },
   "qtask": {
-   "active": 92,
+   "active": 93,
    "no_scenarios": 20,
    "missing": 2,
-   "undersized": 36,
+   "undersized": 37,
    "covered": 34
   },
   "radardish": {
-   "active": 3,
+   "active": 4,
    "no_scenarios": 0,
-   "missing": 0,
+   "missing": 1,
    "undersized": 0,
    "covered": 3
   },
@@ -553,11 +553,11 @@
    "covered": 0
   },
   "render": {
-   "active": 152,
+   "active": 154,
    "no_scenarios": 21,
    "missing": 4,
-   "undersized": 51,
-   "covered": 76
+   "undersized": 52,
+   "covered": 77
   },
   "rotatingobject": {
    "active": 4,
@@ -567,10 +567,10 @@
    "covered": 2
   },
   "scamera": {
-   "active": 6,
+   "active": 7,
    "no_scenarios": 0,
    "missing": 1,
-   "undersized": 0,
+   "undersized": 1,
    "covered": 5
   },
   "scameracontrol": {
@@ -595,10 +595,10 @@
    "covered": 1
   },
   "script": {
-   "active": 153,
+   "active": 154,
    "no_scenarios": 76,
    "missing": 4,
-   "undersized": 49,
+   "undersized": 50,
    "covered": 24
   },
   "simpointobj": {
@@ -616,11 +616,11 @@
    "covered": 0
   },
   "sortrender": {
-   "active": 5,
+   "active": 6,
    "no_scenarios": 0,
    "missing": 0,
    "undersized": 2,
-   "covered": 3
+   "covered": 4
   },
   "sound": {
    "active": 129,
@@ -632,16 +632,16 @@
   "sublevel": {
    "active": 5,
    "no_scenarios": 2,
-   "missing": 1,
-   "undersized": 1,
+   "missing": 0,
+   "undersized": 2,
    "covered": 1
   },
   "sync": {
-   "active": 5,
+   "active": 6,
    "no_scenarios": 0,
    "missing": 0,
    "undersized": 0,
-   "covered": 5
+   "covered": 6
   },
   "tagitem": {
    "active": 4,
@@ -672,10 +672,10 @@
    "covered": 2
   },
   "vehicle": {
-   "active": 113,
+   "active": 114,
    "no_scenarios": 22,
    "missing": 1,
-   "undersized": 47,
+   "undersized": 48,
    "covered": 43
   },
   "virmodel": {
@@ -693,11 +693,11 @@
    "covered": 37
   },
   "world": {
-   "active": 112,
+   "active": 113,
    "no_scenarios": 19,
-   "missing": 7,
-   "undersized": 34,
-   "covered": 52
+   "missing": 8,
+   "undersized": 33,
+   "covered": 53
   }
  },
  "natives": [
@@ -2474,6 +2474,26 @@
    "status": "covered"
   },
   {
+   "name": "CellMask_TestRect",
+   "module": "ai",
+   "source": "src/ai/CellMask_TestRect.c",
+   "addr": "0x004E5BA0",
+   "igire_scenarios": [
+    {
+     "file": "test_sound_cellmask.py",
+     "test": "test_test_rect",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
    "name": "GuardGenerator_Activate",
    "module": "ai",
    "source": "src/ai/GuardGenerator_Activate.c",
@@ -3019,6 +3039,19 @@
    "status": "covered"
   },
   {
+   "name": "AnimData_Copy",
+   "module": "anim",
+   "source": "src/anim/AnimData_Copy.c",
+   "addr": "0x004F3630",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "no_scenarios"
+  },
+  {
    "name": "AnimData_GetSize",
    "module": "anim",
    "source": "src/anim/AnimData_GetSize.c",
@@ -3048,6 +3081,19 @@
    "igire_cases": 0,
    "our_cases": 1,
    "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "no_scenarios"
+  },
+  {
+   "name": "AnimData_Paste",
+   "module": "anim",
+   "source": "src/anim/AnimData_Paste.c",
+   "addr": "0x004F3670",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 1,
+   "referencing_tests": 1,
    "module_hint_match": false,
    "status": "no_scenarios"
   },
@@ -3906,6 +3952,26 @@
    "status": "covered"
   },
   {
+   "name": "BoneObj_AnimCollectEvents",
+   "module": "anim",
+   "source": "src/anim/BoneObj_AnimCollectEvents.c",
+   "addr": "0x004D4DC0",
+   "igire_scenarios": [
+    {
+     "file": "test_boneobj_anim.py",
+     "test": "test_anim_collect_events",
+     "cases": 9,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 9,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
    "name": "BoneObj_AnimFreeCB",
    "module": "anim",
    "source": "src/anim/BoneObj_AnimFreeCB.c",
@@ -3924,6 +3990,19 @@
    "referencing_tests": 1,
    "module_hint_match": false,
    "status": "undersized"
+  },
+  {
+   "name": "BoneObj_AnimPositionCB",
+   "module": "anim",
+   "source": "src/anim/BoneObj_AnimPositionCB.c",
+   "addr": "0x004D4840",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "no_scenarios"
   },
   {
    "name": "BoneObj_DeleteBlendNode",
@@ -4269,6 +4348,26 @@
    "status": "undersized"
   },
   {
+   "name": "BoneObj_LerpVec",
+   "module": "anim",
+   "source": "src/anim/BoneObj_LerpVec.c",
+   "addr": "0x004D3160",
+   "igire_scenarios": [
+    {
+     "file": "test_boneobj.py",
+     "test": "test_lerp_vec",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
    "name": "BoneObj_NewAnimSource",
    "module": "anim",
    "source": "src/anim/BoneObj_NewAnimSource.c",
@@ -4283,6 +4382,52 @@
    ],
    "igire_scenario_count": 1,
    "igire_cases": 3,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
+   "name": "BoneObj_NewOrientationSource",
+   "module": "anim",
+   "source": "src/anim/BoneObj_NewOrientationSource.c",
+   "addr": "0x004D5700",
+   "igire_scenarios": [
+    {
+     "file": "test_boneobj_tree.py",
+     "test": "test_small_functions",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
+   "name": "BoneObj_NewParentSource",
+   "module": "anim",
+   "source": "src/anim/BoneObj_NewParentSource.c",
+   "addr": "0x004D46E0",
+   "igire_scenarios": [
+    {
+     "file": "test_boneobj_tree.py",
+     "test": "test_branch_orientation",
+     "cases": 5,
+     "module_hint": ""
+    },
+    {
+     "file": "test_boneobj_tree.py",
+     "test": "test_small_functions",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 2,
+   "igire_cases": 6,
    "our_cases": 1,
    "referencing_tests": 1,
    "module_hint_match": false,
@@ -4458,6 +4603,26 @@
    "igire_cases": 3,
    "our_cases": 3,
    "referencing_tests": 3,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
+   "name": "Bone_Init",
+   "module": "anim",
+   "source": "src/anim/Bone_Init.c",
+   "addr": "0x004D2F80",
+   "igire_scenarios": [
+    {
+     "file": "test_lod_boneobj.py",
+     "test": "test_bone_init",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -5111,7 +5276,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 1,
    "our_cases": 3,
-   "referencing_tests": 3,
+   "referencing_tests": 4,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -5124,7 +5289,33 @@
    "igire_scenario_count": 0,
    "igire_cases": 0,
    "our_cases": 1,
+   "referencing_tests": 3,
+   "module_hint_match": false,
+   "status": "no_scenarios"
+  },
+  {
+   "name": "SplinePath_GetTangent",
+   "module": "anim",
+   "source": "src/anim/SplinePath_GetTangent.c",
+   "addr": "0x0051A370",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 2,
    "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "no_scenarios"
+  },
+  {
+   "name": "SplinePath_Open",
+   "module": "anim",
+   "source": "src/anim/SplinePath_Open.c",
+   "addr": "0x0051A1D0",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 1,
+   "referencing_tests": 1,
    "module_hint_match": false,
    "status": "no_scenarios"
   },
@@ -5469,6 +5660,26 @@
    "status": "undersized"
   },
   {
+   "name": "Binocular_StatusDisplay",
+   "module": "camera",
+   "source": "src/camera/Binocular_StatusDisplay.c",
+   "addr": "0x00470BC0",
+   "igire_scenarios": [
+    {
+     "file": "test_binocular_weapon.py",
+     "test": "test_binocular_status_display",
+     "cases": 4,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 4,
+   "our_cases": 1,
+   "referencing_tests": 0,
+   "module_hint_match": false,
+   "status": "missing"
+  },
+  {
    "name": "Binocular_StopSound",
    "module": "camera",
    "source": "src/camera/Binocular_StopSound.c",
@@ -5498,6 +5709,19 @@
    "igire_cases": 0,
    "our_cases": 1,
    "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "no_scenarios"
+  },
+  {
+   "name": "CamTask_Init",
+   "module": "camera",
+   "source": "src/camera/CamTask_Init.c",
+   "addr": "0x00530220",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 1,
+   "referencing_tests": 1,
    "module_hint_match": false,
    "status": "no_scenarios"
   },
@@ -7201,7 +7425,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 1,
    "our_cases": 2,
-   "referencing_tests": 17,
+   "referencing_tests": 25,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -8432,6 +8656,19 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "covered"
+  },
+  {
+   "name": "GameScreen_Init",
+   "module": "core",
+   "source": "src/core/GameScreen_Init.c",
+   "addr": "0x004851B0",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "no_scenarios"
   },
   {
    "name": "GameScreen_New",
@@ -10202,6 +10439,19 @@
    "status": "no_scenarios"
   },
   {
+   "name": "Matrix_SetRotZ",
+   "module": "core",
+   "source": "src/core/Matrix_SetRotZ.c",
+   "addr": "0x004B3BE0",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "no_scenarios"
+  },
+  {
    "name": "Matrix_SetScale",
    "module": "core",
    "source": "src/core/Matrix_SetScale.c",
@@ -10218,6 +10468,26 @@
    "igire_cases": 1,
    "our_cases": 1,
    "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
+   "name": "Matrix_SetYAxis",
+   "module": "core",
+   "source": "src/core/Matrix_SetYAxis.c",
+   "addr": "0x00414A60",
+   "igire_scenarios": [
+    {
+     "file": "test_game_misc.py",
+     "test": "test_matrix_set_y_axis",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 3,
+   "referencing_tests": 3,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -10613,6 +10883,26 @@
    "status": "covered"
   },
   {
+   "name": "Vec3_TriangleCoords",
+   "module": "core",
+   "source": "src/core/Vec3_TriangleCoords.c",
+   "addr": "0x004B2D90",
+   "igire_scenarios": [
+    {
+     "file": "test_file_vec.py",
+     "test": "test_triangle_coords",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 4,
+   "referencing_tests": 4,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
    "name": "Vec3d_Cross",
    "module": "core",
    "source": "src/core/Vec3d_Cross.c",
@@ -10774,7 +11064,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 1,
    "our_cases": 3,
-   "referencing_tests": 3,
+   "referencing_tests": 4,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -10807,6 +11097,26 @@
     {
      "file": "test_vehicle_cursor.py",
      "test": "test_new",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
+   "name": "Cursor_Open",
+   "module": "cursor",
+   "source": "src/cursor/Cursor_Open.c",
+   "addr": "0x00424B90",
+   "igire_scenarios": [
+    {
+     "file": "test_widget_misc.py",
+     "test": "test_cursor_open",
      "cases": 1,
      "module_hint": ""
     }
@@ -11097,6 +11407,26 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "covered"
+  },
+  {
+   "name": "CutScene_UnwrapAngles",
+   "module": "cutscene",
+   "source": "src/cutscene/CutScene_UnwrapAngles.c",
+   "addr": "0x004F4940",
+   "igire_scenarios": [
+    {
+     "file": "test_cutscene.py",
+     "test": "test_unwrap",
+     "cases": 6,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 6,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
   },
   {
    "name": "DInput_GetErrorString",
@@ -12443,6 +12773,26 @@
    "status": "covered"
   },
   {
+   "name": "Display_Snapshot",
+   "module": "display",
+   "source": "src/display/Display_Snapshot.c",
+   "addr": "0x00491D80",
+   "igire_scenarios": [
+    {
+     "file": "test_win_display.py",
+     "test": "test_draw_primitive",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
    "name": "Display_UnsetMode",
    "module": "display",
    "source": "src/display/Display_UnsetMode.c",
@@ -12980,6 +13330,26 @@
    "status": "undersized"
   },
   {
+   "name": "FadeOut_Init",
+   "module": "fadeout",
+   "source": "src/fadeout/FadeOut_Init.c",
+   "addr": "0x004E92C0",
+   "igire_scenarios": [
+    {
+     "file": "test_define_fade.py",
+     "test": "test_types",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
    "name": "FadeOut_InitTask",
    "module": "fadeout",
    "source": "src/fadeout/FadeOut_InitTask.c",
@@ -13193,10 +13563,10 @@
    ],
    "igire_scenario_count": 1,
    "igire_cases": 1,
-   "our_cases": 0,
+   "our_cases": 2,
    "referencing_tests": 1,
    "module_hint_match": false,
-   "status": "undersized"
+   "status": "covered"
   },
   {
    "name": "FlatWater_GetParams",
@@ -13247,7 +13617,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 1,
    "our_cases": 1,
-   "referencing_tests": 2,
+   "referencing_tests": 3,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -13270,6 +13640,19 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
+  },
+  {
+   "name": "BackgroundFX_Init",
+   "module": "fx",
+   "source": "src/fx/BackgroundFX_Init.c",
+   "addr": "0x00419760",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "no_scenarios"
   },
   {
    "name": "BackgroundFX_New",
@@ -13306,6 +13689,26 @@
    ],
    "igire_scenario_count": 1,
    "igire_cases": 4,
+   "our_cases": 1,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
+   "name": "BackgroundFX_SetTransform",
+   "module": "fx",
+   "source": "src/fx/BackgroundFX_SetTransform.c",
+   "addr": "0x004192E0",
+   "igire_scenarios": [
+    {
+     "file": "test_menu_bgfx.py",
+     "test": "test_set_transform",
+     "cases": 3,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 3,
    "our_cases": 1,
    "referencing_tests": 1,
    "module_hint_match": false,
@@ -13420,6 +13823,26 @@
    "igire_scenario_count": 1,
    "igire_cases": 6,
    "our_cases": 1,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
+   "name": "BandFilter_SetColor",
+   "module": "fx",
+   "source": "src/fx/BandFilter_SetColor.c",
+   "addr": "0x004A2800",
+   "igire_scenarios": [
+    {
+     "file": "test_bonemesh_camfilter.py",
+     "test": "test_band_set_color",
+     "cases": 5,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 5,
+   "our_cases": 2,
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
@@ -14562,6 +14985,26 @@
    "status": "no_scenarios"
   },
   {
+   "name": "ParticleSystem_IsVisible",
+   "module": "fx",
+   "source": "src/fx/ParticleSystem_IsVisible.c",
+   "addr": "0x00530F20",
+   "igire_scenarios": [
+    {
+     "file": "test_freecam_tasks.py",
+     "test": "test_particle_is_visible",
+     "cases": 40,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 40,
+   "our_cases": 3,
+   "referencing_tests": 3,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
    "name": "ParticleSystem_Shutdown",
    "module": "fx",
    "source": "src/fx/ParticleSystem_Shutdown.c",
@@ -14988,6 +15431,26 @@
    "status": "covered"
   },
   {
+   "name": "SkyDome_Color",
+   "module": "fx",
+   "source": "src/fx/SkyDome_Color.c",
+   "addr": "0x0052CE90",
+   "igire_scenarios": [
+    {
+     "file": "test_terredit_sky.py",
+     "test": "test_color",
+     "cases": 6,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 6,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
    "name": "SkyDome_Init",
    "module": "fx",
    "source": "src/fx/SkyDome_Init.c",
@@ -15337,6 +15800,46 @@
    "igire_cases": 20,
    "our_cases": 1,
    "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
+   "name": "WaterMesh_Open",
+   "module": "fx",
+   "source": "src/fx/WaterMesh_Open.c",
+   "addr": "0x0052DD70",
+   "igire_scenarios": [
+    {
+     "file": "test_terredit_water.py",
+     "test": "test_open",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
+   "name": "WaterMesh_SetEdgeFlags",
+   "module": "fx",
+   "source": "src/fx/WaterMesh_SetEdgeFlags.c",
+   "addr": "0x0052FBA0",
+   "igire_scenarios": [
+    {
+     "file": "test_freecam_water.py",
+     "test": "test_set_edge_flags",
+     "cases": 24,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 24,
+   "our_cases": 2,
+   "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
   },
@@ -15973,6 +16476,32 @@
    "igire_cases": 2,
    "our_cases": 1,
    "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
+   "name": "Graph_Find",
+   "module": "graph",
+   "source": "src/graph/Graph_Find.c",
+   "addr": "0x004F9290",
+   "igire_scenarios": [
+    {
+     "file": "test_graphnode_graph.py",
+     "test": "test_find",
+     "cases": 5,
+     "module_hint": ""
+    },
+    {
+     "file": "test_humanai_update.py",
+     "test": "test_params_changed",
+     "cases": 6,
+     "module_hint": "humanai"
+    }
+   ],
+   "igire_scenario_count": 2,
+   "igire_cases": 11,
+   "our_cases": 1,
+   "referencing_tests": 1,
    "module_hint_match": false,
    "status": "undersized"
   },
@@ -16966,6 +17495,26 @@
    "status": "covered"
   },
   {
+   "name": "Body_AddForce",
+   "module": "human",
+   "source": "src/human/Body_AddForce.c",
+   "addr": "0x004ECF50",
+   "igire_scenarios": [
+    {
+     "file": "test_animtrig_body.py",
+     "test": "test_add_force",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
    "name": "Body_AllocForces",
    "module": "human",
    "source": "src/human/Body_AllocForces.c",
@@ -17034,6 +17583,46 @@
     {
      "file": "test_animtrig_body.py",
      "test": "test_reset",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
+   "name": "Body_SetBox",
+   "module": "human",
+   "source": "src/human/Body_SetBox.c",
+   "addr": "0x004ECED0",
+   "igire_scenarios": [
+    {
+     "file": "test_animtrig_body.py",
+     "test": "test_set_box",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
+   "name": "Body_SetMass",
+   "module": "human",
+   "source": "src/human/Body_SetMass.c",
+   "addr": "0x004EC5E0",
+   "igire_scenarios": [
+    {
+     "file": "test_animtrig_body.py",
+     "test": "test_set_mass",
      "cases": 1,
      "module_hint": ""
     }
@@ -17489,6 +18078,26 @@
    "status": "undersized"
   },
   {
+   "name": "HumanAI_NewMoveItem",
+   "module": "human",
+   "source": "src/human/HumanAI_NewMoveItem.c",
+   "addr": "0x00452080",
+   "igire_scenarios": [
+    {
+     "file": "test_humanai_move.py",
+     "test": "test_new_move_item",
+     "cases": 2,
+     "module_hint": "humanai"
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 2,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
    "name": "HumanAI_PopRoute",
    "module": "human",
    "source": "src/human/HumanAI_PopRoute.c",
@@ -17553,6 +18162,26 @@
    "module": "human",
    "source": "src/human/HumanAI_Send.c",
    "addr": "0x00450D50",
+   "igire_scenarios": [
+    {
+     "file": "test_humanai.py",
+     "test": "test_send",
+     "cases": 1,
+     "module_hint": "humanai"
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
+   "name": "HumanAI_SendSimple",
+   "module": "human",
+   "source": "src/human/HumanAI_SendSimple.c",
+   "addr": "0x00450D80",
    "igire_scenarios": [
     {
      "file": "test_humanai.py",
@@ -18065,6 +18694,26 @@
    "referencing_tests": 3,
    "module_hint_match": false,
    "status": "undersized"
+  },
+  {
+   "name": "HumanPlayer_BodyLeanRun",
+   "module": "human",
+   "source": "src/human/HumanPlayer_BodyLeanRun.c",
+   "addr": "0x0040DFC0",
+   "igire_scenarios": [
+    {
+     "file": "test_humanplayer.py",
+     "test": "test_body_lean_run",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 3,
+   "referencing_tests": 3,
+   "module_hint_match": false,
+   "status": "covered"
   },
   {
    "name": "HumanPlayer_CheckDeath",
@@ -18836,6 +19485,32 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
+  },
+  {
+   "name": "HumanState_Update10",
+   "module": "human",
+   "source": "src/human/HumanState_Update10.c",
+   "addr": "0x00409C90",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "no_scenarios"
+  },
+  {
+   "name": "HumanState_Update11",
+   "module": "human",
+   "source": "src/human/HumanState_Update11.c",
+   "addr": "0x00409E80",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "no_scenarios"
   },
   {
    "name": "HumanState_Update17",
@@ -20164,6 +20839,26 @@
    "status": "undersized"
   },
   {
+   "name": "Human_LinesHitBounds",
+   "module": "human",
+   "source": "src/human/Human_LinesHitBounds.c",
+   "addr": "0x0045F580",
+   "igire_scenarios": [
+    {
+     "file": "test_humanbase.py",
+     "test": "test_lines_hit_bounds",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
    "name": "Human_LockInput",
    "module": "human",
    "source": "src/human/Human_LockInput.c",
@@ -20828,6 +21523,19 @@
    "status": "no_scenarios"
   },
   {
+   "name": "SoldierPistol_State22Update",
+   "module": "human",
+   "source": "src/human/SoldierPistol_State22Update.c",
+   "addr": "0x00458EB0",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "no_scenarios"
+  },
+  {
    "name": "SoldierPistol_State25Update",
    "module": "human",
    "source": "src/human/SoldierPistol_State25Update.c",
@@ -21162,6 +21870,19 @@
    "referencing_tests": 1,
    "module_hint_match": false,
    "status": "undersized"
+  },
+  {
+   "name": "Soldier_FireRun",
+   "module": "human",
+   "source": "src/human/Soldier_FireRun.c",
+   "addr": "0x0045C0C0",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "no_scenarios"
   },
   {
    "name": "Soldier_GetParams",
@@ -23387,7 +24108,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 1,
    "our_cases": 1,
-   "referencing_tests": 2,
+   "referencing_tests": 3,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -23406,10 +24127,10 @@
    ],
    "igire_scenario_count": 1,
    "igire_cases": 1,
-   "our_cases": 0,
-   "referencing_tests": 1,
+   "our_cases": 1,
+   "referencing_tests": 2,
    "module_hint_match": false,
-   "status": "undersized"
+   "status": "covered"
   },
   {
    "name": "ComputerLog_OnScroll",
@@ -23441,6 +24162,19 @@
    "igire_cases": 0,
    "our_cases": 1,
    "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "no_scenarios"
+  },
+  {
+   "name": "ComputerLog_Open",
+   "module": "menu",
+   "source": "src/menu/ComputerLog_Open.c",
+   "addr": "0x004688B0",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 1,
+   "referencing_tests": 1,
    "module_hint_match": false,
    "status": "no_scenarios"
   },
@@ -23585,6 +24319,26 @@
    "status": "covered"
   },
   {
+   "name": "ComputerMap_InBounds",
+   "module": "menu",
+   "source": "src/menu/ComputerMap_InBounds.c",
+   "addr": "0x0046A970",
+   "igire_scenarios": [
+    {
+     "file": "test_compmap_map.py",
+     "test": "test_in_bounds",
+     "cases": 2,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 2,
+   "our_cases": 3,
+   "referencing_tests": 3,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
    "name": "ComputerMap_LookAt",
    "module": "menu",
    "source": "src/menu/ComputerMap_LookAt.c",
@@ -23619,10 +24373,10 @@
    ],
    "igire_scenario_count": 1,
    "igire_cases": 1,
-   "our_cases": 0,
-   "referencing_tests": 1,
+   "our_cases": 1,
+   "referencing_tests": 2,
    "module_hint_match": false,
-   "status": "undersized"
+   "status": "covered"
   },
   {
    "name": "ComputerMap_OnStatus",
@@ -24196,6 +24950,26 @@
    "status": "covered"
   },
   {
+   "name": "ComputerObjectives_Init",
+   "module": "menu",
+   "source": "src/menu/ComputerObjectives_Init.c",
+   "addr": "0x00468E20",
+   "igire_scenarios": [
+    {
+     "file": "test_compmap_objectives.py",
+     "test": "test_init",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
    "name": "ComputerObjectives_New",
    "module": "menu",
    "source": "src/menu/ComputerObjectives_New.c",
@@ -24210,10 +24984,10 @@
    ],
    "igire_scenario_count": 1,
    "igire_cases": 1,
-   "our_cases": 0,
-   "referencing_tests": 1,
+   "our_cases": 1,
+   "referencing_tests": 2,
    "module_hint_match": false,
-   "status": "undersized"
+   "status": "covered"
   },
   {
    "name": "ComputerObjectives_OnSelect",
@@ -24857,6 +25631,26 @@
    "status": "covered"
   },
   {
+   "name": "InputBox_SetText",
+   "module": "menu",
+   "source": "src/menu/InputBox_SetText.c",
+   "addr": "0x0041DC20",
+   "igire_scenarios": [
+    {
+     "file": "test_ui_inputbox.py",
+     "test": "test_set_text",
+     "cases": 3,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 3,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
    "name": "InputBox_Shutdown",
    "module": "menu",
    "source": "src/menu/InputBox_Shutdown.c",
@@ -24888,6 +25682,26 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "no_scenarios"
+  },
+  {
+   "name": "ListBox_AddItem",
+   "module": "menu",
+   "source": "src/menu/ListBox_AddItem.c",
+   "addr": "0x0041F2D0",
+   "igire_scenarios": [
+    {
+     "file": "test_menuscreen_listbox.py",
+     "test": "test_add_item",
+     "cases": 3,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 3,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
   },
   {
    "name": "ListBox_Clear",
@@ -25981,6 +26795,26 @@
    "status": "undersized"
   },
   {
+   "name": "MenuManager_Refresh",
+   "module": "menu",
+   "source": "src/menu/MenuManager_Refresh.c",
+   "addr": "0x00417590",
+   "igire_scenarios": [
+    {
+     "file": "test_game_menu.py",
+     "test": "test_refresh",
+     "cases": 2,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 2,
+   "our_cases": 2,
+   "referencing_tests": 0,
+   "module_hint_match": false,
+   "status": "missing"
+  },
+  {
    "name": "MenuManager_RefreshScreen",
    "module": "menu",
    "source": "src/menu/MenuManager_RefreshScreen.c",
@@ -26358,7 +27192,7 @@
    "igire_scenario_count": 0,
    "igire_cases": 0,
    "our_cases": 2,
-   "referencing_tests": 0,
+   "referencing_tests": 1,
    "module_hint_match": false,
    "status": "no_scenarios"
   },
@@ -26601,6 +27435,26 @@
    "status": "covered"
   },
   {
+   "name": "PictureBox_AddItem",
+   "module": "menu",
+   "source": "src/menu/PictureBox_AddItem.c",
+   "addr": "0x0041B870",
+   "igire_scenarios": [
+    {
+     "file": "test_ui_picturebox.py",
+     "test": "test_add_item",
+     "cases": 3,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 3,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
    "name": "PictureBox_Delete",
    "module": "menu",
    "source": "src/menu/PictureBox_Delete.c",
@@ -26672,6 +27526,26 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "no_scenarios"
+  },
+  {
+   "name": "ScrollListBox_AddItem",
+   "module": "menu",
+   "source": "src/menu/ScrollListBox_AddItem.c",
+   "addr": "0x0041C690",
+   "igire_scenarios": [
+    {
+     "file": "test_ui_listbox.py",
+     "test": "test_add_item",
+     "cases": 3,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 3,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
   },
   {
    "name": "ScrollListBox_Clear",
@@ -26816,6 +27690,26 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
+  },
+  {
+   "name": "SlideBar_NewVertical",
+   "module": "menu",
+   "source": "src/menu/SlideBar_NewVertical.c",
+   "addr": "0x004201E0",
+   "igire_scenarios": [
+    {
+     "file": "test_menuscreen_slidebar.py",
+     "test": "test_new_vertical",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
   },
   {
    "name": "SlideBar_SetPos",
@@ -27286,6 +28180,26 @@
    "status": "covered"
   },
   {
+   "name": "TextBox_AddItem",
+   "module": "menu",
+   "source": "src/menu/TextBox_AddItem.c",
+   "addr": "0x0041B290",
+   "igire_scenarios": [
+    {
+     "file": "test_ui_textbox.py",
+     "test": "test_add_item",
+     "cases": 3,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 3,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
    "name": "TextBox_Delete",
    "module": "menu",
    "source": "src/menu/TextBox_Delete.c",
@@ -27300,8 +28214,8 @@
    ],
    "igire_scenario_count": 1,
    "igire_cases": 2,
-   "our_cases": 0,
-   "referencing_tests": 1,
+   "our_cases": 1,
+   "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
   },
@@ -28427,7 +29341,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 3,
    "our_cases": 0,
-   "referencing_tests": 1,
+   "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
   },
@@ -28467,7 +29381,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 1,
    "our_cases": 0,
-   "referencing_tests": 1,
+   "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
   },
@@ -28487,7 +29401,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 1,
    "our_cases": 1,
-   "referencing_tests": 2,
+   "referencing_tests": 3,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -28674,19 +29588,6 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
-  },
-  {
-   "name": "FreeCamera_Init",
-   "module": "misc",
-   "source": "src/misc/FreeCamera_Init.c",
-   "addr": "0x005310E0",
-   "igire_scenarios": [],
-   "igire_scenario_count": 0,
-   "igire_cases": 0,
-   "our_cases": 1,
-   "referencing_tests": 1,
-   "module_hint_match": false,
-   "status": "no_scenarios"
   },
   {
    "name": "FreeCamera_Shutdown",
@@ -28995,6 +29896,26 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "covered"
+  },
+  {
+   "name": "Hermite_Init",
+   "module": "misc",
+   "source": "src/misc/Hermite_Init.c",
+   "addr": "0x00518130",
+   "igire_scenarios": [
+    {
+     "file": "test_terrdraw_flare.py",
+     "test": "test_hermite_init",
+     "cases": 8,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 8,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
   },
   {
    "name": "Idle_Create",
@@ -29700,6 +30621,19 @@
    "status": "no_scenarios"
   },
   {
+   "name": "PointLightObj_Push",
+   "module": "misc",
+   "source": "src/misc/PointLightObj_Push.c",
+   "addr": "0x00531200",
+   "igire_scenarios": [],
+   "igire_scenario_count": 0,
+   "igire_cases": 0,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "no_scenarios"
+  },
+  {
    "name": "Pool_Free",
    "module": "misc",
    "source": "src/misc/Pool_Free.c",
@@ -29887,7 +30821,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 2,
    "our_cases": 1,
-   "referencing_tests": 2,
+   "referencing_tests": 3,
    "module_hint_match": false,
    "status": "undersized"
   },
@@ -29963,6 +30897,38 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "covered"
+  },
+  {
+   "name": "QObj_Open",
+   "module": "misc",
+   "source": "src/misc/QObj_Open.c",
+   "addr": "0x004D9730",
+   "igire_scenarios": [
+    {
+     "file": "test_haze_fog.py",
+     "test": "test_open_close",
+     "cases": 1,
+     "module_hint": ""
+    },
+    {
+     "file": "test_haze_obj.py",
+     "test": "test_qobj_open",
+     "cases": 1,
+     "module_hint": ""
+    },
+    {
+     "file": "test_haze_obj.py",
+     "test": "test_qobj_close",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 3,
+   "igire_cases": 3,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "undersized"
   },
   {
    "name": "QObj_SetRenderData",
@@ -30241,9 +31207,29 @@
    "igire_scenario_count": 1,
    "igire_cases": 1,
    "our_cases": 0,
-   "referencing_tests": 1,
+   "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
+  },
+  {
+   "name": "Shadow_Open",
+   "module": "misc",
+   "source": "src/misc/Shadow_Open.c",
+   "addr": "0x004E0950",
+   "igire_scenarios": [
+    {
+     "file": "test_shadow_shadow.py",
+     "test": "test_shadow_open_close_delete",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
   },
   {
    "name": "SimBoneDynCubeObj_Shutdown",
@@ -30603,10 +31589,10 @@
    ],
    "igire_scenario_count": 1,
    "igire_cases": 1,
-   "our_cases": 0,
-   "referencing_tests": 1,
+   "our_cases": 1,
+   "referencing_tests": 2,
    "module_hint_match": false,
-   "status": "undersized"
+   "status": "covered"
   },
   {
    "name": "TerraDraw_Draw",
@@ -30627,26 +31613,6 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
-  },
-  {
-   "name": "TerraDraw_Init",
-   "module": "misc",
-   "source": "src/misc/TerraDraw_Init.c",
-   "addr": "0x004E82C0",
-   "igire_scenarios": [
-    {
-     "file": "test_viewport.py",
-     "test": "test_terradraw",
-     "cases": 1,
-     "module_hint": ""
-    }
-   ],
-   "igire_scenario_count": 1,
-   "igire_cases": 1,
-   "our_cases": 1,
-   "referencing_tests": 1,
-   "module_hint_match": false,
-   "status": "covered"
   },
   {
    "name": "TerraDraw_Shutdown",
@@ -31449,6 +32415,26 @@
    "status": "covered"
   },
   {
+   "name": "DynCubeNode_Init",
+   "module": "object",
+   "source": "src/object/DynCubeNode_Init.c",
+   "addr": "0x004C5C90",
+   "igire_scenarios": [
+    {
+     "file": "test_magicobj_world.py",
+     "test": "test_room_init",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
    "name": "DynCubeNode_Link",
    "module": "object",
    "source": "src/object/DynCubeNode_Link.c",
@@ -31558,26 +32544,6 @@
    "igire_cases": 1,
    "our_cases": 1,
    "referencing_tests": 2,
-   "module_hint_match": false,
-   "status": "covered"
-  },
-  {
-   "name": "DynCubeObj_Init",
-   "module": "object",
-   "source": "src/object/DynCubeObj_Init.c",
-   "addr": "0x004E5370",
-   "igire_scenarios": [
-    {
-     "file": "test_sound_cellmask.py",
-     "test": "test_dyncubeobj",
-     "cases": 1,
-     "module_hint": ""
-    }
-   ],
-   "igire_scenario_count": 1,
-   "igire_cases": 1,
-   "our_cases": 1,
-   "referencing_tests": 1,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -31774,8 +32740,8 @@
    ],
    "igire_scenario_count": 1,
    "igire_cases": 6,
-   "our_cases": 0,
-   "referencing_tests": 3,
+   "our_cases": 1,
+   "referencing_tests": 4,
    "module_hint_match": false,
    "status": "undersized"
   },
@@ -34280,6 +35246,44 @@
    "status": "undersized"
   },
   {
+   "name": "Qvm_Init",
+   "module": "qtask",
+   "source": "src/qtask/Qvm_Init.c",
+   "addr": "0x004BD430",
+   "igire_scenarios": [
+    {
+     "file": "test_qvm.py",
+     "test": "test_qvm_call_handler",
+     "cases": 9,
+     "module_hint": ""
+    },
+    {
+     "file": "test_qvm.py",
+     "test": "test_qvm_call_handler_not_implemented",
+     "cases": 1,
+     "module_hint": ""
+    },
+    {
+     "file": "test_qvm.py",
+     "test": "test_qvm_call_handler_name",
+     "cases": 1,
+     "module_hint": ""
+    },
+    {
+     "file": "test_qvm.py",
+     "test": "test_qvm_init",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 4,
+   "igire_cases": 12,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
    "name": "Qvm_OpBlk",
    "module": "qtask",
    "source": "src/qtask/Qvm_OpBlk.c",
@@ -36135,7 +37139,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 1,
    "our_cases": 1,
-   "referencing_tests": 2,
+   "referencing_tests": 9,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -36350,6 +37354,26 @@
    "referencing_tests": 2,
    "module_hint_match": false,
    "status": "covered"
+  },
+  {
+   "name": "RadarDish_ParamsChanged",
+   "module": "radardish",
+   "source": "src/radardish/RadarDish_ParamsChanged.c",
+   "addr": "0x00449180",
+   "igire_scenarios": [
+    {
+     "file": "test_glass_radardish.py",
+     "test": "test_params_changed",
+     "cases": 3,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 3,
+   "our_cases": 3,
+   "referencing_tests": 0,
+   "module_hint_match": false,
+   "status": "missing"
   },
   {
    "name": "RadarDish_Stop",
@@ -37531,6 +38555,26 @@
    "status": "undersized"
   },
   {
+   "name": "OffscreenBuffer_InitTextures",
+   "module": "render",
+   "source": "src/render/OffscreenBuffer_InitTextures.c",
+   "addr": "0x0050BD80",
+   "igire_scenarios": [
+    {
+     "file": "test_qvertex_offscreen.py",
+     "test": "test_init_textures",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
    "name": "OffscreenBuffer_SetTarget",
    "module": "render",
    "source": "src/render/OffscreenBuffer_SetTarget.c",
@@ -38614,6 +39658,26 @@
    "status": "covered"
   },
   {
+   "name": "TerrainMesh_SetFog",
+   "module": "render",
+   "source": "src/render/TerrainMesh_SetFog.c",
+   "addr": "0x0050FD20",
+   "igire_scenarios": [
+    {
+     "file": "test_glowmesh.py",
+     "test": "test_set_fog",
+     "cases": 6,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 6,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
    "name": "TerrainMesh_SetTextures",
    "module": "render",
    "source": "src/render/TerrainMesh_SetTextures.c",
@@ -39615,6 +40679,26 @@
    "referencing_tests": 1,
    "module_hint_match": false,
    "status": "covered"
+  },
+  {
+   "name": "SCamera_GetDetectInfo",
+   "module": "scamera",
+   "source": "src/scamera/SCamera_GetDetectInfo.c",
+   "addr": "0x00442A30",
+   "igire_scenarios": [
+    {
+     "file": "test_scamera_lens.py",
+     "test": "test_camera_detect_info",
+     "cases": 3,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 3,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
   },
   {
    "name": "SCamera_GetDetectMask",
@@ -41938,6 +43022,26 @@
    "status": "undersized"
   },
   {
+   "name": "Regex_Substitute",
+   "module": "script",
+   "source": "src/script/Regex_Substitute.c",
+   "addr": "0x004B0A80",
+   "igire_scenarios": [
+    {
+     "file": "test_core_regex.py",
+     "test": "test_substitute",
+     "cases": 7,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 7,
+   "our_cases": 1,
+   "referencing_tests": 1,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
    "name": "ScriptInit",
    "module": "script",
    "source": "src/script/ScriptInit.c",
@@ -42813,6 +43917,26 @@
    "igire_cases": 1,
    "our_cases": 1,
    "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
+   "name": "SortRender_Init",
+   "module": "sortrender",
+   "source": "src/sortrender/SortRender_Init.c",
+   "addr": "0x004B73C0",
+   "igire_scenarios": [
+    {
+     "file": "test_res_misc.py",
+     "test": "test_sort_render_init_shutdown",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -43751,7 +44875,7 @@
    "igire_scenarios": [],
    "igire_scenario_count": 0,
    "igire_cases": 0,
-   "our_cases": 0,
+   "our_cases": 2,
    "referencing_tests": 1,
    "module_hint_match": false,
    "status": "no_scenarios"
@@ -43875,7 +44999,7 @@
    "igire_scenarios": [],
    "igire_scenario_count": 0,
    "igire_cases": 0,
-   "our_cases": 0,
+   "our_cases": 2,
    "referencing_tests": 1,
    "module_hint_match": false,
    "status": "no_scenarios"
@@ -44010,6 +45134,26 @@
    "referencing_tests": 4,
    "module_hint_match": false,
    "status": "covered"
+  },
+  {
+   "name": "SoundGraph_Eval",
+   "module": "sound",
+   "source": "src/sound/SoundGraph_Eval.c",
+   "addr": "0x004E7030",
+   "igire_scenarios": [
+    {
+     "file": "test_viewport.py",
+     "test": "test_graph_eval",
+     "cases": 17,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 17,
+   "our_cases": 2,
+   "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "undersized"
   },
   {
    "name": "SoundHandle_IsPlaying",
@@ -44434,26 +45578,6 @@
    "status": "covered"
   },
   {
-   "name": "SoundSysMicrophone_Init",
-   "module": "sound",
-   "source": "src/sound/SoundSysMicrophone_Init.c",
-   "addr": "0x004EBC60",
-   "igire_scenarios": [
-    {
-     "file": "test_animtrig_sound.py",
-     "test": "test_mic_init",
-     "cases": 1,
-     "module_hint": ""
-    }
-   ],
-   "igire_scenario_count": 1,
-   "igire_cases": 1,
-   "our_cases": 1,
-   "referencing_tests": 1,
-   "module_hint_match": false,
-   "status": "covered"
-  },
-  {
    "name": "SoundSysMicrophone_New",
    "module": "sound",
    "source": "src/sound/SoundSysMicrophone_New.c",
@@ -44554,10 +45678,10 @@
    ],
    "igire_scenario_count": 1,
    "igire_cases": 1,
-   "our_cases": 0,
-   "referencing_tests": 1,
+   "our_cases": 1,
+   "referencing_tests": 2,
    "module_hint_match": false,
-   "status": "undersized"
+   "status": "covered"
   },
   {
    "name": "SoundSys_Shutdown",
@@ -45389,9 +46513,9 @@
    "igire_scenario_count": 1,
    "igire_cases": 3,
    "our_cases": 2,
-   "referencing_tests": 0,
+   "referencing_tests": 4,
    "module_hint_match": false,
-   "status": "missing"
+   "status": "undersized"
   },
   {
    "name": "Sync_Create",
@@ -45409,7 +46533,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 1,
    "our_cases": 1,
-   "referencing_tests": 2,
+   "referencing_tests": 3,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -45429,7 +46553,7 @@
    "igire_scenario_count": 1,
    "igire_cases": 1,
    "our_cases": 1,
-   "referencing_tests": 2,
+   "referencing_tests": 3,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -45470,6 +46594,26 @@
    "igire_cases": 1,
    "our_cases": 1,
    "referencing_tests": 2,
+   "module_hint_match": false,
+   "status": "covered"
+  },
+  {
+   "name": "Sync_Init",
+   "module": "sync",
+   "source": "src/sync/Sync_Init.c",
+   "addr": "0x00508D70",
+   "igire_scenarios": [
+    {
+     "file": "test_editcam_sync.py",
+     "test": "test_sync_init_shutdown",
+     "cases": 1,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 1,
+   "our_cases": 1,
+   "referencing_tests": 1,
    "module_hint_match": false,
    "status": "covered"
   },
@@ -46327,6 +47471,26 @@
    "igire_cases": 9,
    "our_cases": 1,
    "referencing_tests": 3,
+   "module_hint_match": false,
+   "status": "undersized"
+  },
+  {
+   "name": "CarAI_IsNear",
+   "module": "vehicle",
+   "source": "src/vehicle/CarAI_IsNear.c",
+   "addr": "0x004260C0",
+   "igire_scenarios": [
+    {
+     "file": "test_vehicle_carai.py",
+     "test": "test_is_near",
+     "cases": 4,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 4,
+   "our_cases": 2,
+   "referencing_tests": 2,
    "module_hint_match": false,
    "status": "undersized"
   },
@@ -51108,6 +52272,26 @@
    "status": "covered"
   },
   {
+   "name": "Building_WorldRemove",
+   "module": "world",
+   "source": "src/world/Building_WorldRemove.c",
+   "addr": "0x00448A90",
+   "igire_scenarios": [
+    {
+     "file": "test_glass_building.py",
+     "test": "test_world_remove",
+     "cases": 3,
+     "module_hint": ""
+    }
+   ],
+   "igire_scenario_count": 1,
+   "igire_cases": 3,
+   "our_cases": 2,
+   "referencing_tests": 0,
+   "module_hint_match": false,
+   "status": "missing"
+  },
+  {
    "name": "Cabinet_AddSymbols",
    "module": "world",
    "source": "src/world/Cabinet_AddSymbols.c",
@@ -52331,10 +53515,10 @@
    ],
    "igire_scenario_count": 1,
    "igire_cases": 1,
-   "our_cases": 0,
+   "our_cases": 2,
    "referencing_tests": 2,
    "module_hint_match": false,
-   "status": "undersized"
+   "status": "covered"
   },
   {
    "name": "Switch_AddSymbols",

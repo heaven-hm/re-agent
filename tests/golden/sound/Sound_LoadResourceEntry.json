@@ -1,0 +1,79 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Sound_LoadResourceEntry-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12189696,
+      "bytes": "0001ba0007000000"
+     },
+     {
+      "addr": 12189952,
+      "bytes": "67756e73686f74312e77617600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "16382dd9b4a2117d4c9e194f7886572fc70786f6c8fa5bec8b8ccd48f974ed2f",
+   "inputs": {
+    "args": [
+     12189696
+    ],
+    "mem": [
+     {
+      "addr": 12189696,
+      "bytes": "0001ba0007000000"
+     },
+     {
+      "addr": 12189952,
+      "bytes": "67756e73686f74312e77617600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sound_LoadResourceEntry:0",
+    "test_node": "tests/native/test_Sound_LoadResourceEntry.py::test_Sound_LoadResourceEntry"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "834f7712c60166e4b928adf37875ac0840991c1643e12cfe2f81f62239293e37",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T19:03:06Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "59c8f16e7a9af2af5ad16d52923dfb94e291e9756245450b05586a1971924704",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@804cf723c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5138352,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "sound",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Sound_LoadResourceEntry(ResourceEntry * resourceEntry)",
+  "source": "src/sound/Sound_LoadResourceEntry.c",
+  "symbol": "Sound_LoadResourceEntry"
+ }
+}

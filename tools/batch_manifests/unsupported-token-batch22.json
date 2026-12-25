@@ -1,0 +1,23 @@
+{
+ "name": "unsupported-token-batch22",
+ "rows": [
+  {
+   "function": "GuardGenerator_Spawn",
+   "va": "0x00488000",
+   "module": "ai",
+   "case": "returns_when_no_guard_template_is_attached",
+   "code": "group = 0x00B00000\nmem = {group: b'\\xA5' * 0x7C + b'\\x00' * 4 + b'\\xA5' * 0x10}\nres = h.check('GuardGenerator_Spawn', args=[group], mem=mem, watch={group: 0x90})\nassert res.status == 'IDENTICAL', f'{res.status}: {res.detail}'\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00488000, executed in the Unicorn oracle.",
+    "fixture_provenance": "A GuardGenerator block with its template pointer at +0x7C cleared.",
+    "observables": [
+     "the unchanged GuardGenerator block",
+     "void return"
+    ]
+   }
+  }
+ ]
+}
