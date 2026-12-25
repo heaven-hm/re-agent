@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1109 |
-| - oracle bucket | 1109 |
+| VERIFIED (total) | 1110 |
+| - oracle bucket | 1110 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1109 |
+| VERIFIED | 1110 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13384,6 +13384,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `HumanAI_NewMoveItem` @ `0x00452080`
+
+- Source: `src/human/HumanAI_NewMoveItem.c`
+- Test: `tests/native/test_HumanAI_NewMoveItem.py::test_HumanAI_NewMoveItem`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00452080: retail takes the node named by the global at 0x0058A9C8, returns NULL when its next pointer is zero, otherwise unlinks it with List_Remove, clears its two link words and appends it to the list at humanAI+0xE0 with List_AddTail; the decompiled body held the node in a raw pointer (ptrVal1 = globalData_0058a9c8) and was rewritten to guest addresses with igi_ptr().
+- Fixture provenance: tests/native/test_HumanAI_NewMoveItem.py seeds a 0x200-byte human block with its list head at +0xE0, a doubly linked three-node ring, and the free-item global at 0x0058A9C8; sweeps an unlinked node (the NULL refusal) and a linked node (the unlink-and-append path).
+- Observables compared: the return (eax, the node pointer or NULL) versus retail, the human list head and the node links for byte for byte versus retail, eflags after the call (not compared by the harness)
+- Side effects: the node is unlinked from its old neighbours and appended to the human list at +0xE0
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal1 = globalData_0058a9c8).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13486,7 +13498,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2506 retail-evidenced functions; only the entries
+1. Manually inspect the 2507 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

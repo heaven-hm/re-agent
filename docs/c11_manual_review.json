@@ -24589,6 +24589,30 @@
    "accepted": true,
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
+  },
+  "HumanAI_NewMoveItem": {
+   "test_node": "tests/native/test_HumanAI_NewMoveItem.py::test_HumanAI_NewMoveItem",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00452080: retail takes the node named by the global at 0x0058A9C8, returns NULL when its next pointer is zero, otherwise unlinks it with List_Remove, clears its two link words and appends it to the list at humanAI+0xE0 with List_AddTail; the decompiled body held the node in a raw pointer (ptrVal1 = globalData_0058a9c8) and was rewritten to guest addresses with igi_ptr().",
+   "fixture_provenance": "tests/native/test_HumanAI_NewMoveItem.py seeds a 0x200-byte human block with its list head at +0xE0, a doubly linked three-node ring, and the free-item global at 0x0058A9C8; sweeps an unlinked node (the NULL refusal) and a linked node (the unlink-and-append path).",
+   "observables": [
+    "the return (eax, the node pointer or NULL) versus retail",
+    "the human list head and the node links for byte for byte versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "the node is unlinked from its old neighbours and appended to the human list at +0xE0"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal1 = globalData_0058a9c8).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",

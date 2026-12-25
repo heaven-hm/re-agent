@@ -316816,6 +316816,122 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanAI_NewMoveItem",
+   "address": "0x00452080",
+   "module": "human",
+   "source": "src/human/HumanAI_NewMoveItem.c",
+   "signature": "MoveItem * HumanAI_NewMoveItem(HumanAI * humanAI)",
+   "return_type": "MoveItem *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanAI_NewMoveItem.py::test_HumanAI_NewMoveItem"
+   ],
+   "test_files": [
+    "tests/native/test_HumanAI_NewMoveItem.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanAI_NewMoveItem.py::test_HumanAI_NewMoveItem": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_HumanAI_NewMoveItem.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanAI_NewMoveItem.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00452080: HumanAI_NewMoveItem"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanAI_NewMoveItem.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_HumanAI_NewMoveItem.py::test_HumanAI_NewMoveItem",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00452080: retail takes the node named by the global at 0x0058A9C8, returns NULL when its next pointer is zero, otherwise unlinks it with List_Remove, clears its two link words and appends it to the list at humanAI+0xE0 with List_AddTail; the decompiled body held the node in a raw pointer (ptrVal1 = globalData_0058a9c8) and was rewritten to guest addresses with igi_ptr().",
+    "fixture_provenance": "tests/native/test_HumanAI_NewMoveItem.py seeds a 0x200-byte human block with its list head at +0xE0, a doubly linked three-node ring, and the free-item global at 0x0058A9C8; sweeps an unlinked node (the NULL refusal) and a linked node (the unlink-and-append path).",
+    "observables": [
+     "the return (eax, the node pointer or NULL) versus retail",
+     "the human list head and the node links for byte for byte versus retail",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "the node is unlinked from its old neighbours and appended to the human list at +0xE0"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal1 = globalData_0058a9c8).",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -319096,8 +319212,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1109,
-  "VERIFIED_oracle_bucket": 1109,
+  "VERIFIED_total": 1110,
+  "VERIFIED_oracle_bucket": 1110,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -319105,7 +319221,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2759
+  "total_records": 2760
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -319119,7 +319235,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1109,
+  "VERIFIED": 1110,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,
