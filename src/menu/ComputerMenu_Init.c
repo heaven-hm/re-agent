@@ -17,20 +17,23 @@
 
 void ComputerMenu_Init(void)
 {
+  rt_native_method_enter(0x0046AB60u, "ComputerMenu_Init", 0u);
   uint32_t rootType;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
 
-  rootType = Task_GetRootType(0,0);
-  rootType = TaskType_New(string_ComputerMenu_0053fa08,0x3c,rootType);
+  /* Retail builds the task type from Task_GetRootType() with pool_count 0 and stores the
+     16-bit type at 0x5BDDA8, registers slot 0 with ComputerMenu_Create, slot 1 with
+     ComputerMenu_Run, slot 2 with ComputerMenu_Delete, the draw event through
+     Screen_GetDrawEvent with ComputerMenu_Draw, and aliases "COMPUTER" to
+     "LOCAL:\computer" through Alias_Set. The decompiled body built the slot types from
+     uninitialised host locals and passed bare callbacks; the body now passes the 16-bit
+     type global and igi_guest_function callbacks. */
+  rootType = Task_GetRootType();
+  rootType = TaskType_New(string_ComputerMenu_0053fa08,0x3c,rootType,0,0);
   globalData_005bdda8 = (uint16_t)rootType;
-  TaskType_SetHandler(rootType,0,ComputerMenu_Create);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),1,ComputerMenu_Run);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),2,ComputerMenu_Delete);
-  rootType = Screen_GetDrawEvent(ComputerMenu_Draw);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdda8) & 0xFFFFULL))),rootType);
-  Alias_Set((const char *)(uintptr_t)(string_COMPUTER_0053f9ec), (const char *)(uintptr_t)(string_LOCAL_computer_0053f9f8));
+  TaskType_SetHandler(rootType,0,(uint32_t)igi_guest_function("ComputerMenu_Create"));
+  TaskType_SetHandler2(globalData_005bdda8,1,(uint32_t)igi_guest_function("ComputerMenu_Run"));
+  TaskType_SetHandler2(globalData_005bdda8,2,(uint32_t)igi_guest_function("ComputerMenu_Delete"));
+  TaskType_SetHandler2(globalData_005bdda8,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("ComputerMenu_Draw"));
+  Alias_Set((const char *)igi_ptr((uintptr_t)(string_COMPUTER_0053f9ec)),(const char *)igi_ptr((uintptr_t)(string_LOCAL_computer_0053f9f8)));
   return;
-
 }
