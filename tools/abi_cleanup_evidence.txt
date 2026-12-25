@@ -1109,5 +1109,6 @@ Building_WorldRemove	0x00448A90	cdecl	c3 (`ret`) at 00448B45 -- cdecl return wit
 Binocular_StatusDisplay	0x00470BC0	cdecl	c3 (`ret`) at 00470C7B -- cdecl return with no immediate; the callee pops no arguments
 MenuManager_Refresh	0x00417590	cdecl	c3 (`ret`) at 00417627 -- cdecl return with no immediate; the callee pops no arguments
 Qvm_Init	0x004BD430	cdecl	c3 at 0x004BD726 -- `ret` with no immediate, cdecl (void Qvm_Init(void))
+ScrollListBox_AddItem	0x0041C690	cdecl	c3 at 0x0041C706 -- `ret` with no immediate, cdecl (void ScrollListBox_AddItem(const char * text2, int intValue))
 AnimData_Copy	0x004F3630	cdecl	ret at 0x004F3668 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 AnimData_Paste	0x004F3670	cdecl	ret at 0x004F36A8 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
