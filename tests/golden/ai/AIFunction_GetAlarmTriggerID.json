@@ -1,0 +1,145 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AIFunction_GetAlarmTriggerID_script_value_from_trigger_id-0",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11549376,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "07000000000000000000000000001c40747c560000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c51f078dcfc51ebada6fa1bfd46f4f03b2cade9ae084cab7066902be97cc9371",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11549376,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIFunction_GetAlarmTriggerID:0",
+    "test_node": "tests/native/test_AIFunction_GetAlarmTriggerID.py::test_AIFunction_GetAlarmTriggerID_script_value_from_trigger_id"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIFunction_GetAlarmTriggerID_script_value_from_negative_trigger_id-1",
+   "expected": {
+    "eax": 11599872,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11549376,
+      "bytes": "c01dfeff"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "c01dfeff00000000000000000024fec0747c560000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ebd8853aff1316fa20555f12eb5b77d4a436e503959e3e7db58a9d3e28e5bdd8",
+   "inputs": {
+    "args": [
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11549376,
+      "bytes": "c01dfeff"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIFunction_GetAlarmTriggerID:1",
+    "test_node": "tests/native/test_AIFunction_GetAlarmTriggerID.py::test_AIFunction_GetAlarmTriggerID_script_value_from_negative_trigger_id"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "e60777f5b0aa985c8f32478d6822018b19469a1dc14edb4dac0e49ec545e0dbb",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:20:48Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "073eaf1e3cb436ae54146223bdf4e16921526315b866ac3f12d32fc5ed692116",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@76625bdc9"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4514800,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "ai",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/ai/AIFunction_GetAlarmTriggerID.c",
+  "symbol": "AIFunction_GetAlarmTriggerID"
+ }
+}

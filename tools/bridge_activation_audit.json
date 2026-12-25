@@ -194,6 +194,209 @@
    "measured": "activated by this body fix only: 2376 -> 2379 active with no native removed, standalone bridge run on IGI.EXE at 27416bf03",
    "test": "tests/native/test_LocalDevice_Register.py"
   },
+  "TransContext_RegisterModeCB": {
+   "address": "0x00497950",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: (uint32_t)igi_guest_function(\"TransContext_DrawPrim\") for the callback argument",
+   "measured": "activated by this body fix only: 2440 -> 2441 active with no native removed, standalone bridge run on IGI.EXE at e2d1b9f45",
+   "test": "tests/native/test_TransContext_RegisterModeCB.py"
+  },
+  "LevelTimer_Unregister": {
+   "address": "0x0051BD40",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by this rule change only: 2492 -> 2527 active (+35) on the full regenerated tree, and 2492 -> 2493 with only this sampled body regenerated; standalone bridge runs on IGI.EXE at 75dce3155",
+   "test": "tests/native/test_LevelTimer_Unregister.py"
+  },
+  "AlarmLight_Deactivate": {
+   "address": "0x0043A790",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2532)",
+   "test": "tests/native/test_AlarmLight_Deactivate.py"
+  },
+  "AnimTask_RemoveSymbols": {
+   "address": "0x004F3C20",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2532)",
+   "test": "tests/native/test_AnimTask_RemoveSymbols.py"
+  },
+  "AreaActivate_Deactivate": {
+   "address": "0x00504590",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2532)",
+   "test": "tests/native/test_AreaActivate_Deactivate.py"
+  },
+  "Cabinet_RemoveSymbols": {
+   "address": "0x00444A70",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2532)",
+   "test": "tests/native/test_Cabinet_RemoveSymbols.py"
+  },
+  "Car_RemoveSymbols": {
+   "address": "0x0042FD40",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2532)",
+   "test": "tests/native/test_Car_RemoveSymbols.py"
+  },
+  "ConditionalContainer_Deactivate": {
+   "address": "0x00487980",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2532)",
+   "test": "tests/native/test_ConditionalContainer_Deactivate.py"
+  },
+  "ConditionalSound_Deactivate": {
+   "address": "0x004254A0",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2532)",
+   "test": "tests/native/test_ConditionalSound_Deactivate.py"
+  },
+  "ControlsMenu_Deactivate": {
+   "address": "0x00423D30",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2532)",
+   "test": "tests/native/test_ControlsMenu_Deactivate.py"
+  },
+  "CutScene_UnregisterVarsHandler": {
+   "address": "0x004F5050",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2532)",
+   "test": "tests/native/test_CutScene_UnregisterVarsHandler.py"
+  },
+  "Door_RemoveSymbols": {
+   "address": "0x00447BE0",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2557)",
+   "test": "tests/native/test_Door_RemoveSymbols.py"
+  },
+  "EditVariable_Deactivate": {
+   "address": "0x00488B30",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2557)",
+   "test": "tests/native/test_EditVariable_Deactivate.py"
+  },
+  "ExplodeObject_UnregisterVarsHandler": {
+   "address": "0x00481FF0",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2557)",
+   "test": "tests/native/test_ExplodeObject_UnregisterVarsHandler.py"
+  },
+  "GuardGenerator_Deactivate": {
+   "address": "0x004884D0",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2557)",
+   "test": "tests/native/test_GuardGenerator_Deactivate.py"
+  },
+  "HumanAI_RemoveSymbols": {
+   "address": "0x004507D0",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2557)",
+   "test": "tests/native/test_HumanAI_RemoveSymbols.py"
+  },
+  "Human_UnregisterVarsHandler": {
+   "address": "0x004608D0",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2557)",
+   "test": "tests/native/test_Human_UnregisterVarsHandler.py"
+  },
+  "InputBox_Deactivate": {
+   "address": "0x0041DB90",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2557)",
+   "test": "tests/native/test_InputBox_Deactivate.py"
+  },
+  "ListBox_Deactivate": {
+   "address": "0x0041F240",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2557)",
+   "test": "tests/native/test_ListBox_Deactivate.py"
+  },
+  "StatusMessage_Deactivate": {
+   "address": "0x00485870",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2557)",
+   "test": "tests/native/test_StatusMessage_Deactivate.py"
+  },
+  "SCamera_RemoveSymbols": {
+   "address": "0x00442970",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2572)",
+   "test": "tests/native/test_SCamera_RemoveSymbols.py"
+  },
+  "ScrollListBox_Deactivate": {
+   "address": "0x0041C600",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2572)",
+   "test": "tests/native/test_ScrollListBox_Deactivate.py"
+  },
+  "SlideBar_Deactivate": {
+   "address": "0x00420140",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2572)",
+   "test": "tests/native/test_SlideBar_Deactivate.py"
+  },
+  "Smoke_Deactivate": {
+   "address": "0x00437D00",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2572)",
+   "test": "tests/native/test_Smoke_Deactivate.py"
+  },
+  "SmoothQTask_Deactivate": {
+   "address": "0x0051F270",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2572)",
+   "test": "tests/native/test_SmoothQTask_Deactivate.py"
+  },
+  "Switch_RemoveSymbols": {
+   "address": "0x00445980",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2572)",
+   "test": "tests/native/test_Switch_RemoveSymbols.py"
+  },
+  "ToggleBox_Deactivate": {
+   "address": "0x0041E600",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2572)",
+   "test": "tests/native/test_ToggleBox_Deactivate.py"
+  },
+  "Wire_Deactivate": {
+   "address": "0x0043F780",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2572)",
+   "test": "tests/native/test_Wire_Deactivate.py"
+  },
+  "MenuScreen_Deactivate": {
+   "address": "0x00422200",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2572)",
+   "test": "tests/native/test_MenuScreen_Deactivate.py"
+  },
   "Afterburner_DrawPrim": {
    "address": "0x0042C4B0",
    "reason": "unsafe-callee-abi",
@@ -481,6 +684,22 @@
     }
    },
    "rejected_by_this_rule": []
+  },
+  {
+   "rule": "stack-frame pseudo-locals: the generator backs Ghidra stackBytes arrays with guest scratch memory when every use is address-only (tools/generate_sources.py rewrite_stack_frame_pseudo_locals); the bridge accepts the backed declaration and keeps refusing a pseudo-local read through a recovered field offset",
+   "branch": "bridge/stack-frame-pseudo-locals",
+   "activating": true,
+   "measured_with": "two standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01 at 75dce3155, base and head; the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json; the head run applied rewrite_stack_frame_pseudo_locals to the committed sources",
+   "measurement": {
+    "commit": "75dce3155",
+    "active_before": 2492,
+    "active_after": 2527,
+    "delta": 35,
+    "stack_frame_pseudo_locals_before": 459,
+    "stack_frame_pseudo_locals_after": 295,
+    "rewritten_sources": 254,
+    "conclusion": "the pass rewrote 254 sources (uint8_t and uint32_t stackBytes arrays whose uses are address-only). 35 bodies cleared every bridge stage and activated, 30 of them the deactivate/remove-symbols handlers whose 0xc0/0x80 byte buffers are now guest scratch; the other 219 rewritten bodies stayed rejected on their next blocker (uses-CodePointer, uses-float-double, gate-fail, ...). Bodies whose pseudo-local is addressed through a recovered field offset (name + off, &name, sizeof name, scalar cast) are not rewritten and are still refused."
+   }
   },
   {
    "rule": "no-stack-arg callee arity (tools/no_stack_arg_callees.txt + gen_src_bridge.call_arity_acceptable)",

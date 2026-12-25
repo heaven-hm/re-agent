@@ -17,15 +17,16 @@
 
 void MenuScreen_Deactivate(MenuScreen * menuScreen)
 {
-  int32_t milliseconds = (int32_t)igi_guest_addr((const void *)(menuScreen));
-  uint8_t stackBytes_100 [128];
-  uint8_t stackBytes_80 [128];
+  rt_native_method_enter(0x00422200u, "MenuScreen_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuScreen)));
+  int32_t milliseconds = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuScreen)))));
+  uint8_t * stackBytes_100 = igi_guest_ptr(scratch_alloc(128u, 4u));
+  uint8_t * stackBytes_80 = igi_guest_ptr(scratch_alloc(128u, 4u));
 
-  if (*(int32_t *)(milliseconds + 0x1a0) != 0) {
-    Task_GetName((char *)(uintptr_t)(stackBytes_100), (Task *)(uintptr_t)(milliseconds));
-    Game_DataSymbolLoad(stackBytes_80,string_s_nUserData_0053b828,stackBytes_100);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-    *(uint32_t *)(milliseconds + 0x1a0) = 0;
+  if (*((int32_t *)igi_ptr((uintptr_t)((milliseconds + 0x1a0)))) != 0) {
+    Task_GetName(((char *)igi_ptr((uintptr_t)((stackBytes_100)))), ((Task *)igi_ptr((uintptr_t)((milliseconds)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_nUserData_0053b828,stackBytes_100);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
+    *((uint32_t *)igi_ptr((uintptr_t)((milliseconds + 0x1a0)))) = 0;
   }
   return;
 

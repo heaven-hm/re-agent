@@ -1,0 +1,161 @@
+{
+ "cases": [
+  {
+   "case_id": "test_VUMeter_Init-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000803f0000000004000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7088e2e21c108751fe03f1445ac61c5604390e7ed62218139a3ce1a58f0ac9d3",
+   "inputs": {
+    "args": [
+     11534336,
+     4,
+     1065353216
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "VUMeter_Init:0",
+    "test_node": "tests/native/test_VUMeter_Init.py::test_VUMeter_Init"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_VUMeter_Init-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000000000000000000000000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f6ab279456304bcc2610e708f0dfe3f9ec52c909046e82de420adfa0db056fb9",
+   "inputs": {
+    "args": [
+     11534336,
+     0,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "VUMeter_Init:1",
+    "test_node": "tests/native/test_VUMeter_Init.py::test_VUMeter_Init"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_VUMeter_Init-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000000000bf00000000ffff0000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "de2461a59990146b5a974771fe32c9303a2a36eb8c1670f83a17c8a31afa618b",
+   "inputs": {
+    "args": [
+     11534336,
+     65535,
+     3204448256
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "VUMeter_Init:2",
+    "test_node": "tests/native/test_VUMeter_Init.py::test_VUMeter_Init"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7bd757eaa74763e6d71375fef745f1b3e095325fb70aceb32297c43331cebf86",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T23:05:30Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b9e8d71bf99b8d67ea664f3b071e3028b7f3025bdb33813575d43fa6cf2a0a64",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@3068964c7"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4657888,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 3,
+  "ret_mask": 0,
+  "signature": "void VUMeter_Init(VUMeter * vuMeter, int intValue, uint32_t decay_bits)",
+  "source": "src/misc/VUMeter_Init.c",
+  "symbol": "VUMeter_Init"
+ }
+}

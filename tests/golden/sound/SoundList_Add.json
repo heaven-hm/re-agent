@@ -1,0 +1,91 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SoundList_Add_adds_sound_to_keyed_list-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 11534348,
+      "bytes": "000000000000b1000000b100"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "1000b0001000b0000100000042420000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e541f43feb70c7a4529359b4c9670629b256fada1f9d2f5591f1b9411141e223",
+   "inputs": {
+    "args": [
+     11534336,
+     1,
+     16962,
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 11534348,
+      "bytes": "00000000000000001000b000"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "00000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundList_Add:0",
+    "test_node": "tests/native/test_SoundList_Add.py::test_SoundList_Add_adds_sound_to_keyed_list"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "cbeb9e902c333a55372b751ce8bf2e3ae9142026a2710952be7ac1c0531c9efb",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T22:57:48Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "22d64e2af786f270c8c678c23b9e7dc70af19552bb4934fa275783c39cf20418",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d2cc6e9f9"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4809296,
+  "arg_is_ptr": [
+   0,
+   3
+  ],
+  "module": "sound",
+  "nargs": 4,
+  "ret_mask": 0,
+  "signature": "void SoundList_Add(SoundList * soundList, int intValue, int intValue2, Sound * sound)",
+  "source": "src/sound/SoundList_Add.c",
+  "symbol": "SoundList_Add"
+ }
+}

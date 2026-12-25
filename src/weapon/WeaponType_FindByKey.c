@@ -17,46 +17,43 @@
 
 WeaponType * WeaponType_FindByKey(const char * text)
 {
-  uint8_t * key = (uint8_t *)igi_ptr((uintptr_t)(text));
+  rt_native_method_enter(0x00413C00u, "WeaponType_FindByKey", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t key = igi_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   uint8_t byteValue1;
   int32_t count;
-  int32_t get;
-  uint8_t * bytePtr4;
+  uint32_t entry;
+  uint32_t name;
+  uint32_t offset;
   int32_t intValue5;
   int32_t intValue6;
-  uint8_t * bytePtr7;
   bool byteValue8;
 
   count = WeaponType_GetCount();
-  intValue6 = 0;
-  if (0 < count) {
+  for (intValue6 = 0; intValue6 < count; intValue6 = intValue6 + 1) {
+    entry = igi_addr(((const void *)igi_ptr((uintptr_t)(WeaponType_Get((int)(intValue6))))));
+    name = entry + 0x61c;
+    offset = 0;
     do {
-      get = WeaponType_Get((int)(intValue6));
-      bytePtr4 = (uint8_t *)(get + 0x61c);
-      bytePtr7 = key;
-      do {
-        byteValue1 = *bytePtr4;
-        byteValue8 = byteValue1 < *bytePtr7;
-        if (byteValue1 != *bytePtr7) {
-label_00413c4f:
-          intValue5 = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
-          goto label_00413c54;
-        }
-        if (byteValue1 == 0) break;
-        byteValue1 = bytePtr4[1];
-        byteValue8 = byteValue1 < bytePtr7[1];
-        if (byteValue1 != bytePtr7[1]) goto label_00413c4f;
-        bytePtr4 = bytePtr4 + 2;
-        bytePtr7 = bytePtr7 + 2;
-      } while (byteValue1 != 0);
-      intValue5 = 0;
-label_00413c54:
-      if (intValue5 == 0) {
-        return (WeaponType *)igi_guest_ptr((uint32_t)(get));
+      byteValue1 = *(uint8_t *)igi_ptr((uintptr_t)(name + offset));
+      byteValue8 = byteValue1 < *(const uint8_t *)igi_ptr((uintptr_t)(key + offset));
+      if (byteValue1 != *(const uint8_t *)igi_ptr((uintptr_t)(key + offset))) {
+        intValue5 = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
+        goto compared;
       }
-      intValue6 = intValue6 + 1;
-    } while (intValue6 < count);
+      if (byteValue1 == 0) break;
+      byteValue1 = *(uint8_t *)igi_ptr((uintptr_t)(name + offset + 1));
+      byteValue8 = byteValue1 < *(const uint8_t *)igi_ptr((uintptr_t)(key + offset + 1));
+      if (byteValue1 != *(const uint8_t *)igi_ptr((uintptr_t)(key + offset + 1))) {
+        intValue5 = (1 - (uint32_t)byteValue8) - (uint32_t)(byteValue8 != 0);
+        goto compared;
+      }
+      offset = offset + 2;
+    } while (byteValue1 != 0);
+    intValue5 = 0;
+compared:
+    if (intValue5 == 0) {
+      return ((WeaponType *)igi_ptr((uintptr_t)(igi_guest_ptr(entry))));
+    }
   }
-  return (WeaponType *)igi_guest_ptr((uint32_t)(0));
-
+  return ((WeaponType *)igi_ptr((uintptr_t)(igi_guest_ptr((uint32_t)(0)))));
 }

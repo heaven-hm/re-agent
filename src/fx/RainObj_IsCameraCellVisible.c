@@ -17,37 +17,47 @@
 
 int RainObj_IsCameraCellVisible(RainObj * rainObj)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(rainObj));
-  double doubleValue1;
-  double * doublePtr2;
-  int32_t intValue3;
-  int32_t intValue4;
-  int32_t intValue5;
-  uint32_t uintValue6;
+  rt_native_method_enter(0x004F7C20u, "RainObj_IsCameraCellVisible", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rainObj)));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rainObj)))));
+  int32_t cell_address;
+  __typeof__(1.0) radius;
+  __typeof__(1.0) offset;
+  __typeof__(1.0) offset_y;
+  __typeof__(1.0) offset_z;
+  __typeof__(1.0) camera_x;
+  __typeof__(1.0) camera_y;
+  __typeof__(1.0) camera_z;
+  uint32_t visible;
+  int32_t inner;
+  int32_t middle;
+  int32_t outer;
 
-  uintValue6 = 0;
-  doubleValue1 = (double)*(float *)(result + 0x2c7c) * 0.5;
-  doublePtr2 = (double *)(result + 0x78);
-  intValue5 = 7;
+  visible = 0;
+  radius = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(result + 0x2c7c))) * (__typeof__(1.0))0.5;
+  camera_x = *(__typeof__(1.0) *)igi_ptr((uintptr_t)(result + 0x2c08));
+  camera_y = *(__typeof__(1.0) *)igi_ptr((uintptr_t)(result + 0x2c10));
+  camera_z = *(__typeof__(1.0) *)igi_ptr((uintptr_t)(result + 0x2c18));
+  cell_address = result + 0x68;
+  outer = 7;
   do {
-    intValue4 = 7;
+    middle = 7;
     do {
-      intValue3 = 7;
+      inner = 7;
       do {
-        if (((ABS(doublePtr2[-2] - *(double *)(result + 0x2c08)) <= doubleValue1) &&
-            (ABS((double)(float)((long double)doublePtr2[-1] - (long double)*(double *)(result + 0x2c10))) <=
-             doubleValue1)) &&
-           (ABS((double)(float)((long double)*doublePtr2 - (long double)*(double *)(result + 0x2c18))) <= doubleValue1
-           )) {
-          uintValue6 = uintValue6 | *(uint32_t *)(uintptr_t)(int64_t)(((int32_t)doublePtr2 + 0xc));
+        offset = *(__typeof__(1.0) *)igi_ptr((uintptr_t)cell_address) - camera_x;
+        offset_y = (__typeof__(1.0))igi_bits_float(igi_float_bits(
+            *(__typeof__(1.0) *)igi_ptr((uintptr_t)(cell_address + 8)) - camera_y));
+        offset_z = (__typeof__(1.0))igi_bits_float(igi_float_bits(
+            *(__typeof__(1.0) *)igi_ptr((uintptr_t)(cell_address + 0x10)) - camera_z));
+        if ((ABS(offset) <= radius) && (ABS(offset_y) <= radius) && (ABS(offset_z) <= radius)) {
+          visible = visible | *(uint32_t *)igi_ptr((uintptr_t)(cell_address + 0x1c));
         }
-        doublePtr2 = doublePtr2 + 4;
-        intValue3 = intValue3 + -1;
-      } while (intValue3 != 0);
-      intValue4 = intValue4 + -1;
-    } while (intValue4 != 0);
-    intValue5 = intValue5 + -1;
-  } while (intValue5 != 0);
-  return (int)(uintValue6);
-
+        cell_address = cell_address + 0x20;
+        inner = inner + -1;
+      } while (inner != 0);
+      middle = middle + -1;
+    } while (middle != 0);
+    outer = outer + -1;
+  } while (outer != 0);
+  return (int)(visible);
 }

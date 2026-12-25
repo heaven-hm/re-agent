@@ -17,20 +17,17 @@
 
 uint32_t AIFunction_GetAlarmAccess(int32_t * param1)
 {
-  int32_t intValue1;
-  int32_t * ptrVal2;
-  int32_t aiStack_18 [2];
-  double stackDouble_10;
-  uint8_t * stackUintPtr_8;
+  rt_native_method_enter(0x0044E470u, "AIFunction_GetAlarmAccess", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(param1)));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)param1);
+  int32_t value = *((int32_t *)igi_ptr((uintptr_t)((uint32_t)globalData_005bda58 + 0x3acc)));
+  union { __typeof__(1.0) value; uint64_t bits; } widened;
 
-  aiStack_18[0] = *(int32_t *)(globalData_005bda58 + 0x3acc);
-  stackUintPtr_8 = &globalData_00567c74;
-  stackDouble_10 = (double)*(int32_t *)(globalData_005bda58 + 0x3acc);
-  ptrVal2 = aiStack_18;
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *param1 = *ptrVal2;
-    ptrVal2 = ptrVal2 + 1;
-    param1 = param1 + 1;
-  }
-  return 0;
+  widened.value = (__typeof__(1.0))value;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x00))) = (uint32_t)value;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x04))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x08))) = (uint32_t)widened.bits;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x0c))) = (uint32_t)(widened.bits >> 32);
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x10))) = 0x00567c74u;
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x14))) = 0;
+  return igi_guest_addr(((const void *)igi_ptr((uintptr_t)(param1))));
 }

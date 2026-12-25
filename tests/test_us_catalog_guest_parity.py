@@ -155,7 +155,7 @@ EVIDENCE_BATCH_NAMES = [
 
 GUEST_COMPARED_NAMES = (
     set(DEFAULT_SCRATCH)
-    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ParamExpression_Parse', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete'}
+    | {'AnimScaleTask_Create', 'BinocularOverlay_DrawHandler', 'Grid_Print', 'Hemicube_Free', 'InputPort_Run', 'Lzss_Decompress', 'ModelLod_GetTexAnimFrames', 'ModelLod_SetTexAnimFrame', 'Param32_Copy', 'Param32_Paste', 'ParamBool8_Copy', 'ParamBool8_Paste', 'ParamExpression_Parse', 'ParamInt16_Copy', 'ParamInt16_Paste', 'ParamQTaskNote_Copy', 'SplineObjSegment_Delete', 'VarString_HasExpr', 'Lexer_Line', 'Lexer_TextLine', 'Lzss_AddString', 'SectorObject_Create', 'StatusMessageScreen_RemoveLine', 'TaskEvent_WarnLeaks', 'TaskType_Find', 'VarString_Free', 'List_Remove', 'ModelLod_SaveTexAnimState', 'ModelLod_LoadTexAnimState', 'SoundInst_Push', 'SoundInst_Unlink', 'Voice_Unlink', 'MenuItemTask_AddToList', 'SoundList_Add', 'MenuExpr_Eval', 'HitZone_ClearHit', 'Regex_Push', 'Regex_Pop', 'MenuManager_SetFocus', 'SectorObject_MatchLightmaps', 'Particle2D_Remove', 'SlideBar_SetRange', 'GlobalLightKeyframe_Delete', 'TransparencyList_Start', 'Script_GetArgInt', 'AnimData_ArgCount', 'RocketPod_ParseArgs', 'HumanAI_FreeParam', 'Anim_GetId'}
     | set(NARROW_PARAM_NAMES)
     | set(EVIDENCE_BATCH_NAMES)
     | {name for name, _ in EVENT_SLOT_GETTERS}
@@ -169,6 +169,13 @@ GUEST_COMPARED_NAMES = (
         "SoundDefGroup_Create",
         "DynCube_UpdateSlotCounts",
         *SOUND_FINDS,
+    }
+    | {
+        "GraphStream_WriteUInt",
+        "GraphStream_WriteUShort",
+        "GraphStream_WriteShort",
+        "GraphStream_WriteDouble",
+        "GraphStream_WriteVec3d",
     }
 )
 
@@ -390,6 +397,36 @@ def test_ai_target_remove_guest_parity(emu: Emu) -> None:
 def test_status_screen_get_action_sprites_guest_parity(emu: Emu) -> None:
     emu.reset()
     _assert_guest_identical(emu, "StatusScreen_GetActionSprites", [])
+
+
+GRAPHSTREAM_WRITES = [
+    ("GraphStream_WriteUInt", 0x11223344, 0),
+    ("GraphStream_WriteUShort", 0xBEEF, 0),
+    ("GraphStream_WriteShort", 0xFFFE, 0),
+    ("GraphStream_WriteDouble", 0x11223344, 0x3FF00000),
+    ("GraphStream_WriteVec3d", 0, 0),
+]
+
+
+@pytest.mark.parametrize("name,low,high", GRAPHSTREAM_WRITES, ids=[n for n, _, _ in GRAPHSTREAM_WRITES])
+def test_graphstream_write_guest_parity(emu: Emu, name: str, low: int, high: int) -> None:
+    emu.reset()
+    for slot in (0x009436C0, 0x009436C4, 0x009436C8, 0x009436E4):
+        emu.u32(slot, 0x0048F1B0)
+    emu.u32(0x005C8BF8, 0)
+    file_desc = emu.alloc(4)
+    emu.u32(file_desc, 0)
+    stream = emu.alloc(8)
+    emu.u32(stream, 0)
+    emu.u32(stream + 4, file_desc)
+    if name == "GraphStream_WriteVec3d":
+        vector = emu.alloc(24)
+        emu.write(vector, bytes(range(1, 25)))
+        _assert_guest_identical(emu, name, [stream, vector])
+    elif name == "GraphStream_WriteDouble":
+        _assert_guest_identical(emu, name, [stream, low, high])
+    else:
+        _assert_guest_identical(emu, name, [stream, low])
 
 
 @pytest.mark.parametrize("name, slot_global", EVENT_SLOT_GETTERS)
@@ -626,3 +663,249 @@ def test_lzss_add_string_guest_parity(emu: Emu) -> None:
     via_tree = emu.alloc(struct.pack("<I", 0))
     _assert_guest_identical(emu, "Lzss_AddString", [tree, window, 2, via_tree])
 
+
+
+def test_param32_copy_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    src = emu.alloc(4); dst = emu.alloc(4); out = emu.alloc(4)
+    emu.u32(src, 0x11223344); emu.u32(dst, out); emu.u32(out, 0xAAAAAAAA)
+    _assert_guest_identical(emu, "Param32_Copy", [src, dst])
+
+
+def test_param32_paste_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    dst = emu.alloc(4); slot = emu.alloc(4); src = emu.alloc(4)
+    emu.u32(dst, 0xAAAAAAAA); emu.u32(slot, src); emu.u32(src, 0x11223344)
+    _assert_guest_identical(emu, "Param32_Paste", [dst, slot])
+
+
+def test_param_bool8_copy_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    src = emu.alloc(4); dst = emu.alloc(4); out = emu.alloc(4)
+    emu.write(src, b"\x5a\0\0\0"); emu.u32(dst, out); emu.write(out, b"\0\0\0\0")
+    _assert_guest_identical(emu, "ParamBool8_Copy", [src, dst])
+
+
+def test_param_bool8_paste_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    dst = emu.alloc(4); slot = emu.alloc(4); src = emu.alloc(4)
+    emu.write(dst, b"\0\0\0\0"); emu.u32(slot, src); emu.write(src, b"\x5a\0\0\0")
+    _assert_guest_identical(emu, "ParamBool8_Paste", [dst, slot])
+
+
+def test_param_int16_copy_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    src = emu.alloc(4); dst = emu.alloc(4); out = emu.alloc(4)
+    emu.write(src, struct.pack("<H", 0x1234)); emu.u32(dst, out); emu.u32(out, 0xAAAAAAAA)
+    _assert_guest_identical(emu, "ParamInt16_Copy", [src, dst])
+
+
+def test_param_int16_paste_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    dst = emu.alloc(4); slot = emu.alloc(4); src = emu.alloc(4)
+    emu.u32(dst, 0xAAAAAAAA); emu.u32(slot, src); emu.write(src, struct.pack("<H", 0x1234))
+    _assert_guest_identical(emu, "ParamInt16_Paste", [dst, slot])
+
+
+def test_lexer_line_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lex = emu.alloc(4); mem = emu.alloc(0x20)
+    emu.u32(lex, mem); emu.u32(mem + 0xC, 0x1234)
+    _assert_guest_identical(emu, "Lexer_Line", [lex])
+
+
+def test_lexer_text_line_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lex = emu.alloc(4); mem = emu.alloc(0x20)
+    emu.u32(lex, mem); emu.u32(mem + 0xC, 0x1234)
+    _assert_guest_identical(emu, "Lexer_TextLine", [lex])
+
+
+def test_var_string_has_expr_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    obj = emu.alloc(0x50); txt = emu.alloc(0x10); exp = emu.alloc(0x10)
+    emu.write(obj, struct.pack("<III", txt, exp, 1)); emu.write(txt, b"x\0"); emu.write(exp, b"y\0")
+    _assert_guest_identical(emu, "VarString_HasExpr", [obj])
+
+
+def test_model_lod_get_tex_anim_frames_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lod = emu.alloc(0x20); mesh = emu.alloc(0x20); anims = emu.alloc(0x40)
+    emu.u32(lod + 0xC, mesh); emu.u32(mesh + 0x14, anims); emu.u32(anims + 2 * 0x14, 0x12345678)
+    _assert_guest_identical(emu, "ModelLod_GetTexAnimFrames", [lod, 2])
+
+
+def test_model_lod_set_tex_anim_frame_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lod = emu.alloc(0x20); mesh = emu.alloc(0x20); anims = emu.alloc(0x40)
+    emu.u32(lod + 0xC, mesh); emu.u32(mesh + 0x14, anims)
+    _assert_guest_identical(emu, "ModelLod_SetTexAnimFrame", [lod, 2, 0x12345678])
+
+
+def test_list_remove_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    node = emu.alloc(8); nxt = emu.alloc(8); prev = emu.alloc(8)
+    emu.u32(node, nxt); emu.u32(node + 4, prev)
+    _assert_guest_identical(emu, "List_Remove", [node])
+
+
+def test_model_lod_save_tex_anim_state_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lod = emu.alloc(0x20); mesh = emu.alloc(0x20); anims = emu.alloc(0x40); out = emu.alloc(8)
+    emu.u32(lod + 0xC, mesh); emu.u32(mesh + 0x10, 2); emu.u32(mesh + 0x14, anims)
+    emu.u32(anims + 4, 0x11111111); emu.u32(anims + 0x18, 0x22222222)
+    _assert_guest_identical(emu, "ModelLod_SaveTexAnimState", [lod, out])
+
+
+def test_model_lod_load_tex_anim_state_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    lod = emu.alloc(0x20); mesh = emu.alloc(0x20); anims = emu.alloc(0x40); inp = emu.alloc(8)
+    emu.u32(lod + 0xC, mesh); emu.u32(mesh + 0x10, 2); emu.u32(mesh + 0x14, anims)
+    emu.u32(inp, 0x33333333); emu.u32(inp + 4, 0x44444444)
+    _assert_guest_identical(emu, "ModelLod_LoadTexAnimState", [lod, inp])
+
+
+def test_sound_inst_push_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    node = emu.alloc(8); slot = emu.alloc(4); old = emu.alloc(8)
+    emu.u32(slot, old)
+    _assert_guest_identical(emu, "SoundInst_Push", [node, slot])
+
+
+def test_sound_inst_unlink_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    node = emu.alloc(8); nxt = emu.alloc(8); prev = emu.alloc(8); slot = emu.alloc(4)
+    emu.u32(node, nxt); emu.u32(node + 4, prev); emu.u32(slot, node)
+    _assert_guest_identical(emu, "SoundInst_Unlink", [node, slot])
+
+
+def test_voice_unlink_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    node = emu.alloc(8); nxt = emu.alloc(8); prev = emu.alloc(8); head = emu.alloc(4)
+    emu.u32(node, nxt); emu.u32(node + 4, prev); emu.u32(head, node)
+    _assert_guest_identical(emu, "Voice_Unlink", [node, head])
+
+
+def test_menu_item_task_add_to_list_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    slot = emu.alloc(4); lst = emu.alloc(0x10); node = emu.alloc(8)
+    emu.u32(slot, lst); emu.u32(lst + 8, lst + 4)
+    _assert_guest_identical(emu, "MenuItemTask_AddToList", [slot, node])
+
+
+def test_sound_list_add_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    base = emu.alloc(0x20); node = emu.alloc(0x10)
+    emu.u32(base + 0xC + 8, base + 0xC + 4)
+    _assert_guest_identical(emu, "SoundList_Add", [base, 1, 0x4242, node])
+
+
+def test_menu_expr_eval_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    entry = emu.alloc(0x10)
+    _assert_guest_identical(emu, "MenuExpr_Eval", [entry])
+
+
+def test_hit_zone_clear_hit_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    slot = emu.alloc(0x10); arg = emu.alloc(0x40); obj = emu.alloc(0x80)
+    emu.u32(slot, arg); emu.u32(arg + 0x20, obj)
+    _assert_guest_identical(emu, "HitZone_ClearHit", [slot, slot])
+
+
+def test_regex_push_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    stack = emu.alloc(0x40); top = emu.alloc(4)
+    _assert_guest_identical(emu, "Regex_Push", [stack, top, 0x11, 4, 2, 3])
+
+
+def test_regex_pop_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    stack = emu.alloc(0x20); top = emu.alloc(4); state = emu.alloc(4)
+    pos = emu.alloc(4); groups = emu.alloc(4); depth = emu.alloc(4)
+    _assert_guest_identical(emu, "Regex_Pop", [stack, top, state, pos, groups, depth])
+
+
+def test_menu_manager_set_focus_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    menu = emu.alloc(0x250); old = emu.alloc(0x50); new = emu.alloc(0x50)
+    emu.u32(menu + 0x38, old); emu.u32(menu + 0x3C + 4, new)
+    _assert_guest_identical(emu, "MenuManager_SetFocus", [menu, 1])
+
+
+def test_sector_object_match_lightmaps_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    obj = emu.alloc(0x80); arg = emu.alloc(8); model = emu.alloc(8)
+    emu.u32(model + 4, 0x1234); emu.u32(obj + 0x6C, 0x1234); emu.u32(arg, model)
+    _assert_guest_identical(emu, "SectorObject_MatchLightmaps", [obj, arg])
+
+
+def test_particle2d_remove_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    task = emu.alloc(0x100); arr = emu.alloc(0x10)
+    emu.u32(task + 0x6C, arr); emu.u32(task + 0xF0, 3)
+    emu.u32(arr, 0x10); emu.u32(arr + 4, 0x20); emu.u32(arr + 8, 0x30); emu.u32(arr + 12, 0x40)
+    _assert_guest_identical(emu, "Particle2D_Remove", [task, 1])
+
+
+def test_slide_bar_set_range_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    slide = emu.alloc(0x250); p1 = emu.alloc(0x40); p2 = emu.alloc(0x40)
+    emu.u32(p1 + 0x2C, 0x40); emu.u32(p2 + 0x2C, 0x50)
+    emu.u32(slide + 0x98, p1); emu.u32(slide + 0x9C, p2)
+    _assert_guest_identical(emu, "SlideBar_SetRange", [slide, 0x10, 0x20, 0x30, 0x40, 0x50])
+
+
+def test_global_light_keyframe_delete_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    item = emu.alloc(0x20); target = emu.alloc(0x1A0)
+    emu.u32(item + 0x14, target)
+    _assert_guest_identical(emu, "GlobalLightKeyframe_Delete", [item])
+
+
+def test_transparency_list_start_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    node = emu.alloc(0x10); state = emu.alloc(0x80)
+    emu.u32(node + 0xC, state); emu.u32(state + 0x6C, 0x10)
+    emu.u32(state + 0x70, 0x20); emu.u32(state + 0x74, 0x30); emu.u32(state + 0x78, 0x40)
+    _assert_guest_identical(emu, "TransparencyList_Start", [node])
+
+
+def test_script_get_arg_int_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    args = emu.alloc(0x20); arr = emu.alloc(0x20); expr = emu.alloc(0x20)
+    emu.u32(args + 8, arr); emu.u32(arr + 4, expr)
+    emu.write(expr, b"\x01\x00" + bytes(6) + struct.pack("<I", 7))
+    _assert_guest_identical(emu, "Script_GetArgInt", [args, 1])
+
+
+def test_anim_data_arg_count_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    msg = emu.alloc(0x20); args = emu.alloc(0x20); arr = emu.alloc(0x20); expr = emu.alloc(0x20)
+    emu.u32(msg + 4, 1); emu.u32(msg + 8, args); emu.u32(args + 8, arr); emu.u32(arr + 4, expr)
+    emu.write(expr, b"\x01\x00" + bytes(6) + struct.pack("<I", 7))
+    _assert_guest_identical(emu, "AnimData_ArgCount", [0, msg])
+
+
+def test_rocket_pod_parse_args_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    part = emu.alloc(0x20); out = emu.alloc(4); args = emu.alloc(0x20); arr = emu.alloc(0x20); expr = emu.alloc(0x20)
+    emu.u32(part, out); emu.u32(part + 4, args); emu.u32(part + 8, 1)
+    emu.u32(args + 8, arr); emu.u32(arr + 4, expr)
+    emu.write(expr, b"\x01\x00" + bytes(6) + struct.pack("<I", 7))
+    _assert_guest_identical(emu, "RocketPod_ParseArgs", [0, part])
+
+
+def test_human_ai_free_param_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    ai = emu.alloc(0x1600); node = emu.alloc(8)
+    emu.u32(ai + 0x1508 + 8, ai + 0x1508 + 4)
+    _assert_guest_identical(emu, "HumanAI_FreeParam", [ai, node])
+
+
+def test_anim_get_id_guest_parity(emu: Emu) -> None:
+    emu.reset()
+    obj = emu.alloc(0x20); table = emu.alloc(0x90); node = emu.alloc(0x40); ptr = emu.alloc(0x20); inst = emu.alloc(0x10)
+    emu.u32(obj + 8, table); emu.u32(table + 4, 0x30000); emu.u32(table + 0x80, node)
+    emu.u32(node + 0x24, 1); emu.u32(node + 0x28, ptr); emu.u32(ptr + 0x10, inst); emu.u32(inst + 4, 0x99)
+    _assert_guest_identical(emu, "Anim_GetId", [obj, 0])

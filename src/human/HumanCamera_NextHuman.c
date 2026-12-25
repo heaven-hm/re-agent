@@ -17,37 +17,30 @@
 
 void HumanCamera_NextHuman(HumanCamera * humanCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(humanCamera));
-  int32_t intValue1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-  int32_t intValue4;
-
-  intValue1 = *(int32_t *)(count + 0x118);
-  uintValue2 = intValue1 + 1;
-  intValue4 = 0;
-  *(uint32_t *)(count + 0x118) = uintValue2;
-  while( true ) {
-    uintValue3 = uintValue2 & 0x8000007f;
-    if ((int32_t)uintValue3 < 0) {
-      uintValue3 = (uintValue3 - 1 | 0xffffff80) + 1;
+  rt_native_method_enter(0x00482930u, "HumanCamera_NextHuman", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanCamera)));
+  uint32_t camera_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanCamera)))));
+  int32_t previous_index = *((int32_t *)igi_ptr((uintptr_t)(camera_address + 0x118u)));
+  int32_t candidate = previous_index + 1;
+  *((int32_t *)igi_ptr((uintptr_t)(camera_address + 0x118u))) = candidate;
+  for (int32_t tries = 0; tries < 0x80; tries = tries + 1) {
+    uint32_t slot_index = (uint32_t)candidate & 0x8000007Fu;
+    if ((int32_t)slot_index < 0) {
+      slot_index = ((slot_index - 1u) | 0xFFFFFF80u) + 1u;
     }
-    if ((&globalData_005c118d)[uintValue3 * 8] != '\0') break;
-    intValue4 = intValue4 + 1;
-    uintValue2 = uintValue2 + 1;
-    if (0x7f < intValue4) {
-      *(int32_t *)(count + 0x118) = intValue1;
+    if (*((uint8_t *)igi_ptr((uintptr_t)(0x005C118Du + slot_index * 8u))) == 0) {
+      candidate = candidate + 1;
+      continue;
+    }
+    uint32_t human_address = *((uint32_t *)igi_ptr((uintptr_t)(0x005C1188u + slot_index * 8u)));
+    if (*((uint32_t *)igi_ptr((uintptr_t)(human_address))) != 0u) {
+      *((uint32_t *)igi_ptr((uintptr_t)(camera_address + 0x68u))) = human_address;
+      *((int32_t *)igi_ptr((uintptr_t)(camera_address + 0x118u))) = (int32_t)slot_index;
       return;
     }
+    Error_Show((const char *)igi_ptr((uintptr_t)(0x005409A0u)));
+    for (;;) {
+    }
   }
-  if (*(int32_t *)(&globalData_005c1188)[uintValue3 * 2] != 0) {
-    *(int32_t **)(count + 0x68) = (int32_t *)(&globalData_005c1188)[uintValue3 * 2];
-    *(uint32_t *)(count + 0x118) = uintValue3;
-    return;
-  }
-  Error_Show((const char *)(uintptr_t)(string_ERROR_IN_HUMANCAMERA_HUMANLIST_005409a0));
-  do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
-
+  *((int32_t *)igi_ptr((uintptr_t)(camera_address + 0x118u))) = previous_index;
+  return;
 }

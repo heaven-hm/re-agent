@@ -1,0 +1,71 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanCamera_ThirdPersonControlInput_clamps_camera_distance_and_pitch-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534600,
+      "bytes": "f2d3c6bfcdcccc3d0000fa44"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "86d3b8aa66e21ea8a910bff3a6ccda25c157ff55393423decb900cb74e955110",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534600,
+      "bytes": "000000c0cdcccc3d0000fa44"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanCamera_ThirdPersonControlInput:0",
+    "test_node": "tests/native/test_HumanCamera_ThirdPersonControlInput.py::test_HumanCamera_ThirdPersonControlInput_clamps_camera_distance_and_pitch"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ba1a2d821072fb57d9f741a575b17ecfaf5a69309a73e76ddeef4dea2ca84072",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T02:04:46Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "1c3c0249a74690cb92feb69827793d6cd22a887d8b9895bd42f154d21b013bed",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@0a615f51a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4729904,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "human",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void HumanCamera_ThirdPersonControlInput(HumanCamera * humanCamera)",
+  "source": "src/human/HumanCamera_ThirdPersonControlInput.c",
+  "symbol": "HumanCamera_ThirdPersonControlInput"
+ }
+}

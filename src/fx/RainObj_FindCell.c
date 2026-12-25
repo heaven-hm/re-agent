@@ -17,42 +17,47 @@
 
 RainCell * RainObj_FindCell(RainObj * rainObj, const Vec3d * vec3D)
 {
-  int32_t result = (int32_t)igi_guest_addr((const void *)(rainObj));
-  double * param = (double *)igi_ptr((uintptr_t)(vec3D));
-  float floatValue1;
-  double * doublePtr2;
-  int32_t intValue3;
-  double * doublePtr4;
-  double * doublePtr5;
-  int32_t intValue6;
-  int32_t localVar_10;
+  rt_native_method_enter(0x004F65E0u, "RainObj_FindCell", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(rainObj)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)));
+  int32_t result = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((rainObj)))));
+  __typeof__(1.0) * param = (__typeof__(1.0) *)igi_ptr((uintptr_t)(vec3D));
+  __typeof__(1.0) radius;
+  __typeof__(1.0) * cell;
+  __typeof__(1.0) * row;
+  __typeof__(1.0) * layer;
+  __typeof__(1.0) offset;
+  __typeof__(1.0) offset_y;
+  __typeof__(1.0) offset_z;
+  int32_t inner;
+  int32_t middle;
+  int32_t outer;
 
-  floatValue1 = *(float *)(result + 0x2c7c) * 0.5;
-  localVar_10 = 0;
-  doublePtr4 = (double *)(result + 0x68);
+  radius = (__typeof__(1.0))igi_bits_float(igi_float_bits(
+      igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(result + 0x2c7c))) * igi_bits_float(0x3f000000u)));
+  outer = 0;
+  layer = (__typeof__(1.0) *)igi_ptr((uintptr_t)(result + 0x68));
   do {
-    intValue6 = 0;
-    doublePtr5 = doublePtr4;
+    middle = 0;
+    row = layer;
     do {
-      intValue3 = 0;
-      doublePtr2 = doublePtr5;
+      inner = 0;
+      cell = row;
       do {
-        if (((ABS(*doublePtr2 - *param) <= (double)floatValue1) &&
-            (ABS((float)((long double)doublePtr2[1] - (long double)param[1])) <= floatValue1)) &&
-           (ABS((float)((long double)doublePtr2[2] - (long double)param[2])) <= floatValue1)) {
-          return (RainCell *)(doublePtr2);
+        offset = cell[0] - param[0];
+        offset_y = (__typeof__(1.0))igi_bits_float(igi_float_bits(cell[1] - param[1]));
+        offset_z = (__typeof__(1.0))igi_bits_float(igi_float_bits(cell[2] - param[2]));
+        if ((ABS(offset) <= radius) && (ABS(offset_y) <= radius) && (ABS(offset_z) <= radius)) {
+          return (RainCell *)igi_ptr((uintptr_t)cell);
         }
-        intValue3 = intValue3 + 1;
-        doublePtr2 = doublePtr2 + 4;
-      } while (intValue3 < 7);
-      intValue6 = intValue6 + 1;
-      doublePtr5 = doublePtr5 + 0x1c;
-    } while (intValue6 < 7);
-    doublePtr4 = doublePtr4 + 0xc4;
-    localVar_10 = localVar_10 + 1;
-    if (6 < localVar_10) {
-      return (RainCell *)((double *)0x0);
+        inner = inner + 1;
+        cell = cell + 4;
+      } while (inner < 7);
+      middle = middle + 1;
+      row = row + 0x1c;
+    } while (middle < 7);
+    layer = layer + 0xc4;
+    outer = outer + 1;
+    if (6 < outer) {
+      return (RainCell *)((uint32_t *)0x0);
     }
-  } while( true );
-
+  } while (true);
 }

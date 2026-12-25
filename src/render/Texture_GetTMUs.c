@@ -15,17 +15,19 @@
  */
 #include "render.h"
 
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
+
 int Texture_GetTMUs(void)
 {
-  uint32_t uintValue1;
-  uint32_t localVar_4;
-
-  localVar_4 = 1;
-  uintValue1 = 1;
-  if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fb4]) != (CodePointer *)0x0) {
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fb4]))(&localVar_4);
-    uintValue1 = localVar_4;
+  rt_native_method_enter(0x004B2670u, "Texture_GetTMUs", 0u);
+  uint32_t result = 1u;
+  GuestCodePointer handler = igi_guest_code_pointer(0x00A94E84u + (uint32_t)globalData_00546fb4 * 4u);
+  if (handler != 0u) {
+    uint32_t out_word = scratch_alloc(4u, 4u);
+    *(uint32_t *)igi_ptr((uintptr_t)out_word) = 1u;
+    uint32_t arguments[1] = { out_word };
+    (void)igi_call_guest(handler, 1u, arguments);
+    result = *(uint32_t *)igi_ptr((uintptr_t)out_word);
   }
-  return (int)(uintValue1);
-
+  return (int)result;
 }

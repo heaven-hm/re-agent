@@ -17,20 +17,20 @@
 
 void SplinePath_CollectNodes(SplinePath * splinePath)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(splinePath));
-  uint32_t * uintPtr1;
-  uint32_t * uintPtr2;
-
-  *(uint32_t *)(param + 0x1f8) = 0;
-  uintPtr1 = *(uint32_t **)(param + 8);
-  for (uintPtr2 = (uint32_t *)**(uint32_t **)(param + 8); uintPtr2 != (uint32_t *)0x0;
-      uintPtr2 = (uint32_t *)*uintPtr2) {
-    if ((*(int16_t *)(uintPtr1 + 7) == globalData_0054ed4c) && (*(int32_t *)(param + 0x1f8) < 100)) {
-      *(uint32_t **)(param + 0x68 + *(int32_t *)(param + 0x1f8) * 4) = uintPtr1;
-      *(int32_t *)(param + 0x1f8) = *(int32_t *)(param + 0x1f8) + 1;
+  rt_native_method_enter(0x0051A110u, "SplinePath_CollectNodes", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(splinePath)));
+  uint32_t path_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((splinePath)))));
+  uint32_t node_address = *((uint32_t *)igi_ptr((uintptr_t)(path_address + 8u)));
+  *((uint32_t *)igi_ptr((uintptr_t)(path_address + 0x1f8u))) = 0u;
+  uint32_t next_address = *((uint32_t *)igi_ptr((uintptr_t)(node_address)));
+  while (next_address != 0u) {
+    uint16_t node_type = *((uint16_t *)igi_ptr((uintptr_t)(node_address + 0x1cu)));
+    int32_t collected = *((int32_t *)igi_ptr((uintptr_t)(path_address + 0x1f8u)));
+    if ((node_type == *((uint16_t *)igi_ptr((uintptr_t)(0x0054ED4Cu)))) && (collected < 100)) {
+      *((uint32_t *)igi_ptr((uintptr_t)(path_address + 0x68u + (uint32_t)collected * 4u))) = node_address;
+      *((int32_t *)igi_ptr((uintptr_t)(path_address + 0x1f8u))) = collected + 1;
     }
-    uintPtr1 = uintPtr2;
+    node_address = next_address;
+    next_address = *((uint32_t *)igi_ptr((uintptr_t)(node_address)));
   }
   return;
-
 }

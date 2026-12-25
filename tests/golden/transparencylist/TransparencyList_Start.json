@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TransparencyList_Start_sets_global_start_state-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11028000,
+      "bytes": "50000000c0000000000000007020b0006c20b00000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000000000000020b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000200000003000000040000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5c2dce25c4633452e7ec2a1ce54b755ca0b7186322e0654d86489303e2da7ced",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11028000,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000000000000020b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000200000003000000040000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TransparencyList_Start:0",
+    "test_node": "tests/native/test_TransparencyList_Start.py::test_TransparencyList_Start_sets_global_start_state"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "9b4f8b62cf10de554f94a7da11353672f28573797f388bde7dff9418370c7c5d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T23:19:30Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "7ffc172b59736d84809d265a710cca1f578a2b4ccd4c9a1638eabe7a147f8602",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@be7eefcc2"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5447936,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "transparencylist",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void TransparencyList_Start(TransListNode * transListNode)",
+  "source": "src/transparencylist/TransparencyList_Start.c",
+  "symbol": "TransparencyList_Start"
+ }
+}

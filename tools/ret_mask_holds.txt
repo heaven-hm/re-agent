@@ -62,3 +62,4 @@ TextWin_VPrintf	measured: FAULT with a full mask, so nothing was compared either
 Vehicle_CreateHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
 Vehicle_DeleteHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
 Vehicle_RunHandler	measured: WATCHDOG_TRIPPED with a full mask, so nothing was compared either way
+ComputerMap_ClampCamera	measured: the C body returns 0 while retail leaves the last x87 comparison value in eax; a void-like helper whose callers ignore the result

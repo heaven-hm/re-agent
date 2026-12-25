@@ -4146,6 +4146,10 @@ Members (1):
 - **Why:** the body reads the HumanAI block and calls HumanAI_GetTargetPos (through the pointer chain at humanAI+0x3aa8) and AICombat_Fire; a zeroed HumanAI block faults the C11 side (signal_10).
 - **What would unblock it:** a HumanAI fixture laying out the dynamic-cube pointer chain at humanAI+0x3aa8 and the action state AICombat_Fire reads.
 - **Current test state:** `tests/native/test_AICombat_StandFire.py` skips with the reason above; it is not counted as a pass anywhere.
+- **Stage:** active via `tools/no_stack_arg_callees.txt` — blocked at the fixture, not at the bridge.
+- **Phase:** oracle — the retail comparison has not run; the C11 body faults on the zeroed state the fixture provides.
+- **Repro:** `python3 -m pytest tests/native/test_AICombat_StandFire.py -q -rs`
+- **Reviewed-by:** Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending), 2026-12-25.
 
 
 ## AICombat_StandRollLeft — 0x0048D830 — BLOCKED
@@ -4155,6 +4159,10 @@ Members (1):
 - **Why:** the body reads the HumanAI block and calls HumanAI_GetTargetPos and AICombat_Fire; a zeroed HumanAI block faults the C11 side (signal_10).
 - **What would unblock it:** a HumanAI fixture laying out the dynamic-cube pointer chain at humanAI+0x3aa8 and the action state AICombat_Fire reads.
 - **Current test state:** `tests/native/test_AICombat_StandRollLeft.py` skips with the reason above; it is not counted as a pass anywhere.
+- **Stage:** active via `tools/no_stack_arg_callees.txt` — blocked at the fixture, not at the bridge.
+- **Phase:** oracle — the retail comparison has not run; the C11 body faults on the zeroed state the fixture provides.
+- **Repro:** `python3 -m pytest tests/native/test_AICombat_StandRollLeft.py -q -rs`
+- **Reviewed-by:** Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending), 2026-12-25.
 
 
 ## AICombat_StandRollRight — 0x0048D870 — BLOCKED
@@ -4164,6 +4172,10 @@ Members (1):
 - **Why:** the body reads the HumanAI block and calls HumanAI_GetTargetPos and AICombat_Fire; a zeroed HumanAI block faults the C11 side (signal_10).
 - **What would unblock it:** a HumanAI fixture laying out the dynamic-cube pointer chain at humanAI+0x3aa8 and the action state AICombat_Fire reads.
 - **Current test state:** `tests/native/test_AICombat_StandRollRight.py` skips with the reason above; it is not counted as a pass anywhere.
+- **Stage:** active via `tools/no_stack_arg_callees.txt` — blocked at the fixture, not at the bridge.
+- **Phase:** oracle — the retail comparison has not run; the C11 body faults on the zeroed state the fixture provides.
+- **Repro:** `python3 -m pytest tests/native/test_AICombat_StandRollRight.py -q -rs`
+- **Reviewed-by:** Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending), 2026-12-25.
 
 
 ## AIMoveToEvent_Update — 0x0048E020 — BLOCKED
@@ -4173,6 +4185,10 @@ Members (1):
 - **Why:** the body reads the HumanAI block and the AIAction; a zeroed pair faults the C11 side (signal_10).
 - **What would unblock it:** a HumanAI plus AIAction fixture with the action fields this update reads.
 - **Current test state:** `tests/native/test_AIMoveToEvent_Update.py` skips with the reason above; it is not counted as a pass anywhere.
+- **Stage:** active via `tools/no_stack_arg_callees.txt` — blocked at the fixture, not at the bridge.
+- **Phase:** oracle — the retail comparison has not run; the C11 body faults on the zeroed state the fixture provides.
+- **Repro:** `python3 -m pytest tests/native/test_AIMoveToEvent_Update.py -q -rs`
+- **Reviewed-by:** Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending), 2026-12-25.
 
 
 ## Computer_Destroy — 0x0046BF80 — BLOCKED
@@ -4182,6 +4198,10 @@ Members (1):
 - **Why:** the body goes through ComputerMenu_Get, GameScreen_GetView and the DynCube list; a zeroed computer block faults the C11 side (signal_10).
 - **What would unblock it:** a fixture laying out the computer screen state and the world object it removes from.
 - **Current test state:** `tests/native/test_Computer_Destroy.py` skips with the reason above; it is not counted as a pass anywhere.
+- **Stage:** active via `tools/no_stack_arg_callees.txt` — blocked at the fixture, not at the bridge.
+- **Phase:** oracle — the retail comparison has not run; the C11 body faults on the zeroed state the fixture provides.
+- **Repro:** `python3 -m pytest tests/native/test_Computer_Destroy.py -q -rs`
+- **Reviewed-by:** Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending), 2026-12-25.
 
 
 ## GunShot_Delete — 0x0047C3D0 — BLOCKED
@@ -4191,4 +4211,8 @@ Members (1):
 - **Why:** the recovered body passes a null DynCubeObj to DynCube_ListRemove where retail reads its argument from the object, so the C11 side faults (signal_10) while retail returns.
 - **What would unblock it:** recovering the DynCubeObj argument retail passes to DynCube_ListRemove and updating the body.
 - **Current test state:** `tests/native/test_GunShot_Delete.py` skips with the reason above; it is not counted as a pass anywhere.
+- **Stage:** active via `tools/no_stack_arg_callees.txt` — blocked at the fixture, not at the bridge.
+- **Phase:** oracle — the retail comparison has not run; the C11 body faults on the zeroed state the fixture provides.
+- **Repro:** `python3 -m pytest tests/native/test_GunShot_Delete.py -q -rs`
+- **Reviewed-by:** Particle-1 (Capy lane self-review, AGENTS.md section 11 audit pending), 2026-12-25.
 

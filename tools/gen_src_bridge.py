@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 from generate_sources import is_type_cast, matching_paren, parse_unary_end
+from generate_sources import stack_frame_pseudo_use_is_safe
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "recomp"))
 from analyze import Analyzer  # noqa: E402
@@ -1444,19 +1445,39 @@ def main() -> int:
             reject(p, "policy", "activation-hold",
                    {"detail": activation_holds[name], "reason": "held until an independent evidence record exists"})
             continue
-        stack_pseudo = re.findall(r"\bstack[A-Z][A-Za-z0-9]*_[0-9a-f]+\b", body)
-        if stack_pseudo and (
-            re.search(r"&\s*stack[A-Z]", body)
-            or re.search(r"\bstack[A-Z][A-Za-z0-9]*_[0-9a-f]+\s*\[", body)
-            # Used as a base address for a dereference (the real frame layout is lost).
-            or re.search(r"\*\s*\(\s*[^)]*\*\s*\)\s*\(?\s*stack[A-Z]", body)
-            or re.search(r"\(\s*[A-Za-z_][\w\s]*\*\s*\)\s*stack[A-Z]", body)
-        ):
-            # Ghidra stack-frame pseudo-objects: the real frame layout (a struct
-            # passed to retail code) is lost, so the C cannot run natively.
-            reject(p, "safety", "stack-frame-pseudo-locals",
-                   {"pseudo_locals": sorted(set(stack_pseudo))[:8]})
-            continue
+        stack_pseudo = set(re.findall(r"\bstack[A-Z][A-Za-z0-9]*_[0-9a-f]+\b", body))
+        if stack_pseudo:
+            # A stack-frame pseudo-array that the source generator backed with
+            # guest scratch memory is a pointer to its first element, so the
+            # address-taking forms the old rule refused are sound unless the
+            # body still reads it through a recovered field offset. Everything
+            # else keeps the frame-layout rule below.
+            backed_pseudo = set(re.findall(
+                r"^[ \t]*(?:uint8_t|uint32_t)\s*\*\s*(stackBytes_[0-9a-f]+)\s*=\s*"
+                r"(?:\((?:uint8_t|uint32_t)\s*\*\)\s*)?igi_guest_ptr\(\s*scratch_alloc\(\s*"
+                r"[0-9]+u?\s*,\s*4u?\s*\)\s*\)\s*;",
+                body, re.M))
+            refused_pseudo = []
+            for pseudo in sorted(stack_pseudo):
+                pseudo_re = r"\b" + re.escape(pseudo) + r"\b"
+                if pseudo in backed_pseudo:
+                    if not stack_frame_pseudo_use_is_safe(body, pseudo):
+                        refused_pseudo.append(pseudo)
+                    continue
+                if (
+                    re.search(r"&\s*" + pseudo_re, body)
+                    or re.search(pseudo_re + r"\s*\[", body)
+                    # Used as a base address for a dereference (the real frame layout is lost).
+                    or re.search(r"\*\s*\(\s*[^)]*\*\s*\)\s*\(?\s*" + pseudo_re, body)
+                    or re.search(r"\(\s*[A-Za-z_][\w\s]*\*\s*\)\s*" + pseudo_re, body)
+                ):
+                    refused_pseudo.append(pseudo)
+            if refused_pseudo:
+                # Ghidra stack-frame pseudo-objects: the real frame layout (a struct
+                # passed to retail code) is lost, so the C cannot run natively.
+                reject(p, "safety", "stack-frame-pseudo-locals",
+                       {"pseudo_locals": refused_pseudo[:8]})
+                continue
         _lv = set(re.findall(r"\blocalVar_[0-9a-f]+\b", body))
         _lv_arr = set(re.findall(r"\b(localVar_[0-9a-f]+)\s*\[", body))
         if _lv_arr and (_lv - _lv_arr):

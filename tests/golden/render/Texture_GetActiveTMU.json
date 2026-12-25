@@ -1,0 +1,147 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Texture_GetActiveTMU_returns_the_handler_value-0",
+   "expected": {
+    "eax": 3,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5533628,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 11095704,
+      "bytes": "20aa4d00"
+     },
+     {
+      "addr": 11540992,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11550192,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11551184,
+      "bytes": "03000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "78078a8044c4cc1285dabb62cc2c3633c89b1ac093cf317a2c5e44e028657aeb",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5533628,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 11095704,
+      "bytes": "20aa4d00"
+     },
+     {
+      "addr": 11540992,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11550192,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 11551184,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Texture_GetActiveTMU:0",
+    "test_node": "tests/native/test_Texture_GetActiveTMU.py::test_Texture_GetActiveTMU_returns_the_handler_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Texture_GetActiveTMU_returns_zero_for_a_null_slot-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5533628,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 11095712,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6da91c0179055c9b4e686e35d213452ec70ad696a5f1312945e1832d0dfe327e",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5533628,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 11095712,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Texture_GetActiveTMU:1",
+    "test_node": "tests/native/test_Texture_GetActiveTMU.py::test_Texture_GetActiveTMU_returns_zero_for_a_null_slot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f9837b2bddf30015ab1c127c76a02bb965fdd1e844289ebeaf77cce4593d1dc0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T02:02:48Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "4486120782f4af22ab80c8d9b5610a7e222671c85f246e6a09d0dd5cfb012132",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@e6f160029"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4924992,
+  "arg_is_ptr": [],
+  "module": "render",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/render/Texture_GetActiveTMU.c",
+  "symbol": "Texture_GetActiveTMU"
+ }
+}
