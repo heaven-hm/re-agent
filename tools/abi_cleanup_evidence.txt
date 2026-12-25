@@ -809,3 +809,4 @@ StateMachine_Init	0x004EC190	cdecl	c3 at 0x004EC1DF -- bare `ret`, six argument 
 HumanView_SetCamera	0x004658D0	cdecl	c3 at 0x00465901 -- bare `ret`, three pointer arguments are popped by the caller (void HumanView_SetCamera(HumanView * humanView, const double * pos, const Matrix * rot))
 ControlsMenu_GetKeyValue	0x00423080	cdecl	c3 at 0x00423098 -- bare `ret`, the caller pops the one argument (int ControlsMenu_GetKeyValue(int intValue))
 HumanPlayer_UpdateEarRinging	0x00411240	cdecl	c3 at 0x004112F9 -- `ret` with no immediate, cdecl
+AmbientArea_New	0x0044C830	cdecl	c3 at 0x0044C858 -- bare `ret`, the caller pops the one argument (AmbientArea * AmbientArea_New(void * dataPtr))
