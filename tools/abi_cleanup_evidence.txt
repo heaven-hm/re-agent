@@ -982,3 +982,6 @@ Soldier_MountRun	0x0045C9B0	cdecl	c3 at 0x0045CA40 -- `ret` with no immediate, c
 SplinePathGuide_ParamsChanged	0x0051B2C0	cdecl	c3 at 0x0051B38A -- `ret` with no immediate, cdecl
 AIFunction_IsEventBehind	0x0044E860	cdecl	c3 at 0x0044E92F -- `ret` with no immediate, cdecl
 LocalDevice_Seek	0x0050A4D0	cdecl	c3 at 0x0050A501 -- bare `ret`, caller pops the 4 argument(s)
+DynCubeObj_Init	0x004E5370	cdecl	c3 at the end of the body after `add esp` -- `ret` with no immediate, cdecl (void DynCubeObj_Init(void))
+Lod_SendChanged	0x004EDCDF	cdecl	c3 at 0x004EDCDF -- `ret` with no immediate, cdecl (void Lod_SendChanged(void))
+GunCasing_DeleteHandler	0x00478505	cdecl	c3 at 0x00478505 after `add esp,0xc` -- `ret` with no immediate, cdecl (void GunCasing_DeleteHandler(GunCasing * gunCasing))
