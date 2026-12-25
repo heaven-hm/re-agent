@@ -1037,3 +1037,7 @@ Radio_Deactivate	0x0043B250	cdecl	c3 at 0x0043B2C9 -- plain ret, caller cleans t
 SCameraControl_RemoveSymbols	0x00440F30	cdecl	c3 at 0x00440FA9 -- plain ret, caller cleans the one argument
 Siren_RemoveSymbols	0x00449710	cdecl	c3 at 0x004497A7 -- plain ret, caller cleans the one argument
 Terminal_RemoveSymbols	0x00443B80	cdecl	c3 at 0x00443C7E -- plain ret, caller cleans the one argument
+Rain_Init	0x00498AB0	cdecl	c3 at 0x00498AF4 -- bare ret, the caller pops the leftover words (void Rain_Init(void))
+PushButton_Init	0x0052CA70	cdecl	c3 at 0x0052CAC4 -- bare ret, the caller pops the leftover words (void PushButton_Init(void))
+FadeOut_Init	0x004E92C0	cdecl	c3 at 0x004E9351 -- bare ret, the caller pops the leftover words (void FadeOut_Init(void))
+Screen_Init	0x004E7370	cdecl	c3 at 0x004E73F5 -- bare ret, the caller pops the leftover words (void Screen_Init(void))

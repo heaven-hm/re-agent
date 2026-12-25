@@ -1341,6 +1341,26 @@
    "test_node": "tests/native/test_AlarmControl_Create.py::test_AlarmControl_Create",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
+  "AlarmControl_Deactivate": {
+   "test_node": "tests/native/test_AlarmControl_Deactivate.py::test_AlarmControl_Deactivate_removes_its_symbols",
+   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-25",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail IGI.EXE disassembly at 0x00440B20 inspected against the C11 body.",
+   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2A8, clears it after Task_GetName and removes the 3 script symbol(s) isTrigger, isAlarm, nTriggerLastTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00440BDC.",
+   "observables": [
+    "the activation byte, the symbol table bucket list and eax"
+   ],
+   "side_effects": "the activation byte, the symbol table bucket list and eax",
+   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
+   "limitations": [
+    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
+   "accepted": true
+  },
   "AlarmControl_Delete": {
    "accepted": true,
    "fixture_provenance": "Seeds the type getter globals, Param_GetChangedEvent/Level_GetDeactivateEvent globals, the Task_GetId registry (self-referencing actor record) and a 0x1000 actor with type 9 at +0x1C; seeds the handler-table slot(s) with the real active recorder AppContext_SethWnd (0x0048F0E0) and asserts the recorded argument equals the actor.",
@@ -6664,6 +6684,26 @@
    "test_node": "tests/native/test_Elevator_Close.py::test_Elevator_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "Elevator_Deactivate": {
+   "test_node": "tests/native/test_Elevator_Deactivate.py::test_Elevator_Deactivate_removes_its_symbols",
+   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-25",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail IGI.EXE disassembly at 0x0043E0A0 inspected against the C11 body.",
+   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x1C0, clears it after Task_GetName and removes the 8 script symbol(s) vFloor, vLastFloor, isWantedFloor0..9, nInactive, nWantedFloor, isMoving, isStart, isStop through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043E1E6.",
+   "observables": [
+    "the activation byte, the symbol table bucket list and eax"
+   ],
+   "side_effects": "the activation byte, the symbol table bucket list and eax",
+   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
+   "limitations": [
+    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
+   "accepted": true
+  },
   "EnvironmentSound_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_EnvironmentSound_Close.py seeds every task-list pointer global with a real Mem block behind it, each task-type global with its table entry (pooled=0, used=1) and each task-event index global with its event slot, then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -6980,6 +7020,28 @@
    "source_inspected": true,
    "test_node": "tests/native/test_FPU_SetTruncate.py::test_FPU_SetTruncate_sets_truncate_rounding",
    "test_result": "passed at 738a5a2c0: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "FadeOut_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "f9faec844",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_FadeOut_Init.py::test_FadeOut_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 004E92C0 creates two task types from Task_GetRootType (0x4018F0) with pool_count 0: FadeOutStart (name 0x54DA40, size 0x7C) stored at 0x00A5EC70 and FadeOutEnd (name 0x54DA34, size 0x7C) stored at 0x00A5EC78; it registers slot 2 (0x4E93A0 FadeOutStart_Delete) through TaskType_SetHandler2 (0x401530), registers each type draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E9360 (FadeOutStart_Draw) and 0x4E93B0 (FadeOutEnd_Draw), and clears 0x00A5EC74. The decompiled body built the draw slot types from extraOutVar and dropped the callbacks; the body now passes igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_FadeOut_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares both type globals 0x00A5EC70 and 0x00A5EC78, 0x00A5EC74, the deterministic type-table fields for type indexes 0 and 1, and the handler rows/flags for slots 7 and 2.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
   },
   "FadeOut_SetRect": {
    "accepted": true,
@@ -7802,6 +7864,26 @@
    "test_node": "tests/native/test_Generator_Create.py::test_Generator_Create",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
+  "Generator_Deactivate": {
+   "test_node": "tests/native/test_Generator_Deactivate.py::test_Generator_Deactivate_removes_its_symbols",
+   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-25",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail IGI.EXE disassembly at 0x0043B790 inspected against the C11 body.",
+   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x23D, clears it after Task_GetName and removes the 2 script symbol(s) isOn, nBackupTimer through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043B827.",
+   "observables": [
+    "the activation byte, the symbol table bucket list and eax"
+   ],
+   "side_effects": "the activation byte, the symbol table bucket list and eax",
+   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
+   "limitations": [
+    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
+   "accepted": true
+  },
   "Generator_Delete": {
    "accepted": true,
    "fixture_provenance": "Seeds the type getter globals, Param_GetChangedEvent/Level_GetDeactivateEvent globals, the Task_GetId registry (self-referencing actor record) and a 0x1000 actor with type 9 at +0x1C; seeds the handler-table slot(s) with the real active recorder AppContext_SethWnd (0x0048F0E0) and asserts the recorded argument equals the actor.",
@@ -7897,6 +7979,26 @@
    "source_inspected": true,
    "test_node": "tests/native/test_GenericTBA_Close.py::test_GenericTBA_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "GenericTBA_RemoveSymbols": {
+   "test_node": "tests/native/test_GenericTBA_RemoveSymbols.py::test_GenericTBA_RemoveSymbols_removes_its_symbols",
+   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-25",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail IGI.EXE disassembly at 0x004483F0 inspected against the C11 body.",
+   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x248, clears it after Task_GetName and removes the 5 script symbol(s) isInUse, isLastInUse, isOn, isFinished, isFinishedThisTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x004484EE.",
+   "observables": [
+    "the activation byte, the symbol table bucket list and eax"
+   ],
+   "side_effects": "the activation byte, the symbol table bucket list and eax",
+   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
+   "limitations": [
+    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
+   "accepted": true
   },
   "GlobalLightKeyframe_Delete": {
    "accepted": true,
@@ -15944,6 +16046,28 @@
    "test_node": "tests/native/test_Primitive_Register.py::test_Primitive_Register_registers_first_method",
    "test_result": ""
   },
+  "PushButton_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "f9faec844",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_PushButton_Init.py::test_PushButton_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 0052CA70 pushes 0,0 and calls MenuItem_GetType (0x505C80), pushes the parent, size 0x7C and name 0x54DEE8 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the type at 0x54F718, pushes 0x52CAD0 (PushButton_Draw) and calls Screen_GetDrawEvent (0x4E7530) before TaskType_SetHandler2 (0x401530), then pushes 0x52CAF0 (PushButton_AddToList) and calls MenuItemTask_GetListEvent (0x504DF0) before TaskType_SetHandler (0x401400). The decompiled body dropped the callbacks and built the list-event type from extraOutVar<<16 | global&0xffff; the body now passes the slot getters and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_PushButton_Init.py seeds the menu-item type global 0x0054E720 to 0x0181, the list-event global 0x0054E70B to 0x12 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x0054F718, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 7 and 0x12.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
+  },
   "QCube_AddCallback": {
    "accepted": true,
    "fixture_provenance": "Two cases: two slots pre-marked so the answer is slot 2 (0xA4EEB8) with a seeded head global, plus an empty-pool case where slot 0 is correct. Asserts masked eax, the two words in the slot and the head global's new value.",
@@ -16362,6 +16486,26 @@
    "test_node": "tests/native/test_Radio_Close.py::test_Radio_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "Radio_Deactivate": {
+   "test_node": "tests/native/test_Radio_Deactivate.py::test_Radio_Deactivate_removes_its_symbols",
+   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-25",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail IGI.EXE disassembly at 0x0043B250 inspected against the C11 body.",
+   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x241, clears it after Task_GetName and removes the 1 script symbol(s) isOn through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043B2C9.",
+   "observables": [
+    "the activation byte, the symbol table bucket list and eax"
+   ],
+   "side_effects": "the activation byte, the symbol table bucket list and eax",
+   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
+   "limitations": [
+    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
+   "accepted": true
+  },
   "Radio_Delete": {
    "accepted": true,
    "fixture_provenance": "Seeds the type getter globals, Param_GetChangedEvent/Level_GetDeactivateEvent globals, the Task_GetId registry (self-referencing actor record) and a 0x1000 actor with type 9 at +0x1C; seeds the handler-table slot(s) with the real active recorder AppContext_SethWnd (0x0048F0E0) and asserts the recorded argument equals the actor.",
@@ -16527,6 +16671,28 @@
    "source_inspected": true,
    "test_node": "tests/native/test_RainObj_MoveDrops.py::test_RainObj_MoveDrops_advances_two_drop_positions",
    "test_result": ""
+  },
+  "Rain_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "f9faec844",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Rain_Init.py::test_Rain_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 00498AB0 calls Random_Init on 0x00C311D0, loads the parent word from 0x54875C, pushes 0,0,parent,0x56D0,0x543C5C to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x00C311C0, registers slot 4 (0x498B80 Rain_Render) through TaskType_SetHandler (0x401400) and calls Direct3D_AddRestoreCallback (0x495200) with 0x498B00 (Rain_Restore). The decompiled body built the parent from extraOutVar<<16 | global&0xffff and passed bare callback names; the body now passes the 16-bit parent, pool count 0 and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_Rain_Init.py seeds the parent type global 0x0054875C to 0x0181, then compares the type global 0x00C311C0, the deterministic type-table fields at 0x00AF5EE0, the handler row/flag for slot 4 and the Random state written at 0x00C311D0.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
   },
   "Rain_SetAlpha": {
    "accepted": true,
@@ -17045,6 +17211,26 @@
    "test_node": "tests/native/test_SCameraControl_Delete.py::test_SCameraControl_Delete",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
   },
+  "SCameraControl_RemoveSymbols": {
+   "test_node": "tests/native/test_SCameraControl_RemoveSymbols.py::test_SCameraControl_RemoveSymbols_removes_its_symbols",
+   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-25",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail IGI.EXE disassembly at 0x00440F30 inspected against the C11 body.",
+   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2A1, clears it after Task_GetName and removes the 1 script symbol(s) isDetection through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00440FA9.",
+   "observables": [
+    "the activation byte, the symbol table bucket list and eax"
+   ],
+   "side_effects": "the activation byte, the symbol table bucket list and eax",
+   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
+   "limitations": [
+    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
+   "accepted": true
+  },
   "SCameraLens_Hit": {
    "accepted": true,
    "fixture_provenance": "Active lens owner flag 0, damage 1.0f added to 1.0f, threshold 2.0f; retail stores the sum and sets the hit byte.",
@@ -17236,6 +17422,28 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ScreenGrab_ParamsChanged.py::test_ScreenGrab_ParamsChanged",
    "test_result": "3 dedicated cases passed against retail; golden vector recorded."
+  },
+  "Screen_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "f9faec844",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Screen_Init.py::test_Screen_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 004E7370 calls TaskEvent_Alloc2 (0x401810) with 0 and stores the result at 0x005488C8, builds the task type from Task_GetRootType (0x4018F0) with name 0x5488D0, size 0x20 and pool_count 0 at 0x00A5E618, registers slot 0 (0x4D3710 Task_Nothing) through TaskType_SetHandler (0x401400), slot 1 (0x488700 SubLevel_Run) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E7400 (Screen_Draw) through TaskType_SetHandler2 (0x401530), zeroes 0x47 dwords at 0x00A5E940, and sets bytes 0x00A5EA65 to 0 and 0x00A5EA66 to 1. The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and dropped the callbacks; the body now passes igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_Screen_Init.py seeds the root type global 0x0054F928 to 0x0181 and an empty task-event table at 0x0054F930, then compares the draw-event global 0x005488C8, the type global 0x00A5E618, the allocated event slot at 0x0054F9F0, the deterministic type-table fields at 0x00AF5EE0, the handler rows/flags for slots 0, 1 and 7 and the two tail bytes 0x00A5EA65 and 0x00A5EA66.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
   },
   "Screen_New": {
    "accepted": true,
@@ -18013,6 +18221,26 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Siren_Delete.py::test_Siren_Delete",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
+  "Siren_RemoveSymbols": {
+   "test_node": "tests/native/test_Siren_RemoveSymbols.py::test_Siren_RemoveSymbols_removes_its_symbols",
+   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-25",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail IGI.EXE disassembly at 0x00449710 inspected against the C11 body.",
+   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2D2, clears it after Task_GetName and removes the 2 script symbol(s) isOn, isLastOn through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x004497A7.",
+   "observables": [
+    "the activation byte, the symbol table bucket list and eax"
+   ],
+   "side_effects": "the activation byte, the symbol table bucket list and eax",
+   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
+   "limitations": [
+    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
+   "accepted": true
   },
   "SkyDome_Init": {
    "accepted": true,
@@ -21733,6 +21961,26 @@
    "test_node": "tests/native/test_Terminal_Close.py::test_Terminal_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "Terminal_RemoveSymbols": {
+   "test_node": "tests/native/test_Terminal_RemoveSymbols.py::test_Terminal_RemoveSymbols_removes_its_symbols",
+   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "reviewed_at": "2026-12-25",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "US retail IGI.EXE disassembly at 0x00443B80 inspected against the C11 body.",
+   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x248, clears it after Task_GetName and removes the 5 script symbol(s) isInUse, isLastInUse, isOn, isHacked, isHackedThisTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00443C7E.",
+   "observables": [
+    "the activation byte, the symbol table bucket list and eax"
+   ],
+   "side_effects": "the activation byte, the symbol table bucket list and eax",
+   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
+   "limitations": [
+    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
+   "accepted": true
+  },
   "TerrDraw_Init": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_TerrDraw_Init.py seeds the 509 0xc-stride records 0x00A7E080..0x00A7F85C, the 10-slot guest callback pool at 0x00BCAD20 and the three callback list heads at 0x005CA118..0x005CA124, and watches all three; no callee is faked.",
@@ -23664,166 +23912,6 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
-  },
-  "AlarmControl_Deactivate": {
-   "test_node": "tests/native/test_AlarmControl_Deactivate.py::test_AlarmControl_Deactivate_removes_its_symbols",
-   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "reviewed_at": "2026-12-25",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail IGI.EXE disassembly at 0x00440B20 inspected against the C11 body.",
-   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2A8, clears it after Task_GetName and removes the 3 script symbol(s) isTrigger, isAlarm, nTriggerLastTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00440BDC.",
-   "observables": [
-    "the activation byte, the symbol table bucket list and eax"
-   ],
-   "side_effects": "the activation byte, the symbol table bucket list and eax",
-   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
-   "limitations": [
-    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
-   "accepted": true
-  },
-  "Elevator_Deactivate": {
-   "test_node": "tests/native/test_Elevator_Deactivate.py::test_Elevator_Deactivate_removes_its_symbols",
-   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "reviewed_at": "2026-12-25",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail IGI.EXE disassembly at 0x0043E0A0 inspected against the C11 body.",
-   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x1C0, clears it after Task_GetName and removes the 8 script symbol(s) vFloor, vLastFloor, isWantedFloor0..9, nInactive, nWantedFloor, isMoving, isStart, isStop through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043E1E6.",
-   "observables": [
-    "the activation byte, the symbol table bucket list and eax"
-   ],
-   "side_effects": "the activation byte, the symbol table bucket list and eax",
-   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
-   "limitations": [
-    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
-   "accepted": true
-  },
-  "Generator_Deactivate": {
-   "test_node": "tests/native/test_Generator_Deactivate.py::test_Generator_Deactivate_removes_its_symbols",
-   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "reviewed_at": "2026-12-25",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail IGI.EXE disassembly at 0x0043B790 inspected against the C11 body.",
-   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x23D, clears it after Task_GetName and removes the 2 script symbol(s) isOn, nBackupTimer through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043B827.",
-   "observables": [
-    "the activation byte, the symbol table bucket list and eax"
-   ],
-   "side_effects": "the activation byte, the symbol table bucket list and eax",
-   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
-   "limitations": [
-    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
-   "accepted": true
-  },
-  "GenericTBA_RemoveSymbols": {
-   "test_node": "tests/native/test_GenericTBA_RemoveSymbols.py::test_GenericTBA_RemoveSymbols_removes_its_symbols",
-   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "reviewed_at": "2026-12-25",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail IGI.EXE disassembly at 0x004483F0 inspected against the C11 body.",
-   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x248, clears it after Task_GetName and removes the 5 script symbol(s) isInUse, isLastInUse, isOn, isFinished, isFinishedThisTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x004484EE.",
-   "observables": [
-    "the activation byte, the symbol table bucket list and eax"
-   ],
-   "side_effects": "the activation byte, the symbol table bucket list and eax",
-   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
-   "limitations": [
-    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
-   "accepted": true
-  },
-  "Radio_Deactivate": {
-   "test_node": "tests/native/test_Radio_Deactivate.py::test_Radio_Deactivate_removes_its_symbols",
-   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "reviewed_at": "2026-12-25",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail IGI.EXE disassembly at 0x0043B250 inspected against the C11 body.",
-   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x241, clears it after Task_GetName and removes the 1 script symbol(s) isOn through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043B2C9.",
-   "observables": [
-    "the activation byte, the symbol table bucket list and eax"
-   ],
-   "side_effects": "the activation byte, the symbol table bucket list and eax",
-   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
-   "limitations": [
-    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
-   "accepted": true
-  },
-  "SCameraControl_RemoveSymbols": {
-   "test_node": "tests/native/test_SCameraControl_RemoveSymbols.py::test_SCameraControl_RemoveSymbols_removes_its_symbols",
-   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "reviewed_at": "2026-12-25",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail IGI.EXE disassembly at 0x00440F30 inspected against the C11 body.",
-   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2A1, clears it after Task_GetName and removes the 1 script symbol(s) isDetection through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00440FA9.",
-   "observables": [
-    "the activation byte, the symbol table bucket list and eax"
-   ],
-   "side_effects": "the activation byte, the symbol table bucket list and eax",
-   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
-   "limitations": [
-    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
-   "accepted": true
-  },
-  "Siren_RemoveSymbols": {
-   "test_node": "tests/native/test_Siren_RemoveSymbols.py::test_Siren_RemoveSymbols_removes_its_symbols",
-   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "reviewed_at": "2026-12-25",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail IGI.EXE disassembly at 0x00449710 inspected against the C11 body.",
-   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2D2, clears it after Task_GetName and removes the 2 script symbol(s) isOn, isLastOn through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x004497A7.",
-   "observables": [
-    "the activation byte, the symbol table bucket list and eax"
-   ],
-   "side_effects": "the activation byte, the symbol table bucket list and eax",
-   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
-   "limitations": [
-    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
-   "accepted": true
-  },
-  "Terminal_RemoveSymbols": {
-   "test_node": "tests/native/test_Terminal_RemoveSymbols.py::test_Terminal_RemoveSymbols_removes_its_symbols",
-   "reviewer": "Particle-1 (Capy script-symbol subsystem lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "reviewed_at": "2026-12-25",
-   "source_inspected": true,
-   "retail_disassembly_inspected": true,
-   "oracle_provenance": "US retail IGI.EXE disassembly at 0x00443B80 inspected against the C11 body.",
-   "fixture_provenance": "The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x248, clears it after Task_GetName and removes the 5 script symbol(s) isInUse, isLastInUse, isOn, isHacked, isHackedThisTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00443C7E.",
-   "observables": [
-    "the activation byte, the symbol table bucket list and eax"
-   ],
-   "side_effects": "the activation byte, the symbol table bucket list and eax",
-   "test_result": "2 differential case(s) passing against the recompiled retail guest.",
-   "limitations": [
-    "Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.",
-    "EFLAGS are not compared by the harness."
-   ],
-   "notes": "Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.",
-   "accepted": true
   }
  },
  "reviewed_at": "2026-12-25",
