@@ -20032,6 +20032,28 @@
    ],
    "notes": "",
    "accepted": true
+  },
+  "Anim_SetTime": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Anim_SetTime.py seeds a bone object, a 0x84-strided track table, the node/holder/instance chain Anim_GetInst walks at inst 0x00B40000, and a sentinel at inst+0x2c, then calls with three float bit patterns (0x3F800000, 0x40000000, 0xBF800000) on tracks 0-2.",
+   "limitations": [],
+   "notes": "float-param marshalling rule: the trampoline bit-copies the 4-byte stack slot into a host float and the body stores the slot bits through a union of __typeof__(floatValue) and uint32_t; the decompiled `(uint32_t)(floatValue)` converted the value to an integer and was DIFFERENT against retail (mem@00B4002CASrc=00000001, retail=3F800000) until the body was rewritten.",
+   "observables": [
+    "the dword stored at inst+0x2c (the float slot bits) versus retail",
+    "the neighbouring word at inst+0x28 left untouched",
+    "eax (the animation instance pointer path) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D65B0: `mov eax,[esp+8]` (the track), `mov ecx,[esp+4]` (the BoneObj), `push eax` / `push ecx` / `call 0x4D6460` (Anim_GetInst), then `mov edx,[esp+0x14]` (the float parameter's stack slot after the two pushes) and `mov [eax+0x2c],edx` at 0x004D65C6, `ret` at 0x004D65C9 with eax = the animation instance.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "4be29aa82",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "stores one dword in the animation instance; calls Anim_GetInst natively"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Anim_SetTime.py::test_Anim_SetTime",
+   "test_result": "passes at the submitted head: 3 differential case(s) IDENTICAL against retail in tests/native/test_Anim_SetTime.py."
   }
  },
  "reviewed_at": "2026-12-25",
