@@ -17,6 +17,7 @@
 
 void Shadow_Open(void)
 {
+  rt_native_method_enter(0x004E0950u, "Shadow_Open", 0u);
   uint32_t rootType;
 
   /* Retail builds the task type from Task_GetRootType() with pool count 0 and stores it at
@@ -25,7 +26,7 @@ void Shadow_Open(void)
      The decompiled body built the parent from an uninitialised host local and dropped the
      equality callback argument; the body now passes it explicitly. */
   rootType = Task_GetRootType();
-  globalData_00a5e36c = (uint16_t)TaskType_New(string_Shadow_00548740,0x124,rootType,0);
+  globalData_00a5e36c = (uint16_t)TaskType_New(string_Shadow_00548740,0x124,rootType,0,0);
   TaskType_SetHandler(globalData_00a5e36c,RigidDynCubeObj_GetEvent2(),(uint32_t)igi_guest_function("Shadow_MagicObjEnterHandler"));
   TaskType_SetHandler2(globalData_00a5e36c,1,(uint32_t)igi_guest_function("Task_Nothing"));
   TaskType_SetHandler2(globalData_00a5e36c,2,(uint32_t)igi_guest_function("Shadow_Delete"));

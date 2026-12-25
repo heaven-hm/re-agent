@@ -17,6 +17,7 @@
 
 void GameScreen_Init(void)
 {
+  rt_native_method_enter(0x004851B0u, "GameScreen_Init", 0u);
   uint32_t rootType;
 
   /* Retail builds the task type from Task_GetRootType() with pool count 0 and stores it
@@ -26,7 +27,7 @@ void GameScreen_Init(void)
      host local; the body now passes the 16-bit type global and igi_guest_function
      callbacks. */
   rootType = Task_GetRootType();
-  rootType = TaskType_New(string_GameScreen_00540a80,0x28,rootType,0);
+  rootType = TaskType_New(string_GameScreen_00540a80,0x28,rootType,0,0);
   globalData_005c8a28 = (uint16_t)rootType;
   TaskType_SetHandler(rootType,0,(uint32_t)igi_guest_function("GameScreen_Create"));
   TaskType_SetHandler2(globalData_005c8a28,1,(uint32_t)igi_guest_function("SubLevel_Run"));
