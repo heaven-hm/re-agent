@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1038 |
-| - oracle bucket | 1038 |
+| VERIFIED (total) | 1039 |
+| - oracle bucket | 1039 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1038 |
+| VERIFIED | 1039 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12532,6 +12532,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Mtp_FindChunk` @ `0x004CEAA0`
+
+- Source: `src/misc/Mtp_FindChunk.c`
+- Test: `tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004CEAA0: retail walks the chunks from offset 0xC, byte-swapping the id and size dwords, and returns the pointer to the chunk payload (chunk + 8) while storing the plain size in *uintPtr when the id matches; the walk stops with NULL once the cursor passes the declared file size. The decompiled body advanced a raw pointer (uintPtr1 = (uint32_t *)((int32_t)uintPtr1 + ...)) and was rewritten to a guest-address cursor with igi_ptr().
+- Fixture provenance: tests/native/test_Mtp_FindChunk.py builds a two-chunk MTP file (declared size at +4, chunks from +0xC with byte-swapped id and size and padded payload) and sweeps a hit on each chunk, a miss and a NULL size pointer.
+- Observables compared: the return (eax, the chunk payload pointer or NULL) versus retail, the size dword the call stores in *uintPtr versus retail, the seeded file bytes for byte versus retail
+- Side effects: the size output dword is written when the chunk matches and a size pointer was given
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr1 = (uint32_t *)((int32_t)uintPtr1 + ...)).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -12634,7 +12646,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2435 retail-evidenced functions; only the entries
+1. Manually inspect the 2436 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
