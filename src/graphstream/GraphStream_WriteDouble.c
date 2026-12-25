@@ -3,7 +3,7 @@
  *
  * Name      : GraphStream_WriteDouble
  * Module    : graphstream
- * Signature : uint32_t GraphStream_WriteDouble(int32_t param1, uint32_t param2, uint32_t param3)
+ * Signature : uint32_t GraphStream_WriteDouble(GraphStream * graphStream, uint32_t lowWord, uint32_t highWord)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph-weak)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,16 +15,21 @@
  */
 #include "graphstream.h"
 
-uint32_t GraphStream_WriteDouble(int32_t param1, uint32_t param2, uint32_t param3)
-{
-  uint8_t localVar_c;
-  uint32_t localVar_b;
-  uint32_t localVar_7;
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
 
-  localVar_c = 7;
-  localVar_b = param2;
-  localVar_7 = param3;
-  File_Flush(*(uint32_t *)(param1 + 4));
-  File_Write(*(uint32_t *)(param1 + 4),&localVar_c,9);
+uint32_t GraphStream_WriteDouble(GraphStream * graphStream, uint32_t lowWord, uint32_t highWord)
+{
+  rt_native_method_enter(0x004FA6A0u, "GraphStream_WriteDouble", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStream)), (uint64_t)(uint32_t)(lowWord), (uint64_t)(uint32_t)(highWord));
+  uint32_t stream = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStream)))));
+  uint32_t fileHandle = *((uint32_t *)igi_ptr((uintptr_t)(stream + 4)));
+  uint32_t record;
+
+  /* Retail writes a nine byte record: tag 7, then the two dwords of the double. */
+  record = scratch_alloc(12, 4);
+  *((uint8_t *)igi_ptr((uintptr_t)(record))) = 7;
+  *((uint32_t *)igi_ptr((uintptr_t)(record + 1))) = lowWord;
+  *((uint32_t *)igi_ptr((uintptr_t)(record + 5))) = highWord;
+  File_Flush(((int32_t *)igi_ptr((uintptr_t)((fileHandle)))));
+  File_Write(((int32_t *)igi_ptr((uintptr_t)((fileHandle)))), record, 9);
   return 1;
 }
