@@ -155,6 +155,33 @@ def is_safe_param_ctype(ctype: str) -> bool:
     return t in ("float", "double")
 
 
+def is_float_param_ctype(ctype: str) -> bool:
+    t = re.sub(r"\b(?:const|volatile)\b", " ", ctype)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t in ("float", "double")
+
+
+def float_param_converted_to_int(params: list[tuple[str, str]], body: str) -> str | None:
+    """A float/double parameter the body casts to an integer, or None.
+
+    Retail passes the scalar in its stack slot and the caller's bits are what gets
+    stored; a recovered body that reads `(uint32_t)(floatValue)` converts the IEEE
+    value to an integer and loses the bits, so it is a misdecompilation rather than
+    something the marshalling rule can honour.
+    """
+    for ptype, pname in params:
+        if not pname or not is_float_param_ctype(ptype):
+            continue
+        cast = re.search(
+            r"\(\s*(?:u?int(?:8|16|32|64)_t|int|unsigned|long|short|char)\s*\)\s*\(\s*"
+            + re.escape(pname) + r"\s*\)",
+            body,
+        )
+        if cast is not None:
+            return pname
+    return None
+
+
 def canonical_abi_ctype(ctype: str) -> str:
     t = re.sub(r"\b(?:const|volatile)\b", " ", ctype)
     t = re.sub(r"\s+", " ", t).strip()
@@ -1079,6 +1106,9 @@ def src_body_is_safe(row: dict, ret_type: str, params: list[tuple[str, str]], bo
     for ptype, _ in params:
         if not is_safe_param_ctype(ptype):
             return fail("unsafe-param-type", ptype)
+    converted_float = float_param_converted_to_int(params, body)
+    if converted_float is not None:
+        return fail("float-param-converted-to-int", converted_float)
     if "@" in row.get("signature", ""):
         return fail("custom-reg-sig", row.get("signature"))
 
