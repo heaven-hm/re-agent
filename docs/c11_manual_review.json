@@ -22160,7 +22160,8 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_Offscreen_Blit.py::test_Offscreen_Blit_rect_inside_screen",
-   "test_result": "passed at 078bc8ee2: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run."
+   "test_result": "passed at 078bc8ee2: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+   "review_commit": "078bc8ee2"
   },
   "MenuManager_AddItems": {
    "accepted": true,
@@ -22181,7 +22182,8 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_MenuManager_AddItems.py::test_MenuManager_AddItems_appends_matching_task",
-   "test_result": "passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run."
+   "test_result": "passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+   "review_commit": "078bc8ee2"
   },
   "HumanAI_FreeEvents": {
    "accepted": true,
@@ -22202,7 +22204,8 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_HumanAI_FreeEvents.py::test_HumanAI_FreeEvents_frees_first_of_two",
-   "test_result": "passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run."
+   "test_result": "passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+   "review_commit": "078bc8ee2"
   },
   "CarAI_UpdateChase": {
    "accepted": true,
@@ -22224,7 +22227,8 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_CarAI_UpdateChase.py::test_CarAI_UpdateChase_found_candidate",
-   "test_result": "passed at 078bc8ee2: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run."
+   "test_result": "passed at 078bc8ee2: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+   "review_commit": "078bc8ee2"
   },
   "SectorObject_AddChildSpheres": {
    "accepted": true,
@@ -22245,7 +22249,8 @@
    ],
    "source_inspected": true,
    "test_node": "tests/native/test_SectorObject_AddChildSpheres.py::test_SectorObject_AddChildSpheres_two_of_three_children",
-   "test_result": "passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run."
+   "test_result": "passed at 078bc8ee2: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+   "review_commit": "078bc8ee2"
   }
  },
  "reviewed_at": "2026-12-25",
