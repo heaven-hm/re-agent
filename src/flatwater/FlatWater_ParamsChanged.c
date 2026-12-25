@@ -5,7 +5,7 @@
  * Module    : flatwater
  * Signature : void FlatWater_ParamsChanged(FlatWater * flatWater)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,67 +17,63 @@
 
 void FlatWater_ParamsChanged(FlatWater * flatWater)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(flatWater));
-  uint32_t uintValue1;
-  float floatValue2;
-  int32_t child;
-  int32_t intValue4;
+  rt_native_method_enter(0x0051D8F0u, "FlatWater_ParamsChanged", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(flatWater)));
+  uint8_t * self = (uint8_t *)igi_ptr((uintptr_t)flatWater);
+  uint16_t childType = (uint16_t)(*((uint32_t *)igi_ptr((uintptr_t)0x00BA2018u)) & 0xFFFFu);
+  uint32_t child;
+  int32_t count = 0;
+  __typeof__(1.0) totalX = 0.0;
+  __typeof__(1.0) totalY = 0.0;
+  __typeof__(1.0) totalZ = 0.0;
+  __typeof__(1.0) factor;
+  __typeof__(1.0) value;
 
-  intValue4 = 0;
-  _globalData_00ba2000 = *(uint32_t *)(weight + 0x70);
-  _globalData_00ba2004 = *(uint32_t *)(weight + 0x74);
-  _globalData_00ba2008 = 0.0;
-  _globalData_00ba200c = 0.0;
-  _globalData_00ba2010 = 0.0;
-  child = Task_FindChild((Task *)(uintptr_t)(weight), (uint16_t)(globalData_00ba2018));
-  if (child != 0) {
-    do {
-      _globalData_00ba2008 = _globalData_00ba2008 + *(float *)(child + 0x260);
-      intValue4 = intValue4 + 1;
-      _globalData_00ba200c = _globalData_00ba200c + *(float *)(child + 0x264);
-      _globalData_00ba2010 = _globalData_00ba2010 + *(float *)(child + 0x268);
-      child = Task_FindNext((Task *)(uintptr_t)(child), (uint16_t)(globalData_00ba2018));
-    } while (child != 0);
-    if (0 < intValue4) {
-      floatValue2 = 1.0 / (float)intValue4;
-      _globalData_00ba2008 = floatValue2 * _globalData_00ba2008;
-      _globalData_00ba200c = floatValue2 * _globalData_00ba200c;
-      _globalData_00ba2010 = floatValue2 * _globalData_00ba2010;
-    }
+  *((uint32_t *)igi_ptr((uintptr_t)0x00BA2000u)) = *((uint32_t *)igi_ptr((uintptr_t)(self + 0x70)));
+  *((uint32_t *)igi_ptr((uintptr_t)0x00BA2004u)) = *((uint32_t *)igi_ptr((uintptr_t)(self + 0x74)));
+  *((uint32_t *)igi_ptr((uintptr_t)0x00BA2008u)) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)0x00BA200Cu)) = 0u;
+  *((uint32_t *)igi_ptr((uintptr_t)0x00BA2010u)) = 0u;
+  child = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(Task_FindChild(((Task *)igi_ptr((uintptr_t)(self))), childType)))));
+  while (child != 0u) {
+    totalX = totalX + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(child + 0x260))));
+    count = count + 1;
+    totalY = totalY + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(child + 0x264))));
+    totalZ = totalZ + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(child + 0x268))));
+    *((uint32_t *)igi_ptr((uintptr_t)0x00BA2008u)) = igi_float_bits(totalX);
+    *((uint32_t *)igi_ptr((uintptr_t)0x00BA200Cu)) = igi_float_bits(totalY);
+    *((uint32_t *)igi_ptr((uintptr_t)0x00BA2010u)) = igi_float_bits(totalZ);
+    child = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(Task_FindNext((Task *)igi_ptr((uintptr_t)child), childType)))));
   }
-  if (0.0 <= *(float *)(weight + 0x80)) {
-    if (*(float *)(weight + 0x80) <= 1.0) {
-      uintValue1 = *(uint32_t *)(weight + 0x80);
-    }
-    else {
-      uintValue1 = 0x3f800000;
-    }
+  if (count > 0) {
+    factor = 1.0 / (__typeof__(1.0))count;
+    totalX = totalX * factor;
+    totalY = totalY * factor;
+    totalZ = totalZ * factor;
+    *((uint32_t *)igi_ptr((uintptr_t)0x00BA2008u)) = igi_float_bits(totalX);
+    *((uint32_t *)igi_ptr((uintptr_t)0x00BA200Cu)) = igi_float_bits(totalY);
+    *((uint32_t *)igi_ptr((uintptr_t)0x00BA2010u)) = igi_float_bits(totalZ);
   }
-  else {
-    uintValue1 = 0;
+  value = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(self + 0x80))));
+  if (!(value >= 0.0)) {
+    value = 0.0;
+  } else if (value > 1.0) {
+    value = 1.0;
   }
-  *(uint32_t *)(weight + 0x80) = uintValue1;
-  if (0.0 <= *(float *)(weight + 0x84)) {
-    if (*(float *)(weight + 0x84) <= 1.0) {
-      uintValue1 = *(uint32_t *)(weight + 0x84);
-    }
-    else {
-      uintValue1 = 0x3f800000;
-    }
+  *((uint32_t *)igi_ptr((uintptr_t)(self + 0x80))) = igi_float_bits(value);
+  value = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(self + 0x84))));
+  if (!(value >= 0.0)) {
+    value = 0.0;
+  } else if (value > 1.0) {
+    value = 1.0;
   }
-  else {
-    uintValue1 = 0;
-  }
-  *(uint32_t *)(weight + 0x84) = uintValue1;
-  if (*(float *)(weight + 0x88) < 0.0) {
-    *(uint32_t *)(weight + 0x88) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)(self + 0x84))) = igi_float_bits(value);
+  value = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(self + 0x88))));
+  if (!(value >= 0.0)) {
+    *((uint32_t *)igi_ptr((uintptr_t)(self + 0x88))) = 0u;
     return;
   }
-  if (1.0 < *(float *)(weight + 0x88)) {
-    *(uint32_t *)(weight + 0x88) = 0x3f800000;
-    return;
+  if (value > 1.0) {
+    *((uint32_t *)igi_ptr((uintptr_t)(self + 0x88))) = 0x3F800000u;
   }
-  *(uint32_t *)(weight + 0x88) = *(uint32_t *)(weight + 0x88);
   return;
-
 }

@@ -1,0 +1,165 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Radio_Deactivate_removes_its_symbols-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "5c010002"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "af06fcc41d8f167623ccc6939cc929382db1a8627a6818dab739a4a27e94cd4c",
+   "inputs": {
+    "args": [
+     33554780
+    ],
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Radio_Deactivate:0",
+    "test_node": "tests/native/test_Radio_Deactivate.py::test_Radio_Deactivate_removes_its_symbols"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Radio_Deactivate_keeps_symbols_when_inactive-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "af06fcc41d8f167623ccc6939cc929382db1a8627a6818dab739a4a27e94cd4c",
+   "inputs": {
+    "args": [
+     33554780
+    ],
+    "mem": [
+     {
+      "addr": 5507452,
+      "bytes": "0900"
+     },
+     {
+      "addr": 5561772,
+      "bytes": "05000000"
+     },
+     {
+      "addr": 6065092,
+      "bytes": "0df0ad0b"
+     },
+     {
+      "addr": 11110660,
+      "bytes": "e0f04800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Radio_Deactivate:1",
+    "test_node": "tests/native/test_Radio_Deactivate.py::test_Radio_Deactivate_keeps_symbols_when_inactive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "950a66a2067990f617aeb4c695ad24bee895f4466378a25aaee3402f5006a425",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T11:49:44Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "051c8ecd6feb0f21d13189aa077771cb6f5bd94561267cc2b5df5ffe3d844823",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@07ff89b76"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4436560,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "radio",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Radio_Deactivate(Radio * radio)",
+  "source": "src/radio/Radio_Deactivate.c",
+  "symbol": "Radio_Deactivate"
+ }
+}

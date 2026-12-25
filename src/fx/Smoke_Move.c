@@ -4,8 +4,8 @@
  * Name      : Smoke_Move
  * Module    : fx
  * Signature : void Smoke_Move(Smoke * smoke, MoveArg * moveArg)
- * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,38 +17,44 @@
 
 void Smoke_Move(Smoke * smoke, MoveArg * moveArg)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(smoke));
-  int32_t * valueA = (int32_t *)igi_ptr((uintptr_t)(moveArg));
-  double * doublePtr1;
-  float * floatPtr2;
-  int32_t intValue3;
-  double * doublePtr4;
-  double * doublePtr5;
-  double localVar_20;
-  double localVar_18;
-  double localVar_10;
+  rt_native_method_enter(0x00437AD0u, "Smoke_Move", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(smoke)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(moveArg)));
+  uint8_t * task = (uint8_t *)igi_ptr((uintptr_t)smoke);
+  uint8_t * arg = (uint8_t *)igi_ptr((uintptr_t)moveArg);
+  uint32_t factorAddress = *((uint32_t *)igi_ptr((uintptr_t)(arg + 0x04)));
+  uint32_t deltaAddress = *((uint32_t *)igi_ptr((uintptr_t)(arg + 0x00)));
+  uint8_t * factors = (uint8_t *)igi_ptr((uintptr_t)factorAddress);
+  uint8_t * delta = (uint8_t *)igi_ptr((uintptr_t)deltaAddress);
+  __typeof__(1.0) row0;
+  __typeof__(1.0) row1;
+  __typeof__(1.0) row2;
 
-  floatPtr2 = (float *)valueA[1];
-  doublePtr1 = (double *)(task + 0x40);
-  localVar_20 = (double)(*floatPtr2 * (float)*(double *)(task + 0x130) +
-                     floatPtr2[1] * (float)*(double *)(task + 0x138) +
-                     floatPtr2[2] * (float)*(double *)(task + 0x140));
-  localVar_18 = (double)(floatPtr2[3] * (float)*(double *)(task + 0x130) +
-                     floatPtr2[4] * (float)*(double *)(task + 0x138) +
-                     floatPtr2[5] * (float)*(double *)(task + 0x140));
-  localVar_10 = (double)(floatPtr2[6] * (float)*(double *)(task + 0x130) +
-                     floatPtr2[7] * (float)*(double *)(task + 0x138) +
-                     floatPtr2[8] * (float)*(double *)(task + 0x140));
-  doublePtr4 = &localVar_20;
-  doublePtr5 = doublePtr1;
-  for (intValue3 = 6; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *(uint32_t *)doublePtr5 = *(uint32_t *)doublePtr4;
-    doublePtr4 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr4 + 4));
-    doublePtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr5 + 4));
-  }
-  *doublePtr1 = *(double *)*valueA + *doublePtr1;
-  *(double *)(task + 0x48) = *(double *)(*valueA + 8) + *(double *)(task + 0x48);
-  *(double *)(task + 0x50) = *(double *)(*valueA + 0x10) + *(double *)(task + 0x50);
+  __typeof__(1.0) axisX = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x130)));
+  __typeof__(1.0) axisY = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x138)));
+  __typeof__(1.0) axisZ = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x140)));
+  __typeof__(1.0) factorX;
+  __typeof__(1.0) factorY;
+  __typeof__(1.0) factorZ;
+
+  factorX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(factors + 0x00))));
+  factorY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(factors + 0x04))));
+  factorZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(factors + 0x08))));
+  row0 = (factorZ * axisZ + factorY * axisY) + factorX * axisX;
+  factorX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(factors + 0x0C))));
+  factorY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(factors + 0x10))));
+  factorZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(factors + 0x14))));
+  row1 = (factorZ * axisZ + factorY * axisY) + factorX * axisX;
+  factorX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(factors + 0x18))));
+  factorY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(factors + 0x1C))));
+  factorZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(factors + 0x20))));
+  row2 = (factorZ * axisZ + factorY * axisY) + factorX * axisX;
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x40))) = row0;
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x48))) = row1;
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x50))) = row2;
+  row0 = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(delta + 0x00))) + *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x40)));
+  row1 = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(delta + 0x08))) + *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x48)));
+  row2 = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(delta + 0x10))) + *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x50)));
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x40))) = row0;
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x48))) = row1;
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(task + 0x50))) = row2;
   return;
-
 }
