@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1197 |
-| - oracle bucket | 1197 |
+| VERIFIED (total) | 1201 |
+| - oracle bucket | 1201 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1197 |
+| VERIFIED | 1201 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14440,6 +14440,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the list cursors and the link slot were raw pointer locals).
 
+### `Binocular_Unzoom` @ `0x00470840`
+
+- Source: `src/camera/Binocular_Unzoom.c`
+- Test: `tests/native/test_Binocular_Unzoom.py::test_Binocular_Unzoom_dispatches_the_deselect_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00470840: .
+- Fixture provenance: Seeds Gun_GetType at 0x005BE3C6 and Weapon_GetDeselectEvent at 0x00A76C04, the 0x00A96AE0 handler slot and a binocular object; a second case changes both seeded values.
+- Observables compared: the handler receives the binocular as its only argument; the object keeps +0x1b0 cleared and +0x1b8 set.
+- Side effects: stops the binocular sound, clears +0x1b0, sets +0x1b8, then dispatches the Weapon_GetDeselectEvent * 0x180 + Gun_GetType handler with the binocular.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `ComputerObject_Notify` @ `0x00467900`
+
+- Source: `src/menu/ComputerObject_Notify.c`
+- Test: `tests/native/test_ComputerObject_Notify.py::test_ComputerObject_Notify_dispatches_the_matching_entry`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00467900: .
+- Fixture provenance: Seeds ComputerObject_GetEvent2 at 0x0053F584 with a non-zero event byte, the 0x00A96AE0 handler slot, an ObjList with two eight-byte entries (one type 4, one type 0) and a node; a second case has an empty list.
+- Observables compared: the type-4 entry dispatches the handler with the node and a zero second argument; the other entry and the empty list call nothing.
+- Side effects: scans the eight-byte ObjList entries below the +4 count and dispatches the ComputerObject_GetEvent2 * 0x180 + node[0x1c] handler with the node and zero when an entry byte is 4.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Heli_RemoveFromWorld` @ `0x00432F90`
+
+- Source: `src/vehicle/Heli_RemoveFromWorld.c`
+- Test: `tests/native/test_Heli_RemoveFromWorld.py::test_Heli_RemoveFromWorld_dispatches_the_world_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00432F90: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 and Vehicle_GetType at 0x0054E200, the 0x00A96AE0 handler slot, a helicopter object with +0x74c clear and a caller data slot; a second case changes the seeded event and type.
+- Observables compared: the handler receives the helicopter and the data pointer; +0x74c stays null so the sound reference release is skipped.
+- Side effects: dispatches the World_GetEvent1 * 0x180 + Vehicle_GetType handler with the helicopter and data pointer, then releases the +0x74c sound reference when one is set.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `MenuManager_CheckLanguage` @ `0x00418790`
+
+- Source: `src/menu/MenuManager_CheckLanguage.c`
+- Test: `tests/native/test_MenuManager_CheckLanguage.py::test_MenuManager_CheckLanguage_dispatches_the_window_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00418790: .
+- Fixture provenance: Seeds MenuWindow_GetLoadEvent at 0x0053B914, the profile index at 0x00BC2384 and the profile table at 0x00BC2388 with the saved language, the 0x00A96AE0 handler slot, a +0x30 window and a manager; a second case changes the seeded load event.
+- Observables compared: the handler receives the +0x30 window, and the manager +0x27e4 language matches the saved value so no refresh runs.
+- Side effects: dispatches the MenuWindow_GetLoadEvent * 0x180 + window[0x1c] handler with the window, stores Profile_GetLanguage() at +0x27e4 and calls MenuManager_Refresh only when the language changed.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14542,7 +14590,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2594 retail-evidenced functions; only the entries
+1. Manually inspect the 2598 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
