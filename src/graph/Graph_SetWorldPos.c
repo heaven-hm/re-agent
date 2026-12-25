@@ -4,7 +4,7 @@
  * Name      : Graph_SetWorldPos
  * Module    : graph
  * Signature : void Graph_SetWorldPos(Graph * graph, const Vec3d * pos)
- * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
+ * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
  * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
@@ -17,44 +17,39 @@
 
 void Graph_SetWorldPos(Graph * graph, const Vec3d * pos)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(graph));
-  double * position = (double *)igi_ptr((uintptr_t)(pos));
-  double doubleValue1;
-  double doubleValue2;
-  double doubleValue3;
-  int32_t intValue4;
-  double * doublePtr5;
-  uint32_t * uintPtr6;
-  double localVar_18;
-  double localVar_10;
-  double localVar_8;
+  rt_native_method_enter(0x004F93B0u, "Graph_SetWorldPos", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graph)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
+  uint8_t * group = (uint8_t *)igi_ptr((uintptr_t)graph);
+  uint8_t * position = (uint8_t *)igi_ptr((uintptr_t)pos);
+  __typeof__(1.0) x;
+  __typeof__(1.0) y;
+  __typeof__(1.0) z;
+  __typeof__(1.0) local0;
+  __typeof__(1.0) local1;
+  __typeof__(1.0) local2;
 
-  if (*(char *)(group + 100) == '\0') {
-    uintPtr6 = (uint32_t *)(group + 0x20);
-    for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
-      *uintPtr6 = *(uint32_t *)position;
-      position = (double *)(uintptr_t)(int64_t)(((int32_t)position + 4));
-      uintPtr6 = uintPtr6 + 1;
-    }
-    return;
+  x = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(position + 0x00)));
+  y = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(position + 0x08)));
+  z = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(position + 0x10)));
+  if (*((uint8_t *)igi_ptr((uintptr_t)(group + 0x64))) != 0u) {
+    uint8_t * matrix = (uint8_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(group + 0x14)))));
+    x = x - *((__typeof__(1.0) *)igi_ptr((uintptr_t)(matrix + 0x20)));
+    y = y - *((__typeof__(1.0) *)igi_ptr((uintptr_t)(matrix + 0x28)));
+    z = z - *((__typeof__(1.0) *)igi_ptr((uintptr_t)(matrix + 0x30)));
+    local0 = ((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x88)))) * z
+            + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x7C)))) * y)
+            + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x70)))) * x;
+    local1 = ((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x8C)))) * z
+            + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x80)))) * y)
+            + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x74)))) * x;
+    local2 = ((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x90)))) * z
+            + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x84)))) * y)
+            + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(matrix + 0x78)))) * x;
+    x = local0;
+    y = local1;
+    z = local2;
   }
-  intValue4 = *(int32_t *)(group + 0x14);
-  doubleValue1 = *position - *(double *)(intValue4 + 0x20);
-  doubleValue3 = position[1] - *(double *)(intValue4 + 0x28);
-  doubleValue2 = position[2] - *(double *)(intValue4 + 0x30);
-  localVar_18 = (double)*(float *)(intValue4 + 0x70) * doubleValue1 +
-             (double)*(float *)(intValue4 + 0x7c) * doubleValue3 + (double)*(float *)(intValue4 + 0x88) * doubleValue2;
-  localVar_10 = (double)*(float *)(intValue4 + 0x74) * doubleValue1 +
-             (double)*(float *)(intValue4 + 0x80) * doubleValue3 + (double)*(float *)(intValue4 + 0x8c) * doubleValue2;
-  localVar_8 = (double)*(float *)(intValue4 + 0x78) * doubleValue1 +
-            (double)*(float *)(intValue4 + 0x84) * doubleValue3 + (double)*(float *)(intValue4 + 0x90) * doubleValue2;
-  doublePtr5 = &localVar_18;
-  uintPtr6 = (uint32_t *)(group + 0x20);
-  for (intValue4 = 6; intValue4 != 0; intValue4 = intValue4 + -1) {
-    *uintPtr6 = *(uint32_t *)doublePtr5;
-    doublePtr5 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr5 + 4));
-    uintPtr6 = uintPtr6 + 1;
-  }
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(group + 0x20))) = x;
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(group + 0x28))) = y;
+  *((__typeof__(1.0) *)igi_ptr((uintptr_t)(group + 0x30))) = z;
   return;
-
 }

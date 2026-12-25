@@ -1,0 +1,80 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Device_SetName_copies_name_into_device_slot_one-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9713592,
+      "bytes": "6465762d6f6e6500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "6465762d6f6e6500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7a9f1ba58a99e4d0fe78d33b2f99a3fadb789239b69bcf37d34df8cbed7ec575",
+   "inputs": {
+    "args": [
+     1,
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 9713592,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "6465762d6f6e6500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Device_SetName:0",
+    "test_node": "tests/native/test_Device_SetName.py::test_Device_SetName_copies_name_into_device_slot_one"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "1d4dbd0cb137c4ccffb2965f52afd454a46d5741efe2c8c94905ce815d20427d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T09:10:51Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "3c36b41abf4af9a10df9896dc1ecb0648252c67769272bc603aa1921ec76fc4d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4919952,
+  "arg_is_ptr": [
+   1
+  ],
+  "module": "device",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Device_SetName(int device_index, const char * text)",
+  "source": "src/device/Device_SetName.c",
+  "symbol": "Device_SetName"
+ }
+}

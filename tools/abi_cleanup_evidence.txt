@@ -1025,8 +1025,33 @@ View_ScaleSize	0x00470F70	cdecl	c3 at 0x00470F9C -- `ret` with no immediate, cde
 Quat_SetAxisAngle	0x004B4660	cdecl	c3 at 0x004B4696 -- `ret` with no immediate, cdecl
 Matrix_SetRotX	0x004B3B60	cdecl	c3 at 0x004B3B9F -- `ret` with no immediate, cdecl
 Matrix_SetRotY	0x004B3BA0	cdecl	c3 at 0x004B3BDB -- `ret` with no immediate, cdecl
-Matrix_SetRotZ	0x004B3BE0	cdecl	c3 at 0x004B3C1F -- `ret` with no immediate, cdecl
-BackgroundFX_SetTransform	0x004192E0	cdecl	c3 at 0x00419322 -- `ret` with no immediate, cdecl
-BoneObj_LerpVec	0x004D3160	cdecl	c3 at 0x004D31BE -- `ret` with no immediate, cdecl
+GlowTask_Init	0x004E9480	cdecl	c3 at 0x004E94CD -- bare ret, the caller pops the leftover words (void GlowTask_Init(void))
+TerraDraw_Init	0x004E82C0	cdecl	c3 at 0x004E830D -- bare ret, the caller pops the leftover words (void TerraDraw_Init(void))
+ParticleSystem_Init	0x00530C80	cdecl	c3 at 0x00530CCE -- bare ret, the caller pops the leftover words (void ParticleSystem_Init(void))
+SoundSysMicrophone_Init	0x004EBC60	cdecl	c3 at 0x004EBCC6 -- bare ret, the caller pops the leftover words (void SoundSysMicrophone_Init(void))
+AlarmControl_Deactivate	0x00440B20	cdecl	c3 at 0x00440BDC -- plain ret, caller cleans the one argument
+Elevator_Deactivate	0x0043E0A0	cdecl	c3 at 0x0043E1E6 -- plain ret, caller cleans the one argument
+Generator_Deactivate	0x0043B790	cdecl	c3 at 0x0043B827 -- plain ret, caller cleans the one argument
+GenericTBA_RemoveSymbols	0x004483F0	cdecl	c3 at 0x004484EE -- plain ret, caller cleans the one argument
+Radio_Deactivate	0x0043B250	cdecl	c3 at 0x0043B2C9 -- plain ret, caller cleans the one argument
+SCameraControl_RemoveSymbols	0x00440F30	cdecl	c3 at 0x00440FA9 -- plain ret, caller cleans the one argument
+Siren_RemoveSymbols	0x00449710	cdecl	c3 at 0x004497A7 -- plain ret, caller cleans the one argument
+Terminal_RemoveSymbols	0x00443B80	cdecl	c3 at 0x00443C7E -- plain ret, caller cleans the one argument
+Graph_GetNodePos	0x004F9770	cdecl	c3 at 0x004F9852 -- `ret` with no immediate, cdecl
+Graph_GetWorldPos	0x004F92E0	cdecl	c3 at 0x004F9390 -- `ret` with no immediate, cdecl
+Graph_SetWorldPos	0x004F93B0	cdecl	c3 at 0x004F9449 -- `ret` with no immediate, cdecl
+Human_GetBonePos	0x0048A340	cdecl	c3 at 0x0048A438 -- `ret` with no immediate, cdecl
+Smoke_Move	0x00437AD0	cdecl	c3 at 0x00437B81 -- `ret` with no immediate, cdecl
+FlatWater_ParamsChanged	0x0051D8F0	cdecl	c3 at 0x0051DA5D -- `ret` with no immediate, cdecl
+Device_SetName	0x004B1290	cdecl	c3 at 0x004B12CC -- `ret` with no immediate, cdecl (void Device_SetName(int device_index, const char * text))
+Model_SetDir	0x004CFBD0	cdecl	c3 at 0x004CFBF8 -- `ret` with no immediate, cdecl (void Model_SetDir(const char * dir))
+Model_SetAnimDir	0x004CFC00	cdecl	c3 at 0x004CFC28 -- `ret` with no immediate, cdecl (void Model_SetAnimDir(const char * dir))
+Light_PushPoint	0x004DA8D0	cdecl	c3 at 0x004DA947 -- `ret` with no immediate, cdecl (void Light_PushPoint(const Vec3d * position_in, const Vec3f * color_in, float range_in))
+Path_StripExtension	0x004B1F30	cdecl	c3 at 0x004B1F97 -- `ret` with no immediate, cdecl
+BoneObj_SetOrientation	0x004D5790	cdecl	c3 at 0x004D57B3 -- `ret` with no immediate, cdecl (void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2)): stores bone at +0, mode at +4, copies five quat dwords to +8
+Grid_Clear	0x004B7C40	cdecl	c3 at 0x004B7C7F -- `ret` with no immediate, cdecl (void Grid_Clear(Grid * grid)): zeroes twice the word at grid+6 bytes at the grid+0xC buffer, then columns*rows bytes at grid+0x10
+Matrix_SetRotZ	0x004B3BE0	cdecl	c3 at 0x004B3BFF -- `ret` with no immediate, cdecl
+BackgroundFX_SetTransform	0x004192E0	cdecl	c3 at 0x00419319 -- `ret` with no immediate, cdecl
+BoneObj_LerpVec	0x004D3160	cdecl	c3 at 0x004D31A6 -- `ret` with no immediate, cdecl
 Body_SetMass	0x004EC5E0	cdecl	c3 at 0x004EC625 -- `ret` with no immediate, cdecl
 Body_SetBox	0x004ECED0	cdecl	c3 at 0x004ECF42 -- `ret` with no immediate, cdecl

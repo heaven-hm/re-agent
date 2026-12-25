@@ -1,0 +1,238 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Path_StripExtension_with_extension-0",
+   "expected": {
+    "eax": 11534336,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "6c6576656c303100696e690000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "6c6576656c30312e696e6900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dc61c0b45acd30bde34f822d88867e1388c30a3c5232450468cb761772c77676",
+   "inputs": {
+    "args": [
+     11534336,
+     64,
+     11538432
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "6c6576656c30312e696e6900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_StripExtension:0",
+    "test_node": "tests/native/test_Path_StripExtension.py::test_Path_StripExtension_with_extension"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Path_StripExtension_no_extension-1",
+   "expected": {
+    "eax": 11534336,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "726561646d6500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "726561646d6500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "68499ff59c08e6ed9085651345046c9acbb15cd6fba21fc057403964b460d34a",
+   "inputs": {
+    "args": [
+     11534336,
+     64,
+     11538432
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "726561646d6500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_StripExtension:1",
+    "test_node": "tests/native/test_Path_StripExtension.py::test_Path_StripExtension_no_extension"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Path_StripExtension_directory_path-2",
+   "expected": {
+    "eax": 11534336,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "6469722f7375622f6c6576656c303100696e69000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "6469722f7375622f6c6576656c30312e696e6900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "28e90b2c1ac37c7185ebeb52bd2664ccdd9f87fbea9631334f1c42b95411ccb7",
+   "inputs": {
+    "args": [
+     11534336,
+     64,
+     11538432
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "6469722f7375622f6c6576656c30312e696e6900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_StripExtension:2",
+    "test_node": "tests/native/test_Path_StripExtension.py::test_Path_StripExtension_directory_path"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Path_StripExtension_leading_dot-3",
+   "expected": {
+    "eax": 11534336,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0068696464656e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "2e68696464656e00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4d640ee47e29a39a550a45bcc653481a91b0d2540faea91be8ba6a8c82498bb5",
+   "inputs": {
+    "args": [
+     11534336,
+     64,
+     11538432
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "2e68696464656e00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_StripExtension:3",
+    "test_node": "tests/native/test_Path_StripExtension.py::test_Path_StripExtension_leading_dot"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "8d7ea7e0b78831999ee93d2b64117964ffd3e7fbd7dce2cfb399129de36e2b38",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T10:44:55Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "f3a6ed9a562bbd8ec1f6a0001f29adca9278d02c8e1b690a532214f043980248",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c1208cfdb"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4923184,
+  "arg_is_ptr": [
+   0,
+   2
+  ],
+  "module": "misc",
+  "nargs": 3,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/Path_StripExtension.c",
+  "symbol": "Path_StripExtension"
+ }
+}
