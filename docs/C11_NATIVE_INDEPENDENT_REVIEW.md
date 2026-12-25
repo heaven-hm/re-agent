@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1091 |
-| - oracle bucket | 1091 |
+| VERIFIED (total) | 1101 |
+| - oracle bucket | 1101 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1091 |
+| VERIFIED | 1101 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13144,6 +13144,126 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr3 = globalData_00a77248). The first rewrite read the task directly from node+8 and faulted; the retail instruction mov edi, dword ptr [eax] proved the extra indirection through the reference at node+8, and the fixture models it.
 
+### `Rain_Init` @ `0x00498AB0`
+
+- Source: `src/fx/Rain_Init.c`
+- Test: `tests/native/test_Rain_Init.py::test_Rain_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00498AB0 calls Random_Init on 0x00C311D0, loads the parent word from 0x54875C, pushes 0,0,parent,0x56D0,0x543C5C to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x00C311C0, registers slot 4 (0x498B80 Rain_Render) through TaskType_SetHandler (0x401400) and calls Direct3D_AddRestoreCallback (0x495200) with 0x498B00 (Rain_Restore). The decompiled body built the parent from extraOutVar<<16 | global&0xffff and passed bare callback names; the body now passes the 16-bit parent, pool count 0 and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Rain_Init.py seeds the parent type global 0x0054875C to 0x0181, then compares the type global 0x00C311C0, the deterministic type-table fields at 0x00AF5EE0, the handler row/flag for slot 4 and the Random state written at 0x00C311D0.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Screen_Init` @ `0x004E7370`
+
+- Source: `src/screen/Screen_Init.c`
+- Test: `tests/native/test_Screen_Init.py::test_Screen_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004E7370 calls TaskEvent_Alloc2 (0x401810) with 0 and stores the result at 0x005488C8, builds the task type from Task_GetRootType (0x4018F0) with name 0x5488D0, size 0x20 and pool_count 0 at 0x00A5E618, registers slot 0 (0x4D3710 Task_Nothing) through TaskType_SetHandler (0x401400), slot 1 (0x488700 SubLevel_Run) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E7400 (Screen_Draw) through TaskType_SetHandler2 (0x401530), zeroes 0x47 dwords at 0x00A5E940, and sets bytes 0x00A5EA65 to 0 and 0x00A5EA66 to 1. The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and dropped the callbacks; the body now passes igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Screen_Init.py seeds the root type global 0x0054F928 to 0x0181 and an empty task-event table at 0x0054F930, then compares the draw-event global 0x005488C8, the type global 0x00A5E618, the allocated event slot at 0x0054F9F0, the deterministic type-table fields at 0x00AF5EE0, the handler rows/flags for slots 0, 1 and 7 and the two tail bytes 0x00A5EA65 and 0x00A5EA66.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `FadeOut_Init` @ `0x004E92C0`
+
+- Source: `src/fadeout/FadeOut_Init.c`
+- Test: `tests/native/test_FadeOut_Init.py::test_FadeOut_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004E92C0 creates two task types from Task_GetRootType (0x4018F0) with pool_count 0: FadeOutStart (name 0x54DA40, size 0x7C) stored at 0x00A5EC70 and FadeOutEnd (name 0x54DA34, size 0x7C) stored at 0x00A5EC78; it registers slot 2 (0x4E93A0 FadeOutStart_Delete) through TaskType_SetHandler2 (0x401530), registers each type draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E9360 (FadeOutStart_Draw) and 0x4E93B0 (FadeOutEnd_Draw), and clears 0x00A5EC74. The decompiled body built the draw slot types from extraOutVar and dropped the callbacks; the body now passes igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_FadeOut_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares both type globals 0x00A5EC70 and 0x00A5EC78, 0x00A5EC74, the deterministic type-table fields for type indexes 0 and 1, and the handler rows/flags for slots 7 and 2.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `PushButton_Init` @ `0x0052CA70`
+
+- Source: `src/misc/PushButton_Init.c`
+- Test: `tests/native/test_PushButton_Init.py::test_PushButton_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0052CA70 pushes 0,0 and calls MenuItem_GetType (0x505C80), pushes the parent, size 0x7C and name 0x54DEE8 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the type at 0x54F718, pushes 0x52CAD0 (PushButton_Draw) and calls Screen_GetDrawEvent (0x4E7530) before TaskType_SetHandler2 (0x401530), then pushes 0x52CAF0 (PushButton_AddToList) and calls MenuItemTask_GetListEvent (0x504DF0) before TaskType_SetHandler (0x401400). The decompiled body dropped the callbacks and built the list-event type from extraOutVar<<16 | global&0xffff; the body now passes the slot getters and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_PushButton_Init.py seeds the menu-item type global 0x0054E720 to 0x0181, the list-event global 0x0054E70B to 0x12 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x0054F718, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 7 and 0x12.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `CarAI_IsNear` @ `0x004260C0`
+
+- Source: `src/vehicle/CarAI_IsNear.c`
+- Test: `tests/native/test_CarAI_IsNear.py::test_CarAI_IsNear_distant_car_exceeds_the_threshold`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004260C0, executed in the Unicorn oracle.
+- Fixture provenance: Graph with taskType 0x0240 (node size 0x18), one node at (1,2,3) with an unrotated holder at the origin; the car's position block (carAI+0x4C + 0x20) is (0.5,1.5,2.0), so the squared distance is 1.5, below the 150994944.0 threshold at 0x00533648, and the branch returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerMap_InBounds` @ `0x0046A970`
+
+- Source: `src/menu/ComputerMap_InBounds.c`
+- Test: `tests/native/test_ComputerMap_InBounds.py::test_ComputerMap_InBounds_missing_limit_block_accepts_everything`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046A970, executed in the Unicorn oracle.
+- Fixture provenance: ComputerLimit_Get returns the slot at 0x005BDC68 plus 0x20; the limit block holds the centre (100,200) and a 0.5 factor at +0x18 which scales to a 1024 half extent. The position (1100,300) is 1000 and 100 away, so both bounds accept it and the function returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `CutScene_UnwrapAngles` @ `0x004F4940`
+
+- Source: `src/cutscene/CutScene_UnwrapAngles.c`
+- Test: `tests/native/test_CutScene_UnwrapAngles.py::test_CutScene_UnwrapAngles_second_key_wraps_past_both_pi_limits`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F4940, executed in the Unicorn oracle.
+- Fixture provenance: Two-key table at 0x00B00000: the first key sits at (3.0,0.0,0.5); the second key's X (-3.0) is more than pi below 3.0 so it gains 2*pi, its Y (4.0) is more than pi above 0.0 so it loses 2*pi, and its Z (-0.25) is already inside the band and is left untouched.
+- Observables compared: key1+0x3C..key1+0x47
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BoneObj_LerpVec` @ `0x004D3160`
+
+- Source: `src/anim/BoneObj_LerpVec.c`
+- Test: `tests/native/test_BoneObj_LerpVec.py::test_BoneObj_LerpVec_half_blend_between_two_vectors`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D3160, executed in the Unicorn oracle.
+- Fixture provenance: from (4,6,8) to (1,2,3) at blend 0.5: each component is (from - to) * 0.5 + to, and the fitted readings (2.5,4.0,5.5) show each difference, scale and add leg separately.
+- Observables compared: out+0x00..out+0x0B
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BandFilter_SetColor` @ `0x004A2800`
+
+- Source: `src/fx/BandFilter_SetColor.c`
+- Test: `tests/native/test_BandFilter_SetColor.py::test_BandFilter_SetColor_in_range_channels_are_stored_verbatim`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004A2800, executed in the Unicorn oracle.
+- Fixture provenance: A zeroed filter block with (1.5,-0.25,0.5): the red channel clamps down to 1.0, the green climbs to 0.0 and the blue is stored unchanged, exercising both clamp ends and the pass-through store.
+- Observables compared: self+0x64..self+0x6F
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TerrainMesh_SetFog` @ `0x0050FD20`
+
+- Source: `src/render/TerrainMesh_SetFog.c`
+- Test: `tests/native/test_TerrainMesh_SetFog.py::test_TerrainMesh_SetFog_distance_above_the_cap_is_clamped`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0050FD20, executed in the Unicorn oracle.
+- Fixture provenance: Colour (0.25,1.5,-2.0) and distance 100: the green and blue channels clamp to 1.0 and 0.0 while red is kept, and the distance is stored unchanged in the fog global.
+- Observables compared: 0x00A7DA30..0x00A7DA3B, 0x00A7DA18..0x00A7DA1B
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Display_Snapshot` @ `0x00491D80`
 
 - Source: `src/display/Display_Snapshot.c`
@@ -13270,7 +13390,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2488 retail-evidenced functions; only the entries
+1. Manually inspect the 2498 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
