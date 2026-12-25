@@ -948,5 +948,7 @@ Task_FindChild	0x00401BE0	cdecl	c3 at 0x00401C02 -- bare `ret`, caller pops the 
 Screen_RequestMode	0x004E7540	cdecl	c3 at 0x004E754B -- bare `ret`, caller pops the 2 argument(s)
 Lzss_InitTree	0x00530470	cdecl	c3 at 0x005304A7 -- bare `ret`, caller pops the 2 argument(s)
 Lzss_ReplaceNode	0x00530580	cdecl	c3 at 0x005305EE -- bare `ret`, caller pops the 3 argument(s)
+File_ParseMode	0x004B1620	cdecl	c3 at 0x004B1679 -- `ret` with no immediate, cdecl
+Regex_GetGroup	0x004B0A10	cdecl	c3 at 0x004B0A65 -- `ret` with no immediate, cdecl
 Script_GetArgLine	0x004B8AD0	cdecl	c3 at 0x004B8AE9 and 0x004B8AF7 -- `ret` with no immediate, cdecl (int Script_GetArgLine(ScriptArgs * scriptArgs, int intValue))
 GraphNode_ParamsChanged	0x00518890	cdecl	c3 at 0x005188AD -- `ret` with no immediate after `pop esi`, cdecl (void GraphNode_ParamsChanged(GraphNodeTask * graphNodeTask))

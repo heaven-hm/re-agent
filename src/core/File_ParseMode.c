@@ -17,46 +17,32 @@
 
 int File_ParseMode(const char * text)
 {
-  uint8_t * mode = (uint8_t *)igi_ptr((uintptr_t)(text));
-  uint8_t byteValue1;
-  uint8_t * bytePtr2;
-  int32_t intValue3;
-  int32_t intValue4;
-  uint8_t * bytePtr5;
-  uint8_t ** uintPtrPtr6;
-  bool byteValue7;
-
-  intValue4 = 0;
-  if (globalPointer_globalData_00546f04 != (uint8_t *)0x0) {
-    uintPtrPtr6 = &globalPointer_globalData_00546f04;
-    bytePtr5 = globalPointer_globalData_00546f04;
-    do {
-      bytePtr2 = mode;
-      do {
-        byteValue1 = *bytePtr2;
-        byteValue7 = byteValue1 < *bytePtr5;
-        if (byteValue1 != *bytePtr5) {
-label_004b165f:
-          intValue3 = (1 - (uint32_t)byteValue7) - (uint32_t)(byteValue7 != 0);
-          goto label_004b1664;
-        }
-        if (byteValue1 == 0) break;
-        byteValue1 = bytePtr2[1];
-        byteValue7 = byteValue1 < bytePtr5[1];
-        if (byteValue1 != bytePtr5[1]) goto label_004b165f;
-        bytePtr2 = bytePtr2 + 2;
-        bytePtr5 = bytePtr5 + 2;
-      } while (byteValue1 != 0);
-      intValue3 = 0;
-label_004b1664:
-      if (intValue3 == 0) {
-        return (int)((&globalData_00534a70)[intValue4]);
+  rt_native_method_enter(0x004B1620u, "File_ParseMode", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t mode_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(text)));
+  uint32_t table_slot = 0x00546F04u;
+  int32_t entry_index = 0;
+  uint32_t pattern_address = *(uint32_t *)igi_ptr((uintptr_t)(table_slot));
+  while (pattern_address != 0) {
+    uint32_t cursor = 0;
+    int32_t difference = 0;
+    for (;;) {
+      uint8_t mode_byte = *(uint8_t *)igi_ptr((uintptr_t)(mode_address + cursor));
+      uint8_t pattern_byte = *(uint8_t *)igi_ptr((uintptr_t)(pattern_address + cursor));
+      if (mode_byte != pattern_byte) {
+        difference = (mode_byte < pattern_byte) ? -1 : 1;
+        break;
       }
-      bytePtr5 = uintPtrPtr6[1];
-      uintPtrPtr6 = uintPtrPtr6 + 1;
-      intValue4 = intValue4 + 1;
-    } while (bytePtr5 != (uint8_t *)0x0);
+      if (mode_byte == 0) {
+        break;
+      }
+      cursor += 1u;
+    }
+    if (difference == 0) {
+      return (int)((int32_t *)igi_ptr((uintptr_t)(0x00534A70u)))[entry_index];
+    }
+    table_slot += 4u;
+    entry_index += 1;
+    pattern_address = *(uint32_t *)igi_ptr((uintptr_t)(table_slot));
   }
-  return (int)(0);
-
+  return 0;
 }
