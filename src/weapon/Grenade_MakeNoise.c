@@ -17,26 +17,21 @@
 
 void Grenade_MakeNoise(Grenade * grenade, int intValue, int intValue2, float floatValue)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(grenade));
+  rt_native_method_enter(0x00476D40u, "Grenade_MakeNoise", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(grenade)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2), (uint64_t)(uint32_t)(floatValue));
+  int32_t group = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grenade)))));
   uint32_t kind = (uint32_t)(intValue);
   uint32_t unk8 = (uint32_t)(intValue2);
-  uint32_t radius = (uint32_t)(floatValue);
-  uint32_t localVar_1c;
-  uint32_t localVar_18;
-  uint32_t localVar_14;
-  uint32_t localVar_10;
-  int32_t localVar_c;
-  int32_t localVar_8;
-  uint32_t localVar_4;
+  uint32_t radius = igi_float_bits(floatValue);
+  uint32_t message = scratch_alloc(0x1c, 4);
 
-  localVar_1c = kind;
-  localVar_10 = radius;
-  localVar_14 = unk8;
-  localVar_c = group + 0x20;
-  localVar_18 = 0xffffffff;
-  localVar_8 = group;
-  localVar_4 = 0;
-  HumanAI_Broadcast((AIMessage *)(uintptr_t)(&localVar_1c));
+  *((uint32_t *)igi_ptr((uintptr_t)(message + 0x00))) = kind;
+  *((uint32_t *)igi_ptr((uintptr_t)(message + 0x04))) = 0xffffffff;
+  *((uint32_t *)igi_ptr((uintptr_t)(message + 0x08))) = unk8;
+  *((uint32_t *)igi_ptr((uintptr_t)(message + 0x0c))) = radius;
+  *((uint32_t *)igi_ptr((uintptr_t)(message + 0x10))) = (uint32_t)(group + 0x20);
+  *((uint32_t *)igi_ptr((uintptr_t)(message + 0x14))) = (uint32_t)(group);
+  *((uint32_t *)igi_ptr((uintptr_t)(message + 0x18))) = 0;
+  HumanAI_Broadcast(((AIMessage *)igi_ptr((uintptr_t)(igi_guest_ptr(message)))));
   return;
 
 }

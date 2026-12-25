@@ -11,7 +11,7 @@ EXPECTED_KEY_COUNT = 0x7F
 
 
 def test_Config_GetKeyCount(h) -> None:
-    res = h.check("Config_GetKeyCount")
+    res = h.check("Config_GetKeyCount", mem={0x00B00000: bytes(4)})
     assert (res.eax & 0xFFFFFFFF) == EXPECTED_KEY_COUNT, (
         f"eax={res.eax & 0xFFFFFFFF:#x}, expected {EXPECTED_KEY_COUNT:#x}"
     )

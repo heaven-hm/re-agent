@@ -17,4 +17,4 @@ def test_Profile_GetLanguage(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Profile_GetLanguage", setup=setup)
+    h.check("Profile_GetLanguage", setup=setup, mem={0x00B00000: bytes(4)})

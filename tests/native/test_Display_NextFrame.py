@@ -17,4 +17,4 @@ def test_Display_NextFrame(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Display_NextFrame", setup=setup)
+    h.check("Display_NextFrame", setup=setup, mem={0x00B00000: bytes(4)})

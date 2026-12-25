@@ -1,0 +1,120 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Qvm_ProcessRigidObject_copies_rigid_object_payload_and_label-0",
+   "expected": {
+    "eax": 1952671082,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537612,
+      "bytes": "5269676964204f626a65637400"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "010000000200000003000000040000000500000006000000"
+     },
+     {
+      "addr": 11534444,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534448,
+      "bytes": "0a0000000b0000000c0000000d0000000e0000000f00000010000000110000001200000013000000"
+     },
+     {
+      "addr": 11534488,
+      "bytes": "000040400000a04000008040"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0100000002000000030000000400000005000000060000000000000000000000000000000a0000000b0000000c0000000d0000000e0000000f000000100000001100000012000000130000000000a0400020b00000000000"
+     },
+     {
+      "addr": 11538512,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "5269676964204f626a65637400000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2ba359f3ad1eb352f0a146c4d956be1132d715755427aedb2212cafe0be585a4",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432
+    ],
+    "mem": [
+     {
+      "addr": 5537612,
+      "bytes": "5269676964204f626a65637400"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "010000000200000003000000040000000500000006000000"
+     },
+     {
+      "addr": 11534444,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534448,
+      "bytes": "0a0000000b0000000c0000000d0000000e0000000f00000010000000110000001200000013000000"
+     },
+     {
+      "addr": 11534488,
+      "bytes": "000040400000a04000008040"
+     },
+     {
+      "addr": 11538512,
+      "bytes": "0020b000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Qvm_ProcessRigidObject:0",
+    "test_node": "tests/native/test_Qvm_ProcessRigidObject.py::test_Qvm_ProcessRigidObject_copies_rigid_object_payload_and_label"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c3ed8c748d6c4547307ce395936e1365fce4b71eaaffb46829bc5a222284fa6b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T10:39:17Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "74da939728f690867561487efc6d3630fd986860d6926c3500a7f72a45d042dc",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@7e3e70a07"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4993296,
+  "arg_is_ptr": [
+   1
+  ],
+  "module": "qtask",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/qtask/Qvm_ProcessRigidObject.c",
+  "symbol": "Qvm_ProcessRigidObject"
+ }
+}
