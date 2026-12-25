@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 935 |
-| - oracle bucket | 935 |
+| VERIFIED (total) | 939 |
+| - oracle bucket | 939 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 935 |
+| VERIFIED | 939 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11296,6 +11296,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr4 = path).
 
+### `HumanView_New` @ `0x00464610`
+
+- Source: `src/human/HumanView_New.c`
+- Test: `tests/native/test_HumanView_New.py::test_HumanView_New_returns_the_task_it_allocated`
+- Oracle provenance: Retail (00464610) branches on Mem_GetMode(): mode 0 sets the default mode (0046461A), creates the task from the word at 0x5bdc40 and clears the mode; the other path reads mov dx, word ptr [0x5bdc40] and returns Task_New eax directly (00464640-00464657). The body built the type from an uninitialised host local; it now passes the 16-bit global in both branches.
+- Fixture provenance: tests/native/test_HumanView_New.py seeds the type global at 0x005BDC40, the mode byte at 0x009422FD (0 and 1 in two cases), a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.
+- Observables compared: eax (the allocated task block) compared as its offset in each side heap arena versus retail, the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset, the seeded type global and type-table entry versus retail
+- Side effects: Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer.
+- Notes: 
+
+### `Computer_New` @ `0x0046C020`
+
+- Source: `src/menu/Computer_New.c`
+- Test: `tests/native/test_Computer_New.py::test_Computer_New_returns_the_task_it_allocated`
+- Oracle provenance: Retail (0046C021) push 1; call Mem_PushMode, mov ax, word ptr [0x5be2c4] (0046C028), pushes 0, the register and the dataPtr argument to Task_New (0046C032-0046C036), keeps eax across Mem_PopMode and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.
+- Fixture provenance: tests/native/test_Computer_New.py seeds the type global at 0x005BE2C4, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.
+- Observables compared: eax (the allocated task block) compared as its offset in each side heap arena versus retail, the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset, the seeded type global and type-table entry versus retail
+- Side effects: Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer.
+- Notes: 
+
+### `BinocularOverlay_New` @ `0x00472600`
+
+- Source: `src/camera/BinocularOverlay_New.c`
+- Test: `tests/native/test_BinocularOverlay_New.py::test_BinocularOverlay_New_returns_the_task_it_allocated`
+- Oracle provenance: Retail (00472601) push 1; call Mem_PushMode, mov ax, word ptr [0x5401f8] (00472608), pushes 0, the register and the dataPtr argument to Task_New (00472612-00472616), keeps eax across Mem_PopMode (00472620) and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.
+- Fixture provenance: tests/native/test_BinocularOverlay_New.py seeds the type global at 0x005401F8, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.
+- Observables compared: eax (the allocated task block) compared as its offset in each side heap arena versus retail, the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset, the seeded type global and type-table entry versus retail
+- Side effects: Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer.
+- Notes: 
+
+### `StatusMessageScreen_New` @ `0x00486620`
+
+- Source: `src/menu/StatusMessageScreen_New.c`
+- Test: `tests/native/test_StatusMessageScreen_New.py::test_StatusMessageScreen_New_returns_the_task_it_allocated`
+- Oracle provenance: Retail (00486621) push 1; call Mem_PushMode, mov ax, word ptr [0x540b08] (00486628), pushes 0, the register and the dataPtr argument to Task_New (00486632-00486636), keeps eax across Mem_PopMode and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.
+- Fixture provenance: tests/native/test_StatusMessageScreen_New.py seeds the type global at 0x00540B08, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.
+- Observables compared: eax (the allocated task block) compared as its offset in each side heap arena versus retail, the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset, the seeded type global and type-table entry versus retail
+- Side effects: Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -11398,7 +11446,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2338 retail-evidenced functions; only the entries
+1. Manually inspect the 2342 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
