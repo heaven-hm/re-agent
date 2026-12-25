@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 983 |
-| - oracle bucket | 983 |
+| VERIFIED (total) | 987 |
+| - oracle bucket | 987 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 983 |
+| VERIFIED | 987 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11872,6 +11872,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: A group whose recorded length exceeds the buffer size is only covered by the truncated case, which stops on the size bound.
 - Notes: Both tables are read through igi_ptr with 32-bit index arithmetic, replacing the decompiler's int64_t casts.
 
+### `Device_SetName` @ `0x004b1290`
+
+- Source: `src/device/Device_SetName.c`
+- Test: `tests/native/test_Device_SetName.py::test_Device_SetName_copies_name_into_device_slot_one`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-empty device name and the destination slot at index 1 (0x0094372C + 0x8c).
+- Observables compared: copied device name bytes, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Device index 1 only.
+- Notes: 
+
+### `Model_SetDir` @ `0x004cfbd0`
+
+- Source: `src/model/Model_SetDir.c`
+- Test: `tests/native/test_Model_SetDir.py::test_Model_SetDir_copies_model_directory`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-empty model directory and a zeroed global destination at 0x00A4ED6C.
+- Observables compared: copied directory bytes, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single directory path.
+- Notes: 
+
+### `Model_SetAnimDir` @ `0x004cfc00`
+
+- Source: `src/model/Model_SetAnimDir.c`
+- Test: `tests/native/test_Model_SetAnimDir.py::test_Model_SetAnimDir_copies_animation_directory`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-empty animation directory and a zeroed global destination at 0x00A4EDF8.
+- Observables compared: copied directory bytes, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single directory path.
+- Notes: 
+
+### `Light_PushPoint` @ `0x004da8d0`
+
+- Source: `src/light/Light_PushPoint.c`
+- Test: `tests/native/test_Light_PushPoint.py::test_Light_PushPoint_pushes_point_into_ring_at_index_two`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-zero ring cursor and count at index 2 with position, colour, and range inputs; watches the ring storage and counters.
+- Observables compared: ring entry fields, ring counters, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single live ring push at index 2.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -11974,7 +12022,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2386 retail-evidenced functions; only the entries
+1. Manually inspect the 2390 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

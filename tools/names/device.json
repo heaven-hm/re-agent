@@ -195,43 +195,31 @@
       ],
       "locals": [
         {
-          "index": 1,
+          "index": 0,
           "original": "name",
+          "type": "const char *",
+          "name": "name"
+        },
+        {
+          "index": 1,
+          "original": "deviceName",
           "type": "char *",
-          "name": "name_source"
+          "name": "device_name"
         },
         {
           "index": 2,
-          "original": "charValue1",
-          "type": "char",
-          "name": "name_char"
+          "original": "slotOffset",
+          "type": "int32_t",
+          "name": "slot_offset"
         },
         {
           "index": 3,
-          "original": "uintValue2",
+          "original": "nameIndex",
           "type": "uint32_t",
-          "name": "name_length"
-        },
-        {
-          "index": 4,
-          "original": "uintValue3",
-          "type": "uint32_t",
-          "name": "dword_count"
-        },
-        {
-          "index": 5,
-          "original": "charPtr4",
-          "type": "char *",
-          "name": "name_cursor"
-        },
-        {
-          "index": 6,
-          "original": "entryOffset",
-          "type": "char *",
-          "name": "entry_name"
+          "name": "index"
         }
       ],
-      "body_digest": "5837dad4d2ad90e2eed4afcb40e6967fbabedea5b4fb26eee8c6ae4463fe9a96"
+      "body_digest": "748b7e9dd0ba14b86e666bd8b7ed388a7f176cbde6a10ebb9163ebad56f5f2a2"
     },
     "Device_SetOpen": {
       "address": "004B1C20",
