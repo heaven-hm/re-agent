@@ -3785,6 +3785,24 @@
    "test_node": "tests/native/test_Chunk_FirstChild.py::test_Chunk_FirstChild_aligned_child",
    "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
+  "ComputerButtonItem_SetPos": {
+   "accepted": true,
+   "fixture_provenance": "A ComputerButtonItem block filled with 0xA5 and two coordinate pairs (12.5/3.75 and -2.0/0.5) passed as IEEE bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "four stored coordinate dwords",
+    "shadow bytes"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046B7D0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ComputerButtonItem_SetPos.py::test_ComputerButtonItem_SetPos_stores_the_button_coordinates_in_both_pairs",
+   "test_result": ""
+  },
   "ComputerHilight_Close": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_ComputerHilight_Close.py seeds every task-list pointer global and a real Mem block behind it, and each task-type global with its table entry (pooled=0, used=1), then calls the native over boundary ids (0, 1, 2, 0x7FFF, 0xFFFE) against US retail through igi1 DIFF + Unicorn and asserts each used byte was cleared.",
@@ -7901,6 +7919,28 @@
    "test_node": "tests/native/test_GlowTask_Draw.py::test_GlowTask_Draw_delegates_to_Glow_QueueAll",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
   },
+  "GlowTask_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "0b214b079",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_GlowTask_Init.py::test_GlowTask_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 004E9480 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x20 and name 0x54da54 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54da50, then pushes callback 0x4e94d0 (GlowTask_Draw), calls the no-argument Screen_GetDrawEvent (0x4E7530) for the slot and calls TaskType_SetHandler2 (0x401530) with type, slot and the pushed callback; slot 2 is registered with 0x4d3710 (Task_Nothing). The decompiled body dropped the callback argument and built the second slot type from extraOutVar<<16 | global&0xffff; the body now passes the 16-bit global and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_GlowTask_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw event global 0x005488C8 to slot 7, then compares the type global 0x0054DA50, the deterministic type-table fields at 0x00AF5EE0, and the handler rows/flags for slots 7 and 2.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
+  },
   "Glow_QueueAll": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Glow_QueueAll.py seeds the counter 0x00A800EC, the shared context word 0x00A7DC60, two 0x1c-stride table records at 0x00AFA840, the frame arena cursor 0x006E5B98 and peak 0x006E5BA0, the queue pointer 0x00BCABE4 and queue head 0x00BC0000, and watches the frame arena, the queue head and the globals for count 0, 1 and 2.",
@@ -10601,6 +10641,43 @@
    "source_inspected": true,
    "test_node": "tests/native/test_HumanView_SetCamera.py::test_HumanView_SetCamera_copies_the_position_and_rotation",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+  },
+  "HumanView_SetDip": {
+   "accepted": true,
+   "fixture_provenance": "A HumanView block filled with 0xA5, seed with float dip values 0.125 and 3.0 passed as IEEE bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "stored dip dword",
+    "cleared +0x1c8 dword",
+    "shadow bytes"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004659B0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanView_SetDip.py::test_HumanView_SetDip_stores_the_dip_angle_and_clears_the_flag",
+   "test_result": ""
+  },
+  "HumanView_SetWeaponAngles": {
+   "accepted": true,
+   "fixture_provenance": "A HumanView block filled with 0xA5 and two float pairs (0.5/-0.25 and 1.0/2.0) passed as IEEE bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "four stored angle dwords",
+    "shadow bytes"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647A0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanView_SetWeaponAngles.py::test_HumanView_SetWeaponAngles_stores_pitch_and_yaw_in_the_two_pairs",
+   "test_result": ""
   },
   "HumanView_WeaponAtTarget": {
    "accepted": true,
@@ -15087,6 +15164,28 @@
    "test_node": "tests/native/test_Particle2D_Translate.py::test_Particle2D_Translate_translates_each_particle",
    "test_result": ""
   },
+  "ParticleSystem_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "0b214b079",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_ParticleSystem_Init.py::test_ParticleSystem_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 00530C80 loads the parent word from 0x54875C, pushes 0,0,parent,0xb8,0x54f7b4 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54f7b0, registers slot 4 (0x530cd0 ParticleSystem_Draw) through TaskType_SetHandler (0x401400) and slot 2 (0x531090 ParticleSystem_Delete) through TaskType_SetHandler2 (0x401530), then calls Random_Init (0x4B4720) on 0x00A845F8. The decompiled body built the second slot type from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_ParticleSystem_Init.py seeds the parent type global 0x0054875C to 0x0181, then compares the type global 0x0054F7B0, the deterministic type-table fields at 0x00AF5EE0, the handler rows/flags for slots 4 and 2 and the Random state written at 0x00A845F8.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
+  },
   "Path_GetDir": {
    "accepted": true,
    "fixture_provenance": "Two cases: one with a path containing a separator, asserting eax is out and the 11 bytes at out read `maps\\level1`; one with no separator, asserting eax is out and out[0] is NUL. The implementation lane corrected its own earlier reading here (it had said the separator is kept), and the differential is what disagreed.",
@@ -16166,6 +16265,24 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_RainObj_MoveDrops.py::test_RainObj_MoveDrops_advances_two_drop_positions",
+   "test_result": ""
+  },
+  "Rain_SetAlpha": {
+   "accepted": true,
+   "fixture_provenance": "A rain block zeroed and a 0.25 alpha argument passed as IEEE bits; ROUND(0.25 * -255.0) is -64.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "stored grey dword",
+    "shadow bytes"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00499FA0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Rain_SetAlpha.py::test_Rain_SetAlpha_grey_scales_the_alpha_from_minus_255",
    "test_result": ""
   },
   "Rain_SetFalling": {
@@ -17614,6 +17731,24 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_SkyDome_Init.py::test_SkyDome_Init",
    "test_result": "1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c."
+  },
+  "SkyDome_SetAngle": {
+   "accepted": true,
+   "fixture_provenance": "A skydome block filled with 0xA5 and two float angle arguments (2.5 and -1.25) passed as IEEE bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "stored angle dword",
+    "shadow bytes around it"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052D350, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SkyDome_SetAngle.py::test_SkyDome_SetAngle_stores_the_sky_dome_angle",
+   "test_result": ""
   },
   "SkyTask_Shutdown": {
    "accepted": true,
@@ -19399,6 +19534,28 @@
    "source_inspected": true,
    "test_node": "tests/native/test_SoundSysMicrophone_GetPos.py::test_SoundSysMicrophone_GetPos_returns_position_pointer",
    "test_result": ""
+  },
+  "SoundSysMicrophone_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "0b214b079",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_SoundSysMicrophone_Init.py::test_SoundSysMicrophone_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 004EBC60 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x68 and name 0x54db6c to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the type at 0x54db68, calls TaskEvent_Alloc (0x4017C0) with 0 and stores the byte result at 0x54db6a, then registers slot 0 (0x4d3710 Task_Nothing) through TaskType_SetHandler (0x401400), slot 1 (0x4ebcd0 SoundSysMicrophone_Run) and slot 2 (0x4d3710) through TaskType_SetHandler2 (0x401530). The decompiled body built two slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_SoundSysMicrophone_Init.py seeds the root type global 0x0054F928 to 0x0181 and an empty task-event table at 0x0054F930, then compares the type global 0x0054DB68, the allocated event index byte 0x0054DB6A, the deterministic type-table fields at 0x00AF5EE0, the event-table slot at 0x0054F9F0 and the handler rows/flags for slots 0, 1 and 2.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
   },
   "SoundSysMicrophone_New": {
    "accepted": true,
@@ -21297,6 +21454,28 @@
    "test_node": "tests/native/test_TerrDraw_Init.py::test_TerrDraw_Init_registers_callbacks_and_fills_the_table",
    "test_result": "1 case passes; oracle_verified (diff_identical=1, oracle_ok=1) on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: table end cut by one record and the entry stride 0xc -> 0x10, both as DiffResult comparisons."
   },
+  "TerraDraw_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "0b214b079",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_TerraDraw_Init.py::test_TerraDraw_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 004E82C0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x24 and name 0x54d9a4 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54d9a0, then pushes callback 0x4e8310 (TerraDraw_Draw), calls the no-argument Screen_GetDrawEvent (0x4E7530) for the slot and calls TaskType_SetHandler2 (0x401530) with type, slot and the pushed callback; slot 2 is registered with 0x4d3710 (Task_Nothing). The decompiled body dropped the callback argument and built the second slot type from extraOutVar<<16 | global&0xffff; the body now passes the 16-bit global and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_TerraDraw_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw event global 0x005488C8 to slot 7, then compares the type global 0x0054D9A0, the deterministic type-table fields at 0x00AF5EE0, and the handler rows/flags for slots 7 and 2.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
+  },
   "TerrainLightMap_SetDrawInfo": {
    "accepted": true,
    "fixture_provenance": "Lightmap index 1, shift 19 and scale denominator 2; retail writes the six lightmap fields at the indexed global entry.",
@@ -23083,97 +23262,6 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
-  },
-  "ComputerButtonItem_SetPos": {
-   "accepted": true,
-   "fixture_provenance": "A ComputerButtonItem block filled with 0xA5 and two coordinate pairs (12.5/3.75 and -2.0/0.5) passed as IEEE bits.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "four stored coordinate dwords",
-    "shadow bytes"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046B7D0, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_ComputerButtonItem_SetPos.py::test_ComputerButtonItem_SetPos_stores_the_button_coordinates_in_both_pairs",
-   "test_result": ""
-  },
-  "HumanView_SetDip": {
-   "accepted": true,
-   "fixture_provenance": "A HumanView block filled with 0xA5, seed with float dip values 0.125 and 3.0 passed as IEEE bits.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "stored dip dword",
-    "cleared +0x1c8 dword",
-    "shadow bytes"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004659B0, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_HumanView_SetDip.py::test_HumanView_SetDip_stores_the_dip_angle_and_clears_the_flag",
-   "test_result": ""
-  },
-  "HumanView_SetWeaponAngles": {
-   "accepted": true,
-   "fixture_provenance": "A HumanView block filled with 0xA5 and two float pairs (0.5/-0.25 and 1.0/2.0) passed as IEEE bits.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "four stored angle dwords",
-    "shadow bytes"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647A0, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_HumanView_SetWeaponAngles.py::test_HumanView_SetWeaponAngles_stores_pitch_and_yaw_in_the_two_pairs",
-   "test_result": ""
-  },
-  "Rain_SetAlpha": {
-   "accepted": true,
-   "fixture_provenance": "A rain block zeroed and a 0.25 alpha argument passed as IEEE bits; ROUND(0.25 * -255.0) is -64.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "stored grey dword",
-    "shadow bytes"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00499FA0, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Rain_SetAlpha.py::test_Rain_SetAlpha_grey_scales_the_alpha_from_minus_255",
-   "test_result": ""
-  },
-  "SkyDome_SetAngle": {
-   "accepted": true,
-   "fixture_provenance": "A skydome block filled with 0xA5 and two float angle arguments (2.5 and -1.25) passed as IEEE bits.",
-   "limitations": [],
-   "notes": "",
-   "observables": [
-    "stored angle dword",
-    "shadow bytes around it"
-   ],
-   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052D350, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_SkyDome_SetAngle.py::test_SkyDome_SetAngle_stores_the_sky_dome_angle",
-   "test_result": ""
   }
  },
  "reviewed_at": "2026-12-25",
