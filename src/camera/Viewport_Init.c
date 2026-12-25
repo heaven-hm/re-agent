@@ -17,6 +17,7 @@
 
 void Viewport_Init(void)
 {
+  rt_native_method_enter(0x004E7D90u, "Viewport_Init", 0u);
   uint32_t rootType;
   int32_t mode_word_count;
 

@@ -17,6 +17,7 @@
 
 void Particle2D_Open(void)
 {
+  rt_native_method_enter(0x004FCF50u, "Particle2D_Open", 0u);
   /* Retail builds the task type with the parent word from 0x54875C and pool_count 0x19
      (25 pooled entries), stores it at 0x54E568, allocates a task event through
      TaskEvent_Alloc(0) at 0x54E56A, registers slot 0 with Particle2D_Create, slot 1 with

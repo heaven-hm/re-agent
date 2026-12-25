@@ -18,20 +18,21 @@
 void ComputerTextItem_Init(void)
 {
   uint32_t type;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
 
-  type = MenuItem_GetType(0,0);
-  type = TaskType_New(string_ComputerTextItem_0053fd84,0x90,type);
+  /* Retail takes the parent from MenuItem_GetType(), builds the task type with pool_count 0
+     and stores it at 0x5BE2BC, registers slot 0 and slot 1 with Task_Nothing, slot 2 with
+     ComputerTextItem_Delete, the draw event through Screen_GetDrawEvent with
+     ComputerTextItem_Draw and the list event through MenuItemTask_GetListEvent with
+     ComputerItem_AddToList. The decompiled body built the slot types from uninitialised
+     host locals and passed bare callbacks; the body now passes the 16-bit type global and
+     igi_guest_function callbacks. */
+  type = MenuItem_GetType();
+  type = TaskType_New(string_ComputerTextItem_0053fd84,0x90,type,0,0);
   globalData_005be2bc = (uint16_t)type;
-  TaskType_SetHandler(type,0,Task_Nothing);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be2bc) & 0xFFFFULL))),1,Task_Nothing);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be2bc) & 0xFFFFULL))),2,ComputerTextItem_Delete);
-  type = Screen_GetDrawEvent(ComputerTextItem_Draw);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be2bc) & 0xFFFFULL))),type);
-  type = MenuItemTask_GetListEvent(ComputerItem_AddToList);
-  TaskType_SetHandler(globalData_005be2bc,type);
+  TaskType_SetHandler(type,0,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler2(globalData_005be2bc,1,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler2(globalData_005be2bc,2,(uint32_t)igi_guest_function("ComputerTextItem_Delete"));
+  TaskType_SetHandler2(globalData_005be2bc,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("ComputerTextItem_Draw"));
+  TaskType_SetHandler(globalData_005be2bc,MenuItemTask_GetListEvent(),(uint32_t)igi_guest_function("ComputerItem_AddToList"));
   return;
-
 }
