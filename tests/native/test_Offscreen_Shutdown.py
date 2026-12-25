@@ -17,4 +17,4 @@ def test_Offscreen_Shutdown(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Offscreen_Shutdown", setup=setup)
+    h.check("Offscreen_Shutdown", setup=setup, mem={0x00B00000: bytes(4)})

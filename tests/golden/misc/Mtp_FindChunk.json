@@ -1,9 +1,9 @@
 {
  "cases": [
   {
-   "case_id": "test_Mtp_FindChunk_first_chunk-0",
+   "case_id": "test_Mtp_FindChunk-0",
    "expected": {
-    "eax": 11534356,
+    "eax": 33554468,
     "ebp": "uncompared",
     "ebx": "uncompared",
     "edi": "uncompared",
@@ -11,38 +11,38 @@
     "esp_delta": "uncompared",
     "mem": [
      {
-      "addr": 11534336,
-      "bytes": "3150544d0000005000000000112233440000002000000000000000000000000000000000000000000000000000000000000000005566778800000010000000000000000000000000000000000000000000000000000000000000000000000000"
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
      },
      {
-      "addr": 11542528,
-      "bytes": "20000000"
+      "addr": 33554528,
+      "bytes": "04000000"
      }
     ],
     "status": "IDENTICAL",
     "x87": null
    },
-   "fixture_sha256": "9bef2fd6596886caffc3192c5c1dbda2ee8f84248675042ddcbb1d5311851feb",
+   "fixture_sha256": "47d64e4e6a70683f5399075e0b6f69b8da14037a93314e112ee562d88fb2af9e",
    "inputs": {
     "args": [
-     11534336,
-     287454020,
-     11542528
+     33554448,
+     286331153,
+     33554528
     ],
     "mem": [
      {
-      "addr": 11534336,
-      "bytes": "3150544d0000005000000000112233440000002000000000000000000000000000000000000000000000000000000000000000005566778800000010000000000000000000000000000000000000000000000000000000000000000000000000"
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
      },
      {
-      "addr": 11542528,
-      "bytes": "efbeadde"
+      "addr": 33554528,
+      "bytes": "eeeeeeee"
      }
     ]
    },
    "provenance": {
     "fixture_id": "Mtp_FindChunk:0",
-    "test_node": "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk_first_chunk"
+    "test_node": "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk"
    },
    "uncompared": {
     "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
@@ -53,9 +53,9 @@
    }
   },
   {
-   "case_id": "test_Mtp_FindChunk_second_chunk-1",
+   "case_id": "test_Mtp_FindChunk-1",
    "expected": {
-    "eax": 11534396,
+    "eax": 33554468,
     "ebp": "uncompared",
     "ebx": "uncompared",
     "edi": "uncompared",
@@ -63,38 +63,30 @@
     "esp_delta": "uncompared",
     "mem": [
      {
-      "addr": 11534336,
-      "bytes": "3150544d0000005000000000112233440000002000000000000000000000000000000000000000000000000000000000000000005566778800000010000000000000000000000000000000000000000000000000000000000000000000000000"
-     },
-     {
-      "addr": 11542528,
-      "bytes": "10000000"
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
      }
     ],
     "status": "IDENTICAL",
     "x87": null
    },
-   "fixture_sha256": "1d2909f44b7a05ff5fb67c384f1bb489a29a0ddf56a33872b2ceec89231c83c4",
+   "fixture_sha256": "1323dc245568bd2d144157e0eeaa1fb142d6f77d7790276e2aeb8cb0264d5adf",
    "inputs": {
     "args": [
-     11534336,
-     1432778632,
-     11542528
+     33554448,
+     286331153,
+     0
     ],
     "mem": [
      {
-      "addr": 11534336,
-      "bytes": "3150544d0000005000000000112233440000002000000000000000000000000000000000000000000000000000000000000000005566778800000010000000000000000000000000000000000000000000000000000000000000000000000000"
-     },
-     {
-      "addr": 11542528,
-      "bytes": "efbeadde"
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
      }
     ]
    },
    "provenance": {
     "fixture_id": "Mtp_FindChunk:1",
-    "test_node": "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk_second_chunk"
+    "test_node": "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk"
    },
    "uncompared": {
     "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
@@ -105,7 +97,103 @@
    }
   },
   {
-   "case_id": "test_Mtp_FindChunk_absent_chunk-2",
+   "case_id": "test_Mtp_FindChunk-2",
+   "expected": {
+    "eax": 33554480,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "08000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6da0c828fe9779b4e0729781847b963222bedba777f34b80501bbaabe973b1a3",
+   "inputs": {
+    "args": [
+     33554448,
+     572662306,
+     33554528
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "eeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mtp_FindChunk:2",
+    "test_node": "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mtp_FindChunk-3",
+   "expected": {
+    "eax": 33554480,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a7533a3e3314b2155fb6865aa2b400697cf1ff56c13e0a7a69ff3d68bc68a717",
+   "inputs": {
+    "args": [
+     33554448,
+     572662306,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mtp_FindChunk:3",
+    "test_node": "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mtp_FindChunk-4",
    "expected": {
     "eax": 0,
     "ebp": "uncompared",
@@ -115,30 +203,82 @@
     "esp_delta": "uncompared",
     "mem": [
      {
-      "addr": 11534336,
-      "bytes": "3150544d0000005000000000112233440000002000000000000000000000000000000000000000000000000000000000000000005566778800000010000000000000000000000000000000000000000000000000000000000000000000000000"
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "eeeeeeee"
      }
     ],
     "status": "IDENTICAL",
     "x87": null
    },
-   "fixture_sha256": "a8a6c5a528940583c0b3f0a526e5259f9436407a1cd30ff7ad3d8f0e250d5073",
+   "fixture_sha256": "64e7248b4f8324d1473389433849f8bb1b6cb3ce05833645811d0e993014ed7f",
    "inputs": {
     "args": [
-     11534336,
-     16909060,
-     0
+     33554448,
+     858993459,
+     33554528
     ],
     "mem": [
      {
-      "addr": 11534336,
-      "bytes": "3150544d0000005000000000112233440000002000000000000000000000000000000000000000000000000000000000000000005566778800000010000000000000000000000000000000000000000000000000000000000000000000000000"
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "eeeeeeee"
      }
     ]
    },
    "provenance": {
-    "fixture_id": "Mtp_FindChunk:2",
-    "test_node": "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk_absent_chunk"
+    "fixture_id": "Mtp_FindChunk:4",
+    "test_node": "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mtp_FindChunk-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4c92c86ad4e703710e81a9ef4032f07528db8e90a478cf0ae32d818348325a0e",
+   "inputs": {
+    "args": [
+     33554448,
+     858993459,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000300000000011111111000000045758595a22222222000000083031323334353637000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mtp_FindChunk:5",
+    "test_node": "tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk"
    },
    "uncompared": {
     "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
@@ -149,17 +289,17 @@
    }
   }
  ],
- "content_hash": "73595f5789910a7783d194769feed064ce63720676666be885b1cc977786b867",
+ "content_hash": "bc22c878f102bf88bd682668b0a3b8f820488782d3210fa89488dfbc8933212d",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-25T10:44:56Z",
+  "at": "2026-12-25T10:22:38Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "f3a6ed9a562bbd8ec1f6a0001f29adca9278d02c8e1b690a532214f043980248",
+  "igi1_sha256": "a05da1df669a1d6acfd7527ad05a610b803b3f7afae3fbb328893b2c40ca865b",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@c1208cfdb"
+  "tree": "HEAD@ca4e0ed0a"
  },
  "schema": "igi-golden-vector/1",
  "target": {

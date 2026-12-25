@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	231
+ceiling_active_untested	230
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -140,8 +140,7 @@ Graph_AddLink	no tests/native/test_Graph_AddLink.py and no evidence record; noth
 # graphnode: 1
 GraphNode_Run	no tests/native/test_GraphNode_Run.py and no evidence record; nothing compares this body against retail
 
-# graphstream: 2
-GraphStream_ReadBlob	no tests/native/test_GraphStream_ReadBlob.py and no evidence record; nothing compares this body against retail
+# graphstream: 1
 GraphStream_WriteBlob	no tests/native/test_GraphStream_WriteBlob.py and no evidence record; nothing compares this body against retail
 
 # handicamfilter: 1

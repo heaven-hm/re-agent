@@ -17,4 +17,4 @@ def test_Config_GetLanguageCount(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Config_GetLanguageCount", setup=setup)
+    h.check("Config_GetLanguageCount", setup=setup, mem={0x00B00000: bytes(4)})

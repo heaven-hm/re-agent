@@ -17,4 +17,4 @@ def test_ScreenGrab_Run(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("ScreenGrab_Run", setup=setup)
+    h.check("ScreenGrab_Run", setup=setup, mem={0x00B00000: bytes(4)})

@@ -17,13 +17,11 @@
 
 void ComputerButtonItem_SetPos(ComputerButtonItem * computerButtonItem, float floatValue, float floatValue2)
 {
-  int32_t item = (int32_t)igi_guest_addr((const void *)(computerButtonItem));
-  uint32_t coordX = (uint32_t)(floatValue);
-  uint32_t coordY = (uint32_t)(floatValue2);
-  *(uint32_t *)(item + 0x78) = coordX;
-  *(uint32_t *)(item + 0x7c) = coordY;
-  *(uint32_t *)(item + 0x5c) = coordX;
-  *(uint32_t *)(item + 0x60) = coordY;
+  rt_native_method_enter(0x0046B7D0u, "ComputerButtonItem_SetPos", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerButtonItem)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue2));
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerButtonItem)))));
+  *(uint32_t *)igi_ptr((uintptr_t)(item + 0x78)) = igi_float_bits(floatValue);
+  *(uint32_t *)igi_ptr((uintptr_t)(item + 0x7c)) = igi_float_bits(floatValue2);
+  *(uint32_t *)igi_ptr((uintptr_t)(item + 0x5c)) = igi_float_bits(floatValue);
+  *(uint32_t *)igi_ptr((uintptr_t)(item + 0x60)) = igi_float_bits(floatValue2);
   return;
-
 }

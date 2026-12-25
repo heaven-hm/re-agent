@@ -11,7 +11,7 @@ EXPECTED_FIRST_MISSION = 1
 
 
 def test_Mission_GetFirst(h) -> None:
-    res = h.check("Mission_GetFirst")
+    res = h.check("Mission_GetFirst", mem={0x00B00000: bytes(4)})
     assert (res.eax & 0xFFFFFFFF) == EXPECTED_FIRST_MISSION, (
         f"eax={res.eax & 0xFFFFFFFF:#x}, expected {EXPECTED_FIRST_MISSION:#x}"
     )
