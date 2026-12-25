@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 845 |
-| - oracle bucket | 845 |
+| VERIFIED (total) | 846 |
+| - oracle bucket | 846 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 845 |
+| VERIFIED | 846 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10216,6 +10216,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One seeded view, position and rotation are swept.
 - Notes: 
 
+### `ControlsMenu_GetKeyValue` @ `0x00423080`
+
+- Source: `src/menu/ControlsMenu_GetKeyValue.c`
+- Test: `tests/native/test_ControlsMenu_GetKeyValue.py::test_ControlsMenu_GetKeyValue_returns_the_configured_key`
+- Oracle provenance: Retail passes the address of its own argument slot as Config_GetKey's out-word and returns whatever that call wrote back into the slot; the C11 body allocates a four-byte guest scratch word for the same purpose. 00423080 mov ecx, dword ptr [esp + 4]; 00423084 lea eax, [esp + 4]; 00423088 push 0; 0042308a push eax; 0042308b push ecx; 0042308c call 0x406240; 00423091 mov eax, dword ptr [esp + 0x10]; 00423095 add esp, 0xc; 00423098 ret
+- Fixture provenance: tests/native/test_ControlsMenu_GetKeyValue.py seeds the key table at 0x005369B8 with the pattern u32(0x7000 + word) across 0x120 bytes and calls the native with indices 0, 2 and 7 (stride 9 dwords), asserting eax equals the word at the read offset.
+- Observables compared: eax (the key value Config_GetKey wrote to the out-word) versus retail, the seeded key table at 0x005369B8 versus retail
+- Side effects: Config_GetKey writes its out-word into a guest scratch slot for both sides
+- Test result: 3 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The third argument stays NULL, as the only caller passes NULL.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10318,7 +10330,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2248 retail-evidenced functions; only the entries
+1. Manually inspect the 2249 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
