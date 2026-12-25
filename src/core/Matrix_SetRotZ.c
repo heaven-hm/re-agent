@@ -17,6 +17,7 @@
 
 void Matrix_SetRotZ(Matrix * matrix2, float floatValue)
 {
+  rt_native_method_enter(0x004B3BE0u, "Matrix_SetRotZ", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(matrix2)), (uint64_t)(uint32_t)(floatValue));
   uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrix2));
   __typeof__(1.0) sine = (__typeof__(1.0))fsin((__typeof__(1.0))floatValue);
   __typeof__(1.0) cosine = (__typeof__(1.0))fcos((__typeof__(1.0))floatValue);

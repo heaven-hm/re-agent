@@ -17,6 +17,7 @@
 
 void CamTask_Init(void)
 {
+  rt_native_method_enter(0x00530220u, "CamTask_Init", 0u);
   uint32_t rootType;
 
   rootType = Task_GetRootType();

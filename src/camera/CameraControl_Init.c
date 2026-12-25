@@ -26,7 +26,7 @@ void CameraControl_Init(void)
      retail loads the 16-bit type from 0x0054D974, and the fourth TaskType_New
      argument is the leftover 0 from the Task_GetRootType push. */
   rootType = Task_GetRootType();
-  rootType = TaskType_New(string_CameraControlTask_0054d978,0x2c,rootType,0);
+  rootType = TaskType_New(string_CameraControlTask_0054d978,0x2c,rootType,0, 0);
   globalData_0054d974 = (uint16_t)rootType;
   TaskType_SetHandler2(rootType,1,(uint32_t)igi_guest_function("CameraControl_Run"));
   TaskType_SetHandler2(globalData_0054d974,2,(uint32_t)igi_guest_function("Task_Nothing"));

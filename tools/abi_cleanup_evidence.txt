@@ -1076,6 +1076,10 @@ BackgroundFX_SetTransform	0x004192E0	cdecl	c3 at 0x00419319 -- `ret` with no imm
 Body_SetMass	0x004EC5E0	cdecl	c3 at 0x004EC625 -- `ret` with no immediate, cdecl
 Body_SetBox	0x004ECED0	cdecl	c3 at 0x004ECF42 -- `ret` with no immediate, cdecl
 CamTask_Init	0x00530220	cdecl	ret with no immediate -- caller pops arguments
+CameraControl_Init	0x004E7C50	cdecl	ret with no immediate -- caller pops arguments
+GlowTask_Init	0x004E9480	cdecl	ret with no immediate -- caller pops arguments
+FlashTask_Init	0x00530A80	cdecl	ret with no immediate -- caller pops arguments
+HumanAI_NewMoveItem	0x00452080	cdecl	ret at 0x004520B5 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 Body_AddForce	0x004ECF50	cdecl	bare ret at 0x004ecf76 -- the arguments are popped by the caller (copies the six force dwords into the matrix slot and increments the count)
 Bone_Init	0x004D2F80	cdecl	bare ret at 0x004d2fa8 -- the arguments are popped by the caller (zeroes the bone and links it as the parent's first child)
 DynCubeNode_Init	0x004C5C90	cdecl	bare ret at 0x004c5cdb -- the arguments are popped by the caller (initialises the node fields and returns zero)
