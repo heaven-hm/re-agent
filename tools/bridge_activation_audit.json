@@ -5,15 +5,13 @@
  "activating": true,
  "measured_with": "standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, same tree, before and after; the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json",
  "measurement": {
-  "commit": "ca0399103",
-  "active_before": 2578,
-  "active_after": 2580,
-  "delta": 2,
-  "unsafe_callee_abi_before": 74,
-  "unsafe_callee_abi_after": 72,
-  "call_arity_mismatch_before": 55,
-  "call_arity_mismatch_after": 53,
-  "conclusion": "with the register holding two callers the rule activates exactly those two (Script_GetArgLine, GraphNode_ParamsChanged); an unrestricted run of the same rule measured 2578 -> 2600 (+22) before the register was introduced, and those twenty callers stay refused until each one has its own differential test and register row"
+  "commit": "be0ed974b",
+  "active_before": 2656,
+  "active_after": 2659,
+  "delta": 3,
+  "unsafe_callee_abi_before": null,
+  "unsafe_callee_abi_after": null,
+  "conclusion": "three more callers registered (DynCubeObj_Init, Lod_SendChanged, GunCasing_DeleteHandler) activate under the call-arity drop rule; the remaining seventeen wait for their own differentials and register rows"
  },
  "measurements": [
   {

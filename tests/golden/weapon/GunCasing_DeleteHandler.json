@@ -1,0 +1,79 @@
+{
+ "cases": [
+  {
+   "case_id": "test_GunCasing_DeleteHandler-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b900"
+     },
+     {
+      "addr": 12124192,
+      "bytes": "0010b900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "aa3293154a7859defc27d568928ee6f99e0787461e74dd02884c02652ffbc98a",
+   "inputs": {
+    "args": [
+     12132352
+    ],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "0000b900"
+     },
+     {
+      "addr": 12124192,
+      "bytes": "0010b900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GunCasing_DeleteHandler:0",
+    "test_node": "tests/native/test_GunCasing_DeleteHandler.py::test_GunCasing_DeleteHandler"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4cf69a3baca325d8ed8c57ea5a5cf906a74a8fb2c729187674c4284c7e7f0f3c",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T10:24:32Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "a3194238200166bdedf9d47f138a63b51f2062b827ef5e41b3e35b6c0f0f1936",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@be0ed974b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4687088,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "weapon",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void GunCasing_DeleteHandler(GunCasing * gunCasing)",
+  "source": "src/weapon/GunCasing_DeleteHandler.c",
+  "symbol": "GunCasing_DeleteHandler"
+ }
+}
