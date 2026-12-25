@@ -1,0 +1,382 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Vec3_TriangleCoords_point_inside_the_z_dominant_triangle-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000803e00000000"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0000803f0000000000000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "000080400000000000000000"
+     },
+     {
+      "addr": 11534400,
+      "bytes": "000000000000804000000000"
+     },
+     {
+      "addr": 11534416,
+      "bytes": "00000000000000000000803f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7d74374cebf200af4c12a927d82bce7a2caf3f8afca0466edeae81710996084d",
+   "inputs": {
+    "args": [
+     11534336,
+     11534352,
+     11534368,
+     11534384,
+     11534400,
+     11534416
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0000803f0000000000000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "000080400000000000000000"
+     },
+     {
+      "addr": 11534400,
+      "bytes": "000000000000804000000000"
+     },
+     {
+      "addr": 11534416,
+      "bytes": "00000000000000000000803f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3_TriangleCoords:0",
+    "test_node": "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_point_inside_the_z_dominant_triangle"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3_TriangleCoords_point_on_the_triangle_hypotenuse-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000803e00000000"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "0000003f00000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0000803f0000004000000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "000080400000000000000000"
+     },
+     {
+      "addr": 11534400,
+      "bytes": "000000000000804000000000"
+     },
+     {
+      "addr": 11534416,
+      "bytes": "00000000000000000000803f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "78e5a24d8428424b2f4bd0622d7d3b34a21bcc59dd53bb2b221705dde4406d84",
+   "inputs": {
+    "args": [
+     11534336,
+     11534352,
+     11534368,
+     11534384,
+     11534400,
+     11534416
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0000803f0000004000000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "000080400000000000000000"
+     },
+     {
+      "addr": 11534400,
+      "bytes": "000000000000804000000000"
+     },
+     {
+      "addr": 11534416,
+      "bytes": "00000000000000000000803f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3_TriangleCoords:1",
+    "test_node": "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_point_on_the_triangle_hypotenuse"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3_TriangleCoords_point_outside_the_sum_bound_is_rejected-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000403f00000000"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "0000403f00000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "000040400000404000000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "000080400000000000000000"
+     },
+     {
+      "addr": 11534400,
+      "bytes": "000000000000804000000000"
+     },
+     {
+      "addr": 11534416,
+      "bytes": "00000000000000000000803f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "db53212183d36ec9f5a99aaa639326ea273e29509d222475e84950b93010f9fc",
+   "inputs": {
+    "args": [
+     11534336,
+     11534352,
+     11534368,
+     11534384,
+     11534400,
+     11534416
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "000040400000404000000000"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "000080400000000000000000"
+     },
+     {
+      "addr": 11534400,
+      "bytes": "000000000000804000000000"
+     },
+     {
+      "addr": 11534416,
+      "bytes": "00000000000000000000803f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3_TriangleCoords:2",
+    "test_node": "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_point_outside_the_sum_bound_is_rejected"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vec3_TriangleCoords_y_dominant_normal_uses_the_xz_edges-3",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "0000803f00000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "000000000000000000008040"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "000080400000000000000000"
+     },
+     {
+      "addr": 11534400,
+      "bytes": "000000000000000000008040"
+     },
+     {
+      "addr": 11534416,
+      "bytes": "000000000000803f00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6a76bee1854f4eef42048259f89213992dbb29a4828e3dcc3bc9d350d2e5fec8",
+   "inputs": {
+    "args": [
+     11534336,
+     11534352,
+     11534368,
+     11534384,
+     11534400,
+     11534416
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534352,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "000000000000000000008040"
+     },
+     {
+      "addr": 11534384,
+      "bytes": "000080400000000000000000"
+     },
+     {
+      "addr": 11534400,
+      "bytes": "000000000000000000008040"
+     },
+     {
+      "addr": 11534416,
+      "bytes": "000000000000803f00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vec3_TriangleCoords:3",
+    "test_node": "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_y_dominant_normal_uses_the_xz_edges"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3950cef27f20726c437153aa908b2810be81703562369ddb199457695b314d86",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T15:03:49Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "60871439b2d7c7952a32db418faf329ad89c6b59d41734e1e07647a9ad9381e8",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@f420d1897"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4926864,
+  "arg_is_ptr": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "module": "core",
+  "nargs": 6,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/core/Vec3_TriangleCoords.c",
+  "symbol": "Vec3_TriangleCoords"
+ }
+}

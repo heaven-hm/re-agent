@@ -1,0 +1,119 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Shadow_Open_registers_its_task_type_and_handlers-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537598,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5568808,
+      "bytes": "8101"
+     },
+     {
+      "addr": 5570740,
+      "bytes": "01"
+     },
+     {
+      "addr": 5571124,
+      "bytes": "01"
+     },
+     {
+      "addr": 5574964,
+      "bytes": "01"
+     },
+     {
+      "addr": 10871660,
+      "bytes": "0000"
+     },
+     {
+      "addr": 11104480,
+      "bytes": "10374d00"
+     },
+     {
+      "addr": 11106016,
+      "bytes": "c0094e00"
+     },
+     {
+      "addr": 11121376,
+      "bytes": "d0094e00"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "408754002401000081010000"
+     },
+     {
+      "addr": 11493108,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11493124,
+      "bytes": "0001"
+     },
+     {
+      "addr": 11493128,
+      "bytes": "0080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5f6a1a30bf7e59a31b94507bf834135910366c4d43d533dbac68e8b4cce2ee92",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5537598,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5568808,
+      "bytes": "8101"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Shadow_Open:0",
+    "test_node": "tests/native/test_Shadow_Open.py::test_Shadow_Open_registers_its_task_type_and_handlers"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7eaa89b8730ae6742890862a67e0df20d7be44d021dde8c922093b5183320606",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T14:38:15Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "3371a1ba4b0bdd2887bce0fd6bc56e4ef558208749a42789727f0a073837b131",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@94b8994df"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5114192,
+  "arg_is_ptr": [],
+  "module": "misc",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Shadow_Open(void)",
+  "source": "src/misc/Shadow_Open.c",
+  "symbol": "Shadow_Open"
+ }
+}

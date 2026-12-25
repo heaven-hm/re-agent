@@ -1076,5 +1076,20 @@ BackgroundFX_SetTransform	0x004192E0	cdecl	c3 at 0x00419319 -- `ret` with no imm
 Body_SetMass	0x004EC5E0	cdecl	c3 at 0x004EC625 -- `ret` with no immediate, cdecl
 Body_SetBox	0x004ECED0	cdecl	c3 at 0x004ECF42 -- `ret` with no immediate, cdecl
 CamTask_Init	0x00530220	cdecl	ret with no immediate -- caller pops arguments
+HumanAI_NewMoveItem	0x00452080	cdecl	ret at 0x004520B5 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+ComputerObjectives_Init	0x00468E20	cdecl	c3 at 0x00468E8E -- bare ret, the caller pops the leftover words (void ComputerObjectives_Init(void))
+ComputerLog_Open	0x004688B0	cdecl	c3 at 0x0046891E -- bare ret, the caller pops the leftover words (void ComputerLog_Open(void))
+GameScreen_Init	0x004851B0	cdecl	c3 at 0x0048521E -- bare ret, the caller pops the leftover words (void GameScreen_Init(void))
+Shadow_Open	0x004E0950	cdecl	c3 at 0x004E09B4 -- bare ret, the caller pops the leftover words (void Shadow_Open(void))
+ParticleSystem_IsVisible	0x00530F20	cdecl	c3 at 0x00531029 -- `ret` with no immediate, cdecl
+SplinePath_GetTangent	0x0051A370	cdecl	c3 at 0x0051A49A -- `ret` with no immediate, cdecl
+HumanPlayer_BodyLeanRun	0x0040DFC0	cdecl	c3 at 0x0040E295 -- `ret` with no immediate, cdecl
+BoneObj_AnimCollectEvents	0x004D4DC0	cdecl	c3 at 0x004D4F07 -- `ret` with no immediate, cdecl
+WaterMesh_SetEdgeFlags	0x0052FBA0	cdecl	c3 at 0x0052FBDA -- `ret` with no immediate, cdecl
+Vec3_TriangleCoords	0x004B2D90	cdecl	c3 at 0x004B30AE -- `ret` with no immediate, cdecl
+Body_AddForce	0x004ECF50	cdecl	bare ret at 0x004ecf76 -- the arguments are popped by the caller (copies the six force dwords into the matrix slot and increments the count)
+Bone_Init	0x004D2F80	cdecl	bare ret at 0x004d2fa8 -- the arguments are popped by the caller (zeroes the bone and links it as the parent's first child)
+DynCubeNode_Init	0x004C5C90	cdecl	bare ret at 0x004c5cdb -- the arguments are popped by the caller (initialises the node fields and returns zero)
+SCamera_GetDetectInfo	0x00442A30	cdecl	bare ret at 0x00442a6b -- the arguments are popped by the caller (publishes the detect mask, the two flags and six camera dwords)
 WaterMesh_Open	0x0052DD70	cdecl	c3 at 0x0052DD8D -- `ret` with no immediate, cdecl (void WaterMesh_Open(void))
 OffscreenBuffer_InitTextures	0x0050BD80	cdecl	c3 at 0x0050BE02 -- `ret` with no immediate, cdecl (void OffscreenBuffer_InitTextures(void))

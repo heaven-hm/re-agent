@@ -17,20 +17,18 @@
 
 void Bone_Init(Bone * bone, Bone * bone2)
 {
-  uint32_t * valueB = (uint32_t *)igi_ptr((uintptr_t)(bone));
-  int32_t parent = (int32_t)igi_guest_addr((const void *)(bone2));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x004D2F80u, "Bone_Init", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bone)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(bone2)));
+  uint32_t bone_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bone)))));
+  uint32_t parent_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((bone2)))));
+  int32_t word_index;
 
-  uintPtr2 = valueB;
-  for (intValue1 = 0x21; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 1;
+  for (word_index = 0; word_index < 0x21; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(bone_address + word_index * 4)) = 0;
   }
-  valueB[0x1e] = 0;
-  valueB[0x1d] = parent;
-  valueB[0x1f] = *(uint32_t *)(parent + 0x78);
-  *(uint32_t **)(parent + 0x78) = valueB;
+  *(uint32_t *)igi_ptr((uintptr_t)(bone_address + 0x78)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(bone_address + 0x74)) = parent_address;
+  *(uint32_t *)igi_ptr((uintptr_t)(bone_address + 0x7c)) =
+      *(uint32_t *)igi_ptr((uintptr_t)(parent_address + 0x78));
+  *(uint32_t *)igi_ptr((uintptr_t)(parent_address + 0x78)) = bone_address;
   return;
-
 }
