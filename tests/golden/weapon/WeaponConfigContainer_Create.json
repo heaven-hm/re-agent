@@ -1,0 +1,229 @@
+{
+ "cases": [
+  {
+   "case_id": "test_WeaponConfigContainer_Create-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5673200,
+      "bytes": "00cccccccccccccccc"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee0000eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f5fec1c6438b4513869e0e5508798b45d56b025d75edfcedca898007c71004fc",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5673200,
+      "bytes": "00cccccccccccccccc"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponConfigContainer_Create:0",
+    "test_node": "tests/native/test_WeaponConfigContainer_Create.py::test_WeaponConfigContainer_Create"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponConfigContainer_Create-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5673200,
+      "bytes": "6100cccccccccccccccc"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee006100eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3583793d4517ac8192840cbc6698d11002ec538ffe22765e5e73222ecfc246d2",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5673200,
+      "bytes": "6100cccccccccccccccc"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponConfigContainer_Create:1",
+    "test_node": "tests/native/test_WeaponConfigContainer_Create.py::test_WeaponConfigContainer_Create"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponConfigContainer_Create-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5673200,
+      "bytes": "6366672e696e6900cccccccccccccccc"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee006366672e696e6900eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0c7563de0a7249dd601922bf99f28e5b09df6b8a94c6b43df06025e0fd24c924",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5673200,
+      "bytes": "6366672e696e6900cccccccccccccccc"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponConfigContainer_Create:2",
+    "test_node": "tests/native/test_WeaponConfigContainer_Create.py::test_WeaponConfigContainer_Create"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponConfigContainer_Create-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5673200,
+      "bytes": "776561706f6e2f73657475702e63666700cccccccccccccccc"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee00776561706f6e2f73657475702e63666700eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "788d27abff4fc2aa009b51c21be92d1da71665118294f42aed92e12623eb06f7",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 5673200,
+      "bytes": "776561706f6e2f73657475702e63666700cccccccccccccccc"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponConfigContainer_Create:3",
+    "test_node": "tests/native/test_WeaponConfigContainer_Create.py::test_WeaponConfigContainer_Create"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fd3006a5669a91b7c2e4af0bec39d241c15f03ce0f96d7d54a93412b68d89502",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T05:30:04Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "69150fca633fcbd5107d50b0ad569cfda97c8cd5c0aeec813eb6cb119c71c8b5",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@dde0e69c3"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4225872,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "weapon",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void WeaponConfigContainer_Create(WeaponConfigContainer * weaponConfigContainer)",
+  "source": "src/weapon/WeaponConfigContainer_Create.c",
+  "symbol": "WeaponConfigContainer_Create"
+ }
+}

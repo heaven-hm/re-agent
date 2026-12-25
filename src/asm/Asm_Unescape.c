@@ -17,42 +17,44 @@
 
 void Asm_Unescape(char * dst, const char * src)
 {
-  uint8_t * destination = (uint8_t *)igi_ptr((uintptr_t)(dst));
-  char * source = (char *)igi_ptr((uintptr_t)(src));
-  char charValue1;
-  int32_t intValue2;
-  char * charPtr3;
+  rt_native_method_enter(0x004BB110u, "Asm_Unescape", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(src)));
+  uint32_t destination = igi_addr(((const void *)igi_ptr((uintptr_t)((dst)))));
+  uint32_t source = igi_addr(((const void *)igi_ptr((uintptr_t)((src)))));
+  int32_t written = 0;
+  uint32_t cursor;
+  uint32_t next;
+  uint8_t value;
 
-  intValue2 = 0;
-  if (source[1] == '\"') {
-    *destination = 0;
+  if (*(const uint8_t *)igi_ptr((uintptr_t)(source + 1)) == '"') {
+    *(uint8_t *)igi_ptr((uintptr_t)destination) = 0;
     return;
   }
   do {
-    charPtr3 = source + 1;
-    if (*charPtr3 == '\\') {
-      charValue1 = source[2];
-      charPtr3 = source + 2;
-      if (charValue1 == 'n') {
-        destination[intValue2] = 10;
+    cursor = source + 1;
+    next = cursor;
+    if (*(const uint8_t *)igi_ptr((uintptr_t)cursor) == '\\') {
+      value = *(const uint8_t *)igi_ptr((uintptr_t)(source + 2));
+      next = source + 2;
+      if (value == 'n') {
+        *(uint8_t *)igi_ptr((uintptr_t)(destination + written)) = 10;
       }
-      else if (charValue1 == 'r') {
-        destination[intValue2] = 0xd;
+      else if (value == 'r') {
+        *(uint8_t *)igi_ptr((uintptr_t)(destination + written)) = 0xd;
       }
-      else if (charValue1 == 't') {
-        destination[intValue2] = 9;
+      else if (value == 't') {
+        *(uint8_t *)igi_ptr((uintptr_t)(destination + written)) = 9;
       }
       else {
-        destination[intValue2] = charValue1;
+        *(uint8_t *)igi_ptr((uintptr_t)(destination + written)) = value;
       }
     }
     else {
-      destination[intValue2] = *charPtr3;
+      *(uint8_t *)igi_ptr((uintptr_t)(destination + written)) =
+          *(const uint8_t *)igi_ptr((uintptr_t)cursor);
     }
-    intValue2 = intValue2 + 1;
-    source = charPtr3;
-  } while (charPtr3[1] != '\"');
-  destination[intValue2] = 0;
+    written = written + 1;
+    source = next;
+  } while (*(const uint8_t *)igi_ptr((uintptr_t)(next + 1)) != '"');
+  *(uint8_t *)igi_ptr((uintptr_t)(destination + written)) = 0;
   return;
-
 }

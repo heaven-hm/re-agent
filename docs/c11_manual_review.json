@@ -20877,6 +20877,78 @@
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
    "reviewed_at": "2026-12-25"
+  },
+  "Asm_Unescape": {
+   "test_node": "tests/native/test_Asm_Unescape.py::test_Asm_Unescape",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BB110: the body was rewritten from pointer increments (charPtr3 = source + 1) to guest addresses with igi_ptr() and an offset: copy src[1..] until the byte after the cursor is a quote, map a backslash escape n/r/t to 10/0x0D/9 and any other escaped byte to itself, then NUL-terminate; when src[1] is a quote only the NUL is written.",
+   "fixture_provenance": "tests/native/test_Asm_Unescape.py seeds a 0xEE-filled destination and seven sources: the early-return form (src[1] is a quote), a plain body, the n/r/t escapes and an unknown escape.",
+   "observables": [
+    "the destination buffer for byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "the destination buffer receives the unescaped text and its terminating NUL"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr3 = source + 1).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
+  },
+  "WeaponConfigContainer_Create": {
+   "test_node": "tests/native/test_WeaponConfigContainer_Create.py::test_WeaponConfigContainer_Create",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00407B50: retail clears the container byte at +0x20 and copies the global string at 0x005690F0 into +0x21, measuring the length including its terminating NUL and copying dwords then the 0-3 byte tail; the decompiled body used a raw pointer to the global (charPtr4 = (char *)&globalData_005690f0) and was rewritten to guest addresses with igi_ptr().",
+   "fixture_provenance": "tests/native/test_WeaponConfigContainer_Create.py seeds the global string at 0x005690F0 with four texts (empty, one byte, short, longer) and a 0xEE-filled 0x60-byte container.",
+   "observables": [
+    "the container buffer for byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "the container holds a zero at +0x20 and the copied string at +0x21"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr4 = (char *)&globalData_005690f0).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
+  },
+  "SoundSysDefParent_Create": {
+   "test_node": "tests/native/test_SoundSysDefParent_Create.py::test_SoundSysDefParent_Create",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E6000: retail measures the text including its terminating NUL, rewinds to its start and copies that many bytes into the SoundSysDef at +0x20, dwords first then the 0-3 byte tail; the decompiled body walked a pointer local (charPtr4 = path + 1) and was rewritten to guest addresses with igi_ptr().",
+   "fixture_provenance": "tests/native/test_SoundSysDefParent_Create.py seeds five source texts (empty, one byte, a file name, a path, a single character) with a 0xCC tail and a 0xEE-filled 0x60-byte object.",
+   "observables": [
+    "the destination object for byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "the object at +0x20 receives the copied text including its terminating NUL"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr4 = path).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",
