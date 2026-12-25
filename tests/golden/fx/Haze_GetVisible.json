@@ -1,0 +1,113 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Haze_GetVisible_copies_the_layer_list_and_advances_the_cursor-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10831508,
+      "bytes": "0000110000002200"
+     },
+     {
+      "addr": 10831548,
+      "bytes": "0000110000002200ffffffffffffffff"
+     },
+     {
+      "addr": 10871548,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 10871552,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "bc46a500"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "02000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2037a3ed743e87e187fb68a7a6e4790b0664022f3ec20e85fc709d452d7dc118",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 10831508,
+      "bytes": "0000110000002200"
+     },
+     {
+      "addr": 10831548,
+      "bytes": "ffffffffffffffffffffffffffffffff"
+     },
+     {
+      "addr": 10871548,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 10871552,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Haze_GetVisible:0",
+    "test_node": "tests/native/test_Haze_GetVisible.py::test_Haze_GetVisible_copies_the_layer_list_and_advances_the_cursor"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "141be250140bea6031dd1e7776d47b5c98f8bba037283787532043c15731cda1",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T02:03:33Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "d5eb094596009f2f103e02dc0276d2b0a8afc99127fd9d7baec58b3f12428446",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@af858d77b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5087616,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "fx",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Haze_GetVisible(HazeLayer *** hazeLayerPtrPtr, int * intPtr)",
+  "source": "src/fx/Haze_GetVisible.c",
+  "symbol": "Haze_GetVisible"
+ }
+}
