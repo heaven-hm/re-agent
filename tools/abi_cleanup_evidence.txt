@@ -1091,5 +1091,3 @@ Body_AddForce	0x004ECF50	cdecl	bare ret at 0x004ecf76 -- the arguments are poppe
 Bone_Init	0x004D2F80	cdecl	bare ret at 0x004d2fa8 -- the arguments are popped by the caller (zeroes the bone and links it as the parent's first child)
 DynCubeNode_Init	0x004C5C90	cdecl	bare ret at 0x004c5cdb -- the arguments are popped by the caller (initialises the node fields and returns zero)
 SCamera_GetDetectInfo	0x00442A30	cdecl	bare ret at 0x00442a6b -- the arguments are popped by the caller (publishes the detect mask, the two flags and six camera dwords)
-AmmoList_Add	0x0047CE00	cdecl	c3 at 0x0047CE4E -- `ret` with no immediate, cdecl
-AmmoList_SetLimit	0x0047CE70	cdecl	c3 at 0x0047CEBF -- `ret` with no immediate, cdecl
