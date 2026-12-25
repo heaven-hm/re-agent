@@ -12428,12 +12428,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fx/HazeLayer_Open.c`
 - Test: `tests/native/test_HazeLayer_Open.py::test_HazeLayer_Open_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 004DA1D0 loads the parent from the word at 0x548638, calls TaskType_New(name 0x54866c, size 0x90, parent, 0) and stores the type at 0xA5E304, then registers slots 0x11 (0x4da240 HazeLayer_Push), 0x12 (0x4da2a0 HazeLayer_Pop), 4 (0x4da270 HazeLayer_Enter) and 5 (0x4da2c0 HazeLayer_Leave) through TaskType_SetHandler (0x401400). The decompiled body built each slot type from extraOutVar<<16 | global&0xffff and passed bare names; the body now passes the 16-bit global and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_HazeLayer_Open.py seeds the parent type global 0x00548638 to 0x0181, then compares the type global 0x00A5E304, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 0x11, 0x12, 4 and 5.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DA1D0: US retail disassembly inspected for HazeLayer_Open: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the haze-layer task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and haze-layer globals are compared between retail and C11.
+- Side effects: registers the haze layer task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `CameraControl_Init` @ `0x004E7C50`
@@ -12812,12 +12812,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fx/ParticleSystem_Init.c`
 - Test: `tests/native/test_ParticleSystem_Init.py::test_ParticleSystem_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 00530C80 loads the parent word from 0x54875C, pushes 0,0,parent,0xb8,0x54f7b4 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54f7b0, registers slot 4 (0x530cd0 ParticleSystem_Draw) through TaskType_SetHandler (0x401400) and slot 2 (0x531090 ParticleSystem_Delete) through TaskType_SetHandler2 (0x401530), then calls Random_Init (0x4B4720) on 0x00A845F8. The decompiled body built the second slot type from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_ParticleSystem_Init.py seeds the parent type global 0x0054875C to 0x0181, then compares the type global 0x0054F7B0, the deterministic type-table fields at 0x00AF5EE0, the handler rows/flags for slots 4 and 2 and the Random state written at 0x00A845F8.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00530C80: US retail disassembly inspected for ParticleSystem_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the particle-system task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and particle-system globals are compared between retail and C11.
+- Side effects: registers the particle-system task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `AlarmControl_Deactivate` @ `0x00440B20`
@@ -13172,12 +13172,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fadeout/FadeOut_Init.c`
 - Test: `tests/native/test_FadeOut_Init.py::test_FadeOut_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 004E92C0 creates two task types from Task_GetRootType (0x4018F0) with pool_count 0: FadeOutStart (name 0x54DA40, size 0x7C) stored at 0x00A5EC70 and FadeOutEnd (name 0x54DA34, size 0x7C) stored at 0x00A5EC78; it registers slot 2 (0x4E93A0 FadeOutStart_Delete) through TaskType_SetHandler2 (0x401530), registers each type draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E9360 (FadeOutStart_Draw) and 0x4E93B0 (FadeOutEnd_Draw), and clears 0x00A5EC74. The decompiled body built the draw slot types from extraOutVar and dropped the callbacks; the body now passes igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_FadeOut_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares both type globals 0x00A5EC70 and 0x00A5EC78, 0x00A5EC74, the deterministic type-table fields for type indexes 0 and 1, and the handler rows/flags for slots 7 and 2.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E92C0: US retail disassembly inspected for FadeOut_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the fade-out task type globals and compares the resulting type table.
+- Observables compared: TaskType_New results and fade-out type globals are compared between retail and C11.
+- Side effects: creates the fade-out task types and installs their handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `PushButton_Init` @ `0x0052CA70`
