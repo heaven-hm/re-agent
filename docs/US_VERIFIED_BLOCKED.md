@@ -3973,16 +3973,6 @@ Members (1):
 - **Waits on:** no loop and no call, read from the retail instructions and declared in
   `tests/data/nonterminating_generic_sweep.json` (vocabulary `declared-non-terminating`) (address 0x004c7290).
 
-## Batch `other` — 1 function(s)
-
-No sample read needed: this batch is one withdrawn native whose
-state is stated in its own section (withdrawal from `tools/x87_verified_functions.txt` plus the
-`uses-x87` rejection).
-
-Members (1):
-
-- `FPU_SetTruncate`
-
 ## Error_SetHandler — 0x004AF860 — BLOCKED
 
 - **Status:** BLOCKED — pending independent review (AGENTS.md §11). Not blocked on
