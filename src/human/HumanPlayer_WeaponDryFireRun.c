@@ -17,28 +17,34 @@
 
 void HumanPlayer_WeaponDryFireRun(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanPlayerStateMachine));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(humanPlayer));
-  uint32_t uintValue1;
-  CodePointer * charPtr2;
+  rt_native_method_enter(0x0040F100u, "HumanPlayer_WeaponDryFireRun", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayerStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanPlayer)));
+  uint8_t * stateMachine = (uint8_t *)igi_ptr((uintptr_t)humanPlayerStateMachine);
+  uint8_t * human = (uint8_t *)igi_ptr((uintptr_t)humanPlayer);
+  uint32_t previousState;
+  uint32_t table;
+  GuestCodePointer handler;
+  uint32_t arguments[2] = { (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(humanPlayerStateMachine)))), (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(humanPlayer)))) };
+  __typeof__(1.0) reachY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x1c8))));
+  int32_t reachEmpty = !(reachY > 0.0 || reachY < 0.0);
 
-  if (*(char *)(human + 0xd44) != '\0') {
-    uintValue1 = *(uint32_t *)(stateMachine + 0x10);
-    *(uint32_t *)(stateMachine + 0x10) = 0;
-    *(uint32_t *)(stateMachine + 0xc) = uintValue1;
-    charPtr2 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
-    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
-    (*charPtr2)(stateMachine,human);
+  if (*((uint8_t *)igi_ptr((uintptr_t)(human + 0xd44))) != 0u) {
+    previousState = *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10)));
+    *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10))) = 0u;
+    *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x0c))) = previousState;
+    table = *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x04)));
+    handler = igi_guest_code_pointer(table);
+    *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x14))) = handler;
+    (void)igi_call_guest(handler, 2u, arguments);
     return;
   }
-  if (*(float *)(human + 0x1c8) == 0.0) {
-    uintValue1 = *(uint32_t *)(stateMachine + 0x10);
-    *(uint32_t *)(stateMachine + 0x10) = 1;
-    *(uint32_t *)(stateMachine + 0xc) = uintValue1;
-    charPtr2 = *(CodePointer **)(*(int32_t *)(stateMachine + 4) + 4);
-    *(CodePointer **)(stateMachine + 0x14) = charPtr2;
-    (*charPtr2)(stateMachine,human);
+  if (reachEmpty != 0) {
+    previousState = *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10)));
+    *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10))) = 1u;
+    *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x0c))) = previousState;
+    table = *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x04)));
+    handler = igi_guest_code_pointer(table + 4u);
+    *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x14))) = handler;
+    (void)igi_call_guest(handler, 2u, arguments);
   }
   return;
-
 }
