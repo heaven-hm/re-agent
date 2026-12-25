@@ -1071,6 +1071,19 @@ HumanAI_SendSimple	0x00450D80	cdecl	c3 at 0x00450DB3 -- `ret` with no immediate,
 SortRender_Init	0x004B73C0	cdecl	c3 at 0x004B73DD -- `ret` with no immediate, cdecl (void SortRender_Init(void))
 BoneObj_NewParentSource	0x004D46E0	cdecl	c3 at 0x004D4704 -- `ret` with no immediate, cdecl (BlendSource * BoneObj_NewParentSource(Bone * bone2))
 BoneObj_NewOrientationSource	0x004D5700	cdecl	c3 at 0x004D5741 -- `ret` with no immediate, cdecl (BlendSource * BoneObj_NewOrientationSource(int intValue, int intValue2, const Quat * quat2))
+Matrix_SetRotZ	0x004B3BE0	cdecl	c3 at 0x004B3BFF -- `ret` with no immediate, cdecl
+BackgroundFX_SetTransform	0x004192E0	cdecl	c3 at 0x00419319 -- `ret` with no immediate, cdecl
+Body_SetMass	0x004EC5E0	cdecl	c3 at 0x004EC625 -- `ret` with no immediate, cdecl
+Body_SetBox	0x004ECED0	cdecl	c3 at 0x004ECF42 -- `ret` with no immediate, cdecl
+CamTask_Init	0x00530220	cdecl	ret with no immediate -- caller pops arguments
+CameraControl_Init	0x004E7C50	cdecl	ret with no immediate -- caller pops arguments
+GlowTask_Init	0x004E9480	cdecl	ret with no immediate -- caller pops arguments
+FlashTask_Init	0x00530A80	cdecl	ret with no immediate -- caller pops arguments
+HumanAI_NewMoveItem	0x00452080	cdecl	ret at 0x004520B5 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+ComputerObjectives_Init	0x00468E20	cdecl	c3 at 0x00468E8E -- bare ret, the caller pops the leftover words (void ComputerObjectives_Init(void))
+ComputerLog_Open	0x004688B0	cdecl	c3 at 0x0046891E -- bare ret, the caller pops the leftover words (void ComputerLog_Open(void))
+GameScreen_Init	0x004851B0	cdecl	c3 at 0x0048521E -- bare ret, the caller pops the leftover words (void GameScreen_Init(void))
+Shadow_Open	0x004E0950	cdecl	c3 at 0x004E09B4 -- bare ret, the caller pops the leftover words (void Shadow_Open(void))
 ParticleSystem_IsVisible	0x00530F20	cdecl	c3 at 0x00531029 -- `ret` with no immediate, cdecl
 SplinePath_GetTangent	0x0051A370	cdecl	c3 at 0x0051A49A -- `ret` with no immediate, cdecl
 HumanPlayer_BodyLeanRun	0x0040DFC0	cdecl	c3 at 0x0040E295 -- `ret` with no immediate, cdecl

@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1110 |
-| - oracle bucket | 1110 |
+| VERIFIED (total) | 1120 |
+| - oracle bucket | 1120 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1110 |
+| VERIFIED | 1120 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12440,24 +12440,24 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/camera/CameraControl_Init.c`
 - Test: `tests/native/test_CameraControl_Init.py::test_CameraControl_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 004E7C50 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent and 0x2c and the name 0x54d978 to Task_New_type (0x401900) with pool_count 0 (leftover stack word), stores the returned type at 0x54d974, then registers slot 1 (0x4e7c90 CameraControl_Run) and slot 2 (0x4d3710 Task_Nothing) through TaskType_SetHandler2. The decompiled body built the type from extraOutVar<<16 | global&0xffff and passed bare names; the body now passes the 16-bit global, pool_count 0 and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_CameraControl_Init.py seeds the root type global 0x0054F928 to 0x0181 (root path, type index 0), then compares the type global 0x0054D974, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 1 and 2.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E7C50: US retail disassembly inspected for CameraControl_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the camera-control type global state and compares the resulting type and handler table.
+- Observables compared: type/render globals and the TaskType_New call are compared between retail and C11.
+- Side effects: creates the camera-control task type and installs its two handler table slots.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `FlashTask_Init` @ `0x00530A80`
 
 - Source: `src/misc/FlashTask_Init.c`
 - Test: `tests/native/test_FlashTask_Init.py::test_FlashTask_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 00530A80 pushes 0,2 and calls Task_GetRootType, then TaskType_New(name 0x54f7a4, size 0x88, parent from 0x54f7a0 context) with the fourth argument read from the leftover stack word 2 (so a two-entry pool), stores the type at 0x54f7a0, registers slot 2 (0x530c40 FlashTask_Delete) and slot 1 (0x530ad0 FlashTask_LoadParameters) via TaskType_SetHandler2 and sets byte 0x00A845EC to 1. The decompiled body built the type from extraOutVar and dropped the pool count; the body now passes pool_count 2 and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_FlashTask_Init.py seeds the root type global 0x0054F928 to 0x0181 and compares the type global 0x0054F7A0, the flash flag, the deterministic type-entry fields (name, size, parent, pool scalar parameters, flags, mask) and the handler rows/flags for slots 1 and 2. The two pool pointers name each side own arena and are not compared.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00530A80: US retail disassembly inspected for FlashTask_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the flash-task type global state and compares the resulting type and flash flag.
+- Observables compared: type/flag globals and the TaskType_New call are compared between retail and C11.
+- Side effects: creates the flash task type, installs its two handler slots, and sets the flash flag.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `FreeCamera_Init` @ `0x005310E0`
@@ -12788,12 +12788,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fx/GlowTask_Init.c`
 - Test: `tests/native/test_GlowTask_Init.py::test_GlowTask_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 004E9480 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x20 and name 0x54da54 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54da50, then pushes callback 0x4e94d0 (GlowTask_Draw), calls the no-argument Screen_GetDrawEvent (0x4E7530) for the slot and calls TaskType_SetHandler2 (0x401530) with type, slot and the pushed callback; slot 2 is registered with 0x4d3710 (Task_Nothing). The decompiled body dropped the callback argument and built the second slot type from extraOutVar<<16 | global&0xffff; the body now passes the 16-bit global and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_GlowTask_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw event global 0x005488C8 to slot 7, then compares the type global 0x0054DA50, the deterministic type-table fields at 0x00AF5EE0, and the handler rows/flags for slots 7 and 2.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E9480: US retail disassembly inspected for GlowTask_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the glow-task type global state and compares the resulting type and handler table.
+- Observables compared: type/render globals and the TaskType_New call are compared between retail and C11.
+- Side effects: creates the glow task type and installs its two handler table slots.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `SoundSysMicrophone_Init` @ `0x004EBC60`
@@ -13324,6 +13324,126 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the layouts the pool globals produce are compared; memory the fixture never seeds is not compared.; EFLAGS are not compared by the harness.
 - Notes: Body fix for the takes-func-ptr bucket: the bare callback names BoneObj_GetOrientationCB and BoneObj_FreeOrientation were replaced by (void *)igi_ptr((uintptr_t)igi_guest_function("Name")), the 32-bit guest addresses retail pushes at 0x004D572D and 0x004D5726 before calling BoneObj_SetBlendSource (0x004D4750).
 
+### `Matrix_SetRotZ` @ `0x004B3BE0`
+
+- Source: `src/core/Matrix_SetRotZ.c`
+- Test: `tests/native/test_Matrix_SetRotZ.py::test_Matrix_SetRotZ_builds_the_z_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3BE0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.
+- Observables compared: ten matrix floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BackgroundFX_SetTransform` @ `0x004192E0`
+
+- Source: `src/fx/BackgroundFX_SetTransform.c`
+- Test: `tests/native/test_BackgroundFX_SetTransform.py::test_BackgroundFX_SetTransform_builds_the_background_transform_quad`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004192E0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x20-byte transform block filled with 0xA5 and angle/scale/texture/type float bits (0/2/0.25/3 and 1/0.5/1.5/-1).
+- Observables compared: seven stored floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Body_SetMass` @ `0x004EC5E0`
+
+- Source: `src/human/Body_SetMass.c`
+- Test: `tests/native/test_Body_SetMass.py::test_Body_SetMass_stores_mass_reciprocals_and_resets_the_body`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EC5E0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x70-byte body block filled with 0xA5 and two mass/inertia argument sets passed as float bits.
+- Observables compared: five stored floats, cleared body fields
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Body_SetBox` @ `0x004ECED0`
+
+- Source: `src/human/Body_SetBox.c`
+- Test: `tests/native/test_Body_SetBox.py::test_Body_SetBox_derives_box_inertia_and_sets_the_mass`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECED0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x70-byte body block filled with 0xA5 and two mass/dimension argument sets passed as float bits.
+- Observables compared: stored mass and reciprocals, cleared body fields
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `CamTask_Init` @ `0x00530220`
+
+- Source: `src/camera/CamTask_Init.c`
+- Test: `tests/native/test_CamTask_Init.py::test_CamTask_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00530220: US retail 0x00530220 CamTask_Init: calls Task_GetRootType, then TaskType_New with five stack arguments and stores the result..
+- Fixture provenance: Seeds the CamTask result global 0x0054F768 and guards it against zeroed state.
+- Observables compared: CamTask_Init writes the new task type through 0x0054F768; retail and C11 executions are compared.
+- Side effects: resolves the root task type and creates the camera task type with five stack arguments.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `HumanAI_NewMoveItem` @ `0x00452080`
+
+- Source: `src/human/HumanAI_NewMoveItem.c`
+- Test: `tests/native/test_HumanAI_NewMoveItem.py::test_HumanAI_NewMoveItem`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00452080: retail takes the node named by the global at 0x0058A9C8, returns NULL when its next pointer is zero, otherwise unlinks it with List_Remove, clears its two link words and appends it to the list at humanAI+0xE0 with List_AddTail; the decompiled body held the node in a raw pointer (ptrVal1 = globalData_0058a9c8) and was rewritten to guest addresses with igi_ptr().
+- Fixture provenance: tests/native/test_HumanAI_NewMoveItem.py seeds a 0x200-byte human block with its list head at +0xE0, a doubly linked three-node ring, and the free-item global at 0x0058A9C8; sweeps an unlinked node (the NULL refusal) and a linked node (the unlink-and-append path).
+- Observables compared: the return (eax, the node pointer or NULL) versus retail, the human list head and the node links for byte for byte versus retail, eflags after the call (not compared by the harness)
+- Side effects: the node is unlinked from its old neighbours and appended to the human list at +0xE0
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal1 = globalData_0058a9c8).
+
+### `ComputerLog_Open` @ `0x004688B0`
+
+- Source: `src/menu/ComputerLog_Open.c`
+- Test: `tests/native/test_ComputerLog_Open.py::test_ComputerLog_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004688B0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x24 and name 0x53F6E4 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BDC98, then registers slot 0 (0x468920 ComputerLog_Create), slot 1 (0x488700 SubLevel_Run), slot 2 (0x468BB0 ComputerLog_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x468BC0 (ComputerLog_Draw). The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerLog_Open.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BDC98, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; these four only register handlers
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerObjectives_Init` @ `0x00468E20`
+
+- Source: `src/menu/ComputerObjectives_Init.c`
+- Test: `tests/native/test_ComputerObjectives_Init.py::test_ComputerObjectives_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00468E20 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x38 and name 0x53F700 to TaskType_New (0x401900) with pool_count 0 (leftover stack zero) and stores the type at 0x5BDD70, then registers slot 0 (0x468E90 ComputerObjectives_Create), slot 1 (0x488700 SubLevel_Run), slot 2 (0x4D3710 Task_Nothing) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x469110 (ComputerObjectives_Draw). The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerObjectives_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BDD70, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; these four only register handlers
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `GameScreen_Init` @ `0x004851B0`
+
+- Source: `src/core/GameScreen_Init.c`
+- Test: `tests/native/test_GameScreen_Init.py::test_GameScreen_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004851B0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x28 and name 0x540A80 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5C8A28, then registers slot 0 (0x485220 GameScreen_Create), slot 1 (0x488700 SubLevel_Run), slot 2 (0x4D3710 Task_Nothing) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424280 (MenuWindow_Draw). The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_GameScreen_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005C8A28, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; these four only register handlers
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Shadow_Open` @ `0x004E0950`
+
+- Source: `src/misc/Shadow_Open.c`
+- Test: `tests/native/test_Shadow_Open.py::test_Shadow_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004E0950 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x124 and name 0x548740 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x00A5E36C, pushes 0x4E09D0 (Shadow_MagicObjEnterHandler) and calls RigidDynCubeObj_GetEvent2 (0x4C56F0) before TaskType_SetHandler (0x401400), then registers slot 1 (0x4D3710 Task_Nothing) and slot 2 (0x4E09C0 Shadow_Delete) through TaskType_SetHandler2 (0x401530). The decompiled body dropped the enter callback and built the slot types from extraOutVar<<16 | global&0xffff; the body now passes the getter slot and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Shadow_Open.py seeds the root type global 0x0054F928 to 0x0181 and the enter-event byte 0x00547F3E to slot 0x0C, then compares the type global 0x00A5E36C, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0x0C, 1 and 2.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; these four only register handlers
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
 ### `ParticleSystem_IsVisible` @ `0x00530F20`
 
 - Source: `src/fx/ParticleSystem_IsVisible.c`
@@ -13498,7 +13618,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2507 retail-evidenced functions; only the entries
+1. Manually inspect the 2517 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
