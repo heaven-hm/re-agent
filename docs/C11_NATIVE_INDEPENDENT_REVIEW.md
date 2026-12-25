@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1143 |
-| - oracle bucket | 1143 |
+| VERIFIED (total) | 1144 |
+| - oracle bucket | 1144 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1143 |
+| VERIFIED | 1144 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13792,6 +13792,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One append after one existing row.
 - Notes: 
 
+### `MenuFrame_Update` @ `0x004225F0`
+
+- Source: `src/menu/MenuFrame_Update.c`
+- Test: `tests/native/test_MenuFrame_Update.py::test_MenuFrame_Update_updates_frame_through_handler`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the menu type global, the handler table entry at 0xA96AE0, and a 0x100-byte frame block; watches the full frame.
+- Observables compared: eax (0xdc) versus retail, handler invocation effect at frame+0x94, cleared fields and dimensions
+- Side effects: none observed
+- Test result: 
+- Limitations: Single menu type and handler.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13894,7 +13906,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2540 retail-evidenced functions; only the entries
+1. Manually inspect the 2541 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
