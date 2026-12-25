@@ -1066,3 +1066,5 @@ CutScene_UnwrapAngles	0x004F4940	cdecl	c3 at 0x004F4AFF -- `ret` with no immedia
 BoneObj_LerpVec	0x004D3160	cdecl	c3 at 0x004D31BE -- `ret` with no immediate, cdecl
 BandFilter_SetColor	0x004A2800	cdecl	c3 at 0x004A288E -- `ret` with no immediate, cdecl
 TerrainMesh_SetFog	0x0050FD20	cdecl	c3 at 0x0050FE16 -- `ret` with no immediate, cdecl
+Display_Snapshot	0x00491D80	cdecl	c3 at 0x00491DA1 -- `ret` with no immediate, cdecl (void Display_Snapshot(void * dataPtr))
+HumanAI_SendSimple	0x00450D80	cdecl	c3 at 0x00450DB3 -- `ret` with no immediate, cdecl (uint32_t HumanAI_SendSimple(uint32_t task, uint32_t type, uint32_t flags)); eax is the callee residual, held by tools/ret_mask_holds.txt
