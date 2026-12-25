@@ -1,0 +1,153 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ControlsMenu_GetKeyValue_returns_the_configured_key-0",
+   "expected": {
+    "eax": 28672,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5466552,
+      "bytes": "007000000170000002700000037000000470000005700000067000000770000008700000097000000a7000000b7000000c7000000d7000000e7000000f700000107000001170000012700000137000001470000015700000167000001770000018700000197000001a7000001b7000001c7000001d7000001e7000001f700000207000002170000022700000237000002470000025700000267000002770000028700000297000002a7000002b7000002c7000002d7000002e7000002f700000307000003170000032700000337000003470000035700000367000003770000038700000397000003a7000003b7000003c7000003d7000003e7000003f7000004070000041700000427000004370000044700000457000004670000047700000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1988db00d586fab2f40844956f2c1fe023bbbd40950704d78a5fc1a3f7946f39",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5466552,
+      "bytes": "007000000170000002700000037000000470000005700000067000000770000008700000097000000a7000000b7000000c7000000d7000000e7000000f700000107000001170000012700000137000001470000015700000167000001770000018700000197000001a7000001b7000001c7000001d7000001e7000001f700000207000002170000022700000237000002470000025700000267000002770000028700000297000002a7000002b7000002c7000002d7000002e7000002f700000307000003170000032700000337000003470000035700000367000003770000038700000397000003a7000003b7000003c7000003d7000003e7000003f7000004070000041700000427000004370000044700000457000004670000047700000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ControlsMenu_GetKeyValue:0",
+    "test_node": "tests/native/test_ControlsMenu_GetKeyValue.py::test_ControlsMenu_GetKeyValue_returns_the_configured_key"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ControlsMenu_GetKeyValue_returns_the_configured_key-1",
+   "expected": {
+    "eax": 28690,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5466552,
+      "bytes": "007000000170000002700000037000000470000005700000067000000770000008700000097000000a7000000b7000000c7000000d7000000e7000000f700000107000001170000012700000137000001470000015700000167000001770000018700000197000001a7000001b7000001c7000001d7000001e7000001f700000207000002170000022700000237000002470000025700000267000002770000028700000297000002a7000002b7000002c7000002d7000002e7000002f700000307000003170000032700000337000003470000035700000367000003770000038700000397000003a7000003b7000003c7000003d7000003e7000003f7000004070000041700000427000004370000044700000457000004670000047700000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4c425326b2549dca0bdcd23d4f6e60472cbd198ce99a286f7287becf40320808",
+   "inputs": {
+    "args": [
+     2
+    ],
+    "mem": [
+     {
+      "addr": 5466552,
+      "bytes": "007000000170000002700000037000000470000005700000067000000770000008700000097000000a7000000b7000000c7000000d7000000e7000000f700000107000001170000012700000137000001470000015700000167000001770000018700000197000001a7000001b7000001c7000001d7000001e7000001f700000207000002170000022700000237000002470000025700000267000002770000028700000297000002a7000002b7000002c7000002d7000002e7000002f700000307000003170000032700000337000003470000035700000367000003770000038700000397000003a7000003b7000003c7000003d7000003e7000003f7000004070000041700000427000004370000044700000457000004670000047700000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ControlsMenu_GetKeyValue:1",
+    "test_node": "tests/native/test_ControlsMenu_GetKeyValue.py::test_ControlsMenu_GetKeyValue_returns_the_configured_key"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ControlsMenu_GetKeyValue_returns_the_configured_key-2",
+   "expected": {
+    "eax": 28735,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5466552,
+      "bytes": "007000000170000002700000037000000470000005700000067000000770000008700000097000000a7000000b7000000c7000000d7000000e7000000f700000107000001170000012700000137000001470000015700000167000001770000018700000197000001a7000001b7000001c7000001d7000001e7000001f700000207000002170000022700000237000002470000025700000267000002770000028700000297000002a7000002b7000002c7000002d7000002e7000002f700000307000003170000032700000337000003470000035700000367000003770000038700000397000003a7000003b7000003c7000003d7000003e7000003f7000004070000041700000427000004370000044700000457000004670000047700000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "99ff0e7bfd3aee92564f2763362b01a01b83175e4215ef16292828356f2fea9e",
+   "inputs": {
+    "args": [
+     7
+    ],
+    "mem": [
+     {
+      "addr": 5466552,
+      "bytes": "007000000170000002700000037000000470000005700000067000000770000008700000097000000a7000000b7000000c7000000d7000000e7000000f700000107000001170000012700000137000001470000015700000167000001770000018700000197000001a7000001b7000001c7000001d7000001e7000001f700000207000002170000022700000237000002470000025700000267000002770000028700000297000002a7000002b7000002c7000002d7000002e7000002f700000307000003170000032700000337000003470000035700000367000003770000038700000397000003a7000003b7000003c7000003d7000003e7000003f7000004070000041700000427000004370000044700000457000004670000047700000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ControlsMenu_GetKeyValue:2",
+    "test_node": "tests/native/test_ControlsMenu_GetKeyValue.py::test_ControlsMenu_GetKeyValue_returns_the_configured_key"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "05d7d7c98a0b86465975dcb06bf5f1171e0b67808f2d8f603eab095be7031e7e",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:05:31Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "c250ebb42ea7f1f263c0d664b116a18aba86eca8326908c17e68cbf52fd9bc88",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@76625bdc9"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4337792,
+  "arg_is_ptr": [],
+  "module": "menu",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/menu/ControlsMenu_GetKeyValue.c",
+  "symbol": "ControlsMenu_GetKeyValue"
+ }
+}

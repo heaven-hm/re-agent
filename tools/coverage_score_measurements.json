@@ -1,7 +1,7 @@
 {
- "committed_sha256": "e46acbd9df74036e802e27447494666c23888d68d5ab2c1097be20a162aa3e67",
+ "committed_sha256": "67b10b4bc86e20b5517e97ca361fc6477f6d25ed679187eb5ce48a1ac649a344",
  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
- "measurement_commit": "5c39909fb55fc3a839ab15e3f2201d1762510dd4",
+ "measurement_commit": "76625bdc9ac67be1e304b53fe289062094f8e333",
  "natives": {
   "AIAction_Activate": {
    "address": 4510752,
@@ -14099,16 +14099,16 @@
     "argument_cells": {
      "0": {
       "alias_or_unaligned": false,
-      "null": true,
+      "null": false,
       "valid": true
      },
      "1": {
-      "-1": true,
+      "-1": false,
       "0": false,
-      "1": false,
+      "1": true,
       "max": false,
       "min": false,
-      "typical": true
+      "typical": false
      },
      "2": {
       "-1": false,
@@ -14116,14 +14116,13 @@
       "1": true,
       "max": false,
       "min": false,
-      "typical": true
+      "typical": false
      }
     },
     "asserted_eax": [
-     0,
      1
     ],
-    "cases": 8,
+    "cases": 1,
     "executed_blocks": [
      5076208,
      5076216,
@@ -14131,8 +14130,7 @@
      5076233,
      5076245,
      5076261,
-     5076269,
-     5076287
+     5076269
     ],
     "fault_asserted_inputs": [],
     "recording_errors": []
@@ -14140,7 +14138,7 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "f2bc58adcc5b46c1"
+     "c46de26795845b40"
     ]
    },
    "module": "anim",
@@ -14148,17 +14146,17 @@
    "ret_mask": 4294967295,
    "sweep": {
     "distinct_eax": [
-     0
+     0,
+     1
     ],
-    "fault": 3,
+    "fault": 2,
     "fault_inputs": [
-     "422a553ddde0b795",
-     "b50cebc2d342b1df",
-     "c1ae6a6ca7f37812"
+     "06ebddac1e23bb67",
+     "922cc950d8ccb945"
     ],
-    "ok": 28,
+    "ok": 30,
     "timeout": 0,
-    "unsupported": 1
+    "unsupported": 0
    },
    "symbol": "Anim_Exists"
   },
@@ -22094,47 +22092,90 @@
      "0": {
       "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
       "-1": false,
-      "0": false,
+      "0": true,
       "1": false,
       "max": false,
       "min": false,
       "typical": false
      }
     },
-    "asserted_eax": [],
-    "cases": 0,
-    "executed_blocks": [],
+    "asserted_eax": [
+     0
+    ],
+    "cases": 3,
+    "executed_blocks": [
+     5059648,
+     5059664,
+     5059676,
+     5059680,
+     5059700,
+     5059709,
+     5059720,
+     5059729,
+     5059732,
+     5059744,
+     5059784,
+     5059792,
+     5059813,
+     5059821,
+     5059842,
+     5059922,
+     5060192,
+     5060216,
+     5060310,
+     5060384
+    ],
     "fault_asserted_inputs": [],
     "recording_errors": []
    },
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "67537180e2f7009e",
-     "95a8a974b9784726"
+     "c22c5d1e130f893c",
+     "dc534ed03f482172"
     ]
    },
    "module": "anim",
    "nargs": 2,
    "ret_mask": 0,
    "sweep": {
-    "distinct_eax": [],
-    "fault": 12,
-    "fault_inputs": [
-     "57744bef7d341e4c",
-     "66743247c46429e7",
-     "67537180e2f7009e",
-     "8581d724056d5599",
-     "8eecb3bac56db10f",
-     "95a8a974b9784726",
-     "f98b0ebdf9da770c"
+    "distinct_eax": [
+     0
     ],
-    "ok": 0,
-    "timeout": 20,
+    "fault": 26,
+    "fault_inputs": [
+     "0991ec7f0bf21254",
+     "0bb2bc9746683ef6",
+     "2ceeb9e223d08d5a",
+     "3112777d2c8c2b22",
+     "44586174c9b11bf7",
+     "44a47ba212bee04c",
+     "4a19424f8a71e343",
+     "577357005d0e21a4",
+     "658122aefb40e9f8",
+     "7c9f0ca2ebf447a2",
+     "91111f73165d5630",
+     "97a4e6fc598a2fbc",
+     "9eff80a2515472a1",
+     "b3939a7f8e26905f",
+     "b69fb77caaadd4e7",
+     "b7488a57dc31d7e7",
+     "bd6d6950fbc54dcf",
+     "c22c5d1e130f893c",
+     "d0208b41f08194dd",
+     "d3804fc990f4e6d9",
+     "dc534ed03f482172",
+     "eda407b17ae168e8",
+     "f14fbc999546d3d1",
+     "f645562bf8ffeab0",
+     "fffaaec9a730fb9e"
+    ],
+    "ok": 5,
+    "timeout": 1,
     "unsupported": 0
    },
    "symbol": "BoneObj_DeleteBlendNodeBranch"
@@ -31543,6 +31584,188 @@
    },
    "symbol": "ComputerLog_Shutdown"
   },
+  "ComputerMap_ClampCamera": {
+   "address": 4628992,
+   "arg_is_ptr": [],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4628992,
+     "last": "je",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4629191
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4629010
+      }
+     ]
+    },
+    {
+     "addr": 4629010,
+     "last": "je",
+     "n_instr": 20,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4629090
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4629086
+      }
+     ]
+    },
+    {
+     "addr": 4629086,
+     "last": "fst",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4629090
+      }
+     ]
+    },
+    {
+     "addr": 4629090,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4629121
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4629105
+      }
+     ]
+    },
+    {
+     "addr": 4629105,
+     "last": "mov",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4629121
+      }
+     ]
+    },
+    {
+     "addr": 4629121,
+     "last": "je",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4629140
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4629134
+      }
+     ]
+    },
+    {
+     "addr": 4629134,
+     "last": "fld",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4629140
+      }
+     ]
+    },
+    {
+     "addr": 4629140,
+     "last": "jne",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4629157
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4629151
+      }
+     ]
+    },
+    {
+     "addr": 4629151,
+     "last": "fld",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4629157
+      }
+     ]
+    },
+    {
+     "addr": 4629157,
+     "last": "fstp",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4629191
+      }
+     ]
+    },
+    {
+     "addr": 4629191,
+     "last": "ret",
+     "n_instr": 2,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {},
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4616032,
+     4616041,
+     4616045,
+     4628992,
+     4629000,
+     4629010,
+     4629090,
+     4629105,
+     4629134,
+     4629157,
+     4629191
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 0,
+    "fault_inputs": []
+   },
+   "module": "menu",
+   "nargs": 0,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 0,
+    "fault_inputs": [],
+    "ok": 32,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "ComputerMap_ClampCamera"
+  },
   "ComputerMap_ClearTarget": {
    "address": 4628640,
    "arg_is_ptr": [
@@ -36146,6 +36369,157 @@
     "unsupported": 0
    },
    "symbol": "ConditionalSound_Reset"
+  },
+  "ConditionalSound_UpdatePlaying": {
+   "address": 4346592,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4346592,
+     "last": "je",
+     "n_instr": 6,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4346645
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4346608
+      }
+     ]
+    },
+    {
+     "addr": 4346608,
+     "last": "je",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4346677
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4346633
+      }
+     ]
+    },
+    {
+     "addr": 4346633,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    },
+    {
+     "addr": 4346645,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4346677
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4346655
+      }
+     ]
+    },
+    {
+     "addr": 4346655,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4346670
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4346660
+      }
+     ]
+    },
+    {
+     "addr": 4346660,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    },
+    {
+     "addr": 4346670,
+     "last": "mov",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4346677
+      }
+     ]
+    },
+    {
+     "addr": 4346677,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 4,
+    "executed_blocks": [
+     4346592,
+     4346608,
+     4346620,
+     4346645,
+     4346655,
+     4346660,
+     4346670,
+     4346677,
+     5140384,
+     5140424
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "465d97be47c27855",
+     "e7ba7779c65407d1"
+    ]
+   },
+   "module": "sound",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 10,
+    "fault_inputs": [
+     "4f4dc3f7b95f5c8e",
+     "5f235e411029628b",
+     "ad1a47299440e165",
+     "b6dbfa64a345c5b9",
+     "e7ba7779c65407d1"
+    ],
+    "ok": 21,
+    "timeout": 0,
+    "unsupported": 1
+   },
+   "symbol": "ConditionalSound_UpdatePlaying"
   },
   "Config_AddDisplayMode": {
    "address": 4211600,
@@ -42655,6 +43029,70 @@
     "unsupported": 0
    },
    "symbol": "D3DTex_Shutdown"
+  },
+  "D3DTex_Unregister": {
+   "address": 5282080,
+   "arg_is_ptr": [],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4986752,
+     "last": "",
+     "n_instr": 1,
+     "succ": []
+    },
+    {
+     "addr": 5282080,
+     "last": "jmp",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4986752
+      }
+     ]
+    }
+   ],
+   "committed": {
+    "argument_cells": {},
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4876880,
+     4913504,
+     4918128,
+     4918141,
+     4918544,
+     4918575,
+     4918581,
+     4986752,
+     5282080,
+     5282085,
+     5291376,
+     5291386
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 0,
+    "fault_inputs": []
+   },
+   "module": "core",
+   "nargs": 0,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [],
+    "fault": 32,
+    "fault_inputs": [
+     "f477b394d9eb7eeb"
+    ],
+    "ok": 0,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "D3DTex_Unregister"
   },
   "DDraw_GetErrorString": {
    "address": 4795360,
@@ -66818,8 +67256,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "112c81d7080dcf2d",
-     "95c05807dedd95a9"
+     "3e684cad4801cfed",
+     "f50bd5dbb2a57db8"
     ]
    },
    "module": "misc",
@@ -66831,8 +67269,8 @@
     ],
     "fault": 11,
     "fault_inputs": [
-     "112c81d7080dcf2d",
-     "95c05807dedd95a9"
+     "3e684cad4801cfed",
+     "f50bd5dbb2a57db8"
     ],
     "ok": 19,
     "timeout": 0,
@@ -73583,6 +74021,78 @@
    },
    "symbol": "GunShot_Release"
   },
+  "GunShot_SetMuzzlePos": {
+   "address": 4698736,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4698736,
+     "last": "ret",
+     "n_instr": 10,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4698736,
+     4698754,
+     4698756
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "26952685601478db",
+     "30ccde12e1c5113c",
+     "8a52c9d245268581",
+     "e1ac19a086192296"
+    ]
+   },
+   "module": "weapon",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 15,
+    "fault_inputs": [
+     "0d07c3e52f789925",
+     "1374d32101b9a73a",
+     "1b3437984a6c2680",
+     "26952685601478db",
+     "8ca8a4148427d471",
+     "8eaac349b2b41d58",
+     "d2d1e6c3dd94de72",
+     "e1ac19a086192296"
+    ],
+    "ok": 17,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "GunShot_SetMuzzlePos"
+  },
   "GunShot_UpdateTrails": {
    "address": 4703584,
    "arg_is_ptr": [
@@ -78071,8 +78581,8 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "86bfb6d92bea9041"
+     "0378097d06f69c43",
+     "5c812e59f31c17ba"
     ]
    },
    "module": "hitzone",
@@ -78084,12 +78594,12 @@
     ],
     "fault": 13,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "3fa4f5de6f0afa3b",
-     "86bfb6d92bea9041",
-     "880bc83df34b9b74",
-     "c4a31f5d1ea51799",
-     "cdf7f8f5cdd2a336"
+     "0378097d06f69c43",
+     "2cfedf064e048738",
+     "5c812e59f31c17ba",
+     "5eb01818a4c206e9",
+     "cfe311e28f72f581",
+     "d85ab4b363c27810"
     ],
     "ok": 19,
     "timeout": 0,
@@ -78912,6 +79422,100 @@
    },
    "symbol": "HumanAI_AllocParam"
   },
+  "HumanAI_ClearMoveQueue": {
+   "address": 4521856,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4521856,
+     "last": "je",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4521915
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4521874
+      }
+     ]
+    },
+    {
+     "addr": 4521874,
+     "last": "jne",
+     "n_instr": 12,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4521874
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4521915
+      }
+     ]
+    },
+    {
+     "addr": 4521915,
+     "last": "ret",
+     "n_instr": 3,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4521856,
+     4521874,
+     4521880,
+     4521904,
+     4521915,
+     4913392,
+     4913504
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "45fe3ed71280c806",
+     "aa3da8595b1d36e1"
+    ]
+   },
+   "module": "human",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 11,
+    "fault_inputs": [
+     "45fe3ed71280c806",
+     "51b91bebf7c1f08f",
+     "5b22a2912e08a54a",
+     "aa3da8595b1d36e1"
+    ],
+    "ok": 18,
+    "timeout": 0,
+    "unsupported": 3
+   },
+   "symbol": "HumanAI_ClearMoveQueue"
+  },
   "HumanAI_FindFreeAction": {
    "address": 4525536,
    "arg_is_ptr": [
@@ -79495,6 +80099,114 @@
     "unsupported": 0
    },
    "symbol": "HumanAI_GetTarget"
+  },
+  "HumanAI_GetTargetPos": {
+   "address": 4526976,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4526976,
+     "last": "je",
+     "n_instr": 24,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4527057
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4527043
+      }
+     ]
+    },
+    {
+     "addr": 4527043,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    },
+    {
+     "addr": 4527057,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4526976,
+     4527001,
+     4527014,
+     4527016,
+     4527033,
+     4527043,
+     4527057,
+     4600192,
+     4994112
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "5725bf31687ff72f",
+     "6c32e21218bc9ea3",
+     "725d223b5e858b75",
+     "ca298324dd46f4c1"
+    ]
+   },
+   "module": "human",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 18,
+    "fault_inputs": [
+     "1bbfb564a0be8ad3",
+     "1de8d42a66baed3d",
+     "225cfbe08c155b20",
+     "2fc6e3b91307c3a1",
+     "5bfced475aa1e153",
+     "6aef788f60054a84",
+     "751270cbc6eb5028",
+     "7adb8f7114a560c8",
+     "91e52c8d55520f98",
+     "9864838a6dc1f717",
+     "a89dc332fe97a779",
+     "b8271ff372260504",
+     "beea4c7130db77c2",
+     "c3671e769be49525",
+     "ca2397d48d7a88e3",
+     "ca298324dd46f4c1",
+     "e634113537bbf934"
+    ],
+    "ok": 14,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "HumanAI_GetTargetPos"
   },
   "HumanAI_GetTopAction": {
    "address": 4525504,
@@ -86886,6 +87598,77 @@
    },
    "symbol": "HumanPlayer_WeaponWaitRun"
   },
+  "HumanPlayer_ZiplineUpdate": {
+   "address": 4251376,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4251376,
+     "last": "ret",
+     "n_instr": 33,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4251376,
+     4251388,
+     4601568,
+     4601586
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "3524a4db9f2fd539",
+     "784d968849a1f092"
+    ]
+   },
+   "module": "human",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 8,
+    "fault_inputs": [
+     "25cb8d9efc6faab7",
+     "490e63c75d036ca0",
+     "5569d8b894364c5b",
+     "6d482aa49572d35d",
+     "c577fa442ef3067f",
+     "d8bec745424960f5",
+     "f18d5ab01b73f43a",
+     "f94371d2f471f540"
+    ],
+    "ok": 24,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "HumanPlayer_ZiplineUpdate"
+  },
   "HumanState_Update17": {
    "address": 4237872,
    "arg_is_ptr": [
@@ -89224,6 +90007,83 @@
    },
    "symbol": "Human_DeadRun"
   },
+  "Human_DetectInfoHandler": {
+   "address": 4587056,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4587056,
+     "last": "ret",
+     "n_instr": 18,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4587056,
+     4587061,
+     4587113,
+     4600192,
+     4604496,
+     4610080,
+     4610110,
+     4610131
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "55693c504210935d",
+     "6e334cc60ba845de",
+     "8038fec6d7a925ae",
+     "ac693ca0bd9bea1d"
+    ]
+   },
+   "module": "human",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 10,
+    "fault_inputs": [
+     "0e1db7c82ac02f88",
+     "0e3a978953bff7c6",
+     "32a8c0ba31882cd3",
+     "4512f66f80b296a8",
+     "61ba76edab903644",
+     "8038fec6d7a925ae",
+     "a646c5d09ca2f7dd",
+     "bd1b98e3e868d758"
+    ],
+    "ok": 22,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Human_DetectInfoHandler"
+  },
   "Human_DisableCollision": {
    "address": 4601200,
    "arg_is_ptr": [
@@ -90073,6 +90933,111 @@
     "unsupported": 0
    },
    "symbol": "Human_GetEvent1"
+  },
+  "Human_GetEyePos": {
+   "address": 4610080,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4610080,
+     "last": "je",
+     "n_instr": 11,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4610131
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4610117
+      }
+     ]
+    },
+    {
+     "addr": 4610117,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4610131
+      }
+     ]
+    },
+    {
+     "addr": 4610131,
+     "last": "ret",
+     "n_instr": 14,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4600192,
+     4610080,
+     4610110,
+     4610117,
+     4610131
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "5885792bd6f7842b",
+     "5fe38052f46f17d7",
+     "680122a9e4eaef0a",
+     "ea6b50e7144efacd"
+    ]
+   },
+   "module": "human",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 21,
+    "fault_inputs": [
+     "2a10d6d778cddb0b",
+     "4c75cb797fd7c3e1",
+     "53f7f1434e5f3331",
+     "5fe38052f46f17d7",
+     "60bd494d7fb1d635",
+     "680122a9e4eaef0a",
+     "7415ec7654d83ec9",
+     "8e049d4b773b8172",
+     "a0655896e3843c33",
+     "a716ecbbb30052bf",
+     "c129b94833b09c4e",
+     "d065b01de3fe59fa",
+     "ff03212d11e9119d"
+    ],
+    "ok": 11,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Human_GetEyePos"
   },
   "Human_GetGround": {
    "address": 4601472,
@@ -100640,7 +101605,7 @@
      }
     },
     "asserted_eax": [
-     33554433
+     4661
     ],
     "cases": 1,
     "executed_blocks": [
@@ -100652,8 +101617,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "112c81d7080dcf2d",
-     "95c05807dedd95a9"
+     "8a49c3c26c3459a6",
+     "8dd6938aa95d437f"
     ]
    },
    "module": "script",
@@ -100661,12 +101626,12 @@
    "ret_mask": 4294967295,
    "sweep": {
     "distinct_eax": [
-     33554433
+     4661
     ],
     "fault": 10,
     "fault_inputs": [
-     "112c81d7080dcf2d",
-     "95c05807dedd95a9"
+     "8a49c3c26c3459a6",
+     "8dd6938aa95d437f"
     ],
     "ok": 19,
     "timeout": 0,
@@ -100752,7 +101717,7 @@
      }
     },
     "asserted_eax": [
-     33554432
+     4660
     ],
     "cases": 1,
     "executed_blocks": [
@@ -100764,8 +101729,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "112c81d7080dcf2d",
-     "95c05807dedd95a9"
+     "8a49c3c26c3459a6",
+     "8dd6938aa95d437f"
     ]
    },
    "module": "script",
@@ -100773,12 +101738,12 @@
    "ret_mask": 4294967295,
    "sweep": {
     "distinct_eax": [
-     33554432
+     4660
     ],
     "fault": 14,
     "fault_inputs": [
-     "112c81d7080dcf2d",
-     "95c05807dedd95a9"
+     "8a49c3c26c3459a6",
+     "8dd6938aa95d437f"
     ],
     "ok": 14,
     "timeout": 0,
@@ -101015,6 +101980,63 @@
     "unsupported": 0
    },
    "symbol": "Light_Close"
+  },
+  "Light_GetActive": {
+   "address": 5089824,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5089824,
+     "last": "ret",
+     "n_instr": 17,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     11540992
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     5089824,
+     5089853
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "1fd8eb89963b2f71",
+     "90a48c27beb35e5e"
+    ]
+   },
+   "module": "light",
+   "nargs": 1,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     11540992
+    ],
+    "fault": 5,
+    "fault_inputs": [
+     "1fd8eb89963b2f71",
+     "90a48c27beb35e5e"
+    ],
+    "ok": 27,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Light_GetActive"
   },
   "Light_Open": {
    "address": 5089408,
@@ -103638,7 +104660,7 @@
     "asserted_eax": [
      0
     ],
-    "cases": 3,
+    "cases": 1,
     "executed_blocks": [
      4913504
     ],
@@ -103648,8 +104670,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "79df01c0c9c0bc8a",
-     "a984fcb592a18cb6"
+     "0295a1ef5d2a0179",
+     "243d9982f2ceb24b"
     ]
    },
    "module": "list",
@@ -103661,10 +104683,8 @@
     ],
     "fault": 8,
     "fault_inputs": [
-     "0970c78e831f7b2d",
-     "315d5fe435a1eb6b",
-     "79df01c0c9c0bc8a",
-     "7b6a14060ab68864"
+     "0295a1ef5d2a0179",
+     "243d9982f2ceb24b"
     ],
     "ok": 21,
     "timeout": 0,
@@ -107251,8 +108271,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "2a9974ab5d7b9514",
-     "76586eced5ac7d59"
+     "1abcde75ee8e7c56",
+     "7f4b55d394eaec12"
     ]
    },
    "module": "menu",
@@ -107264,8 +108284,8 @@
     ],
     "fault": 7,
     "fault_inputs": [
-     "2a9974ab5d7b9514",
-     "76586eced5ac7d59"
+     "1abcde75ee8e7c56",
+     "7f4b55d394eaec12"
     ],
     "ok": 25,
     "timeout": 0,
@@ -107412,58 +108432,57 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
-    "asserted_eax": [
-     0
-    ],
+    "asserted_eax": [],
     "cases": 1,
     "executed_blocks": [
      4913392,
-     5262784,
-     5262814
+     5262784
     ],
-    "fault_asserted_inputs": [],
+    "fault_asserted_inputs": [
+     "82238e8942f68969"
+    ],
     "recording_errors": []
    },
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "86bfb6d92bea9041",
-     "89ca741198d725ba"
+     "1c274733cf266d75",
+     "38c00bf009229d8e",
+     "3d1c5232e950b8c4",
+     "ef43521807306009"
     ]
    },
    "module": "menu",
    "nargs": 2,
    "ret_mask": 0,
    "sweep": {
-    "distinct_eax": [
-     0
-    ],
-    "fault": 23,
+    "distinct_eax": [],
+    "fault": 32,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "3399d953fb945145",
-     "35f3a450cc8530f8",
-     "3fa4f5de6f0afa3b",
-     "4327623c4f5ca223",
-     "86bfb6d92bea9041",
-     "880bc83df34b9b74",
-     "89ca741198d725ba",
-     "c4a31f5d1ea51799",
-     "ea40deaf11939916"
+     "13cdeb7068c9c372",
+     "1c274733cf266d75",
+     "1eea48cd855c8924",
+     "38c00bf009229d8e",
+     "3d1c5232e950b8c4",
+     "5f97e6d1e07d358a",
+     "7ebf33956c6cc05c",
+     "82238e8942f68969",
+     "9e4d03b3fccf7f46",
+     "dc132642307a1385",
+     "e70cdde62bcf9cfc",
+     "ef43521807306009"
     ],
-    "ok": 9,
+    "ok": 0,
     "timeout": 0,
     "unsupported": 0
    },
@@ -111399,8 +112418,8 @@
      },
      "1": {
       "-1": false,
-      "0": true,
-      "1": false,
+      "0": false,
+      "1": true,
       "max": false,
       "min": false,
       "typical": false
@@ -111412,8 +112431,8 @@
     "cases": 1,
     "executed_blocks": [
      4294368,
-     4294383,
-     4294408
+     4294379,
+     4294404
     ],
     "fault_asserted_inputs": [],
     "recording_errors": []
@@ -111421,8 +112440,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "57ce4544a0861b73",
-     "b37ece293b64d388"
+     "16a05c28833121a5",
+     "de899c5ff82554ff"
     ]
    },
    "module": "menu",
@@ -111434,14 +112453,14 @@
     ],
     "fault": 5,
     "fault_inputs": [
-     "030eb2fcf5c8a818",
-     "2fc88119c8427d2d",
-     "82f5cd586e09ed04",
-     "a173809e54dcb687"
+     "4d83d75f644c9702",
+     "512d8661faffd781",
+     "c2755cff327c1c80",
+     "e8fb95050f5f53b6"
     ],
-    "ok": 21,
+    "ok": 20,
     "timeout": 0,
-    "unsupported": 6
+    "unsupported": 7
    },
    "symbol": "MenuManager_SetFocus"
   },
@@ -117710,15 +118729,15 @@
      },
      "1": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      }
     },
     "asserted_eax": [
-     33554432
+     305419896
     ],
     "cases": 1,
     "executed_blocks": [
@@ -117730,8 +118749,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "3ba8fd1cd17cfd88",
-     "8f0494c0e49edae9"
+     "14b2b5acc689112d",
+     "91640edfc47a1e73"
     ]
    },
    "module": "render",
@@ -117739,25 +118758,26 @@
    "ret_mask": 4294967295,
    "sweep": {
     "distinct_eax": [
-     33554432
+     0,
+     305419896
     ],
     "fault": 11,
     "fault_inputs": [
-     "147da9189f29e940",
-     "29b86cfef5ba0f18",
-     "3ba8fd1cd17cfd88",
-     "58476cbcce508709",
-     "71b92c3368fc534d",
-     "776bcb904f1cca2e",
-     "9852bf9fb3a9ca6c",
-     "aefdaf1587580d3a",
-     "ca5f2402630b8c82",
-     "f828fcb713f685e1",
-     "f89bd3c58db9c0e9"
+     "09a51f299afbfd22",
+     "5043320397b0be61",
+     "714841749fdbe111",
+     "72ba6fc3f8dc4761",
+     "8679fcebc987d8cd",
+     "a425c29a3017c175",
+     "b79a274fcef1c09b",
+     "bc3faf30880bae35",
+     "c5ea4e70d508521a",
+     "c749d2b247a5eb08",
+     "eee5c947e3c55195"
     ],
-    "ok": 10,
+    "ok": 21,
     "timeout": 0,
-    "unsupported": 11
+    "unsupported": 0
    },
    "symbol": "ModelLod_GetTexAnimFrames"
   },
@@ -117987,21 +119007,20 @@
      },
      "1": {
       "alias_or_unaligned": false,
-      "null": true,
+      "null": false,
       "valid": true
      }
     },
     "asserted_eax": [
      0
     ],
-    "cases": 3,
+    "cases": 1,
     "executed_blocks": [
      5050016,
      5050026,
      5050042,
      5050045,
-     5050069,
-     5050070
+     5050069
     ],
     "fault_asserted_inputs": [],
     "recording_errors": []
@@ -118009,8 +119028,9 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "54bce80847cd8965",
-     "f7778065c40e2563"
+     "2b980b910316a9bb",
+     "40cff06dfadd5bbf",
+     "e9de0089fba23b25"
     ]
    },
    "module": "render",
@@ -118020,17 +119040,16 @@
     "distinct_eax": [
      0
     ],
-    "fault": 9,
+    "fault": 10,
     "fault_inputs": [
-     "2005cc6bc6878cb6",
-     "2c6dc72a301d3422",
-     "2eb9e717f144f6e1",
-     "a0ddf020e535b123",
-     "ce2e5daf3ef70395",
-     "dbd8cf3d7be9c1eb",
-     "f7778065c40e2563"
+     "2b980b910316a9bb",
+     "382eaa5f5cc02bd6",
+     "40cff06dfadd5bbf",
+     "9fe78385798e51c1",
+     "e9de0089fba23b25",
+     "fee1c41db7597de4"
     ],
-    "ok": 20,
+    "ok": 19,
     "timeout": 0,
     "unsupported": 3
    },
@@ -118115,14 +119134,14 @@
      },
      "1": {
       "alias_or_unaligned": false,
-      "null": true,
+      "null": false,
       "valid": true
      }
     },
     "asserted_eax": [
      0
     ],
-    "cases": 3,
+    "cases": 1,
     "executed_blocks": [
      5049952,
      5049962,
@@ -118136,8 +119155,9 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "9391f901df532aba",
-     "ad16ee14fc6df169"
+     "439a1d2a3bb4d533",
+     "53a00bace5b2a9cd",
+     "aa5fb10452fcd3a5"
     ]
    },
    "module": "render",
@@ -118149,11 +119169,10 @@
     ],
     "fault": 7,
     "fault_inputs": [
-     "9391f901df532aba",
-     "9f3b7335c4eb1412",
-     "ad16ee14fc6df169",
-     "c05b50e164f5f14b",
-     "f23f502e7875eee3"
+     "2baf2bc66ad83c8d",
+     "439a1d2a3bb4d533",
+     "53a00bace5b2a9cd",
+     "55975e4069115ae5"
     ],
     "ok": 22,
     "timeout": 0,
@@ -118183,19 +119202,19 @@
      },
      "1": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      },
      "2": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      }
     },
     "asserted_eax": [
@@ -118211,8 +119230,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "2446d9e814dc4e26",
-     "829a95b3da74c2e2"
+     "26f742dcc046a1f9",
+     "72ac78d0335e9c7a"
     ]
    },
    "module": "render",
@@ -118224,23 +119243,23 @@
     ],
     "fault": 13,
     "fault_inputs": [
-     "2baa7cad7cd1756e",
-     "2fb283f380527e57",
-     "5c5f4df2c49ed52d",
-     "72b5602767e540d8",
-     "7a680396c42525cc",
-     "a90a2fd869dd7e3f",
-     "b62319700288107a",
-     "c42a283e6bb791f3",
-     "c49d8d1ecf82037a",
-     "c7d9723dc1666967",
-     "d150eb5bc6f1c1eb",
-     "d30ef66312559267",
-     "e74ccf9d85945ae9"
+     "06be519921bc1778",
+     "18bd5f0bdba43fe7",
+     "19493ab7ef4fba06",
+     "419f74a10fbde081",
+     "79284a2e7f04efb3",
+     "80096d1038183cd8",
+     "847d53e8f264c078",
+     "a9728eceab6ab3ca",
+     "b40535509bda4a22",
+     "b593ee51404e7ba8",
+     "bcbc27ab0122c2b1",
+     "c5f5700d527d9973",
+     "e0da456f177d2088"
     ],
-    "ok": 11,
+    "ok": 19,
     "timeout": 0,
-    "unsupported": 8
+    "unsupported": 0
    },
    "symbol": "ModelLod_SetTexAnimFrame"
   },
@@ -122359,14 +123378,14 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
     "asserted_eax": [
@@ -122382,10 +123401,10 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "86bfb6d92bea9041",
-     "89ca741198d725ba"
+     "1b8bc5ce5118c58b",
+     "6f19fb6b64154a54",
+     "87fe61d05999a5ef",
+     "d9ad33d67d453598"
     ]
    },
    "module": "script",
@@ -122397,15 +123416,15 @@
     ],
     "fault": 20,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "3cc63ecd6f6f50f7",
-     "3fa4f5de6f0afa3b",
-     "4327623c4f5ca223",
-     "86bfb6d92bea9041",
-     "89ca741198d725ba",
-     "c4a31f5d1ea51799",
-     "ea40deaf11939916"
+     "0ae47c93463bc5d1",
+     "1b8bc5ce5118c58b",
+     "1dab3cd61dc46842",
+     "6f19fb6b64154a54",
+     "87fe61d05999a5ef",
+     "d9ad33d67d453598",
+     "dcc1fb7c00bd65d0",
+     "e180e3b5f112cd33",
+     "fca0097b7104011e"
     ],
     "ok": 10,
     "timeout": 0,
@@ -122430,14 +123449,14 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
     "asserted_eax": [
@@ -122453,10 +123472,10 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "86bfb6d92bea9041",
-     "89ca741198d725ba"
+     "c08a9545428bc08d",
+     "d6ddebd3bd812b22",
+     "da495095a95539cc",
+     "e26fe23b58b2e894"
     ]
    },
    "module": "script",
@@ -122468,12 +123487,12 @@
     ],
     "fault": 13,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "86bfb6d92bea9041",
-     "8cb803ecf385f002",
-     "c4a31f5d1ea51799",
-     "ea40deaf11939916"
+     "76f4d78e81467c91",
+     "8d2266ba8e0195a7",
+     "c08a9545428bc08d",
+     "d6ddebd3bd812b22",
+     "da495095a95539cc",
+     "e3078b7d1edbe270"
     ],
     "ok": 17,
     "timeout": 0,
@@ -122498,14 +123517,14 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
     "asserted_eax": [
@@ -122521,10 +123540,10 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "86bfb6d92bea9041",
-     "89ca741198d725ba"
+     "9c26cde91a4c30fe",
+     "a79ec307f06e7a63",
+     "b07d55174210195d",
+     "b28a3f39092a8868"
     ]
    },
    "module": "script",
@@ -122536,12 +123555,12 @@
     ],
     "fault": 16,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "86bfb6d92bea9041",
-     "89ca741198d725ba",
-     "c4a31f5d1ea51799",
-     "ea40deaf11939916"
+     "0baac02d0a600e43",
+     "6b15c3a50f27c597",
+     "9c26cde91a4c30fe",
+     "a79ec307f06e7a63",
+     "b07d55174210195d",
+     "b28a3f39092a8868"
     ],
     "ok": 13,
     "timeout": 0,
@@ -122827,14 +123846,14 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
     "asserted_eax": [
@@ -122850,10 +123869,10 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "86bfb6d92bea9041",
-     "89ca741198d725ba"
+     "4d2c83e76bfc38d3",
+     "66a20b10e74b9771",
+     "91760353ef96ce90",
+     "d1da10ef7794cc53"
     ]
    },
    "module": "script",
@@ -122865,12 +123884,12 @@
     ],
     "fault": 12,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "3fa4f5de6f0afa3b",
-     "4327623c4f5ca223",
-     "86bfb6d92bea9041",
-     "c4a31f5d1ea51799"
+     "364bdd7446db1bb7",
+     "4d2c83e76bfc38d3",
+     "66a20b10e74b9771",
+     "66eec40d9ad7ca56",
+     "91760353ef96ce90",
+     "ded88c214ec2bfe8"
     ],
     "ok": 18,
     "timeout": 0,
@@ -124140,14 +125159,14 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
     "asserted_eax": [
@@ -124163,10 +125182,10 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "86bfb6d92bea9041",
-     "89ca741198d725ba"
+     "4342cab88f772dec",
+     "5c60032bacc2e724",
+     "6c669d13cbd7edee",
+     "7e106d31b9d7fb16"
     ]
    },
    "module": "script",
@@ -124178,12 +125197,12 @@
     ],
     "fault": 19,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "86bfb6d92bea9041",
-     "880bc83df34b9b74",
-     "89ca741198d725ba",
-     "c4a31f5d1ea51799"
+     "4342cab88f772dec",
+     "5c60032bacc2e724",
+     "6c669d13cbd7edee",
+     "759c910e14496375",
+     "7e106d31b9d7fb16",
+     "c8a51eddf2b8b2c2"
     ],
     "ok": 10,
     "timeout": 0,
@@ -124469,14 +125488,14 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
     "asserted_eax": [
@@ -124492,10 +125511,10 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "86bfb6d92bea9041",
-     "89ca741198d725ba"
+     "1b2a6c3e8558cb3d",
+     "717fe30ad565b549",
+     "c326e123a7328e57",
+     "ce998ee2dfb3aa4c"
     ]
    },
    "module": "script",
@@ -124507,14 +125526,14 @@
     ],
     "fault": 18,
     "fault_inputs": [
-     "23dbd9d762613ccd",
-     "35f3a450cc8530f8",
-     "86bfb6d92bea9041",
-     "880bc83df34b9b74",
-     "89ca741198d725ba",
-     "8cb803ecf385f002",
-     "c4a31f5d1ea51799",
-     "ea40deaf11939916"
+     "09b7301e2fa98559",
+     "1b2a6c3e8558cb3d",
+     "717fe30ad565b549",
+     "9a474bc318bc9109",
+     "c326e123a7328e57",
+     "ce18bcb3f780b733",
+     "ce998ee2dfb3aa4c",
+     "f9ad1f16357cf17f"
     ],
     "ok": 13,
     "timeout": 0,
@@ -126434,6 +127453,84 @@
    },
    "symbol": "ParamString32_Parse"
   },
+  "ParamString_Copy": {
+   "address": 5178576,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5178576,
+     "last": "ret",
+     "n_instr": 20,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 5,
+    "executed_blocks": [
+     5178576,
+     5178591,
+     5178593,
+     5178606,
+     5178608,
+     5178613,
+     5178615
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "1154ce83c5809f8c",
+     "2dc1e521c5d0ff00",
+     "3eed9e7e779d4cee",
+     "64ee27c3d5ebe6b3"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 12,
+    "fault_inputs": [
+     "1d20cc5a793217bf",
+     "542aa9e944d1f6fd",
+     "591b6f263e7345eb",
+     "60956ca3d50b74ff",
+     "64ee27c3d5ebe6b3",
+     "8bc373f386a8b40c",
+     "b387941c9541f8e6",
+     "b65e47fd0e7a2933",
+     "e648d62b40ec3ac4",
+     "fe83232f4684c968"
+    ],
+    "ok": 16,
+    "timeout": 0,
+    "unsupported": 4
+   },
+   "symbol": "ParamString_Copy"
+  },
   "ParamString_Format": {
    "address": 5178416,
    "arg_is_ptr": [
@@ -126892,6 +127989,165 @@
     "unsupported": 1
    },
    "symbol": "ParamType_Free"
+  },
+  "ParamType_New": {
+   "address": 5183936,
+   "arg_is_ptr": [],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5183936,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5183943
+      }
+     ]
+    },
+    {
+     "addr": 5183943,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5183975
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5183948
+      }
+     ]
+    },
+    {
+     "addr": 5183948,
+     "last": "jl",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5183943
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5183960
+      }
+     ]
+    },
+    {
+     "addr": 5183960,
+     "last": "add",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5183973
+      }
+     ]
+    },
+    {
+     "addr": 5183973,
+     "last": "jmp",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 5183973
+      }
+     ]
+    },
+    {
+     "addr": 5183975,
+     "last": "je",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5184020
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5183985
+      }
+     ]
+    },
+    {
+     "addr": 5183985,
+     "last": "pop",
+     "n_instr": 10,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5184020
+      }
+     ]
+    },
+    {
+     "addr": 5184020,
+     "last": "ret",
+     "n_instr": 9,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "-1": false,
+      "0": false,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": true
+     },
+     "1": {
+      "-1": true,
+      "0": true,
+      "1": true,
+      "max": false,
+      "min": false,
+      "typical": false
+     }
+    },
+    "asserted_eax": [
+     0,
+     1,
+     2
+    ],
+    "cases": 5,
+    "executed_blocks": [
+     5183936,
+     5183943,
+     5183948,
+     5183975,
+     5183985,
+     5184017,
+     5184019,
+     5184020
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 0,
+    "fault_inputs": []
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     0,
+     1,
+     2
+    ],
+    "fault": 0,
+    "fault_inputs": [],
+    "ok": 31,
+    "timeout": 0,
+    "unsupported": 1
+   },
+   "symbol": "ParamType_New"
   },
   "ParamVarString_Copy": {
    "address": 5177968,
@@ -130182,8 +131438,8 @@
      },
      "1": {
       "-1": false,
-      "0": true,
-      "1": false,
+      "0": false,
+      "1": true,
       "max": false,
       "min": false,
       "typical": false
@@ -130195,7 +131451,8 @@
     "cases": 1,
     "executed_blocks": [
      5233968,
-     5234028
+     5233983,
+     5233994
     ],
     "fault_asserted_inputs": [],
     "recording_errors": []
@@ -130203,8 +131460,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "57ce4544a0861b73",
-     "b37ece293b64d388"
+     "a8f11c36154f99f2",
+     "da4ceb56b1f1e7ee"
     ]
    },
    "module": "fx",
@@ -130216,12 +131473,13 @@
     ],
     "fault": 11,
     "fault_inputs": [
-     "0ffa3d1e709732fe",
-     "1b9eaa52fee669fe",
-     "49bf2f6d0bab3e67",
-     "9dfe7ea713eaff0d",
-     "a69c833dde94f7c9",
-     "c7d2da99b0dba91d"
+     "0caecb54548aada6",
+     "401b753b08099a51",
+     "493a1bfb40a54eb0",
+     "639b4d0ff3195da1",
+     "6c173749b1472bd5",
+     "a8f11c36154f99f2",
+     "da4ceb56b1f1e7ee"
     ],
     "ok": 21,
     "timeout": 0,
@@ -132334,6 +133592,255 @@
     "unsupported": 1
    },
    "symbol": "PatrolRoute_Next"
+  },
+  "PatrolRoute_Seek": {
+   "address": 4536448,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4536448,
+     "last": "je",
+     "n_instr": 14,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4536538
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4536475
+      }
+     ]
+    },
+    {
+     "addr": 4536475,
+     "last": "mov",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4536479
+      }
+     ]
+    },
+    {
+     "addr": 4536479,
+     "last": "jge",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4536538
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4536483
+      }
+     ]
+    },
+    {
+     "addr": 4536483,
+     "last": "jl",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4536515
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4536497
+      }
+     ]
+    },
+    {
+     "addr": 4536497,
+     "last": "jle",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4536512
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4536502
+      }
+     ]
+    },
+    {
+     "addr": 4536502,
+     "last": "jne",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4536515
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4536507
+      }
+     ]
+    },
+    {
+     "addr": 4536507,
+     "last": "jmp",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4536515
+      }
+     ]
+    },
+    {
+     "addr": 4536512,
+     "last": "mov",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4536515
+      }
+     ]
+    },
+    {
+     "addr": 4536515,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4536531
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4536521
+      }
+     ]
+    },
+    {
+     "addr": 4536521,
+     "last": "jmp",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4536533
+      }
+     ]
+    },
+    {
+     "addr": 4536531,
+     "last": "xor",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 4536533
+      }
+     ]
+    },
+    {
+     "addr": 4536533,
+     "last": "jne",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 4536479
+      },
+      {
+       "kind": "fallthrough",
+       "to": 4536538
+      }
+     ]
+    },
+    {
+     "addr": 4536538,
+     "last": "ret",
+     "n_instr": 6,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "-1": false,
+      "0": false,
+      "1": true,
+      "max": false,
+      "min": false,
+      "typical": true
+     }
+    },
+    "asserted_eax": [
+     0,
+     11542784
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4535616,
+     4536448,
+     4536475,
+     4536479,
+     4536483,
+     4536489,
+     4536497,
+     4536502,
+     4536507,
+     4536512,
+     4536515,
+     4536521,
+     4536533,
+     4536538
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "5f8b252b1ab08273",
+     "96058f1b6fabb959"
+    ]
+   },
+   "module": "misc",
+   "nargs": 2,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     0,
+     11542528
+    ],
+    "fault": 17,
+    "fault_inputs": [
+     "0ca2661151542f7e",
+     "2dd8a059fdc9577b",
+     "32b96be403cc14cb",
+     "46ff95c3f97520b5",
+     "5f8b252b1ab08273",
+     "638156d10b3d3e95",
+     "96058f1b6fabb959",
+     "a30e427247f88b41",
+     "acfdee8c9ab3bfa6",
+     "c3db1fec4f51fb7b",
+     "d6b5badfa4a9695b",
+     "fe1c8a3efe66bf12"
+    ],
+    "ok": 15,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "PatrolRoute_Seek"
   },
   "PhysicsMagicObj_Close": {
    "address": 5259904,
@@ -144292,6 +145799,78 @@
    },
    "symbol": "Regex_Find"
   },
+  "Regex_InitClasses": {
+   "address": 4915088,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4915088,
+     "last": "ret",
+     "n_instr": 9,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4915088,
+     4915103,
+     4915105
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "03f877ae8bce3ce0",
+     "3bf7e0fe53b1e30f",
+     "80e2893834db8f7b",
+     "ed2114313eb5f689"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 19,
+    "fault_inputs": [
+     "03f877ae8bce3ce0",
+     "151ec0819ff12e56",
+     "80e2893834db8f7b",
+     "98180fbde91bf76e",
+     "9f735796f2ba37d7",
+     "a89b5d5d31dff027",
+     "de71c4a95cbe50c1",
+     "ed2114313eb5f689"
+    ],
+    "ok": 13,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Regex_InitClasses"
+  },
   "Regex_Match": {
    "address": 4917408,
    "arg_is_ptr": [
@@ -144938,34 +146517,34 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "2": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "3": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "4": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "5": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
     "asserted_eax": [
@@ -144983,9 +146562,9 @@
    "fault_probes": {
     "count": 12,
     "fault_inputs": [
-     "3ef1c14615e35741",
-     "40562f6428399f7a",
-     "8b406223134a1c3f"
+     "009667eff75f698b",
+     "59f11b37f7aab130",
+     "a498b0d34ffb612e"
     ]
    },
    "module": "script",
@@ -144997,15 +146576,15 @@
     ],
     "fault": 9,
     "fault_inputs": [
-     "1a391c2c1e6ac503",
-     "222505d30cbad979",
-     "32841c07fc813a28",
-     "3c6173d26914aa7a",
-     "3ef1c14615e35741",
-     "40562f6428399f7a",
-     "5308c9b38ac16e5d",
-     "caffea12f634448d",
-     "e0c041ea717afa17"
+     "117b876d53c04f4a",
+     "59f11b37f7aab130",
+     "6afba5ca99a138e7",
+     "6bf5e8fd61d20bf1",
+     "880b1e9a25996875",
+     "8b58aa42a832863f",
+     "a498b0d34ffb612e",
+     "be6f3b0f56b32696",
+     "e35d1e65ba5ef535"
     ],
     "ok": 23,
     "timeout": 0,
@@ -145122,46 +146701,46 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "2": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      },
      "3": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      },
      "4": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      },
      "5": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      }
     },
     "asserted_eax": [
@@ -145179,10 +146758,10 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "9234a03c9d6fba78",
-     "aa1bd4ce9db6126a",
-     "c99224467d18513b",
-     "f5ba4ba07d68fa9e"
+     "1cd269da1829e150",
+     "7b40acc48cefbf7f",
+     "a60c7cf36693e8e2",
+     "c49de6a286a9f5c7"
     ]
    },
    "module": "script",
@@ -145194,26 +146773,26 @@
     ],
     "fault": 20,
     "fault_inputs": [
-     "049a13f4d7ffc62e",
-     "0ced2bc113f33864",
-     "271374d8a2ea4082",
-     "2a6d8fce96d3ba9e",
-     "2c219ba7cf10f1b5",
-     "4eed4c052f334cec",
-     "55c16576993c7975",
-     "587267d8ba44ba35",
-     "71eb3d7cc31f1793",
-     "777843bc38272703",
-     "814f133d398a1d85",
-     "ab91b5cec9c91b1c",
-     "b2fb7729d5eea515",
-     "b96cca3442d277bd",
-     "c46d24a563fc1c97",
-     "d1623c92b34a7da8",
-     "d3f6ea6249d42bbb",
-     "d8bd11f3f227693c",
-     "e9a0c90f58ae9dea",
-     "ff5c23856c2abe05"
+     "01f8ff342d8f8cea",
+     "1bd3048b56827d04",
+     "38be8ffc7d8f93ae",
+     "41ab030dbb1f8fa0",
+     "428cd93230e0b79f",
+     "4704b8e37944df94",
+     "5983ec2c6089c137",
+     "67fd875e74d5cbac",
+     "71006b8e443362a6",
+     "772432c84534edb8",
+     "894edee69be02387",
+     "a22ff20bcbaad9da",
+     "a835b1999cfd2f5c",
+     "ac9be87f4537385b",
+     "affa7a812b63384d",
+     "b95b5ac3f10676bf",
+     "c693e59d3e638d0e",
+     "c743b920215c890e",
+     "c766118b894fd87e",
+     "d89107fd9e9fd2b0"
     ],
     "ok": 12,
     "timeout": 0,
@@ -150506,6 +152085,152 @@
    },
    "symbol": "Script_AllocRefs"
   },
+  "Script_Bool8Value": {
+   "address": 4947712,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4947712,
+     "last": "ret",
+     "n_instr": 19,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     11599872
+    ],
+    "cases": 5,
+    "executed_blocks": [
+     4947712,
+     4947763,
+     4947765
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "4449b74674ecee91",
+     "8962826fffed63e4",
+     "8d8faf4c70f4a87b",
+     "cd79dcf0c81331d2"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     11599872,
+     11599873
+    ],
+    "fault": 10,
+    "fault_inputs": [
+     "0522a2220a3f8682",
+     "1a32ca030c2f677f",
+     "33fc6341641f68eb",
+     "3ddcb3119f6425fe",
+     "45c5722c466b1c66",
+     "8962826fffed63e4",
+     "8d8faf4c70f4a87b",
+     "b351240d27685d6b",
+     "b3789958d2145654",
+     "e5b3cdad202e63ce"
+    ],
+    "ok": 22,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Script_Bool8Value"
+  },
+  "Script_ConstantValue": {
+   "address": 4950064,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4950064,
+     "last": "ret",
+     "n_instr": 17,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "-1": true,
+      "0": true,
+      "1": false,
+      "max": true,
+      "min": true,
+      "typical": true
+     }
+    },
+    "asserted_eax": [
+     11599872
+    ],
+    "cases": 6,
+    "executed_blocks": [
+     4950064,
+     4950108,
+     4950110
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "0aa156272ecbe634",
+     "ecbb06bcc68955ac"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     11599872,
+     11599873
+    ],
+    "fault": 8,
+    "fault_inputs": [
+     "315cfd58e1b8faf8",
+     "809c83c8a108edd8",
+     "8e5d43698fc9633a",
+     "bebc8b70e1449bdd",
+     "e13a67482e455bc3",
+     "ecbb06bcc68955ac"
+    ],
+    "ok": 24,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Script_ConstantValue"
+  },
   "Script_DeleteSymbol": {
    "address": 4959024,
    "arg_is_ptr": [
@@ -151466,6 +153191,158 @@
     "unsupported": 0
    },
    "symbol": "Script_InitSymbols"
+  },
+  "Script_Int16Value": {
+   "address": 4947808,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4947808,
+     "last": "ret",
+     "n_instr": 19,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     11599872
+    ],
+    "cases": 5,
+    "executed_blocks": [
+     4947808,
+     4947859,
+     4947861
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "64e679995d01bda0",
+     "9e7b300c14f5d9e1",
+     "c9613a537144e222",
+     "ee2fed807173fd9d"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     11599872,
+     11599873
+    ],
+    "fault": 16,
+    "fault_inputs": [
+     "093e9a79bf7c8957",
+     "1785bcf6ee275b50",
+     "2011a7a4ab8e453d",
+     "252bb2dee74269b1",
+     "30362ee500b3145c",
+     "64e679995d01bda0",
+     "6a37a264ea4e612b",
+     "738bf851c78cc86c",
+     "a865e72f17fc8293",
+     "c4ef1fbe432045b2",
+     "d191ab4aef945e26",
+     "db9a8b3ae9a83aa6",
+     "ecc90a0a7baf76cb",
+     "f9853a97223b56f8"
+    ],
+    "ok": 16,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Script_Int16Value"
+  },
+  "Script_IntValue": {
+   "address": 4947616,
+   "arg_is_ptr": [
+    0,
+    1
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4947616,
+     "last": "ret",
+     "n_instr": 19,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     11599872
+    ],
+    "cases": 6,
+    "executed_blocks": [
+     4947616,
+     4947666,
+     4947668
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 4,
+    "fault_inputs": [
+     "069b64653028274b",
+     "be048611f965c2da",
+     "c151838e30f09670",
+     "d32cf5e475db247d"
+    ]
+   },
+   "module": "script",
+   "nargs": 2,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     11599872,
+     11599873
+    ],
+    "fault": 12,
+    "fault_inputs": [
+     "20a4ee04ec7dda67",
+     "784a528929ca9da8",
+     "a9a27880fd175295",
+     "cd417f4e06c3fe74",
+     "ddf3fa4637d776de",
+     "e16e0413cd80080b",
+     "e9f0a220a17f502a",
+     "fcdc10a7b0f6324f"
+    ],
+    "ok": 20,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Script_IntValue"
   },
   "Script_PopWarningLevel": {
    "address": 4950464,
@@ -153094,14 +154971,14 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
     "asserted_eax": [
@@ -153110,7 +154987,7 @@
     "cases": 1,
     "executed_blocks": [
      5095168,
-     5095203
+     5095178
     ],
     "fault_asserted_inputs": [],
     "recording_errors": []
@@ -153118,8 +154995,10 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "81e3d2e2f4b3331e",
-     "a066498fc46f073c"
+     "310ee71354c37623",
+     "5c38952aa767be2f",
+     "7e40f0da44caa401",
+     "aa0772317d0942df"
     ]
    },
    "module": "object",
@@ -153129,15 +155008,20 @@
     "distinct_eax": [
      0
     ],
-    "fault": 9,
+    "fault": 22,
     "fault_inputs": [
-     "81e3d2e2f4b3331e",
-     "a066498fc46f073c",
-     "e239719c19ef55e1",
-     "e6b758bb85ae299b",
-     "f51e435f204cc2ac"
+     "029de4e60bf24b8d",
+     "13811cb8c0fc8fa7",
+     "310ee71354c37623",
+     "48b4a28b5d4bd048",
+     "5c38952aa767be2f",
+     "70758fda2d512599",
+     "7568339fe37cbaba",
+     "7e40f0da44caa401",
+     "aa0772317d0942df",
+     "b5aad10ba006150f"
     ],
-    "ok": 23,
+    "ok": 10,
     "timeout": 0,
     "unsupported": 0
    },
@@ -156048,43 +157932,43 @@
      },
      "1": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      },
      "2": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      },
      "3": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      },
      "4": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      },
      "5": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      }
     },
     "asserted_eax": [
@@ -156100,8 +157984,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "4f288ea32ea87331",
-     "96563f8508c6b0c9"
+     "899786fdd0178a89",
+     "c5f2dc1933ce2ba8"
     ]
    },
    "module": "menu",
@@ -156113,16 +157997,16 @@
     ],
     "fault": 10,
     "fault_inputs": [
-     "1c76d7eec97857d9",
-     "46e2363c4931af62",
-     "62992e011f58dea3",
-     "6460faee3aa2c343",
-     "694703a57ff790af",
-     "7c8d5a5dbee23a50",
-     "8404fab43c6a7e58",
-     "a74b0d2117fc570c",
-     "a807a024aca88deb",
-     "f1be39859a109098"
+     "00bcdb29bee2b1e1",
+     "045e79dc7b91d000",
+     "112db971cbfb3a70",
+     "4cfd6deb05a95b23",
+     "721a6bf542936274",
+     "aff56b277ddd18c2",
+     "b90d88ec165837ab",
+     "d9b4b222272856a5",
+     "f0e0dc882f04fc66",
+     "f44992211e507456"
     ],
     "ok": 16,
     "timeout": 0,
@@ -169478,14 +171362,14 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
     "asserted_eax": [
@@ -169494,7 +171378,7 @@
     "cases": 1,
     "executed_blocks": [
      5137040,
-     5137067
+     5137065
     ],
     "fault_asserted_inputs": [],
     "recording_errors": []
@@ -169502,10 +171386,10 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "81e3d2e2f4b3331e",
-     "a066498fc46f073c",
-     "a58634d197a4cfb1",
-     "bec481068baa02e8"
+     "08c7eee9f6d97a4d",
+     "08db142c689b327f",
+     "37dd30ebdca956e0",
+     "e22b201aa6c0a16c"
     ]
    },
    "module": "sound",
@@ -169517,17 +171401,17 @@
     ],
     "fault": 15,
     "fault_inputs": [
-     "81e3d2e2f4b3331e",
-     "a066498fc46f073c",
-     "a58634d197a4cfb1",
-     "bec481068baa02e8",
-     "dc003b762c18b30c",
-     "e239719c19ef55e1",
-     "f51e435f204cc2ac"
+     "08c7eee9f6d97a4d",
+     "08db142c689b327f",
+     "37dd30ebdca956e0",
+     "533152c9f12e9c94",
+     "8c1510627e259757",
+     "9be45411e6139b59",
+     "e22b201aa6c0a16c"
     ],
-    "ok": 17,
+    "ok": 15,
     "timeout": 0,
-    "unsupported": 0
+    "unsupported": 2
    },
    "symbol": "SoundInst_Push"
   },
@@ -169626,14 +171510,14 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
     "asserted_eax": [
@@ -169642,9 +171526,9 @@
     "cases": 1,
     "executed_blocks": [
      5137328,
-     5137343,
-     5137355,
-     5137368
+     5137339,
+     5137349,
+     5137363
     ],
     "fault_asserted_inputs": [],
     "recording_errors": []
@@ -169652,10 +171536,10 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "81e3d2e2f4b3331e",
-     "a066498fc46f073c",
-     "a58634d197a4cfb1",
-     "bec481068baa02e8"
+     "2a2e2acf761490bd",
+     "3c81bd48b70c5024",
+     "8280ce99696575d0",
+     "e31afe85b5072e51"
     ]
    },
    "module": "sound",
@@ -169667,18 +171551,18 @@
     ],
     "fault": 18,
     "fault_inputs": [
-     "031a865a0e9e4ef5",
-     "81e3d2e2f4b3331e",
-     "a58634d197a4cfb1",
-     "b91992982d4290a4",
-     "bec481068baa02e8",
-     "dc003b762c18b30c",
-     "e239719c19ef55e1",
-     "e6b758bb85ae299b"
+     "02eecdbd64a73ca0",
+     "2a2e2acf761490bd",
+     "3c81bd48b70c5024",
+     "8280ce99696575d0",
+     "96913360aab5cf89",
+     "af6f3fadae3be868",
+     "da4371c508930ea4",
+     "dfa6bdfc4455a100"
     ],
-    "ok": 14,
+    "ok": 11,
     "timeout": 0,
-    "unsupported": 0
+    "unsupported": 3
    },
    "symbol": "SoundInst_Unlink"
   },
@@ -169699,84 +171583,93 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
       "-1": false,
-      "0": true,
-      "1": false,
+      "0": false,
+      "1": true,
       "max": false,
       "min": false,
       "typical": false
      },
      "2": {
       "-1": false,
-      "0": true,
+      "0": false,
       "1": false,
       "max": false,
       "min": false,
-      "typical": false
+      "typical": true
      },
      "3": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
-    "asserted_eax": [
-     0
-    ],
+    "asserted_eax": [],
     "cases": 1,
     "executed_blocks": [
      4809296,
-     4809323,
      4913392
     ],
-    "fault_asserted_inputs": [],
+    "fault_asserted_inputs": [
+     "678492fc8c5da0f9"
+    ],
     "recording_errors": []
    },
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "1cb12b70ce6ddca5",
-     "37a277f583a1af9e",
-     "655808c4b78cf9dc",
-     "e12c734362c5fdb0"
+     "3ff7ee2801db0259",
+     "5adbd7e7996911c3",
+     "9ffbaf2c646b7451",
+     "ee2bd7173dde17d6"
     ]
    },
    "module": "sound",
    "nargs": 4,
    "ret_mask": 0,
    "sweep": {
-    "distinct_eax": [
-     0
-    ],
-    "fault": 20,
+    "distinct_eax": [],
+    "fault": 32,
     "fault_inputs": [
-     "0fe11a17d8656729",
-     "1f5d995a91f01b19",
-     "23d7db4c3499a698",
-     "321e8f6cf6468856",
-     "37a277f583a1af9e",
-     "3d3dae4e7bb76aae",
-     "3eec15770420e14a",
-     "408d30ac82dbcb10",
-     "6c842745fba9b51d",
-     "7fcb63146bdac8dc",
-     "8927e48f774286a6",
-     "93fce7988be371e6",
-     "a7f7807935fc6a35",
-     "aa9ac2ea37b17c6a",
-     "b2cbee2ab1f05df2",
-     "c3384c7d3ccb10c3",
-     "d807a6fb1d0cdb53",
-     "dd80abf2b3ba201d",
-     "f58b6086a2cb62ef",
-     "f8d26f8406f2bb85"
+     "033e4a680ac3ca87",
+     "07fc506c27eb1a7f",
+     "21f4a699482e5bae",
+     "253973599553305e",
+     "2b3d52044dcd0b22",
+     "2d51fbd3a16340f8",
+     "368847e47eb51c6b",
+     "3a3c34ffe7f97391",
+     "3bf3e0458d9f2852",
+     "3e048a97e7cac27c",
+     "4203988e3ef19e9b",
+     "4403a7f056e44930",
+     "4d1042238b05eee0",
+     "4f72bd488adf4632",
+     "5654a4a706f5b971",
+     "5ec09afaf8823e54",
+     "5fdc6da66a1e7f6e",
+     "6b1ca38f6c64ca76",
+     "6b88e1f36222fc8b",
+     "7910221e4f0e01eb",
+     "8989073c26a02c4b",
+     "8fc9b76082bebb7a",
+     "a4ea090ee3f06744",
+     "a980ef5f1e795795",
+     "b5444a664f7fd06a",
+     "c3daf2f50d4f1f9f",
+     "e1c070f1827f07de",
+     "eac6799ed3cda165",
+     "ec19214d0c134a96",
+     "ee2bd7173dde17d6",
+     "f2a9196545305598",
+     "f68042bdf0446b8e"
     ],
-    "ok": 12,
+    "ok": 0,
     "timeout": 0,
     "unsupported": 0
    },
@@ -170822,6 +172715,246 @@
     "unsupported": 0
    },
    "symbol": "SoundSysMicrophone_New"
+  },
+  "SoundSysMicrophone_Run": {
+   "address": 5160144,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5160144,
+     "last": "jle",
+     "n_instr": 11,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5160250
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5160175
+      }
+     ]
+    },
+    {
+     "addr": 5160175,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5160181
+      }
+     ]
+    },
+    {
+     "addr": 5160181,
+     "last": "jl",
+     "n_instr": 22,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5160181
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5160249
+      }
+     ]
+    },
+    {
+     "addr": 5160249,
+     "last": "pop",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5160250
+      }
+     ]
+    },
+    {
+     "addr": 5160250,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5160347
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5160258
+      }
+     ]
+    },
+    {
+     "addr": 5160258,
+     "last": "je",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5160347
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5160262
+      }
+     ]
+    },
+    {
+     "addr": 5160262,
+     "last": "mov",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5160268
+      }
+     ]
+    },
+    {
+     "addr": 5160268,
+     "last": "je",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5160284
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5160274
+      }
+     ]
+    },
+    {
+     "addr": 5160274,
+     "last": "jmp",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 5160286
+      }
+     ]
+    },
+    {
+     "addr": 5160284,
+     "last": "xor",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5160286
+      }
+     ]
+    },
+    {
+     "addr": 5160286,
+     "last": "je",
+     "n_instr": 8,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5160329
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5160317
+      }
+     ]
+    },
+    {
+     "addr": 5160317,
+     "last": "add",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5160329
+      }
+     ]
+    },
+    {
+     "addr": 5160329,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5160268
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5160347
+      }
+     ]
+    },
+    {
+     "addr": 5160347,
+     "last": "ret",
+     "n_instr": 5,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     4781360,
+     5141296,
+     5160144,
+     5160170,
+     5160250,
+     5160258,
+     5160262,
+     5160274,
+     5160286,
+     5160317,
+     5160320,
+     5160347
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "59b464f50f07e26d",
+     "bc2e1d3727d48b4a"
+    ]
+   },
+   "module": "sound",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 12,
+    "fault_inputs": [
+     "545680341e964126",
+     "59b464f50f07e26d",
+     "bc2e1d3727d48b4a",
+     "d14096ae4b8d703b"
+    ],
+    "ok": 9,
+    "timeout": 0,
+    "unsupported": 11
+   },
+   "symbol": "SoundSysMicrophone_Run"
   },
   "SoundSysMicrophone_Shutdown": {
    "address": 5160368,
@@ -175090,6 +177223,223 @@
     "unsupported": 0
    },
    "symbol": "SplinePathGuide_GetParamTable"
+  },
+  "SplinePathGuide_SetStart": {
+   "address": 5353648,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5353648,
+     "last": "je",
+     "n_instr": 10,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5353757
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5353671
+      }
+     ]
+    },
+    {
+     "addr": 5353671,
+     "last": "jl",
+     "n_instr": 3,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5353757
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5353682
+      }
+     ]
+    },
+    {
+     "addr": 5353682,
+     "last": "jle",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5353714
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5353695
+      }
+     ]
+    },
+    {
+     "addr": 5353695,
+     "last": "mov",
+     "n_instr": 2,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5353700
+      }
+     ]
+    },
+    {
+     "addr": 5353700,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5353700
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5353714
+      }
+     ]
+    },
+    {
+     "addr": 5353714,
+     "last": "jle",
+     "n_instr": 4,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5353755
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5353723
+      }
+     ]
+    },
+    {
+     "addr": 5353723,
+     "last": "lea",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5353726
+      }
+     ]
+    },
+    {
+     "addr": 5353726,
+     "last": "jne",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5353761
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5353741
+      }
+     ]
+    },
+    {
+     "addr": 5353741,
+     "last": "jl",
+     "n_instr": 5,
+     "succ": [
+      {
+       "kind": "cond",
+       "to": 5353726
+      },
+      {
+       "kind": "fallthrough",
+       "to": 5353755
+      }
+     ]
+    },
+    {
+     "addr": 5353755,
+     "last": "fstp",
+     "n_instr": 1,
+     "succ": [
+      {
+       "kind": "fallthrough",
+       "to": 5353757
+      }
+     ]
+    },
+    {
+     "addr": 5353757,
+     "last": "ret",
+     "n_instr": 4,
+     "succ": []
+    },
+    {
+     "addr": 5353761,
+     "last": "ret",
+     "n_instr": 7,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 2,
+    "executed_blocks": [
+     5181488,
+     5181496,
+     5181503,
+     5181514,
+     5353648,
+     5353664,
+     5353671,
+     5353682,
+     5353695,
+     5353700,
+     5353714,
+     5353723,
+     5353726,
+     5353741,
+     5353757,
+     5353761
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "0df7edbf0631e911",
+     "6ec4926032d10416"
+    ]
+   },
+   "module": "anim",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 11,
+    "fault_inputs": [
+     "0df7edbf0631e911",
+     "38cf1aee0ad35e1c",
+     "6ec4926032d10416",
+     "f6ebdaf851e32fb2"
+    ],
+    "ok": 21,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "SplinePathGuide_SetStart"
   },
   "SplinePathNode_Close": {
    "address": 5348256,
@@ -183423,6 +185773,66 @@
    },
    "symbol": "TaskEvent_Set2"
   },
+  "TaskEvent_UnmapSlot": {
+   "address": 4201808,
+   "arg_is_ptr": [],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4201808,
+     "last": "jmp",
+     "n_instr": 7,
+     "succ": [
+      {
+       "kind": "uncond",
+       "to": 4199600
+      }
+     ]
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "-1": false,
+      "0": true,
+      "1": true,
+      "max": false,
+      "min": false,
+      "typical": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 4,
+    "executed_blocks": [
+     4199600,
+     4199609,
+     4199628,
+     4199640,
+     4201808
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 0,
+    "fault_inputs": []
+   },
+   "module": "qtask",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 0,
+    "fault_inputs": [],
+    "ok": 32,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "TaskEvent_UnmapSlot"
+  },
   "TaskEvent_WarnLeaks": {
    "address": 4199024,
    "arg_is_ptr": [],
@@ -191659,12 +194069,11 @@
     "asserted_eax": [
      0
     ],
-    "cases": 5,
+    "cases": 1,
     "executed_blocks": [
      5267232,
      5267246,
-     5267268,
-     5267288
+     5267268
     ],
     "fault_asserted_inputs": [],
     "recording_errors": []
@@ -191672,8 +194081,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "97d37c61e4b5e591",
-     "a2bff4b0b57a7e6b"
+     "8983464651399542",
+     "c8150e9cbeaac19f"
     ]
    },
    "module": "render",
@@ -191685,11 +194094,8 @@
     ],
     "fault": 8,
     "fault_inputs": [
-     "2f447d89c2b1dd71",
-     "358b124d5e982037",
-     "8d9c40c06108389c",
-     "97d37c61e4b5e591",
-     "a2bff4b0b57a7e6b"
+     "8983464651399542",
+     "c8150e9cbeaac19f"
     ],
     "ok": 24,
     "timeout": 0,
@@ -195358,6 +197764,64 @@
    },
    "symbol": "TransContext_Queue"
   },
+  "TransContext_RegisterModeCB": {
+   "address": 4815184,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4815184,
+     "last": "ret",
+     "n_instr": 9,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4815184,
+     4815207,
+     4918976
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "4243c8575d8aa5c4",
+     "f3e6552266669d2a"
+    ]
+   },
+   "module": "render",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 14,
+    "fault_inputs": [
+     "4243c8575d8aa5c4",
+     "f3e6552266669d2a"
+    ],
+    "ok": 18,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "TransContext_RegisterModeCB"
+  },
   "TransContext_SetAutoNear": {
    "address": 4815168,
    "arg_is_ptr": [],
@@ -195838,8 +198302,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "ebd878ea24243347",
-     "f974cc223836b20e"
+     "5c949f0e89595914",
+     "81891df7b4662746"
     ]
    },
    "module": "transparencylist",
@@ -195851,8 +198315,8 @@
     ],
     "fault": 11,
     "fault_inputs": [
-     "ebd878ea24243347",
-     "f974cc223836b20e"
+     "5c949f0e89595914",
+     "81891df7b4662746"
     ],
     "ok": 19,
     "timeout": 0,
@@ -196332,6 +198796,85 @@
     "unsupported": 0
    },
    "symbol": "TypeWriterBox_Shutdown"
+  },
+  "VUMeter_Init": {
+   "address": 4657888,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4657888,
+     "last": "ret",
+     "n_instr": 13,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "-1": false,
+      "0": false,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": true
+     },
+     "2": {
+      "-1": false,
+      "0": false,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4657888
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": [
+     "20b2ead664841eac",
+     "3c6cc2cc3654b04f"
+    ]
+   },
+   "module": "misc",
+   "nargs": 3,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 9,
+    "fault_inputs": [
+     "66ddf30bdfed56f5",
+     "7b89a0e8820ed6e8",
+     "c14e40a541b4f1f0",
+     "c8dcdadab5d9825c",
+     "d15a5d6c7ea07d76",
+     "db5b426662424078",
+     "e46d07722ab8ac25",
+     "eca772bc36bc8ce7",
+     "ed2dfb5c5406e44d"
+    ],
+    "ok": 23,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "VUMeter_Init"
   },
   "VarString_AddRef": {
    "address": 5182400,
@@ -196921,12 +199464,13 @@
      }
     },
     "asserted_eax": [
-     0
+     1
     ],
     "cases": 1,
     "executed_blocks": [
      5183168,
-     5183177
+     5183180,
+     5183191
     ],
     "fault_asserted_inputs": [],
     "recording_errors": []
@@ -196934,8 +199478,8 @@
    "fault_probes": {
     "count": 2,
     "fault_inputs": [
-     "2a9974ab5d7b9514",
-     "76586eced5ac7d59"
+     "4903b9d104001c42",
+     "6ed262967129e373"
     ]
    },
    "module": "varstring",
@@ -196943,16 +199487,16 @@
    "ret_mask": 255,
    "sweep": {
     "distinct_eax": [
-     0
+     1
     ],
     "fault": 7,
     "fault_inputs": [
-     "2a9974ab5d7b9514",
-     "76586eced5ac7d59"
+     "4903b9d104001c42",
+     "6ed262967129e373"
     ],
-    "ok": 25,
+    "ok": 19,
     "timeout": 0,
-    "unsupported": 0
+    "unsupported": 6
    },
    "symbol": "VarString_HasExpr"
   },
@@ -201240,14 +203784,14 @@
    "committed": {
     "argument_cells": {
      "0": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      },
      "1": {
-      "alias_or_unaligned": true,
+      "alias_or_unaligned": false,
       "null": false,
-      "valid": false
+      "valid": true
      }
     },
     "asserted_eax": [
@@ -201256,9 +203800,9 @@
     "cases": 1,
     "executed_blocks": [
      4810416,
-     4810432,
-     4810443,
-     4810455
+     4810426,
+     4810439,
+     4810451
     ],
     "fault_asserted_inputs": [],
     "recording_errors": []
@@ -201266,10 +203810,10 @@
    "fault_probes": {
     "count": 4,
     "fault_inputs": [
-     "81e3d2e2f4b3331e",
-     "a066498fc46f073c",
-     "a58634d197a4cfb1",
-     "bec481068baa02e8"
+     "2a2e2acf761490bd",
+     "3c81bd48b70c5024",
+     "8280ce99696575d0",
+     "e31afe85b5072e51"
     ]
    },
    "module": "sound",
@@ -201281,18 +203825,18 @@
     ],
     "fault": 19,
     "fault_inputs": [
-     "81e3d2e2f4b3331e",
-     "a066498fc46f073c",
-     "a58634d197a4cfb1",
-     "b91992982d4290a4",
-     "bec481068baa02e8",
-     "e0d916d27227835a",
-     "e239719c19ef55e1",
-     "e6b758bb85ae299b"
+     "2a2e2acf761490bd",
+     "3c81bd48b70c5024",
+     "7f02ae5900a3d5f0",
+     "8280ce99696575d0",
+     "af6f3fadae3be868",
+     "da4371c508930ea4",
+     "dfa6bdfc4455a100",
+     "e31afe85b5072e51"
     ],
-    "ok": 13,
+    "ok": 11,
     "timeout": 0,
-    "unsupported": 0
+    "unsupported": 2
    },
    "symbol": "Voice_Unlink"
   },
@@ -201972,6 +204516,60 @@
     "unsupported": 0
    },
    "symbol": "Water_PostDraw"
+  },
+  "Water_PreDraw": {
+   "address": 5343744,
+   "arg_is_ptr": [
+    0
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 5343744,
+     "last": "ret",
+     "n_instr": 37,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     }
+    },
+    "asserted_eax": [
+     0
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     5181792,
+     5181801,
+     5181813,
+     5343744,
+     5343750
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 2,
+    "fault_inputs": []
+   },
+   "module": "fx",
+   "nargs": 1,
+   "ret_mask": 0,
+   "sweep": {
+    "distinct_eax": [
+     0
+    ],
+    "fault": 0,
+    "fault_inputs": [],
+    "ok": 20,
+    "timeout": 0,
+    "unsupported": 12
+   },
+   "symbol": "Water_PreDraw"
   },
   "Water_PushLevel": {
    "address": 5344000,
@@ -204646,6 +207244,247 @@
     "unsupported": 0
    },
    "symbol": "Wheel_GetType"
+  },
+  "Wildcard_Find": {
+   "address": 4917696,
+   "arg_is_ptr": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cfg_reachable_blocks": [
+    {
+     "addr": 4917696,
+     "last": "ret",
+     "n_instr": 21,
+     "succ": []
+    }
+   ],
+   "committed": {
+    "argument_cells": {
+     "0": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "1": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "2": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "3": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "4": {
+      "alias_or_unaligned": false,
+      "null": false,
+      "valid": true
+     },
+     "5": {
+      "-1": false,
+      "0": true,
+      "1": false,
+      "max": false,
+      "min": false,
+      "typical": false
+     }
+    },
+    "asserted_eax": [
+     1
+    ],
+    "cases": 1,
+    "executed_blocks": [
+     4913616,
+     4913644,
+     4913655,
+     4913699,
+     4913714,
+     4913716,
+     4913737,
+     4913775,
+     4913782,
+     4913802,
+     4913817,
+     4913829,
+     4914024,
+     4914095,
+     4914104,
+     4914119,
+     4914130,
+     4914178,
+     4914691,
+     4914692,
+     4914703,
+     4914713,
+     4914735,
+     4914743,
+     4914751,
+     4915088,
+     4915103,
+     4915105,
+     4915120,
+     4915171,
+     4915196,
+     4915211,
+     4915331,
+     4915337,
+     4915342,
+     4915359,
+     4915574,
+     4915578,
+     4915584,
+     4915824,
+     4915858,
+     4915860,
+     4915903,
+     4915913,
+     4915925,
+     4915929,
+     4915931,
+     4915945,
+     4915950,
+     4915985,
+     4915996,
+     4916018,
+     4916039,
+     4916063,
+     4916135,
+     4916142,
+     4916156,
+     4916169,
+     4916176,
+     4916186,
+     4916199,
+     4916300,
+     4916395,
+     4916476,
+     4916482,
+     4916489,
+     4916496,
+     4916510,
+     4916523,
+     4916540,
+     4916555,
+     4916602,
+     4916614,
+     4916622,
+     4916626,
+     4916653,
+     4916664,
+     4916711,
+     4916725,
+     4916738,
+     4916761,
+     4916765,
+     4916777,
+     4916811,
+     4916848,
+     4916880,
+     4916910,
+     4916924,
+     4916932,
+     4916937,
+     4916956,
+     4916993,
+     4917024,
+     4917035,
+     4917071,
+     4917091,
+     4917101,
+     4917111,
+     4917128,
+     4917142,
+     4917152,
+     4917164,
+     4917172,
+     4917184,
+     4917200,
+     4917215,
+     4917217,
+     4917230,
+     4917264,
+     4917287,
+     4917295,
+     4917305,
+     4917328,
+     4917348,
+     4917355,
+     4917395,
+     4917488,
+     4917510,
+     4917512,
+     4917525,
+     4917540,
+     4917551,
+     4917581,
+     4917586,
+     4917595,
+     4917696,
+     4917717,
+     4917767
+    ],
+    "fault_asserted_inputs": [],
+    "recording_errors": []
+   },
+   "fault_probes": {
+    "count": 10,
+    "fault_inputs": [
+     "0576151182003cae",
+     "224e4e841a06be16",
+     "79398ee0ad5ce566",
+     "9bef90094bdc876e",
+     "dfa1283cf70950e3",
+     "e4941ea3dca7d272",
+     "f1e8503728e4fb75"
+    ]
+   },
+   "module": "misc",
+   "nargs": 6,
+   "ret_mask": 4294967295,
+   "sweep": {
+    "distinct_eax": [
+     1
+    ],
+    "fault": 23,
+    "fault_inputs": [
+     "1236d5f1308ad62d",
+     "1a19dc7a9d31e6d4",
+     "1f1854e60463ce32",
+     "38d4b4ff748fa4ee",
+     "3ad9fee48b9eb1ef",
+     "3f6cd502e59174be",
+     "4348d41f2d62e06f",
+     "52b8e3aa307fd466",
+     "65542be349ed150f",
+     "7ac244146c806e95",
+     "8f9b2d980884f091",
+     "9481f8cb85f30485",
+     "98738f5275115c1d",
+     "a7d67f14fadf95c8",
+     "a91b293502ab498a",
+     "b6fde296e16e6af9",
+     "baaf2535d67f3bc1",
+     "c72d485fd7e3b079",
+     "d0b9a7f0462ce8dc",
+     "dbc2d980269572c1",
+     "de8e713bebfdc532",
+     "f1e8503728e4fb75",
+     "fb39333877ffabd5"
+    ],
+    "ok": 9,
+    "timeout": 0,
+    "unsupported": 0
+   },
+   "symbol": "Wildcard_Find"
   },
   "Wildcard_ToRegex": {
    "address": 4917488,
