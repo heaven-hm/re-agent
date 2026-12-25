@@ -1,0 +1,262 @@
+{
+ "name": "x87-float-batch13-proj30",
+ "rows": [
+  {
+   "function": "HumanPlayer_WeaponDryFireRun",
+   "va": "0x0040F100",
+   "module": "human",
+   "case": "dry_fire_flag_switches_state",
+   "code": "import struct\nsm, human, table = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {\n    sm + 0x04: struct.pack(\"<I\", table),\n    table: struct.pack(\"<I\", 0x0048F180),\n    table + 0x04: struct.pack(\"<I\", 0x0048F180),\n    table + 0xBC: struct.pack(\"<I\", 0x0048F180),\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n    human + 0xD44: b\"\\x01\",\n    sm + 0x10: struct.pack(\"<I\", 9),\n}\nres = h.check(\"HumanPlayer_WeaponDryFireRun\", args=[sm, human], mem=mem, watch={sm + 0x0c: 12, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\nfirst, second = struct.unpack(\"<II\", h.emu.read(0x005C8C18, 8))\nassert (first, second) == (sm, human), (hex(first), hex(second))\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040F100, executed in the Unicorn oracle.",
+    "fixture_provenance": "Human dry-fire byte +0xd44 is set, so retail moves the current state (+0x10 = 9) into +0x0c, clears +0x10 and calls handler table[0] with (stateMachine, human); the handler is AppContext_SetActiveCallback, which records the two arguments.",
+    "observables": [
+     "sm+0x0c..sm+0x17",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_WeaponDryFireRun",
+   "va": "0x0040F100",
+   "module": "human",
+   "case": "empty_reach_switches_state",
+   "code": "import struct\nsm, human, table = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {\n    sm + 0x04: struct.pack(\"<I\", table),\n    table: struct.pack(\"<I\", 0x0048F180),\n    table + 0x04: struct.pack(\"<I\", 0x0048F180),\n    table + 0xBC: struct.pack(\"<I\", 0x0048F180),\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n    human + 0x1C8: struct.pack(\"<f\", 1.5),\n    sm + 0x10: struct.pack(\"<I\", 4),\n}\nres = h.check(\"HumanPlayer_WeaponDryFireRun\", args=[sm, human], mem=mem, watch={sm + 0x0c: 12, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040F100, executed in the Unicorn oracle.",
+    "fixture_provenance": "The dry-fire byte is clear and the reach float at +0x1c8 is 1.5 (not zero), so retail takes the second path: state +0x10 becomes 1 and handler table[1] is called.",
+    "observables": [
+     "sm+0x0c..sm+0x17",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_WeaponDryFireRun",
+   "va": "0x0040F100",
+   "module": "human",
+   "case": "zero_reach_returns_without_call",
+   "code": "import struct\nsm, human, table = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {\n    sm + 0x04: struct.pack(\"<I\", table),\n    table: struct.pack(\"<I\", 0x0048F180),\n    table + 0x04: struct.pack(\"<I\", 0x0048F180),\n    table + 0xBC: struct.pack(\"<I\", 0x0048F180),\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n    human + 0x1C8: struct.pack(\"<f\", 0.0),\n    sm + 0x10: struct.pack(\"<I\", 6),\n}\nres = h.check(\"HumanPlayer_WeaponDryFireRun\", args=[sm, human], mem=mem, watch={sm + 0x0c: 12, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040F100, executed in the Unicorn oracle.",
+    "fixture_provenance": "Both the dry-fire byte and the +0x1c8 reach float are zero: the fcomp equality branch returns without switching state, so the sentinel at the recorder stays.",
+    "observables": [
+     "sm+0x0c..sm+0x17",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_BodyComputerRun",
+   "va": "0x0040E3C0",
+   "module": "human",
+   "case": "leaves_computer_to_idle_state",
+   "code": "import struct\nsm, human, table, view = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\ntask, tail = 0x00B04000, 0x00B06000\nmem = {\n    sm + 0x04: struct.pack(\"<I\", table),\n    table: struct.pack(\"<I\", 0x0048F180),\n    table + 0x04: struct.pack(\"<I\", 0x0048F180),\n    table + 0xBC: struct.pack(\"<I\", 0x0048F180),\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n    human + 0x4EC: struct.pack(\"<I\", view),\n    human + 0x230: struct.pack(\"<f\", 1.0),\n    human + 0x190: struct.pack(\"<f\", 0.0),\n    view: bytes(0x40),\n    0x005BE2CC: struct.pack(\"<I\", task),\n    task + 0x10: struct.pack(\"<I\", tail),\n    task + 0x1C: b\"\\x00\\x00\\x01\\x00\",\n    0x00AF5EF4: struct.pack(\"<I\", 1),\n    sm + 0x10: struct.pack(\"<I\", 0x2F),\n}\nres = h.check(\"HumanPlayer_BodyComputerRun\", args=[sm, human], mem=mem, watch={sm + 0x0c: 12, human + 0x670: 12, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040E3C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Machine timer +0x230 is zero and the body flag +0x190 is non-zero, so retail deletes the computer, unlocks the view at +0x4ec, clears the three body words at +0x670..+0x678 and calls handler table[0] with (stateMachine, human).",
+    "observables": [
+     "sm+0x0c..sm+0x17",
+     "human+0x670..human+0x67b",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_BodyComputerRun",
+   "va": "0x0040E3C0",
+   "module": "human",
+   "case": "forced_exit_sets_state_2f",
+   "code": "import struct\nsm, human, table, view = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\ntask, tail = 0x00B04000, 0x00B06000\nmem = {\n    sm + 0x04: struct.pack(\"<I\", table),\n    table: struct.pack(\"<I\", 0x0048F180),\n    table + 0x04: struct.pack(\"<I\", 0x0048F180),\n    table + 0xBC: struct.pack(\"<I\", 0x0048F180),\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n    human + 0x4EC: struct.pack(\"<I\", view),\n    human + 0x230: struct.pack(\"<f\", 0.0),\n    human + 0x190: struct.pack(\"<f\", 1.0),\n    view: bytes(0x40),\n    0x005BE2CC: struct.pack(\"<I\", task),\n    task + 0x10: struct.pack(\"<I\", tail),\n    task + 0x1C: b\"\\x00\\x00\\x01\\x00\",\n    0x00AF5EF4: struct.pack(\"<I\", 1),\n    sm + 0x08: struct.pack(\"<I\", 0x20000),\n    sm + 0x10: struct.pack(\"<I\", 7),\n}\nres = h.check(\"HumanPlayer_BodyComputerRun\", args=[sm, human], mem=mem, watch={sm + 0x0c: 12, human + 0x670: 12, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040E3C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The state machine flag word carries 0x20000, so retail forces the exit path: state +0x10 becomes 0x2f and handler table[0xbc/4] is called instead of table[0].",
+    "observables": [
+     "sm+0x0c..sm+0x17",
+     "human+0x670..human+0x67b",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_BodyComputerRun",
+   "va": "0x0040E3C0",
+   "module": "human",
+   "case": "busy_machine_returns_early",
+   "code": "import struct\nsm, human, table, view = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\ntask, tail = 0x00B04000, 0x00B06000\nmem = {\n    sm + 0x04: struct.pack(\"<I\", table),\n    table: struct.pack(\"<I\", 0x0048F180),\n    table + 0x04: struct.pack(\"<I\", 0x0048F180),\n    table + 0xBC: struct.pack(\"<I\", 0x0048F180),\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n    human + 0x4EC: struct.pack(\"<I\", view),\n    human + 0x230: struct.pack(\"<f\", 0.0),\n    human + 0x190: struct.pack(\"<f\", 1.0),\n    view: bytes(0x40),\n    0x005BE2CC: struct.pack(\"<I\", task),\n    task + 0x10: struct.pack(\"<I\", tail),\n    task + 0x1C: b\"\\x00\\x00\\x01\\x00\",\n    0x00AF5EF4: struct.pack(\"<I\", 1),\n}\nres = h.check(\"HumanPlayer_BodyComputerRun\", args=[sm, human], mem=mem, watch={sm + 0x0c: 12, human + 0x670: 12, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040E3C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The machine timer +0x230 is 1.0 (non-zero), so the fcomp equality branch skips the pair check and, with the 0x20000 flag clear, retail returns without touching the state machine.",
+    "observables": [
+     "sm+0x0c..sm+0x17",
+     "human+0x670..human+0x67b",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_Use33Update",
+   "va": "0x0040CAE0",
+   "module": "human",
+   "case": "finished_use_clears_and_switches",
+   "code": "import struct\nsm, human, table, view = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\ngun, climb, refs = 0x00B04000, 0x00B05000, 0x00B07000\nmem = {\n    sm + 0x04: struct.pack(\"<I\", table),\n    table: struct.pack(\"<I\", 0x0048F180),\n    table + 0x04: struct.pack(\"<I\", 0x0048F180),\n    table + 0xBC: struct.pack(\"<I\", 0x0048F180),\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n    human + 0x4EC: struct.pack(\"<I\", view),\n    human + 0x7B4: struct.pack(\"<I\", climb),\n    climb: struct.pack(\"<I\", gun),\n    climb + 0x18: struct.pack(\"<I\", 1),\n    gun + 0x208: struct.pack(\"<I\", human),\n    view: bytes(0x40),\n    0x00567C3C: struct.pack(\"<I\", 0),\n    0x00567C38: struct.pack(\"<I\", refs),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C48: struct.pack(\"<I\", 0x10),\n    0x00567C4C: struct.pack(\"<I\", 0x000FB000),\n    0x00C00000: bytes(0x40),\n    human + 0x1D4: struct.pack(\"<f\", 1.0),\n    human + 0x134: struct.pack(\"<f\", 0.0),\n    sm + 0x10: struct.pack(\"<I\", 0x21),\n}\nres = h.check(\"HumanPlayer_Use33Update\", args=[sm, human], mem=mem, watch={sm + 0x0c: 12, human + 0x4d0: 1, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040CAE0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The use timer +0x1d4 is zero while the +0x134 flag is non-zero, so the use has finished: retail sets the +0x4d0 byte, clears the use state, releases the climb object and calls handler table[0] with (stateMachine, human).",
+    "observables": [
+     "sm+0x0c..sm+0x17",
+     "human+0x4d0",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "HumanPlayer_Use33Update",
+   "va": "0x0040CAE0",
+   "module": "human",
+   "case": "forced_exit_flag_runs_update",
+   "code": "import struct\nsm, human, table, view = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\ngun, climb, refs = 0x00B04000, 0x00B05000, 0x00B07000\nmem = {\n    sm + 0x04: struct.pack(\"<I\", table),\n    table: struct.pack(\"<I\", 0x0048F180),\n    table + 0x04: struct.pack(\"<I\", 0x0048F180),\n    table + 0xBC: struct.pack(\"<I\", 0x0048F180),\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n    human + 0x4EC: struct.pack(\"<I\", view),\n    human + 0x7B4: struct.pack(\"<I\", climb),\n    climb: struct.pack(\"<I\", gun),\n    climb + 0x18: struct.pack(\"<I\", 1),\n    gun + 0x208: struct.pack(\"<I\", human),\n    view: bytes(0x40),\n    0x00567C3C: struct.pack(\"<I\", 0),\n    0x00567C38: struct.pack(\"<I\", refs),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C48: struct.pack(\"<I\", 0x10),\n    0x00567C4C: struct.pack(\"<I\", 0x000FB000),\n    0x00C00000: bytes(0x40),\n    human + 0x1D4: struct.pack(\"<f\", 0.0),\n    human + 0x134: struct.pack(\"<f\", 1.0),\n    sm + 0x08: struct.pack(\"<I\", 0x20000),\n    sm + 0x10: struct.pack(\"<I\", 0x21),\n}\nres = h.check(\"HumanPlayer_Use33Update\", args=[sm, human], mem=mem, watch={sm + 0x0c: 12, human + 0x4d0: 1, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040CAE0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The use timer is non-zero (not finished) but the state machine flag 0x20000 forces the same exit path: flags OR'd, handler called.",
+    "observables": [
+     "sm+0x0c..sm+0x17",
+     "human+0x4d0",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "Soldier_MountRun",
+   "va": "0x0045C9B0",
+   "module": "human",
+   "case": "mount_finished_releases_gun",
+   "code": "import struct\nsm, human, table, view = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\ngun, climb, refs = 0x00B04000, 0x00B05000, 0x00B07000\nmem = {\n    sm + 0x04: struct.pack(\"<I\", table),\n    table: struct.pack(\"<I\", 0x0048F180),\n    table + 0x04: struct.pack(\"<I\", 0x0048F180),\n    table + 0xBC: struct.pack(\"<I\", 0x0048F180),\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n    human + 0x4EC: struct.pack(\"<I\", view),\n    human + 0x7B4: struct.pack(\"<I\", climb),\n    climb: struct.pack(\"<I\", gun),\n    climb + 0x18: struct.pack(\"<I\", 1),\n    gun + 0x208: struct.pack(\"<I\", human),\n    view: bytes(0x40),\n    0x00567C3C: struct.pack(\"<I\", 0),\n    0x00567C38: struct.pack(\"<I\", refs),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C48: struct.pack(\"<I\", 0x10),\n    0x00567C4C: struct.pack(\"<I\", 0x000FB000),\n    0x00C00000: bytes(0x40),\n    human + 0x210: struct.pack(\"<f\", 1.0),\n    human + 0x170: struct.pack(\"<f\", 0.0),\n    sm + 0x10: struct.pack(\"<I\", 0x18),\n}\nres = h.check(\"Soldier_MountRun\", args=[sm, human], mem=mem, watch={sm + 0x0c: 12, human + 0x4d0: 1, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C9B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The mount timer +0x210 is zero and the +0x170 flag is non-zero, so the soldier has finished mounting: retail releases the climb object, unfreezes the view and calls handler table[0] with (stateMachine, human).",
+    "observables": [
+     "sm+0x0c..sm+0x17",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "Soldier_MountRun",
+   "va": "0x0045C9B0",
+   "module": "human",
+   "case": "forced_exit_bit_releases_gun",
+   "code": "import struct\nsm, human, table, view = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000\ngun, climb, refs = 0x00B04000, 0x00B05000, 0x00B07000\nmem = {\n    sm + 0x04: struct.pack(\"<I\", table),\n    table: struct.pack(\"<I\", 0x0048F180),\n    table + 0x04: struct.pack(\"<I\", 0x0048F180),\n    table + 0xBC: struct.pack(\"<I\", 0x0048F180),\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n    human + 0x4EC: struct.pack(\"<I\", view),\n    human + 0x7B4: struct.pack(\"<I\", climb),\n    climb: struct.pack(\"<I\", gun),\n    climb + 0x18: struct.pack(\"<I\", 1),\n    gun + 0x208: struct.pack(\"<I\", human),\n    view: bytes(0x40),\n    0x00567C3C: struct.pack(\"<I\", 0),\n    0x00567C38: struct.pack(\"<I\", refs),\n    0x00567C40: struct.pack(\"<I\", 1),\n    0x00567C48: struct.pack(\"<I\", 0x10),\n    0x00567C4C: struct.pack(\"<I\", 0x000FB000),\n    0x00C00000: bytes(0x40),\n    human + 0x210: struct.pack(\"<f\", 0.0),\n    human + 0x170: struct.pack(\"<f\", 1.0),\n    sm + 0x08: struct.pack(\"<I\", 0x20000),\n    sm + 0x10: struct.pack(\"<I\", 0x18),\n}\nres = h.check(\"Soldier_MountRun\", args=[sm, human], mem=mem, watch={sm + 0x0c: 12, human + 0x4d0: 1, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C9B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The mount timer is non-zero but the state machine flag word carries 0x20000, which forces the release path from the disassembly's second condition.",
+    "observables": [
+     "sm+0x0c..sm+0x17",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "SplinePathGuide_ParamsChanged",
+   "va": "0x0051B2C0",
+   "module": "anim",
+   "case": "params_in_range_calls_handler",
+   "code": "import struct\ngroup, task = 0x00B00000, 0x00B11000\nmem = {\n    group + 0x40: struct.pack(\"<f\", 0.5),\n    group + 0x24: struct.pack(\"<I\", 7),\n    group + 0x20: struct.pack(\"<I\", 7),\n    group + 0x2C: struct.pack(\"<I\", 0xA5A5A5A5),\n    group + 0x34: struct.pack(\"<I\", 0),\n    group + 0x3C: struct.pack(\"<f\", 2.0),\n    0x00A71890 + 7 * 4: struct.pack(\"<I\", 0x00B10000),\n    0x00B10000: struct.pack(\"<I\", task),\n    task + 0x1F8: struct.pack(\"<I\", 1),\n    task + 0x1C: struct.pack(\"<H\", 5),\n    0x00A96AE0 + 5 * 4: struct.pack(\"<I\", 0x0048F180),\n    0x0054ED53: b\"\\x00\",\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n}\nres = h.check(\"SplinePathGuide_ParamsChanged\", args=[group], mem=mem, watch={group + 0x2c: 0x18, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051B2C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A spline group with pace 0.5, a null flag word at +0x34 (bit 0 cleared in +0x2c), a positive +0x3c value, and a task id 7 whose task exposes handler index 5 (word at +0x1c): retail clamps, updates the flags and calls that handler with (task, 0).",
+    "observables": [
+     "group+0x2c..group+0x43",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "SplinePathGuide_ParamsChanged",
+   "va": "0x0051B2C0",
+   "module": "anim",
+   "case": "pace_high_clamps_to_one",
+   "code": "import struct\ngroup, task = 0x00B00000, 0x00B11000\nmem = {\n    group + 0x40: struct.pack(\"<f\", 1.5),\n    group + 0x24: struct.pack(\"<I\", 0),\n    group + 0x20: struct.pack(\"<I\", 0),\n    group + 0x2C: struct.pack(\"<I\", 0xA5A5A5A4),\n    group + 0x34: struct.pack(\"<I\", 1),\n    group + 0x3C: struct.pack(\"<f\", 0.0),\n    0x00A71890 + 7 * 4: struct.pack(\"<I\", 0x00B10000),\n    0x00B10000: struct.pack(\"<I\", task),\n    task + 0x1F8: struct.pack(\"<I\", 1),\n    task + 0x1C: struct.pack(\"<H\", 5),\n    0x00A96AE0 + 5 * 4: struct.pack(\"<I\", 0x0048F180),\n    0x0054ED53: b\"\\x00\",\n    0x005C8C18: struct.pack(\"<II\", 0x0BADF00D, 0x0BADF00D),\n}\nres = h.check(\"SplinePathGuide_ParamsChanged\", args=[group], mem=mem, watch={group + 0x2c: 0x18, 0x005C8C18: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051B2C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Pace 1.5 clamps to 1.0 (still > 0 so SetStart runs and rejects the one-node task), non-null +0x34 sets bit 0 of +0x2c, zero +0x3c floors to 0.0 and the zero task id skips the handler call.",
+    "observables": [
+     "group+0x2c..group+0x43",
+     "0x005C8C18..0x005C8C1f"
+    ]
+   }
+  },
+  {
+   "function": "AIFunction_IsEventBehind",
+   "va": "0x0044E860",
+   "module": "ai",
+   "case": "event_behind_the_ai_plane",
+   "code": "import struct\nstate, slot, node1, node2, out = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000\nmem = {\n    0x005BDA58: struct.pack(\"<I\", state),\n    0x005BDA60: struct.pack(\"<I\", slot),\n    slot: struct.pack(\"<I\", node1),\n    node1: struct.pack(\"<I\", node2),\n    node1 + 0x10: struct.pack(\"<3d\", 0.0, 0.0, 0.0),\n    node2: struct.pack(\"<I\", 0),\n    state + 0x38: struct.pack(\"<3d\", 1.0, 0.0, 0.0),\n    state + 0x7C: struct.pack(\"<f\", 1.0),\n    state + 0x88: struct.pack(\"<f\", 0.0),\n    state + 0x94: struct.pack(\"<f\", 0.0),\n    out: bytes(0x18),\n}\nres = h.check(\"AIFunction_IsEventBehind\", args=[out], mem=mem, watch={out: 4, out + 8: 12})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<I\", h.emu.read(out, 4))[0] == 1\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E860, executed in the Unicorn oracle.",
+    "fixture_provenance": "The AI plane is state (0x5BDA58) at (1,0,0) with direction (1,0,0) at +0x7c/+0x88/+0x94; the node list at 0x5BDA60 holds a sentinel head (node1) whose next is node2, and node2's next is null. node1 sits at 0.0 on x, so the dot product behind = 1*(x - 1) is negative: retail takes the behind path.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "AIFunction_IsEventBehind",
+   "va": "0x0044E860",
+   "module": "ai",
+   "case": "event_ahead_returns_zero",
+   "code": "import struct\nstate, slot, node1, node2, out = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000\nmem = {\n    0x005BDA58: struct.pack(\"<I\", state),\n    0x005BDA60: struct.pack(\"<I\", slot),\n    slot: struct.pack(\"<I\", node1),\n    node1: struct.pack(\"<I\", node2),\n    node1 + 0x10: struct.pack(\"<3d\", 5.0, 0.0, 0.0),\n    node2: struct.pack(\"<I\", 0),\n    state + 0x38: struct.pack(\"<3d\", 1.0, 0.0, 0.0),\n    state + 0x7C: struct.pack(\"<f\", 1.0),\n    state + 0x88: struct.pack(\"<f\", 0.0),\n    state + 0x94: struct.pack(\"<f\", 0.0),\n    out: bytes(0x18),\n}\nres = h.check(\"AIFunction_IsEventBehind\", args=[out], mem=mem, watch={out: 4, out + 8: 12})\nassert res.status == \"IDENTICAL\"\nassert struct.unpack(\"<I\", h.emu.read(out, 4))[0] == 0\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E860, executed in the Unicorn oracle.",
+    "fixture_provenance": "The AI plane is state (0x5BDA58) at (1,0,0) with direction (1,0,0) at +0x7c/+0x88/+0x94; the node list at 0x5BDA60 holds a sentinel head (node1) whose next is node2, and node2's next is null. node1 sits at 5.0 on x, so the dot product behind = 1*(x - 1) is positive: retail falls through the loop and returns zero.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  }
+ ]
+}

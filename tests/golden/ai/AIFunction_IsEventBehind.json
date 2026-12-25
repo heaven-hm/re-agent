@@ -1,0 +1,281 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AIFunction_IsEventBehind_event_behind_the_ai_plane-0",
+   "expected": {
+    "eax": 11550720,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 6019680,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11534392,
+      "bytes": "000000000000f03f00000000000000000000000000000000"
+     },
+     {
+      "addr": 11534460,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11534472,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534484,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11542544,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "0100000000000000000000000000f03f747c560000000000"
+     },
+     {
+      "addr": 11550728,
+      "bytes": "000000000000f03f747c5600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "300ef62da4cb5e77dfb377383fef8e23bc2e6409236a0d2ae2301952733c8d5b",
+   "inputs": {
+    "args": [
+     11550720
+    ],
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 6019680,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11534392,
+      "bytes": "000000000000f03f00000000000000000000000000000000"
+     },
+     {
+      "addr": 11534460,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11534472,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534484,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11542544,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIFunction_IsEventBehind:0",
+    "test_node": "tests/native/test_AIFunction_IsEventBehind.py::test_AIFunction_IsEventBehind_event_behind_the_ai_plane"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIFunction_IsEventBehind_event_ahead_returns_zero-1",
+   "expected": {
+    "eax": 11550720,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 6019680,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11534392,
+      "bytes": "000000000000f03f00000000000000000000000000000000"
+     },
+     {
+      "addr": 11534460,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11534472,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534484,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11542544,
+      "bytes": "000000000000144000000000000000000000000000000000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000000000000000000000000000747c560000000000"
+     },
+     {
+      "addr": 11550728,
+      "bytes": "0000000000000000747c5600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "96d07f728aaab8a2aeb1820bdc7dbcc4f745b9e7f4ce9d56dff314605a65c045",
+   "inputs": {
+    "args": [
+     11550720
+    ],
+    "mem": [
+     {
+      "addr": 6019672,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 6019680,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 11534392,
+      "bytes": "000000000000f03f00000000000000000000000000000000"
+     },
+     {
+      "addr": 11534460,
+      "bytes": "0000803f"
+     },
+     {
+      "addr": 11534472,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11534484,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11542544,
+      "bytes": "000000000000144000000000000000000000000000000000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIFunction_IsEventBehind:1",
+    "test_node": "tests/native/test_AIFunction_IsEventBehind.py::test_AIFunction_IsEventBehind_event_ahead_returns_zero"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "e3c0677626721020db0a922fb67d7d067189dacd914525dc5110e4e1ba97df24",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T09:20:12Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "3c5a955b89270cf7e42e65a7501608ae2e15d8fecab355b0a7f0ddd2e98ea702",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@2aec8e9b0"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4515936,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "ai",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/ai/AIFunction_IsEventBehind.c",
+  "symbol": "AIFunction_IsEventBehind"
+ }
+}

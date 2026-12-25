@@ -944,3 +944,9 @@ BinocularOverlay_New	0x00472600	cdecl	c3 at 0x00472628 -- bare `ret`, the caller
 Computer_New	0x0046C020	cdecl	c3 at 0x0046C048 -- bare `ret`, the caller pops the one argument (Task * Computer_New(void * dataPtr))
 StatusMessageScreen_New	0x00486620	cdecl	c3 at 0x00486648 -- bare `ret`, the caller pops the one argument (StatusMessageScreen * StatusMessageScreen_New(void * dataPtr))
 HumanView_New	0x00464610	cdecl	c3 at 0x0046463F and 0x00464657 -- bare `ret`, the caller pops the one argument (Task * HumanView_New(Task * task))
+HumanPlayer_WeaponDryFireRun	0x0040F100	cdecl	c3 at 0x0040F12E -- `ret` with no immediate, cdecl
+HumanPlayer_BodyComputerRun	0x0040E3C0	cdecl	c3 at 0x0040E46B -- `ret` with no immediate, cdecl
+HumanPlayer_Use33Update	0x0040CAE0	cdecl	c3 at 0x0040CB8B -- `ret` with no immediate, cdecl
+Soldier_MountRun	0x0045C9B0	cdecl	c3 at 0x0045CA40 -- `ret` with no immediate, cdecl
+SplinePathGuide_ParamsChanged	0x0051B2C0	cdecl	c3 at 0x0051B38A -- `ret` with no immediate, cdecl
+AIFunction_IsEventBehind	0x0044E860	cdecl	c3 at 0x0044E92F -- `ret` with no immediate, cdecl
