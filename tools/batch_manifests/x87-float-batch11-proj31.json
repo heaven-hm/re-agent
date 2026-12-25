@@ -1,0 +1,347 @@
+{
+ "name": "x87-float-batch11-proj31",
+ "rows": [
+  {
+   "function": "AIFunction_GetAlarmTriggerID",
+   "va": "0x0044E3F0",
+   "module": "ai",
+   "case": "script_value_from_trigger_id",
+   "code": "import struct\nstate, out = 0x00B00000, 0x00B10000\nmem = {\n    0x005BDA58: struct.pack(\"<I\", state),\n    state + 0x3AC0: struct.pack(\"<i\", 7),\n    out: bytes(0x18),\n}\nres = h.check(\"AIFunction_GetAlarmTriggerID\", args=[out], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E3F0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC0 holds 7; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "AIFunction_GetAlarmTriggerID",
+   "va": "0x0044E3F0",
+   "module": "ai",
+   "case": "script_value_from_negative_trigger_id",
+   "code": "import struct\nstate, out = 0x00B00000, 0x00B10000\nmem = {\n    0x005BDA58: struct.pack(\"<I\", state),\n    state + 0x3AC0: struct.pack(\"<i\", -123456),\n    out: bytes(0x18),\n}\nres = h.check(\"AIFunction_GetAlarmTriggerID\", args=[out], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E3F0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The state block word at +0x3AC0 holds the negative value -123456; retail widens it with fild dword and stores the sign-extended double in the ScriptValue.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "AIFunction_GetAlarmControlID",
+   "va": "0x0044E430",
+   "module": "ai",
+   "case": "script_value_from_control_id",
+   "code": "import struct\nstate, out = 0x00B00000, 0x00B10000\nmem = {\n    0x005BDA58: struct.pack(\"<I\", state),\n    state + 0x3AC4: struct.pack(\"<i\", 11),\n    out: bytes(0x18),\n}\nres = h.check(\"AIFunction_GetAlarmControlID\", args=[out], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E430, executed in the Unicorn oracle.",
+    "fixture_provenance": "The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC4 holds 11; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "AIFunction_GetAlarmControlID",
+   "va": "0x0044E430",
+   "module": "ai",
+   "case": "script_value_from_negative_control_id",
+   "code": "import struct\nstate, out = 0x00B00000, 0x00B10000\nmem = {\n    0x005BDA58: struct.pack(\"<I\", state),\n    state + 0x3AC4: struct.pack(\"<i\", -98765),\n    out: bytes(0x18),\n}\nres = h.check(\"AIFunction_GetAlarmControlID\", args=[out], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E430, executed in the Unicorn oracle.",
+    "fixture_provenance": "The state block word at +0x3AC4 holds the negative value -98765; retail widens it with fild dword and stores the sign-extended double in the ScriptValue.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "AIFunction_GetAlarmAccess",
+   "va": "0x0044E470",
+   "module": "ai",
+   "case": "script_value_from_alarm_access",
+   "code": "import struct\nstate, out = 0x00B00000, 0x00B10000\nmem = {\n    0x005BDA58: struct.pack(\"<I\", state),\n    state + 0x3ACC: struct.pack(\"<i\", 3),\n    out: bytes(0x18),\n}\nres = h.check(\"AIFunction_GetAlarmAccess\", args=[out], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E470, executed in the Unicorn oracle.",
+    "fixture_provenance": "The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3ACC holds 3; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "AIFunction_GetAlarmAccess",
+   "va": "0x0044E470",
+   "module": "ai",
+   "case": "script_value_from_negative_alarm_access",
+   "code": "import struct\nstate, out = 0x00B00000, 0x00B10000\nmem = {\n    0x005BDA58: struct.pack(\"<I\", state),\n    state + 0x3ACC: struct.pack(\"<i\", -4242),\n    out: bytes(0x18),\n}\nres = h.check(\"AIFunction_GetAlarmAccess\", args=[out], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E470, executed in the Unicorn oracle.",
+    "fixture_provenance": "The state block word at +0x3ACC holds the negative value -4242; retail widens it with fild dword and stores the sign-extended double in the ScriptValue.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "AIFunction_GetGunnerID",
+   "va": "0x0044E4B0",
+   "module": "ai",
+   "case": "script_value_from_gunner_id",
+   "code": "import struct\nstate, out = 0x00B00000, 0x00B10000\nmem = {\n    0x005BDA58: struct.pack(\"<I\", state),\n    state + 0x3AC8: struct.pack(\"<i\", 5),\n    out: bytes(0x18),\n}\nres = h.check(\"AIFunction_GetGunnerID\", args=[out], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E4B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC8 holds 5; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "AIFunction_GetGunnerID",
+   "va": "0x0044E4B0",
+   "module": "ai",
+   "case": "script_value_from_negative_gunner_id",
+   "code": "import struct\nstate, out = 0x00B00000, 0x00B10000\nmem = {\n    0x005BDA58: struct.pack(\"<I\", state),\n    state + 0x3AC8: struct.pack(\"<i\", -777),\n    out: bytes(0x18),\n}\nres = h.check(\"AIFunction_GetGunnerID\", args=[out], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E4B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The state block word at +0x3AC8 holds the negative value -777; retail widens it with fild dword and stores the sign-extended double in the ScriptValue.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Vec3d_Cross",
+   "va": "0x004B3190",
+   "module": "core",
+   "case": "cross_product_of_integer_triples",
+   "code": "import struct\nout, left, right = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {\n    left: struct.pack(\"<3d\", 1.0, 2.0, 3.0),\n    right: struct.pack(\"<3d\", 4.0, 5.0, 6.0),\n    out: bytes(0x18),\n}\nres = h.check(\"Vec3d_Cross\", args=[out, left, right], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3190, executed in the Unicorn oracle.",
+    "fixture_provenance": "Two double triples (1,2,3) and (4,5,6); retail computes the cross product in x87 (fld/fmul/fsubp/fchs) and copies the three doubles to the out vector through a six-dword rep movsd.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Vec3d_Cross",
+   "va": "0x004B3190",
+   "module": "core",
+   "case": "cross_product_of_binary_fractions",
+   "code": "import struct\nout, left, right = 0x00B00000, 0x00B01000, 0x00B02000\nmem = {\n    left: struct.pack(\"<3d\", 0.5, -1.25, 2.0),\n    right: struct.pack(\"<3d\", 3.0, 0.25, -1.0),\n    out: bytes(0x18),\n}\nres = h.check(\"Vec3d_Cross\", args=[out, left, right], mem=mem, watch={out: 0x18})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3190, executed in the Unicorn oracle.",
+    "fixture_provenance": "Binary-fraction triples (0.5,-1.25,2.0) and (3.0,0.25,-1.0); every product is exact in binary so the extended-precision x87 result does not depend on rounding.",
+    "observables": [
+     "out+0x00..out+0x17",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Mesh3D_GetModelVertex",
+   "va": "0x004D09E0",
+   "module": "render",
+   "case": "scales_indexed_model_vertex",
+   "code": "import struct\nout, mesh, model, level1, level2, vertices = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000, 0x00B05000\nname = 0x00B06000\nmem = {\n    0x00A4EDEC: struct.pack(\"<i\", 1),\n    0x00A443B4: b\"crate\\x00\",\n    0x00A443DC: struct.pack(\"<H\", 1),\n    0x00A443A0: struct.pack(\"<I\", model),\n    model + 0x0C: struct.pack(\"<I\", level1),\n    level1 + 0x0C: struct.pack(\"<I\", level2),\n    level2 + 0x88: struct.pack(\"<I\", vertices),\n    vertices + 0x10: struct.pack(\"<3f\", 1.0, 2.0, 3.0),\n    mesh + 0x98: struct.pack(\"<3f\", 1.0, 2.0, 3.0),\n    name: b\"crate\\x00\",\n    out: bytes(0x0C),\n}\nres = h.check(\"Mesh3D_GetModelVertex\", args=[out, mesh, 1, name], mem=mem, watch={out: 0x0C})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D09E0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A registered 'crate' VirModel record whose pointer chain reaches a vertex array; index 1 selects the second vertex (1,2,3) and the mesh scales at +0x98 (1,2,3) multiply it.",
+    "observables": [
+     "out+0x00..out+0x0b",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Mesh3D_GetModelVertex",
+   "va": "0x004D09E0",
+   "module": "render",
+   "case": "scales_first_model_vertex",
+   "code": "import struct\nout, mesh, model, level1, level2, vertices = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000, 0x00B05000\nname = 0x00B06000\nmem = {\n    0x00A4EDEC: struct.pack(\"<i\", 1),\n    0x00A443B4: b\"crate\\x00\",\n    0x00A443DC: struct.pack(\"<H\", 1),\n    0x00A443A0: struct.pack(\"<I\", model),\n    model + 0x0C: struct.pack(\"<I\", level1),\n    level1 + 0x0C: struct.pack(\"<I\", level2),\n    level2 + 0x88: struct.pack(\"<I\", vertices),\n    vertices: struct.pack(\"<3f\", -2.0, 0.5, 4.0),\n    mesh + 0x98: struct.pack(\"<3f\", 0.25, 8.0, -0.5),\n    name: b\"crate\\x00\",\n    out: bytes(0x0C),\n}\nres = h.check(\"Mesh3D_GetModelVertex\", args=[out, mesh, 0, name], mem=mem, watch={out: 0x0C})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D09E0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Index 0 with opposite-sign scale factors and a vertex (-2,0.5,4.0); retail copies the three vertex floats and multiplies each by the matching mesh scale in x87.",
+    "observables": [
+     "out+0x00..out+0x0b",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "ModelLODSettings_Changed",
+   "va": "0x004EDB60",
+   "module": "render",
+   "case": "clamps_lod_falloff_and_scales_model",
+   "code": "import struct\nsettings = 0x00B00000\nmem = {\n    0x00A4EDEC: struct.pack(\"<i\", 1),\n    0x00A443B4: b\"crate\\x00\",\n    0x00A443DC: struct.pack(\"<H\", 1),\n    settings + 0x20: b\"crate\\x00\",\n    settings + 0x30: struct.pack(\"<5f\", 2.0, 1.5, 3.0, 0.5, 0.25),\n}\nres = h.check(\"ModelLODSettings_Changed\", args=[settings], mem=mem, watch={0x00A443A0: 0x48, settings + 0x30: 0x14})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EDB60, executed in the Unicorn oracle.",
+    "fixture_provenance": "Five LOD distances [2.0,1.5,3.0,0.5,0.25] whose out-of-order entries retail clamps to the previous value, then the 'crate' model found by name receives the scaled distances at +0x28.",
+    "observables": [
+     "settings+0x30..0x43",
+     "0x00a443a0..0x00a443e7"
+    ]
+   }
+  },
+  {
+   "function": "ModelLODSettings_Changed",
+   "va": "0x004EDB60",
+   "module": "render",
+   "case": "sorted_lod_falloff_unchanged",
+   "code": "import struct\nsettings = 0x00B00000\nmem = {\n    0x00A4EDEC: struct.pack(\"<i\", 1),\n    0x00A443B4: b\"crate\\x00\",\n    0x00A443DC: struct.pack(\"<H\", 1),\n    settings + 0x20: b\"crate\\x00\",\n    settings + 0x30: struct.pack(\"<5f\", 0.5, 1.0, 2.0, 4.0, 8.0),\n}\nres = h.check(\"ModelLODSettings_Changed\", args=[settings], mem=mem, watch={0x00A443A0: 0x48, settings + 0x30: 0x14})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EDB60, executed in the Unicorn oracle.",
+    "fixture_provenance": "Strictly increasing LOD distances [0.5,1,2,4,8]: the clamp pass leaves them unchanged and the found model receives each distance multiplied by 4096.",
+    "observables": [
+     "settings+0x30..0x43",
+     "0x00a443a0..0x00a443e7"
+    ]
+   }
+  },
+  {
+   "function": "Scene_SetRect",
+   "va": "0x00497680",
+   "module": "render",
+   "case": "stores_rect_and_halved_size",
+   "code": "import struct\nscene, rect = 0x00B00000, 0x00B01000\nmem = {\n    0x00542340: struct.pack(\"<I\", 0x00B02000),\n    rect: struct.pack(\"<4f\", 10.0, 20.0, 30.0, 40.0),\n}\nres = h.check(\"Scene_SetRect\", args=[scene, rect], mem=mem, watch={scene: 0x40})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00497680, executed in the Unicorn oracle.",
+    "fixture_provenance": "A clip-window primitive id at 0x00542340 and a rect (10,20,30,40); retail copies the rect into the scene at +0x18, halves its size into +0x28/+0x2c and forwards the bounds to Scene_SetBounds.",
+    "observables": [
+     "scene+0x10..scene+0x3f",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Scene_SetRect",
+   "va": "0x00497680",
+   "module": "render",
+   "case": "negative_rect_bounds",
+   "code": "import struct\nscene, rect = 0x00B00000, 0x00B01000\nmem = {\n    0x00542340: struct.pack(\"<I\", 0x00B03000),\n    rect: struct.pack(\"<4f\", -5.5, -1.25, 7.75, 3.5),\n}\nres = h.check(\"Scene_SetRect\", args=[scene, rect], mem=mem, watch={scene: 0x40})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00497680, executed in the Unicorn oracle.",
+    "fixture_provenance": "A rect with negative left/top (-5.5,-1.25) and fractional sizes; the summed bounds into Scene_SetBounds are exact binary fractions.",
+    "observables": [
+     "scene+0x10..scene+0x3f",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Contact_Classify",
+   "va": "0x004FC870",
+   "module": "physics",
+   "case": "separating_contact",
+   "code": "import struct\nnormal, body, point, matrix, dot = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000\nmem = {\n    normal: struct.pack(\"<3f\", 1.0, 0.0, 0.0),\n    body + 0x18: struct.pack(\"<3f\", 2.0, 0.0, 0.0),\n    body + 0x48: struct.pack(\"<3f\", 0.0, 0.0, 0.0),\n    point: struct.pack(\"<3f\", 0.0, 0.0, 0.0),\n    dot: bytes(4),\n}\nres = h.check(\"Contact_Classify\", args=[normal, body, point, matrix, dot], mem=mem, watch={dot: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC870, executed in the Unicorn oracle.",
+    "fixture_provenance": "A body moving at (2,0,0) with no rotation and a unit normal (1,0,0): the point velocity dot normal is 2.0, above the 1.0 threshold, so retail stores the dot and returns 0.",
+    "observables": [
+     "dot+0x00",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Contact_Classify",
+   "va": "0x004FC870",
+   "module": "physics",
+   "case": "touching_contact",
+   "code": "import struct\nnormal, body, point, matrix, dot = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000\nmem = {\n    normal: struct.pack(\"<3f\", 0.0, 1.0, 0.0),\n    body + 0x18: struct.pack(\"<3f\", 0.0, 0.0, 0.0),\n    body + 0x48: struct.pack(\"<3f\", 0.0, 0.0, 0.0),\n    point: struct.pack(\"<3f\", 0.0, 0.0, 0.0),\n    dot: bytes(4),\n}\nres = h.check(\"Contact_Classify\", args=[normal, body, point, matrix, dot], mem=mem, watch={dot: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC870, executed in the Unicorn oracle.",
+    "fixture_provenance": "A body at rest: the point velocity dot normal is 0.0, inside the [-1,1] band, so retail stores the dot and returns 1.",
+    "observables": [
+     "dot+0x00",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Contact_Classify",
+   "va": "0x004FC870",
+   "module": "physics",
+   "case": "approaching_contact",
+   "code": "import struct\nnormal, body, point, matrix, dot = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000\nmem = {\n    normal: struct.pack(\"<3f\", 1.0, 0.0, 0.0),\n    body + 0x18: struct.pack(\"<3f\", -2.0, 0.0, 0.0),\n    body + 0x48: struct.pack(\"<3f\", 0.0, 0.0, 0.0),\n    point: struct.pack(\"<3f\", 0.0, 0.0, 0.0),\n    dot: bytes(4),\n}\nres = h.check(\"Contact_Classify\", args=[normal, body, point, matrix, dot], mem=mem, watch={dot: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC870, executed in the Unicorn oracle.",
+    "fixture_provenance": "A body moving at (-2,0,0) against the unit normal (1,0,0): the dot is -2.0, at or below the -1.0 threshold, so retail stores it and returns 2.",
+    "observables": [
+     "dot+0x00",
+     "eax"
+    ]
+   }
+  }
+ ]
+}
