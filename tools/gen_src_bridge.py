@@ -812,6 +812,36 @@ def call_arg_is_pure(argument: str) -> bool:
     return not any(token in argument for token in ("(", ")", "=", "++", "--", "&"))
 
 
+def callee_ignores_trailing_params(sig, supplied: int) -> bool:
+    """True when the callee's body never reads parameters the caller omits.
+
+    Retail callers reach a cdecl callee through a stack the callee addresses by
+    offset; a callee whose own C body marks a trailing parameter unused
+    (`(void)reserved;`) never reads it, so a caller that passes fewer arguments
+    still matches. The generated call passes 0 for the omitted position.
+    """
+    params = sig[2]
+    if supplied >= len(params):
+        return False
+    path = sig[3] if len(sig) > 3 else None
+    if not path:
+        return False
+    try:
+        text = Path(path).read_text()
+    except OSError:
+        return False
+    body = text.split("\n{", 1)[-1]
+    body = "\n".join(line for line in body.splitlines()
+                     if "rt_native_method_enter(" not in line)
+    for _ptype, pname in params[supplied:]:
+        if not pname:
+            return False
+        rest = re.sub(r"\(\s*void\s*\)\s*" + re.escape(pname) + r"\s*;", "", body)
+        if re.search(r"\b" + re.escape(pname) + r"\b", rest):
+            return False
+    return True
+
+
 def drop_ignored_call_args(body: str, callee_sigs: dict,
                             allowed: bool = True) -> str:
     """Drop trailing arguments a callee with fewer declared parameters ignores.
@@ -837,6 +867,16 @@ def drop_ignored_call_args(body: str, callee_sigs: dict,
             if close_idx < 0:
                 continue
             spans = _call_arg_spans(body, open_idx, close_idx)
+            if len(spans) < len(params):
+                if not callee_ignores_trailing_params(sig, len(spans)):
+                    continue
+                missing = len(params) - len(spans)
+                insert_at = spans[-1][1] if spans else open_idx + 1
+                prefix = ", " if spans else ""
+                body = (body[:insert_at] + prefix + ", ".join(["0"] * missing)
+                        + body[insert_at:])
+                changed = True
+                break
             if len(spans) <= len(params):
                 continue
             extra = [body[start:end] for start, end in spans[len(params):]]
@@ -1815,9 +1855,9 @@ def main() -> int:
                         nargs = len(call_args)
                         if (caller_addr in call_arity_drop_verified and nargs > len(c_params)
                                 and all(call_arg_is_pure(a) for a in call_args[len(c_params):])):
-                            # Pure trailing arguments a callee never reads are dropped
-                            # by drop_ignored_call_args; retail pushes them for a
-                            # shorter cdecl signature and cleans them itself.
+                            continue
+                        if (caller_addr in call_arity_drop_verified and nargs < len(c_params)
+                                and callee_ignores_trailing_params(parsed_by_name[callee], nargs)):
                             continue
                         if nargs != len(c_params):
                             return False, {
@@ -1842,6 +1882,9 @@ def main() -> int:
                     nargs = len(call_args)
                     if (caller_addr in call_arity_drop_verified and nargs > len(c_params)
                             and all(call_arg_is_pure(a) for a in call_args[len(c_params):])):
+                        continue
+                    if (caller_addr in call_arity_drop_verified and nargs < len(c_params)
+                            and callee_ignores_trailing_params(parsed_by_name[callee], nargs)):
                         continue
                     if nargs != len(c_params):
                         return False, {
