@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1130 |
-| - oracle bucket | 1130 |
+| VERIFIED (total) | 1131 |
+| - oracle bucket | 1131 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1130 |
+| VERIFIED | 1131 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13588,6 +13588,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
 - Notes: Body fix for the takes-func-ptr bucket: the bare callback name WaterMesh_Draw was replaced by (void *)igi_ptr((uintptr_t)igi_guest_function("WaterMesh_Draw")), the 32-bit guest address retail pushes at 0x0052DD7A before calling Primitive_SetHandler (0x004978F0).
 
+### `SlideBar_NewVertical` @ `0x004201E0`
+
+- Source: `src/menu/SlideBar_NewVertical.c`
+- Test: `tests/native/test_SlideBar_NewVertical.py::test_SlideBar_NewVertical_creates_a_vertical_slider_label_and_initial_state`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004201E0, executed in the Unicorn oracle.
+- Fixture provenance: A task-type table entry for type 0x21 with a 0x280-byte unpooled block, the task-type global at 0x0053B6BC, and zero parent/menu arguments.
+- Observables compared: returned task pointer, task block bytes and capacity
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `BackgroundFX_Init` @ `0x00419760`
 
 - Source: `src/fx/BackgroundFX_Init.c`
@@ -13738,7 +13750,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2527 retail-evidenced functions; only the entries
+1. Manually inspect the 2528 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

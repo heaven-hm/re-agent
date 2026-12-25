@@ -19272,6 +19272,24 @@
    "test_node": "tests/native/test_SlideBar_GetPos.py::test_SlideBar_GetPos_rounds_scaled_position",
    "test_result": ""
   },
+  "SlideBar_NewVertical": {
+   "accepted": true,
+   "fixture_provenance": "A task-type table entry for type 0x21 with a 0x280-byte unpooled block, the task-type global at 0x0053B6BC, and zero parent/menu arguments.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "returned task pointer",
+    "task block bytes and capacity"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004201E0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SlideBar_NewVertical.py::test_SlideBar_NewVertical_creates_a_vertical_slider_label_and_initial_state",
+   "test_result": ""
+  },
   "SlideBar_SetPos": {
    "accepted": true,
    "fixture_provenance": "Count 4, position 1; retail stores (1+0.5)/4 = 0.375 into the double field.",
