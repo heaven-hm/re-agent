@@ -17,36 +17,33 @@
 
 void ParamString_Copy(char * text, char ** dst)
 {
-  char * field = (char *)igi_ptr((uintptr_t)(text));
-  uint32_t * destination = (uint32_t *)igi_ptr((uintptr_t)(dst));
-  char charValue1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-  char * charPtr4;
-  char * charPtr5;
+  rt_native_method_enter(0x004F04D0u, "ParamString_Copy", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dst)));
+  uint32_t source_address = igi_addr(((const void *)igi_ptr((uintptr_t)((text)))));
+  uint32_t target_address = *(const uint32_t *)igi_ptr(igi_addr(((const void *)igi_ptr((uintptr_t)((dst))))));
+  uint32_t remaining = 0xffffffffu;
+  uint32_t scan = source_address;
+  uint32_t length;
+  uint32_t cursor;
+  uint32_t index;
+  uint8_t value;
 
-  uintValue2 = 0xffffffff;
   do {
-    charPtr4 = field;
-    if (uintValue2 == 0) break;
-    uintValue2 = uintValue2 - 1;
-    charPtr4 = field + 1;
-    charValue1 = *field;
-    field = charPtr4;
-  } while (charValue1 != '\0');
-  uintValue2 = ~uintValue2;
-  charPtr4 = charPtr4 - uintValue2;
-  charPtr5 = (char *)*destination;
-  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *(uint32_t *)charPtr5 = *(uint32_t *)charPtr4;
-    charPtr4 = charPtr4 + 4;
-    charPtr5 = charPtr5 + 4;
+    if (remaining == 0) break;
+    remaining = remaining - 1;
+    value = *(const uint8_t *)igi_ptr((uintptr_t)scan);
+    scan = scan + 1;
+  } while (value != 0);
+  length = ~remaining;
+  cursor = scan - length;
+  for (index = length >> 2; index != 0; index = index - 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)target_address) = *(const uint32_t *)igi_ptr((uintptr_t)cursor);
+    cursor = cursor + 4;
+    target_address = target_address + 4;
   }
-  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
-    *charPtr5 = *charPtr4;
-    charPtr4 = charPtr4 + 1;
-    charPtr5 = charPtr5 + 1;
+  for (index = length & 3; index != 0; index = index - 1) {
+    *(uint8_t *)igi_ptr((uintptr_t)target_address) = *(const uint8_t *)igi_ptr((uintptr_t)cursor);
+    cursor = cursor + 1;
+    target_address = target_address + 1;
   }
   return;
-
 }

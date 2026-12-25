@@ -4,8 +4,8 @@
  * Name      : ParamType_New
  * Module    : script
  * Signature : uint32_t ParamType_New(uint32_t name, int32_t parent)
- * Evidence  : CFG gate FAIL, structural score 1.0, confidence 4/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Evidence  : CFG gate FAIL, structural score 0.0, confidence 4/6
+ * Naming    : catalog (catalog-only)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,35 +17,34 @@
 
 uint32_t ParamType_New(uint32_t name, int32_t parent)
 {
-  int32_t intValue1;
-  int32_t * ptrVal2;
-  int32_t intValue3;
-  uint32_t * entryOffset;
-  uint32_t * entryOffset2;
+  rt_native_method_enter(0x004F19C0u, "ParamType_New", 2u, (uint64_t)(uint32_t)(name), (uint64_t)(uint32_t)(parent));
+  int32_t slot;
+  int32_t index;
+  uint32_t * used;
+  uint32_t * entry;
 
-  intValue1 = 0;
-  ptrVal2 = &globalData_00a75928;
-  do {
-    if (*ptrVal2 == 0) {
-      if (parent != -1) {
-        entryOffset = &globalData_00a758e0 + parent * 0x13;
-        entryOffset2 = &globalData_00a758e0 + intValue1 * 0x13;
-        for (intValue3 = 0x13; intValue3 != 0; intValue3 = intValue3 + -1) {
-          *entryOffset2 = *entryOffset;
-          entryOffset = entryOffset + 1;
-          entryOffset2 = entryOffset2 + 1;
-        }
-      }
-      (&globalData_00a75928)[intValue1 * 0x13] = 1;
-      (&globalData_00a758e0)[intValue1 * 0x13] = name;
-      (&globalData_00a758e4)[intValue1 * 0x13] = parent;
-      return 0;
+  used = (uint32_t *)igi_ptr(0x00A75928u);
+  entry = (uint32_t *)igi_ptr(0x00A758E0u);
+  slot = 0;
+  while (slot < 0x40) {
+    if (used[slot * 0x13] == 0) {
+      break;
     }
-    ptrVal2 = ptrVal2 + 0x13;
-    intValue1 = intValue1 + 1;
-  } while ((int32_t)ptrVal2 < 0xa76c28);
-  Error_Show((const char *)(uintptr_t)(string_Unable_to_allocate_parameter_typ_0054e0ec));
-  do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
+    slot = slot + 1;
+  }
+  if (slot >= 0x40) {
+    Error_Show(((const char *)igi_ptr((uintptr_t)((string_Unable_to_allocate_parameter_typ_0054e0ec)))));
+    do {
+      // WARNING: Do nothing block with infinite loop
+    } while (true);
+  }
+  if (parent != -1) {
+    for (index = 0; index != 0x13; index = index + 1) {
+      entry[slot * 0x13 + index] = entry[parent * 0x13 + index];
+    }
+  }
+  used[slot * 0x13] = 1;
+  entry[slot * 0x13] = name;
+  ((uint32_t *)igi_ptr(0x00A758E4u))[slot * 0x13] = parent;
+  return (uint32_t)slot;
 }
