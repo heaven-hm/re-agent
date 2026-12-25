@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1001 |
-| - oracle bucket | 1001 |
+| VERIFIED (total) | 1003 |
+| - oracle bucket | 1003 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1001 |
+| VERIFIED | 1003 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -12088,6 +12088,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Script_GetArgLine` @ `0x004B8AD0`
+
+- Source: `src/script/Script_GetArgLine.c`
+- Test: `tests/native/test_Script_GetArgLine.py::test_Script_GetArgLine`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B8AD0: `mov eax,[esp+4]` (ScriptArgs), `mov ecx,[eax+4]`, `test ecx,ecx`; non-zero branches to `push ecx` / `push eax` / `call 0x4BD070` (Qvm_GetArgLine, `xor eax,eax; ret`) / `add esp,8` / `ret`; zero branches to `mov edx,[eax+8]` / `mov eax,[esp+8]` (index) / `mov ecx,[edx+eax*4]` / `mov eax,[ecx+0x24]` / `ret`.
+- Fixture provenance: tests/native/test_Script_GetArgLine.py seeds a ScriptArgs with args+4 = 0 and a two-level argument table whose entry carries 0x00123456 at +0x24, then a second case with args+4 = 1 (the Qvm_GetArgLine path).
+- Observables compared: eax (the argument line value) versus retail in both branches, the seeded ScriptArgs and argument table left untouched
+- Side effects: no memory writes; calls Qvm_GetArgLine() natively in the non-zero branch
+- Test result: passes at the submitted head: 2 differential case(s) IDENTICAL against retail in tests/native/test_Script_GetArgLine.py.
+- Limitations: none recorded
+- Notes: call-arity rule: Qvm_GetArgLine is declared (void) and its retail bytes read no stack slot, but the caller pushes two words for it and cleans them. The trailing pure arguments are dropped at the call site (tools/call_arity_drop_verified.txt row 0x004B8AD0).
+
+### `GraphNode_ParamsChanged` @ `0x00518890`
+
+- Source: `src/graphnode/GraphNode_ParamsChanged.c`
+- Test: `tests/native/test_GraphNode_ParamsChanged.py::test_GraphNode_ParamsChanged`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00518890: `push esi` / `mov esi,[esp+8]` (the task) / `mov eax,[esi+0x38]` (node index) / `mov ecx,[esi+0x14]` (graph) / `push eax` / `push ecx` / `call 0x4F9720` (Graph_GetNode) / `push eax` / `push esi` / `call 0x4D3710` (Task_Nothing, `xor eax,eax; ret`) / `add esp,0x10` / `pop esi` / `ret`.
+- Fixture provenance: tests/native/test_GraphNode_ParamsChanged.py seeds a task with graph 0x00B71000 at +0x14 and node index 4 at +0x38 over a zeroed Graph, so Graph_GetNode reports no node and Task_Nothing returns.
+- Observables compared: the task and Graph memory left untouched, return (void) and the callee chain versus retail
+- Side effects: calls Graph_GetNode and Task_Nothing natively; no memory writes
+- Test result: passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_GraphNode_ParamsChanged.py.
+- Limitations: none recorded
+- Notes: call-arity rule: Task_Nothing is declared (void) and reads no stack slot; retail pushes two words before the call and cleans 0x10 bytes after. The trailing pure arguments are dropped at the call site (tools/call_arity_drop_verified.txt row 0x00518890).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -12190,7 +12214,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2404 retail-evidenced functions; only the entries
+1. Manually inspect the 2406 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
