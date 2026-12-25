@@ -156,3 +156,4 @@
 0x004F7C20 RainObj_IsCameraCellVisible src/fx/RainObj_IsCameraCellVisible.c  # x87: fld m32, fmul m32, fstp m32, fabs, fcompp, fnstsw
 0x0052E180 WaterMesh_Light src/fx/WaterMesh_Light.c  # x87: fld m32, fmul m32, fst m32, fstp m32, fcomp m32, fdivr, fsqrt, faddp, fnstsw
 0x00429EF0 Missile_CopyParts src/vehicle/Missile_CopyParts.c  # x87: fld m32, fchs, fstp m32
+0x00483390 HumanCamera_MovementControlInput src/human/HumanCamera_MovementControlInput.c  # x87: fld m32, fsub/fadd m32, fmul m32, fcomp m32, fstp m32
