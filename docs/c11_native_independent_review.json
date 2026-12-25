@@ -296823,6 +296823,125 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "address": "0x004D65B0",
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "detail": "symbols.tsv 00405010: Config_GetActivePlayerProfileIndex",
+     "ok": true
+    },
+    {
+     "check": "source_provenance",
+     "detail": "src/config/Config_GetActivePlayerProfileIndex.c: address/name header",
+     "ok": true
+    },
+    {
+     "check": "test_nodes_exist",
+     "detail": "1 nodes in 1 files (1 existing)",
+     "ok": true
+    },
+    {
+     "check": "c11_executed",
+     "detail": "src cases: 6",
+     "ok": true
+    },
+    {
+     "check": "retail_oracle_executed",
+     "detail": "oracle_ok: 6",
+     "ok": true
+    },
+    {
+     "check": "ledger_status_matches",
+     "detail": "ledger status: oracle_verified",
+     "ok": true
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "detail": "function under test must not be a fake",
+     "ok": true
+    }
+   ],
+   "fixture_markers": {
+    "direct_check": [
+     "tests/native/test_Anim_SetTime.py"
+    ],
+    "mem": [
+     "tests/native/test_Anim_SetTime.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Anim_SetTime.py"
+    ],
+    "watch": [
+     "tests/native/test_Anim_SetTime.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+    "review_commit": "4be29aa82",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Anim_SetTime.py::test_Anim_SetTime",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D65B0: `mov eax,[esp+8]` (the track), `mov ecx,[esp+4]` (the BoneObj), `push eax` / `push ecx` / `call 0x4D6460` (Anim_GetInst), then `mov edx,[esp+0x14]` (the float parameter's stack slot after the two pushes) and `mov [eax+0x2c],edx` at 0x004D65C6, `ret` at 0x004D65C9 with eax = the animation instance.",
+    "fixture_provenance": "tests/native/test_Anim_SetTime.py seeds a bone object, a 0x84-strided track table, the node/holder/instance chain Anim_GetInst walks at inst 0x00B40000, and a sentinel at inst+0x2c, then calls with three float bit patterns (0x3F800000, 0x40000000, 0xBF800000) on tracks 0-2.",
+    "observables": [
+     "the dword stored at inst+0x2c (the float slot bits) versus retail",
+     "the neighbouring word at inst+0x28 left untouched",
+     "eax (the animation instance pointer path) versus retail"
+    ],
+    "side_effects": [
+     "stores one dword in the animation instance; calls Anim_GetInst natively"
+    ],
+    "test_result": "passes at the submitted head: 3 differential case(s) IDENTICAL against retail in tests/native/test_Anim_SetTime.py.",
+    "limitations": [],
+    "notes": "float-param marshalling rule: the trampoline bit-copies the 4-byte stack slot into a host float and the body stores the slot bits through a union of __typeof__(floatValue) and uint32_t; the decompiled `(uint32_t)(floatValue)` converted the value to an integer and was DIFFERENT against retail (mem@00B4002CASrc=00000001, retail=3F800000) until the body was rewritten.",
+    "accepted": true
+   },
+   "module": "anim",
+   "observable_comparison": {
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "edx_high_return": true,
+    "eflags": false,
+    "faked_calls_vs_retail": true,
+    "memory_vs_retail": true,
+    "return_eax_vs_retail": true,
+    "x87_return_value": true
+   },
+   "oracle_blocked_cases": 0,
+   "reasons": [],
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "return_type": "void",
+   "signature": "void Anim_SetTime(BoneObj * boneObj, int intValue, float floatValue)",
+   "source": "src/anim/Anim_SetTime.c",
+   "status": "VERIFIED",
+   "symbol": "Anim_SetTime",
+   "test_files": [
+    "tests/native/test_Anim_SetTime.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Anim_SetTime.py::test_Anim_SetTime": "handwritten"
+   },
+   "test_nodes": [
+    "tests/native/test_Anim_SetTime.py::test_Anim_SetTime"
+   ]
   }
  ],
  "harness": [
@@ -299103,8 +299222,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 935,
-  "VERIFIED_oracle_bucket": 935,
+  "VERIFIED_total": 936,
+  "VERIFIED_oracle_bucket": 936,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -299112,7 +299231,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2591
+  "total_records": 2592
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -299126,7 +299245,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 935,
+  "VERIFIED": 936,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
