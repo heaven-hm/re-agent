@@ -17,29 +17,20 @@
 
 void Sound_SetListener(const float * floatPtr, const double * pos, const double * vel)
 {
+  rt_native_method_enter(0x00496E00u, "Sound_SetListener", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vel)));
   uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
   uint32_t * position = (uint32_t *)igi_ptr((uintptr_t)(pos));
   uint32_t * velocity = (uint32_t *)igi_ptr((uintptr_t)(vel));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  int32_t word_index;
 
-  uintPtr2 = &globalData_005ca160;
-  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *matrix;
-    matrix = matrix + 1;
-    uintPtr2 = uintPtr2 + 1;
+  for (word_index = 0; word_index < 10; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(0x005ca160 + word_index * 4)) = matrix[word_index];
   }
-  uintPtr2 = &globalData_005ca138;
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *position;
-    position = position + 1;
-    uintPtr2 = uintPtr2 + 1;
+  for (word_index = 0; word_index < 6; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(0x005ca138 + word_index * 4)) = position[word_index];
   }
-  uintPtr2 = &globalData_00676ab8;
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = *velocity;
-    velocity = velocity + 1;
-    uintPtr2 = uintPtr2 + 1;
+  for (word_index = 0; word_index < 6; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(0x00676ab8 + word_index * 4)) = velocity[word_index];
   }
   return;
 

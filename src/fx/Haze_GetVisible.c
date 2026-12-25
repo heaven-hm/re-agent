@@ -17,24 +17,21 @@
 
 void Haze_GetVisible(HazeLayer *** hazeLayerPtrPtr, int * intPtr)
 {
+  rt_native_method_enter(0x004DA180u, "Haze_GetVisible", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(hazeLayerPtrPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(intPtr)));
   uint32_t * list = (uint32_t *)igi_ptr((uintptr_t)(hazeLayerPtrPtr));
   int32_t * count = (int32_t *)igi_ptr((uintptr_t)(intPtr));
-  int32_t intValue1;
-  int32_t intValue2;
-  uint32_t * uintPtr3;
-  uint32_t * uintPtr4;
+  uint32_t destination = 0x00a546bc + *(uint32_t *)igi_ptr((uintptr_t)(0x00a5e300)) * 4;
+  uint32_t layer_count = *(uint32_t *)igi_ptr((uintptr_t)(0x00a5e2fc));
+  int32_t word_index;
 
-  intValue1 = globalData_00a5e300 * 4;
-  *list = &globalData_00a546bc + intValue1;
-  uintPtr3 = &globalData_00a54694;
-  uintPtr4 = (uint32_t *)(&globalData_00a546bc + intValue1);
-  for (intValue2 = globalData_00a5e2fc; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr4 = *uintPtr3;
-    uintPtr3 = uintPtr3 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  *list = destination;
+  for (word_index = 0; word_index < (int32_t)layer_count; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(destination + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(0x00a54694 + word_index * 4));
   }
-  *count = globalData_00a5e2fc;
-  globalData_00a5e300 = globalData_00a5e300 + globalData_00a5e2fc;
+  *count = (int32_t)layer_count;
+  *(uint32_t *)igi_ptr((uintptr_t)(0x00a5e300)) =
+      *(uint32_t *)igi_ptr((uintptr_t)(0x00a5e300)) + layer_count;
   return;
 
 }
