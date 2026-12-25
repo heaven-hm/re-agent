@@ -1,0 +1,85 @@
+{
+ "cases": [
+  {
+   "case_id": "test_StateMachine_Init_writes_the_header_and_clears_the_tail-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "44332211a000000200000000ffffffff03000000a8a5a5a588776655ffffffffccbbaa9900000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "a5a5a5a5a6a5a5a5a7a5a5a5a8a5a5a5a9a5a5a5aaa5a5a5aba5a5a5aca5a5a5ada5a5a5aea5a5a5afa5a5a5b0a5a5a5b1a5a5a5b2a5a5a5b3a5a5a5b4a5a5a5b5a5a5a5b6a5a5a5b7a5a5a5b8a5a5a5b9a5a5a5baa5a5a5bba5a5a5bca5a5a5bda5a5a5bea5a5a5bfa5a5a5c0a5a5a5c1a5a5a5c2a5a5a5c3a5a5a5c4a5a5a5c5a5a5a5c6a5a5a5c7a5a5a5c8a5a5a5c9a5a5a5caa5a5a5cba5a5a5cca5a5a5cda5a5a5cea5a5a5cfa5a5a5d0a5a5a5d1a5a5a5d2a5a5a5d3a5a5a5d4a5a5a5d5a5a5a5d6a5a5a5d7a5a5a5d8a5a5a5d9a5a5a5daa5a5a5dba5a5a5dca5a5a5dda5a5a5dea5a5a5dfa5a5a5e0a5a5a5e1a5a5a5e2a5a5a5e3a5a5a5e4a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "741ca1fa6f20fad429fa01af069a528f3aae1a25c9d67039335330614a2f6fd3",
+   "inputs": {
+    "args": [
+     33554448,
+     287454020,
+     33554592,
+     3,
+     1432778632,
+     2578103244
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "a5a5a5a5a6a5a5a5a7a5a5a5a8a5a5a5a9a5a5a5aaa5a5a5aba5a5a5aca5a5a5ada5a5a5aea5a5a5afa5a5a5b0a5a5a5b1a5a5a5b2a5a5a5b3a5a5a5b4a5a5a5b5a5a5a5b6a5a5a5b7a5a5a5b8a5a5a5b9a5a5a5baa5a5a5bba5a5a5bca5a5a5bda5a5a5bea5a5a5bfa5a5a5c0a5a5a5c1a5a5a5c2a5a5a5c3a5a5a5c4a5a5a5c5a5a5a5c6a5a5a5c7a5a5a5c8a5a5a5c9a5a5a5caa5a5a5cba5a5a5cca5a5a5cda5a5a5cea5a5a5cfa5a5a5d0a5a5a5d1a5a5a5d2a5a5a5d3a5a5a5d4a5a5a5d5a5a5a5d6a5a5a5d7a5a5a5d8a5a5a5d9a5a5a5daa5a5a5dba5a5a5dca5a5a5dda5a5a5dea5a5a5dfa5a5a5e0a5a5a5e1a5a5a5e2a5a5a5e3a5a5a5e4a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "StateMachine_Init:0",
+    "test_node": "tests/native/test_StateMachine_Init.py::test_StateMachine_Init_writes_the_header_and_clears_the_tail"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c0d892510acef30a407fdd6babe9a64907752c8f0665a070f6f90beb75cdbea4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T22:27:20Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "1e0a2fa37b5d7c6335a412425730fa6494bae4075ab3775d0a9089bbec91c41b",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@e2d1b9f45"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5161360,
+  "arg_is_ptr": [
+   0,
+   2
+  ],
+  "module": "misc",
+  "nargs": 6,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/StateMachine_Init.c",
+  "symbol": "StateMachine_Init"
+ }
+}

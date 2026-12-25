@@ -17,25 +17,26 @@
 
 void Body_Reset(Body * body)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(body));
-  *(uint32_t *)(valueB + 0x18) = 0;
-  *(uint32_t *)(valueB + 0x1c) = 0;
-  *(uint32_t *)(valueB + 0x20) = 0;
-  *(uint32_t *)(valueB + 0x24) = 0;
-  *(uint32_t *)(valueB + 0x28) = 0;
-  *(uint32_t *)(valueB + 0x2c) = 0;
-  *(uint32_t *)(valueB + 0x30) = 0;
-  *(uint32_t *)(valueB + 0x34) = 0;
-  *(uint32_t *)(valueB + 0x38) = 0;
-  *(uint32_t *)(valueB + 0x3c) = 0;
-  *(uint32_t *)(valueB + 0x40) = 0;
-  *(uint32_t *)(valueB + 0x44) = 0;
-  *(uint32_t *)(valueB + 0x48) = 0;
-  *(uint32_t *)(valueB + 0x4c) = 0;
-  *(uint32_t *)(valueB + 0x50) = 0;
-  *(uint32_t *)(valueB + 8) = 0;
-  *(uint32_t *)(valueB + 0x5c) = 0;
-  *(uint32_t *)(valueB + 0x60) = 0;
+  rt_native_method_enter(0x004EC660u, "Body_Reset", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(body)));
+  int32_t valueB = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((body)))));
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x18)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x1c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x20)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x24)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x28)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x2c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x30)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x34)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x38)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x3c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x40)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x44)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x48)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x4c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x50)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 8)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x5c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((valueB + 0x60)))) = 0;
   return;
 
 }

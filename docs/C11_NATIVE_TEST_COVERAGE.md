@@ -61,8 +61,8 @@ its own, so the figure is a claim about the review ledger and nothing else.
 | surface | VERIFIED |
 |---|---:|
 | this page | 10 |
-| review ledger records (`functions[]`, 2243 entries) | 840 |
-| review ledger `summary` block | 840 |
+| review ledger records (`functions[]`, 2250 entries) | 847 |
+| review ledger `summary` block | 847 |
 | this page, as last committed | 10 |
 | the page published on `origin/develop` | 10 |
 
@@ -99,18 +99,18 @@ every active native in scope on the owner's four measures: retail CFG block
 coverage, return-value coverage, the argument boundary matrix and fault-path
 parity. It is independent of the verification classes above and may only rise.
 
-- scope: 2459 active natives
-- aggregate mean minimum: 0.282912 (floor 0.282912)
+- scope: 2484 active natives
+- aggregate mean minimum: 0.280791 (floor 0.280791)
 - natives at 1.0: 607
-- measurement commit: `5c39909fb55fc3a839ab15e3f2201d1762510dd4`
+- measurement commit: `76625bdc9ac67be1e304b53fe289062094f8e333`
 - fuzz sweep: 32 cases, seed `coverage-score/1`
 
 | measure | mean across scope |
 |---|---:|
-| argument_matrix | 0.528835 |
-| cfg_blocks | 0.831295 |
-| fault_parity | 0.360172 |
-| return_values | 0.770415 |
+| argument_matrix | 0.527407 |
+| cfg_blocks | 0.832703 |
+| fault_parity | 0.358191 |
+| return_values | 0.770511 |
 
 ## Per-module coverage
 
