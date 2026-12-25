@@ -1050,3 +1050,13 @@ Light_PushPoint	0x004DA8D0	cdecl	c3 at 0x004DA947 -- `ret` with no immediate, cd
 Path_StripExtension	0x004B1F30	cdecl	c3 at 0x004B1F97 -- `ret` with no immediate, cdecl
 BoneObj_SetOrientation	0x004D5790	cdecl	c3 at 0x004D57B3 -- `ret` with no immediate, cdecl (void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2)): stores bone at +0, mode at +4, copies five quat dwords to +8
 Grid_Clear	0x004B7C40	cdecl	c3 at 0x004B7C7F -- `ret` with no immediate, cdecl (void Grid_Clear(Grid * grid)): zeroes twice the word at grid+6 bytes at the grid+0xC buffer, then columns*rows bytes at grid+0x10
+InputBox_SetText	0x0041DC20	cdecl	c3 at 0x0041DC4D -- `ret` with no immediate, cdecl (void InputBox_SetText(const char * text2))
+ListBox_AddItem	0x0041F2D0	cdecl	c3 at 0x0041F339 -- `ret` with no immediate, cdecl (void ListBox_AddItem(const char * text2, int intValue))
+PictureBox_AddItem	0x0041B870	cdecl	c3 at 0x0041B8D3 -- `ret` with no immediate, cdecl (void PictureBox_AddItem(const char * text, int intValue))
+TextBox_AddItem	0x0041B290	cdecl	c3 at 0x0041B300 -- `ret` with no immediate, cdecl (void TextBox_AddItem(const char * text2, int intValue))
+QObj_Open	0x004D9730	cdecl	ret at 0x004D97A1 -- plain ret, caller pops arguments
+Graph_Find	0x004F9290	cdecl	ret at 0x004F92D4 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Rain_Init	0x00498AB0	cdecl	c3 at 0x00498AF4 -- bare ret, the caller pops the leftover words (void Rain_Init(void))
+PushButton_Init	0x0052CA70	cdecl	c3 at 0x0052CAC4 -- bare ret, the caller pops the leftover words (void PushButton_Init(void))
+FadeOut_Init	0x004E92C0	cdecl	c3 at 0x004E9351 -- bare ret, the caller pops the leftover words (void FadeOut_Init(void))
+Screen_Init	0x004E7370	cdecl	c3 at 0x004E73F5 -- bare ret, the caller pops the leftover words (void Screen_Init(void))

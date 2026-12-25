@@ -18,7 +18,7 @@
 void ToggleBox_Save(ToggleBox * obj)
 {
   rt_native_method_enter(0x0041E500u, "ToggleBox_Save", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(obj)));
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(obj));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
   if (VarString_HasExpr((VarString *)igi_ptr((uintptr_t)(task + 0xFCu))) != 0)
     (void)MenuExpr_Eval((int32_t)(task + 0xFCu));
   uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(task + 8u));
