@@ -17,6 +17,7 @@
 
 uint32_t BitStream_ReadBits(BitStream * bitStream, int intValue)
 {
+  rt_native_method_enter(0x005308F0u, "BitStream_ReadBits", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bitStream)), (uint64_t)(uint32_t)(intValue));
   uint32_t * baseValue = (uint32_t *)igi_ptr((uintptr_t)(bitStream));
   int32_t count = (int32_t)(intValue);
   uint32_t uintValue1;
@@ -34,7 +35,7 @@ uint32_t BitStream_ReadBits(BitStream * bitStream, int intValue)
       baseValue[2] = (uint32_t)*((uint8_t *)igi_ptr((uintptr_t)(*baseValue)));
       *baseValue = ((uint8_t *)igi_ptr((uintptr_t)(*baseValue))) + 1;
     }
-    if ((baseValue[2] & uintValue1) != 0) {
+    if ((baseValue[2] & (uintValue1)) != 0) {
       uintValue2 = uintValue2 | uintValue3;
     }
     uintValue3 = uintValue3 >> 1;

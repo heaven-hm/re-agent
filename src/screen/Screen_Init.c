@@ -30,7 +30,7 @@ void Screen_Init(void)
      explicitly. */
   globalData_005488c8 = TaskEvent_Alloc2((uint16_t)0);
   rootType = Task_GetRootType();
-  rootType = TaskType_New(string_Screen_005488d0,0x20,rootType,0);
+  rootType = TaskType_New(string_Screen_005488d0,0x20,rootType,0, 0);
   globalData_00a5e618 = (uint16_t)rootType;
   TaskType_SetHandler(rootType,0,(uint32_t)igi_guest_function("Task_Nothing"));
   TaskType_SetHandler2(globalData_00a5e618,1,(uint32_t)igi_guest_function("SubLevel_Run"));

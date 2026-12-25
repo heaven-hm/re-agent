@@ -26,7 +26,7 @@ void FreeCamera_Init(void)
      retail loads the 16-bit type from 0x0054F7D0, and the fourth TaskType_New
      argument is the leftover 0 from the Task_GetRootType push. */
   rootType = Task_GetRootType();
-  rootType = TaskType_New(string_FreeCamera_0054f7d4,0x90,rootType,0);
+  rootType = TaskType_New(string_FreeCamera_0054f7d4,0x90,rootType,0, 0);
   globalData_0054f7d0 = (uint16_t)rootType;
   TaskType_SetHandler2(rootType,1,(uint32_t)igi_guest_function("FreeCamera_Run"));
   TaskType_SetHandler2(globalData_0054f7d0,2,(uint32_t)igi_guest_function("Task_Nothing"));

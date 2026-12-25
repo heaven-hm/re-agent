@@ -1,0 +1,233 @@
+{
+ "cases": [
+  {
+   "case_id": "test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries-0",
+   "expected": {
+    "eax": 2857697280,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aa55"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "140000028000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "80e377cee03dabe24aa4b8c0f1e9a3eda365d6cef103c7fa9b5deb56fe9180ba",
+   "inputs": {
+    "args": [
+     33554480,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aa55"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "100000028000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BitStream_ReadBits:0",
+    "test_node": "tests/native/test_BitStream_ReadBits.py::test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aa55"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "1100000240000000aa000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cb0b54a5694826364e3c67613511d3fed1876078074f169ab71ff81e591f998e",
+   "inputs": {
+    "args": [
+     33554480,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aa55"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "100000028000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BitStream_ReadBits:1",
+    "test_node": "tests/native/test_BitStream_ReadBits.py::test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "55aa"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "100000020800000080000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8a224edcebcf024421bf7499d5f473524d9f42635a5187daa17e34050e8cbbb3",
+   "inputs": {
+    "args": [
+     33554480,
+     3
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "55aa"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "100000024000000080000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BitStream_ReadBits:2",
+    "test_node": "tests/native/test_BitStream_ReadBits.py::test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries-3",
+   "expected": {
+    "eax": 165,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "a53c"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "1100000280000000a5000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c5f3215a8b4411e76c85ed7b9ba55cbfd646d419fc3e1889173a7b723fa5aee2",
+   "inputs": {
+    "args": [
+     33554480,
+     8
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "a53c"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "100000028000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BitStream_ReadBits:3",
+    "test_node": "tests/native/test_BitStream_ReadBits.py::test_BitStream_ReadBits_reads_one_to_eight_bits_across_byte_boundaries"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "85284e66ded6269c48b129b59f2a0c21562acdb498e355fa5b054d4dc2197042",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T18:37:20Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "e5f69c2df33608d15fd541cd54d7a189391bb87ef5ac38b3fb5f82c40718521d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@804cf723c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5441776,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/BitStream_ReadBits.c",
+  "symbol": "BitStream_ReadBits"
+ }
+}

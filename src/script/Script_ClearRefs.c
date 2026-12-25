@@ -17,13 +17,14 @@
 
 void Script_ClearRefs(ScriptSymbol * scriptSymbol)
 {
-  int32_t sym = (int32_t)igi_guest_addr((const void *)(scriptSymbol));
+  rt_native_method_enter(0x004BAA90u, "Script_ClearRefs", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptSymbol)));
+  int32_t sym = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scriptSymbol)))));
   uint32_t * uintPtr1;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
 
-  uintPtr3 = (uint32_t *)(uintptr_t)(int64_t)((*(uint32_t *)igi_ptr((uintptr_t)globalData_00a43e90)));
-  uintPtr2 = globalData_00a43e90;
+  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)(*(uint32_t *)igi_ptr((uintptr_t)globalData_00a43e90))));
+  uintPtr2 = (uint32_t *)igi_ptr((uintptr_t)(globalData_00a43e90));
   while (uintPtr1 = uintPtr3, uintPtr1 != (uint32_t *)0x0) {
     if (uintPtr2[2] == sym) {
       uintPtr2[2] = 0;

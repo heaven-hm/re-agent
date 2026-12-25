@@ -21,7 +21,7 @@ int32_t Str_ToInt(char * text)
   /* '$' and "0x"/"0X" both introduce a hex literal; skip the prefix so text[1]
    * is the first digit. Everything else is a plain decimal string. */
   if (*text != '$') {
-    if (*text != '0' || (text[1] != 'x' && text[1] != 'X')) {
+    if (*text != '0' || ((text[1] != 'x') && (text[1] != 'X'))) {
       return Crt_AsciiToInt(text);
     }
     text++;

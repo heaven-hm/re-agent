@@ -17,21 +17,27 @@
 
 void ComputerStartup_Open(void)
 {
+  rt_native_method_enter(0x004663D0u, "ComputerStartup_Open", 0u);
   uint32_t rootType;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
 
-  rootType = Task_GetRootType(0,0);
-  globalData_0053f520 = TaskType_New(string_ComputerStartup_0053f540,0x90,rootType);
-  rootType = Screen_GetDrawEvent(ComputerStartup_Draw);
-  TaskType_SetHandler2(globalData_0053f520,rootType);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))),1,ComputerStartup_Run);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0053f520) & 0xFFFFULL))),2,ComputerStartup_Delete);
-  globalData_005bdc54 = RenderMode_CreateMethod((const char *)(uintptr_t)(string_ComputerStartup_0053f540));
-  rootType = Direct3D_GetRenderMode();
-  RenderMode_SetMethod(rootType);
-  globalData_005bdc50 = Primitive_Register((const char *)(uintptr_t)(string_ComputerStartup_0053f540));
-  Primitive_SetHandler((int)(globalData_005bdc50), (void *)(uintptr_t)(ComputerStartup_SortDraw));
+  /* Retail builds the task type from Task_GetRootType() with pool_count 0 and stores the
+     16-bit type at 0x53F520, registers the draw event through Screen_GetDrawEvent with
+     ComputerStartup_Draw, slot 1 with ComputerStartup_Run and slot 2 with
+     ComputerStartup_Delete. It then creates the "ComputerStartup" render method into
+     0x5BDC54 and installs it on the Direct3D render mode with ComputerStartup_Render, and
+     registers the "ComputerStartup" primitive into 0x5BDC50 with ComputerStartup_SortDraw.
+     The decompiled body built the slot types from uninitialised host locals, passed one
+     argument to RenderMode_SetMethod where retail pushes three, and passed bare callbacks;
+     the body now passes the 16-bit type global, the three RenderMode_SetMethod arguments and
+     igi_guest_function callbacks. */
+  rootType = Task_GetRootType();
+  globalData_0053f520 = (uint16_t)TaskType_New(string_ComputerStartup_0053f540,0x90,rootType,0,0);
+  TaskType_SetHandler2(globalData_0053f520,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("ComputerStartup_Draw"));
+  TaskType_SetHandler2(globalData_0053f520,1,(uint32_t)igi_guest_function("ComputerStartup_Run"));
+  TaskType_SetHandler2(globalData_0053f520,2,(uint32_t)igi_guest_function("ComputerStartup_Delete"));
+  globalData_005bdc54 = RenderMode_CreateMethod((const char *)igi_ptr((uintptr_t)(string_ComputerStartup_0053f540)));
+  RenderMode_SetMethod(Direct3D_GetRenderMode(),globalData_005bdc54,(uint32_t)igi_guest_function("ComputerStartup_Render"));
+  globalData_005bdc50 = Primitive_Register((const char *)igi_ptr((uintptr_t)(string_ComputerStartup_0053f540)));
+  Primitive_SetHandler((int)(globalData_005bdc50),(void *)igi_ptr((uintptr_t)igi_guest_function("ComputerStartup_SortDraw")));
   return;
-
 }

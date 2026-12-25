@@ -17,21 +17,23 @@
 
 void ComputerButtonItem_Init(void)
 {
+  rt_native_method_enter(0x0046B510u, "ComputerButtonItem_Init", 0u);
   uint32_t type;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
 
-  type = MenuItem_GetType(0,0);
-  type = TaskType_New(string_ComputerButtonItem_0053fd70,0x94,type);
+  /* Retail builds the task type from MenuItem_GetType() with pool_count 0 and stores the
+     16-bit type at 0x5BE2B4, registers slot 0 and slot 1 with Task_Nothing, slot 2 with
+     ComputerButtonItem_Delete, the draw event through Screen_GetDrawEvent with
+     ComputerButtonItem_Draw and the list event through MenuItemTask_GetListEvent with
+     ComputerItem_AddToList. The decompiled body built the slot types from uninitialised
+     host locals and passed bare callbacks; the body now passes the 16-bit type global and
+     igi_guest_function callbacks. */
+  type = MenuItem_GetType();
+  type = TaskType_New(string_ComputerButtonItem_0053fd70,0x94,type,0,0);
   globalData_005be2b4 = (uint16_t)type;
-  TaskType_SetHandler(type,0,Task_Nothing);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be2b4) & 0xFFFFULL))),1,Task_Nothing);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be2b4) & 0xFFFFULL))),2,ComputerButtonItem_Delete);
-  type = Screen_GetDrawEvent(ComputerButtonItem_Draw);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be2b4) & 0xFFFFULL))),type);
-  type = MenuItemTask_GetListEvent(ComputerItem_AddToList);
-  TaskType_SetHandler(globalData_005be2b4,type);
+  TaskType_SetHandler(type,0,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler2(globalData_005be2b4,1,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler2(globalData_005be2b4,2,(uint32_t)igi_guest_function("ComputerButtonItem_Delete"));
+  TaskType_SetHandler2(globalData_005be2b4,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("ComputerButtonItem_Draw"));
+  TaskType_SetHandler(globalData_005be2b4,MenuItemTask_GetListEvent(),(uint32_t)igi_guest_function("ComputerItem_AddToList"));
   return;
-
 }

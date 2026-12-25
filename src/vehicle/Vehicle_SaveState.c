@@ -17,46 +17,30 @@
 
 void Vehicle_SaveState(Vehicle * vehicle, void ** msg)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(vehicle));
-  int32_t * message = (int32_t *)igi_ptr((uintptr_t)(msg));
-  uint32_t * uintPtr1;
-  int32_t intValue2;
-  uint32_t * uintPtr3;
-  uint32_t * uintPtr4;
+  rt_native_method_enter(0x004F46E0u, "Vehicle_SaveState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehicle)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  uint32_t vehicle_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehicle)))));
+  uint32_t message_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg)))));
+  uint32_t primary = *(uint32_t *)igi_ptr((uintptr_t)(message_address));
+  uint32_t secondary = *(uint32_t *)igi_ptr((uintptr_t)(message_address + 8));
+  int32_t word_index;
 
-  uintPtr1 = (uint32_t *)*message;
-  *uintPtr1 = *(uint32_t *)(vector + 0x108);
-  uintPtr1[1] = *(uint32_t *)(vector + 0x10c);
-  uintPtr1[2] = *(uint32_t *)(vector + 0x110);
-  uintPtr3 = (uint32_t *)(vector + 0x20);
-  uintPtr4 = uintPtr1 + 4;
-  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr4 = *uintPtr3;
-    uintPtr3 = uintPtr3 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  for (word_index = 0; word_index < 3; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(primary + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(vehicle_address + 0x108 + word_index * 4));
   }
-  uintPtr3 = (uint32_t *)(vector + 0x20);
-  uintPtr4 = (uint32_t *)message[2];
-  for (intValue2 = 6; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr4 = *uintPtr3;
-    uintPtr3 = uintPtr3 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  for (word_index = 0; word_index < 6; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(primary + 0x10 + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(vehicle_address + 0x20 + word_index * 4));
+    *(uint32_t *)igi_ptr((uintptr_t)(secondary + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(vehicle_address + 0x20 + word_index * 4));
   }
-  uintPtr3 = (uint32_t *)(vector + 0x70);
-  uintPtr4 = uintPtr1 + 10;
-  for (intValue2 = 10; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr4 = *uintPtr3;
-    uintPtr3 = uintPtr3 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  for (word_index = 0; word_index < 10; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(primary + 0x28 + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(vehicle_address + 0x70 + word_index * 4));
   }
-  uintPtr1[0x14] = *(uint32_t *)(vector + 0x720);
-  uintPtr1[0x15] = *(uint32_t *)(vector + 0x724);
-  uintPtr1[0x16] = *(uint32_t *)(vector + 0x728);
-  uintPtr1[0x17] = *(uint32_t *)(vector + 0x72c);
-  uintPtr1[0x18] = *(uint32_t *)(vector + 0x730);
-  uintPtr1[0x19] = *(uint32_t *)(vector + 0x734);
-  uintPtr1[0x1a] = *(uint32_t *)(vector + 0x738);
-  uintPtr1[0x1b] = *(uint32_t *)(vector + 0x73c);
+  for (word_index = 0; word_index < 8; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(primary + 0x50 + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(vehicle_address + 0x720 + word_index * 4));
+  }
   return;
-
 }

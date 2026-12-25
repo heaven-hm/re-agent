@@ -5281,7 +5281,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 0051682D	crt_acos87_core	long double crt_acos87_core(int32_t param1, uint32_t param2)	core	PASS	5/6	address-only		Terrain_SampleHeightmap_3	crt_acos87_core	reference-placeholder-resolution
 005168E0	crt_asin87	uint32_t crt_asin87(void)	core	PASS	5/6	address-only		Terrain_CalculateNormals_3	crt_asin87	reference-placeholder-resolution
 005168FD	crt_asin87_core	long double crt_asin87_core(int32_t param1, uint32_t param2)	core	PASS	5/6	address-only		Terrain_BuildMipMaps_3	crt_asin87_core	reference-placeholder-resolution
-005169B0	crt_strncat	char * crt_strncat(char * destination, char * source, size_t num)	core	PASS	5/6	callgraph	1.0	Terrain_RenderQuadtree_4	crt_strncat	reference-placeholder-resolution
+005169B0	crt_strncat	char * crt_strncat(char * destination, char * source, uint32_t num)	core	PASS	5/6	callgraph	1.0	Terrain_RenderQuadtree_4	crt_strncat	reference-placeholder-resolution
 00516AD3	crt_atof	double crt_atof(const char * text2)	core	PASS	5/6	callgraph	1.000	Terrain_SelectTerrainLOD_4	crt_atof	us-multisignal-verified
 00516B20	crt_splitpath	void crt_splitpath(const char * text, char * text2, char * dir, char * text3, char * text4)	core	PASS	5/6	callgraph	1.000	Terrain_UpdateWaterWaves_4	crt_splitpath	us-multisignal-verified
 00516C67	crt_remove	int crt_remove(const char * text)	core	PASS	5/6	callgraph	1.000	Terrain_RenderWaterSurface_4	crt_remove	us-multisignal-verified
