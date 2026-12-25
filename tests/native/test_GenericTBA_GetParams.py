@@ -17,4 +17,4 @@ def test_GenericTBA_GetParams(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("GenericTBA_GetParams", setup=setup)
+    h.check("GenericTBA_GetParams", setup=setup, mem={0x00B00000: bytes(4)})

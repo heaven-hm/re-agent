@@ -17,4 +17,4 @@ def test_Sound_GetStopEvent(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Sound_GetStopEvent", setup=setup)
+    h.check("Sound_GetStopEvent", setup=setup, mem={0x00B00000: bytes(4)})

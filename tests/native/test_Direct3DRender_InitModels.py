@@ -17,4 +17,4 @@ def test_Direct3DRender_InitModels(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Direct3DRender_InitModels", setup=setup)
+    h.check("Direct3DRender_InitModels", setup=setup, mem={0x00B00000: bytes(4)})
