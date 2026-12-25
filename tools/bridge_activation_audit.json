@@ -400,6 +400,20 @@
    "rule": "float/double scalar parameter marshalling (bit-copy of the 4-byte stack slot into a host float) plus a body rewrite that stores the slot bits instead of converting them to an integer",
    "measured": "activated by this rule change only: 2539 -> 2540 active (+1), unsafe-param-type 15 -> 2, with the guard for float-param-converted-to-int holding 12 rows out; standalone bridge runs on IGI.EXE at 484807ef4",
    "test": "tests/native/test_Anim_SetTime.py"
+  },
+  "Keys_Install": {
+   "address": "0x0048A710",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: (uint32_t)igi_guest_function(\"Keys_WndProc\") for the callback argument",
+   "measured": "activated by this body fix only: 2577 -> 2579 active with no native removed, standalone bridge run on IGI.EXE at ce8e0a1e1",
+   "test": "tests/native/test_Keys_Install.py"
+  },
+  "Keys_Uninstall": {
+   "address": "0x0048A8A0",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: (uint32_t)igi_guest_function(\"Keys_WndProc\") for the callback argument",
+   "measured": "activated by this body fix only: 2577 -> 2579 active with no native removed, standalone bridge run on IGI.EXE at ce8e0a1e1",
+   "test": "tests/native/test_Keys_Uninstall.py"
   }
  },
  "rule_changes": [

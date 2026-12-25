@@ -900,3 +900,5 @@ Asm_Unescape	0x004BB110	cdecl	jmp at 0x004BB147 -- the function returns through 
 WeaponConfigContainer_Create	0x00407B50	cdecl	ret at 0x00407B81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 SoundSysDefParent_Create	0x004E6000	cdecl	ret at 0x004E602C -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 Anim_SetTime	0x004D65B0	cdecl	c3 at 0x004D65C9 -- `ret` with no immediate, cdecl (void Anim_SetTime(BoneObj * boneObj, int intValue, float floatValue))
+Keys_Install	0x0048A710	cdecl	c3 at 0x0048A72E -- `ret` with no immediate, cdecl (void Keys_Install(void))
+Keys_Uninstall	0x0048A8A0	cdecl	c3 at 0x0048A8B4 -- `ret` with no immediate, cdecl (void Keys_Uninstall(void))
