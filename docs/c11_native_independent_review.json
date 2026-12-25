@@ -316242,6 +316242,714 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "ParticleSystem_IsVisible",
+   "address": "0x00530F20",
+   "module": "fx",
+   "source": "src/fx/ParticleSystem_IsVisible.c",
+   "signature": "int ParticleSystem_IsVisible(const Vec3d * vec3D, float floatValue)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_identity_projection_accepts_a_point_inside_the_cone",
+    "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_point_behind_the_camera_is_rejected",
+    "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_wide_offset_fails_the_x_bound"
+   ],
+   "test_files": [
+    "tests/native/test_ParticleSystem_IsVisible.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_identity_projection_accepts_a_point_inside_the_cone": "handwritten",
+    "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_point_behind_the_camera_is_rejected": "handwritten",
+    "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_wide_offset_fails_the_x_bound": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ParticleSystem_IsVisible.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ParticleSystem_IsVisible.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00530F20: ParticleSystem_IsVisible"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/ParticleSystem_IsVisible.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "f420d1897",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_ParticleSystem_IsVisible.py::test_ParticleSystem_IsVisible_identity_projection_accepts_a_point_inside_the_cone",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00530F20, executed in the Unicorn oracle.",
+    "fixture_provenance": "Camera basis at 0x00BCAAE0..0x00BCAB00 is the identity, the camera origin 0x00BCAB08 is zero and both corner ratios at 0x00BCAB20/24 are 0.5. The point (10,20,30) with radius 5 gives depth 35 and the X/Y offsets 10/20 stay inside 0.5*35 = 17.5, so retail reports visible.",
+    "observables": [
+     "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SplinePath_GetTangent",
+   "address": "0x0051A370",
+   "module": "anim",
+   "source": "src/anim/SplinePath_GetTangent.c",
+   "signature": "float * SplinePath_GetTangent(float * floatPtr, SplinePath * splinePath, int intValue, float floatValue)",
+   "return_type": "float *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SplinePath_GetTangent.py::test_SplinePath_GetTangent_midpoint_blend_of_two_spline_nodes",
+    "tests/native/test_SplinePath_GetTangent.py::test_SplinePath_GetTangent_zero_parametrisation_takes_the_first_node_dyad"
+   ],
+   "test_files": [
+    "tests/native/test_SplinePath_GetTangent.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SplinePath_GetTangent.py::test_SplinePath_GetTangent_midpoint_blend_of_two_spline_nodes": "handwritten",
+    "tests/native/test_SplinePath_GetTangent.py::test_SplinePath_GetTangent_zero_parametrisation_takes_the_first_node_dyad": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_SplinePath_GetTangent.py"
+    ],
+    "watch": [
+     "tests/native/test_SplinePath_GetTangent.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SplinePath_GetTangent.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_SplinePath_GetTangent.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0051A370: SplinePath_GetTangent"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/SplinePath_GetTangent.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "f420d1897",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SplinePath_GetTangent.py::test_SplinePath_GetTangent_midpoint_blend_of_two_spline_nodes",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051A370, executed in the Unicorn oracle.",
+    "fixture_provenance": "Two spline nodes at 0x00B02000/0x00B03000 selected from path+0x68/+0x6C; t=0.5 makes the Hermite basis (-0.25, 1.5, -1.5, -0.25) so every node field (position, tangent, the +0x30 value and the three double dyads at +0x78/+0x80/+0x88) contributes to the stored tangent.",
+    "observables": [
+     "out+0x00..out+0x0B",
+     "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanPlayer_BodyLeanRun",
+   "address": "0x0040DFC0",
+   "module": "human",
+   "source": "src/human/HumanPlayer_BodyLeanRun.c",
+   "signature": "void HumanPlayer_BodyLeanRun(HumanPlayerSM * humanPlayerStateMachine, HumanPlayer * humanPlayer)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanPlayer_BodyLeanRun.py::test_HumanPlayer_BodyLeanRun_lean_moves_toward_zero_by_one_step",
+    "tests/native/test_HumanPlayer_BodyLeanRun.py::test_HumanPlayer_BodyLeanRun_negative_lean_clamps_at_the_negative_limit",
+    "tests/native/test_HumanPlayer_BodyLeanRun.py::test_HumanPlayer_BodyLeanRun_pitch_section_recomputes_its_step_from_the_fov_divisor"
+   ],
+   "test_files": [
+    "tests/native/test_HumanPlayer_BodyLeanRun.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanPlayer_BodyLeanRun.py::test_HumanPlayer_BodyLeanRun_lean_moves_toward_zero_by_one_step": "handwritten",
+    "tests/native/test_HumanPlayer_BodyLeanRun.py::test_HumanPlayer_BodyLeanRun_negative_lean_clamps_at_the_negative_limit": "handwritten",
+    "tests/native/test_HumanPlayer_BodyLeanRun.py::test_HumanPlayer_BodyLeanRun_pitch_section_recomputes_its_step_from_the_fov_divisor": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanPlayer_BodyLeanRun.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanPlayer_BodyLeanRun.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanPlayer_BodyLeanRun.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_HumanPlayer_BodyLeanRun.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0040DFC0: HumanPlayer_BodyLeanRun"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanPlayer_BodyLeanRun.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "f420d1897",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_HumanPlayer_BodyLeanRun.py::test_HumanPlayer_BodyLeanRun_lean_moves_toward_zero_by_one_step",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0040DFC0, executed in the Unicorn oracle.",
+    "fixture_provenance": "View block at 0x00B01000 with lean 0.5 and step 0.25, lean input bit set at human+0x1B8, the +0x1B8 lean limit 1.5 at 0x0056E1F8 and the 10 rate divisor at 0x0056E200: the first section subtracts one step and lands at 0.25.",
+    "observables": [
+     "view+0x19C"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "BoneObj_AnimCollectEvents",
+   "address": "0x004D4DC0",
+   "module": "anim",
+   "source": "src/anim/BoneObj_AnimCollectEvents.c",
+   "signature": "int BoneObj_AnimCollectEvents(BoneEvent * boneEvent, int intValue, Bone * bone2, AnimInst * animInst, float floatValue, float floatValue2)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_BoneObj_AnimCollectEvents.py::test_BoneObj_AnimCollectEvents_missing_instance_returns_the_incoming_count",
+    "tests/native/test_BoneObj_AnimCollectEvents.py::test_BoneObj_AnimCollectEvents_one_event_inside_the_time_window_is_recorded"
+   ],
+   "test_files": [
+    "tests/native/test_BoneObj_AnimCollectEvents.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_BoneObj_AnimCollectEvents.py::test_BoneObj_AnimCollectEvents_missing_instance_returns_the_incoming_count": "handwritten",
+    "tests/native/test_BoneObj_AnimCollectEvents.py::test_BoneObj_AnimCollectEvents_one_event_inside_the_time_window_is_recorded": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_BoneObj_AnimCollectEvents.py"
+    ],
+    "watch": [
+     "tests/native/test_BoneObj_AnimCollectEvents.py"
+    ],
+    "direct_check": [
+     "tests/native/test_BoneObj_AnimCollectEvents.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_BoneObj_AnimCollectEvents.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004D4DC0: BoneObj_AnimCollectEvents"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/anim/BoneObj_AnimCollectEvents.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "f420d1897",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_BoneObj_AnimCollectEvents.py::test_BoneObj_AnimCollectEvents_missing_instance_returns_the_incoming_count",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4DC0, executed in the Unicorn oracle.",
+    "fixture_provenance": "An animation instance whose track at 0x00B02200 holds two 0x18-byte keys at times 1.0 and 2.0; the window from 0.5 to 1.5 selects the first key only, copying its six fields plus the bone value and the instance id into the event record at 0x00B00000, and the second key is past 1.5 so the loop stops with one event.",
+    "observables": [
+     "events+0x00..events+0x1B",
+     "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "WaterMesh_SetEdgeFlags",
+   "address": "0x0052FBA0",
+   "module": "fx",
+   "source": "src/fx/WaterMesh_SetEdgeFlags.c",
+   "signature": "void WaterMesh_SetEdgeFlags(WaterMesh * waterMesh, int intValue, int intValue2, int intValue4)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_WaterMesh_SetEdgeFlags.py::test_WaterMesh_SetEdgeFlags_active_cell_sets_every_edge_and_odd_edge_bits",
+    "tests/native/test_WaterMesh_SetEdgeFlags.py::test_WaterMesh_SetEdgeFlags_level_past_the_limit_clears_the_cell_flags"
+   ],
+   "test_files": [
+    "tests/native/test_WaterMesh_SetEdgeFlags.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_WaterMesh_SetEdgeFlags.py::test_WaterMesh_SetEdgeFlags_active_cell_sets_every_edge_and_odd_edge_bits": "handwritten",
+    "tests/native/test_WaterMesh_SetEdgeFlags.py::test_WaterMesh_SetEdgeFlags_level_past_the_limit_clears_the_cell_flags": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_WaterMesh_SetEdgeFlags.py"
+    ],
+    "watch": [
+     "tests/native/test_WaterMesh_SetEdgeFlags.py"
+    ],
+    "direct_check": [
+     "tests/native/test_WaterMesh_SetEdgeFlags.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_WaterMesh_SetEdgeFlags.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0052FBA0: WaterMesh_SetEdgeFlags"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/WaterMesh_SetEdgeFlags.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "f420d1897",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_WaterMesh_SetEdgeFlags.py::test_WaterMesh_SetEdgeFlags_active_cell_sets_every_edge_and_odd_edge_bits",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052FBA0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The level count at mesh+0x4ABC is 1 and the requested level is 0, so level+1 <= count takes the early branch, which clears the flag word at mesh+0xC58+0xF0 (the cell offset (1+(1+0)*4)*0x30) from 0xFFFFFFFF to 0.",
+    "observables": [
+     "mesh+0xD48..mesh+0xD4B"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Vec3_TriangleCoords",
+   "address": "0x004B2D90",
+   "module": "core",
+   "source": "src/core/Vec3_TriangleCoords.c",
+   "signature": "char Vec3_TriangleCoords(float * floatPtr, float * floatPtr2, const float * floatPtr3, const float * floatPtr4, const float * floatPtr5, const float * floatPtr6)",
+   "return_type": "char",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_point_inside_the_z_dominant_triangle",
+    "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_point_on_the_triangle_hypotenuse",
+    "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_point_outside_the_sum_bound_is_rejected",
+    "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_y_dominant_normal_uses_the_xz_edges"
+   ],
+   "test_files": [
+    "tests/native/test_Vec3_TriangleCoords.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_point_inside_the_z_dominant_triangle": "handwritten",
+    "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_point_on_the_triangle_hypotenuse": "handwritten",
+    "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_point_outside_the_sum_bound_is_rejected": "handwritten",
+    "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_y_dominant_normal_uses_the_xz_edges": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Vec3_TriangleCoords.py"
+    ],
+    "watch": [
+     "tests/native/test_Vec3_TriangleCoords.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Vec3_TriangleCoords.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Vec3_TriangleCoords.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004B2D90: Vec3_TriangleCoords"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/Vec3_TriangleCoords.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "4 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "f420d1897",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Vec3_TriangleCoords.py::test_Vec3_TriangleCoords_point_inside_the_z_dominant_triangle",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B2D90, executed in the Unicorn oracle.",
+    "fixture_provenance": "A Z-dominant normal selects the first basis pair: edge1 (4,0,0), edge2 (0,4,0) and the point (1,0,0) give the barycentric coordinates s=0.25, t=0 with s+t inside the unit band.",
+    "observables": [
+     "s_out",
+     "t_out",
+     "eax"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -318522,8 +319230,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1104,
-  "VERIFIED_oracle_bucket": 1104,
+  "VERIFIED_total": 1110,
+  "VERIFIED_oracle_bucket": 1110,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -318531,7 +319239,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2754
+  "total_records": 2760
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -318545,7 +319253,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1104,
+  "VERIFIED": 1110,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,

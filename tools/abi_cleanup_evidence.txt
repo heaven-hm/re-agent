@@ -1071,3 +1071,9 @@ HumanAI_SendSimple	0x00450D80	cdecl	c3 at 0x00450DB3 -- `ret` with no immediate,
 SortRender_Init	0x004B73C0	cdecl	c3 at 0x004B73DD -- `ret` with no immediate, cdecl (void SortRender_Init(void))
 BoneObj_NewParentSource	0x004D46E0	cdecl	c3 at 0x004D4704 -- `ret` with no immediate, cdecl (BlendSource * BoneObj_NewParentSource(Bone * bone2))
 BoneObj_NewOrientationSource	0x004D5700	cdecl	c3 at 0x004D5741 -- `ret` with no immediate, cdecl (BlendSource * BoneObj_NewOrientationSource(int intValue, int intValue2, const Quat * quat2))
+ParticleSystem_IsVisible	0x00530F20	cdecl	c3 at 0x00531029 -- `ret` with no immediate, cdecl
+SplinePath_GetTangent	0x0051A370	cdecl	c3 at 0x0051A49A -- `ret` with no immediate, cdecl
+HumanPlayer_BodyLeanRun	0x0040DFC0	cdecl	c3 at 0x0040E295 -- `ret` with no immediate, cdecl
+BoneObj_AnimCollectEvents	0x004D4DC0	cdecl	c3 at 0x004D4F07 -- `ret` with no immediate, cdecl
+WaterMesh_SetEdgeFlags	0x0052FBA0	cdecl	c3 at 0x0052FBDA -- `ret` with no immediate, cdecl
+Vec3_TriangleCoords	0x004B2D90	cdecl	c3 at 0x004B30AE -- `ret` with no immediate, cdecl
