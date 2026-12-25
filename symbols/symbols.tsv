@@ -4396,9 +4396,9 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004E81F0	Viewport_GetCurrentCamera	Camera * Viewport_GetCurrentCamera(void)	camera	PASS	5/6	callgraph	1.0	SoundSys_InitSoundSys_12	Viewport_GetCurrentCamera	reference-placeholder-resolution
 004E8200	Viewport_GetRect	float * Viewport_GetRect(Viewport * viewport)	camera	PASS	5/6	callgraph	1.0	SoundSys_PlaySoundSample_12	Viewport_GetRect	reference-placeholder-resolution
 004E8210	Viewport_GetCamera	Camera * Viewport_GetCamera(Viewport * view)	camera	PASS	5/6	callgraph	1.0	SoundSys_Update3DPosition_12	Viewport_GetCamera	reference-placeholder-resolution
-004E8220	Viewport_SetList	void Viewport_SetList(int32_t vector, int32_t index, int8_t enabled)	camera	PASS	5/6	callgraph	1.0	SoundSys_SetMasterVolume_12	Viewport_SetList	reference-placeholder-resolution
+004E8220	Viewport_SetList	uint32_t Viewport_SetList(int32_t vector, int32_t index, uint32_t enabled)	camera	PASS	5/6	callgraph	1.0	SoundSys_SetMasterVolume_12	Viewport_SetList	reference-placeholder-resolution
 004E8240	Viewport_GetLists	uint8_t * Viewport_GetLists(Viewport * view)	camera	PASS	5/6	callgraph	1.0	SoundSys_SetFrequency_12	Viewport_GetLists	reference-placeholder-resolution
-004E8250	Viewport_SetDrawWorld	int32_t Viewport_SetDrawWorld(int32_t vector, int8_t enabled)	camera	PASS	5/6	callgraph	1.0	SoundSys_StopSoundSample_12	Viewport_SetDrawWorld	reference-placeholder-resolution
+004E8250	Viewport_SetDrawWorld	uint32_t Viewport_SetDrawWorld(int32_t vector, int32_t enabled)	camera	PASS	5/6	callgraph	1.0	SoundSys_StopSoundSample_12	Viewport_SetDrawWorld	reference-placeholder-resolution
 004E8260	Viewport_GetDrawWorld	int Viewport_GetDrawWorld(Viewport * view)	camera	PASS	5/6	callgraph	1.0	SoundSys_LoadSoundDef_12	Viewport_GetDrawWorld	reference-placeholder-resolution
 004E8270	Viewport_SetFog	void Viewport_SetFog(Viewport * view, int enabled)	camera	PASS	5/6	callgraph	1.0	SoundSys_EvaluateTrigger_12	Viewport_SetFog	reference-placeholder-resolution
 004E8280	Viewport_GetCurrent	Viewport * Viewport_GetCurrent(void)	camera	PASS	5/6	callgraph	1.0	SoundSys_AttachLipsync_12	Viewport_GetCurrent	reference-placeholder-resolution
