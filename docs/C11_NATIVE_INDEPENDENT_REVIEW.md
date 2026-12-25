@@ -38,11 +38,11 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1015 |
-| - oracle bucket | 1015 |
+| VERIFIED (total) | 1023 |
+| - oracle bucket | 1023 |
 | - fault bucket | 0 |
-| INSUFFICIENT_EVIDENCE (total) | 1469 |
-| - oracle bucket | 1402 |
+| INSUFFICIENT_EVIDENCE (total) | 1463 |
+| - oracle bucket | 1396 |
 | - harness bucket | 67 |
 | BLOCKED | 186 |
 | NOT_REVIEWED | 0 |
@@ -52,9 +52,9 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1015 |
+| VERIFIED | 1023 |
 | REVIEW_FAILED | 0 |
-| INSUFFICIENT_EVIDENCE | 1402 |
+| INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
 | NOT_REVIEWED | 0 |
 | ENTRY_POINT_BLOCKED (register, never promoted) | 1 |
@@ -1730,6 +1730,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Side effects: none observed
 - Test result: 
 - Limitations: The list is empty going in.
+- Notes: 
+
+### `ComputerLog_Add` @ `0x00468DE0`
+
+- Source: `src/menu/ComputerLog_Add.c`
+- Test: `tests/igire/compmap_log_test.py::test_add[50]`
+- Oracle provenance: Retail 00468de0 mov ecx,[0x5bdd6c]; cmp ecx,0x32; jge 00468dfe. Below 50 it stores the argument at [ecx*4+0x5bdc9c], increments the count and returns. At 50 or above it copies entries 1..49 down over 0..48 (eax walks 0x5bdc9c until 0x5bdd60) and writes the argument at [ecx*4+0x5bdc98], leaving the count at 50.
+- Fixture provenance: tests/igire/compmap_log_test.py seeds the count at 0x005BDD6C with IGI-RE's boundary matrix 0/1/49/50/51 and the 50 entry words at 0x005BDC9C, then calls with 0xABCD and compares the count global and the whole entry table.
+- Observables compared: the entry table at 0x005BDC9C shifted or appended versus retail, the count global at 0x005BDD6C after the call
+- Side effects: none beyond the table and count writes
+- Test result: 5 differential cases green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerLog_Clear` @ `0x00468DD0`
+
+- Source: `src/menu/ComputerLog_Clear.c`
+- Test: `tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown`
+- Oracle provenance: Retail 00468dd0 mov dword [0x5bdd6c], 0; ret at 00468dda.
+- Fixture provenance: tests/igire/compmap_log_test.py seeds the count at 0x005BDD6C (7 as IGI-RE did) and the log pointer; the count is watched.
+- Observables compared: the store of 0 to 0x005BDD6C and the untouched log pointer
+- Side effects: none beyond the global store
+- Test result: 1 differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerLog_Delete` @ `0x00468BB0`
+
+- Source: `src/menu/ComputerLog_Delete.c`
+- Test: `tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown`
+- Oracle provenance: Retail 00468bb0 mov dword [0x5bdd68], 0; ret at 00468bba.
+- Fixture provenance: tests/igire/compmap_log_test.py seeds the log pointer at 0x005BDD68 (0x1234 as IGI-RE did), the count at 0x005BDD6C and the task-type slot; the log pointer is watched.
+- Observables compared: the store of 0 to 0x005BDD68 and the untouched count/test-bit globals
+- Side effects: none beyond the global store
+- Test result: 1 differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerLog_OnScroll` @ `0x00468B30`
+
+- Source: `src/menu/ComputerLog_OnScroll.c`
+- Test: `tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-False-3]`
+- Oracle provenance: Retail 00468b30 mov ecx,[esp+8]; push esi/edi; mov esi,[esp+8]; mov edx,[ecx]; mov edi,[0x5bdd68]; mov eax,[esi+0x38]; cmp eax,edx; jne 00468ba1; call ComputerMenu_GetButtons (0x46b4f0); mov dl,[esi+0x80]; and al,0x10; mov [esi+0x81],dl; mov [esi+0x80],al; je 00468ba1. For id==3 (sub eax,3; je 00468b8c) it reads the old byte at [esi+0x81] and decrements [edi+0x20] when it is zero and the scroll word is positive; for id==4 it compares [edi+0x20] against count-0xf and increments when below.
+- Fixture provenance: tests/igire/compmap_log_test.py seeds the menu task behind 0x005BE2B0 with buttons at +0x30, the log pointer at 0x005BDD68 with scroll at log+0x20, the count at 0x005BDD6C, the button task with id at +0x38 and the IGI-RE [was,0x77] pair at +0x80, and the id pointer cell; all of them are compared.
+- Observables compared: the id-match and button-bit branches versus retail, the old-button byte stored at button+0x81 and the masked buttons byte at +0x80, the scroll word at log+0x20 and the count global
+- Side effects: ComputerMenu_GetButtons reads the seeded menu on our side; the writes land on the seeded button task and log task in both runs
+- Test result: 120 differential cases green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerLog_OnTab` @ `0x00468B00`
+
+- Source: `src/menu/ComputerLog_OnTab.c`
+- Test: `tests/igire/compmap_log_test.py::test_on_tab[16-0]`
+- Oracle provenance: Retail 00468b00 call ComputerMenu_GetPressed (0x46b500); test al,0x10 (00468b05); je 00468b28. With the bit set it reads the int pointer argument at [esp+8], loads its dword and dec eax: equal to zero (id 1) pushes 1 and calls ComputerMenu_SetScreen (0x46b4e0), then pop ecx; the second dec (id 2) pushes 2 and calls 0x46b4e0 then add esp,4; both return; any other id returns without a store.
+- Fixture provenance: tests/igire/compmap_log_test.py seeds the computer-menu task behind 0x005BE2B0 with the pressed mask at +0x34, an item task at +0x90 and a pointer cell holding the item id; the whole menu task, the item task and the id cell are compared against retail.
+- Observables compared: return (void, eax compared with check_eax=False as IGI-RE's case did), the menu screen word at menu+0x38 written by ComputerMenu_SetScreen versus retail, the pressed mask at menu+0x34 and the item/id buffers versus retail
+- Side effects: ComputerMenu_GetPressed reads now, the ComputerMenu_Get2 call chain runs on our side and the screen switch lands on the same seeded menu task in both runs
+- Test result: 16 differential cases green against the US retail oracle on this head.
+- Limitations: The computerItem argument's task body is not walked; the body never reads it.
+- Notes: 
+
+### `ComputerLog_Shutdown` @ `0x00468DA0`
+
+- Source: `src/menu/ComputerLog_Shutdown.c`
+- Test: `tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown`
+- Oracle provenance: Retail 00468da0 mov ax,[0x5bdc98]; push eax; call TaskType_Free (0x401a20); pop ecx; ret at 00468dad. The 16-bit task type is passed zero-extended.
+- Fixture provenance: tests/igire/compmap_log_test.py seeds the task-type id 0x55 at 0x005BDC98 and its 0x30-byte entry at 0x00AF5EE0 + id*0x30 with used=1 and pooled=0 so the real TaskType_Free runs on our side; the entry is compared after the call.
+- Observables compared: the task-type entry's used byte at entry+0x25 cleared versus retail, the type global at 0x005BDC98 unchanged
+- Side effects: TaskType_Free runs on both sides and clears the same entry
+- Test result: 1 differential case green against the US retail oracle on this head.
+- Limitations: none recorded
 - Notes: 
 
 ### `ComputerMap_ClearTarget` @ `0x0046A0A0`
@@ -12256,6 +12328,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the unknown-origin path is compared: the CRT path needs a live FILE record.
 - Notes: 
 
+### `AIDetector_Init` @ `0x004896C0`
+
+- Source: `src/ai/AIDetector_Init.c`
+- Test: `tests/native/test_AIDetector_Init.py::test_AIDetector_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004896C0: retail writes the id at +0, the view and sight intervals scaled by 4 with the signed remainder handled at +4 and +8, the previous counter at +0xC, the mask at +0x14 and the flags at +0x10, bumps the counter modulo 4 (the signed remainder fixed up to 0..3), writes four self-referential links at +0x18/+0x1C/+0x20/+0x24/+0x28/+0x2C, zeroes 0xC0 bytes from +0x5A at stride 0x30 and leaves the past-the-end cursor (data + 0x245A) in eax.
+- Fixture provenance: tests/native/test_AIDetector_Init.py seeds the rolling detector counter at 0x005C8B08 and a 0x2500-byte 0xEE-filled detector block, and sweeps four argument sets (id, flags, mask, view interval, sight interval).
+- Observables compared: the detector block and the counter for byte for byte versus retail, the return (eax, the final cursor data + 0x5A + 0xC0 * 0x30) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the detector block is filled and its 0xC0-entry table is cleared; the global counter is incremented modulo 4
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr1 = (uint8_t *)((int32_t)data + 0x5a)); the clear loop now indexes the block and the body returns the cursor retail leaves in eax instead of 0.
+
+### `VertexLights_Free` @ `0x00523670`
+
+- Source: `src/fx/VertexLights_Free.c`
+- Test: `tests/native/test_VertexLights_Free.py::test_VertexLights_Free`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00523670: retail walks the volume from its dword count, each entry three dwords, and for a non-zero first dword frees the two pointers through Mem_Free and clears them, then frees the volume block itself; the decompiled pointer walk (ptrVal1 = volume + 1) was rewritten to entry indices.
+- Fixture provenance: tests/native/test_VertexLights_Free.py builds real Mem_Alloc-shaped blocks for the volume and its entries (linked into the US allocator list) and sweeps an empty volume, one fully populated entry and a volume whose first entry is zeroed.
+- Observables compared: the volume block for byte for byte versus retail, the Mem allocator list and count versus retail, the return (eax) versus retail
+- Side effects: Mem_Free unlinks each freed block from the allocator list and the two pointers in an entry are cleared
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal1 = volume + 1); crt_free (0x004A6A50, the imported HeapFree) is faked on both sides so the list walk is what is compared.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -12358,7 +12454,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2418 retail-evidenced functions; only the entries
+1. Manually inspect the 2420 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

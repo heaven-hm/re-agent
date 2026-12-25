@@ -46698,787 +46698,972 @@
    ]
   },
   {
+   "symbol": "ComputerLog_Add",
    "address": "0x00468DE0",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 00468DE0: ComputerLog_Add",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/menu/ComputerLog_Add.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "13 nodes in 8 files (8 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 20",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 18",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
+   "module": "menu",
+   "source": "src/menu/ComputerLog_Add.c",
+   "signature": "void ComputerLog_Add(const char * text)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/igire/compmap_log_test.py::test_add[0]",
+    "tests/igire/compmap_log_test.py::test_add[1]",
+    "tests/igire/compmap_log_test.py::test_add[49]",
+    "tests/igire/compmap_log_test.py::test_add[50]",
+    "tests/igire/compmap_log_test.py::test_add[51]"
    ],
+   "test_files": [
+    "tests/igire/compmap_log_test.py"
+   ],
+   "test_kinds": {
+    "tests/igire/compmap_log_test.py::test_add[0]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_add[1]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_add[49]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_add[50]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_add[51]": "handwritten"
+   },
    "fixture_markers": {
-    "call_src": [
-     "tests/test_us_native_batch.py"
+    "setup": [
+     "tests/igire/compmap_log_test.py"
     ],
     "check_eax_false": [
-     "tests/native/test_ComputerLog_Add.py"
+     "tests/igire/compmap_log_test.py"
     ],
     "direct_check": [
-     "tests/native/test_ComputerLog_Add.py",
-     "tests/test_all_active_functions.py",
-     "tests/test_us_verified_igire.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py",
-     "tests/test_us_native_batch.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_modules_igire_style.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "fakes": [
-     "tests/test_us_verified_igire.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py",
-     "tests/test_us_native_batch.py"
-    ],
-    "setup": [
-     "tests/native/test_ComputerLog_Add.py",
-     "tests/test_all_active_functions.py",
-     "tests/test_us_verified_igire.py"
+     "tests/igire/compmap_log_test.py"
     ]
    },
    "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 0,
-     "diff_identical": 14,
-     "oracle_fault": 0,
-     "oracle_ok": 18,
-     "oracle_unsupported": 0,
-     "src_different": 0,
-     "src_fault": 0,
-     "src_identical": 6
-    },
-    "detail": "",
     "status": "oracle_verified",
-    "verified_cases": 20
-   },
-   "manual_review": null,
-   "module": "menu",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 0,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void ComputerLog_Add(const char * text)",
-   "source": "src/menu/ComputerLog_Add.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "ComputerLog_Add",
-   "test_files": [
-    "tests/native/test_ComputerLog_Add.py",
-    "tests/native/test_menu.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_modules_igire_style.py",
-    "tests/test_unicorn_parity.py",
-    "tests/test_us_native_batch.py",
-    "tests/test_us_verified_igire.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[0]": "handwritten",
-    "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[1]": "handwritten",
-    "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[49]": "handwritten",
-    "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[50]": "handwritten",
-    "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[51]": "handwritten",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_Add": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Add-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Add-2]": "generic_sweep",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten",
-    "tests/test_us_native_batch.py::test_native_batch_matches_retail_x86[00468DE0/ComputerLog_Add]": "handwritten",
-    "tests/test_us_verified_igire.py::test_computer_log_and_res": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[0]",
-    "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[1]",
-    "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[49]",
-    "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[50]",
-    "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[51]",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_Add",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Add-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Add-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86",
-    "tests/test_us_native_batch.py::test_native_batch_matches_retail_x86[00468DE0/ComputerLog_Add]",
-    "tests/test_us_verified_igire.py::test_computer_log_and_res"
-   ]
-  },
-  {
-   "address": "0x00468DD0",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 00468DD0: ComputerLog_Clear",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/menu/ComputerLog_Clear.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "7 nodes in 6 files (6 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 7",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 5",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_ComputerLog_Clear.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_modules_igire_style.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "mem": [
-     "tests/native/test_ComputerLog_Clear.py"
-    ],
-    "memory_assert": [
-     "tests/native/test_ComputerLog_Clear.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/test_all_active_functions.py"
-    ],
-    "watch": [
-     "tests/native/test_ComputerLog_Clear.py"
-    ]
-   },
-   "ledger": {
     "counts": {
-     "diff_different": 0,
-     "diff_fault": 0,
-     "diff_identical": 6,
-     "oracle_fault": 0,
-     "oracle_ok": 5,
-     "oracle_unsupported": 0,
-     "src_different": 0,
-     "src_fault": 0,
-     "src_identical": 1
-    },
-    "detail": "",
-    "status": "oracle_verified",
-    "verified_cases": 7
-   },
-   "manual_review": null,
-   "module": "menu",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 0,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void ComputerLog_Clear(void)",
-   "source": "src/menu/ComputerLog_Clear.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "ComputerLog_Clear",
-   "test_files": [
-    "tests/native/test_ComputerLog_Clear.py",
-    "tests/native/test_menu.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_modules_igire_style.py",
-    "tests/test_unicorn_parity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_ComputerLog_Clear.py::test_ComputerLog_Clear": "handwritten",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_Clear": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Clear-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Clear-2]": "generic_sweep",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_ComputerLog_Clear.py::test_ComputerLog_Clear",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_Clear",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Clear-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Clear-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ]
-  },
-  {
-   "address": "0x00468BB0",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 00468BB0: ComputerLog_Delete",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/menu/ComputerLog_Delete.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "7 nodes in 6 files (6 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 7",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 5",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_ComputerLog_Delete.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_modules_igire_style.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "mem": [
-     "tests/native/test_ComputerLog_Delete.py"
-    ],
-    "memory_assert": [
-     "tests/native/test_ComputerLog_Delete.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/test_all_active_functions.py"
-    ],
-    "watch": [
-     "tests/native/test_ComputerLog_Delete.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 0,
-     "diff_identical": 6,
-     "oracle_fault": 0,
-     "oracle_ok": 5,
-     "oracle_unsupported": 0,
-     "src_different": 0,
-     "src_fault": 0,
-     "src_identical": 1
-    },
-    "detail": "",
-    "status": "oracle_verified",
-    "verified_cases": 7
-   },
-   "manual_review": null,
-   "module": "menu",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 0,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void ComputerLog_Delete(void)",
-   "source": "src/menu/ComputerLog_Delete.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "ComputerLog_Delete",
-   "test_files": [
-    "tests/native/test_ComputerLog_Delete.py",
-    "tests/native/test_menu.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_modules_igire_style.py",
-    "tests/test_unicorn_parity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_ComputerLog_Delete.py::test_ComputerLog_Delete": "handwritten",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_Delete": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Delete-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Delete-2]": "generic_sweep",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_ComputerLog_Delete.py::test_ComputerLog_Delete",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_Delete",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Delete-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Delete-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ]
-  },
-  {
-   "address": "0x00468B30",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 00468B30: ComputerLog_OnScroll",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/menu/ComputerLog_OnScroll.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "7 nodes in 6 files (6 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 9",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 5",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_ComputerLog_OnScroll.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_modules_igire_style.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "memory_assert": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/native/test_ComputerLog_OnScroll.py",
-     "tests/test_all_active_functions.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 1,
      "diff_identical": 5,
-     "oracle_fault": 0,
-     "oracle_ok": 5,
-     "oracle_unsupported": 0,
-     "src_different": 0,
-     "src_fault": 2,
-     "src_identical": 1
-    },
-    "detail": "src_fault_signal_10",
-    "status": "oracle_verified",
-    "verified_cases": 6
-   },
-   "manual_review": null,
-   "module": "menu",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 0,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void ComputerLog_OnScroll(ComputerButtonItem * computerButtonItem, int * intPtr)",
-   "source": "src/menu/ComputerLog_OnScroll.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "ComputerLog_OnScroll",
-   "test_files": [
-    "tests/native/test_ComputerLog_OnScroll.py",
-    "tests/native/test_menu.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_modules_igire_style.py",
-    "tests/test_unicorn_parity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_ComputerLog_OnScroll.py::test_ComputerLog_OnScroll": "handwritten",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_OnScroll": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_OnScroll-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_OnScroll-2]": "generic_sweep",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_ComputerLog_OnScroll.py::test_ComputerLog_OnScroll",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_OnScroll",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_OnScroll-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_OnScroll-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ]
-  },
-  {
-   "address": "0x00468B00",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 00468B00: ComputerLog_OnTab",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/menu/ComputerLog_OnTab.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "7 nodes in 6 files (6 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 33",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 25",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_ComputerLog_OnTab.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_modules_igire_style.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "mem": [
-     "tests/native/test_ComputerLog_OnTab.py"
-    ],
-    "memory_assert": [
-     "tests/native/test_ComputerLog_OnTab.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/test_all_active_functions.py"
-    ],
-    "watch": [
-     "tests/native/test_ComputerLog_OnTab.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
-     "diff_different": 0,
-     "diff_fault": 5,
-     "diff_identical": 25,
-     "oracle_fault": 0,
-     "oracle_ok": 25,
-     "oracle_unsupported": 0,
-     "src_different": 0,
-     "src_fault": 3,
-     "src_identical": 0
-    },
-    "detail": "src_fault_signal_10",
-    "status": "oracle_verified",
-    "verified_cases": 25
-   },
-   "manual_review": null,
-   "module": "menu",
-   "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
-    "return_eax_vs_retail": true,
-    "x87_return_value": true
-   },
-   "oracle_blocked_cases": 0,
-   "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-   "return_type": "void",
-   "signature": "void ComputerLog_OnTab(ComputerItem * computerItem, int * intPtr)",
-   "source": "src/menu/ComputerLog_OnTab.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "ComputerLog_OnTab",
-   "test_files": [
-    "tests/native/test_ComputerLog_OnTab.py",
-    "tests/native/test_menu.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_modules_igire_style.py",
-    "tests/test_unicorn_parity.py"
-   ],
-   "test_kinds": {
-    "tests/native/test_ComputerLog_OnTab.py::test_ComputerLog_OnTab": "handwritten",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_OnTab": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_OnTab-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_OnTab-2]": "generic_sweep",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
-   },
-   "test_nodes": [
-    "tests/native/test_ComputerLog_OnTab.py::test_ComputerLog_OnTab",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_OnTab",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_OnTab-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_OnTab-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ]
-  },
-  {
-   "address": "0x00468DA0",
-   "automated_checks": [
-    {
-     "check": "symbol_address",
-     "detail": "symbols.tsv 00468DA0: ComputerLog_Shutdown",
-     "ok": true
-    },
-    {
-     "check": "source_provenance",
-     "detail": "src/menu/ComputerLog_Shutdown.c: address/name header",
-     "ok": true
-    },
-    {
-     "check": "test_nodes_exist",
-     "detail": "7 nodes in 6 files (6 existing)",
-     "ok": true
-    },
-    {
-     "check": "c11_executed",
-     "detail": "src cases: 11",
-     "ok": true
-    },
-    {
-     "check": "retail_oracle_executed",
-     "detail": "oracle_ok: 9",
-     "ok": true
-    },
-    {
-     "check": "ledger_status_matches",
-     "detail": "ledger status: oracle_verified",
-     "ok": true
-    },
-    {
-     "check": "not_faked_in_own_test",
-     "detail": "function under test must not be a fake",
-     "ok": true
-    }
-   ],
-   "fixture_markers": {
-    "direct_check": [
-     "tests/native/test_ComputerLog_Shutdown.py",
-     "tests/test_all_active_functions.py"
-    ],
-    "direct_oracle_run": [
-     "tests/test_unicorn_parity.py"
-    ],
-    "emu_diff": [
-     "tests/test_active_catalog_parity.py",
-     "tests/test_modules_igire_style.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "mem": [
-     "tests/native/test_ComputerLog_Shutdown.py"
-    ],
-    "memory_assert": [
-     "tests/native/test_ComputerLog_Shutdown.py",
-     "tests/test_unicorn_parity.py"
-    ],
-    "setup": [
-     "tests/test_all_active_functions.py"
-    ],
-    "watch": [
-     "tests/native/test_ComputerLog_Shutdown.py"
-    ]
-   },
-   "ledger": {
-    "counts": {
      "diff_different": 0,
      "diff_fault": 0,
-     "diff_identical": 10,
-     "oracle_fault": 0,
-     "oracle_ok": 9,
-     "oracle_unsupported": 0,
+     "src_identical": 0,
      "src_different": 0,
      "src_fault": 0,
-     "src_identical": 1
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
     },
     "detail": "",
-    "status": "oracle_verified",
-    "verified_cases": 11
+    "verified_cases": 5
    },
-   "manual_review": null,
-   "module": "menu",
    "observable_comparison": {
-    "callee_saved_stack_x87top_c11_vs_recompiled": true,
-    "edx_high_return": true,
-    "eflags": false,
-    "faked_calls_vs_retail": true,
-    "memory_vs_retail": true,
     "return_eax_vs_retail": true,
-    "x87_return_value": true
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
    },
    "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00468DE0: ComputerLog_Add"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerLog_Add.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
    "reasons": [],
-   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "526b35d79",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/igire/compmap_log_test.py::test_add[50]",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 00468de0 mov ecx,[0x5bdd6c]; cmp ecx,0x32; jge 00468dfe. Below 50 it stores the argument at [ecx*4+0x5bdc9c], increments the count and returns. At 50 or above it copies entries 1..49 down over 0..48 (eax walks 0x5bdc9c until 0x5bdd60) and writes the argument at [ecx*4+0x5bdc98], leaving the count at 50.",
+    "fixture_provenance": "tests/igire/compmap_log_test.py seeds the count at 0x005BDD6C with IGI-RE's boundary matrix 0/1/49/50/51 and the 50 entry words at 0x005BDC9C, then calls with 0xABCD and compares the count global and the whole entry table.",
+    "observables": [
+     "the entry table at 0x005BDC9C shifted or appended versus retail",
+     "the count global at 0x005BDD6C after the call"
+    ],
+    "side_effects": [
+     "none beyond the table and count writes"
+    ],
+    "test_result": "5 differential cases green against the US retail oracle on this head.",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerLog_Clear",
+   "address": "0x00468DD0",
+   "module": "menu",
+   "source": "src/menu/ComputerLog_Clear.c",
+   "signature": "void ComputerLog_Clear(void)",
    "return_type": "void",
-   "signature": "void ComputerLog_Shutdown(void)",
-   "source": "src/menu/ComputerLog_Shutdown.c",
-   "status": "INSUFFICIENT_EVIDENCE",
-   "symbol": "ComputerLog_Shutdown",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown"
+   ],
    "test_files": [
-    "tests/native/test_ComputerLog_Shutdown.py",
-    "tests/native/test_menu.py",
-    "tests/test_active_catalog_parity.py",
-    "tests/test_all_active_functions.py",
-    "tests/test_modules_igire_style.py",
-    "tests/test_unicorn_parity.py"
+    "tests/igire/compmap_log_test.py"
    ],
    "test_kinds": {
-    "tests/native/test_ComputerLog_Shutdown.py::test_ComputerLog_Shutdown": "handwritten",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_Shutdown": "handwritten",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Shutdown-1]": "generic_sweep",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Shutdown-2]": "generic_sweep",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems": "handwritten",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86": "handwritten"
+    "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown": "handwritten"
    },
+   "fixture_markers": {
+    "setup": [
+     "tests/igire/compmap_log_test.py"
+    ],
+    "check_eax_false": [
+     "tests/igire/compmap_log_test.py"
+    ],
+    "direct_check": [
+     "tests/igire/compmap_log_test.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00468DD0: ComputerLog_Clear"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerLog_Clear.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "526b35d79",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 00468dd0 mov dword [0x5bdd6c], 0; ret at 00468dda.",
+    "fixture_provenance": "tests/igire/compmap_log_test.py seeds the count at 0x005BDD6C (7 as IGI-RE did) and the log pointer; the count is watched.",
+    "observables": [
+     "the store of 0 to 0x005BDD6C and the untouched log pointer"
+    ],
+    "side_effects": [
+     "none beyond the global store"
+    ],
+    "test_result": "1 differential case green against the US retail oracle on this head.",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerLog_Delete",
+   "address": "0x00468BB0",
+   "module": "menu",
+   "source": "src/menu/ComputerLog_Delete.c",
+   "signature": "void ComputerLog_Delete(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
    "test_nodes": [
-    "tests/native/test_ComputerLog_Shutdown.py::test_ComputerLog_Shutdown",
-    "tests/native/test_menu.py::test_src_menu_ComputerLog_Shutdown",
-    "tests/test_active_catalog_parity.py::TestActiveCatalogParity::test_every_active_function_matches_recompiled_guest",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Shutdown-1]",
-    "tests/test_all_active_functions.py::test_function_matches_retail_x86[menu/ComputerLog_Shutdown-2]",
-    "tests/test_modules_igire_style.py::TestModulesIgiReStyle::test_ai_level_world_and_task_subsystems",
-    "tests/test_unicorn_parity.py::TestUnicornParity::test_active_functions_match_unicorn_x86"
-   ]
+    "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown"
+   ],
+   "test_files": [
+    "tests/igire/compmap_log_test.py"
+   ],
+   "test_kinds": {
+    "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/igire/compmap_log_test.py"
+    ],
+    "check_eax_false": [
+     "tests/igire/compmap_log_test.py"
+    ],
+    "direct_check": [
+     "tests/igire/compmap_log_test.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00468BB0: ComputerLog_Delete"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerLog_Delete.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "526b35d79",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 00468bb0 mov dword [0x5bdd68], 0; ret at 00468bba.",
+    "fixture_provenance": "tests/igire/compmap_log_test.py seeds the log pointer at 0x005BDD68 (0x1234 as IGI-RE did), the count at 0x005BDD6C and the task-type slot; the log pointer is watched.",
+    "observables": [
+     "the store of 0 to 0x005BDD68 and the untouched count/test-bit globals"
+    ],
+    "side_effects": [
+     "none beyond the global store"
+    ],
+    "test_result": "1 differential case green against the US retail oracle on this head.",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerLog_OnScroll",
+   "address": "0x00468B30",
+   "module": "menu",
+   "source": "src/menu/ComputerLog_OnScroll.c",
+   "signature": "void ComputerLog_OnScroll(ComputerButtonItem * computerButtonItem, int * intPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-True-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-False-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-False-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-False-5]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-True-3]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-True-4]",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-True-5]"
+   ],
+   "test_files": [
+    "tests/igire/compmap_log_test.py"
+   ],
+   "test_kinds": {
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-16-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-0-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-10-16-16-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-0-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-0-16-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-0-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[0-16-16-16-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-0-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-0-16-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-0-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[14-30-16-16-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-0-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-0-16-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-0-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[15-30-16-16-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-0-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-0-16-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-0-True-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-False-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-False-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-False-5]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-True-3]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-True-4]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_scroll[2-30-16-16-True-5]": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/igire/compmap_log_test.py"
+    ],
+    "check_eax_false": [
+     "tests/igire/compmap_log_test.py"
+    ],
+    "direct_check": [
+     "tests/igire/compmap_log_test.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 120,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 120,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 120
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00468B30: ComputerLog_OnScroll"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerLog_OnScroll.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "120 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 120"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 120"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "526b35d79",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/igire/compmap_log_test.py::test_on_scroll[0-10-0-0-False-3]",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 00468b30 mov ecx,[esp+8]; push esi/edi; mov esi,[esp+8]; mov edx,[ecx]; mov edi,[0x5bdd68]; mov eax,[esi+0x38]; cmp eax,edx; jne 00468ba1; call ComputerMenu_GetButtons (0x46b4f0); mov dl,[esi+0x80]; and al,0x10; mov [esi+0x81],dl; mov [esi+0x80],al; je 00468ba1. For id==3 (sub eax,3; je 00468b8c) it reads the old byte at [esi+0x81] and decrements [edi+0x20] when it is zero and the scroll word is positive; for id==4 it compares [edi+0x20] against count-0xf and increments when below.",
+    "fixture_provenance": "tests/igire/compmap_log_test.py seeds the menu task behind 0x005BE2B0 with buttons at +0x30, the log pointer at 0x005BDD68 with scroll at log+0x20, the count at 0x005BDD6C, the button task with id at +0x38 and the IGI-RE [was,0x77] pair at +0x80, and the id pointer cell; all of them are compared.",
+    "observables": [
+     "the id-match and button-bit branches versus retail",
+     "the old-button byte stored at button+0x81 and the masked buttons byte at +0x80",
+     "the scroll word at log+0x20 and the count global"
+    ],
+    "side_effects": [
+     "ComputerMenu_GetButtons reads the seeded menu on our side; the writes land on the seeded button task and log task in both runs"
+    ],
+    "test_result": "120 differential cases green against the US retail oracle on this head.",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerLog_OnTab",
+   "address": "0x00468B00",
+   "module": "menu",
+   "source": "src/menu/ComputerLog_OnTab.c",
+   "signature": "void ComputerLog_OnTab(ComputerItem * computerItem, int * intPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/igire/compmap_log_test.py::test_on_tab[0-0]",
+    "tests/igire/compmap_log_test.py::test_on_tab[0-16]",
+    "tests/igire/compmap_log_test.py::test_on_tab[0-32]",
+    "tests/igire/compmap_log_test.py::test_on_tab[0-48]",
+    "tests/igire/compmap_log_test.py::test_on_tab[1-0]",
+    "tests/igire/compmap_log_test.py::test_on_tab[1-16]",
+    "tests/igire/compmap_log_test.py::test_on_tab[1-32]",
+    "tests/igire/compmap_log_test.py::test_on_tab[1-48]",
+    "tests/igire/compmap_log_test.py::test_on_tab[2-0]",
+    "tests/igire/compmap_log_test.py::test_on_tab[2-16]",
+    "tests/igire/compmap_log_test.py::test_on_tab[2-32]",
+    "tests/igire/compmap_log_test.py::test_on_tab[2-48]",
+    "tests/igire/compmap_log_test.py::test_on_tab[3-0]",
+    "tests/igire/compmap_log_test.py::test_on_tab[3-16]",
+    "tests/igire/compmap_log_test.py::test_on_tab[3-32]",
+    "tests/igire/compmap_log_test.py::test_on_tab[3-48]"
+   ],
+   "test_files": [
+    "tests/igire/compmap_log_test.py"
+   ],
+   "test_kinds": {
+    "tests/igire/compmap_log_test.py::test_on_tab[0-0]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[0-16]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[0-32]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[0-48]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[1-0]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[1-16]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[1-32]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[1-48]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[2-0]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[2-16]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[2-32]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[2-48]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[3-0]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[3-16]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[3-32]": "handwritten",
+    "tests/igire/compmap_log_test.py::test_on_tab[3-48]": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/igire/compmap_log_test.py"
+    ],
+    "check_eax_false": [
+     "tests/igire/compmap_log_test.py"
+    ],
+    "direct_check": [
+     "tests/igire/compmap_log_test.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 16,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 16,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 16
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00468B00: ComputerLog_OnTab"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerLog_OnTab.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "16 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 16"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 16"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "526b35d79",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/igire/compmap_log_test.py::test_on_tab[16-0]",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 00468b00 call ComputerMenu_GetPressed (0x46b500); test al,0x10 (00468b05); je 00468b28. With the bit set it reads the int pointer argument at [esp+8], loads its dword and dec eax: equal to zero (id 1) pushes 1 and calls ComputerMenu_SetScreen (0x46b4e0), then pop ecx; the second dec (id 2) pushes 2 and calls 0x46b4e0 then add esp,4; both return; any other id returns without a store.",
+    "fixture_provenance": "tests/igire/compmap_log_test.py seeds the computer-menu task behind 0x005BE2B0 with the pressed mask at +0x34, an item task at +0x90 and a pointer cell holding the item id; the whole menu task, the item task and the id cell are compared against retail.",
+    "observables": [
+     "return (void, eax compared with check_eax=False as IGI-RE's case did)",
+     "the menu screen word at menu+0x38 written by ComputerMenu_SetScreen versus retail",
+     "the pressed mask at menu+0x34 and the item/id buffers versus retail"
+    ],
+    "side_effects": [
+     "ComputerMenu_GetPressed reads now, the ComputerMenu_Get2 call chain runs on our side and the screen switch lands on the same seeded menu task in both runs"
+    ],
+    "test_result": "16 differential cases green against the US retail oracle on this head.",
+    "limitations": [
+     "The computerItem argument's task body is not walked; the body never reads it."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "ComputerLog_Shutdown",
+   "address": "0x00468DA0",
+   "module": "menu",
+   "source": "src/menu/ComputerLog_Shutdown.c",
+   "signature": "void ComputerLog_Shutdown(void)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown"
+   ],
+   "test_files": [
+    "tests/igire/compmap_log_test.py"
+   ],
+   "test_kinds": {
+    "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/igire/compmap_log_test.py"
+    ],
+    "check_eax_false": [
+     "tests/igire/compmap_log_test.py"
+    ],
+    "direct_check": [
+     "tests/igire/compmap_log_test.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 1,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 1,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 1
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00468DA0: ComputerLog_Shutdown"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ComputerLog_Shutdown.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 1"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 1"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy igire-port lane; AGENTS.md section 11 evidence inspected against US retail)",
+    "review_commit": "526b35d79",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Retail 00468da0 mov ax,[0x5bdc98]; push eax; call TaskType_Free (0x401a20); pop ecx; ret at 00468dad. The 16-bit task type is passed zero-extended.",
+    "fixture_provenance": "tests/igire/compmap_log_test.py seeds the task-type id 0x55 at 0x005BDC98 and its 0x30-byte entry at 0x00AF5EE0 + id*0x30 with used=1 and pooled=0 so the real TaskType_Free runs on our side; the entry is compared after the call.",
+    "observables": [
+     "the task-type entry's used byte at entry+0x25 cleared versus retail",
+     "the type global at 0x005BDC98 unchanged"
+    ],
+    "side_effects": [
+     "TaskType_Free runs on both sides and clears the same entry"
+    ],
+    "test_result": "1 differential case green against the US retail oracle on this head.",
+    "limitations": [],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   },
   {
    "address": "0x0046A0A0",
@@ -306352,6 +306537,241 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIDetector_Init",
+   "address": "0x004896C0",
+   "module": "ai",
+   "source": "src/ai/AIDetector_Init.c",
+   "signature": "uint32_t AIDetector_Init(uint32_t * data, uint32_t unk0, uint32_t flags, uint32_t mask, int32_t viewInterval, int32_t sightInterval)",
+   "return_type": "uint32_t",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIDetector_Init.py::test_AIDetector_Init"
+   ],
+   "test_files": [
+    "tests/native/test_AIDetector_Init.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIDetector_Init.py::test_AIDetector_Init": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AIDetector_Init.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIDetector_Init.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004896C0: AIDetector_Init"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIDetector_Init.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_AIDetector_Init.py::test_AIDetector_Init",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004896C0: retail writes the id at +0, the view and sight intervals scaled by 4 with the signed remainder handled at +4 and +8, the previous counter at +0xC, the mask at +0x14 and the flags at +0x10, bumps the counter modulo 4 (the signed remainder fixed up to 0..3), writes four self-referential links at +0x18/+0x1C/+0x20/+0x24/+0x28/+0x2C, zeroes 0xC0 bytes from +0x5A at stride 0x30 and leaves the past-the-end cursor (data + 0x245A) in eax.",
+    "fixture_provenance": "tests/native/test_AIDetector_Init.py seeds the rolling detector counter at 0x005C8B08 and a 0x2500-byte 0xEE-filled detector block, and sweeps four argument sets (id, flags, mask, view interval, sight interval).",
+    "observables": [
+     "the detector block and the counter for byte for byte versus retail",
+     "the return (eax, the final cursor data + 0x5A + 0xC0 * 0x30) versus retail",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "the detector block is filled and its 0xC0-entry table is cleared; the global counter is incremented modulo 4"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr1 = (uint8_t *)((int32_t)data + 0x5a)); the clear loop now indexes the block and the body returns the cursor retail leaves in eax instead of 0.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "VertexLights_Free",
+   "address": "0x00523670",
+   "module": "fx",
+   "source": "src/fx/VertexLights_Free.c",
+   "signature": "void VertexLights_Free(VertexLights * vertexLights)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_VertexLights_Free.py::test_VertexLights_Free"
+   ],
+   "test_files": [
+    "tests/native/test_VertexLights_Free.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_VertexLights_Free.py::test_VertexLights_Free": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_VertexLights_Free.py"
+    ],
+    "fakes": [
+     "tests/native/test_VertexLights_Free.py"
+    ],
+    "direct_check": [
+     "tests/native/test_VertexLights_Free.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 0,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 3,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00523670: VertexLights_Free"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/fx/VertexLights_Free.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_VertexLights_Free.py::test_VertexLights_Free",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00523670: retail walks the volume from its dword count, each entry three dwords, and for a non-zero first dword frees the two pointers through Mem_Free and clears them, then frees the volume block itself; the decompiled pointer walk (ptrVal1 = volume + 1) was rewritten to entry indices.",
+    "fixture_provenance": "tests/native/test_VertexLights_Free.py builds real Mem_Alloc-shaped blocks for the volume and its entries (linked into the US allocator list) and sweeps an empty volume, one fully populated entry and a volume whose first entry is zeroed.",
+    "observables": [
+     "the volume block for byte for byte versus retail",
+     "the Mem allocator list and count versus retail",
+     "the return (eax) versus retail"
+    ],
+    "side_effects": [
+     "Mem_Free unlinks each freed block from the allocator list and the two pointers in an entry are cleared"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal1 = volume + 1); crt_free (0x004A6A50, the imported HeapFree) is faked on both sides so the list walk is what is compared.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -308632,16 +309052,16 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1015,
-  "VERIFIED_oracle_bucket": 1015,
+  "VERIFIED_total": 1023,
+  "VERIFIED_oracle_bucket": 1023,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE_total": 1469,
-  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1402,
+  "INSUFFICIENT_EVIDENCE_total": 1463,
+  "INSUFFICIENT_EVIDENCE_oracle_bucket": 1396,
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2671
+  "total_records": 2673
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -308655,9 +309075,9 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1015,
+  "VERIFIED": 1023,
   "REVIEW_FAILED": 0,
-  "INSUFFICIENT_EVIDENCE": 1402,
+  "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,
   "NOT_REVIEWED": 0,
   "ENTRY_POINT_BLOCKED": 1

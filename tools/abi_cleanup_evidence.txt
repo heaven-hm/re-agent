@@ -982,3 +982,11 @@ Soldier_MountRun	0x0045C9B0	cdecl	c3 at 0x0045CA40 -- `ret` with no immediate, c
 SplinePathGuide_ParamsChanged	0x0051B2C0	cdecl	c3 at 0x0051B38A -- `ret` with no immediate, cdecl
 AIFunction_IsEventBehind	0x0044E860	cdecl	c3 at 0x0044E92F -- `ret` with no immediate, cdecl
 LocalDevice_Seek	0x0050A4D0	cdecl	c3 at 0x0050A501 -- bare `ret`, caller pops the 4 argument(s)
+AIDetector_Init	0x004896C0	cdecl	ret at 0x0048974D -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+VertexLights_Free	0x00523670	cdecl	ret at 0x005236BC -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+ComputerLog_OnTab	0x00468B00	cdecl	c3 at 0x00468B28 -- `ret` with no immediate, cdecl (void ComputerLog_OnTab(ComputerItem * computerItem, int * intPtr))
+ComputerLog_OnScroll	0x00468B30	cdecl	c3 at 0x00468BA3 -- `ret` with no immediate, cdecl (void ComputerLog_OnScroll(ComputerButtonItem * computerButtonItem, int * intPtr))
+ComputerLog_Delete	0x00468BB0	cdecl	c3 at 0x00468BBA -- `ret` with no immediate, cdecl (void ComputerLog_Delete(void))
+ComputerLog_Shutdown	0x00468DA0	cdecl	c3 at 0x00468DAD -- `ret` with no immediate, cdecl (void ComputerLog_Shutdown(void))
+ComputerLog_Clear	0x00468DD0	cdecl	c3 at 0x00468DDA -- `ret` with no immediate, cdecl (void ComputerLog_Clear(void))
+ComputerLog_Add	0x00468DE0	cdecl	c3 at 0x00468DFD -- `ret` with no immediate, cdecl (void ComputerLog_Add(const char * text))
