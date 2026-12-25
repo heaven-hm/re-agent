@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1082 |
-| - oracle bucket | 1082 |
+| VERIFIED (total) | 1083 |
+| - oracle bucket | 1083 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1082 |
+| VERIFIED | 1083 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13036,6 +13036,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Single live ring push at index 2.
 - Notes: 
 
+### `Path_StripExtension` @ `0x004B1F30`
+
+- Source: `src/misc/Path_StripExtension.c`
+- Test: `tests/native/test_Path_StripExtension.py::test_Path_StripExtension_with_extension`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B1F30: measure the source path, walk back from its end until a dot (which is replaced by the terminator) or a directory separator (which stops the strip without a terminator), then copy the remaining prefix into the caller's buffer.
+- Fixture provenance: tests/native/test_Path_StripExtension.py seeds a 64-byte destination buffer and four source strings: a dotted name, a name without a dot, a directory path with an extension, and a leading dot.
+- Observables compared: eax (the destination buffer pointer) versus retail for all four cases, the destination buffer and the source string, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the stripped path into the caller's buffer
+- Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The size argument is not exercised as a bound: retail's body does not read it, and the fixture always passes a buffer larger than the source.
+- Notes: The decompiled body mixed host pointers with guest addresses in its index arithmetic; the rewrite keeps every offset in guest space through igi_ptr.
+
 ### `Display_Snapshot` @ `0x00491D80`
 
 - Source: `src/display/Display_Snapshot.c`
@@ -13162,7 +13174,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2479 retail-evidenced functions; only the entries
+1. Manually inspect the 2480 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

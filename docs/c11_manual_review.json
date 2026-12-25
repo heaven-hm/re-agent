@@ -24009,6 +24009,29 @@
    "test_node": "tests/native/test_Model_SetDir.py::test_Model_SetDir_copies_model_directory",
    "test_result": ""
   },
+  "Path_StripExtension": {
+   "test_node": "tests/native/test_Path_StripExtension.py::test_Path_StripExtension_with_extension",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B1F30: measure the source path, walk back from its end until a dot (which is replaced by the terminator) or a directory separator (which stops the strip without a terminator), then copy the remaining prefix into the caller's buffer.",
+   "fixture_provenance": "tests/native/test_Path_StripExtension.py seeds a 64-byte destination buffer and four source strings: a dotted name, a name without a dot, a directory path with an extension, and a leading dot.",
+   "observables": [
+    "eax (the destination buffer pointer) versus retail for all four cases",
+    "the destination buffer and the source string, byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
+   ],
+   "side_effects": [
+    "writes the stripped path into the caller's buffer"
+   ],
+   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "The size argument is not exercised as a bound: retail's body does not read it, and the fixture always passes a buffer larger than the source."
+   ],
+   "notes": "The decompiled body mixed host pointers with guest addresses in its index arithmetic; the rewrite keeps every offset in guest space through igi_ptr.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - x87 ledger lane",
+   "reviewed_at": "2026-12-25"
+  },
   "Display_Snapshot": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Display_Snapshot.py seeds globalData_0054233c (the snapshot primitive id) at 0x0054233C, passes destination 0x00B21000, and fakes Primitive_Draw (0x00497860) with no argument capture so the dispatch table is not dereferenced. The h.check case compares the snapshot global and the boundary effects against the US retail oracle.",
