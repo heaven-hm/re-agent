@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/indirect-call-batch15` at `8a73a35d3` - 8a73a35d3 Refresh coverage ledger count after Task_Broadcast
-**Integration base:** `origin/develop` at `a4d4ba0bc` (merge-base `d89e28a7a`)
+**Branch:** branch `swarm2700/tasktype-arity-batch1` at `6393326ea` - 6393326ea Activate QObj_Open via TaskType_New arity fix
+**Integration base:** `origin/develop` at `a27023847` (merge-base `198ff67e3`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -11,13 +11,13 @@
 
 | Quantity | Value | Source |
 |---|---:|---|
-| Active C11 natives | 2606 | `build/gen/active_src_files.txt` |
-| Verified manifest entries | 406 (406 names, 406 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
+| Active C11 natives | 2704 | `build/gen/active_src_files.txt` |
+| Verified manifest entries | 440 (440 names, 440 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2623 | tree |
+| `tests/native/test_*.py` files | 2716 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 99 | tree |
-| Test modules reaching the retail oracle | 2601 of 2782 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2702 of 2875 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -26,9 +26,9 @@ A manifest entry claims the C11 native was compared against US retail x86 and ma
 1. **retail oracle test** - some test module feeds the name or its US address to `Harness.check`, `check_native_file`, or `UnicornOracle.run` (guests-only `Emu.diff` modules do not count);
 2. **ledger oracle OK** - the last session's coverage ledger recorded at least one `oracle_ok` comparison for the function.
 
-- Entries with a retail-oracle test: **406 / 406**
-- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **403 / 406**
-- Entries without any recorded passing retail comparison in the last session: **406** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
+- Entries with a retail-oracle test: **440 / 440**
+- Entries with a per-name dedicated file `tests/native/test_<Name>.py`: **437 / 440**
+- Entries without any recorded passing retail comparison in the last session: **440** (names in `docs/igire_test_audit.json` under `verified_manifest.without_retail_evidence`)
 
 The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for every entry and fails with the exact names that lack a retail differential test.
 
@@ -37,22 +37,22 @@ The gate `tests/test_verified_native_manifest_coverage.py` enforces check 1 for 
 | Class | Count | Meaning |
 |---|---:|---|
 | DIFFERENTIALLY_TESTED | 0 | last session recorded a passing retail oracle comparison |
-| PARTIALLY_TESTED | 1100 | a test references the native, but no passing retail comparison was recorded |
-| NO_TEST | 2 | no dedicated file and no reference from an oracle-reaching module |
+| PARTIALLY_TESTED | 1101 | a test references the native, but no passing retail comparison was recorded |
+| NO_TEST | 1 | no dedicated file and no reference from an oracle-reaching module |
 | **Total** | **1102** | campaign list |
 
 `docs/igire_gap_classification.json` carries the per-name classification; `docs/igire_test_audit.json` carries the same entries with their ledger status.
 
-- Targets with their own `tests/native/test_<Name>.py`: **871**; without: **231** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
-- Those 231 gap targets: NO_TEST 2, PARTIALLY_TESTED 229; with a passing retail comparison anywhere: **0**.
+- Targets with their own `tests/native/test_<Name>.py`: **876**; without: **226** (this is the 272-target gap the audit reported; the split below is what the current tree and the last session's ledger support).
+- Those 226 gap targets: NO_TEST 1, PARTIALLY_TESTED 225; with a passing retail comparison anywhere: **0**.
 
 - Targets with a passing retail-verified execution anywhere: **0 / 1102**; without: **1102** (named in the JSON ledger).
 
 ## Documented limits (recorded, not fixed)
 
-1. **231 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
+1. **226 campaign targets have no dedicated test.** 1102 of the 1102 targets have no passing retail-verified execution anywhere in the suite (the per-name list is in `docs/igire_test_audit.json` under `targets_without_retail_evidence`).
 
-2. **2605 of 2606 active hooks have no passing retail comparison** in the last recorded session: 1 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
+2. **2703 of 2704 active hooks have no passing retail comparison** in the last recorded session: 1 active hooks did get at least one `OK` Unicorn comparison. The per-function status of every hook is in `build/reports/diff_function_coverage.json` (`functions.<Name>.counts.oracle_ok`).
 
 3. **Oracle-free pass classes.** These modules pass while never reaching the retail oracle, so their passes are regression signal only (computed from the JUnit report cross-referenced with the oracle-reach scan):
 
@@ -62,14 +62,28 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-4 test files exist on the integration base and are absent from this branch: **2** per-function native tests and **2** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+18 test files exist on the integration base and are absent from this branch: **7** per-function native tests and **11** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/misc/Spas12_Create.json` | test module | 5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType |
-| `tests/golden/weapon/Weapon_GetType.json` | test module | 5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType |
-| `tests/native/test_Spas12_Create.py` | per-function test | 5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType |
-| `tests/native/test_Weapon_GetType.py` | per-function test | 5d7f2d6fc unsupported-token batch 18: activate Spas12_Create and Weapon_GetType |
+| `tests/golden/anim/BoneObj_SetOrientation.json` | test module | dd6996ed5 Add golden vectors, abi rows, manual review and review records for the gate-fail batch 3 |
+| `tests/golden/device/Device_SetName.json` | test module | cde4a6025 Activate four gate-held natives with retail differential evidence |
+| `tests/golden/light/Light_PushPoint.json` | test module | cde4a6025 Activate four gate-held natives with retail differential evidence |
+| `tests/golden/menu/InputBox_SetText.json` | test module | 06342f58d Activate four gate-held menu list natives with retail evidence |
+| `tests/golden/menu/ListBox_AddItem.json` | test module | 06342f58d Activate four gate-held menu list natives with retail evidence |
+| `tests/golden/menu/PictureBox_AddItem.json` | test module | 06342f58d Activate four gate-held menu list natives with retail evidence |
+| `tests/golden/menu/TextBox_AddItem.json` | test module | 06342f58d Activate four gate-held menu list natives with retail evidence |
+| `tests/golden/misc/Path_StripExtension.json` | test module | 4445f8a1e Evidence for pointer-width batch 10: Path_StripExtension and Mtp_FindChunk |
+| `tests/golden/model/Model_SetAnimDir.json` | test module | cde4a6025 Activate four gate-held natives with retail differential evidence |
+| `tests/golden/model/Model_SetDir.json` | test module | cde4a6025 Activate four gate-held natives with retail differential evidence |
+| `tests/golden/render/Grid_Clear.json` | test module | dd6996ed5 Add golden vectors, abi rows, manual review and review records for the gate-fail batch 3 |
+| `tests/native/test_AIDetection_Add.py` | per-function test | 17e1736b5 tests: line-debt batch 10 — AIDetection_Add, Sound_AddTask, Random_Int |
+| `tests/native/test_BoneObj_SetOrientation.py` | per-function test | 266af73bd Activate BoneObj_SetOrientation and Grid_Clear from the gate-fail bucket with differential tests |
+| `tests/native/test_Grid_Clear.py` | per-function test | 0c5f40739 Fix the Grid_Clear fixture header so the pixel pointer sits at grid+0xC |
+| `tests/native/test_Light_PushPoint.py` | per-function test | cde4a6025 Activate four gate-held natives with retail differential evidence |
+| `tests/native/test_Path_StripExtension.py` | per-function test | c1208cfdb Pointer-width batch 10 (unbuilt): Path_StripExtension and Mtp_FindChunk bodies and tests |
+| `tests/native/test_Random_Int.py` | per-function test | 17e1736b5 tests: line-debt batch 10 — AIDetection_Add, Sound_AddTask, Random_Int |
+| `tests/native/test_Sound_AddTask.py` | per-function test | 17e1736b5 tests: line-debt batch 10 — AIDetection_Add, Sound_AddTask, Random_Int |
 
 ## Test modules in this tree
 
@@ -77,8 +91,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 99 | 99 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2623 | 2623 | 2499 |
-| **total** | **2782** | **2782** | **2601** |
+| `native` | 2716 | 2716 | 2600 |
+| **total** | **2875** | **2875** | **2702** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -156,6 +170,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AIAction_SetCombat.py` | 1 | 1 | yes |
 | `tests/native/test_AIAction_SetStep.py` | 1 | 1 | yes |
 | `tests/native/test_AIAction_WalkToNode.py` | 1 | 1 | yes |
+| `tests/native/test_AIActivate_End.py` | 3 | 3 | yes |
 | `tests/native/test_AIClaim_IsClaimed.py` | 2 | 2 | yes |
 | `tests/native/test_AICombatAnya_Enter.py` | 1 | 1 | yes |
 | `tests/native/test_AICombat_EnterFollow.py` | 1 | 1 | yes |
@@ -164,12 +179,14 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AICombat_EnterReposition.py` | 1 | 1 | yes |
 | `tests/native/test_AICombat_EnterStand.py` | 1 | 1 | yes |
 | `tests/native/test_AIDead_Start.py` | 1 | 1 | yes |
+| `tests/native/test_AIDetection_Add.py` | 2 | 2 | yes |
 | `tests/native/test_AIDetection_AddMaskType.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_GetEvent0.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_GetEvent1.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_GetEvent2.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_Init.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetection_Remove.py` | 1 | 1 | yes |
+| `tests/native/test_AIDetector_Init.py` | 1 | 1 | yes |
 | `tests/native/test_AIDetector_RemoveSlot.py` | 1 | 1 | yes |
 | `tests/native/test_AIEvent_GetCurrent.py` | 1 | 1 | yes |
 | `tests/native/test_AIEvent_GetPos.py` | 2 | 2 | yes |
@@ -181,6 +198,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_AIFunction_GetAlarmTriggerID.py` | 2 | 2 | yes |
 | `tests/native/test_AIFunction_GetGunnerID.py` | 2 | 2 | yes |
 | `tests/native/test_AIFunction_GetScriptIntegerValue.py` | 1 | 1 | yes |
+| `tests/native/test_AIFunction_IsEventBehind.py` | 2 | 2 | yes |
 | `tests/native/test_AIFunction_SetAlarmAccess.py` | 1 | 1 | yes |
 | `tests/native/test_AIFunction_SetAlarmControlID.py` | 1 | 1 | yes |
 | `tests/native/test_AIFunction_SetAlarmTriggerID.py` | 1 | 1 | yes |
@@ -233,6 +251,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Afterburner_Close.py` | 1 | 1 | yes |
 | `tests/native/test_AlarmControl_Close.py` | 1 | 1 | yes |
 | `tests/native/test_AlarmControl_Create.py` | 1 | 1 | yes |
+| `tests/native/test_AlarmControl_Deactivate.py` | 2 | 2 | yes |
 | `tests/native/test_AlarmControl_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_AlarmControl_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_AlarmControl_IsAlarm.py` | 1 | 1 | yes |
@@ -396,9 +415,11 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_BinocularOverlay_SetDir.py` | 1 | 1 | yes |
 | `tests/native/test_BinocularOverlay_SetPos.py` | 1 | 1 | yes |
 | `tests/native/test_Binocular_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Binocular_ParseArg.py` | 1 | 1 | yes |
 | `tests/native/test_Binocular_StopSound.py` | 2 | 2 | yes |
 | `tests/native/test_BitStream_WriteBit.py` | 1 | 1 | yes |
 | `tests/native/test_Body_AllocForces.py` | 1 | 1 | yes |
+| `tests/native/test_Body_Free.py` | 2 | 2 | yes |
 | `tests/native/test_Body_GetPointVelocity.py` | 1 | 1 | yes |
 | `tests/native/test_Body_Integrate.py` | 1 | 1 | no |
 | `tests/native/test_Body_Reset.py` | 1 | 1 | yes |
@@ -434,6 +455,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_BoneObj_ReleaseBlendNodeData.py` | 2 | 2 | yes |
 | `tests/native/test_BoneObj_SetBlendSource.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_SetFrameRate.py` | 1 | 1 | yes |
+| `tests/native/test_BoneObj_SetOrientation.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_SetRoot.py` | 2 | 2 | yes |
 | `tests/native/test_BoneObj_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_BoneObj_UpdateAnimDirection.py` | 3 | 3 | yes |
@@ -456,6 +478,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_CamTask_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_CameraBase_Create.py` | 1 | 1 | yes |
 | `tests/native/test_CameraBase_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_CameraControl_Init.py` | 1 | 1 | yes |
 | `tests/native/test_CameraControl_New.py` | 1 | 1 | yes |
 | `tests/native/test_CameraControl_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_CameraFilter_Close.py` | 1 | 1 | yes |
@@ -469,6 +492,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_CarAI_GetPedals.py` | 2 | 2 | yes |
 | `tests/native/test_CarAI_IsMoveCmd.py` | 1 | 1 | yes |
 | `tests/native/test_CarAI_IsStopCmd.py` | 1 | 1 | yes |
+| `tests/native/test_CarAI_UpdateChase.py` | 6 | 6 | yes |
 | `tests/native/test_CarDoor_Close.py` | 1 | 1 | yes |
 | `tests/native/test_CarDoor_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_CarDoor_SetOpen.py` | 2 | 2 | yes |
@@ -510,6 +534,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Coll_RestoreMods.py` | 1 | 1 | yes |
 | `tests/native/test_Coll_SaveMods.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerButtonItem_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_ComputerButtonItem_SetPos.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerButtonItem_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerHilight_Close.py` | 1 | 1 | yes |
 | `tests/native/test_ComputerHilight_GetList.py` | 1 | 1 | yes |
@@ -706,7 +731,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Device_SetError.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetGetTime.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetInit.py` | 1 | 1 | yes |
-| `tests/native/test_Device_SetName.py` | 1 | 1 | no |
+| `tests/native/test_Device_SetName.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetOpen.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetRead.py` | 1 | 1 | yes |
 | `tests/native/test_Device_SetSeek.py` | 1 | 1 | yes |
@@ -805,8 +830,10 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_DynCubeNode_Link.py` | 1 | 1 | yes |
 | `tests/native/test_DynCubeNode_Unlink.py` | 1 | 1 | yes |
 | `tests/native/test_DynCubeObj_ClearRenderData.py` | 1 | 1 | yes |
+| `tests/native/test_DynCubeObj_DeactivateHandler.py` | 2 | 2 | yes |
 | `tests/native/test_DynCubeObj_GetMaskVisibleEvent.py` | 1 | 1 | yes |
 | `tests/native/test_DynCubeObj_GetPosition.py` | 1 | 1 | yes |
+| `tests/native/test_DynCubeObj_Init.py` | 1 | 1 | yes |
 | `tests/native/test_DynCubeObj_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_DynCubeTree_GetChildCount.py` | 1 | 1 | yes |
 | `tests/native/test_DynCube_CellSize.py` | 1 | 1 | yes |
@@ -847,6 +874,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ElevatorFloorIndicator_Close.py` | 1 | 1 | yes |
 | `tests/native/test_ElevatorFloorIndicator_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Elevator_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Elevator_Deactivate.py` | 2 | 2 | yes |
 | `tests/native/test_Elevator_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Elevator_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_EngineEvents_Init.py` | 1 | 1 | yes |
@@ -868,6 +896,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ExplodeObject_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeObject_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_ExplodeObject_HitHandler.py` | 1 | 1 | yes |
+| `tests/native/test_ExplodeObject_LeaveWorldHandler.py` | 2 | 2 | yes |
 | `tests/native/test_ExplodeObject_ParamChangedHandler.py` | 1 | 1 | no |
 | `tests/native/test_ExplodeObject_RegisterVarsHandler.py` | 2 | 2 | yes |
 | `tests/native/test_ExplodeObject_Setup.py` | 1 | 1 | no |
@@ -894,6 +923,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_File_ResolvePath.py` | 1 | 1 | no |
 | `tests/native/test_FlashBang_Close.py` | 1 | 1 | yes |
 | `tests/native/test_FlashBang_GetEvent.py` | 1 | 1 | yes |
+| `tests/native/test_FlashTask_Init.py` | 1 | 1 | yes |
 | `tests/native/test_FlashTask_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_FlatLayer_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_FlatSkyLayer_GetParams.py` | 1 | 1 | yes |
@@ -903,6 +933,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_FlatWater_Close.py` | 1 | 1 | yes |
 | `tests/native/test_FlatWater_Create.py` | 2 | 2 | yes |
 | `tests/native/test_FlatWater_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_FlatWater_ParamsChanged.py` | 1 | 1 | yes |
 | `tests/native/test_Float_Log2.py` | 1 | 1 | yes |
 | `tests/native/test_Flow_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Flow_Get.py` | 1 | 1 | yes |
@@ -915,6 +946,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Flow_SetRequest.py` | 1 | 1 | yes |
 | `tests/native/test_Frame_Alloc.py` | 1 | 1 | yes |
 | `tests/native/test_Frame_Reset.py` | 1 | 1 | yes |
+| `tests/native/test_FreeCamera_Init.py` | 1 | 1 | yes |
 | `tests/native/test_FreeCamera_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_GFXCapsViewer_Close.py` | 1 | 1 | yes |
 | `tests/native/test_GFXCapsViewer_GetCaps.py` | 1 | 1 | yes |
@@ -988,6 +1020,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Gear_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Generator_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Generator_Create.py` | 1 | 1 | yes |
+| `tests/native/test_Generator_Deactivate.py` | 2 | 2 | yes |
 | `tests/native/test_Generator_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Generator_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_GenericPhysicsMagicObj_Close.py` | 1 | 1 | yes |
@@ -1003,6 +1036,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_GenericTBA_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_GenericTBA_GetParamsHandler.py` | 1 | 1 | yes |
 | `tests/native/test_GenericTBA_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_GenericTBA_RemoveSymbols.py` | 2 | 2 | yes |
 | `tests/native/test_GenericTBA_Use.py` | 1 | 1 | yes |
 | `tests/native/test_GlassShatter_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Glass_Close.py` | 1 | 1 | yes |
@@ -1015,6 +1049,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_GlobalLight_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_GlobalLight_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_GlowTask_Draw.py` | 1 | 1 | yes |
+| `tests/native/test_GlowTask_Init.py` | 1 | 1 | yes |
 | `tests/native/test_GlowTask_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Glow_QueueAll.py` | 3 | 3 | yes |
 | `tests/native/test_Glow_Shutdown.py` | 1 | 1 | yes |
@@ -1024,11 +1059,13 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_GraphNode_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_GraphNode_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_GraphNode_HasCriteria.py` | 1 | 1 | yes |
+| `tests/native/test_GraphNode_ParamsChanged.py` | 1 | 1 | yes |
 | `tests/native/test_GraphNode_RemoveLink.py` | 1 | 1 | yes |
 | `tests/native/test_GraphStream_AddHandler.py` | 1 | 1 | yes |
 | `tests/native/test_GraphStream_Find.py` | 2 | 2 | yes |
 | `tests/native/test_GraphStream_Hash.py` | 1 | 1 | yes |
 | `tests/native/test_GraphStream_PeekByte.py` | 1 | 1 | yes |
+| `tests/native/test_GraphStream_ReadBlob.py` | 1 | 3 | yes |
 | `tests/native/test_GraphStream_ReadInt.py` | 1 | 1 | yes |
 | `tests/native/test_GraphStream_ReadVec3d.py` | 1 | 1 | yes |
 | `tests/native/test_GraphStream_WriteDouble.py` | 1 | 1 | yes |
@@ -1047,6 +1084,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Graph_GetNode.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_GetNodeAddEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_GetNodeLoadEvent.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetNodePos.py` | 3 | 3 | yes |
 | `tests/native/test_Graph_GetNodeSize.py` | 1 | 4 | yes |
 | `tests/native/test_Graph_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_GetParams.py` | 1 | 1 | yes |
@@ -1054,6 +1092,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Graph_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_GetUnusedEvent0.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_GetUnusedEvent1.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_GetWorldPos.py` | 2 | 2 | yes |
+| `tests/native/test_Graph_ParseParam.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_ReadLinkID1.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_ReadLinkID2.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_ReadLinkType.py` | 1 | 1 | yes |
@@ -1063,9 +1103,12 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Graph_ReadNodePosition.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_ReadNodeRadius.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_SetNodeSize.py` | 2 | 2 | yes |
+| `tests/native/test_Graph_SetWorldPos.py` | 2 | 2 | yes |
 | `tests/native/test_Grenade_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Grenade_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Grenade_HitHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Grenade_MakeNoise.py` | 1 | 1 | yes |
+| `tests/native/test_Grid_Clear.py` | 1 | 1 | yes |
 | `tests/native/test_Grid_Get.py` | 1 | 1 | yes |
 | `tests/native/test_Grid_Height.py` | 2 | 2 | yes |
 | `tests/native/test_Grid_LoadCharMap.py` | 1 | 1 | yes |
@@ -1083,6 +1126,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_GuardGenerator_WorldAdd.py` | 2 | 2 | yes |
 | `tests/native/test_GuardGenerator_WorldRemove.py` | 2 | 2 | yes |
 | `tests/native/test_GunCA_Close.py` | 1 | 1 | yes |
+| `tests/native/test_GunCasing_DeleteHandler.py` | 1 | 1 | yes |
 | `tests/native/test_GunCasing_DrawHandler.py` | 2 | 2 | yes |
 | `tests/native/test_GunFlame_DeleteHandler.py` | 1 | 1 | yes |
 | `tests/native/test_GunHolder_Close.py` | 1 | 1 | yes |
@@ -1115,6 +1159,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Gun_GetStateHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Gun_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Gun_GetTypeHandler.py` | 1 | 1 | yes |
+| `tests/native/test_Gun_ReadZoomArg.py` | 1 | 1 | yes |
 | `tests/native/test_Gun_RemoveFromWorldHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Gun_Reset.py` | 1 | 1 | yes |
 | `tests/native/test_Gunx2_Close.py` | 1 | 1 | yes |
@@ -1125,6 +1170,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HazeLayer_Close.py` | 1 | 1 | yes |
 | `tests/native/test_HazeLayer_Enter.py` | 1 | 9 | yes |
 | `tests/native/test_HazeLayer_Leave.py` | 1 | 1 | yes |
+| `tests/native/test_HazeLayer_Open.py` | 1 | 1 | yes |
 | `tests/native/test_HazeLayer_Pop.py` | 1 | 1 | yes |
 | `tests/native/test_HazeLayer_Push.py` | 1 | 9 | yes |
 | `tests/native/test_Haze_GetVisible.py` | 1 | 1 | yes |
@@ -1169,6 +1215,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanAI_ClearMoveQueue.py` | 2 | 2 | yes |
 | `tests/native/test_HumanAI_Create.py` | 1 | 1 | no |
 | `tests/native/test_HumanAI_FindFreeAction.py` | 1 | 1 | yes |
+| `tests/native/test_HumanAI_FreeEvents.py` | 3 | 3 | yes |
 | `tests/native/test_HumanAI_FreeParam.py` | 1 | 1 | yes |
 | `tests/native/test_HumanAI_GetDoorSlot.py` | 2 | 2 | yes |
 | `tests/native/test_HumanAI_GetEvent3Slot.py` | 2 | 2 | yes |
@@ -1211,6 +1258,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanPlayerInput_GetWeaponSelect.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayerInput_ParamsChanged.py` | 1 | 1 | no |
 | `tests/native/test_HumanPlayer_AnimDone.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_BodyComputerRun.py` | 3 | 3 | yes |
 | `tests/native/test_HumanPlayer_CheckDeath.py` | 3 | 3 | yes |
 | `tests/native/test_HumanPlayer_ClearFlagD44.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_ClearFlagD68.py` | 1 | 1 | yes |
@@ -1238,10 +1286,12 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanPlayer_UpdateEarRinging.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_UpdateFenceTimer.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_UpdateWeaponInput.py` | 1 | 1 | yes |
+| `tests/native/test_HumanPlayer_Use33Update.py` | 2 | 2 | yes |
 | `tests/native/test_HumanPlayer_Use34Update.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_WeaponComputerEnter.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_WeaponComputerRun.py` | 2 | 2 | yes |
 | `tests/native/test_HumanPlayer_WeaponDisabledRun.py` | 2 | 2 | yes |
+| `tests/native/test_HumanPlayer_WeaponDryFireRun.py` | 3 | 3 | yes |
 | `tests/native/test_HumanPlayer_WeaponIdleEnter.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_WeaponMeleeEnter.py` | 1 | 1 | yes |
 | `tests/native/test_HumanPlayer_WeaponPlaceEnter.py` | 1 | 1 | yes |
@@ -1266,10 +1316,14 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_HumanView_LockPitch.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_New.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_SetCamera.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_SetDip.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_SetWeaponAngles.py` | 1 | 1 | yes |
+| `tests/native/test_HumanView_SetWeaponTarget.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_SetZoomed.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_SoundInfoHandler.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_UnlockPitch.py` | 1 | 1 | yes |
 | `tests/native/test_HumanView_WeaponAtTarget.py` | 3 | 3 | yes |
+| `tests/native/test_Human_AIEventHandler.py` | 3 | 3 | yes |
 | `tests/native/test_Human_ActivateHandler.py` | 2 | 2 | yes |
 | `tests/native/test_Human_ApplyGravity.py` | 1 | 1 | yes |
 | `tests/native/test_Human_BeginUse.py` | 1 | 1 | yes |
@@ -1288,6 +1342,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Human_FreezeView.py` | 1 | 1 | yes |
 | `tests/native/test_Human_GetAmmoHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Human_GetAttached.py` | 2 | 2 | yes |
+| `tests/native/test_Human_GetBonePos.py` | 2 | 2 | yes |
 | `tests/native/test_Human_GetClimbObject.py` | 2 | 2 | yes |
 | `tests/native/test_Human_GetEvent0.py` | 2 | 2 | yes |
 | `tests/native/test_Human_GetEvent1.py` | 2 | 2 | yes |
@@ -1318,6 +1373,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Human_ParamChangedHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Human_RegisterVarsHandler.py` | 2 | 2 | yes |
 | `tests/native/test_Human_RemoveRefs.py` | 1 | 1 | yes |
+| `tests/native/test_Human_Reset.py` | 1 | 1 | yes |
 | `tests/native/test_Human_ResetDamage.py` | 1 | 1 | yes |
 | `tests/native/test_Human_SetAI.py` | 1 | 1 | yes |
 | `tests/native/test_Human_SetAttached.py` | 1 | 1 | yes |
@@ -1343,7 +1399,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_InputBox_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_InputBox_DeleteChar.py` | 1 | 5 | yes |
 | `tests/native/test_InputBox_GetParams.py` | 1 | 1 | yes |
-| `tests/native/test_InputBox_SetText.py` | 1 | 1 | no |
+| `tests/native/test_InputBox_SetText.py` | 1 | 1 | yes |
 | `tests/native/test_InputBox_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_InputPort_New.py` | 1 | 1 | yes |
 | `tests/native/test_InputPort_ResetUnused.py` | 1 | 1 | yes |
@@ -1359,8 +1415,10 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Keyboard_WinProcCB.py` | 1 | 1 | yes |
 | `tests/native/test_Keys_Clear.py` | 1 | 1 | yes |
 | `tests/native/test_Keys_GetCount.py` | 1 | 1 | yes |
+| `tests/native/test_Keys_Install.py` | 1 | 1 | yes |
 | `tests/native/test_Keys_Pop.py` | 1 | 1 | yes |
 | `tests/native/test_Keys_Push.py` | 1 | 1 | yes |
+| `tests/native/test_Keys_Uninstall.py` | 1 | 1 | yes |
 | `tests/native/test_Keys_WndProc.py` | 3 | 3 | yes |
 | `tests/native/test_KnifeStab_Close.py` | 1 | 1 | yes |
 | `tests/native/test_LODSettings_Changed.py` | 1 | 1 | yes |
@@ -1430,6 +1488,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Light_GetActive.py` | 1 | 1 | yes |
 | `tests/native/test_Light_Open.py` | 1 | 1 | yes |
 | `tests/native/test_Light_Pop.py` | 4 | 4 | yes |
+| `tests/native/test_Light_PushPoint.py` | 1 | 1 | yes |
 | `tests/native/test_Light_Remove.py` | 2 | 2 | yes |
 | `tests/native/test_Light_ResetFrame.py` | 1 | 1 | yes |
 | `tests/native/test_LightmapInfo_GetParams.py` | 1 | 1 | yes |
@@ -1445,7 +1504,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_LineFilter_New.py` | 1 | 1 | yes |
 | `tests/native/test_LineFilter_SetLevel.py` | 1 | 1 | yes |
 | `tests/native/test_ListBox_Activate.py` | 2 | 2 | yes |
-| `tests/native/test_ListBox_AddItem.py` | 1 | 1 | no |
+| `tests/native/test_ListBox_AddItem.py` | 2 | 2 | yes |
 | `tests/native/test_ListBox_Changed.py` | 1 | 1 | no |
 | `tests/native/test_ListBox_Clear.py` | 1 | 4 | yes |
 | `tests/native/test_ListBox_Deactivate.py` | 2 | 2 | yes |
@@ -1467,9 +1526,11 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_LocalDevice_GetUnused.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_Read.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_Register.py` | 1 | 1 | yes |
+| `tests/native/test_LocalDevice_Seek.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_Size.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_Tell.py` | 1 | 1 | yes |
 | `tests/native/test_LocalDevice_Write.py` | 1 | 1 | yes |
+| `tests/native/test_Lod_SendChanged.py` | 1 | 1 | yes |
 | `tests/native/test_Lzss_AddString.py` | 2 | 2 | yes |
 | `tests/native/test_Lzss_ContractNode.py` | 2 | 2 | yes |
 | `tests/native/test_Lzss_Decompress.py` | 1 | 1 | yes |
@@ -1494,6 +1555,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Main_ParseUSACB.py` | 1 | 1 | yes |
 | `tests/native/test_Main_ParseWinInputCB.py` | 1 | 1 | yes |
 | `tests/native/test_Main_ParseWindowCB.py` | 1 | 1 | yes |
+| `tests/native/test_Matrix_SetRotX.py` | 1 | 1 | yes |
+| `tests/native/test_Matrix_SetRotY.py` | 1 | 1 | yes |
 | `tests/native/test_Matrix_SetScale.py` | 1 | 1 | yes |
 | `tests/native/test_Medipack_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Mem_ClearMode.py` | 1 | 1 | yes |
@@ -1518,6 +1581,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_MenuItemTask_New.py` | 1 | 1 | yes |
 | `tests/native/test_MenuItemTask_SendPointer.py` | 1 | 1 | yes |
 | `tests/native/test_MenuItemTask_SetPointer.py` | 1 | 1 | yes |
+| `tests/native/test_MenuItem_Commit.py` | 2 | 2 | yes |
+| `tests/native/test_MenuItem_ForwardPointer.py` | 2 | 2 | yes |
 | `tests/native/test_MenuItem_GetCommitEvent.py` | 1 | 1 | yes |
 | `tests/native/test_MenuItem_GetFindEvent.py` | 1 | 1 | yes |
 | `tests/native/test_MenuItem_GetSelectEvent.py` | 1 | 1 | yes |
@@ -1533,6 +1598,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_MenuLoader_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_MenuManager_Activate.py` | 2 | 2 | yes |
 | `tests/native/test_MenuManager_ActivatePopupScreen.py` | 1 | 1 | yes |
+| `tests/native/test_MenuManager_AddItems.py` | 3 | 3 | yes |
 | `tests/native/test_MenuManager_AddResource.py` | 1 | 1 | no |
 | `tests/native/test_MenuManager_ArrangeWindow.py` | 2 | 2 | yes |
 | `tests/native/test_MenuManager_ClosePopup.py` | 1 | 1 | yes |
@@ -1660,8 +1726,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Model_GetLoadMethod.py` | 1 | 1 | yes |
 | `tests/native/test_Model_GetUnloadMethod.py` | 1 | 1 | yes |
 | `tests/native/test_Model_Init.py` | 1 | 1 | yes |
-| `tests/native/test_Model_SetAnimDir.py` | 1 | 1 | no |
-| `tests/native/test_Model_SetDir.py` | 1 | 1 | no |
+| `tests/native/test_Model_SetAnimDir.py` | 1 | 1 | yes |
+| `tests/native/test_Model_SetDir.py` | 1 | 1 | yes |
 | `tests/native/test_Mouse_WinProcCB.py` | 3 | 3 | yes |
 | `tests/native/test_MoveItem_GetPos.py` | 1 | 1 | yes |
 | `tests/native/test_MoveRigidObj_Deactivate.py` | 1 | 1 | yes |
@@ -1677,6 +1743,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Movie_WinProcCB.py` | 1 | 1 | yes |
 | `tests/native/test_Mp5sd_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Mp5sd_Unzoom.py` | 1 | 1 | yes |
+| `tests/native/test_Mtp_FindChunk.py` | 1 | 1 | yes |
 | `tests/native/test_Music_SetSfxVolume.py` | 2 | 2 | yes |
 | `tests/native/test_NodeCriteria_Register.py` | 1 | 1 | yes |
 | `tests/native/test_NodeCriteria_Unregister.py` | 1 | 1 | yes |
@@ -1693,6 +1760,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_OffscreenBuffer_DeAllocPalette.py` | 1 | 1 | yes |
 | `tests/native/test_OffscreenBuffer_Free.py` | 1 | 1 | yes |
 | `tests/native/test_OffscreenBuffer_SetTarget.py` | 1 | 1 | yes |
+| `tests/native/test_Offscreen_Blit.py` | 4 | 4 | yes |
 | `tests/native/test_Offscreen_Clear.py` | 2 | 2 | yes |
 | `tests/native/test_Offscreen_ClipWindow.py` | 1 | 1 | yes |
 | `tests/native/test_Offscreen_GetMode.py` | 1 | 1 | yes |
@@ -1810,9 +1878,11 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Particle2D_Translate.py` | 1 | 1 | yes |
 | `tests/native/test_ParticleSystem_Draw.py` | 1 | 1 | no |
 | `tests/native/test_ParticleSystem_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_ParticleSystem_Init.py` | 1 | 1 | yes |
 | `tests/native/test_ParticleSystem_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Path_GetDir.py` | 2 | 2 | yes |
 | `tests/native/test_Path_SkipDevice.py` | 1 | 1 | yes |
+| `tests/native/test_Path_StripExtension.py` | 4 | 4 | yes |
 | `tests/native/test_PatrolPathCommand_Changed.py` | 1 | 1 | yes |
 | `tests/native/test_PatrolPathCommand_Create.py` | 1 | 1 | yes |
 | `tests/native/test_PatrolPathCommand_GetParams.py` | 1 | 1 | yes |
@@ -1847,7 +1917,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_PhysicsObj_GetMotionEvent.py` | 1 | 1 | yes |
 | `tests/native/test_PhysicsObj_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_PhysicsObj_IsResting.py` | 2 | 2 | yes |
-| `tests/native/test_PictureBox_AddItem.py` | 1 | 1 | no |
+| `tests/native/test_PictureBox_AddItem.py` | 2 | 2 | yes |
 | `tests/native/test_PictureBox_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_PictureBox_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_PictureBox_Shutdown.py` | 1 | 1 | yes |
@@ -1869,6 +1939,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_PointLightObj_GetInfo.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_Close.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_PolyList_DrawItem.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_Render.py` | 2 | 2 | yes |
 | `tests/native/test_PolyList_SetPos.py` | 1 | 1 | yes |
 | `tests/native/test_PolyList_SetStagesCB.py` | 1 | 1 | yes |
@@ -1900,7 +1971,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_QObj_Close.py` | 1 | 1 | yes |
 | `tests/native/test_QObj_GetEvent.py` | 1 | 1 | yes |
 | `tests/native/test_QObj_GetRenderData.py` | 1 | 1 | yes |
-| `tests/native/test_QObj_Open.py` | 1 | 1 | no |
+| `tests/native/test_QObj_Open.py` | 1 | 1 | yes |
 | `tests/native/test_QObj_SetRenderData.py` | 2 | 2 | yes |
 | `tests/native/test_QTaskList_Free.py` | 1 | 1 | yes |
 | `tests/native/test_QTaskList_Remove.py` | 1 | 1 | yes |
@@ -1908,6 +1979,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_QVertex_ShutdownDriver.py` | 1 | 1 | yes |
 | `tests/native/test_QscGen_Init.py` | 1 | 1 | yes |
 | `tests/native/test_QscGen_WriteOpcode.py` | 1 | 1 | yes |
+| `tests/native/test_Quat_SetAxisAngle.py` | 1 | 1 | yes |
+| `tests/native/test_QvmAsm_Init.py` | 1 | 1 | yes |
 | `tests/native/test_QvmAsm_ParseHex.py` | 1 | 1 | yes |
 | `tests/native/test_QvmAsm_RegisterOps.py` | 1 | 1 | yes |
 | `tests/native/test_QvmDis_GetText.py` | 1 | 1 | yes |
@@ -1934,6 +2007,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Qvm_OpPushS.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_Pop.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PopSymbol.py` | 1 | 1 | no |
+| `tests/native/test_Qvm_ProcessRigidObject.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PushAddress.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PushFloat.py` | 1 | 1 | yes |
 | `tests/native/test_Qvm_PushInt.py` | 1 | 1 | yes |
@@ -1946,6 +2020,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_RadarDish_GetSoundSource.py` | 1 | 1 | yes |
 | `tests/native/test_RadarDish_Stop.py` | 1 | 1 | yes |
 | `tests/native/test_Radio_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Radio_Deactivate.py` | 2 | 2 | yes |
 | `tests/native/test_Radio_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Radio_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_RainDynCubeObj_GetHits.py` | 1 | 6 | yes |
@@ -1965,8 +2040,10 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Rain_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Rain_Enable.py` | 1 | 1 | yes |
 | `tests/native/test_Rain_IsEnabled.py` | 1 | 1 | yes |
+| `tests/native/test_Rain_SetAlpha.py` | 1 | 1 | yes |
 | `tests/native/test_Rain_SetFalling.py` | 2 | 2 | yes |
 | `tests/native/test_Random_Init.py` | 1 | 1 | yes |
+| `tests/native/test_Random_Int.py` | 3 | 3 | yes |
 | `tests/native/test_Random_Next.py` | 1 | 1 | yes |
 | `tests/native/test_Random_Seed.py` | 1 | 1 | yes |
 | `tests/native/test_Reader_Free.py` | 1 | 1 | yes |
@@ -1985,6 +2062,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_RenderMode_DeleteMethod.py` | 1 | 1 | yes |
 | `tests/native/test_RenderMode_Deselect.py` | 1 | 1 | yes |
 | `tests/native/test_RenderMode_GetCurrent.py` | 1 | 1 | yes |
+| `tests/native/test_RenderMode_Init.py` | 1 | 1 | yes |
 | `tests/native/test_RenderMode_Pop.py` | 1 | 3 | yes |
 | `tests/native/test_RenderMode_Push.py` | 1 | 3 | yes |
 | `tests/native/test_RenderMode_Select.py` | 2 | 2 | yes |
@@ -2021,6 +2099,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SCameraControl_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SCameraControl_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SCameraControl_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SCameraControl_RemoveSymbols.py` | 2 | 2 | yes |
 | `tests/native/test_SCameraLens_GetList.py` | 1 | 1 | yes |
 | `tests/native/test_SCameraLens_Hit.py` | 1 | 1 | yes |
 | `tests/native/test_SCameraLens_IsOther.py` | 1 | 1 | yes |
@@ -2029,6 +2108,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SCamera_GetDetectMask.py` | 1 | 1 | yes |
 | `tests/native/test_SCamera_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SCamera_RemoveSymbols.py` | 2 | 2 | yes |
+| `tests/native/test_SCamera_WorldRemove.py` | 2 | 2 | yes |
 | `tests/native/test_Scene_Free.py` | 1 | 1 | yes |
 | `tests/native/test_Scene_GetVersion.py` | 1 | 1 | yes |
 | `tests/native/test_Scene_InitList.py` | 1 | 1 | yes |
@@ -2057,6 +2137,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Script_FindSymbol.py` | 2 | 2 | no |
 | `tests/native/test_Script_FreeSymbols.py` | 1 | 1 | yes |
 | `tests/native/test_Script_GetArgInt.py` | 1 | 1 | yes |
+| `tests/native/test_Script_GetArgLine.py` | 1 | 1 | yes |
 | `tests/native/test_Script_GetArgString.py` | 1 | 1 | yes |
 | `tests/native/test_Script_GetSymbolTable.py` | 1 | 1 | yes |
 | `tests/native/test_Script_HasArg.py` | 1 | 1 | yes |
@@ -2078,6 +2159,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ScrollListBox_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_ScrollListBox_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SectorInteriorObject_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SectorObject_AddChildSpheres.py` | 3 | 3 | yes |
 | `tests/native/test_SectorObject_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SectorObject_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SectorObject_MatchLightmaps.py` | 1 | 1 | yes |
@@ -2086,6 +2168,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SectorObject_Slot8.py` | 2 | 2 | yes |
 | `tests/native/test_SectorObject_Slot9.py` | 2 | 2 | yes |
 | `tests/native/test_Sector_Close.py` | 1 | 1 | yes |
+| `tests/native/test_Sector_WorldAdd.py` | 3 | 3 | yes |
+| `tests/native/test_Sector_WorldRemove.py` | 2 | 2 | yes |
 | `tests/native/test_ShadowTask_Close.py` | 1 | 1 | yes |
 | `tests/native/test_ShadowTask_GetParamTable.py` | 1 | 1 | yes |
 | `tests/native/test_Shadow_Close.py` | 1 | 1 | yes |
@@ -2103,8 +2187,10 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Siren_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Siren_GetParamsHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Siren_GetSoundSource.py` | 1 | 1 | yes |
+| `tests/native/test_Siren_RemoveSymbols.py` | 2 | 2 | yes |
 | `tests/native/test_SkyDome_Init.py` | 1 | 1 | yes |
 | `tests/native/test_SkyDome_InitIndices.py` | 1 | 4 | yes |
+| `tests/native/test_SkyDome_SetAngle.py` | 1 | 1 | yes |
 | `tests/native/test_SkyTask_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SkyTask_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_SkyTask_Shutdown.py` | 1 | 1 | yes |
@@ -2122,6 +2208,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Smoke_Deactivate.py` | 2 | 2 | yes |
 | `tests/native/test_Smoke_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_Smoke_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_Smoke_Move.py` | 2 | 2 | yes |
 | `tests/native/test_SmoothQTask_Close.py` | 1 | 1 | yes |
 | `tests/native/test_SmoothQTask_Deactivate.py` | 1 | 1 | yes |
 | `tests/native/test_SmoothQTask_Delete.py` | 1 | 1 | yes |
@@ -2173,6 +2260,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Soldier_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Soldier_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Soldier_LowerRun.py` | 2 | 2 | yes |
+| `tests/native/test_Soldier_MountRun.py` | 2 | 2 | yes |
 | `tests/native/test_Soldier_RaiseRun.py` | 2 | 2 | yes |
 | `tests/native/test_Soldier_RiseAimRun.py` | 2 | 2 | yes |
 | `tests/native/test_Soldier_StandUpRun.py` | 2 | 2 | yes |
@@ -2189,6 +2277,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SoundDefGraph_Find.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_GetName.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_SoundDefGraph_Reset.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_Run.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_SetPitch.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGraph_SetVolume.py` | 1 | 1 | yes |
@@ -2203,7 +2292,10 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SoundDefGroup_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_Info.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_Run.py` | 2 | 2 | yes |
+| `tests/native/test_SoundDefGroup_SetGlobal.py` | 2 | 2 | yes |
+| `tests/native/test_SoundDefGroup_SetPitch.py` | 2 | 2 | yes |
 | `tests/native/test_SoundDefGroup_SetPos.py` | 1 | 3 | yes |
+| `tests/native/test_SoundDefGroup_SetVolume.py` | 2 | 2 | yes |
 | `tests/native/test_SoundDefGroup_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_Stop.py` | 1 | 1 | yes |
 | `tests/native/test_SoundDefGroup_Write.py` | 1 | 1 | no |
@@ -2240,16 +2332,20 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SoundManager_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SoundManager_GetInfo.py` | 2 | 2 | yes |
 | `tests/native/test_SoundManager_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_SoundParams_Init.py` | 1 | 1 | yes |
 | `tests/native/test_SoundParams_InitBasic.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysDefParent_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysDef_Create.py` | 1 | 1 | no |
 | `tests/native/test_SoundSysDef_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_SoundSysDef_Find.py` | 2 | 2 | yes |
 | `tests/native/test_SoundSysMicrophone_GetPlayEvent.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_GetPos.py` | 1 | 1 | yes |
+| `tests/native/test_SoundSysMicrophone_Init.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_New.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSysMicrophone_Run.py` | 2 | 2 | yes |
 | `tests/native/test_SoundSysMicrophone_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_SoundSys_Shutdown.py` | 1 | 1 | yes |
+| `tests/native/test_Sound_AddTask.py` | 2 | 2 | yes |
 | `tests/native/test_Sound_Find.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_GetDurationEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Sound_GetFindEvent.py` | 1 | 1 | yes |
@@ -2303,6 +2399,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_SplinePathGuide_Create.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePathGuide_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePathGuide_GetParamTable.py` | 1 | 1 | yes |
+| `tests/native/test_SplinePathGuide_ParamsChanged.py` | 2 | 2 | yes |
 | `tests/native/test_SplinePathGuide_SetStart.py` | 2 | 2 | yes |
 | `tests/native/test_SplinePathNode_Close.py` | 1 | 1 | yes |
 | `tests/native/test_SplinePathNode_Delete.py` | 4 | 4 | yes |
@@ -2448,9 +2545,11 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Terminal_GetParamsHandler.py` | 1 | 1 | yes |
 | `tests/native/test_Terminal_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Terminal_GetUseKind.py` | 1 | 1 | yes |
+| `tests/native/test_Terminal_RemoveSymbols.py` | 2 | 2 | yes |
 | `tests/native/test_Terminal_SetHacked.py` | 1 | 1 | yes |
 | `tests/native/test_Terminal_Use.py` | 1 | 1 | yes |
 | `tests/native/test_TerrDraw_Init.py` | 1 | 1 | yes |
+| `tests/native/test_TerraDraw_Init.py` | 1 | 1 | yes |
 | `tests/native/test_TerraDraw_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_TerrainLightMap_Create.py` | 1 | 4 | yes |
 | `tests/native/test_TerrainLightMap_Delete.py` | 1 | 1 | yes |
@@ -2469,7 +2568,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Terrain_Load.py` | 1 | 1 | no |
 | `tests/native/test_Terrain_SetMaterial.py` | 1 | 1 | yes |
 | `tests/native/test_TexRes_Count.py` | 1 | 1 | yes |
-| `tests/native/test_TextBox_AddItem.py` | 1 | 1 | no |
+| `tests/native/test_TextBox_AddItem.py` | 2 | 2 | yes |
 | `tests/native/test_TextBox_DrawWrapped.py` | 1 | 1 | no |
 | `tests/native/test_TextBox_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_TextBox_Shutdown.py` | 1 | 1 | yes |
@@ -2514,6 +2613,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_ToggleBox_Activate.py` | 2 | 2 | yes |
 | `tests/native/test_ToggleBox_Deactivate.py` | 2 | 2 | yes |
 | `tests/native/test_ToggleBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_ToggleBox_Save.py` | 2 | 2 | yes |
 | `tests/native/test_ToggleBox_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Train_GetParams.py` | 1 | 1 | yes |
 | `tests/native/test_Train_GetSoundSource.py` | 1 | 1 | yes |
@@ -2530,6 +2630,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_TransContext_ProjectView.py` | 1 | 1 | yes |
 | `tests/native/test_TransContext_Queue.py` | 1 | 1 | yes |
 | `tests/native/test_TransContext_RegisterModeCB.py` | 1 | 1 | yes |
+| `tests/native/test_TransContext_ScaleSize.py` | 1 | 1 | yes |
 | `tests/native/test_TransContext_SetAutoNear.py` | 1 | 1 | yes |
 | `tests/native/test_TransContext_SetUnk5C.py` | 1 | 1 | yes |
 | `tests/native/test_TransparencyList_Compare.py` | 3 | 3 | yes |
@@ -2540,6 +2641,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_TypeWriterBox_Deactivate.py` | 1 | 1 | yes |
 | `tests/native/test_TypeWriterBox_Delete.py` | 1 | 1 | yes |
 | `tests/native/test_TypeWriterBox_GetParams.py` | 1 | 1 | yes |
+| `tests/native/test_TypeWriterBox_Restart.py` | 2 | 2 | yes |
 | `tests/native/test_TypeWriterBox_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_Unresolved_004AB891.py` | 1 | 1 | no |
 | `tests/native/test_Unresolved_004ACD70.py` | 1 | 1 | no |
@@ -2559,7 +2661,9 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Vec3d_IsZero.py` | 1 | 1 | yes |
 | `tests/native/test_Vec3d_Normalize.py` | 1 | 1 | yes |
 | `tests/native/test_VehiclePart_CollFilter.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_Activate.py` | 2 | 2 | yes |
 | `tests/native/test_Vehicle_CollFilter.py` | 1 | 1 | yes |
+| `tests/native/test_Vehicle_Deactivate.py` | 2 | 2 | yes |
 | `tests/native/test_Vehicle_DeleteParts.py` | 1 | 1 | yes |
 | `tests/native/test_Vehicle_Free.py` | 1 | 1 | yes |
 | `tests/native/test_Vehicle_GetClearHitEvent.py` | 1 | 1 | yes |
@@ -2574,11 +2678,13 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Vehicle_GetType.py` | 1 | 1 | yes |
 | `tests/native/test_Vehicle_ResetControls.py` | 1 | 1 | yes |
 | `tests/native/test_Vehicle_SetTaskList.py` | 1 | 1 | yes |
+| `tests/native/test_VertexLights_Free.py` | 1 | 1 | yes |
 | `tests/native/test_ViewSlot_Alloc.py` | 1 | 1 | yes |
 | `tests/native/test_ViewSlot_Free.py` | 1 | 4 | yes |
 | `tests/native/test_ViewSlot_GetCurrent.py` | 1 | 1 | yes |
 | `tests/native/test_ViewSlot_SetCurrent.py` | 1 | 1 | yes |
 | `tests/native/test_View_Project.py` | 1 | 1 | yes |
+| `tests/native/test_View_ScaleSize.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_AddCallback.py` | 2 | 2 | yes |
 | `tests/native/test_Viewport_GetCamera.py` | 1 | 1 | yes |
 | `tests/native/test_Viewport_GetCurrent.py` | 1 | 1 | yes |
@@ -2656,6 +2762,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Wheel_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Wheel_GetDefSize.py` | 1 | 1 | yes |
 | `tests/native/test_Wheel_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_WideScreenFilter_Draw.py` | 1 | 1 | yes |
 | `tests/native/test_Wildcard_Find.py` | 1 | 1 | yes |
 | `tests/native/test_Wildcard_ToRegex.py` | 1 | 1 | yes |
 | `tests/native/test_Wire_Activate.py` | 2 | 2 | yes |
@@ -2845,14 +2952,14 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/test_script_symboltable.py` | 1 | 4 | yes |
 | `tests/test_scripted_input.py` | 1 | 1 | no |
 | `tests/test_skip_classes.py` | 14 | 14 | no |
-| `tests/test_source_bridge.py` | 56 | 56 | yes |
+| `tests/test_source_bridge.py` | 60 | 60 | yes |
 | `tests/test_stdcall_validation.py` | 6 | 6 | no |
 | `tests/test_sweep_entry_point_lookup.py` | 2 | 2 | no |
 | `tests/test_typed_globals.py` | 4 | 4 | no |
 | `tests/test_unicorn_parity.py` | 1 | 1 | yes |
 | `tests/test_us_catalog_guest_parity.py` | 91 | 94 | no |
 | `tests/test_us_native_batch.py` | 2 | 2 | yes |
-| `tests/test_us_verified_igire.py` | 153 | 170 | yes |
+| `tests/test_us_verified_igire.py` | 157 | 174 | yes |
 | `tests/test_verified_native_manifest_coverage.py` | 3 | 3 | no |
 | `tests/test_verify_sources.py` | 3 | 3 | yes |
 | `tests/test_virmodel_stride.py` | 2 | 2 | no |

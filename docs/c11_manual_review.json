@@ -24149,6 +24149,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_TextBox_AddItem.py::test_TextBox_AddItem_appends_new_item",
    "test_result": ""
+  },
+  "QObj_Open": {
+   "test_node": "tests/native/test_QObj_Open.py::test_QObj_Open",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004D9730: US retail 0x004D9730 QObj_Open: calls TaskEvent_Set four times, TaskEvent_Alloc, Task_GetRootType, then TaskType_New with five arguments..",
+   "fixture_provenance": "Seeds the QObj task-type result global 0x00548638 and guards it against zeroed state.",
+   "observables": [
+    "QObj_Open writes the newly allocated task type through 0x00548638 and 0x0054863a; both retail and C11 executions are compared."
+   ],
+   "side_effects": [
+    "initializes four QObj task events, allocates the event object, creates the QObj task type with five stack arguments, and stores it globally."
+   ],
+   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
   }
  },
  "reviewed_at": "2026-12-25",
