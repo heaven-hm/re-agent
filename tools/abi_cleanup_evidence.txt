@@ -982,6 +982,20 @@ Soldier_MountRun	0x0045C9B0	cdecl	c3 at 0x0045CA40 -- `ret` with no immediate, c
 SplinePathGuide_ParamsChanged	0x0051B2C0	cdecl	c3 at 0x0051B38A -- `ret` with no immediate, cdecl
 AIFunction_IsEventBehind	0x0044E860	cdecl	c3 at 0x0044E92F -- `ret` with no immediate, cdecl
 LocalDevice_Seek	0x0050A4D0	cdecl	c3 at 0x0050A501 -- bare `ret`, caller pops the 4 argument(s)
+AIDetector_Init	0x004896C0	cdecl	ret at 0x0048974D -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+VertexLights_Free	0x00523670	cdecl	ret at 0x005236BC -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+ComputerLog_OnTab	0x00468B00	cdecl	c3 at 0x00468B28 -- `ret` with no immediate, cdecl (void ComputerLog_OnTab(ComputerItem * computerItem, int * intPtr))
+ComputerLog_OnScroll	0x00468B30	cdecl	c3 at 0x00468BA3 -- `ret` with no immediate, cdecl (void ComputerLog_OnScroll(ComputerButtonItem * computerButtonItem, int * intPtr))
+ComputerLog_Delete	0x00468BB0	cdecl	c3 at 0x00468BBA -- `ret` with no immediate, cdecl (void ComputerLog_Delete(void))
+ComputerLog_Shutdown	0x00468DA0	cdecl	c3 at 0x00468DAD -- `ret` with no immediate, cdecl (void ComputerLog_Shutdown(void))
+ComputerLog_Clear	0x00468DD0	cdecl	c3 at 0x00468DDA -- `ret` with no immediate, cdecl (void ComputerLog_Clear(void))
+ComputerLog_Add	0x00468DE0	cdecl	c3 at 0x00468DFD -- `ret` with no immediate, cdecl (void ComputerLog_Add(const char * text))
+Body_Free	0x004EC630	cdecl	bare ret at 0x004ec656 -- the arguments are popped by the caller (frees the matrix at Body+0x54 through Mem_Free then wipes 0x19 dwords; a CFG gate cannot derive FAIL from a straight-line body)
+Human_Reset	0x0045ECD0	cdecl	bare ret at 0x0045ee9a -- the arguments are popped by the caller (restores every Human default field, re-inits the ammo list and collision flag; a CFG gate cannot derive FAIL from a straight-line body)
+SoundDefGraph_Reset	0x004EA7B0	cdecl	bare ret at 0x004ea87a -- the arguments are popped by the caller (restores the graph defaults including the two unit-scale loops; a CFG gate cannot derive FAIL from a straight-line body)
+SoundParams_Init	0x004974A0	cdecl	bare ret at 0x004974d8 -- the arguments are popped by the caller (calls SoundParams_InitBasic then clears the thirteen envelope dwords; a CFG gate cannot derive FAIL from a straight-line body)
+RenderMode_Init	0x004B0DC0	cdecl	bare ret at 0x004b0dfc -- the arguments are popped by the caller (zeroes three global mode tables and stores the default mode and its sentinel; a CFG gate cannot derive FAIL from a straight-line body)
+QvmAsm_Init	0x004BBC80	cdecl	bare ret at 0x004bbca0 -- the arguments are popped by the caller (zeroes the six assembler state words then tail-jumps to QvmAsm_RegisterOps; a CFG gate cannot derive FAIL from a straight-line body)
 SkyDome_SetAngle	0x0052D350	cdecl	c3 at 0x0052D35B -- `ret` with no immediate, cdecl
 HumanView_SetDip	0x004659B0	cdecl	c3 at 0x004659C8 -- `ret` with no immediate, cdecl
 HumanView_SetWeaponAngles	0x004647A0	cdecl	c3 at 0x004647C8 -- `ret` with no immediate, cdecl

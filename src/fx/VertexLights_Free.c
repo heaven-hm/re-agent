@@ -17,25 +17,22 @@
 
 void VertexLights_Free(VertexLights * vertexLights)
 {
+  rt_native_method_enter(0x00523670u, "VertexLights_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vertexLights)));
   int32_t * volume = (int32_t *)igi_ptr((uintptr_t)(vertexLights));
-  int32_t * ptrVal1;
-  int32_t intValue2;
+  int32_t count;
+  int32_t index;
+  int32_t entry;
 
-  intValue2 = 0;
-  if (0 < *volume) {
-    ptrVal1 = volume + 1;
-    do {
-      if (*ptrVal1 != 0) {
-        Mem_Free((void *)(uintptr_t)(*ptrVal1));
-        *ptrVal1 = 0;
-        Mem_Free((void *)(uintptr_t)(ptrVal1[1]));
-        ptrVal1[1] = 0;
-      }
-      intValue2 = intValue2 + 1;
-      ptrVal1 = ptrVal1 + 3;
-    } while (intValue2 < *volume);
+  count = volume[0];
+  for (index = 0; index < count; index = index + 1) {
+    entry = 1 + index * 3;
+    if (volume[entry] != 0) {
+      Mem_Free(((void *)igi_ptr((uintptr_t)((volume[entry])))));
+      volume[entry] = 0;
+      Mem_Free(((void *)igi_ptr((uintptr_t)((volume[entry + 1])))));
+      volume[entry + 1] = 0;
+    }
   }
-  Mem_Free((void *)(uintptr_t)(volume));
+  Mem_Free(((void *)igi_ptr((uintptr_t)((volume)))));
   return;
-
 }

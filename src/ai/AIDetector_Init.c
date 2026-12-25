@@ -17,7 +17,7 @@
 
 uint32_t AIDetector_Init(uint32_t * data, uint32_t unk0, uint32_t flags, uint32_t mask, int32_t viewInterval, int32_t sightInterval)
 {
-  uint8_t * uintPtr1;
+  rt_native_method_enter(0x004896C0u, "AIDetector_Init", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(data)), (uint64_t)(uint32_t)(unk0), (uint64_t)(uint32_t)(flags), (uint64_t)(uint32_t)(mask), (uint64_t)(uint32_t)(viewInterval), (uint64_t)(uint32_t)(sightInterval));
   int32_t intValue2;
 
   *data = unk0;
@@ -36,12 +36,8 @@ uint32_t AIDetector_Init(uint32_t * data, uint32_t unk0, uint32_t flags, uint32_
   data[8] = data + 6;
   data[0xb] = data + 9;
   data[9] = data + 10;
-  uintPtr1 = (uint8_t *)((int32_t)data + 0x5a);
-  intValue2 = 0xc0;
-  do {
-    *uintPtr1 = 0;
-    uintPtr1 = uintPtr1 + 0x30;
-    intValue2 = intValue2 + -1;
-  } while (intValue2 != 0);
-  return 0;
+  for (intValue2 = 0; intValue2 != 0xc0; intValue2 = intValue2 + 1) {
+    *((uint8_t *)igi_ptr((uintptr_t)((int32_t)data + 0x5a + intValue2 * 0x30))) = 0;
+  }
+  return (uint32_t)((int32_t)data + 0x5a + 0xc0 * 0x30);
 }
