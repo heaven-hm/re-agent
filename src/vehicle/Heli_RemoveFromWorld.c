@@ -17,23 +17,21 @@
 
 void Heli_RemoveFromWorld(Heli * heli, void * dataPtr)
 {
-  int32_t handle = (int32_t)igi_guest_addr((const void *)(heli));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
-  int32_t intValue1;
-  uint32_t event1;
-  uint32_t type;
-
-  event1 = World_GetEvent1();
-  type = Vehicle_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[(event1 & 0xff) * 0x180 + (type & 0xffff)])(handle,arg);
-  if (*(int32_t **)(handle + 0x74c) != (int32_t *)0x0) {
-    intValue1 = **(int32_t **)(handle + 0x74c);
-    if (intValue1 != 0) {
-      Sound_Stop(intValue1);
-    }
-    TaskRef_Remove((Task **)(uintptr_t)(*(uint32_t *)(handle + 0x74c)));
-    *(uint32_t *)(handle + 0x74c) = 0;
+  rt_native_method_enter(0x00432F90u, "Heli_RemoveFromWorld", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(heli)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((heli)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t event_id = (uint32_t)World_GetEvent1() & 0xffu;
+  uint32_t type = (uint32_t)Vehicle_GetType() & 0xffffu;
+  GuestCodePointer handler = igi_guest_code_pointer(0x00A96AE0u + (event_id * 0x180u + type) * 4u);
+  uint32_t arguments[2] = { task, arg };
+  (void)igi_call_guest(handler, 2u, arguments);
+  uint32_t owner = *(uint32_t *)igi_ptr((uintptr_t)(task + 0x74cu));
+  if (owner != 0u) {
+    uint32_t sound = *(uint32_t *)igi_ptr((uintptr_t)owner);
+    if (sound != 0u)
+      (void)Sound_Stop((int32_t)sound);
+    TaskRef_Remove((Task **)igi_ptr((uintptr_t)owner));
+    *(uint32_t *)igi_ptr((uintptr_t)(task + 0x74cu)) = 0u;
   }
   return;
-
 }
