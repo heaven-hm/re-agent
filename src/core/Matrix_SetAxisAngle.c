@@ -17,44 +17,32 @@
 
 void Matrix_SetAxisAngle(Matrix * matrix2, const Vec3f * vec3F, float floatValue)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(matrix2));
-  float * axis = (float *)igi_ptr((uintptr_t)(vec3F));
-  double angle = (double)(floatValue);
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  float floatValue5;
-  float floatValue6;
-  float floatValue7;
-  float floatValue8;
-  float floatValue9;
-  long double floatValue10;
-
-  floatValue10 = (long double)fsin((long double)angle * (long double)0.5);
-  floatValue1 = (float)(floatValue10 * (long double)*axis);
-  floatValue2 = (float)(floatValue10 * (long double)axis[1]);
-  floatValue3 = (float)(floatValue10 * (long double)axis[2]);
-  floatValue10 = (long double)fcos((long double)angle * (long double)0.5);
-  floatValue5 = floatValue2 * floatValue1 + floatValue2 * floatValue1;
-  floatValue6 = floatValue3 * floatValue1 + floatValue3 * floatValue1;
-  floatValue4 = (float)(floatValue10 * (long double)floatValue1 + floatValue10 * (long double)floatValue1);
-  floatValue7 = floatValue2 * floatValue2 + floatValue2 * floatValue2;
-  floatValue8 = floatValue3 * floatValue2 + floatValue3 * floatValue2;
-  floatValue2 = (float)(floatValue10 * (long double)floatValue2 + floatValue10 * (long double)floatValue2);
-  floatValue9 = floatValue3 * floatValue3 + floatValue3 * floatValue3;
-  floatValue10 = floatValue10 * (long double)floatValue3 + floatValue10 * (long double)floatValue3;
-  *matrix = (1.0 - floatValue7) - floatValue9;
-  matrix[1] = (float)((long double)floatValue5 - floatValue10);
-  matrix[2] = floatValue2 + floatValue6;
-  matrix[3] = (float)(floatValue10 + (long double)floatValue5);
-  floatValue1 = 1.0 - (floatValue1 * floatValue1 + floatValue1 * floatValue1);
-  matrix[4] = floatValue1 - floatValue9;
-  matrix[5] = floatValue8 - floatValue4;
-  matrix[9] = 0.0;
-  matrix[6] = floatValue6 - floatValue2;
-  matrix[7] = floatValue8 + floatValue4;
-  matrix[8] = floatValue1 - floatValue7;
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrix2));
+  uint32_t * axis = (uint32_t *)igi_ptr((uintptr_t)(vec3F));
+  __typeof__(1.0) angle = (__typeof__(1.0))(floatValue);
+  __typeof__(1.0) sinHalf = (__typeof__(1.0))fsin(angle * 0.5);
+  __typeof__(1.0f) x = (__typeof__(1.0f))(sinHalf * (__typeof__(1.0))igi_bits_float(axis[0]));
+  __typeof__(1.0f) y = (__typeof__(1.0f))(sinHalf * (__typeof__(1.0))igi_bits_float(axis[1]));
+  __typeof__(1.0f) z = (__typeof__(1.0f))(sinHalf * (__typeof__(1.0))igi_bits_float(axis[2]));
+  __typeof__(1.0) cosHalf = (__typeof__(1.0))fcos(angle * 0.5);
+  __typeof__(1.0f) xy = (__typeof__(1.0f))((__typeof__(1.0))y * (__typeof__(1.0))x + (__typeof__(1.0))y * (__typeof__(1.0))x);
+  __typeof__(1.0f) zx = (__typeof__(1.0f))((__typeof__(1.0))z * (__typeof__(1.0))x + (__typeof__(1.0))z * (__typeof__(1.0))x);
+  __typeof__(1.0f) cx = (__typeof__(1.0f))(cosHalf * (__typeof__(1.0))x + cosHalf * (__typeof__(1.0))x);
+  __typeof__(1.0f) yy = (__typeof__(1.0f))((__typeof__(1.0))y * (__typeof__(1.0))y + (__typeof__(1.0))y * (__typeof__(1.0))y);
+  __typeof__(1.0f) zy = (__typeof__(1.0f))((__typeof__(1.0))z * (__typeof__(1.0))y + (__typeof__(1.0))z * (__typeof__(1.0))y);
+  __typeof__(1.0f) cy = (__typeof__(1.0f))(cosHalf * (__typeof__(1.0))y + cosHalf * (__typeof__(1.0))y);
+  __typeof__(1.0f) zz = (__typeof__(1.0f))((__typeof__(1.0))z * (__typeof__(1.0))z + (__typeof__(1.0))z * (__typeof__(1.0))z);
+  __typeof__(1.0) cz = cosHalf * (__typeof__(1.0))z + cosHalf * (__typeof__(1.0))z;
+  matrix[0] = igi_float_bits((__typeof__(1.0f))((1.0 - (__typeof__(1.0))yy) - (__typeof__(1.0))zz));
+  matrix[1] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))xy - cz));
+  matrix[2] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))cy + (__typeof__(1.0))zx));
+  matrix[3] = igi_float_bits((__typeof__(1.0f))(cz + (__typeof__(1.0))xy));
+  __typeof__(1.0f) xOnly = (__typeof__(1.0f))(1.0 - ((__typeof__(1.0))x * (__typeof__(1.0))x + (__typeof__(1.0))x * (__typeof__(1.0))x));
+  matrix[4] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))xOnly - (__typeof__(1.0))zz));
+  matrix[5] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))zy - (__typeof__(1.0))cx));
+  matrix[6] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))zx - (__typeof__(1.0))cy));
+  matrix[7] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))zy + (__typeof__(1.0))cx));
+  matrix[8] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))xOnly - (__typeof__(1.0))yy));
+  matrix[9] = 0;
   return;
-
 }
