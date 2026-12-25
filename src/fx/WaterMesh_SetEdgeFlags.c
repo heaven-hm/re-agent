@@ -5,7 +5,7 @@
  * Module    : fx
  * Signature : void WaterMesh_SetEdgeFlags(WaterMesh * waterMesh, int intValue, int intValue2, int intValue4)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,125 +17,127 @@
 
 void WaterMesh_SetEdgeFlags(WaterMesh * waterMesh, int intValue, int intValue2, int intValue4)
 {
-  int32_t weight = (int32_t)igi_guest_addr((const void *)(waterMesh));
-  int32_t level = (int32_t)(intValue);
-  int32_t coordX = (int32_t)(intValue2);
-  int32_t coordY = (int32_t)(intValue4);
-  int32_t intValue1;
-  uint32_t uintValue2;
-  int32_t intValue3;
-  double * doublePtr4;
-  double * doublePtr5;
-  uint32_t uintValue6;
-  uint32_t uintValue7;
-  bool byteValue8;
+  rt_native_method_enter(0x0052FBA0u, "WaterMesh_SetEdgeFlags", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(waterMesh)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2), (uint64_t)(uint32_t)(intValue4));
+  uint8_t * mesh = (uint8_t *)igi_ptr((uintptr_t)waterMesh);
+  int32_t level = (int32_t)intValue;
+  int32_t coordX = (int32_t)intValue2;
+  int32_t coordY = (int32_t)intValue4;
+  uint32_t flags;
+  uint32_t edge;
+  uint32_t cellOffset;
+  uint8_t * cell;
+  uint8_t * wave;
+  int32_t index;
+  __typeof__(1.0) waveStart;
+  __typeof__(1.0) waveEnd;
+  __typeof__(1.0) cellStart;
 
-  uintValue6 = 0;
-  if (*(uint32_t *)(weight + 0x4abc) <= level + 1U) {
-    *(uint32_t *)((coordY + (coordX + level * 4) * 4) * 0x30 + 0xc58 + weight) = 0;
+  flags = 0u;
+  cellOffset = (uint32_t)(coordY + (coordX + level * 4) * 4) * 0x30u;
+  if (*((uint32_t *)igi_ptr((uintptr_t)(mesh + 0x4ABC))) <= (uint32_t)(level + 1)) {
+    *((uint32_t *)igi_ptr((uintptr_t)(mesh + 0xC58 + cellOffset))) = 0u;
     return;
   }
-  if ((0 < coordX) &&
-     (intValue1 = (coordY + (coordX + level * 4) * 4) * 0x30, intValue3 = intValue1 + 0xb80 + weight,
-     *(int32_t *)(intValue1 + 0xba8 + weight) != 0)) {
-    uintValue7 = 0;
-    uintValue6 = 0x10;
-    doublePtr4 = (double *)(level * 0x300 + 0x1188 + weight);
-    do {
-      if (((*(int32_t *)(doublePtr4 + 4) != 0) && (*(double *)(intValue3 + 8) <= *doublePtr4)) &&
-         (*doublePtr4 < (double)*(uint32_t *)(intValue3 + 0x20) + *(double *)(intValue3 + 8))) {
-        uintValue2 = uintValue7 & 0x80000001;
-        byteValue8 = uintValue2 == 0;
-        if ((int32_t)uintValue2 < 0) {
-          byteValue8 = (uintValue2 - 1 | 0xfffffffe) == 0xffffffff;
+  if (0 < coordX) {
+    uint32_t edgeOffset = cellOffset + 0xB80u;
+    cell = (uint8_t *)igi_ptr((uintptr_t)(mesh + edgeOffset));
+    if (*((int32_t *)igi_ptr((uintptr_t)(mesh + cellOffset + 0xBA8))) != 0) {
+      edge = 0u;
+      flags = 0x10u;
+      wave = (uint8_t *)igi_ptr((uintptr_t)(mesh + 0x1188 + (uint32_t)level * 0x300u));
+      do {
+        waveStart = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(wave + 0x00)));
+        waveEnd = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(wave + 0x28)));
+        cellStart = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(cell + 0x08)));
+        if (((*((int32_t *)igi_ptr((uintptr_t)(wave + 0x20))) != 0) && (cellStart <= waveStart)) &&
+            (waveStart < (__typeof__(1.0))(*((uint32_t *)igi_ptr((uintptr_t)(cell + 0x20)))) + *((__typeof__(1.0) *)igi_ptr((uintptr_t)(cell + 0x08))))) {
+          if ((edge & 1u) == 0u) {
+            flags = flags | 0x20u;
+          }
+          else {
+            flags = (0x100u | (flags & 0xFFu));
+          }
         }
-        if (byteValue8) {
-          uintValue6 = uintValue6 | 0x20;
-        }
-        else {
-          uintValue6 = (uint32_t)((uint16_t)(((uint64_t)(1) << 8) | ((uint64_t)((char)uintValue6) & 0xFFULL)));
-        }
-      }
-      uintValue7 = uintValue7 + 1;
-      doublePtr4 = doublePtr4 + 6;
-    } while ((int32_t)uintValue7 < 4);
+        edge = edge + 1u;
+        wave = (uint8_t *)igi_ptr((uintptr_t)(wave + 0x30));
+      } while ((int32_t)edge < 4);
+    }
   }
-  if ((0 < coordY) &&
-     (intValue3 = (coordY + (coordX + level * 4) * 4) * 0x30,
-     doublePtr4 = (double *)(intValue3 + 0xc10 + weight), *(int32_t *)(intValue3 + 0xc38 + weight) != 0)) {
-    uintValue6 = uintValue6 | 4;
-    uintValue7 = 0;
-    doublePtr5 = (double *)(level * 0x300 + 0xfd0 + weight);
-    do {
-      if (((*(int32_t *)(doublePtr5 + 5) != 0) && (*doublePtr4 <= *doublePtr5)) &&
-         (*doublePtr5 < (double)*(uint32_t *)(doublePtr4 + 4) + *doublePtr4)) {
-        uintValue2 = uintValue7 & 0x80000001;
-        byteValue8 = uintValue2 == 0;
-        if ((int32_t)uintValue2 < 0) {
-          byteValue8 = (uintValue2 - 1 | 0xfffffffe) == 0xffffffff;
+  if (0 < coordY) {
+    uint32_t edgeOffset = cellOffset + 0xC10u;
+    cell = (uint8_t *)igi_ptr((uintptr_t)(mesh + edgeOffset));
+    if (*((int32_t *)igi_ptr((uintptr_t)(mesh + cellOffset + 0xC38))) != 0) {
+      flags = flags | 4u;
+      edge = 0u;
+      wave = (uint8_t *)igi_ptr((uintptr_t)(mesh + 0xFD0 + (uint32_t)level * 0x300u));
+      do {
+        waveStart = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(wave + 0x00)));
+        waveEnd = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(wave + 0x28)));
+        cellStart = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(cell + 0x00)));
+        if (((*((int32_t *)igi_ptr((uintptr_t)(wave + 0x28))) != 0) && (cellStart <= waveStart)) &&
+            (waveStart < (__typeof__(1.0))(*((uint32_t *)igi_ptr((uintptr_t)(cell + 0x20)))) + *((__typeof__(1.0) *)igi_ptr((uintptr_t)(cell + 0x00))))) {
+          if ((edge & 1u) == 0u) {
+            flags = flags | 0x80u;
+          }
+          else {
+            flags = flags | 0x100u;
+          }
         }
-        if (byteValue8) {
-          uintValue6 = uintValue6 | 0x80;
-        }
-        else {
-          uintValue6 = uintValue6 | 0x100;
-        }
-      }
-      uintValue7 = uintValue7 + 1;
-      doublePtr5 = doublePtr5 + 0x18;
-    } while ((int32_t)uintValue7 < 4);
+        edge = edge + 1u;
+        wave = (uint8_t *)igi_ptr((uintptr_t)(wave + 0xC0));
+      } while ((int32_t)edge < 4);
+    }
   }
-  if ((coordX < 3) &&
-     (intValue1 = (coordY + (coordX + level * 4) * 4) * 0x30, intValue3 = intValue1 + 0xd00 + weight,
-     *(int32_t *)(intValue1 + 0xd28 + weight) != 0)) {
-    uintValue6 = uintValue6 | 8;
-    uintValue7 = 0;
-    doublePtr4 = (double *)(level * 0x300 + 0xf48 + weight);
-    do {
-      if (((*(int32_t *)(doublePtr4 + 4) != 0) && (*(double *)(intValue3 + 8) <= *doublePtr4)) &&
-         (*doublePtr4 < (double)*(uint32_t *)(intValue3 + 0x20) + *(double *)(intValue3 + 8))) {
-        uintValue2 = uintValue7 & 0x80000001;
-        byteValue8 = uintValue2 == 0;
-        if ((int32_t)uintValue2 < 0) {
-          byteValue8 = (uintValue2 - 1 | 0xfffffffe) == 0xffffffff;
+  if (coordX < 3) {
+    uint32_t edgeOffset = cellOffset + 0xD00u;
+    cell = (uint8_t *)igi_ptr((uintptr_t)(mesh + edgeOffset));
+    if (*((int32_t *)igi_ptr((uintptr_t)(mesh + cellOffset + 0xD28))) != 0) {
+      flags = flags | 8u;
+      edge = 0u;
+      wave = (uint8_t *)igi_ptr((uintptr_t)(mesh + 0xF48 + (uint32_t)level * 0x300u));
+      do {
+        waveStart = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(wave + 0x00)));
+        waveEnd = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(wave + 0x28)));
+        cellStart = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(cell + 0x08)));
+        if (((*((int32_t *)igi_ptr((uintptr_t)(wave + 0x20))) != 0) && (cellStart <= waveStart)) &&
+            (waveStart < (__typeof__(1.0))(*((uint32_t *)igi_ptr((uintptr_t)(cell + 0x20)))) + *((__typeof__(1.0) *)igi_ptr((uintptr_t)(cell + 0x08))))) {
+          if ((edge & 1u) == 0u) {
+            flags = flags | 0x40u;
+          }
+          else {
+            flags = flags | 0x80u;
+          }
         }
-        if (byteValue8) {
-          uintValue6 = uintValue6 | 0x40;
-        }
-        else {
-          uintValue6 = uintValue6 | 0x80;
-        }
-      }
-      uintValue7 = uintValue7 + 1;
-      doublePtr4 = doublePtr4 + 6;
-    } while ((int32_t)uintValue7 < 4);
+        edge = edge + 1u;
+        wave = (uint8_t *)igi_ptr((uintptr_t)(wave + 0x30));
+      } while ((int32_t)edge < 4);
+    }
   }
-  if ((coordY < 3) &&
-     (intValue3 = (coordY + (coordX + level * 4) * 4) * 0x30,
-     doublePtr4 = (double *)(intValue3 + 0xc70 + weight), *(int32_t *)(intValue3 + 0xc98 + weight) != 0)) {
-    uintValue6 = uintValue6 | 2;
-    uintValue7 = 0;
-    doublePtr5 = (double *)(level * 0x300 + 0xf40 + weight);
-    do {
-      if (((*(int32_t *)(doublePtr5 + 5) != 0) && (*doublePtr4 <= *doublePtr5)) &&
-         (*doublePtr5 < (double)*(uint32_t *)(doublePtr4 + 4) + *doublePtr4)) {
-        uintValue2 = uintValue7 & 0x80000001;
-        byteValue8 = uintValue2 == 0;
-        if ((int32_t)uintValue2 < 0) {
-          byteValue8 = (uintValue2 - 1 | 0xfffffffe) == 0xffffffff;
+  if (coordY < 3) {
+    uint32_t edgeOffset = cellOffset + 0xC70u;
+    cell = (uint8_t *)igi_ptr((uintptr_t)(mesh + edgeOffset));
+    if (*((int32_t *)igi_ptr((uintptr_t)(mesh + cellOffset + 0xC98))) != 0) {
+      flags = flags | 2u;
+      edge = 0u;
+      wave = (uint8_t *)igi_ptr((uintptr_t)(mesh + 0xF40 + (uint32_t)level * 0x300u));
+      do {
+        waveStart = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(wave + 0x00)));
+        waveEnd = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(wave + 0x28)));
+        cellStart = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(cell + 0x00)));
+        if (((*((int32_t *)igi_ptr((uintptr_t)(wave + 0x28))) != 0) && (cellStart <= waveStart)) &&
+            (waveStart < (__typeof__(1.0))(*((uint32_t *)igi_ptr((uintptr_t)(cell + 0x20)))) + *((__typeof__(1.0) *)igi_ptr((uintptr_t)(cell + 0x00))))) {
+          if ((edge & 1u) == 0u) {
+            flags = flags | 0x40u;
+          }
+          else {
+            flags = flags | 0x20u;
+          }
         }
-        if (byteValue8) {
-          uintValue6 = uintValue6 | 0x40;
-        }
-        else {
-          uintValue6 = uintValue6 | 0x20;
-        }
-      }
-      uintValue7 = uintValue7 + 1;
-      doublePtr5 = doublePtr5 + 0x18;
-    } while ((int32_t)uintValue7 < 4);
+        edge = edge + 1u;
+        wave = (uint8_t *)igi_ptr((uintptr_t)(wave + 0xC0));
+      } while ((int32_t)edge < 4);
+    }
   }
-  *(uint32_t *)((coordY + (coordX + level * 4) * 4) * 0x30 + 0xc58 + weight) = uintValue6;
+  *((uint32_t *)igi_ptr((uintptr_t)(mesh + 0xC58 + cellOffset))) = flags;
   return;
-
 }

@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	218
+ceiling_active_untested	217
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -161,7 +161,7 @@ LocalDevice_Unregister	no tests/native/test_LocalDevice_Unregister.py and no evi
 # mem: 1
 Mem_Free	no tests/native/test_Mem_Free.py and no evidence record; nothing compares this body against retail
 
-# menu: 24
+# menu: 23
 ComputerHilight_Delete	no tests/native/test_ComputerHilight_Delete.py and no evidence record; nothing compares this body against retail
 ComputerLimit_Close	no tests/native/test_ComputerLimit_Close.py and no evidence record; nothing compares this body against retail
 ComputerLog_New	no tests/native/test_ComputerLog_New.py and no evidence record; nothing compares this body against retail
@@ -180,7 +180,6 @@ StatusMessageScreen_GetFont	no tests/native/test_StatusMessageScreen_GetFont.py 
 StatusMessage_Changed	no tests/native/test_StatusMessage_Changed.py and no evidence record; nothing compares this body against retail
 StatusMessages_Free	no tests/native/test_StatusMessages_Free.py and no evidence record; nothing compares this body against retail
 StatusMessages_Load	no tests/native/test_StatusMessages_Load.py and no evidence record; nothing compares this body against retail
-TextBox_Delete	no tests/native/test_TextBox_Delete.py and no evidence record; nothing compares this body against retail
 TextWin_Free	no tests/native/test_TextWin_Free.py and no evidence record; nothing compares this body against retail
 TextWin_New	no tests/native/test_TextWin_New.py and no evidence record; nothing compares this body against retail
 Text_Delete	no tests/native/test_Text_Delete.py and no evidence record; nothing compares this body against retail
