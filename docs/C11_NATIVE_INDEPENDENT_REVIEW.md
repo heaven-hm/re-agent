@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1102 |
-| - oracle bucket | 1102 |
+| VERIFIED (total) | 1109 |
+| - oracle bucket | 1109 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1102 |
+| VERIFIED | 1109 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13288,6 +13288,90 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The AIMessage contents built in guest scratch are not directly compared: the message pointer is guest scratch on our side and a stack pointer in the oracle, so the dispatched handler sees the pointer but the contents are only implied by the matching handler side effect.; eax is masked by the recorded ret-mask hold because retail returns the callee residual eax and no caller reads it.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: 
 
+### `SortRender_Init` @ `0x004B73C0`
+
+- Source: `src/sortrender/SortRender_Init.c`
+- Test: `tests/native/test_SortRender_Init.py::test_SortRender_Init_registers_the_flush_primitive`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B73C0: push 0x5471e0; call 0x4978d0 (Primitive_Register); push 0x4b7100; push eax; mov [0x943e48],eax; call 0x4978f0 (Primitive_SetHandler); add esp,0xc; ret at 0x004B73DD.
+- Fixture provenance: tests/native/test_SortRender_Init.py seeds the 'SortRender' name text at 0x005471E0, the zeroed 128-entry render-mode method table at 0x00A94A80, two 0x208-byte render-mode records at 0x00A950A0 with mode 1 marked active (id at +0, used byte at +0x204) and the handler global 0x00943E48 at 0xFFFFFFFF, then watches the method table, the render-mode records, the handler global and the name text.
+- Observables compared: the method table entry (name pointer, used byte) at 0x00A94A80 after registration versus retail, the callback word stored into the active render mode's method table (0x00A952AC) versus retail, the handler id stored at 0x00943E48 versus retail
+- Side effects: r, e, g, i, s, t, e, r, s,  , t, h, e,  , S, o, r, t, R, e, n, d, e, r,  , p, r, i, m, i, t, i, v, e,  , a, n, d,  , s, t, o, r, e, s,  , t, h, e,  , S, o, r, t, R, e, n, d, e, r, _, F, l, u, s, h,  , g, u, e, s, t,  , a, d, d, r, e, s, s,  , 0, x, 0, 0, 4, B, 7, 1, 0, 0,  , i, n, t, o,  , e, a, c, h,  , a, c, t, i, v, e,  , r, e, n, d, e, r,  , m, o, d, e, ', s,  , m, e, t, h, o, d,  , t, a, b, l, e
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function (mem@00A952AC src=004B7360 retail=004B7100) and the Primitive_SetHandler call dropped (mem@00A952AC src=00000000 retail=004B7100).
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare callback name SortRender_Flush was replaced by (void *)igi_ptr((uintptr_t)igi_guest_function("SortRender_Flush")), the 32-bit guest address retail pushes at 0x004B73CA before calling Primitive_SetHandler (0x004978F0).
+
+### `BoneObj_NewParentSource` @ `0x004D46E0`
+
+- Source: `src/anim/BoneObj_NewParentSource.c`
+- Test: `tests/native/test_BoneObj_NewParentSource.py::test_BoneObj_NewParentSource_binds_the_parent_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D46E0: push esi; call 0x4d4710 (BoneObj_AllocBlendSource); mov esi,eax; mov eax,[esp+8]; push eax; push 0; push 0; push 0x4d4780; push 0; push esi; call 0x4d4750 (BoneObj_SetBlendSource); add esp,0x18; mov eax,esi; pop esi; ret at 0x004D4704.
+- Fixture provenance: tests/native/test_BoneObj_NewParentSource.py seeds the source pool the way Pool_Init leaves it (base at 0x00A545F0 pointing at a 0x240-byte guest buffer, the eight-entry slot table at 0x00A545F4, next index 0 and 3 at 0x00A545F8, stride 0x40 at 0x00A54600, size 0x14 at 0x00A54604) and a 0x40-byte bone buffer, then watches the pool buffer and the index word.
+- Observables compared: the blend-source words (get-position, get-orientation callback, get-events, free, data) written into the pool slot versus retail, the pool next-index word at 0x00A545F8 versus retail, eax (the allocated pool slot) versus retail
+- Side effects: a, l, l, o, c, a, t, e, s,  , a,  , b, l, e, n, d,  , s, o, u, r, c, e,  , f, r, o, m,  , t, h, e,  , s, o, u, r, c, e,  , p, o, o, l,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , p, a, r, e, n, t, -, o, r, i, e, n, t, a, t, i, o, n,  , h, a, n, d, l, e, r,  , 0, x, 0, 0, 4, D, 4, 7, 8, 0,  , a, n, d,  , t, h, e,  , c, a, l, l, e, r, ', s,  , b, o, n, e,  , p, o, i, n, t, e, r,  , i, n, t, o,  , i, t
+- Test result: 2 cases pass; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function (mem@02000014 src=004D5820 retail=004D4780) and the bone argument replaced by 0 (mem@02000020 src=00000000 retail=02000290).
+- Limitations: Only the layouts the pool globals produce are compared; memory the fixture never seeds is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare callback name BoneObj_ParentOrientationCB was replaced by (void *)igi_ptr((uintptr_t)igi_guest_function("BoneObj_ParentOrientationCB")), the 32-bit guest address retail pushes at 0x004D46F1 before calling BoneObj_SetBlendSource (0x004D4750).
+
+### `BoneObj_NewOrientationSource` @ `0x004D5700`
+
+- Source: `src/anim/BoneObj_NewOrientationSource.c`
+- Test: `tests/native/test_BoneObj_NewOrientationSource.py::test_BoneObj_NewOrientationSource_binds_the_orientation_handlers`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D5700: push esi; push edi; call 0x4d4710 (BoneObj_AllocBlendSource); mov esi,eax; call 0x4d5750 (BoneObj_AllocOrientation); ...; call 0x4d5790 (BoneObj_SetOrientation); push edi; push 0x4d57c0; push 0; push 0x4d5820; push 0; push esi; call 0x4d4750 (BoneObj_SetBlendSource); ret at 0x004D5741.
+- Fixture provenance: tests/native/test_BoneObj_NewOrientationSource.py seeds both pools the way Pool_Init leaves them (blend source at 0x00A545F0..0x00A54604 and orientation at 0x00A54608..0x00A5461C, each base pointing at its own 0x240-byte guest buffer with an eight-entry slot table), a 0x20-byte quaternion buffer and the arguments 0x21, 0x12, watching both pool buffers and both index words.
+- Observables compared: the orientation slot words (bone, mode, five quaternion words) versus retail, the blend-source words (get-position, get-orientation callback, get-events, free, data) versus retail, both pool next-index words versus retail, eax (the allocated blend-source slot) versus retail
+- Side effects: a, l, l, o, c, a, t, e, s,  , a, n,  , o, r, i, e, n, t, a, t, i, o, n,  , s, l, o, t,  , a, n, d,  , a,  , b, l, e, n, d,  , s, o, u, r, c, e, ,,  , c, o, p, i, e, s,  , t, h, e,  , c, a, l, l, e, r, ', s,  , q, u, a, t, e, r, n, i, o, n,  , i, n, t, o,  , t, h, e,  , o, r, i, e, n, t, a, t, i, o, n,  , s, l, o, t,  , a, n, d,  , w, r, i, t, e, s,  , t, h, e,  , 0, x, 0, 0, 4, D, 5, 8, 2, 0,  , /,  , 0, x, 0, 0, 4, D, 5, 7, C, 0,  , h, a, n, d, l, e, r, s,  , i, n, t, o,  , t, h, e,  , b, l, e, n, d,  , s, o, u, r, c, e
+- Test result: 2 cases pass; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the free callback given another recovered function (mem@0200001C src=004D65F0 retail=004D57C0) and the mode argument replaced by 0 (mem@02000294 src=00000000 retail=00000012).
+- Limitations: Only the layouts the pool globals produce are compared; memory the fixture never seeds is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare callback names BoneObj_GetOrientationCB and BoneObj_FreeOrientation were replaced by (void *)igi_ptr((uintptr_t)igi_guest_function("Name")), the 32-bit guest addresses retail pushes at 0x004D572D and 0x004D5726 before calling BoneObj_SetBlendSource (0x004D4750).
+
+### `Matrix_SetRotZ` @ `0x004B3BE0`
+
+- Source: `src/core/Matrix_SetRotZ.c`
+- Test: `tests/native/test_Matrix_SetRotZ.py::test_Matrix_SetRotZ_builds_the_z_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3BE0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.
+- Observables compared: ten matrix floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BackgroundFX_SetTransform` @ `0x004192E0`
+
+- Source: `src/fx/BackgroundFX_SetTransform.c`
+- Test: `tests/native/test_BackgroundFX_SetTransform.py::test_BackgroundFX_SetTransform_builds_the_background_transform_quad`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004192E0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x20-byte transform block filled with 0xA5 and angle/scale/texture/type float bits (0/2/0.25/3 and 1/0.5/1.5/-1).
+- Observables compared: seven stored floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Body_SetMass` @ `0x004EC5E0`
+
+- Source: `src/human/Body_SetMass.c`
+- Test: `tests/native/test_Body_SetMass.py::test_Body_SetMass_stores_mass_reciprocals_and_resets_the_body`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EC5E0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x70-byte body block filled with 0xA5 and two mass/inertia argument sets passed as float bits.
+- Observables compared: five stored floats, cleared body fields
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Body_SetBox` @ `0x004ECED0`
+
+- Source: `src/human/Body_SetBox.c`
+- Test: `tests/native/test_Body_SetBox.py::test_Body_SetBox_derives_box_inertia_and_sets_the_mass`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004ECED0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x70-byte body block filled with 0xA5 and two mass/dimension argument sets passed as float bits.
+- Observables compared: stored mass and reciprocals, cleared body fields
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `CamTask_Init` @ `0x00530220`
 
 - Source: `src/camera/CamTask_Init.c`
@@ -13402,7 +13486,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2499 retail-evidenced functions; only the entries
+1. Manually inspect the 2506 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

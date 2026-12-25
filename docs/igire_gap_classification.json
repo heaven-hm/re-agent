@@ -4,7 +4,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 221,
+  "without_dedicated_test_file": 218,
   "classes": {
    "PARTIALLY_TESTED": 1101,
    "NO_TEST": 1
@@ -6197,7 +6197,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_sound.py"
+   "retail_oracle_tests": "tests/native/test_SoundDefSound_Delete.py"
   },
   {
    "name": "SoundDefSound_GetName",
@@ -6232,7 +6232,7 @@
    "classification": "PARTIALLY_TESTED",
    "ledger_status": "not_tested",
    "retail_oracle_ok": false,
-   "retail_oracle_tests": "tests/native/test_sound.py"
+   "retail_oracle_tests": "tests/native/test_SoundDefTriggerOnce_Delete.py"
   },
   {
    "name": "SoundDefTriggerOnce_GetName",

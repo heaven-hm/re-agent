@@ -17,23 +17,19 @@
 
 void Matrix_SetRotZ(Matrix * matrix2, float floatValue)
 {
-  float * matrix = (float *)igi_ptr((uintptr_t)(matrix2));
-  double valueA = (double)(floatValue);
-  long double floatValue1;
-  long double floatValue2;
+  uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrix2));
+  __typeof__(1.0) sine = (__typeof__(1.0))fsin((__typeof__(1.0))floatValue);
+  __typeof__(1.0) cosine = (__typeof__(1.0))fcos((__typeof__(1.0))floatValue);
 
-  floatValue1 = (long double)fsin((long double)valueA);
-  matrix[2] = 0.0;
-  matrix[5] = 0.0;
-  matrix[6] = 0.0;
-  matrix[7] = 0.0;
-  matrix[8] = 1.0;
-  matrix[9] = 0.0;
-  floatValue2 = (long double)fcos((long double)valueA);
-  *matrix = (float)floatValue2;
-  matrix[1] = (float)-floatValue1;
-  matrix[4] = (float)floatValue2;
-  matrix[3] = (float)floatValue1;
+  matrix[0] = igi_float_bits((__typeof__(1.0f))cosine);
+  matrix[1] = igi_float_bits((__typeof__(1.0f))(-sine));
+  matrix[2] = 0;
+  matrix[3] = igi_float_bits((__typeof__(1.0f))sine);
+  matrix[4] = igi_float_bits((__typeof__(1.0f))cosine);
+  matrix[5] = 0;
+  matrix[6] = 0;
+  matrix[7] = 0;
+  matrix[8] = 0x3f800000u;
+  matrix[9] = 0;
   return;
-
 }
