@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Graph_GetLoadEvent-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5563243,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "15dd0b540e9db0b82050049291b00e8dddd0fbbab742a005d039b6fd49589dba",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5563243,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Graph_GetLoadEvent:0",
+    "test_node": "tests/native/test_Graph_GetLoadEvent.py::test_Graph_GetLoadEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Graph_GetLoadEvent-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5563243,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "00fe1a80db8015a5d62337e9779044547a693ab509cfcf4ac2d43e3fda583688",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5563243,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Graph_GetLoadEvent:1",
+    "test_node": "tests/native/test_Graph_GetLoadEvent.py::test_Graph_GetLoadEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Graph_GetLoadEvent-2",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5563243,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "be439cf42c8f32915c4f353abe6a2d316cde7d66665ff481e0d5f411a4ed4ccf",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5563243,
+      "bytes": "7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Graph_GetLoadEvent:2",
+    "test_node": "tests/native/test_Graph_GetLoadEvent.py::test_Graph_GetLoadEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Graph_GetLoadEvent-3",
+   "expected": {
+    "eax": 128,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5563243,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e95da9c19b941a4e5855ebaa3d7fb6b25c44affb63677fd602102b4e36023aaf",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5563243,
+      "bytes": "80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Graph_GetLoadEvent:3",
+    "test_node": "tests/native/test_Graph_GetLoadEvent.py::test_Graph_GetLoadEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Graph_GetLoadEvent-4",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5563243,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "97f962f91dc1b1101bab3f87dde53b749aae87814c9658be5b05ae15c1f1bd8f",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5563243,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Graph_GetLoadEvent:4",
+    "test_node": "tests/native/test_Graph_GetLoadEvent.py::test_Graph_GetLoadEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "329022ae5cc0628af9b04a261fb0445be45e90cf6fe5e36a3698bc86a213e719",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:42:23Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5214752,
+  "arg_is_ptr": [],
+  "module": "graph",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/graph/Graph_GetLoadEvent.c",
+  "symbol": "Graph_GetLoadEvent"
+ }
+}

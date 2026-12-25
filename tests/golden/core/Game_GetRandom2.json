@@ -1,0 +1,307 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Game_GetRandom2-0",
+   "expected": {
+    "eax": 56,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1290159edf25ce4ee2c54e366268affa0bf585b237d3de53b4409f368e1cf060",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetRandom2:0",
+    "test_node": "tests/native/test_Game_GetRandom2.py::test_Game_GetRandom2"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_GetRandom2-1",
+   "expected": {
+    "eax": 4152,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "00100000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1a4a9260c87b40b05e13b51999ca8895a0b5b25df233479f11eebc595ad9c766",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "00100000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetRandom2:1",
+    "test_node": "tests/native/test_Game_GetRandom2.py::test_Game_GetRandom2"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_GetRandom2-2",
+   "expected": {
+    "eax": 4194360,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "00004000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bfc19edea330853dc4c125e777d4fac8d3ebe7a49e30152ed4d60704f89b50d0",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "00004000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetRandom2:2",
+    "test_node": "tests/native/test_Game_GetRandom2.py::test_Game_GetRandom2"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_GetRandom2-3",
+   "expected": {
+    "eax": 33554488,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "00000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "83e23b2d7062d9d36412395cc104adb49a3046ba0dcec859b57bafb3cc44040b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "00000002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetRandom2:3",
+    "test_node": "tests/native/test_Game_GetRandom2.py::test_Game_GetRandom2"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_GetRandom2-4",
+   "expected": {
+    "eax": 2147483703,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c114001f305f6a04a2b3d543712befe44eb2ba62d66e625c020731e6dc7a3bcd",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "ffffff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetRandom2:4",
+    "test_node": "tests/native/test_Game_GetRandom2.py::test_Game_GetRandom2"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_GetRandom2-5",
+   "expected": {
+    "eax": 40,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "f0ffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b818006f3d9c876a71cd67322b8a5857c4dd1487b8047bb6f054589959b5e0dd",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "f0ffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetRandom2:5",
+    "test_node": "tests/native/test_Game_GetRandom2.py::test_Game_GetRandom2"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Game_GetRandom2-6",
+   "expected": {
+    "eax": 55,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "46840625a21c4fc270101ef4c3379b8c017c2c0d09226790c995ec1e964cce48",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5749436,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetRandom2:6",
+    "test_node": "tests/native/test_Game_GetRandom2.py::test_Game_GetRandom2"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a1118bdc481d49a85c97c3e28c470448709f382e3c5cfa73ab2814e0131332e8",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:39:21Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4287792,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/Game_GetRandom2.c",
+  "symbol": "Game_GetRandom2"
+ }
+}

@@ -1,0 +1,497 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Graph_GetNodeSize[0]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10973736,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10973740,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10973744,
+      "bytes": "4002"
+     },
+     {
+      "addr": 10973748,
+      "bytes": "18000000"
+     },
+     {
+      "addr": 10973752,
+      "bytes": "0300"
+     },
+     {
+      "addr": 10973756,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 10973760,
+      "bytes": "0700"
+     },
+     {
+      "addr": 10973764,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "49fb5068e920a9a8afa7eb2c4b7207373ddea22bfd7ccb44b7031ccc0b524dbf",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10973736,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10973740,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10973744,
+      "bytes": "4002"
+     },
+     {
+      "addr": 10973748,
+      "bytes": "18000000"
+     },
+     {
+      "addr": 10973752,
+      "bytes": "0300"
+     },
+     {
+      "addr": 10973756,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 10973760,
+      "bytes": "0700"
+     },
+     {
+      "addr": 10973764,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Graph_GetNodeSize:0",
+    "test_node": "tests/native/test_Graph_GetNodeSize.py::test_Graph_GetNodeSize[0]"
+   },
+   "replay": {
+    "compared": true
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Graph_GetNodeSize[1]-1",
+   "expected": {
+    "eax": 24,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10973736,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10973740,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10973744,
+      "bytes": "4002"
+     },
+     {
+      "addr": 10973748,
+      "bytes": "18000000"
+     },
+     {
+      "addr": 10973752,
+      "bytes": "0300"
+     },
+     {
+      "addr": 10973756,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 10973760,
+      "bytes": "0700"
+     },
+     {
+      "addr": 10973764,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000400200000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "4002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "803aad27b08e236d827afb165ec7f4594e1f7400e2d2d55c2fe92f72f8176d89",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10973736,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10973740,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10973744,
+      "bytes": "4002"
+     },
+     {
+      "addr": 10973748,
+      "bytes": "18000000"
+     },
+     {
+      "addr": 10973752,
+      "bytes": "0300"
+     },
+     {
+      "addr": 10973756,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 10973760,
+      "bytes": "0700"
+     },
+     {
+      "addr": 10973764,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "4002"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Graph_GetNodeSize:1",
+    "test_node": "tests/native/test_Graph_GetNodeSize.py::test_Graph_GetNodeSize[1]"
+   },
+   "replay": {
+    "compared": true
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Graph_GetNodeSize[2]-2",
+   "expected": {
+    "eax": 64,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10973736,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10973740,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10973744,
+      "bytes": "4002"
+     },
+     {
+      "addr": 10973748,
+      "bytes": "18000000"
+     },
+     {
+      "addr": 10973752,
+      "bytes": "0300"
+     },
+     {
+      "addr": 10973756,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 10973760,
+      "bytes": "0700"
+     },
+     {
+      "addr": 10973764,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000030000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "0300"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d383dda3affb89d5b66cc396e0e7a8ad0af085ea21c54f9ea2802275a8eed7cd",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10973736,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10973740,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10973744,
+      "bytes": "4002"
+     },
+     {
+      "addr": 10973748,
+      "bytes": "18000000"
+     },
+     {
+      "addr": 10973752,
+      "bytes": "0300"
+     },
+     {
+      "addr": 10973756,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 10973760,
+      "bytes": "0700"
+     },
+     {
+      "addr": 10973764,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "0300"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Graph_GetNodeSize:2",
+    "test_node": "tests/native/test_Graph_GetNodeSize.py::test_Graph_GetNodeSize[2]"
+   },
+   "replay": {
+    "compared": true
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Graph_GetNodeSize[3]-3",
+   "expected": {
+    "eax": 4660,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10973736,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10973740,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10973744,
+      "bytes": "4002"
+     },
+     {
+      "addr": 10973748,
+      "bytes": "18000000"
+     },
+     {
+      "addr": 10973752,
+      "bytes": "0300"
+     },
+     {
+      "addr": 10973756,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 10973760,
+      "bytes": "0700"
+     },
+     {
+      "addr": 10973764,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000070000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "0700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d5cd6a54e844498be2ccca79881e3de9df75d6d96bca13e9329602aad5af6517",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10973736,
+      "bytes": "0000"
+     },
+     {
+      "addr": 10973740,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10973744,
+      "bytes": "4002"
+     },
+     {
+      "addr": 10973748,
+      "bytes": "18000000"
+     },
+     {
+      "addr": 10973752,
+      "bytes": "0300"
+     },
+     {
+      "addr": 10973756,
+      "bytes": "40000000"
+     },
+     {
+      "addr": 10973760,
+      "bytes": "0700"
+     },
+     {
+      "addr": 10973764,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "0700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Graph_GetNodeSize:3",
+    "test_node": "tests/native/test_Graph_GetNodeSize.py::test_Graph_GetNodeSize[3]"
+   },
+   "replay": {
+    "compared": true
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a0efb89dabf2c198cf2e9d27e31fe49df34a9d3e1309a628298fab22e96ab059",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:42:28Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5215440,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "graph",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/graph/Graph_GetNodeSize.c",
+  "symbol": "Graph_GetNodeSize"
+ }
+}

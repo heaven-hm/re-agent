@@ -1,0 +1,699 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Expr_IsLeftAssoc-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "13d7c2a853f601504f33104f0df75155c53f6587f3f654095bd7f12bd955e070",
+   "inputs": {
+    "args": [
+     3
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:0",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2aa795670041d5b7a0beda96d71f4dbf0b52c1fde7eaad86d6937a7ba395a890",
+   "inputs": {
+    "args": [
+     4
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:1",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "19b4c17f81b00f5f7c535c116a58abfd3bea217a4b09a24840d711dff79edd4d",
+   "inputs": {
+    "args": [
+     13
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:2",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "10913a90fab3e266b71b7aff7d0c78cbf4716d730857c57400405a81db72363f",
+   "inputs": {
+    "args": [
+     20
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:3",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0e37457fcfd46f82bebc625d37ef9850389985795c2507c0f11896f8b56ab8a0",
+   "inputs": {
+    "args": [
+     25
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:4",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4ea8fd42148e092fe5ecbcc0be283e6b4ee1c067146682ce03113715ca982fdb",
+   "inputs": {
+    "args": [
+     29
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:5",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-6",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8bb43d098a96097b24e47ae9ef6fdf52c8c73b5408bed045c6e93752da057b65",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:6",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-7",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f8c2e7e8424a3bf6ba1ac63b08185252f10e3b1ab3a12983bf59344422b40051",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:7",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-8",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a48e9c2dfcfa339d25d7cb2f9e0e1a1a4ccdcc0543fb4c1ea8cab0c2f0628715",
+   "inputs": {
+    "args": [
+     2
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:8",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-9",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "194a4f4a0e242160355550cb8be1ee41835541643b16955deab2ff4bed0566b6",
+   "inputs": {
+    "args": [
+     5
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:9",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-10",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ca3d8653daf191d374dd5bf60221c7221b6be189c4727b77763379b99c147599",
+   "inputs": {
+    "args": [
+     12
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:10",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-11",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b66bb7f63269ddde21ec7e824d31825e538f4c8ddcee169f101ef5b35e7d7097",
+   "inputs": {
+    "args": [
+     14
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:11",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-12",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c4491d6b0fad78c5bc3c9c01652c69c1151414c1a46769718511b9d1e44030c0",
+   "inputs": {
+    "args": [
+     19
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:12",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-13",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "348a30c62df7dd952a3dce18354ae43ae0ec241c85a88e180731523f80d61202",
+   "inputs": {
+    "args": [
+     21
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:13",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-14",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1a44f583207d7ef69340ac57487b9ca040ce010b3e9996ca41c472f180c63fa6",
+   "inputs": {
+    "args": [
+     24
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:14",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-15",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3629be1e39fb17a0adaafee290489d6c4b9fb82686040a39232cc8efd3036572",
+   "inputs": {
+    "args": [
+     26
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:15",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-16",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "99b793c9c34730e483646ae35bcac5fc7cbcf50cc59f3553dfaa5eb846588312",
+   "inputs": {
+    "args": [
+     28
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:16",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-17",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "31f49cb7e9a07747badb1b180254b77b0f40ecb8b3d46dcf191d37f77343eee2",
+   "inputs": {
+    "args": [
+     30
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:17",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-18",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "57e4270dcc5dfc9058f75ad338f96c23616ad1472b3b193358e386f0971ca2f3",
+   "inputs": {
+    "args": [
+     2147483647
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:18",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-19",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5bdd4403a41534cc762fca9e4c9b59484be203928a31dcbe99d3a45a48b12f8b",
+   "inputs": {
+    "args": [
+     -1
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:19",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Expr_IsLeftAssoc-20",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1fb1fbc05a94d2c58d93f8f3f87fba15d376394d38c6ff1037e617f45f81ac17",
+   "inputs": {
+    "args": [
+     -2147483648
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Expr_IsLeftAssoc:20",
+    "test_node": "tests/native/test_Expr_IsLeftAssoc.py::test_Expr_IsLeftAssoc"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "d0e9b6d35ac3f0367409253fd2a9815b2c417f79a705c21ab25835af91683b1b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:53:10Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4957056,
+  "arg_is_ptr": [],
+  "module": "script",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Expr_IsLeftAssoc.c",
+  "symbol": "Expr_IsLeftAssoc"
+ }
+}

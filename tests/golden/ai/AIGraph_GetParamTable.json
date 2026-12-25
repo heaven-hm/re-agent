@@ -1,0 +1,288 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AIGraph_GetParamTable-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cc10d59d2d9fcb38810bbfb5ed6949637ae0d278e02e7d20f985a5b9c03c558e",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIGraph_GetParamTable:0",
+    "test_node": "tests/native/test_AIGraph_GetParamTable.py::test_AIGraph_GetParamTable"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIGraph_GetParamTable-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a65a60dda55014b8f85370b24c7bc258e74cd09fe2be13eca5ee99ed716af49e",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIGraph_GetParamTable:1",
+    "test_node": "tests/native/test_AIGraph_GetParamTable.py::test_AIGraph_GetParamTable"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIGraph_GetParamTable-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "48e25600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "05f3b5c1c28b776be3b642f461236ae734663f96fbf56f7c25b6a310b21e6e75",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "48e25600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIGraph_GetParamTable:2",
+    "test_node": "tests/native/test_AIGraph_GetParamTable.py::test_AIGraph_GetParamTable"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIGraph_GetParamTable-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "84e1b0005730fa6fee575c7b309b204a8cf5d5a9aced6a75f21987d20c72e838",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "ffffff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIGraph_GetParamTable:3",
+    "test_node": "tests/native/test_AIGraph_GetParamTable.py::test_AIGraph_GetParamTable"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIGraph_GetParamTable-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d4de755c24f934741254e802781b3cc24bbeb143a811cad47d39042c334e8387",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "00000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIGraph_GetParamTable:4",
+    "test_node": "tests/native/test_AIGraph_GetParamTable.py::test_AIGraph_GetParamTable"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIGraph_GetParamTable-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bf96fd4f9eb6eaf1d74d2dc4d436e5b22bb35a37b42d66cc7335a0905fc44e7f",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 10990284,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIGraph_GetParamTable:5",
+    "test_node": "tests/native/test_AIGraph_GetParamTable.py::test_AIGraph_GetParamTable"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "836e6f85ee2ee2bcb8115e586f43fad37531df1707f04c8015d40406ddc8549d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:35:03Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5280832,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "ai",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void AIGraph_GetParamTable(void * task, void ** outParams)",
+  "source": "src/ai/AIGraph_GetParamTable.c",
+  "symbol": "AIGraph_GetParamTable"
+ }
+}

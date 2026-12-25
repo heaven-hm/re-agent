@@ -1,0 +1,763 @@
+{
+ "cases": [
+  {
+   "case_id": "test_GameMaterial_Close[idle]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5473560,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bf32522d94ed1324d2e5d4039e56dcee9b58eda29b40d0385efb1bc47677b279",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5473560,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GameMaterial_Close:0",
+    "test_node": "tests/native/test_GameMaterial_Close.py::test_GameMaterial_Close[idle]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GameMaterial_Close[unused_ptrs]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5473560,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5674088,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5674704,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5675320,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5675936,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5676552,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5677168,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5677784,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5678400,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5679016,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5679632,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5680248,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5680864,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5681480,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5682096,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5682712,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5683328,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5683944,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5684560,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5685176,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5685792,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5686408,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5687024,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5687640,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5688256,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5688872,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5689488,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5690104,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5690720,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5691336,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5691952,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5692568,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5693184,
+      "bytes": "1111000022220000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "50eac09d7061dd217024d106c779ce239ddc85a13c08fe3010d1d5d6e07f822b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5473560,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5674088,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5674704,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5675320,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5675936,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5676552,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5677168,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5677784,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5678400,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5679016,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5679632,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5680248,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5680864,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5681480,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5682096,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5682712,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5683328,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5683944,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5684560,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5685176,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5685792,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5686408,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5687024,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5687640,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5688256,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5688872,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5689488,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5690104,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5690720,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5691336,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5691952,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5692568,
+      "bytes": "1111000022220000"
+     },
+     {
+      "addr": 5693184,
+      "bytes": "1111000022220000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GameMaterial_Close:1",
+    "test_node": "tests/native/test_GameMaterial_Close.py::test_GameMaterial_Close[unused_ptrs]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GameMaterial_Close[flag0]-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5473560,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5674100,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b5db18eb2dc72fedd202b341b2a85e83181e02cd1d38837963267748f02999f3",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5473560,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5674100,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GameMaterial_Close:2",
+    "test_node": "tests/native/test_GameMaterial_Close.py::test_GameMaterial_Close[flag0]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GameMaterial_Close[flags_5_31]-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5473560,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5677180,
+      "bytes": "00"
+     },
+     {
+      "addr": 5693196,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4642754c8c9f8c7d9ecadf19d831790d91ff00bf91be8333e064fea2bd210432",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5473560,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5677180,
+      "bytes": "01"
+     },
+     {
+      "addr": 5693196,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GameMaterial_Close:3",
+    "test_node": "tests/native/test_GameMaterial_Close.py::test_GameMaterial_Close[flags_5_31]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GameMaterial_Close[all_flags]-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5473560,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5674100,
+      "bytes": "00"
+     },
+     {
+      "addr": 5674716,
+      "bytes": "00"
+     },
+     {
+      "addr": 5675332,
+      "bytes": "00"
+     },
+     {
+      "addr": 5675948,
+      "bytes": "00"
+     },
+     {
+      "addr": 5676564,
+      "bytes": "00"
+     },
+     {
+      "addr": 5677180,
+      "bytes": "00"
+     },
+     {
+      "addr": 5677796,
+      "bytes": "00"
+     },
+     {
+      "addr": 5678412,
+      "bytes": "00"
+     },
+     {
+      "addr": 5679028,
+      "bytes": "00"
+     },
+     {
+      "addr": 5679644,
+      "bytes": "00"
+     },
+     {
+      "addr": 5680260,
+      "bytes": "00"
+     },
+     {
+      "addr": 5680876,
+      "bytes": "00"
+     },
+     {
+      "addr": 5681492,
+      "bytes": "00"
+     },
+     {
+      "addr": 5682108,
+      "bytes": "00"
+     },
+     {
+      "addr": 5682724,
+      "bytes": "00"
+     },
+     {
+      "addr": 5683340,
+      "bytes": "00"
+     },
+     {
+      "addr": 5683956,
+      "bytes": "00"
+     },
+     {
+      "addr": 5684572,
+      "bytes": "00"
+     },
+     {
+      "addr": 5685188,
+      "bytes": "00"
+     },
+     {
+      "addr": 5685804,
+      "bytes": "00"
+     },
+     {
+      "addr": 5686420,
+      "bytes": "00"
+     },
+     {
+      "addr": 5687036,
+      "bytes": "00"
+     },
+     {
+      "addr": 5687652,
+      "bytes": "00"
+     },
+     {
+      "addr": 5688268,
+      "bytes": "00"
+     },
+     {
+      "addr": 5688884,
+      "bytes": "00"
+     },
+     {
+      "addr": 5689500,
+      "bytes": "00"
+     },
+     {
+      "addr": 5690116,
+      "bytes": "00"
+     },
+     {
+      "addr": 5690732,
+      "bytes": "00"
+     },
+     {
+      "addr": 5691348,
+      "bytes": "00"
+     },
+     {
+      "addr": 5691964,
+      "bytes": "00"
+     },
+     {
+      "addr": 5692580,
+      "bytes": "00"
+     },
+     {
+      "addr": 5693196,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "449e091cb588c23757e7b7015f82fbbf896854543f80eee3c67c192df0cc6940",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5473560,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 5674100,
+      "bytes": "01"
+     },
+     {
+      "addr": 5674716,
+      "bytes": "01"
+     },
+     {
+      "addr": 5675332,
+      "bytes": "01"
+     },
+     {
+      "addr": 5675948,
+      "bytes": "01"
+     },
+     {
+      "addr": 5676564,
+      "bytes": "01"
+     },
+     {
+      "addr": 5677180,
+      "bytes": "01"
+     },
+     {
+      "addr": 5677796,
+      "bytes": "01"
+     },
+     {
+      "addr": 5678412,
+      "bytes": "01"
+     },
+     {
+      "addr": 5679028,
+      "bytes": "01"
+     },
+     {
+      "addr": 5679644,
+      "bytes": "01"
+     },
+     {
+      "addr": 5680260,
+      "bytes": "01"
+     },
+     {
+      "addr": 5680876,
+      "bytes": "01"
+     },
+     {
+      "addr": 5681492,
+      "bytes": "01"
+     },
+     {
+      "addr": 5682108,
+      "bytes": "01"
+     },
+     {
+      "addr": 5682724,
+      "bytes": "01"
+     },
+     {
+      "addr": 5683340,
+      "bytes": "01"
+     },
+     {
+      "addr": 5683956,
+      "bytes": "01"
+     },
+     {
+      "addr": 5684572,
+      "bytes": "01"
+     },
+     {
+      "addr": 5685188,
+      "bytes": "01"
+     },
+     {
+      "addr": 5685804,
+      "bytes": "01"
+     },
+     {
+      "addr": 5686420,
+      "bytes": "01"
+     },
+     {
+      "addr": 5687036,
+      "bytes": "01"
+     },
+     {
+      "addr": 5687652,
+      "bytes": "01"
+     },
+     {
+      "addr": 5688268,
+      "bytes": "01"
+     },
+     {
+      "addr": 5688884,
+      "bytes": "01"
+     },
+     {
+      "addr": 5689500,
+      "bytes": "01"
+     },
+     {
+      "addr": 5690116,
+      "bytes": "01"
+     },
+     {
+      "addr": 5690732,
+      "bytes": "01"
+     },
+     {
+      "addr": 5691348,
+      "bytes": "01"
+     },
+     {
+      "addr": 5691964,
+      "bytes": "01"
+     },
+     {
+      "addr": 5692580,
+      "bytes": "01"
+     },
+     {
+      "addr": 5693196,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GameMaterial_Close:4",
+    "test_node": "tests/native/test_GameMaterial_Close.py::test_GameMaterial_Close[all_flags]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "d70857e8d8879bcbbf8f88a2018848ae0f5a9039445822f528e36d0c1ac18c5b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:39:02Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4227760,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void GameMaterial_Close(void)",
+  "source": "src/core/GameMaterial_Close.c",
+  "symbol": "GameMaterial_Close"
+ }
+}
