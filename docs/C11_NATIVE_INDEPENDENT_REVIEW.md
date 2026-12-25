@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1166 |
-| - oracle bucket | 1166 |
+| VERIFIED (total) | 1170 |
+| - oracle bucket | 1170 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1166 |
+| VERIFIED | 1170 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14068,6 +14068,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Single menu type and handler.
 - Notes: 
 
+### `ComputerStartup_Open` @ `0x004663D0`
+
+- Source: `src/menu/ComputerStartup_Open.c`
+- Test: `tests/native/test_ComputerStartup_Open.py::test_ComputerStartup_Open_registers_its_task_type_and_render_method`
+- Oracle provenance: Retail 004663D0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x90 and name 0x53F540 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x53F520, registers the draw event through Screen_GetDrawEvent (0x4E7530) with 0x466CF0 (ComputerStartup_Draw), slot 1 (0x466C90 ComputerStartup_Run) and slot 2 (0x466360 ComputerStartup_Delete), creates the render method at 0x5BDC54 through RenderMode_CreateMethod (0x4B0E70), pushes the mode, method and 0x466480 (ComputerStartup_Render) to RenderMode_SetMethod (0x4B0EC0) using Direct3D_GetRenderMode (0x4950E0) for the mode, and registers the primitive at 0x5BDC50 through Primitive_Register (0x4978D0) with the handler 0x466C60 (ComputerStartup_SortDraw) through Primitive_SetHandler (0x4978F0). The decompiled body built the slot types from uninitialised host locals, passed one argument to RenderMode_SetMethod where retail pushes three, and passed bare callbacks; the body now passes the 16-bit type global, the three arguments and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerStartup_Open.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7, the Direct3D render-mode global 0x005CA0E0 to mode 1 and render mode 1 active (id word plus used byte at 0x00A950A0 + 0x208 + 0x204), then compares the type global 0x0053F520, the method and primitive handles 0x005BDC54 / 0x005BDC50, the render-method and render-mode tables, the type-table fields and the handler rows/flags for slots 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail, the render-method and render-mode tables for the two natives that install a method
+- Side effects: TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerMenu_Init` @ `0x0046AB60`
+
+- Source: `src/menu/ComputerMenu_Init.c`
+- Test: `tests/native/test_ComputerMenu_Init.py::test_ComputerMenu_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0046AB60 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x3C and name 0x53FA08 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BDDA8, registers slot 0 (0x46ABE0 ComputerMenu_Create), slot 1 (0x46AC30 ComputerMenu_Run), slot 2 (0x46AE20 ComputerMenu_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46AE30 (ComputerMenu_Draw), then calls Alias_Set (0x4B12F0) with the COMPUTER and LOCAL:\computer strings at 0x53F9EC and 0x53F9F8. The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerMenu_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7 with an empty file-device table, then compares the type global 0x005BDDA8, the type-table fields and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail, the render-method and render-mode tables for the two natives that install a method
+- Side effects: TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerButtonItem_Init` @ `0x0046B510`
+
+- Source: `src/menu/ComputerButtonItem_Init.c`
+- Test: `tests/native/test_ComputerButtonItem_Init.py::test_ComputerButtonItem_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0046B510 calls MenuItem_GetType (0x505C80), pushes the parent, size 0x94 and name 0x53FD70 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BE2B4, registers slot 0 and slot 1 with 0x4D3710 (Task_Nothing), slot 2 with 0x46B5A0 (ComputerButtonItem_Delete), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x46B5C0 (ComputerButtonItem_Draw) and the list event through MenuItemTask_GetListEvent (0x504DF0) with 0x46B940 (ComputerItem_AddToList). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerButtonItem_Init.py seeds the menu-item type global 0x0054E720 to 0x0181, the list-event byte 0x0054E70B to 0x12 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BE2B4, the type-table fields and the handler rows/flags for slots 0, 1, 2, 7 and 0x12.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail, the render-method and render-mode tables for the two natives that install a method
+- Side effects: TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `TransparencyList_Init` @ `0x00531FA0`
+
+- Source: `src/transparencylist/TransparencyList_Init.c`
+- Test: `tests/native/test_TransparencyList_Init.py::test_TransparencyList_Init_registers_its_task_type_and_primitives`
+- Oracle provenance: Retail 00531FA0 loads the parent word from 0x54875C, pushes 0,0,parent,size 0x80 and name 0x54F8C4 to TaskType_New (0x401900) and stores the type at 0x54F884, registers slot 4 (0x532140 TransparencyList_Render) and slot 2 (0x531F60 TransparencyList_Delete), registers the primitives at 0x54F8A8 and 0x54F888 through Primitive_Register (0x4978D0) into 0xC28F90 and 0xC28F94, installs 0x532100 (TransparencyList_Start) as the handler of the second primitive through Primitive_SetHandler (0x4978F0), and pushes the mode, the first primitive handle and 0x532030 (TransparencyList_Draw) to RenderMode_SetMethod (0x4B0EC0) with the mode from Direct3D_GetRenderMode (0x4950E0). The decompiled body built the slot types from uninitialised host locals, passed one argument to RenderMode_SetMethod where retail pushes three, and passed bare callbacks; the body now passes the 16-bit type global, the three arguments and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_TransparencyList_Init.py seeds the parent type global 0x0054875C to 0x0181, the Direct3D render-mode global 0x005CA0E0 to mode 1, render mode 1 active, the two primitive name strings at 0x0054F8A8 and 0x0054F888 and an empty render-method table, then compares the type global 0x0054F884, the primitive handles 0x00C28F90 / 0x00C28F94, the render-method and render-mode tables, the type-table fields and the handler rows/flags for slots 2 and 4.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail, the render-method and render-mode tables for the two natives that install a method
+- Side effects: TaskType_New writes the type table; ComputerStartup_Open and TransparencyList_Init register render methods and render-mode entries; ComputerMenu_Init calls Alias_Set
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14170,7 +14218,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2563 retail-evidenced functions; only the entries
+1. Manually inspect the 2567 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
