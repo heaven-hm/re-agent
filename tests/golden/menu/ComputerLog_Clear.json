@@ -1,0 +1,99 @@
+{
+ "cases": [
+  {
+   "case_id": "test_delete_clear_and_shutdown-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020248,
+      "bytes": "5500"
+     },
+     {
+      "addr": 6020252,
+      "bytes": "001000000110000002100000031000000410000005100000061000000710000008100000091000000a1000000b1000000c1000000d1000000e1000000f100000101000001110000012100000131000001410000015100000161000001710000018100000191000001a1000001b1000001c1000001d1000001e1000001f100000201000002110000022100000231000002410000025100000261000002710000028100000291000002a1000002b1000002c1000002d1000002e1000002f10000030100000311000003210000033100000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11497168,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000"
+     },
+     {
+      "addr": 11497205,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "44381582fe27240a71fcbd809118b719ceabf44fda11845a79d4116bdaea4a6e",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6020248,
+      "bytes": "5500"
+     },
+     {
+      "addr": 6020252,
+      "bytes": "001000000110000002100000031000000410000005100000061000000710000008100000091000000a1000000b1000000c1000000d1000000e1000000f100000101000001110000012100000131000001410000015100000161000001710000018100000191000001a1000001b1000001c1000001d1000001e1000001f100000201000002110000022100000231000002410000025100000261000002710000028100000291000002a1000002b1000002c1000002d1000002e1000002f10000030100000311000003210000033100000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 11497168,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11497205,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerLog_Clear:0",
+    "test_node": "tests/igire/compmap_log_test.py::test_delete_clear_and_shutdown"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fc650fa0944c099e34f601f0a6cd792fdb9c278f2dff77a9078112c6f7174410",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:25:07Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "bf4cd29def30b3de3f38b0ded84e3f7d8878370a96bf5e495d6d69a3db4a8278",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@a4d4ba0bc"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4623824,
+  "arg_is_ptr": [],
+  "module": "menu",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void ComputerLog_Clear(void)",
+  "source": "src/menu/ComputerLog_Clear.c",
+  "symbol": "ComputerLog_Clear"
+ }
+}
