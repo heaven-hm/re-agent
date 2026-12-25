@@ -1,0 +1,134 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SoundGraph_Eval_soundgraph_interpolates_between_neighbours-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00002040000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "000000000000803f0000004000004040000080400000a0400000c0400000e040000000410000104100002041"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2690aee4a507afd8f4c3bb3b1852746b47728851ac8c7eec3a64e824e9f6bc4f",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432,
+     1048576000
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "000000000000803f0000004000004040000080400000a0400000c0400000e040000000410000104100002041"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundGraph_Eval:0",
+    "test_node": "tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_soundgraph_interpolates_between_neighbours"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SoundGraph_Eval_soundgraph_position_at_or_above_one_reads_the_last_node-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00002041000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "000000000000803f0000004000004040000080400000a0400000c0400000e040000000410000104100002041"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d3b4566b9a21aaf7d08eb977aad4dde029d3f5b891aa3909ba136882bea3f6e3",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432,
+     1065353216
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "000000000000803f0000004000004040000080400000a0400000c0400000e040000000410000104100002041"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundGraph_Eval:1",
+    "test_node": "tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_soundgraph_position_at_or_above_one_reads_the_last_node"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "6bbdfce37da9992836b9dcfddfb9a5947e615201c3aef78e837e79a0dcdbf419",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T17:20:29Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "295dfc24c7b25cfa9aaf4fa5ad3fac48ed651b4cc44de7e5c6c52f6a54dee80e",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@1d6563f3e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5140528,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "sound",
+  "nargs": 3,
+  "ret_mask": 0,
+  "signature": "void SoundGraph_Eval(float * floatPtr, const float * floatPtr2, float floatValue)",
+  "source": "src/sound/SoundGraph_Eval.c",
+  "symbol": "SoundGraph_Eval"
+ }
+}
