@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_CamTask_Init-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5568360,
+      "bytes": "00001111"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "95559a15317c101c09222323af018510166e22c967f3c9d81f760b36af242d6a",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5568360,
+      "bytes": "11111111"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CamTask_Init:0",
+    "test_node": "tests/native/test_CamTask_Init.py::test_CamTask_Init"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5e55aadac679432cf0a1f6f532abedbb2f69fb9dbbe1c195728b5f30b1fcc2a1",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T14:02:44Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9466bce74f07d29678c64215bdd6a787d4b5ed58b55d5ec4dd0ad401abf1e9f7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "c8aefba67b61709e15085df4b7ba05630166726a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5440032,
+  "arg_is_ptr": [],
+  "module": "camera",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void CamTask_Init(void)",
+  "source": "src/camera/CamTask_Init.c",
+  "symbol": "CamTask_Init"
+ }
+}

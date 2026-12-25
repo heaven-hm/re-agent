@@ -2,8 +2,8 @@
 
 **Machine-generated.** Regenerate with `python3 tools/gen_igire_test_audit.py --coverage-json build/reports/diff_function_coverage.json --junit-xml build/reports/junit.xml`; every figure below is computed from the working tree, the active native list generated from the retail executable, and the named test-session artifacts. Do not edit by hand.
 
-**Branch:** branch `swarm2700/tasktype-arity-batch1` at `6393326ea` - 6393326ea Activate QObj_Open via TaskType_New arity fix
-**Integration base:** `origin/develop` at `a27023847` (merge-base `198ff67e3`)
+**Branch:** branch `swarm2700/camtask-init-batch1` at `c8aefba67` - c8aefba67 Merge pull request #431 from heaven-hm/ci/strict-verify-gate-tree-token
+**Integration base:** `origin/develop` at `7047fecdf` (merge-base `c8aefba67`)
 **US oracle:** retail `IGI.EXE` v1.0, SHA-256 `dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01`
 **IGI-RE reference:** https://github.com/neonixmoddingteam/IGI-RE, audited commit `088950a517a18bfbb15c7dc6b28b09564f85c7d4`, GPL-2.0-or-later
 
@@ -14,10 +14,10 @@
 | Active C11 natives | 2704 | `build/gen/active_src_files.txt` |
 | Verified manifest entries | 440 (440 names, 440 addresses) | `tools/us_verified_*.txt`, `tools/x87_verified_functions.txt` |
 | Campaign targets | 1102 | `docs/igire_target_functions.json` |
-| `tests/native/test_*.py` files | 2716 | tree |
+| `tests/native/test_*.py` files | 2718 | tree |
 | `tests/modules/test_*.py` files | 60 | tree |
 | `tests/test_*.py` files | 99 | tree |
-| Test modules reaching the retail oracle | 2702 of 2875 | static scan of oracle entry points |
+| Test modules reaching the retail oracle | 2704 of 2877 | static scan of oracle entry points |
 
 ## Verified manifests: what actually backs each entry
 
@@ -62,28 +62,39 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 
 ## Files present on the integration base and absent here
 
-18 test files exist on the integration base and are absent from this branch: **7** per-function native tests and **11** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
+29 test files exist on the integration base and are absent from this branch: **17** per-function native tests and **12** test modules. None of them ever existed in this branch's history (`ever_committed_here` is false for all of them), so this branch did not delete them - they were added to the base after the branch point and are not integrated here. They are listed so the coverage gap is explicit rather than implied.
 
 | File | Kind | Introduced on base by |
 |---|---|---|
-| `tests/golden/anim/BoneObj_SetOrientation.json` | test module | dd6996ed5 Add golden vectors, abi rows, manual review and review records for the gate-fail batch 3 |
-| `tests/golden/device/Device_SetName.json` | test module | cde4a6025 Activate four gate-held natives with retail differential evidence |
-| `tests/golden/light/Light_PushPoint.json` | test module | cde4a6025 Activate four gate-held natives with retail differential evidence |
-| `tests/golden/menu/InputBox_SetText.json` | test module | 06342f58d Activate four gate-held menu list natives with retail evidence |
-| `tests/golden/menu/ListBox_AddItem.json` | test module | 06342f58d Activate four gate-held menu list natives with retail evidence |
-| `tests/golden/menu/PictureBox_AddItem.json` | test module | 06342f58d Activate four gate-held menu list natives with retail evidence |
-| `tests/golden/menu/TextBox_AddItem.json` | test module | 06342f58d Activate four gate-held menu list natives with retail evidence |
-| `tests/golden/misc/Path_StripExtension.json` | test module | 4445f8a1e Evidence for pointer-width batch 10: Path_StripExtension and Mtp_FindChunk |
-| `tests/golden/model/Model_SetAnimDir.json` | test module | cde4a6025 Activate four gate-held natives with retail differential evidence |
-| `tests/golden/model/Model_SetDir.json` | test module | cde4a6025 Activate four gate-held natives with retail differential evidence |
-| `tests/golden/render/Grid_Clear.json` | test module | dd6996ed5 Add golden vectors, abi rows, manual review and review records for the gate-fail batch 3 |
-| `tests/native/test_AIDetection_Add.py` | per-function test | 17e1736b5 tests: line-debt batch 10 — AIDetection_Add, Sound_AddTask, Random_Int |
-| `tests/native/test_BoneObj_SetOrientation.py` | per-function test | 266af73bd Activate BoneObj_SetOrientation and Grid_Clear from the gate-fail bucket with differential tests |
-| `tests/native/test_Grid_Clear.py` | per-function test | 0c5f40739 Fix the Grid_Clear fixture header so the pixel pointer sits at grid+0xC |
-| `tests/native/test_Light_PushPoint.py` | per-function test | cde4a6025 Activate four gate-held natives with retail differential evidence |
-| `tests/native/test_Path_StripExtension.py` | per-function test | c1208cfdb Pointer-width batch 10 (unbuilt): Path_StripExtension and Mtp_FindChunk bodies and tests |
-| `tests/native/test_Random_Int.py` | per-function test | 17e1736b5 tests: line-debt batch 10 — AIDetection_Add, Sound_AddTask, Random_Int |
-| `tests/native/test_Sound_AddTask.py` | per-function test | 17e1736b5 tests: line-debt batch 10 — AIDetection_Add, Sound_AddTask, Random_Int |
+| `tests/golden/anim/BoneObj_LerpVec.json` | test module | fffc78266 x87 body-float batch 15 proj30: six verified natives |
+| `tests/golden/cutscene/CutScene_UnwrapAngles.json` | test module | fffc78266 x87 body-float batch 15 proj30: six verified natives |
+| `tests/golden/display/Display_Snapshot.json` | test module | b7086438a Activate Display_Snapshot and HumanAI_SendSimple stack-struct natives |
+| `tests/golden/fadeout/FadeOut_Init.json` | test module | 2853bfd49 Record the four slice 5 handler-registration activations as VERIFIED with golden vectors |
+| `tests/golden/fx/BandFilter_SetColor.json` | test module | fffc78266 x87 body-float batch 15 proj30: six verified natives |
+| `tests/golden/fx/Rain_Init.json` | test module | 2853bfd49 Record the four slice 5 handler-registration activations as VERIFIED with golden vectors |
+| `tests/golden/human/HumanAI_SendSimple.json` | test module | b7086438a Activate Display_Snapshot and HumanAI_SendSimple stack-struct natives |
+| `tests/golden/menu/ComputerMap_InBounds.json` | test module | fffc78266 x87 body-float batch 15 proj30: six verified natives |
+| `tests/golden/misc/PushButton_Init.json` | test module | 2853bfd49 Record the four slice 5 handler-registration activations as VERIFIED with golden vectors |
+| `tests/golden/render/TerrainMesh_SetFog.json` | test module | fffc78266 x87 body-float batch 15 proj30: six verified natives |
+| `tests/golden/screen/Screen_Init.json` | test module | 2853bfd49 Record the four slice 5 handler-registration activations as VERIFIED with golden vectors |
+| `tests/golden/vehicle/CarAI_IsNear.json` | test module | fffc78266 x87 body-float batch 15 proj30: six verified natives |
+| `tests/native/test_BandFilter_SetColor.py` | per-function test | fffc78266 x87 body-float batch 15 proj30: six verified natives |
+| `tests/native/test_BoneObj_LerpVec.py` | per-function test | fffc78266 x87 body-float batch 15 proj30: six verified natives |
+| `tests/native/test_CarAI_IsNear.py` | per-function test | fffc78266 x87 body-float batch 15 proj30: six verified natives |
+| `tests/native/test_ComputerMap_InBounds.py` | per-function test | fffc78266 x87 body-float batch 15 proj30: six verified natives |
+| `tests/native/test_CutScene_UnwrapAngles.py` | per-function test | fffc78266 x87 body-float batch 15 proj30: six verified natives |
+| `tests/native/test_Display_Snapshot.py` | per-function test | b7086438a Activate Display_Snapshot and HumanAI_SendSimple stack-struct natives |
+| `tests/native/test_FadeOutEnd_New.py` | per-function test | 0c8067c0e test: dedicated Task_New wrapper scenarios for five debt-register natives; refresh scenario parity |
+| `tests/native/test_FadeOut_Init.py` | per-function test | 413290e7b Satisfy bridge expression rules for Rain_Init and Screen_Init; fix slot expectations |
+| `tests/native/test_Flow_New.py` | per-function test | 0c8067c0e test: dedicated Task_New wrapper scenarios for five debt-register natives; refresh scenario parity |
+| `tests/native/test_Game_New.py` | per-function test | 0c8067c0e test: dedicated Task_New wrapper scenarios for five debt-register natives; refresh scenario parity |
+| `tests/native/test_GlowTask_New.py` | per-function test | 0c8067c0e test: dedicated Task_New wrapper scenarios for five debt-register natives; refresh scenario parity |
+| `tests/native/test_HumanAI_SendSimple.py` | per-function test | b7086438a Activate Display_Snapshot and HumanAI_SendSimple stack-struct natives |
+| `tests/native/test_PushButton_Init.py` | per-function test | 806a5ddca Recover four more extraOutVar handler-registration natives (slice 5) |
+| `tests/native/test_Rain_Init.py` | per-function test | 806a5ddca Recover four more extraOutVar handler-registration natives (slice 5) |
+| `tests/native/test_Screen_Init.py` | per-function test | 413290e7b Satisfy bridge expression rules for Rain_Init and Screen_Init; fix slot expectations |
+| `tests/native/test_SoundSys_NewController.py` | per-function test | 0c8067c0e test: dedicated Task_New wrapper scenarios for five debt-register natives; refresh scenario parity |
+| `tests/native/test_TerrainMesh_SetFog.py` | per-function test | fffc78266 x87 body-float batch 15 proj30: six verified natives |
 
 ## Test modules in this tree
 
@@ -91,8 +102,8 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 |---|---:|---:|---:|
 | `(root)` | 99 | 99 | 42 |
 | `modules` | 60 | 60 | 60 |
-| `native` | 2716 | 2716 | 2600 |
-| **total** | **2875** | **2875** | **2702** |
+| `native` | 2718 | 2718 | 2602 |
+| **total** | **2877** | **2877** | **2704** |
 
 <details><summary>Per-module inventory (every <code>tests/**/test_*.py</code> in the tree)</summary>
 
@@ -475,6 +486,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Cabinet_SetSearched.py` | 1 | 1 | yes |
 | `tests/native/test_Cabinet_Use.py` | 1 | 1 | yes |
 | `tests/native/test_CamTask_GetType.py` | 1 | 1 | yes |
+| `tests/native/test_CamTask_Init.py` | 1 | 1 | yes |
 | `tests/native/test_CamTask_Shutdown.py` | 1 | 1 | yes |
 | `tests/native/test_CameraBase_Create.py` | 1 | 1 | yes |
 | `tests/native/test_CameraBase_Delete.py` | 1 | 1 | yes |
@@ -1079,6 +1091,7 @@ _No JUnit report supplied: run the suite with `--junitxml=build/reports/junit.xm
 | `tests/native/test_Graph_ClearNodes.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_Close.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_Delete.py` | 1 | 1 | yes |
+| `tests/native/test_Graph_Find.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_GetAllocEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_GetLoadEvent.py` | 1 | 1 | yes |
 | `tests/native/test_Graph_GetNode.py` | 1 | 1 | yes |

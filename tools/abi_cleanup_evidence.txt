@@ -1056,3 +1056,4 @@ PictureBox_AddItem	0x0041B870	cdecl	c3 at 0x0041B8D3 -- `ret` with no immediate,
 TextBox_AddItem	0x0041B290	cdecl	c3 at 0x0041B300 -- `ret` with no immediate, cdecl (void TextBox_AddItem(const char * text2, int intValue))
 QObj_Open	0x004D9730	cdecl	ret at 0x004D97A1 -- plain ret, caller pops arguments
 Graph_Find	0x004F9290	cdecl	ret at 0x004F92D4 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+CamTask_Init	0x00530220	cdecl	ret with no immediate -- caller pops arguments

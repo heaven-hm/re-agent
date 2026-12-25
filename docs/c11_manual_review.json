@@ -24194,6 +24194,27 @@
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
    "reviewed_at": "2026-12-25"
+  },
+  "CamTask_Init": {
+   "test_node": "tests/native/test_CamTask_Init.py::test_CamTask_Init",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00530220: US retail 0x00530220 CamTask_Init: calls Task_GetRootType, then TaskType_New with five stack arguments and stores the result..",
+   "fixture_provenance": "Seeds the CamTask result global 0x0054F768 and guards it against zeroed state.",
+   "observables": [
+    "CamTask_Init writes the new task type through 0x0054F768; retail and C11 executions are compared."
+   ],
+   "side_effects": [
+    "resolves the root task type and creates the camera task type with five stack arguments."
+   ],
+   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest().",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-24"
   }
  },
  "reviewed_at": "2026-12-25",
