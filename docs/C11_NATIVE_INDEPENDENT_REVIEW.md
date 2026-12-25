@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1143 |
-| - oracle bucket | 1143 |
+| VERIFIED (total) | 1149 |
+| - oracle bucket | 1149 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1143 |
+| VERIFIED | 1149 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13792,6 +13792,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One append after one existing row.
 - Notes: 
 
+### `AnimData_Copy` @ `0x004F3630`
+
+- Source: `src/anim/AnimData_Copy.c`
+- Test: `tests/native/test_AnimData_Copy.py::test_AnimData_Copy`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3630: retail at 0x004F3630 writes task+0x20150 into the buffer head, copies 0x22 dwords from task+0x6C into buffer+4 and 0x8000 dwords from task+0xF4 into buffer+0x8C with rep movsd (three instructions covering 0x208C buffer bytes), then returns.
+- Fixture provenance: tests/native/test_AnimData_Copy.py seeds a 0x21000-byte AnimTask filled with 0xCC (its three source dwords pinned to 0x11111111/0x22222222/0x33333333) and a 0x21000-byte AnimData buffer filled with 0xDD, then passes the buffer through a pointer slot.
+- Observables compared: the whole 0x21000-byte AnimData buffer for byte for byte versus retail, the whole 0x21000-byte AnimTask for byte for byte versus retail (it must be unchanged), the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the three source blocks land at the buffer head, +4 and +0x8C, and nothing else in either 0x21000-byte region changes
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the copy went through raw integer locals).
+
+### `AnimData_Paste` @ `0x004F3670`
+
+- Source: `src/anim/AnimData_Paste.c`
+- Test: `tests/native/test_AnimData_Paste.py::test_AnimData_Paste`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3670: retail at 0x004F3670 reads the buffer head into task+0x20150, copies 0x22 dwords from buffer+4 into task+0x6C and 0x8000 dwords from buffer+0x8C into task+0xF4 with rep movsd (three instructions covering 0x2008C task bytes), then returns.
+- Fixture provenance: tests/native/test_AnimData_Paste.py seeds a 0x21000-byte AnimData buffer filled with 0xCC (its head and two block heads pinned to 0x33333333/0x11111111/0x22222222) and a 0x21000-byte AnimTask filled with 0xDD, then passes the buffer through a pointer slot.
+- Observables compared: the whole 0x21000-byte AnimTask for byte for byte versus retail, the whole 0x21000-byte AnimData buffer for byte for byte versus retail (it must be unchanged), the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the three buffer blocks land at task+0x20150, +0x6C and +0xF4, and nothing else in either 0x21000-byte region changes
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the copy went through raw integer locals).
+
+### `SectorObject_WorldAdd` @ `0x004DE970`
+
+- Source: `src/object/SectorObject_WorldAdd.c`
+- Test: `tests/native/test_SectorObject_WorldAdd.py::test_SectorObject_WorldAdd_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DE970: .
+- Fixture provenance: Seeds World_GetEvent0 at 0x00548176 with a non-zero event byte, the 0x00A96AE0 handler slot, two carriers at +0xe8 and +0x148 each pointing at a head, and a caller data slot; a second case leaves both lists empty.
+- Observables compared: the handler receives each list head with the caller data pointer, the +0xe8 list first and the +0x148 list second, and nothing is called when both lists are empty.
+- Side effects: walks the +0xe8 carrier list and the +0x148 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent0&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SectorObject_WorldRemove` @ `0x004DEA80`
+
+- Source: `src/object/SectorObject_WorldRemove.c`
+- Test: `tests/native/test_SectorObject_WorldRemove.py::test_SectorObject_WorldRemove_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DEA80: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a zeroed sector for Sector_RemoveAllObjects, two carriers at +0x148 and +0xe8 each pointing at a head, and a caller data slot; a second case leaves both lists empty.
+- Observables compared: the handler receives each list head with the caller data pointer, the +0x148 list first and the +0xe8 list second, after Sector_RemoveAllObjects ran on the sector.
+- Side effects: calls Sector_RemoveAllObjects(sector), then walks the +0x148 carrier list and the +0xe8 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SectorInteriorObject_WorldRemove` @ `0x004DED30`
+
+- Source: `src/world/SectorInteriorObject_WorldRemove.c`
+- Test: `tests/native/test_SectorInteriorObject_WorldRemove.py::test_SectorInteriorObject_WorldRemove_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DED30: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a world pointer in the caller data slot and a node at +0x50 for DynCube_Remove; a second case leaves both lists empty.
+- Observables compared: the handler receives the +8 list head and the +0xe8 list head with the caller data pointer, and the object is removed from the sector and the DynCube before the walk.
+- Side effects: calls Sector_RemoveObject(obj) and DynCube_Remove(*dataPtr, obj), then walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `EditRigidObj_Deactivate` @ `0x004F3240`
+
+- Source: `src/editrigidobj/EditRigidObj_Deactivate.c`
+- Test: `tests/native/test_EditRigidObj_Deactivate.py::test_EditRigidObj_Deactivate_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3240: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a +0x50 node for DynCube_Remove, a world pointer in the message slot and a non-zero +0x198; a second case leaves both lists empty.
+- Observables compared: the handler receives the +8 list head and the +0xe8 list head with the message pointer, then the object is removed from the sector and the DynCube and +0x198 is cleared.
+- Side effects: walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack with the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c], then calls Sector_RemoveObject(obj), DynCube_Remove(*msg, obj) and clears obj+0x198.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13894,7 +13966,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2540 retail-evidenced functions; only the entries
+1. Manually inspect the 2546 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
