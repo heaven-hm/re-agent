@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 950 |
-| - oracle bucket | 950 |
+| VERIFIED (total) | 964 |
+| - oracle bucket | 964 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 950 |
+| VERIFIED | 964 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11452,6 +11452,174 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `HumanCamera_MovementControlInput` @ `0x00483390`
+
+- Source: `src/human/HumanCamera_MovementControlInput.c`
+- Test: `tests/native/test_HumanCamera_MovementControlInput.py::test_HumanCamera_MovementControlInput_adjusts_camera_distance_pitch_and_yaw`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00483390, executed in the Unicorn oracle.
+- Fixture provenance: A camera with pitch, yaw, distance and limit floats, a zeroed profile index and seeded movement-rate globals.
+- Observables compared: camera pitch, yaw, distance and limit
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `PatrolPath_Find` @ `0x00453840`
+
+- Source: `src/patrolpath/PatrolPath_Find.c`
+- Test: `tests/native/test_PatrolPath_Find.py::test_PatrolPath_Find`
+- Oracle provenance: US retail 0x00453840: mov eax,[0x5bda70]; mov esi,[eax]; test esi,esi; je -> xor eax,eax; loop: push eax; call 0x453870 (PatrolPath_FromNode, eax-0x20); mov ecx,[eax+0x28]; cmp ecx,item_id; je -> return eax; mov eax,esi; mov esi,[esi]; test esi,esi; jne loop; return 0.
+- Fixture provenance: A three-node list (NODE1->NODE2->NODE3, NODE3 next 0) seeded at 0x00B00120/0x00B00220/0x00B00320 with id words at node+8 (path+0x28) for the three nodes, the head pointer 0x00B00120 in global 0x005BDA70 and item ids 0x2A, 0x2B and 0x99; the watch covers the three nodes' first 0x10 bytes.
+- Observables compared: eax (the matched path address or null) versus retail, the three node blocks byte for byte
+- Side effects: none: the body only reads the node list
+- Test result: 3 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded.
+- Limitations: The walk stops when a node's own next word is zero, so the last node is never matched; the third node exists only to keep the second node reachable.
+- Notes: The decompiled body stored the head as a host pointer (implicit-int-to-ptr-assign) and dereferenced the next node through it; the body now keeps guest addresses and translates each node through igi_ptr before calling PatrolPath_FromNode. The declared name-override locals are kept and the digest re-blessed for the bridge's rewritten form.
+
+### `Car_ReadKeys` @ `0x0042F8A0`
+
+- Source: `src/vehicle/Car_ReadKeys.c`
+- Test: `tests/native/test_Car_ReadKeys.py::test_Car_ReadKeys_reads_steering_tap_and_clamp_keys`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0042F8A0, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the keyboard state bytes at 0x00C28C60..0x00C28DA0: no keys, steering + a tap byte, and the two clamped steering branches with the car's 0x730 float set to 0.0 and 1.0.
+- Observables compared: steering output words at the input struct, keyboard state block, car object memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Plane_ReadKeys` @ `0x00434A80`
+
+- Source: `src/vehicle/Plane_ReadKeys.c`
+- Test: `tests/native/test_Plane_ReadKeys.py::test_Plane_ReadKeys_reads_steering_tap_and_clamp_keys`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00434A80, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the keyboard state bytes at 0x00C28C60..0x00C28DA0: no keys, a full steering and tap set, and the two clamped steering branches with the plane's 0x730 float set to 0.0 and 2.0.
+- Observables compared: steering and control output words at the input struct, keyboard state block, plane object memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Heli_ReadKeys` @ `0x00432C10`
+
+- Source: `src/vehicle/Heli_ReadKeys.c`
+- Test: `tests/native/test_Heli_ReadKeys.py::test_Heli_ReadKeys_reads_steering_tap_and_cyclic_keys`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00432C10, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the keyboard state bytes at 0x00C28C60..0x00C28DA0: no keys, a single tap key with the second block enabled, and the all-keys cyclic set ending on the 0x6d tap.
+- Observables compared: steering and cyclic output words at the input struct, keyboard state block, heli object memory
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `GuardGenerator_ComputerEvent` @ `0x00488560`
+
+- Source: `src/ai/GuardGenerator_ComputerEvent.c`
+- Test: `tests/native/test_GuardGenerator_ComputerEvent.py::test_GuardGenerator_ComputerEvent_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00488560: 00488560  8b442404                 mov eax, dword ptr [esp + 4]; 00488564  8a4872                   mov cl, byte ptr [eax + 0x72]; 00488567  84c9                     test cl, cl; 00488569  747c                     je 0x4885e7; 0048856b  56                       push esi; 0048856c  8b7008                   mov esi, dword ptr [eax + 8]; 0048856f  833e00                   cmp dword ptr [esi], 0; 00488572  7472                     je 0x4885e6; 00488574  85f6                     test esi, esi; 00488576  746e                     je 0x4885e6; 00488578  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 0048857e  57                       push edi; 0048857f  8b7c2410                 mov edi, dword ptr [esp + 0x10]; 00488583  8b16                     mov edx, dword ptr [esi]; 00488585  85d2                     test edx, edx; 00488587  740a                     je 0x488593; 00488589  8b02                     mov eax, dword ptr [edx]; 0048858b  f7d8                     neg eax; 0048858d  1bc0                     sbb eax, eax; 0048858f  23c2                     and eax, edx; 00488591  eb02                     jmp 0x488595; 00488593  33c0                     xor eax, eax; 00488595  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 0048859c  41                       inc ecx; 0048859d  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004885a3  e8e8f7fdff               call 0x467d90; 004885a8  25ff000000               and eax, 0xff; 004885ad  33c9                     xor ecx, ecx; 004885af  668b4e1c                 mov cx, word ptr [esi + 0x1c]; 004885b3  8d0440                   lea eax, [eax + eax*2]; 004885b6  c1e007                   shl eax, 7; 004885b9  03c1                     add eax, ecx; 004885bb  8b0485e06aa900           mov eax, dword ptr [eax*4 + 0xa96ae0]; 004885c2  85c0                     test eax, eax; 004885c4  7407                     je 0x4885cd; 004885c6  57                       push edi; 004885c7  56                       push esi; 004885c8  ffd0                     call eax; 004885ca  83c408                   add esp, 8; 004885cd  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 004885d3  49                       dec ecx; 004885d4  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004885da  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 004885e1  85f6                     test esi, esi; 004885e3  759e                     jne 0x488583; 004885e5  5f                       pop edi; 004885e6  5e                       pop esi; 004885e7  c3                       ret.
+- Fixture provenance: Seeds ComputerObject_GetEvent0 at 0x0053F582 with a non-0xFF event byte, the +0x72 enable byte on the object, the 0x00A96AE0 handler slot, and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest; the +0x72 byte gates the walk.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `ConditionalContainer_ComputerEvent` @ `0x004877D0`
+
+- Source: `src/sound/ConditionalContainer_ComputerEvent.c`
+- Test: `tests/native/test_ConditionalContainer_ComputerEvent.py::test_ConditionalContainer_ComputerEvent_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004877D0: 004877d0  8b442404                 mov eax, dword ptr [esp + 4]; 004877d4  8a8812010000             mov cl, byte ptr [eax + 0x112]; 004877da  84c9                     test cl, cl; 004877dc  747c                     je 0x48785a; 004877de  56                       push esi; 004877df  8b7008                   mov esi, dword ptr [eax + 8]; 004877e2  833e00                   cmp dword ptr [esi], 0; 004877e5  7472                     je 0x487859; 004877e7  85f6                     test esi, esi; 004877e9  746e                     je 0x487859; 004877eb  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 004877f1  57                       push edi; 004877f2  8b7c2410                 mov edi, dword ptr [esp + 0x10]; 004877f6  8b16                     mov edx, dword ptr [esi]; 004877f8  85d2                     test edx, edx; 004877fa  740a                     je 0x487806; 004877fc  8b02                     mov eax, dword ptr [edx]; 004877fe  f7d8                     neg eax; 00487800  1bc0                     sbb eax, eax; 00487802  23c2                     and eax, edx; 00487804  eb02                     jmp 0x487808; 00487806  33c0                     xor eax, eax; 00487808  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 0048780f  41                       inc ecx; 00487810  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00487816  e87505feff               call 0x467d90; 0048781b  25ff000000               and eax, 0xff; 00487820  33c9                     xor ecx, ecx; 00487822  668b4e1c                 mov cx, word ptr [esi + 0x1c]; 00487826  8d0440                   lea eax, [eax + eax*2]; 00487829  c1e007                   shl eax, 7; 0048782c  03c1                     add eax, ecx; 0048782e  8b0485e06aa900           mov eax, dword ptr [eax*4 + 0xa96ae0]; 00487835  85c0                     test eax, eax; 00487837  7407                     je 0x487840; 00487839  57                       push edi; 0048783a  56                       push esi; 0048783b  ffd0                     call eax; 0048783d  83c408                   add esp, 8; 00487840  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00487846  49                       dec ecx; 00487847  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 0048784d  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 00487854  85f6                     test esi, esi; 00487856  759e                     jne 0x4877f6; 00487858  5f                       pop edi; 00487859  5e                       pop esi; 0048785a  c3                       ret.
+- Fixture provenance: Seeds ComputerObject_GetEvent0 at 0x0053F582, the +0x112 enable byte, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest; the +0x112 byte gates the walk.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `ConditionalContainer_WorldAdd` @ `0x00487A70`
+
+- Source: `src/sound/ConditionalContainer_WorldAdd.c`
+- Test: `tests/native/test_ConditionalContainer_WorldAdd.py::test_ConditionalContainer_WorldAdd_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00487A70: 00487a70  53                       push ebx; 00487a71  8b5c2408                 mov ebx, dword ptr [esp + 8]; 00487a75  8a8310010000             mov al, byte ptr [ebx + 0x110]; 00487a7b  84c0                     test al, al; 00487a7d  0f8491000000             je 0x487b14; 00487a83  8a8312010000             mov al, byte ptr [ebx + 0x112]; 00487a89  84c0                     test al, al; 00487a8b  0f8583000000             jne 0x487b14; 00487a91  56                       push esi; 00487a92  8b7308                   mov esi, dword ptr [ebx + 8]; 00487a95  833e00                   cmp dword ptr [esi], 0; 00487a98  7472                     je 0x487b0c; 00487a9a  85f6                     test esi, esi; 00487a9c  746e                     je 0x487b0c; 00487a9e  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00487aa4  57                       push edi; 00487aa5  8b7c2414                 mov edi, dword ptr [esp + 0x14]; 00487aa9  8b16                     mov edx, dword ptr [esi]; 00487aab  85d2                     test edx, edx; 00487aad  740a                     je 0x487ab9; 00487aaf  8b02                     mov eax, dword ptr [edx]; 00487ab1  f7d8                     neg eax; 00487ab3  1bc0                     sbb eax, eax; 00487ab5  23c2                     and eax, edx; 00487ab7  eb02                     jmp 0x487abb; 00487ab9  33c0                     xor eax, eax; 00487abb  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 00487ac2  41                       inc ecx; 00487ac3  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00487ac9  e8426f0400               call 0x4cea10; 00487ace  25ff000000               and eax, 0xff; 00487ad3  33c9                     xor ecx, ecx; 00487ad5  668b4e1c                 mov cx, word ptr [esi + 0x1c]; 00487ad9  8d0440                   lea eax, [eax + eax*2]; 00487adc  c1e007                   shl eax, 7; 00487adf  03c1                     add eax, ecx; 00487ae1  8b0485e06aa900           mov eax, dword ptr [eax*4 + 0xa96ae0]; 00487ae8  85c0                     test eax, eax; 00487aea  7407                     je 0x487af3; 00487aec  57                       push edi; 00487aed  56                       push esi; 00487aee  ffd0                     call eax; 00487af0  83c408                   add esp, 8; 00487af3  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00487af9  49                       dec ecx; 00487afa  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00487b00  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 00487b07  85f6                     test esi, esi; 00487b09  759e                     jne 0x487aa9; 00487b0b  5f                       pop edi; 00487b0c  c6831201000001           mov byte ptr [ebx + 0x112], 1; 00487b13  5e                       pop esi; 00487b14  5b                       pop ebx; 00487b15  c3                       ret.
+- Fixture provenance: Seeds World_GetEvent0 at 0x00548176, the +0x110 enable byte and a clear +0x112 guard byte, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; the +0x112 guard is set to 1 when the +0x110 byte is set.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then sets the +0x112 byte.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `ConditionalContainer_WorldRemove` @ `0x00487B20`
+
+- Source: `src/sound/ConditionalContainer_WorldRemove.c`
+- Test: `tests/native/test_ConditionalContainer_WorldRemove.py::test_ConditionalContainer_WorldRemove_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00487B20: 00487b20  53                       push ebx; 00487b21  8b5c2408                 mov ebx, dword ptr [esp + 8]; 00487b25  8a8312010000             mov al, byte ptr [ebx + 0x112]; 00487b2b  84c0                     test al, al; 00487b2d  0f8483000000             je 0x487bb6; 00487b33  56                       push esi; 00487b34  8b7308                   mov esi, dword ptr [ebx + 8]; 00487b37  833e00                   cmp dword ptr [esi], 0; 00487b3a  7472                     je 0x487bae; 00487b3c  85f6                     test esi, esi; 00487b3e  746e                     je 0x487bae; 00487b40  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00487b46  57                       push edi; 00487b47  8b7c2414                 mov edi, dword ptr [esp + 0x14]; 00487b4b  8b16                     mov edx, dword ptr [esi]; 00487b4d  85d2                     test edx, edx; 00487b4f  740a                     je 0x487b5b; 00487b51  8b02                     mov eax, dword ptr [edx]; 00487b53  f7d8                     neg eax; 00487b55  1bc0                     sbb eax, eax; 00487b57  23c2                     and eax, edx; 00487b59  eb02                     jmp 0x487b5d; 00487b5b  33c0                     xor eax, eax; 00487b5d  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 00487b64  41                       inc ecx; 00487b65  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00487b6b  e8b06e0400               call 0x4cea20; 00487b70  25ff000000               and eax, 0xff; 00487b75  33c9                     xor ecx, ecx; 00487b77  668b4e1c                 mov cx, word ptr [esi + 0x1c]; 00487b7b  8d0440                   lea eax, [eax + eax*2]; 00487b7e  c1e007                   shl eax, 7; 00487b81  03c1                     add eax, ecx; 00487b83  8b0485e06aa900           mov eax, dword ptr [eax*4 + 0xa96ae0]; 00487b8a  85c0                     test eax, eax; 00487b8c  7407                     je 0x487b95; 00487b8e  57                       push edi; 00487b8f  56                       push esi; 00487b90  ffd0                     call eax; 00487b92  83c408                   add esp, 8; 00487b95  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00487b9b  49                       dec ecx; 00487b9c  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00487ba2  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 00487ba9  85f6                     test esi, esi; 00487bab  759e                     jne 0x487b4b; 00487bad  5f                       pop edi; 00487bae  c6831201000000           mov byte ptr [ebx + 0x112], 0; 00487bb5  5e                       pop esi; 00487bb6  5b                       pop ebx; 00487bb7  c3                       ret.
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, the +0x112 guard byte, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; the +0x112 guard is cleared to 0 after the walk.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then clears the +0x112 byte.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `GuardGenerator_WorldAdd` @ `0x00487D90`
+
+- Source: `src/ai/GuardGenerator_WorldAdd.c`
+- Test: `tests/native/test_GuardGenerator_WorldAdd.py::test_GuardGenerator_WorldAdd_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00487D90: 00487d90  8b442404                 mov eax, dword ptr [esp + 4]; 00487d94  56                       push esi; 00487d95  8b7008                   mov esi, dword ptr [eax + 8]; 00487d98  833e00                   cmp dword ptr [esi], 0; 00487d9b  7472                     je 0x487e0f; 00487d9d  85f6                     test esi, esi; 00487d9f  746e                     je 0x487e0f; 00487da1  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00487da7  57                       push edi; 00487da8  8b7c2410                 mov edi, dword ptr [esp + 0x10]; 00487dac  8b16                     mov edx, dword ptr [esi]; 00487dae  85d2                     test edx, edx; 00487db0  740a                     je 0x487dbc; 00487db2  8b02                     mov eax, dword ptr [edx]; 00487db4  f7d8                     neg eax; 00487db6  1bc0                     sbb eax, eax; 00487db8  23c2                     and eax, edx; 00487dba  eb02                     jmp 0x487dbe; 00487dbc  33c0                     xor eax, eax; 00487dbe  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 00487dc5  41                       inc ecx; 00487dc6  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00487dcc  e83f6c0400               call 0x4cea10; 00487dd1  25ff000000               and eax, 0xff; 00487dd6  33d2                     xor edx, edx; 00487dd8  668b561c                 mov dx, word ptr [esi + 0x1c]; 00487ddc  8d0c40                   lea ecx, [eax + eax*2]; 00487ddf  c1e107                   shl ecx, 7; 00487de2  03ca                     add ecx, edx; 00487de4  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 00487deb  85c0                     test eax, eax; 00487ded  7407                     je 0x487df6; 00487def  57                       push edi; 00487df0  56                       push esi; 00487df1  ffd0                     call eax; 00487df3  83c408                   add esp, 8; 00487df6  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00487dfc  49                       dec ecx; 00487dfd  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00487e03  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 00487e0a  85f6                     test esi, esi; 00487e0c  759e                     jne 0x487dac; 00487e0e  5f                       pop edi; 00487e0f  5e                       pop esi; 00487e10  c3                       ret.
+- Fixture provenance: Seeds World_GetEvent0 at 0x00548176, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `GuardGenerator_WorldRemove` @ `0x00487E20`
+
+- Source: `src/ai/GuardGenerator_WorldRemove.c`
+- Test: `tests/native/test_GuardGenerator_WorldRemove.py::test_GuardGenerator_WorldRemove_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00487E20: 00487e20  8b442404                 mov eax, dword ptr [esp + 4]; 00487e24  56                       push esi; 00487e25  8b7008                   mov esi, dword ptr [eax + 8]; 00487e28  833e00                   cmp dword ptr [esi], 0; 00487e2b  7472                     je 0x487e9f; 00487e2d  85f6                     test esi, esi; 00487e2f  746e                     je 0x487e9f; 00487e31  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00487e37  57                       push edi; 00487e38  8b7c2410                 mov edi, dword ptr [esp + 0x10]; 00487e3c  8b16                     mov edx, dword ptr [esi]; 00487e3e  85d2                     test edx, edx; 00487e40  740a                     je 0x487e4c; 00487e42  8b02                     mov eax, dword ptr [edx]; 00487e44  f7d8                     neg eax; 00487e46  1bc0                     sbb eax, eax; 00487e48  23c2                     and eax, edx; 00487e4a  eb02                     jmp 0x487e4e; 00487e4c  33c0                     xor eax, eax; 00487e4e  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 00487e55  41                       inc ecx; 00487e56  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00487e5c  e8bf6b0400               call 0x4cea20; 00487e61  25ff000000               and eax, 0xff; 00487e66  33d2                     xor edx, edx; 00487e68  668b561c                 mov dx, word ptr [esi + 0x1c]; 00487e6c  8d0c40                   lea ecx, [eax + eax*2]; 00487e6f  c1e107                   shl ecx, 7; 00487e72  03ca                     add ecx, edx; 00487e74  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 00487e7b  85c0                     test eax, eax; 00487e7d  7407                     je 0x487e86; 00487e7f  57                       push edi; 00487e80  56                       push esi; 00487e81  ffd0                     call eax; 00487e83  83c408                   add esp, 8; 00487e86  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00487e8c  49                       dec ecx; 00487e8d  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00487e93  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 00487e9a  85f6                     test esi, esi; 00487e9c  759e                     jne 0x487e3c; 00487e9e  5f                       pop edi; 00487e9f  5e                       pop esi; 00487ea0  c3                       ret.
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `MagicObjContainer_Event` @ `0x004E0890`
+
+- Source: `src/object/MagicObjContainer_Event.c`
+- Test: `tests/native/test_MagicObjContainer_Event.py::test_MagicObjContainer_Event_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E0890: 004e0890  8b442404                 mov eax, dword ptr [esp + 4]; 004e0894  56                       push esi; 004e0895  8b7008                   mov esi, dword ptr [eax + 8]; 004e0898  833e00                   cmp dword ptr [esi], 0; 004e089b  7472                     je 0x4e090f; 004e089d  85f6                     test esi, esi; 004e089f  746e                     je 0x4e090f; 004e08a1  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 004e08a7  57                       push edi; 004e08a8  8b7c2410                 mov edi, dword ptr [esp + 0x10]; 004e08ac  8b16                     mov edx, dword ptr [esi]; 004e08ae  85d2                     test edx, edx; 004e08b0  740a                     je 0x4e08bc; 004e08b2  8b02                     mov eax, dword ptr [edx]; 004e08b4  f7d8                     neg eax; 004e08b6  1bc0                     sbb eax, eax; 004e08b8  23c2                     and eax, edx; 004e08ba  eb02                     jmp 0x4e08be; 004e08bc  33c0                     xor eax, eax; 004e08be  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 004e08c5  41                       inc ecx; 004e08c6  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004e08cc  e81f4efeff               call 0x4c56f0; 004e08d1  25ff000000               and eax, 0xff; 004e08d6  33d2                     xor edx, edx; 004e08d8  668b561c                 mov dx, word ptr [esi + 0x1c]; 004e08dc  8d0c40                   lea ecx, [eax + eax*2]; 004e08df  c1e107                   shl ecx, 7; 004e08e2  03ca                     add ecx, edx; 004e08e4  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 004e08eb  85c0                     test eax, eax; 004e08ed  7407                     je 0x4e08f6; 004e08ef  57                       push edi; 004e08f0  56                       push esi; 004e08f1  ffd0                     call eax; 004e08f3  83c408                   add esp, 8; 004e08f6  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 004e08fc  49                       dec ecx; 004e08fd  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004e0903  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 004e090a  85f6                     test esi, esi; 004e090c  759e                     jne 0x4e08ac; 004e090e  5f                       pop edi; 004e090f  5e                       pop esi; 004e0910  c3                       ret.
+- Fixture provenance: Seeds RigidDynCubeObj_GetEvent2 at 0x00547F3E, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `ConditionalContainer_ForwardEvent4` @ `0x004879E0`
+
+- Source: `src/sound/ConditionalContainer_ForwardEvent4.c`
+- Test: `tests/native/test_ConditionalContainer_ForwardEvent4.py::test_ConditionalContainer_ForwardEvent4_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004879E0: 004879e0  8b442404                 mov eax, dword ptr [esp + 4]; 004879e4  56                       push esi; 004879e5  8b7008                   mov esi, dword ptr [eax + 8]; 004879e8  833e00                   cmp dword ptr [esi], 0; 004879eb  7472                     je 0x487a5f; 004879ed  85f6                     test esi, esi; 004879ef  746e                     je 0x487a5f; 004879f1  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 004879f7  57                       push edi; 004879f8  8b7c2410                 mov edi, dword ptr [esp + 0x10]; 004879fc  8b16                     mov edx, dword ptr [esi]; 004879fe  85d2                     test edx, edx; 00487a00  740a                     je 0x487a0c; 00487a02  8b02                     mov eax, dword ptr [edx]; 00487a04  f7d8                     neg eax; 00487a06  1bc0                     sbb eax, eax; 00487a08  23c2                     and eax, edx; 00487a0a  eb02                     jmp 0x487a0e; 00487a0c  33c0                     xor eax, eax; 00487a0e  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 00487a15  41                       inc ecx; 00487a16  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00487a1c  e8dfdd0300               call 0x4c5800; 00487a21  25ff000000               and eax, 0xff; 00487a26  33d2                     xor edx, edx; 00487a28  668b561c                 mov dx, word ptr [esi + 0x1c]; 00487a2c  8d0c40                   lea ecx, [eax + eax*2]; 00487a2f  c1e107                   shl ecx, 7; 00487a32  03ca                     add ecx, edx; 00487a34  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 00487a3b  85c0                     test eax, eax; 00487a3d  7407                     je 0x487a46; 00487a3f  57                       push edi; 00487a40  56                       push esi; 00487a41  ffd0                     call eax; 00487a43  83c408                   add esp, 8; 00487a46  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00487a4c  49                       dec ecx; 00487a4d  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00487a53  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 00487a5a  85f6                     test esi, esi; 00487a5c  759e                     jne 0x4879fc; 00487a5e  5f                       pop edi; 00487a5f  5e                       pop esi; 00487a60  c3                       ret.
+- Fixture provenance: Seeds RigidDynCubeObj_GetEvent4 at 0x00547F40, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SoundDefGroup_GetRange` @ `0x004EB930`
+
+- Source: `src/sound/SoundDefGroup_GetRange.c`
+- Test: `tests/native/test_SoundDefGroup_GetRange.py::test_SoundDefGroup_GetRange_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EB930: 004eb930  8b442404                 mov eax, dword ptr [esp + 4]; 004eb934  56                       push esi; 004eb935  8b7008                   mov esi, dword ptr [eax + 8]; 004eb938  833e00                   cmp dword ptr [esi], 0; 004eb93b  7472                     je 0x4eb9af; 004eb93d  85f6                     test esi, esi; 004eb93f  746e                     je 0x4eb9af; 004eb941  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 004eb947  57                       push edi; 004eb948  8b7c2410                 mov edi, dword ptr [esp + 0x10]; 004eb94c  8b16                     mov edx, dword ptr [esi]; 004eb94e  85d2                     test edx, edx; 004eb950  740a                     je 0x4eb95c; 004eb952  8b02                     mov eax, dword ptr [edx]; 004eb954  f7d8                     neg eax; 004eb956  1bc0                     sbb eax, eax; 004eb958  23c2                     and eax, edx; 004eb95a  eb02                     jmp 0x4eb95e; 004eb95c  33c0                     xor eax, eax; 004eb95e  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 004eb965  41                       inc ecx; 004eb966  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004eb96c  e87fadffff               call 0x4e66f0; 004eb971  25ff000000               and eax, 0xff; 004eb976  33d2                     xor edx, edx; 004eb978  668b561c                 mov dx, word ptr [esi + 0x1c]; 004eb97c  8d0c40                   lea ecx, [eax + eax*2]; 004eb97f  c1e107                   shl ecx, 7; 004eb982  03ca                     add ecx, edx; 004eb984  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 004eb98b  85c0                     test eax, eax; 004eb98d  7407                     je 0x4eb996; 004eb98f  57                       push edi; 004eb990  56                       push esi; 004eb991  ffd0                     call eax; 004eb993  83c408                   add esp, 8; 004eb996  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 004eb99c  49                       dec ecx; 004eb99d  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004eb9a3  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 004eb9aa  85f6                     test esi, esi; 004eb9ac  759e                     jne 0x4eb94c; 004eb9ae  5f                       pop edi; 004eb9af  5e                       pop esi; 004eb9b0  c3                       ret.
+- Fixture provenance: Seeds gSoundRangeEvent at 0x00548819 with a non-0xFF event byte (avoiding TaskEvent_Alloc), the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
 ### `File_ParseMode` @ `0x004B1620`
 
 - Source: `src/core/File_ParseMode.c`
@@ -11578,7 +11746,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2353 retail-evidenced functions; only the entries
+1. Manually inspect the 2367 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
