@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 847 |
-| - oracle bucket | 847 |
+| VERIFIED (total) | 849 |
+| - oracle bucket | 849 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 847 |
+| VERIFIED | 849 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10240,6 +10240,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Lexer_Init` @ `0x004C0200`
+
+- Source: `src/script/Lexer_Init.c`
+- Test: `tests/native/test_Lexer_Init.py::test_Lexer_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004C0200: `mov eax,[esp+4]` (the lexer header), `mov ecx,[esp+8]` (reader) -> `[eax]`, `mov edx,[esp+0xc]` (buffer) -> `[eax+0x1c]`, `mov ecx,[esp+0x10]` (size) -> `[eax+0x2c]`, `lea ecx,[eax+0xc]`, `lea edx,[eax+8]`, `[eax+0x10]=edx`, `[edx]=ecx`, `[ecx]=0`, `ret` at 0x004C0229 with eax = the header pointer.
+- Fixture provenance: tests/native/test_Lexer_Init.py seeds a sentinel-filled 16-word header and sweeps reader/buffer/size boundary values, comparing eax and the whole header.
+- Observables compared: the header words retail writes (reader, buffer, size, the two cursor pointers and the zeroed cursor) and every untouched word, eax (the returned header pointer) versus retail
+- Side effects: writes seven words of the caller's lexer header; no callee is invoked
+- Test result: passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Lexer_Init.py.
+- Limitations: none recorded
+- Notes: host-width-type fix: the header base is taken with igi_guest_addr on the caller's pointer, and the body returns that pointer (retail leaves it in eax) instead of 0.
+
+### `Keyboard_WinProcCB` @ `0x00490120`
+
+- Source: `src/keyboard/Keyboard_WinProcCB.c`
+- Test: `tests/native/test_Keyboard_WinProcCB.py::test_Keyboard_WinProcCB_sets_and_clears_the_scancode_byte`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00490120: it calls Keyboard_VKToDIK (0x00490190) with wparam/lparam, then sets the byte at 0x00C28E80 + scan code to 0x80 for WM_KEYDOWN (0x100) / WM_SYSKEYDOWN (0x104) and to 0 for WM_KEYUP (0x101) / WM_SYSKEYUP (0x105), returning 1 (rets at 0x00490153 and 0x00490172).
+- Fixture provenance: tests/native/test_Keyboard_WinProcCB.py seeds the scancode table at 0x00C28E80 with 0x5A sentinels and drives messages 0x100/0x104/0x101/0x105 with virtual key 0x41 and scan code 0x1E, comparing the written byte and the return value.
+- Observables compared: the scancode table byte written for each key message versus retail, eax (1) versus retail
+- Side effects: writes one byte of the scancode table through the guest pointer; calls Keyboard_VKToDIK natively
+- Test result: passes at the submitted head: 4 differential case(s) IDENTICAL against retail in tests/native/test_Keyboard_WinProcCB.py.
+- Limitations: none recorded
+- Notes: host-width-type fix: the table base was taken as (int32_t)&globalData_00c28e80, a truncated host pointer; the body now writes through igi_ptr at the guest address 0x00C28E80 + scan code.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10342,7 +10366,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2250 retail-evidenced functions; only the entries
+1. Manually inspect the 2252 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
