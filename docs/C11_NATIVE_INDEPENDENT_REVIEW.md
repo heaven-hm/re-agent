@@ -13864,18 +13864,6 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
-### `CellMask_TestRect` @ `0x004E5BA0`
-
-- Source: `src/ai/CellMask_TestRect.c`
-- Test: `tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_cellmask_hit_on_the_seeded_bit`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E5BA0, executed in the Unicorn oracle.
-- Fixture provenance: A CellMask with shift 3 and size 16 whose first bit byte at mask+0x0C is 0x01: the rectangle at (0,0) with zero size lands on column 0, row 0, which is bit 0 of that byte, so retail returns 1.
-- Observables compared: eax
-- Side effects: none observed
-- Test result: 
-- Limitations: none recorded
-- Notes: 
-
 ### `Matrix_SetYAxis` @ `0x00414A60`
 
 - Source: `src/core/Matrix_SetYAxis.c`
@@ -13907,6 +13895,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B3EF0, executed in the Unicorn oracle.
 - Fixture provenance: A 0x28-byte matrix block seeded with 0xA5, axis (0.6, 0.8, 1.0) and angle 1.0 as float bits.
 - Observables compared: ten matrix floats
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `CellMask_TestRect` @ `0x004E5BA0`
+
+- Source: `src/ai/CellMask_TestRect.c`
+- Test: `tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_tests_cell_mask_rectangle_hits`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004E5BA0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x100-byte cell-mask block with stride 4, width 16 and a marked bit at x=3, y=2.
+- Observables compared: integer hit return
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded

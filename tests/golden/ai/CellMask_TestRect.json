@@ -91,19 +91,111 @@
     "esi": "the harness did not report the stack delta and callee-saved registers for this call",
     "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
    }
+  },
+  {
+   "case_id": "test_CellMask_TestRect_tests_cell_mask_rectangle_hits-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11743232,
+      "bytes": "00000000040000001000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0bc59cb713905792670dfd35c0d26af2af4531d961260a07e120a147d048c53c",
+   "inputs": {
+    "args": [
+     11743232,
+     0,
+     0,
+     1084227584,
+     1084227584
+    ],
+    "mem": [
+     {
+      "addr": 11743232,
+      "bytes": "00000000040000001000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CellMask_TestRect:0",
+    "test_node": "tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_tests_cell_mask_rectangle_hits"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_CellMask_TestRect_tests_cell_mask_rectangle_hits-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11743232,
+      "bytes": "00000000040000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "deee42cce4df3fbe576fab54db4a39541ad9740dea92612c93a0bd65890ee835",
+   "inputs": {
+    "args": [
+     11743232,
+     0,
+     0,
+     1084227584,
+     1084227584
+    ],
+    "mem": [
+     {
+      "addr": 11743232,
+      "bytes": "00000000040000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "CellMask_TestRect:1",
+    "test_node": "tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_tests_cell_mask_rectangle_hits"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
   }
  ],
- "content_hash": "2bf33164867c7bb93d6293bddea8e82df9dd4ae1f31e77a5e247047172e5cccc",
+ "content_hash": "2343c585f82d588ea459a1426054dd36ddb6be9fbed159c2d95ee3fbf73db0d4",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-25T17:20:29Z",
+  "at": "2026-12-25T21:05:07Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "295dfc24c7b25cfa9aaf4fa5ad3fac48ed651b4cc44de7e5c6c52f6a54dee80e",
+  "igi1_sha256": "7ba9b3937e19a79e74fbbf6da878d0432b2bfe0f53f3ac1677f1c9bb5dd64656",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@1d6563f3e"
+  "tree": "HEAD@29d1656ac"
  },
  "schema": "igi-golden-vector/1",
  "target": {

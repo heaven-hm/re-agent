@@ -1120,3 +1120,4 @@ CellMask_TestRect	0x004E5BA0	cdecl	c3 at 0x004E5C85 -- `ret` with no immediate, 
 Matrix_SetYAxis	0x00414A60	cdecl	c3 at 0x00414E1F -- `ret` with no immediate, cdecl
 Quat_SetEuler	0x004B45A0	cdecl	c3 at 0x004B465A -- `ret` with no immediate, cdecl
 Matrix_SetAxisAngle	0x004B3EF0	cdecl	c3 at 0x004B4005 -- `ret` with no immediate, cdecl
+CellMask_TestRect	0x004E5BA0	cdecl	c3 at 0x004E5C78 -- `ret` with no immediate, cdecl

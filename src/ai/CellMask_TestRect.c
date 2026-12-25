@@ -17,63 +17,41 @@
 
 int CellMask_TestRect(CellMask * cellMask, float floatValue, float floatValue2, float floatValue3, float floatValue4)
 {
-  rt_native_method_enter(0x004E5BA0u, "CellMask_TestRect", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cellMask)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue2), (uint64_t)(uint32_t)(floatValue3), (uint64_t)(uint32_t)(floatValue4));
-  uint8_t * mask = (uint8_t *)igi_ptr((uintptr_t)cellMask);
+  uint32_t base = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cellMask)))));
+  uint32_t * mask = (uint32_t *)igi_ptr((uintptr_t)base);
   __typeof__(1.0) coordX = (__typeof__(1.0))(floatValue);
   __typeof__(1.0) coordY = (__typeof__(1.0))(floatValue2);
-  __typeof__(1.0) width = (__typeof__(1.0))(floatValue3);
-  __typeof__(1.0) height = (__typeof__(1.0))(floatValue4);
-  int32_t size;
-  int32_t countX;
-  int32_t countY;
-  int32_t startX;
-  int32_t startY;
-  int32_t column;
-  int32_t row;
-  uint32_t shift;
-
-  startX = (int32_t)(int64_t)ROUND(coordX);
-  size = *((int32_t *)igi_ptr((uintptr_t)(mask + 0x08)));
-  startY = (int32_t)(int64_t)ROUND(coordY);
-  countX = (int32_t)(int64_t)ROUND(coordX + width) - startX + 1;
-  countY = (int32_t)(int64_t)ROUND(coordY + height) - startY + 1;
-  shift = *((uint32_t *)igi_ptr((uintptr_t)(mask + 0x04)));
-  if (startX < size) {
-    if (startX < 0) {
-      countX = countX + startX;
-      if (countX < 1) {
-        return 0;
-      }
-      startX = 0;
+  __typeof__(1.0) weight = (__typeof__(1.0))(floatValue3);
+  __typeof__(1.0) human = (__typeof__(1.0))(floatValue4);
+  uint32_t x0 = (uint32_t)(int64_t)ROUND(coordX);
+  int32_t width = (int32_t)mask[8 / 4];
+  uint32_t y0 = (uint32_t)(int64_t)ROUND(coordY);
+  int32_t spanX = (int32_t)((uint32_t)(int64_t)ROUND(coordX + weight) - x0) + 1;
+  int32_t spanY = (int32_t)((uint32_t)(int64_t)ROUND(coordY + human) - y0) + 1;
+  if ((int32_t)x0 < width) {
+    if ((int32_t)x0 < 0) {
+      spanX = spanX + (int32_t)x0;
+      if (spanX < 1) return 0;
+      x0 = 0;
     }
-    if (startY < size) {
-      if (startY < 0) {
-        countY = countY + startY;
-        if (countY < 1) {
-          return 0;
-        }
-        startY = 0;
+    if ((int32_t)y0 < width) {
+      if ((int32_t)y0 < 0) {
+        spanY = spanY + (int32_t)y0;
+        if (spanY < 1) return 0;
+        y0 = 0;
       }
-      if (size < countX + startX) {
-        countX = size - startX;
-      }
-      if (size < countY + startY) {
-        countY = size - startY;
-      }
-      if (startY < countY + startY) {
-        row = startY;
-        do {
-          if (startX < countX + startX) {
-            column = startX;
-            do {
-              if (((*((uint8_t *)igi_ptr((uintptr_t)(mask + 0x0C + (((column & 0xFFFFFFF8) + (row << (shift & 0x1F))) >> 3)))) >> (column & 7)) & 1) != 0u) {
-                return 1;
-              }
-              column = column + 1;
-            } while (column < countX + startX);
+      if (width < (int32_t)(spanX + (int32_t)x0)) spanX = width - (int32_t)x0;
+      if (width < (int32_t)(spanY + (int32_t)y0)) spanY = width - (int32_t)y0;
+      if ((int32_t)y0 < (int32_t)(spanY + (int32_t)y0)) {
+        for (int32_t yy = (int32_t)y0; yy < (int32_t)(spanY + (int32_t)y0); yy++) {
+          if ((int32_t)x0 < (int32_t)(spanX + (int32_t)x0)) {
+            for (int32_t xx = (int32_t)x0; xx < (int32_t)(spanX + (int32_t)x0); xx++) {
+              int32_t bitOffset = ((xx & 0xfffffff8) + (yy << ((uint8_t)mask[4 / 4] & 0x1f))) >> 3;
+              uint8_t byte = *(uint8_t *)igi_ptr((uintptr_t)(base + 0xc + bitOffset));
+              if (((byte >> (xx & 7)) & 1) != 0) return 1;
+            }
           }
-          row = row + 1;
-        } while (row < countY + startY);
+        }
       }
     }
   }
