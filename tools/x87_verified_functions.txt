@@ -138,3 +138,5 @@
 0x0045FE30 Human_DetectInfoHandler src/human/Human_DetectInfoHandler.c  # x87: double pointer forwarding
 # --- x87 batch 12 (2026-12-25) ---
 0x00411240 HumanPlayer_UpdateEarRinging src/human/HumanPlayer_UpdateEarRinging.c  # x87: fld m32, fsub m32, fcom m32, fst m32, fnstsw, fcomp m32
+0x00482C30 HumanCamera_ThirdPersonControlInput src/human/HumanCamera_ThirdPersonControlInput.c  # x87: fld m32, fadd/fsub m32, fcomp m32, fstp m32
+0x00526150 Dirlight_AddVertexLight src/render/Dirlight_AddVertexLight.c  # x87: fld m32, fmul m32, faddp, fstp m32

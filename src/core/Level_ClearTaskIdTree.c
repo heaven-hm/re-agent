@@ -17,28 +17,16 @@
 
 void Level_ClearTaskIdTree(Task * task2)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
-  int32_t intValue1;
-  int32_t * ptrVal2;
-
-  intValue1 = Task_GetId((Task *)(uintptr_t)(task));
-  if (-1 < intValue1) {
-    Level_ClearTaskId((int)(intValue1));
+  rt_native_method_enter(0x004F1110u, "Level_ClearTaskIdTree", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
+  uint32_t task_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
+  int32_t task_id = Task_GetId((Task *)igi_ptr((uintptr_t)(task_address)));
+  if (task_id >= 0) {
+    Level_ClearTaskId((int)(task_id));
   }
-  ptrVal2 = *((int32_t **)igi_ptr((uintptr_t)((task + 8))));
-  if ((*ptrVal2 != 0) && (ptrVal2 != (int32_t *)0x0)) {
-    while( true ) {
-      ((uint32_t (*)())Level_ClearTaskIdTree)(ptrVal2);
-      ptrVal2 = ((int32_t *)igi_ptr((uintptr_t)(*ptrVal2)));
-      if (ptrVal2 == (int32_t *)0x0) break;
-      if (*ptrVal2 == 0) {
-        return;
-      }
-      if (ptrVal2 == (int32_t *)0x0) {
-        return;
-      }
-    }
+  uint32_t child_address = *((uint32_t *)igi_ptr((uintptr_t)(task_address + 8u)));
+  while (child_address != 0u && *((uint32_t *)igi_ptr((uintptr_t)(child_address))) != 0u) {
+    Level_ClearTaskIdTree((Task *)igi_ptr((uintptr_t)(child_address)));
+    child_address = *((uint32_t *)igi_ptr((uintptr_t)(child_address)));
   }
   return;
-
 }

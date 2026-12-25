@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 866 |
-| - oracle bucket | 866 |
+| VERIFIED (total) | 873 |
+| - oracle bucket | 873 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 866 |
+| VERIFIED | 873 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10372,6 +10372,90 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The five byte record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are.
 - Notes: 
 
+### `OffscreenBuffer_AllocPalette` @ `0x0050BE90`
+
+- Source: `src/render/OffscreenBuffer_AllocPalette.c`
+- Test: `tests/native/test_OffscreenBuffer_AllocPalette.py::test_OffscreenBuffer_AllocPalette_busy_clear_low_pattern`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0050BE90: reads context = [descriptor], spins on byte [0x00A7CEC8] until zero, sets it to 1, writes 1 at context+4 and 0x00BC7A00 at context+8, copies 0x100 dwords from [descriptor+8] to 0x00BC8A00, then packs 0x100 16-bit entries from the 0x00BC8A01 cursor to 0x00BC7A00 and returns.
+- Fixture provenance: tests/native/test_OffscreenBuffer_AllocPalette.py seeds a descriptor at 0x00B00000 holding the context pointer 0x00B01000 and a 0x100-dword palette source at 0x00B02000 (two different byte patterns), the busy byte at 0x00A7CEC8 set to 0, the copied palette area 0x00BC8A00 and the packed area 0x00BC7A00.
+- Observables compared: the descriptor/context blocks, the busy byte, the 0x400-byte copy at 0x00BC8A00 and the 0x200-byte packed area at 0x00BC7A00 versus retail, byte for byte, the return value and eflags (not compared by the differential harness)
+- Side effects: sets the busy byte at 0x00A7CEC8, writes context+4/+8, copies the palette block and writes the packed palette
+- Test result: passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: The busy byte is only exercised in its clear state: a non-zero snapshot spins forever in retail and is not compared.
+- Notes: All three pointer levels (descriptor, context, source palette) are 32-bit guest addresses; the copy and the 16-bit packing stores go through igi_ptr, so no slot is dereferenced at host pointer width.
+
+### `HumanAI_InitEvents` @ `0x0044F380`
+
+- Source: `src/human/HumanAI_InitEvents.c`
+- Test: `tests/native/test_HumanAI_InitEvents.py::test_HumanAI_InitEvents_garbage_block`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0044F380: links the list at ai+0x810 to ai+0x814, zeroes 24 event records (0xC stride from ai+0x6F0, self links at +0 and +8, zero at +4), zeroes the 24 count dwords from ai+0x87C and the flag bytes ai+0x8E4..+0x8FB, appends 32 nodes (0x30 stride from ai+0xF0) through List_AddTail and clears ai+0x8E0.
+- Fixture provenance: tests/native/test_HumanAI_InitEvents.py seeds a 0x900-byte HumanAI block at 0x00C00000, once zeroed and once filled with a non-zero byte pattern so every store is observable.
+- Observables compared: the whole 0x900-byte HumanAI block versus retail, byte for byte, the List_AddTail call placement against retail's 0x004AF8F0 effects
+- Side effects: rewrites the event slots, counts, flag bytes, the free list and the pending-event node chain
+- Test result: passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Only the 0x20 pending-event list is seeded; the 24 event slots and their counts start as fixture bytes, which both runs overwrite.
+- Notes: ai, the free list at ai+0x810 and the 32 pending-event nodes are 32-bit guest addresses; every write, including the List_AddTail call's list and node arguments, goes through igi_ptr.
+
+### `HumanAI_NewEvent` @ `0x00450520`
+
+- Source: `src/human/HumanAI_NewEvent.c`
+- Test: `tests/native/test_HumanAI_NewEvent.py::test_HumanAI_NewEvent_full_message`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00450520: returns 0 when the event node link is 0, unlinks the node with List_Remove, stores message[0]/message[4] at event+8/+0xC, copies six dwords from message+0x10 into event+0x10 when present, writes TaskRef_Add(message+0x18) at event+0x2C and TaskRef_Add(message+0x14) at event+0x28 (0 when absent), bumps ai+0x8E0 and returns the event.
+- Fixture provenance: tests/native/test_HumanAI_NewEvent.py seeds the HumanAI block at 0x00C00000 with the pending-event pointer at +0x810 and a counter at +0x8E0, an event node at 0x00B00000 with valid list links, a message at 0x00B01000 (with and without the six-dword payload, owner and target task), and the TaskRef arena globals for the two TaskRef_Add calls.
+- Observables compared: the event node (0x40 bytes), the message and payload blocks, both task ref-count cells, the arena globals, the arena slots and index cells versus retail, eax (the event pointer, or 0 on the unlinked-guard case)
+- Side effects: mutates the event node, registers two task references, bumps the event counter
+- Test result: passed at 24a2410cd: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: The null pending-event pointer path is left out because retail dereferences [ebx] before testing ebx.
+- Notes: The event node, the payload block and both task pointers are translated through igi_ptr with 32-bit addresses; TaskRef_Add results are returned as guest slot addresses.
+
+### `Level_ClearTaskIdTree` @ `0x004F1110`
+
+- Source: `src/core/Level_ClearTaskIdTree.c`
+- Test: `tests/native/test_Level_ClearTaskIdTree.py::test_Level_ClearTaskIdTree_clears_root_and_first_child`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F1110: calls Task_GetId on the task and clears the returned slot when it is not -1, then takes the first child pointer at task+8 and, while it is non-null and its own +0 link is non-zero, recurses into it and follows that link.
+- Fixture provenance: tests/native/test_Level_ClearTaskIdTree.py seeds the task-id table at 0x00A71890 with TaskRef arena slot cells (0x00B42030..0x00B42070), the arena globals with count 2 (or 1) and slot positions, and task records at 0x00B00000/0x00B01000 whose child pointer at +8 is the first child.
+- Observables compared: the 16 KB task table, the arena globals, the map cells, the task records and the cleared table cells versus retail
+- Side effects: clears the task-id table cells and decrements the task reference counts through TaskRef_Remove
+- Test result: passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Level_ClearTaskId is the existing src body; the fixture keeps both removal paths on the no-swap arm so the pair stays comparable.
+- Notes: The task, child, child-list and table addresses are 32-bit guest addresses throughout; the recursive call itself passes an igi_ptr guest pointer.
+
+### `FlatWater_Create` @ `0x0051D840`
+
+- Source: `src/flatwater/FlatWater_Create.c`
+- Test: `tests/native/test_FlatWater_Create.py::test_FlatWater_Create_existing_head`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0051D840: stores the terrain at water+0x68, clears +0x70, writes 0x3F555550 at +0x7C, 0x46EA6000 at +0x78, 0x40140000 at +0x74 and zeroes +0x80/+0x84/+0x88, calls DynCube_ListAdd(terrain, water, -1), stores 0x00BA2000 at terrain+0xDFC and copies water+0x70 into 0x00BA2000 and water+0x74 into 0x00BA2004.
+- Fixture provenance: tests/native/test_FlatWater_Create.py seeds the terrain global 0x00A44344, a 0xF00-byte terrain block at 0x00C10000 (with and without a list-0 head), the flat-water object at 0x00C00000, a 0x60-byte head object at 0x00C20000 and the 8-byte scratch block 0x00BA2000.
+- Observables compared: the water object (0x100 bytes), the terrain block, the head object, the scratch block and the terrain global versus retail, the DynCube_ListAdd call placement against retail's 0x004C6890 effects
+- Side effects: stamps the water object, links it into terrain list 0 (updating the previous head's prev link) and writes the terrain scratch block
+- Test result: passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.
+- Limitations: Uses a seeded terrain and a stub list head rather than a live Terrain.
+- Notes: The terrain, water object and the 0x00BA2000 scratch block are written through 32-bit guest addresses with igi_ptr; DynCube_ListAdd receives guest pointers from igi_ptr.
+
+### `HumanCamera_ThirdPersonControlInput` @ `0x00482C30`
+
+- Source: `src/human/HumanCamera_ThirdPersonControlInput.c`
+- Test: `tests/native/test_HumanCamera_ThirdPersonControlInput.py::test_HumanCamera_ThirdPersonControlInput_clamps_camera_distance_and_pitch`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00482C30, executed in the Unicorn oracle.
+- Fixture provenance: A camera with out-of-range pitch and distance and a mid-range yaw, with no cheat keys down.
+- Observables compared: clamped camera angles and distance
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Dirlight_AddVertexLight` @ `0x00526150`
+
+- Source: `src/render/Dirlight_AddVertexLight.c`
+- Test: `tests/native/test_Dirlight_AddVertexLight.py::test_Dirlight_AddVertexLight_adds_weighted_light_to_two_vertices`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00526150, executed in the Unicorn oracle.
+- Fixture provenance: One light entry with weight, target vertex index and two destination vertex buffers, with a seeded color and model factor.
+- Observables compared: two vertex color buffers
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Stream_Close` @ `0x00495C80`
 
 - Source: `src/misc/Stream_Close.c`
@@ -10570,7 +10654,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2269 retail-evidenced functions; only the entries
+1. Manually inspect the 2276 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

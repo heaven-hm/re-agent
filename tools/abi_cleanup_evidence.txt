@@ -822,6 +822,13 @@ AmbientArea_New	0x0044C830	cdecl	c3 at 0x0044C858 -- bare `ret`, the caller pops
 GraphStream_PeekByte	0x004FAA10	cdecl	c3 at 0x004FAA51 -- bare `ret`, caller pops the one argument (int GraphStream_PeekByte(GraphStream * graphStream))
 GraphStream_ReadInt	0x004FA850	cdecl	c3 at 0x004FA884 -- bare `ret`, caller pops the two arguments (char GraphStream_ReadInt(GraphStream * graphStream, int * intPtr))
 GraphStream_WriteInt	0x004FA620	cdecl	c3 at 0x004FA657 -- bare `ret`, caller pops the two arguments (char GraphStream_WriteInt(GraphStream * graphStream, int intValue))
+OffscreenBuffer_AllocPalette	0x0050BE90	cdecl	c3 at 0x0050BF0C -- `ret` with no immediate, cdecl (void OffscreenBuffer_AllocPalette(PaletteDesc * paletteDesc))
+HumanAI_InitEvents	0x0044F380	cdecl	c3 at 0x0044F40F -- `ret` with no immediate, cdecl (void HumanAI_InitEvents(HumanAI * humanAI))
+HumanAI_NewEvent	0x00450520	cdecl	c3 at 0x004505B5 -- `ret` with no immediate, cdecl (AIEvent * HumanAI_NewEvent(HumanAI * humanAI, AIMessage * aiMessage))
+Level_ClearTaskIdTree	0x004F1110	cdecl	c3 at 0x004F1150 -- `ret` with no immediate, cdecl (void Level_ClearTaskIdTree(Task * task2))
+FlatWater_Create	0x0051D840	cdecl	c3 at 0x0051D8AF -- `ret` with no immediate, cdecl (void FlatWater_Create(FlatWater * flatWater))
+HumanCamera_ThirdPersonControlInput	0x00482C30	cdecl	c3 at 0x00482D6C -- `ret` with no immediate, cdecl
+Dirlight_AddVertexLight	0x00526150	cdecl	c3 at 0x0052632C -- `ret` with no immediate, cdecl
 Stream_Close	0x00495C80	cdecl	c3 (`ret`) at 00495CA8 -- cdecl return with no immediate; the callee pops no arguments
 Texture_SetActiveTMU	0x004B2610	cdecl	c3 (`ret`) at 004B2631 -- cdecl return with no immediate; the callee pops no arguments
 Texture_BeginList	0x004B25B0	cdecl	c3 (`ret`) at 004B25E1 -- cdecl return with no immediate; the callee pops no arguments
