@@ -1,0 +1,281 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Mesh3D_GetModelVertex_scales_indexed_model_vertex-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10765216,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 10765236,
+      "bytes": "637261746500"
+     },
+     {
+      "addr": 10765276,
+      "bytes": "0100"
+     },
+     {
+      "addr": 10808812,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "0000803f0000804000001041"
+     },
+     {
+      "addr": 11538584,
+      "bytes": "0000803f0000004000004040"
+     },
+     {
+      "addr": 11542540,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11546636,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11550856,
+      "bytes": "0050b000"
+     },
+     {
+      "addr": 11554832,
+      "bytes": "0000803f0000004000004040"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "637261746500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5665453e290eefaf6e70ba6cf9bd80432421d98422ac0b269a3764f16f9c316b",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432,
+     1,
+     11558912
+    ],
+    "mem": [
+     {
+      "addr": 10765216,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 10765236,
+      "bytes": "637261746500"
+     },
+     {
+      "addr": 10765276,
+      "bytes": "0100"
+     },
+     {
+      "addr": 10808812,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 11538584,
+      "bytes": "0000803f0000004000004040"
+     },
+     {
+      "addr": 11542540,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11546636,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11550856,
+      "bytes": "0050b000"
+     },
+     {
+      "addr": 11554832,
+      "bytes": "0000803f0000004000004040"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "637261746500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mesh3D_GetModelVertex:0",
+    "test_node": "tests/native/test_Mesh3D_GetModelVertex.py::test_Mesh3D_GetModelVertex_scales_indexed_model_vertex"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Mesh3D_GetModelVertex_scales_first_model_vertex-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10765216,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 10765236,
+      "bytes": "637261746500"
+     },
+     {
+      "addr": 10765276,
+      "bytes": "0100"
+     },
+     {
+      "addr": 10808812,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "000000bf00008040000000c0"
+     },
+     {
+      "addr": 11538584,
+      "bytes": "0000803e00000041000000bf"
+     },
+     {
+      "addr": 11542540,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11546636,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11550856,
+      "bytes": "0050b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "000000c00000003f00008040"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "637261746500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "79e64e437d610fe636ddf226a0d90bd9a9224e077a06877a1438177a2bd15e00",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432,
+     0,
+     11558912
+    ],
+    "mem": [
+     {
+      "addr": 10765216,
+      "bytes": "0020b000"
+     },
+     {
+      "addr": 10765236,
+      "bytes": "637261746500"
+     },
+     {
+      "addr": 10765276,
+      "bytes": "0100"
+     },
+     {
+      "addr": 10808812,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 11538584,
+      "bytes": "0000803e00000041000000bf"
+     },
+     {
+      "addr": 11542540,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11546636,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11550856,
+      "bytes": "0050b000"
+     },
+     {
+      "addr": 11554816,
+      "bytes": "000000c00000003f00008040"
+     },
+     {
+      "addr": 11558912,
+      "bytes": "637261746500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Mesh3D_GetModelVertex:1",
+    "test_node": "tests/native/test_Mesh3D_GetModelVertex.py::test_Mesh3D_GetModelVertex_scales_first_model_vertex"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "59a3fd0487e54c3f1005233819749b8f28aab44a812fb899a309bbcd33d80160",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:20:51Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "073eaf1e3cb436ae54146223bdf4e16921526315b866ac3f12d32fc5ed692116",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@76625bdc9"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5048800,
+  "arg_is_ptr": [
+   0,
+   1,
+   3
+  ],
+  "module": "render",
+  "nargs": 4,
+  "ret_mask": 0,
+  "signature": "void Mesh3D_GetModelVertex(float * floatPtr, RigidMeshObj * rigidMeshObj, int intValue, const char * text)",
+  "source": "src/render/Mesh3D_GetModelVertex.c",
+  "symbol": "Mesh3D_GetModelVertex"
+ }
+}

@@ -845,5 +845,30 @@ Iff_FindForm	0x00517890	cdecl	c3 (`ret`) at 005178D4 -- cdecl return with no imm
 DynCube_CountSlots	0x004CE530	cdecl	c3 (`ret`) at 004CE5B2 -- cdecl return with no immediate; the callee pops no arguments
 Cabinet_Run	0x00444590	cdecl	c3 (`ret`) at 00444644 -- cdecl return with no immediate; the callee pops no arguments
 Path_SkipDevice	0x004B1E70	cdecl	ret at 0x004B1E81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+AIFunction_GetAlarmTriggerID	0x0044E3F0	cdecl	c3 at 0x0044E42E -- `ret` with no immediate, cdecl
+AIFunction_GetAlarmControlID	0x0044E430	cdecl	c3 at 0x0044E46E -- `ret` with no immediate, cdecl
+AIFunction_GetAlarmAccess	0x0044E470	cdecl	c3 at 0x0044E4AE -- `ret` with no immediate, cdecl
+AIFunction_GetGunnerID	0x0044E4B0	cdecl	c3 at 0x0044E4EE -- `ret` with no immediate, cdecl
+Vec3d_Cross	0x004B3190	cdecl	c3 at 0x004B31E5 -- `ret` with no immediate, cdecl
+Mesh3D_GetModelVertex	0x004D09E0	cdecl	c3 at 0x004D0A4A -- `ret` with no immediate, cdecl
+ModelLODSettings_Changed	0x004EDB60	cdecl	c3 at 0x004EDBC2 -- `ret` with no immediate, cdecl
+Scene_SetRect	0x00497680	cdecl	c3 at 0x004976FC -- `ret` with no immediate, cdecl
+Contact_Classify	0x004FC870	cdecl	c3 at 0x004FC8DD -- `ret` with no immediate, cdecl
+GraphStream_WriteUByte	0x004FA4E0	cdecl	c3 at 0x004FA513 -- bare `ret`, caller pops the 2 argument(s)
+GraphStream_WriteUShort	0x004FA560	cdecl	c3 at 0x004FA595 -- bare `ret`, caller pops the 2 argument(s)
+GraphStream_WriteShort	0x004FA5A0	cdecl	c3 at 0x004FA5D5 -- bare `ret`, caller pops the 2 argument(s)
+GraphStream_WriteUInt	0x004FA5E0	cdecl	c3 at 0x004FA617 -- bare `ret`, caller pops the 2 argument(s)
+GraphStream_WriteDouble	0x004FA6A0	cdecl	c3 at 0x004FA6DF -- bare `ret`, caller pops the 3 argument(s)
+GraphStream_WriteVec3d	0x004FA6E0	cdecl	c3 at 0x004FA720 -- bare `ret`, caller pops the 2 argument(s)
+GraphStream_ReadVec3d	0x004FA910	cdecl	c3 at 0x004FA94B -- bare `ret`, caller pops the 2 argument(s)
+AlarmLight_Deactivate	0x0043A790	cdecl	c3 at 0x0043A800 -- `ret` with no immediate, cdecl (void AlarmLight_Deactivate(AlarmLight * alarmLight))
+AnimTask_RemoveSymbols	0x004F3C20	cdecl	c3 at 0x004F3C90 -- `ret` with no immediate, cdecl (void AnimTask_RemoveSymbols(AnimTask * animTask))
+AreaActivate_Deactivate	0x00504590	cdecl	c3 at 0x005045E2 -- `ret` with no immediate, cdecl (void AreaActivate_Deactivate(AreaActivate * areaActivate))
+Cabinet_RemoveSymbols	0x00444A70	cdecl	c3 at 0x00444AFE -- `ret` with no immediate, cdecl (void Cabinet_RemoveSymbols(Cabinet * cabinet))
+Car_RemoveSymbols	0x0042FD40	cdecl	c3 at 0x0042FD99 -- `ret` with no immediate, cdecl (void Car_RemoveSymbols(Car * car))
+ConditionalContainer_Deactivate	0x00487980	cdecl	c3 at 0x004879D9 -- `ret` with no immediate, cdecl (void ConditionalContainer_Deactivate(ConditionalContainer * conditionalContainer))
+ConditionalSound_Deactivate	0x004254A0	cdecl	c3 at 0x00425553 -- `ret` with no immediate, cdecl (void ConditionalSound_Deactivate(ConditionalSound * conditionalSound))
+ControlsMenu_Deactivate	0x00423D30	cdecl	c3 at 0x00423DA0 -- `ret` with no immediate, cdecl (void ControlsMenu_Deactivate(ControlsMenu * controlsMenu))
+CutScene_UnregisterVarsHandler	0x004F5050	cdecl	c3 at 0x004F50DC -- `ret` with no immediate, cdecl (void CutScene_UnregisterVarsHandler(CutScene * cutScene))
 AmmoList_Add	0x0047CE00	cdecl	ret at 0x0047CE4E -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 AmmoList_SetLimit	0x0047CE70	cdecl	ret at 0x0047CEBF -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv

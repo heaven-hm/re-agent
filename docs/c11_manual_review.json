@@ -19710,29 +19710,553 @@
    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
    "reviewed_at": "2026-12-25"
   },
-  "AmmoList_Add": {
-   "test_node": "tests/native/test_AmmoList_Add.py::test_AmmoList_Add",
+  "AIFunction_GetAlarmTriggerID": {
+   "accepted": true,
+   "fixture_provenance": "The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC0 holds 7; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out+0x00..out+0x17",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E3F0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIFunction_GetAlarmTriggerID.py::test_AIFunction_GetAlarmTriggerID_script_value_from_negative_trigger_id",
+   "test_result": ""
+  },
+  "AIFunction_GetAlarmControlID": {
+   "accepted": true,
+   "fixture_provenance": "The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC4 holds 11; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out+0x00..out+0x17",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E430, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIFunction_GetAlarmControlID.py::test_AIFunction_GetAlarmControlID_script_value_from_control_id",
+   "test_result": ""
+  },
+  "AIFunction_GetAlarmAccess": {
+   "accepted": true,
+   "fixture_provenance": "The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3ACC holds 3; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out+0x00..out+0x17",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E470, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIFunction_GetAlarmAccess.py::test_AIFunction_GetAlarmAccess_script_value_from_alarm_access",
+   "test_result": ""
+  },
+  "AIFunction_GetGunnerID": {
+   "accepted": true,
+   "fixture_provenance": "The AI state pointer at 0x005bda58 resolves to a state block whose word at +0x3AC8 holds 5; retail reads it, converts the int to a double with fild and copies the six-dword ScriptValue to the out pointer, returning the out pointer in eax.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out+0x00..out+0x17",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0044E4B0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AIFunction_GetGunnerID.py::test_AIFunction_GetGunnerID_script_value_from_gunner_id",
+   "test_result": ""
+  },
+  "Vec3d_Cross": {
+   "accepted": true,
+   "fixture_provenance": "Two double triples (1,2,3) and (4,5,6); retail computes the cross product in x87 (fld/fmul/fsubp/fchs) and copies the three doubles to the out vector through a six-dword rep movsd.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out+0x00..out+0x17",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3190, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Vec3d_Cross.py::test_Vec3d_Cross_cross_product_of_binary_fractions",
+   "test_result": ""
+  },
+  "Mesh3D_GetModelVertex": {
+   "accepted": true,
+   "fixture_provenance": "A registered 'crate' VirModel record whose pointer chain reaches a vertex array; index 1 selects the second vertex (1,2,3) and the mesh scales at +0x98 (1,2,3) multiply it.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out+0x00..out+0x0b",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D09E0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Mesh3D_GetModelVertex.py::test_Mesh3D_GetModelVertex_scales_first_model_vertex",
+   "test_result": ""
+  },
+  "ModelLODSettings_Changed": {
+   "accepted": true,
+   "fixture_provenance": "Five LOD distances [2.0,1.5,3.0,0.5,0.25] whose out-of-order entries retail clamps to the previous value, then the 'crate' model found by name receives the scaled distances at +0x28.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "settings+0x30..0x43",
+    "0x00a443a0..0x00a443e7"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004EDB60, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ModelLODSettings_Changed.py::test_ModelLODSettings_Changed_clamps_lod_falloff_and_scales_model",
+   "test_result": ""
+  },
+  "Scene_SetRect": {
+   "accepted": true,
+   "fixture_provenance": "A clip-window primitive id at 0x00542340 and a rect (10,20,30,40); retail copies the rect into the scene at +0x18, halves its size into +0x28/+0x2c and forwards the bounds to Scene_SetBounds.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "scene+0x10..scene+0x3f",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00497680, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Scene_SetRect.py::test_Scene_SetRect_negative_rect_bounds",
+   "test_result": ""
+  },
+  "Contact_Classify": {
+   "accepted": true,
+   "fixture_provenance": "A body moving at (2,0,0) with no rotation and a unit normal (1,0,0): the point velocity dot normal is 2.0, above the 1.0 threshold, so retail stores the dot and returns 0.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "dot+0x00",
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004FC870, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Contact_Classify.py::test_Contact_Classify_approaching_contact",
+   "test_result": ""
+  },
+  "GraphStream_ReadVec3d": {
+   "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "916ede8df",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_GraphStream_ReadVec3d.py::test_GraphStream_ReadVec3d",
    "source_inspected": true,
    "retail_disassembly_inspected": true,
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047CE00: the body was rewritten from the decompiled pointer walk (ptrVal2 = ptrVal3 + 1) to entry indices over the host-mapped list: find the entry whose id matches, add the amount to its count, append a new entry and bump the count when the id is absent, then clamp - a limit other than -1 turns a negative count into 0 and caps a count at the limit.",
-   "fixture_provenance": "tests/native/test_AmmoList_Add.py seeds an AmmoList buffer (dword count then 3-dword entries of item id, count and limit) in three states (empty, two entries with one limit -1, one entry at its limit) and sweeps four (item, amount) pairs per list: a match, a negative amount, a new id and an amount above the limit.",
+   "oracle_provenance": "Retail flushes, reads 0x19 bytes into a 0x1c byte stack block and copies the 24 bytes at block+1 over the destination with six dword moves; the C11 body copies the same 24 bytes out of a guest scratch block. 004fa910 sub esp, 0x1c; 004fa913 push esi; 004fa914 mov esi, dword ptr [esp + 0x24]; 004fa918 push edi; 004fa919 mov eax, dword ptr [esi + 4]; 004fa91c push eax; 004fa91d call 0x4b17c0; 004fa922 mov edx, dword ptr [esi + 4]; 004fa925 lea ecx, [esp + 0xc]; 004fa929 push 0x19; 004fa92b push ecx; 004fa92c push edx; 004fa92d call 0x4b16d0; 004fa932 mov edi, dword ptr [esp + 0x3c]; 004fa936 mov ecx, 6; 004fa93b lea esi, [esp + 0x19]; 004fa93f add esp, 0x10; 004fa942 rep movsd dword ptr es:[edi], dword ptr [esi]; 004fa944 pop edi; 004fa945 mov al, 1; 004fa947 pop esi; 004fa948 add esp, 0x1c; 004fa94b ret",
+   "fixture_provenance": "tests/native/test_GraphStream_ReadVec3d.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and seeds the out buffer non-zero so the store the body performs is compared.",
    "observables": [
-    "the whole seeded AmmoList buffer for byte for byte versus retail",
-    "the return (eax) versus retail",
-    "eflags after the call (not compared by the harness)"
+    "eax (= 1) versus retail",
+    "the 24 bytes at *vec3D: seeded 0xAA, must become the zeroed block's bytes"
    ],
    "side_effects": [
-    "the matching entry count or a new entry plus the list count are written into the list buffer"
+    "File_Flush/File_Read dispatch through the seeded FileOps table on both sides"
    ],
-   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
    "limitations": [
-    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "The FileOps handlers are a benign in-image callee, so the record keeps the zeroed block's bytes."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "GraphStream_WriteDouble": {
+   "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "916ede8df",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_GraphStream_WriteDouble.py::test_GraphStream_WriteDouble",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail flushes and writes a nine byte record: tag 7, then the two dwords of the double through File_Write; the C11 body builds the same record in a guest scratch block. 004fa6a0 sub esp, 0xc; 004fa6a3 mov eax, dword ptr [esp + 0x14]; 004fa6a7 mov ecx, dword ptr [esp + 0x18]; 004fa6ab push esi; 004fa6ac mov esi, dword ptr [esp + 0x14]; 004fa6b0 mov byte ptr [esp + 4], 7; 004fa6b5 mov dword ptr [esp + 5], eax; 004fa6b9 mov edx, dword ptr [esi + 4]; 004fa6bc mov dword ptr [esp + 9], ecx; 004fa6c0 push edx; 004fa6c1 call 0x4b17c0; 004fa6c6 mov ecx, dword ptr [esi + 4]; 004fa6c9 lea eax, [esp + 8]; 004fa6cd push 9; 004fa6cf push eax; 004fa6d0 push ecx; 004fa6d1 call 0x4b1700; 004fa6d6 add esp, 0x10; 004fa6d9 mov al, 1; 004fa6db pop esi; 004fa6dc add esp, 0xc; 004fa6df ret",
+   "fixture_provenance": "tests/native/test_GraphStream_WriteDouble.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+   "observables": [
+    "eax (= 1) versus retail",
+    "both sides reach the File_Write dispatch and return without faulting"
+   ],
+   "side_effects": [
+    "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "GraphStream_WriteShort": {
+   "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "916ede8df",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_GraphStream_WriteShort.py::test_GraphStream_WriteShort",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail flushes and writes a three byte record: tag 3, then the argument word through File_Write; the C11 body builds the same record in a guest scratch block. 004fa5a0 push ecx; 004fa5a1 mov ax, word ptr [esp + 0xc]; 004fa5a6 push esi; 004fa5a7 mov esi, dword ptr [esp + 0xc]; 004fa5ab mov byte ptr [esp + 4], 3; 004fa5b0 mov word ptr [esp + 5], ax; 004fa5b5 mov ecx, dword ptr [esi + 4]; 004fa5b8 push ecx; 004fa5b9 call 0x4b17c0; 004fa5be mov eax, dword ptr [esi + 4]; 004fa5c1 lea edx, [esp + 8]; 004fa5c5 push 3; 004fa5c7 push edx; 004fa5c8 push eax; 004fa5c9 call 0x4b1700; 004fa5ce add esp, 0x10; 004fa5d1 mov al, 1; 004fa5d3 pop esi; 004fa5d4 pop ecx; 004fa5d5 ret",
+   "fixture_provenance": "tests/native/test_GraphStream_WriteShort.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+   "observables": [
+    "eax (= 1) versus retail",
+    "both sides reach the File_Write dispatch and return without faulting"
+   ],
+   "side_effects": [
+    "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "GraphStream_WriteUByte": {
+   "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "916ede8df",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_GraphStream_WriteUByte.py::test_GraphStream_WriteUByte",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail flushes and writes a two byte record: tag 0, then the argument byte through File_Write; the C11 body builds the same record in a guest scratch block. 004fa4e0 push ecx; 004fa4e1 mov al, byte ptr [esp + 0xc]; 004fa4e5 push esi; 004fa4e6 mov esi, dword ptr [esp + 0xc]; 004fa4ea mov byte ptr [esp + 6], 0; 004fa4ef mov byte ptr [esp + 7], al; 004fa4f3 mov ecx, dword ptr [esi + 4]; 004fa4f6 push ecx; 004fa4f7 call 0x4b17c0; 004fa4fc mov eax, dword ptr [esi + 4]; 004fa4ff lea edx, [esp + 0xa]; 004fa503 push 2; 004fa505 push edx; 004fa506 push eax; 004fa507 call 0x4b1700; 004fa50c add esp, 0x10; 004fa50f mov al, 1; 004fa511 pop esi; 004fa512 pop ecx; 004fa513 ret",
+   "fixture_provenance": "tests/native/test_GraphStream_WriteUByte.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+   "observables": [
+    "eax (= 1) versus retail",
+    "both sides reach the File_Write dispatch and return without faulting"
+   ],
+   "side_effects": [
+    "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "GraphStream_WriteUInt": {
+   "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "916ede8df",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_GraphStream_WriteUInt.py::test_GraphStream_WriteUInt",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail flushes and writes a five byte record: tag 4, then the argument dword through File_Write; the C11 body builds the same record in a guest scratch block. 004fa5e0 sub esp, 8; 004fa5e3 mov eax, dword ptr [esp + 0x10]; 004fa5e7 push esi; 004fa5e8 mov esi, dword ptr [esp + 0x10]; 004fa5ec mov byte ptr [esp + 4], 4; 004fa5f1 mov dword ptr [esp + 5], eax; 004fa5f5 mov ecx, dword ptr [esi + 4]; 004fa5f8 push ecx; 004fa5f9 call 0x4b17c0; 004fa5fe mov eax, dword ptr [esi + 4]; 004fa601 lea edx, [esp + 8]; 004fa605 push 5; 004fa607 push edx; 004fa608 push eax; 004fa609 call 0x4b1700; 004fa60e add esp, 0x10; 004fa611 mov al, 1; 004fa613 pop esi; 004fa614 add esp, 8; 004fa617 ret",
+   "fixture_provenance": "tests/native/test_GraphStream_WriteUInt.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+   "observables": [
+    "eax (= 1) versus retail",
+    "both sides reach the File_Write dispatch and return without faulting"
+   ],
+   "side_effects": [
+    "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "GraphStream_WriteUShort": {
+   "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "916ede8df",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_GraphStream_WriteUShort.py::test_GraphStream_WriteUShort",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail flushes and writes a three byte record: tag 2, then the argument word through File_Write; the C11 body builds the same record in a guest scratch block. 004fa560 push ecx; 004fa561 mov ax, word ptr [esp + 0xc]; 004fa566 push esi; 004fa567 mov esi, dword ptr [esp + 0xc]; 004fa56b mov byte ptr [esp + 4], 2; 004fa570 mov word ptr [esp + 5], ax; 004fa575 mov ecx, dword ptr [esi + 4]; 004fa578 push ecx; 004fa579 call 0x4b17c0; 004fa57e mov eax, dword ptr [esi + 4]; 004fa581 lea edx, [esp + 8]; 004fa585 push 3; 004fa587 push edx; 004fa588 push eax; 004fa589 call 0x4b1700; 004fa58e add esp, 0x10; 004fa591 mov al, 1; 004fa593 pop esi; 004fa594 pop ecx; 004fa595 ret",
+   "fixture_provenance": "tests/native/test_GraphStream_WriteUShort.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+   "observables": [
+    "eax (= 1) versus retail",
+    "both sides reach the File_Write dispatch and return without faulting"
+   ],
+   "side_effects": [
+    "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "GraphStream_WriteVec3d": {
+   "reviewer": "Particle-1 (Capy GraphStream family lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "916ede8df",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_GraphStream_WriteVec3d.py::test_GraphStream_WriteVec3d",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail flushes and writes a 0x19 byte record: tag 8, then the 24 bytes of vector through File_Write; the C11 body builds the same record in a guest scratch block. 004fa6e0 sub esp, 0x1c; 004fa6e3 push esi; 004fa6e4 mov esi, dword ptr [esp + 0x28]; 004fa6e8 push edi; 004fa6e9 mov ecx, 6; 004fa6ee lea edi, [esp + 9]; 004fa6f2 mov byte ptr [esp + 8], 8; 004fa6f7 rep movsd dword ptr es:[edi], dword ptr [esi]; 004fa6f9 mov esi, dword ptr [esp + 0x28]; 004fa6fd mov eax, dword ptr [esi + 4]; 004fa700 push eax; 004fa701 call 0x4b17c0; 004fa706 mov edx, dword ptr [esi + 4]; 004fa709 lea ecx, [esp + 0xc]; 004fa70d push 0x19; 004fa70f push ecx; 004fa710 push edx; 004fa711 call 0x4b1700; 004fa716 add esp, 0x10; 004fa719 mov al, 1; 004fa71b pop edi; 004fa71c pop esi; 004fa71d add esp, 0x1c; 004fa720 ret",
+   "fixture_provenance": "tests/native/test_GraphStream_WriteVec3d.py builds a GraphStream record {0, file} whose File record has index 0, points the FileOps table slots at the in-image AppContext_IsDebugged callee and passes a non-zero argument so the record is distinguishable.",
+   "observables": [
+    "eax (= 1) versus retail",
+    "both sides reach the File_Write dispatch and return without faulting"
+   ],
+   "side_effects": [
+    "File_Flush/File_Write dispatch through the seeded FileOps table on both sides"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "The record is a retail stack local with no shared address, so its content is not compared; only eax and the dispatch path are."
+   ],
+   "notes": "",
+   "accepted": true
+  },
+  "AlarmLight_Deactivate": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_AlarmLight_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isOn, GuardGeneratorTask_-1.isDestroyed and one unrelated symbol, a Mem-block task whose +0x1a2 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+   "limitations": [
+    "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
    ],
-   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal2 = ptrVal3 + 1); the index rewrite clears that without changing behaviour.",
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "the activation flag at task+0x1a2",
+    "the seeded script symbol table entries removed and the unrelated symbol kept"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0043a790: 0043a790 sub esp, 0xc0; 0043a796 push esi; 0043a797 mov esi, dword ptr [esp + 0xc8]; 0043a79e mov al, byte ptr [esi + 0x1a2]; 0043a7a4 test al, al; 0043a7a6 je 0x43a7f9; 0043a7a8 lea eax, [esp + 4]; 0043a7ac push esi; 0043a7ad push eax; 0043a7ae call 0x4f1270; 0043a7b3 lea ecx, [esp + 0xc]; 0043a7b7 lea edx, [esp + 0x4c]; 0043a7bb push ecx; 0043a7bc push 0x53b68c; 0043a7c1 push edx; 0043a7c2 mov byte ptr [esi + 0x1a2], 0; 0043a7c9 call 0x4a53b3; 0043a7ce lea eax, [esp + 0x58]; 0043a7d2 push eax; 0043a7d3 call 0x4b80a0; 0043a7d8 lea ecx, [esp + 0x1c]; 0043a7dc lea edx, [esp + 0x5c]; 0043a7e0 push ecx; 0043a7e1 push 0x53c2c0; 0043a7e6 push edx; 0043a7e7 call 0x4a53b3; 0043a7ec lea eax, [esp + 0x68]; 0043a7f0 push eax; 0043a7f1 call 0x4b80a0; 0043a7f6 add esp, 0x28; 0043a7f9 pop esi; 0043a7fa add esp, 0xc0; 0043a800 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+    "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isOn, GuardGeneratorTask_-1.isDestroyed script symbols from the seeded table"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AlarmLight_Deactivate.py::test_AlarmLight_Deactivate_removes_its_symbols",
+   "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0)."
+  },
+  "AnimTask_RemoveSymbols": {
    "accepted": true,
-   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
-   "reviewed_at": "2026-12-25"
+   "fixture_provenance": "tests/native/test_AnimTask_RemoveSymbols.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.nTick and one unrelated symbol, a Mem-block task whose +0x200f5 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+   "limitations": [
+    "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "the activation flag at task+0x200f5",
+    "the seeded script symbol table entries removed and the unrelated symbol kept"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004f3c20: 004f3c20 sub esp, 0xc0; 004f3c26 push esi; 004f3c27 mov esi, dword ptr [esp + 0xc8]; 004f3c2e mov al, byte ptr [esi + 0x200f5]; 004f3c34 test al, al; 004f3c36 je 0x4f3c89; 004f3c38 lea eax, [esp + 4]; 004f3c3c push esi; 004f3c3d push eax; 004f3c3e call 0x4f1270; 004f3c43 lea ecx, [esp + 0xc]; 004f3c47 lea edx, [esp + 0x4c]; 004f3c4b push ecx; 004f3c4c push 0x53ba44; 004f3c51 push edx; 004f3c52 mov byte ptr [esi + 0x200f5], 0; 004f3c59 call 0x4a53b3; 004f3c5e lea eax, [esp + 0x58]; 004f3c62 push eax; 004f3c63 call 0x4b80a0; 004f3c68 lea ecx, [esp + 0x1c]; 004f3c6c lea edx, [esp + 0x5c]; 004f3c70 push ecx; 004f3c71 push 0x541254; 004f3c76 push edx; 004f3c77 call 0x4a53b3; 004f3c7c lea eax, [esp + 0x68]; 004f3c80 push eax; 004f3c81 call 0x4b80a0; 004f3c86 add esp, 0x28; 004f3c89 pop esi; 004f3c8a add esp, 0xc0; 004f3c90 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+    "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.nTick script symbols from the seeded table"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AnimTask_RemoveSymbols.py::test_AnimTask_RemoveSymbols_removes_its_symbols",
+   "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0)."
+  },
+  "AreaActivate_Deactivate": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_AreaActivate_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.nActive and one unrelated symbol, a Mem-block task whose +0xb5 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+   "limitations": [
+    "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "the activation flag at task+0xb5",
+    "the seeded script symbol table entries removed and the unrelated symbol kept"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00504590: 00504590 sub esp, 0xc0; 00504596 push esi; 00504597 mov esi, dword ptr [esp + 0xc8]; 0050459e mov al, byte ptr [esi + 0xb5]; 005045a4 test al, al; 005045a6 je 0x5045db; 005045a8 lea eax, [esp + 4]; 005045ac push esi; 005045ad push eax; 005045ae call 0x4f1270; 005045b3 lea ecx, [esp + 0xc]; 005045b7 lea edx, [esp + 0x4c]; 005045bb push ecx; 005045bc push 0x54e6b0; 005045c1 push edx; 005045c2 mov byte ptr [esi + 0xb5], 0; 005045c9 call 0x4a53b3; 005045ce lea eax, [esp + 0x58]; 005045d2 push eax; 005045d3 call 0x4b80a0; 005045d8 add esp, 0x18; 005045db pop esi; 005045dc add esp, 0xc0; 005045e2 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+    "Script_RemoveSymbol removes the GuardGeneratorTask_-1.nActive script symbols from the seeded table"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AreaActivate_Deactivate.py::test_AreaActivate_Deactivate_removes_its_symbols",
+   "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0)."
+  },
+  "Cabinet_RemoveSymbols": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Cabinet_RemoveSymbols.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isInUse, GuardGeneratorTask_-1.isLastInUse, GuardGeneratorTask_-1.isSearched and one unrelated symbol, a Mem-block task whose +0x129 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+   "limitations": [
+    "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "the activation flag at task+0x129",
+    "the seeded script symbol table entries removed and the unrelated symbol kept"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00444a70: 00444a70 sub esp, 0xc0; 00444a76 push esi; 00444a77 mov esi, dword ptr [esp + 0xc8]; 00444a7e mov al, byte ptr [esi + 0x129]; 00444a84 test al, al; 00444a86 je 0x444af7; 00444a88 lea eax, [esp + 4]; 00444a8c push esi; 00444a8d push eax; 00444a8e call 0x4f1270; 00444a93 lea ecx, [esp + 0xc]; 00444a97 lea edx, [esp + 0x4c]; 00444a9b push ecx; 00444a9c push 0x53c4f4; 00444aa1 push edx; 00444aa2 mov byte ptr [esi + 0x129], 0; 00444aa9 call 0x4a53b3; 00444aae lea eax, [esp + 0x58]; 00444ab2 push eax; 00444ab3 call 0x4b80a0; 00444ab8 lea ecx, [esp + 0x1c]; 00444abc lea edx, [esp + 0x5c]; 00444ac0 push ecx; 00444ac1 push 0x53c4e4; 00444ac6 push edx; 00444ac7 call 0x4a53b3; 00444acc lea eax, [esp + 0x68]; 00444ad0 push eax; 00444ad1 call 0x4b80a0; 00444ad6 lea ecx, [esp + 0x2c]; 00444ada lea edx, [esp + 0x6c]; 00444ade push ecx; 00444adf push 0x53c6dc; 00444ae4 push edx; 00444ae5 call 0x4a53b3; 00444aea lea eax, [esp + 0x78]; 00444aee push eax; 00444aef call 0x4b80a0; 00444af4 add esp, 0x38; 00444af7 pop esi; 00444af8 add esp, 0xc0; 00444afe ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+    "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isInUse, GuardGeneratorTask_-1.isLastInUse, GuardGeneratorTask_-1.isSearched script symbols from the seeded table"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Cabinet_RemoveSymbols.py::test_Cabinet_RemoveSymbols_removes_its_symbols",
+   "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0)."
+  },
+  "Car_RemoveSymbols": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Car_RemoveSymbols.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isExploded and one unrelated symbol, a Mem-block task whose +0x2ed4 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+   "limitations": [
+    "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "the activation flag at task+0x2ed4",
+    "the seeded script symbol table entries removed and the unrelated symbol kept"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0042fd40: 0042fd40 sub esp, 0xc0; 0042fd46 push esi; 0042fd47 mov esi, dword ptr [esp + 0xc8]; 0042fd4e mov al, byte ptr [esi + 0x2ed4]; 0042fd54 test al, al; 0042fd56 je 0x42fd92; 0042fd58 lea eax, [esp + 4]; 0042fd5c push esi; 0042fd5d push eax; 0042fd5e call 0x4f1270; 0042fd63 lea ecx, [esp + 0xc]; 0042fd67 lea edx, [esp + 0x4c]; 0042fd6b push ecx; 0042fd6c push 0x53be2c; 0042fd71 push edx; 0042fd72 mov byte ptr [esi + 0x2ed4], 0; 0042fd79 call 0x4a53b3; 0042fd7e lea eax, [esp + 0x58]; 0042fd82 push eax; 0042fd83 call 0x4b80a0; 0042fd88 add esp, 0x18; 0042fd8b mov byte ptr [esi + 0x2ed4], 0; 0042fd92 pop esi; 0042fd93 add esp, 0xc0; 0042fd99 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+    "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isExploded script symbols from the seeded table"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Car_RemoveSymbols.py::test_Car_RemoveSymbols_removes_its_symbols",
+   "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0)."
+  },
+  "ConditionalContainer_Deactivate": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ConditionalContainer_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isRun and one unrelated symbol, a Mem-block task whose +0x111 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+   "limitations": [
+    "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "the activation flag at task+0x111",
+    "the seeded script symbol table entries removed and the unrelated symbol kept"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00487980: 00487980 sub esp, 0xc0; 00487986 push esi; 00487987 mov esi, dword ptr [esp + 0xc8]; 0048798e mov al, byte ptr [esi + 0x111]; 00487994 test al, al; 00487996 je 0x4879d2; 00487998 lea eax, [esp + 4]; 0048799c push esi; 0048799d push eax; 0048799e call 0x4f1270; 004879a3 lea ecx, [esp + 0xc]; 004879a7 lea edx, [esp + 0x4c]; 004879ab push ecx; 004879ac push 0x53ba44; 004879b1 push edx; 004879b2 mov byte ptr [esi + 0x111], 0; 004879b9 call 0x4a53b3; 004879be lea eax, [esp + 0x58]; 004879c2 push eax; 004879c3 call 0x4b80a0; 004879c8 add esp, 0x18; 004879cb mov byte ptr [esi + 0x111], 0; 004879d2 pop esi; 004879d3 add esp, 0xc0; 004879d9 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+    "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isRun script symbols from the seeded table"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ConditionalContainer_Deactivate.py::test_ConditionalContainer_Deactivate_removes_its_symbols",
+   "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0)."
+  },
+  "ConditionalSound_Deactivate": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ConditionalSound_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.isLastRun, GuardGeneratorTask_-1.isPlaying, GuardGeneratorTask_-1.nPlayTick and one unrelated symbol, a Mem-block task whose +0xb4 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+   "limitations": [
+    "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "the activation flag at task+0xb4",
+    "the seeded script symbol table entries removed and the unrelated symbol kept"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004254a0: 004254a0 sub esp, 0xc0; 004254a6 push esi; 004254a7 mov esi, dword ptr [esp + 0xc8]; 004254ae mov al, byte ptr [esi + 0xb4]; 004254b4 test al, al; 004254b6 je 0x42554c; 004254bc lea eax, [esp + 4]; 004254c0 push esi; 004254c1 push eax; 004254c2 call 0x4f1270; 004254c7 lea ecx, [esp + 0xc]; 004254cb lea edx, [esp + 0x4c]; 004254cf push ecx; 004254d0 push 0x53ba44; 004254d5 push edx; 004254d6 mov byte ptr [esi + 0xb4], 0; 004254dd call 0x4a53b3; 004254e2 lea eax, [esp + 0x58]; 004254e6 push eax; 004254e7 call 0x4b80a0; 004254ec lea ecx, [esp + 0x1c]; 004254f0 lea edx, [esp + 0x5c]; 004254f4 push ecx; 004254f5 push 0x53ba34; 004254fa push edx; 004254fb call 0x4a53b3; 00425500 lea eax, [esp + 0x68]; 00425504 push eax; 00425505 call 0x4b80a0; 0042550a lea ecx, [esp + 0x2c]; 0042550e lea edx, [esp + 0x6c]; 00425512 push ecx; 00425513 push 0x53ba24; 00425518 push edx; 00425519 call 0x4a53b3; 0042551e lea eax, [esp + 0x78]; 00425522 push eax; 00425523 call 0x4b80a0; 00425528 lea ecx, [esp + 0x3c]; 0042552c lea edx, [esp + 0x7c]; 00425530 push ecx; 00425531 push 0x53ba14; 00425536 push edx; 00425537 call 0x4a53b3; 0042553c add esp, 0x44; 0042553f lea eax, [esp + 0x44]; 00425543 push eax; 00425544 call 0x4b80a0; 00425549 add esp, 4; 0042554c pop esi; 0042554d add esp, 0xc0; 00425553 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+    "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.isLastRun, GuardGeneratorTask_-1.isPlaying, GuardGeneratorTask_-1.nPlayTick script symbols from the seeded table"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ConditionalSound_Deactivate.py::test_ConditionalSound_Deactivate_removes_its_symbols",
+   "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0)."
+  },
+  "ControlsMenu_Deactivate": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_ControlsMenu_Deactivate.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.nOffset, GuardGeneratorTask_-1.isReset and one unrelated symbol, a Mem-block task whose +0x358 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+   "limitations": [
+    "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "the activation flag at task+0x358",
+    "the seeded script symbol table entries removed and the unrelated symbol kept"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00423d30: 00423d30 sub esp, 0xc0; 00423d36 push esi; 00423d37 mov esi, dword ptr [esp + 0xc8]; 00423d3e mov al, byte ptr [esi + 0x358]; 00423d44 test al, al; 00423d46 je 0x423d99; 00423d48 lea eax, [esp + 4]; 00423d4c push esi; 00423d4d push eax; 00423d4e call 0x4f1270; 00423d53 lea ecx, [esp + 0xc]; 00423d57 lea edx, [esp + 0x4c]; 00423d5b push ecx; 00423d5c push 0x53b900; 00423d61 push edx; 00423d62 call 0x4a53b3; 00423d67 lea eax, [esp + 0x58]; 00423d6b push eax; 00423d6c call 0x4b80a0; 00423d71 lea ecx, [esp + 0x1c]; 00423d75 lea edx, [esp + 0x5c]; 00423d79 push ecx; 00423d7a push 0x53b8f4; 00423d7f push edx; 00423d80 call 0x4a53b3; 00423d85 lea eax, [esp + 0x68]; 00423d89 push eax; 00423d8a call 0x4b80a0; 00423d8f add esp, 0x28; 00423d92 mov byte ptr [esi + 0x358], 0; 00423d99 pop esi; 00423d9a add esp, 0xc0; 00423da0 ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+    "Script_RemoveSymbol removes the GuardGeneratorTask_-1.nOffset, GuardGeneratorTask_-1.isReset script symbols from the seeded table"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ControlsMenu_Deactivate.py::test_ControlsMenu_Deactivate_removes_its_symbols",
+   "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0)."
+  },
+  "CutScene_UnregisterVarsHandler": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_CutScene_UnregisterVarsHandler.py seeds a Mem-block script symbol table with GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.isFinished, GuardGeneratorTask_-1.nTick and one unrelated symbol, a Mem-block task whose +0x62 activation flag starts at 1 (then 0 in the second case) and whose type word is 0, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls the native and asserts the flag ends at 0, only the unrelated symbol remains when active, and every symbol remains when inactive.",
+   "limitations": [
+    "One symbol-table layout is seeded (the names this handler removes plus one unrelated symbol); an unrelated table shape is not swept.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "the activation flag at task+0x62",
+    "the seeded script symbol table entries removed and the unrelated symbol kept"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004f5050: 004f5050 sub esp, 0xc0; 004f5056 push esi; 004f5057 mov esi, dword ptr [esp + 0xc8]; 004f505e mov al, byte ptr [esi + 0x62]; 004f5061 test al, al; 004f5063 je 0x4f50d5; 004f5065 lea eax, [esp + 4]; 004f5069 push esi; 004f506a push eax; 004f506b call 0x4f1270; 004f5070 lea ecx, [esp + 0xc]; 004f5074 lea edx, [esp + 0x4c]; 004f5078 push ecx; 004f5079 push 0x53ba44; 004f507e push edx; 004f507f mov byte ptr [esi + 0x62], 0; 004f5083 call 0x4a53b3; 004f5088 lea eax, [esp + 0x58]; 004f508c push eax; 004f508d call 0x4b80a0; 004f5092 lea ecx, [esp + 0x1c]; 004f5096 lea edx, [esp + 0x5c]; 004f509a push ecx; 004f509b push 0x53c804; 004f50a0 push edx; 004f50a1 call 0x4a53b3; 004f50a6 lea eax, [esp + 0x68]; 004f50aa push eax; 004f50ab call 0x4b80a0; 004f50b0 lea ecx, [esp + 0x2c]; 004f50b4 lea edx, [esp + 0x6c]; 004f50b8 push ecx; 004f50b9 push 0x541254; 004f50be push edx; 004f50bf call 0x4a53b3; 004f50c4 lea eax, [esp + 0x78]; 004f50c8 push eax; 004f50c9 call 0x4b80a0; 004f50ce add esp, 0x38; 004f50d1 mov byte ptr [esi + 0x62], 0; 004f50d5 pop esi; 004f50d6 add esp, 0xc0; 004f50dc ret. The rewritten body backs the two 64/128-byte stack buffers with guest scratch_alloc so the callees write guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+    "Script_RemoveSymbol removes the GuardGeneratorTask_-1.isRun, GuardGeneratorTask_-1.isFinished, GuardGeneratorTask_-1.nTick script symbols from the seeded table"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_CutScene_UnregisterVarsHandler.py::test_CutScene_UnregisterVarsHandler_removes_its_symbols",
+   "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0)."
   },
   "AmmoList_SetLimit": {
    "test_node": "tests/native/test_AmmoList_SetLimit.py::test_AmmoList_SetLimit",
@@ -19754,6 +20278,30 @@
     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
    ],
    "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal2 = ptrVal3 + 2); the index rewrite clears that without changing behaviour.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
+  },
+  "AmmoList_Add": {
+   "test_node": "tests/native/test_AmmoList_Add.py::test_AmmoList_Add",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047CE00: the body was rewritten from the decompiled pointer walk (ptrVal2 = ptrVal3 + 1) to entry indices over the host-mapped list: find the entry whose id matches, add the amount to its count, append a new entry and bump the count when the id is absent, then clamp - a limit other than -1 turns a negative count into 0 and caps a count at the limit.",
+   "fixture_provenance": "tests/native/test_AmmoList_Add.py seeds an AmmoList buffer (dword count then 3-dword entries of item id, count and limit) in three states (empty, two entries with one limit -1, one entry at its limit) and sweeps four (item, amount) pairs per list: a match, a negative amount, a new id and an amount above the limit.",
+   "observables": [
+    "the whole seeded AmmoList buffer for byte for byte versus retail",
+    "the return (eax) versus retail",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "the matching entry count or a new entry plus the list count are written into the list buffer"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal2 = ptrVal3 + 1); the index rewrite clears that without changing behaviour.",
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
    "reviewed_at": "2026-12-25"

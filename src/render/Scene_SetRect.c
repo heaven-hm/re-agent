@@ -14,30 +14,32 @@
  * See docs/EVIDENCE.md for how each function was recovered and named.
  */
 #include "render.h"
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
 
 void Scene_SetRect(Scene * scene, const float * floatPtr)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(scene));
-  uint32_t * rect = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
+  rt_native_method_enter(0x00497680u, "Scene_SetRect", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scene)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)));
+  uint8_t * target = (uint8_t *)igi_ptr((uintptr_t)scene);
+  uint8_t * rect = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
   uint32_t clipWindowPrim;
-  float localVar_10;
-  float localVar_c;
-  uint32_t localVar_8;
-  uint32_t localVar_4;
+  uint32_t minRect;
+  uint32_t maxRect;
+  __typeof__(1.0) half = (__typeof__(1.0))igi_bits_float(0x3f000000u);
 
-  *(uint32_t *)(text + 0x18) = *rect;
-  *(uint32_t *)(text + 0x1c) = rect[1];
-  *(uint32_t *)(text + 0x20) = rect[2];
-  *(uint32_t *)(text + 0x24) = rect[3];
-  *(float *)(text + 0x28) = (float)rect[2] * 0.5;
-  *(float *)(text + 0x2c) = (float)rect[3] * 0.5;
-  clipWindowPrim = Display_GetClipWindowPrim();
-  localVar_8 = *(uint32_t *)(text + 0x18);
-  localVar_4 = *(uint32_t *)(text + 0x1c);
-  localVar_10 = *(float *)(text + 0x20) + *(float *)(text + 0x18);
-  *(uint32_t *)(text + 0x10) = clipWindowPrim;
-  localVar_c = *(float *)(text + 0x24) + *(float *)(text + 0x1c);
-  Scene_SetBounds((Scene *)(uintptr_t)(text), (const float *)(uintptr_t)(&localVar_8), (const float *)(uintptr_t)(&localVar_10));
+  *((uint32_t *)igi_ptr((uintptr_t)(target + 0x18))) = *((uint32_t *)igi_ptr((uintptr_t)(rect + 0x00)));
+  *((uint32_t *)igi_ptr((uintptr_t)(target + 0x1c))) = *((uint32_t *)igi_ptr((uintptr_t)(rect + 0x04)));
+  *((uint32_t *)igi_ptr((uintptr_t)(target + 0x20))) = *((uint32_t *)igi_ptr((uintptr_t)(rect + 0x08)));
+  *((uint32_t *)igi_ptr((uintptr_t)(target + 0x24))) = *((uint32_t *)igi_ptr((uintptr_t)(rect + 0x0c)));
+  *((uint32_t *)igi_ptr((uintptr_t)(target + 0x28))) = igi_float_bits(half * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(rect + 0x08)))));
+  *((uint32_t *)igi_ptr((uintptr_t)(target + 0x2c))) = igi_float_bits(half * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(rect + 0x0c)))));
+  clipWindowPrim = (uint32_t)Display_GetClipWindowPrim();
+  minRect = scratch_alloc(8u, 4u);
+  maxRect = scratch_alloc(8u, 4u);
+  *((uint32_t *)igi_ptr((uintptr_t)(minRect + 0u))) = *((uint32_t *)igi_ptr((uintptr_t)(target + 0x18)));
+  *((uint32_t *)igi_ptr((uintptr_t)(minRect + 4u))) = *((uint32_t *)igi_ptr((uintptr_t)(target + 0x1c)));
+  *((uint32_t *)igi_ptr((uintptr_t)(maxRect + 0u))) = igi_float_bits((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(target + 0x20)))) + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(target + 0x18)))));
+  *((uint32_t *)igi_ptr((uintptr_t)(maxRect + 4u))) = igi_float_bits((__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(target + 0x24)))) + (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(target + 0x1c)))));
+  *((uint32_t *)igi_ptr((uintptr_t)(target + 0x10))) = clipWindowPrim;
+  Scene_SetBounds(scene, igi_ptr((uintptr_t)minRect), igi_ptr((uintptr_t)maxRect));
   return;
-
 }

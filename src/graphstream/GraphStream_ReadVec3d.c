@@ -15,23 +15,27 @@
  */
 #include "graphstream.h"
 
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
+
 char GraphStream_ReadVec3d(GraphStream * graphStream, Vec3d * vec3D)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(graphStream));
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-  uint8_t localVar_1c;
-  uint32_t localVar_1b [6];
+  rt_native_method_enter(0x004FA910u, "GraphStream_ReadVec3d", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStream)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)));
+  uint32_t stream = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStream)))));
+  uint32_t fileHandle = *((uint32_t *)igi_ptr((uintptr_t)(stream + 4)));
+  uint32_t readBlock;
+  uint8_t * dst;
+  uint8_t * src;
+  int index;
 
-  File_Flush(*(uint32_t *)(text + 4));
-  File_Read((File *)(uintptr_t)(*(uint32_t *)(text + 4)), (void *)(uintptr_t)(&localVar_1c), (int)(0x19));
-  uintPtr2 = localVar_1b;
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *out = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    out = out + 1;
+  /* Retail reads 0x19 bytes into a stack block (tag byte then 24 bytes of
+   * vector) and copies the 24 bytes at block+1 over the destination. */
+  readBlock = scratch_alloc(32, 4);
+  File_Flush(((int32_t *)igi_ptr((uintptr_t)((fileHandle)))));
+  File_Read(((File *)igi_ptr((uintptr_t)((fileHandle)))), ((void *)igi_ptr((uintptr_t)((readBlock)))), (int)(0x19));
+  dst = (uint8_t *)igi_ptr((uintptr_t)(vec3D));
+  src = (uint8_t *)igi_ptr((uintptr_t)(readBlock + 1));
+  for (index = 0; index < 24; index = index + 1) {
+    dst[index] = src[index];
   }
   return (char)(1);
-
 }

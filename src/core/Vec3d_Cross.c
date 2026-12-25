@@ -17,24 +17,27 @@
 
 void Vec3d_Cross(Vec3d * vec3D, const Vec3d * vec3D2, const Vec3d * vec3D3)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(vec3D));
-  double * valueA = (double *)igi_ptr((uintptr_t)(vec3D2));
-  double * valueB = (double *)igi_ptr((uintptr_t)(vec3D3));
-  int32_t intValue1;
-  double * doublePtr2;
-  double localVar_18;
-  double localVar_10;
-  double localVar_8;
+  rt_native_method_enter(0x004B3190u, "Vec3d_Cross", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3D3)));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)vec3D);
+  uint8_t * left = (uint8_t *)igi_ptr((uintptr_t)vec3D2);
+  uint8_t * right = (uint8_t *)igi_ptr((uintptr_t)vec3D3);
+  union { __typeof__(1.0) value; uint64_t bits; } lx, ly, lz, rx, ry, rz, result;
+  __typeof__(0.0L) x, y, z;
 
-  localVar_18 = valueB[2] * valueA[1] - valueA[2] * valueB[1];
-  localVar_10 = -(valueB[2] * *valueA - valueA[2] * *valueB);
-  localVar_8 = *valueA * valueB[1] - *valueB * valueA[1];
-  doublePtr2 = &localVar_18;
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *out = *(uint32_t *)doublePtr2;
-    doublePtr2 = (double *)(uintptr_t)(int64_t)(((int32_t)doublePtr2 + 4));
-    out = out + 1;
-  }
+  lx.bits = *((uint64_t *)igi_ptr((uintptr_t)(left + 0x00)));
+  ly.bits = *((uint64_t *)igi_ptr((uintptr_t)(left + 0x08)));
+  lz.bits = *((uint64_t *)igi_ptr((uintptr_t)(left + 0x10)));
+  rx.bits = *((uint64_t *)igi_ptr((uintptr_t)(right + 0x00)));
+  ry.bits = *((uint64_t *)igi_ptr((uintptr_t)(right + 0x08)));
+  rz.bits = *((uint64_t *)igi_ptr((uintptr_t)(right + 0x10)));
+  x = (__typeof__(0.0L))ly.value * (__typeof__(0.0L))rz.value - (__typeof__(0.0L))lz.value * (__typeof__(0.0L))ry.value;
+  y = (__typeof__(0.0L))lz.value * (__typeof__(0.0L))rx.value - (__typeof__(0.0L))lx.value * (__typeof__(0.0L))rz.value;
+  z = (__typeof__(0.0L))lx.value * (__typeof__(0.0L))ry.value - (__typeof__(0.0L))rx.value * (__typeof__(0.0L))ly.value;
+  result.value = (__typeof__(1.0))x;
+  *((uint64_t *)igi_ptr((uintptr_t)(out + 0x00))) = result.bits;
+  result.value = (__typeof__(1.0))y;
+  *((uint64_t *)igi_ptr((uintptr_t)(out + 0x08))) = result.bits;
+  result.value = (__typeof__(1.0))z;
+  *((uint64_t *)igi_ptr((uintptr_t)(out + 0x10))) = result.bits;
   return;
-
 }
