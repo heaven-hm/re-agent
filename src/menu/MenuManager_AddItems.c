@@ -18,8 +18,8 @@
 void MenuManager_AddItems(MenuManager * menuManager, Task * task2)
 {
   rt_native_method_enter(0x00418840u, "MenuManager_AddItems", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
-  uint32_t menu_address = (uint32_t)igi_guest_addr((const void *)(menuManager));
-  uint32_t task_address = (uint32_t)igi_guest_addr((const void *)(task2));
+  uint32_t menu_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
+  uint32_t task_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));
   uint16_t window_type = MenuWindow_GetType();
   uint16_t task_type = *((uint16_t *)igi_ptr((uintptr_t)(task_address + 0x1cu)));
   if (TaskType_IsA(task_type, window_type) != 0 &&

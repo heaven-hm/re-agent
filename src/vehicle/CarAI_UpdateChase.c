@@ -17,46 +17,46 @@
 
 int CarAI_UpdateChase(CarAI * carAI)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(carAI));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
-  char charValue4;
-
-  intValue1 = *(int32_t *)(aiState + 0x4c);
-  if (*(char *)(intValue1 + 0x91d) == '\0') {
-    *(uint32_t *)(aiState + 0x74) = 0;
-    *(uint32_t *)(aiState + 0x78) = 0;
-    return (int)(0);
+  rt_native_method_enter(0x00426000u, "CarAI_UpdateChase", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(carAI)));
+  uint32_t ai_address = (uint32_t)igi_guest_addr((const void *)(carAI));
+  uint32_t context_address = *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x4cu)));
+  if (*((uint8_t *)igi_ptr((uintptr_t)(context_address + 0x91du))) == 0u) {
+    *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x74u))) = 0u;
+    *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x78u))) = 0u;
+    return 0;
   }
-  if ((*(int32_t *)(aiState + 0x74) != 0) &&
-     (charValue4 = Human_IsDead(*(int32_t *)(aiState + 0x74)), charValue4 != '\0')) {
-    *(uint32_t *)(aiState + 0x74) = 0;
-    *(uint32_t *)(aiState + 0x78) = 0;
-    return (int)(0);
+  uint32_t target = *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x74u)));
+  if (target != 0u && Human_IsDead((int32_t)target) != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x74u))) = 0u;
+    *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x78u))) = 0u;
+    return 0;
   }
-  if (*(int32_t *)(*(int32_t *)(aiState + 0x4c) + 0x2ed0) != 0) {
-    *(uint32_t *)(aiState + 0x78) = 600;
-    *(uint32_t *)(aiState + 0x74) = *(uint32_t *)(*(int32_t *)(aiState + 0x4c) + 0x2ed0);
-    return (int)(1);
+  uint32_t forced_target = *((uint32_t *)igi_ptr((uintptr_t)(context_address + 0x2ed0u)));
+  if (forced_target != 0u) {
+    *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x78u))) = 600u;
+    *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x74u))) = forced_target;
+    return 1;
   }
-  uintPtr2 = *(uint32_t **)(intValue1 + 0xaa8);
-  uintPtr3 = (uint32_t *)*uintPtr2;
-  while( true ) {
-    if (uintPtr3 == (uint32_t *)0x0) {
-      if (*(int32_t *)(aiState + 0x78) == 0) {
-        *(uint32_t *)(aiState + 0x74) = 0;
-        return (int)(0);
-      }
-      *(int32_t *)(aiState + 0x78) = *(int32_t *)(aiState + 0x78) + -1;
-      return (int)(1);
+  uint32_t node_address = *((uint32_t *)igi_ptr((uintptr_t)(context_address + 0xaa8u)));
+  uint32_t candidate = *((uint32_t *)igi_ptr((uintptr_t)(node_address)));
+  while (candidate != 0u) {
+    uint32_t candidate_data =
+        *((uint32_t *)igi_ptr((uintptr_t)(node_address + 8u)));
+    if (*((uint8_t *)igi_ptr((uintptr_t)(node_address + 0x29u))) != 0u &&
+        *((uint32_t *)igi_ptr((uintptr_t)(candidate_data))) != 0u) {
+      *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x78u))) = 600u;
+      *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x74u))) =
+          *((uint32_t *)igi_ptr((uintptr_t)(candidate_data)));
+      return 1;
     }
-    if ((*(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr2 + 0x29)) != '\0') && (*(int32_t *)uintPtr2[2] != 0)) break;
-    uintPtr2 = uintPtr3;
-    uintPtr3 = (uint32_t *)*uintPtr3;
+    node_address = candidate;
+    candidate = *((uint32_t *)igi_ptr((uintptr_t)(node_address)));
   }
-  *(uint32_t *)(aiState + 0x78) = 600;
-  *(uint32_t *)(aiState + 0x74) = *(uint32_t *)uintPtr2[2];
-  return (int)(1);
-
+  uint32_t timer = *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x78u)));
+  if (timer == 0u) {
+    *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x74u))) = 0u;
+    return 0;
+  }
+  *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x78u))) = timer - 1u;
+  return 1;
 }

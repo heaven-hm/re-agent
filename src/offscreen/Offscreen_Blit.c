@@ -18,7 +18,7 @@
 void Offscreen_Blit(BlitPrim * blitPrim)
 {
   rt_native_method_enter(0x00498290u, "Offscreen_Blit", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(blitPrim)));
-  uint32_t prim_address = (uint32_t)igi_guest_addr((const void *)(blitPrim));
+  uint32_t prim_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((blitPrim)))));
   uint32_t screen_width = *((uint32_t *)igi_ptr((uintptr_t)(0x00BCAAA0u)));
   int32_t requested_width = *((int32_t *)igi_ptr((uintptr_t)(prim_address + 0x18u)));
   int32_t copy_width;

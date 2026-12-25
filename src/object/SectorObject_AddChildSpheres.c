@@ -4,7 +4,7 @@
  * Name      : SectorObject_AddChildSpheres
  * Module    : object
  * Signature : void SectorObject_AddChildSpheres(Pool * pool2, Task * task2)
- * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
+ * Evidence  : CFG gate PASS, structural score 1.000, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
@@ -17,34 +17,39 @@
 
 void SectorObject_AddChildSpheres(Pool * pool2, Task * task2)
 {
-  int32_t * pool = (int32_t *)igi_ptr((uintptr_t)(pool2));
-  int32_t task = (int32_t)igi_guest_addr((const void *)(task2));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-  int32_t * ptrVal3;
-
-  ptrVal3 = *(int32_t **)(task + 8);
-  if ((*ptrVal3 != 0) && (ptrVal3 != (int32_t *)0x0)) {
-    while( true ) {
-      intValue1 = *(int32_t *)(*(int32_t *)(*(int32_t *)ptrVal3[0x1b] + 0xc) + 0xc);
-      uintPtr2 = (uint32_t *)(*(int32_t *)(pool[1] + pool[2] * 4) * pool[4] + *pool);
-      *(int32_t *)igi_ptr((uintptr_t)(pool[5] + (intptr_t)uintPtr2)) = pool[2];
-      pool[2] = pool[2] + 1;
-      *uintPtr2 = *(uint32_t *)(intValue1 + 0x50);
-      uintPtr2[1] = *(uint32_t *)(intValue1 + 0x54);
-      uintPtr2[2] = *(uint32_t *)(intValue1 + 0x58);
-      uintPtr2[3] = *(uint32_t *)(intValue1 + 0x5c);
-      ((uint32_t (*)())SectorObject_AddChildSpheres)(pool,ptrVal3);
-      ptrVal3 = (int32_t *)*ptrVal3;
-      if (ptrVal3 == (int32_t *)0x0) break;
-      if (*ptrVal3 == 0) {
-        return;
-      }
-      if (ptrVal3 == (int32_t *)0x0) {
-        return;
-      }
+  rt_native_method_enter(0x004DCBA0u, "SectorObject_AddChildSpheres", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(pool2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
+  uint32_t pool_address = (uint32_t)igi_guest_addr((const void *)(pool2));
+  uint32_t task_address = (uint32_t)igi_guest_addr((const void *)(task2));
+  uint32_t child_address = *((uint32_t *)igi_ptr((uintptr_t)(task_address + 8u)));
+  if (*((uint32_t *)igi_ptr((uintptr_t)(child_address))) == 0u || child_address == 0u) {
+    return;
+  }
+  while (true) {
+    uint32_t chain_address = *((uint32_t *)igi_ptr((uintptr_t)(child_address + 0x6cu)));
+    uint32_t sphere_owner = *((uint32_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(chain_address))) + 0xcu)));
+    uint32_t sphere_address = *((uint32_t *)igi_ptr((uintptr_t)(sphere_owner + 0xcu)));
+    uint32_t pool_base = *((uint32_t *)igi_ptr((uintptr_t)(pool_address)));
+    uint32_t pool_index = *((uint32_t *)igi_ptr((uintptr_t)(pool_address + 8u)));
+    uint32_t pool_table = *((uint32_t *)igi_ptr((uintptr_t)(pool_address + 4u)));
+    uint32_t slot = *((uint32_t *)igi_ptr((uintptr_t)(pool_table + pool_index * 4u))) *
+                        *((uint32_t *)igi_ptr((uintptr_t)(pool_address + 0x10u))) +
+                    pool_base;
+    uint32_t index_base = *((uint32_t *)igi_ptr((uintptr_t)(pool_address + 0x14u)));
+    *((uint32_t *)igi_ptr((uintptr_t)(index_base + slot))) = pool_index;
+    *((uint32_t *)igi_ptr((uintptr_t)(pool_address + 8u))) = pool_index + 1u;
+    for (uint32_t word_index = 0u; word_index < 4u; word_index = word_index + 1u) {
+      *((uint32_t *)igi_ptr((uintptr_t)(slot + word_index * 4u))) =
+          *((uint32_t *)igi_ptr((uintptr_t)(sphere_address + 0x50u + word_index * 4u)));
+    }
+    SectorObject_AddChildSpheres((Pool *)igi_ptr((uintptr_t)(pool_address)),
+                                 (Task *)igi_ptr((uintptr_t)(child_address)));
+    child_address = *((uint32_t *)igi_ptr((uintptr_t)(child_address)));
+    if (child_address == 0u) {
+      break;
+    }
+    if (*((uint32_t *)igi_ptr((uintptr_t)(child_address))) == 0u) {
+      break;
     }
   }
   return;
-
 }
