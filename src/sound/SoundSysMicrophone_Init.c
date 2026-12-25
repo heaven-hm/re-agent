@@ -5,7 +5,7 @@
  * Module    : sound
  * Signature : void SoundSysMicrophone_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : catalog (name-agrees)
+ * Naming    : name-agrees
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -18,15 +18,18 @@
 void SoundSysMicrophone_Init(void)
 {
   uint32_t rootType;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
 
-  rootType = Task_GetRootType(0,0);
-  globalData_0054db68 = TaskType_New(string_SoundSysMicrophone_0054db6c,0x68,rootType);
-  globalData_0054db6a = TaskEvent_Alloc(0);
-  TaskType_SetHandler(globalData_0054db68,0,Task_Nothing);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054db68) & 0xFFFFULL))),1,SoundSysMicrophone_Run);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054db68) & 0xFFFFULL))),2,Task_Nothing);
+  /* Retail calls Task_GetRootType, registers the type with TaskType_New (pool 0),
+     allocates one task event and installs three handler slots; the decompiled body
+     built two slots' type arguments from an uninitialised host local << 16 OR
+     global&0xffff and passed bare callbacks. */
+  rootType = Task_GetRootType();
+  rootType = TaskType_New(string_SoundSysMicrophone_0054db6c,0x68,rootType,0);
+  globalData_0054db68 = (uint16_t)rootType;
+  globalData_0054db6a = (uint8_t)TaskEvent_Alloc(0);
+  TaskType_SetHandler(globalData_0054db68,0,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler2(globalData_0054db68,1,(uint32_t)igi_guest_function("SoundSysMicrophone_Run"));
+  TaskType_SetHandler2(globalData_0054db68,2,(uint32_t)igi_guest_function("Task_Nothing"));
   return;
 
 }
