@@ -950,6 +950,8 @@ Lzss_InitTree	0x00530470	cdecl	c3 at 0x005304A7 -- bare `ret`, caller pops the 2
 Lzss_ReplaceNode	0x00530580	cdecl	c3 at 0x005305EE -- bare `ret`, caller pops the 3 argument(s)
 File_ParseMode	0x004B1620	cdecl	c3 at 0x004B1679 -- `ret` with no immediate, cdecl
 Regex_GetGroup	0x004B0A10	cdecl	c3 at 0x004B0A65 -- `ret` with no immediate, cdecl
+Spas12_Create	0x00472CA0	cdecl	c3 at 0x00472CEF -- `ret` with no immediate, cdecl
+Weapon_GetType	0x00413C80	cdecl	c3 at 0x00413CBE -- `ret` with no immediate, cdecl
 Graph_ParseParam	0x004FAE50	cdecl	c3 at 0x004FAED2 -- `ret` with no immediate, cdecl (void Graph_ParseParam(Graph * graph, ParamCursor * paramCursor))
 PolyList_DrawItem	0x0049A390	cdecl	c3 at 0x0049A3B3 -- `ret` with no immediate, cdecl (void PolyList_DrawItem(PolyList ** polyListPtr))
 WideScreenFilter_Draw	0x004A3650	cdecl	c3 at 0x004A36A2 -- `ret` with no immediate, cdecl (void WideScreenFilter_Draw(WideScreenFilter * wideScreenFilter))

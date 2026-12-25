@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 986 |
-| - oracle bucket | 986 |
+| VERIFIED (total) | 988 |
+| - oracle bucket | 988 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 986 |
+| VERIFIED | 988 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11872,6 +11872,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: A group whose recorded length exceeds the buffer size is only covered by the truncated case, which stops on the size bound.
 - Notes: Both tables are read through igi_ptr with 32-bit index arithmetic, replacing the decompiler's int64_t casts.
 
+### `Spas12_Create` @ `0x00472CA0`
+
+- Source: `src/misc/Spas12_Create.c`
+- Test: `tests/native/test_Spas12_Create.py::test_Spas12_Create_copies_spas12_identity_from_string`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00472CA0, executed in the Unicorn oracle.
+- Fixture provenance: A gun type selecting table entry zero, a benign active handler in that slot, and a seeded identity string.
+- Observables compared: gun identity words, identity trailing byte
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Weapon_GetType` @ `0x00413C80`
+
+- Source: `src/weapon/Weapon_GetType.c`
+- Test: `tests/native/test_Weapon_GetType.py::test_Weapon_GetType_returns_handler_lookup_result`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00413C80, executed in the Unicorn oracle.
+- Fixture provenance: A task type index and table selector that resolve to a benign active handler slot.
+- Observables compared: returned weapon type pointer
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Graph_ParseParam` @ `0x004FAE50`
 
 - Source: `src/graph/Graph_ParseParam.c`
@@ -12010,7 +12034,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2389 retail-evidenced functions; only the entries
+1. Manually inspect the 2391 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

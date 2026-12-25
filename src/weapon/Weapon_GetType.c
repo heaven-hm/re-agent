@@ -17,18 +17,19 @@
 
 WeaponType * Weapon_GetType(void * dataPtr)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(dataPtr));
-  uint32_t uintValue1;
-  uint32_t localVar_4;
+  rt_native_method_enter(0x00413C80u, "Weapon_GetType", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t result = 0u;
+  uint32_t table_index = (uint32_t)*(uint16_t *)igi_ptr((uintptr_t)(task + 0x1cu)) +
+                         (uint32_t)*(uint8_t *)igi_ptr((uintptr_t)0x005391b1u) * 0x180u;
+  GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + table_index * 4u);
 
-  localVar_4 = 0;
-  uintValue1 = 0;
-  if ((CodePointer *)(&globalData_00a96ae0)[(uint32_t)igi_subpiece8((const void *)&(globalData_005391b0), 1) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)]
-      != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)igi_subpiece8((const void *)&(globalData_005391b0), 1) * 0x180 + (uint32_t)*(uint16_t *)(task + 0x1c)])
-              (task,&localVar_4);
-    uintValue1 = localVar_4;
+  if (handler != 0u) {
+    uint32_t out = scratch_alloc(4u, 4u);
+    uint32_t arguments[2] = { task, out };
+    *(uint32_t *)igi_ptr((uintptr_t)out) = 0u;
+    (void)igi_call_guest(handler, 2u, arguments);
+    result = *(uint32_t *)igi_ptr((uintptr_t)out);
   }
-  return (WeaponType *)igi_guest_ptr((uint32_t)(uintValue1));
-
+  return ((WeaponType *)igi_ptr((uintptr_t)(igi_guest_ptr(result))));
 }
