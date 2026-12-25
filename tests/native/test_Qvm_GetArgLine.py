@@ -13,6 +13,6 @@ import pytest
 def test_Qvm_GetArgLine(h) -> None:
     if not h.emu.has_func("Qvm_GetArgLine"):
         pytest.skip("Qvm_GetArgLine not in active table (catalog/rejected)")
-    res = h.check("Qvm_GetArgLine")
+    res = h.check("Qvm_GetArgLine", mem={0x00B00000: bytes(4)})
     assert res.eax == 0, f"expected the xor-eax result 0, got {res.eax:#010x}"
     assert res.oracle_eax == 0, f"retail returned {res.oracle_eax:#010x}"

@@ -15955,6 +15955,24 @@
    "test_node": "tests/native/test_Qvm_OpPushS.py::test_Qvm_OpPushS_pushes_a_short_string_and_advances_the_program_counter",
    "test_result": ""
   },
+  "Qvm_ProcessRigidObject": {
+   "accepted": true,
+   "fixture_provenance": "A rigid object payload with six transform words, ten tail words, three extents and a null model pointer, plus a label destination.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "destination rigid object record",
+    "label string"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004C3110, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Qvm_ProcessRigidObject.py::test_Qvm_ProcessRigidObject_copies_rigid_object_payload_and_label",
+   "test_result": ""
+  },
   "Qvm_PushFloat": {
    "accepted": true,
    "fixture_provenance": "Three cases seed a Qvm block at 0x00B00000 with value-index/type-index 5/4, 1/1 and 8/7, type stack 0x00B10000 and value stack 0x00B20000 filled with 0x11111111 / 0x22222222, and pass the float patterns 0x3F800000, 0x00000000 and 0x7FC00000. Counters, tag dword and value dword are asserted.",
