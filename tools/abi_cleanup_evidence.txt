@@ -1132,3 +1132,4 @@ SectorObject_WorldAdd	0x004DE970	cdecl	c3 (`ret`) at 004DEA76 -- cdecl return wi
 SectorObject_WorldRemove	0x004DEA80	cdecl	c3 (`ret`) at 004DEB8F -- cdecl return with no immediate; the callee pops no arguments
 SectorInteriorObject_WorldRemove	0x004DED30	cdecl	c3 (`ret`) at 004DEE3C -- cdecl return with no immediate; the callee pops no arguments
 EditRigidObj_Deactivate	0x004F3240	cdecl	c3 (`ret`) at 004F3356 -- cdecl return with no immediate; the callee pops no arguments
+MenuFrame_Update	0x004225F0	cdecl	c3 at 0x0042263F -- `ret` with no immediate, cdecl (uint32_t MenuFrame_Update(int32_t param1, uint32_t param2))
