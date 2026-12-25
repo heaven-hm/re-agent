@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1128 |
-| - oracle bucket | 1128 |
+| VERIFIED (total) | 1130 |
+| - oracle bucket | 1130 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1128 |
+| VERIFIED | 1130 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13564,6 +13564,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Both values of the hidden flag are swept.
 - Notes: 
 
+### `OffscreenBuffer_InitTextures` @ `0x0050BD80`
+
+- Source: `src/render/OffscreenBuffer_InitTextures.c`
+- Test: `tests/native/test_OffscreenBuffer_InitTextures.py::test_OffscreenBuffer_InitTextures_installs_the_texture_handlers`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0050BD80: push esi; call 0x498370 (Offscreen_GetMode); mov esi,eax; then six mov/push/push/push/call 0x4b0ec0 (RenderMode_SetMethod) blocks; xor eax,eax at 0x0050BDF2; ret at 0x0050BE02.
+- Fixture provenance: tests/native/test_OffscreenBuffer_InitTextures.py seeds the current render mode at 0x006E5BB8 (1), the six method-index globals (0x00546FA8, 0x00546FAC, 0x00546FB0, 0x00A84A48, 0x00A84A40, 0x00A84A44) with 0..5, a zeroed 2-mode render-mode table at 0x00A950A0 and the two offscreen flags at 0x00A7CEC8/0x00A7CECC at 0xFFFFFFFF, then watches the mode table, the flags and the mode global.
+- Observables compared: the six method-table words written into the active render mode (0x00A952A8..0x00A952BF) versus retail, the two offscreen flags at 0x00A7CEC8 and 0x00A7CECC versus retail
+- Side effects: i, n, s, t, a, l, l, s,  , t, h, e,  , s, i, x,  , t, e, x, t, u, r, e,  , h, a, n, d, l, e, r, s,  , a, s,  , m, e, t, h, o, d, s,  , o, f,  , t, h, e,  , c, u, r, r, e, n, t,  , r, e, n, d, e, r,  , m, o, d, e,  , a, n, d,  , c, l, e, a, r, s,  , t, h, e,  , t, w, o,  , o, f, f, s, c, r, e, e, n,  , f, l, a, g, s
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one handler given another recovered function (mem@00A952AC src=0050BE70 retail=0050BE10) and the second offscreen flag set to 1 (mem@00A7CECC src=00000001 retail=00000000).
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the six bare callback names were replaced by (uint32_t)igi_guest_function("Name") -- retail pushes 0x50BE10, 0x50BE70, 0x4D3710, 0x50BE90, 0x50BF10, 0x4D3710 before each RenderMode_SetMethod call at 0x004B0EC0.
+
+### `WaterMesh_Open` @ `0x0052DD70`
+
+- Source: `src/fx/WaterMesh_Open.c`
+- Test: `tests/native/test_WaterMesh_Open.py::test_WaterMesh_Open_registers_the_draw_primitive`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052DD70: push 0x54f75c; call 0x4978d0 (Primitive_Register); push 0x52dd90; push eax; mov [0xa84578],eax; call 0x4978f0 (Primitive_SetHandler); add esp,0xc; ret at 0x0052DD8D.
+- Fixture provenance: tests/native/test_WaterMesh_Open.py seeds the 'WaterMesh' name text at 0x0054F75C, the zeroed 128-entry render-mode method table at 0x00A94A80, two 0x208-byte render-mode records at 0x00A950A0 with mode 1 marked active (id at +0, used byte at +0x204) and the handler global 0x00A84578 at 0xFFFFFFFF, then watches the method table, the render-mode records, the handler global and the name text.
+- Observables compared: the method table entry (name pointer, used byte) at 0x00A94A80 after registration versus retail, the callback word stored into the active render mode's method table (0x00A952AC) versus retail, the handler id stored at 0x00A84578 versus retail
+- Side effects: r, e, g, i, s, t, e, r, s,  , t, h, e,  , W, a, t, e, r, M, e, s, h,  , p, r, i, m, i, t, i, v, e,  , a, n, d,  , s, t, o, r, e, s,  , t, h, e,  , W, a, t, e, r, M, e, s, h, _, D, r, a, w,  , g, u, e, s, t,  , a, d, d, r, e, s, s,  , 0, x, 0, 0, 5, 2, D, D, 9, 0,  , i, n, t, o,  , e, a, c, h,  , a, c, t, i, v, e,  , r, e, n, d, e, r,  , m, o, d, e, ', s,  , m, e, t, h, o, d,  , t, a, b, l, e
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function (mem@00A952AC src=0052E2D0 retail=0052DD90) and the Primitive_SetHandler call dropped (mem@00A952AC src=00000000 retail=0052DD90).
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare callback name WaterMesh_Draw was replaced by (void *)igi_ptr((uintptr_t)igi_guest_function("WaterMesh_Draw")), the 32-bit guest address retail pushes at 0x0052DD7A before calling Primitive_SetHandler (0x004978F0).
+
 ### `BackgroundFX_Init` @ `0x00419760`
 
 - Source: `src/fx/BackgroundFX_Init.c`
@@ -13714,7 +13738,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2525 retail-evidenced functions; only the entries
+1. Manually inspect the 2527 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

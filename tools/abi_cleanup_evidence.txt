@@ -1091,6 +1091,8 @@ Body_AddForce	0x004ECF50	cdecl	bare ret at 0x004ecf76 -- the arguments are poppe
 Bone_Init	0x004D2F80	cdecl	bare ret at 0x004d2fa8 -- the arguments are popped by the caller (zeroes the bone and links it as the parent's first child)
 DynCubeNode_Init	0x004C5C90	cdecl	bare ret at 0x004c5cdb -- the arguments are popped by the caller (initialises the node fields and returns zero)
 SCamera_GetDetectInfo	0x00442A30	cdecl	bare ret at 0x00442a6b -- the arguments are popped by the caller (publishes the detect mask, the two flags and six camera dwords)
+WaterMesh_Open	0x0052DD70	cdecl	c3 at 0x0052DD8D -- `ret` with no immediate, cdecl (void WaterMesh_Open(void))
+OffscreenBuffer_InitTextures	0x0050BD80	cdecl	c3 at 0x0050BE02 -- `ret` with no immediate, cdecl (void OffscreenBuffer_InitTextures(void))
 Cursor_Open	0x00424B90	cdecl	c3 at 0x00424C08 -- bare ret, the caller pops the leftover words (void Cursor_Open(void))
 BackgroundFX_Init	0x00419760	cdecl	c3 at 0x004197E8 -- bare ret, the caller pops the leftover words (void BackgroundFX_Init(void))
 SplinePath_Open	0x0051A1D0	cdecl	c3 at 0x0051A22F -- bare ret, the caller pops the leftover words (void SplinePath_Open(void))
