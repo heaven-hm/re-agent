@@ -322941,6 +322941,481 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "SectorObject_WorldAdd",
+   "address": "0x004DE970",
+   "module": "object",
+   "source": "src/object/SectorObject_WorldAdd.c",
+   "signature": "void SectorObject_WorldAdd(SectorObject * sectorObject, void ** dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SectorObject_WorldAdd.py::test_SectorObject_WorldAdd_walks_the_seeded_lists",
+    "tests/native/test_SectorObject_WorldAdd.py::test_SectorObject_WorldAdd_walks_nothing_on_empty_lists"
+   ],
+   "test_files": [
+    "tests/native/test_SectorObject_WorldAdd.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SectorObject_WorldAdd.py::test_SectorObject_WorldAdd_walks_the_seeded_lists": "handwritten",
+    "tests/native/test_SectorObject_WorldAdd.py::test_SectorObject_WorldAdd_walks_nothing_on_empty_lists": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_SectorObject_WorldAdd.py"
+    ],
+    "setup": [
+     "tests/native/test_SectorObject_WorldAdd.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SectorObject_WorldAdd.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004DE970: SectorObject_WorldAdd"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/object/SectorObject_WorldAdd.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "5d434e4e6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SectorObject_WorldAdd.py::test_SectorObject_WorldAdd_walks_the_seeded_lists",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DE970: .",
+    "fixture_provenance": "Seeds World_GetEvent0 at 0x00548176 with a non-zero event byte, the 0x00A96AE0 handler slot, two carriers at +0xe8 and +0x148 each pointing at a head, and a caller data slot; a second case leaves both lists empty.",
+    "observables": [
+     "the handler receives each list head with the caller data pointer, the +0xe8 list first and the +0x148 list second, and nothing is called when both lists are empty."
+    ],
+    "side_effects": [
+     "walks the +0xe8 carrier list and the +0x148 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent0&0xff * 0x180 + node[0x1c] with the node and the data pointer."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SectorObject_WorldRemove",
+   "address": "0x004DEA80",
+   "module": "object",
+   "source": "src/object/SectorObject_WorldRemove.c",
+   "signature": "void SectorObject_WorldRemove(SectorObject * sectorObject, void ** dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SectorObject_WorldRemove.py::test_SectorObject_WorldRemove_walks_the_seeded_lists",
+    "tests/native/test_SectorObject_WorldRemove.py::test_SectorObject_WorldRemove_walks_nothing_on_empty_lists"
+   ],
+   "test_files": [
+    "tests/native/test_SectorObject_WorldRemove.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SectorObject_WorldRemove.py::test_SectorObject_WorldRemove_walks_the_seeded_lists": "handwritten",
+    "tests/native/test_SectorObject_WorldRemove.py::test_SectorObject_WorldRemove_walks_nothing_on_empty_lists": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_SectorObject_WorldRemove.py"
+    ],
+    "setup": [
+     "tests/native/test_SectorObject_WorldRemove.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SectorObject_WorldRemove.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004DEA80: SectorObject_WorldRemove"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/object/SectorObject_WorldRemove.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "5d434e4e6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SectorObject_WorldRemove.py::test_SectorObject_WorldRemove_walks_the_seeded_lists",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DEA80: .",
+    "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a zeroed sector for Sector_RemoveAllObjects, two carriers at +0x148 and +0xe8 each pointing at a head, and a caller data slot; a second case leaves both lists empty.",
+    "observables": [
+     "the handler receives each list head with the caller data pointer, the +0x148 list first and the +0xe8 list second, after Sector_RemoveAllObjects ran on the sector."
+    ],
+    "side_effects": [
+     "calls Sector_RemoveAllObjects(sector), then walks the +0x148 carrier list and the +0xe8 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SectorInteriorObject_WorldRemove",
+   "address": "0x004DED30",
+   "module": "world",
+   "source": "src/world/SectorInteriorObject_WorldRemove.c",
+   "signature": "void SectorInteriorObject_WorldRemove(RigidDynCubeObj * rigidDynCubeObj, void ** dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SectorInteriorObject_WorldRemove.py::test_SectorInteriorObject_WorldRemove_walks_the_seeded_lists",
+    "tests/native/test_SectorInteriorObject_WorldRemove.py::test_SectorInteriorObject_WorldRemove_walks_nothing_on_empty_lists"
+   ],
+   "test_files": [
+    "tests/native/test_SectorInteriorObject_WorldRemove.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SectorInteriorObject_WorldRemove.py::test_SectorInteriorObject_WorldRemove_walks_the_seeded_lists": "handwritten",
+    "tests/native/test_SectorInteriorObject_WorldRemove.py::test_SectorInteriorObject_WorldRemove_walks_nothing_on_empty_lists": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_SectorInteriorObject_WorldRemove.py"
+    ],
+    "setup": [
+     "tests/native/test_SectorInteriorObject_WorldRemove.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SectorInteriorObject_WorldRemove.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004DED30: SectorInteriorObject_WorldRemove"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/world/SectorInteriorObject_WorldRemove.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "5d434e4e6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SectorInteriorObject_WorldRemove.py::test_SectorInteriorObject_WorldRemove_walks_the_seeded_lists",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004DED30: .",
+    "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a world pointer in the caller data slot and a node at +0x50 for DynCube_Remove; a second case leaves both lists empty.",
+    "observables": [
+     "the handler receives the +8 list head and the +0xe8 list head with the caller data pointer, and the object is removed from the sector and the DynCube before the walk."
+    ],
+    "side_effects": [
+     "calls Sector_RemoveObject(obj) and DynCube_Remove(*dataPtr, obj), then walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "EditRigidObj_Deactivate",
+   "address": "0x004F3240",
+   "module": "editrigidobj",
+   "source": "src/editrigidobj/EditRigidObj_Deactivate.c",
+   "signature": "void EditRigidObj_Deactivate(EditRigidObj * editRigidObj, WorldMsg * msg)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_EditRigidObj_Deactivate.py::test_EditRigidObj_Deactivate_walks_the_seeded_lists",
+    "tests/native/test_EditRigidObj_Deactivate.py::test_EditRigidObj_Deactivate_walks_nothing_on_empty_lists"
+   ],
+   "test_files": [
+    "tests/native/test_EditRigidObj_Deactivate.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_EditRigidObj_Deactivate.py::test_EditRigidObj_Deactivate_walks_the_seeded_lists": "handwritten",
+    "tests/native/test_EditRigidObj_Deactivate.py::test_EditRigidObj_Deactivate_walks_nothing_on_empty_lists": "handwritten"
+   },
+   "fixture_markers": {
+    "watch": [
+     "tests/native/test_EditRigidObj_Deactivate.py"
+    ],
+    "setup": [
+     "tests/native/test_EditRigidObj_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_EditRigidObj_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_EditRigidObj_Deactivate.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F3240: EditRigidObj_Deactivate"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/editrigidobj/EditRigidObj_Deactivate.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "5d434e4e6",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_EditRigidObj_Deactivate.py::test_EditRigidObj_Deactivate_walks_the_seeded_lists",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F3240: .",
+    "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a +0x50 node for DynCube_Remove, a world pointer in the message slot and a non-zero +0x198; a second case leaves both lists empty.",
+    "observables": [
+     "the handler receives the +8 list head and the +0xe8 list head with the message pointer, then the object is removed from the sector and the DynCube and +0x198 is cleared."
+    ],
+    "side_effects": [
+     "walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack with the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c], then calls Sector_RemoveObject(obj), DynCube_Remove(*msg, obj) and clears obj+0x198."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -325221,8 +325696,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1161,
-  "VERIFIED_oracle_bucket": 1161,
+  "VERIFIED_total": 1165,
+  "VERIFIED_oracle_bucket": 1165,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -325230,7 +325705,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2811
+  "total_records": 2815
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -325244,7 +325719,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1161,
+  "VERIFIED": 1165,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,
