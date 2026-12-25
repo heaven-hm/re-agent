@@ -517,6 +517,13 @@
    "rule": "body fix: (uint32_t)igi_guest_function(\"Name\") for the six handler arguments",
    "measured": "activated by this body fix only: 2731 -> 2733 active with no native removed, standalone bridge run on IGI.EXE at develop 604cbc43d",
    "test": "tests/native/test_OffscreenBuffer_InitTextures.py"
+  },
+  "Qvm_Init": {
+   "address": "0x004BD430",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: (void *)igi_ptr((uintptr_t)igi_guest_function(\"Name\")) for all 51 handler arguments",
+   "measured": "activated by this body fix only: 2752 -> 2753 active with no native removed, standalone bridge run on IGI.EXE at develop d47ff3838",
+   "test": "tests/native/test_Qvm_Init.py"
   }
  },
  "rule_changes": [

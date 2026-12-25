@@ -1104,4 +1104,9 @@ HumanState_Update10	0x00409C90	cdecl	c3 at 0x00409CBF -- `ret` with no immediate
 Human_LinesHitBounds	0x0045F580	cdecl	c3 at 0x0045F7EC -- `ret` with no immediate, cdecl
 BoneObj_AnimPositionCB	0x004D4840	cdecl	c3 at 0x004D4B5A -- `ret` with no immediate, cdecl
 HumanState_Update11	0x00409E80	cdecl	c3 at 0x00409EAF -- `ret` with no immediate, cdecl
+RadarDish_ParamsChanged	0x00449180	cdecl	c3 (`ret`) at 0044921A -- cdecl return with no immediate; the callee pops no arguments
+Building_WorldRemove	0x00448A90	cdecl	c3 (`ret`) at 00448B45 -- cdecl return with no immediate; the callee pops no arguments
+Binocular_StatusDisplay	0x00470BC0	cdecl	c3 (`ret`) at 00470C7B -- cdecl return with no immediate; the callee pops no arguments
+MenuManager_Refresh	0x00417590	cdecl	c3 (`ret`) at 00417627 -- cdecl return with no immediate; the callee pops no arguments
+Qvm_Init	0x004BD430	cdecl	c3 at 0x004BD726 -- `ret` with no immediate, cdecl (void Qvm_Init(void))
 ScrollListBox_AddItem	0x0041C690	cdecl	c3 at 0x0041C706 -- `ret` with no immediate, cdecl (void ScrollListBox_AddItem(const char * text2, int intValue))
