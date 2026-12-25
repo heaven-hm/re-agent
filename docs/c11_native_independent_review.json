@@ -292201,7 +292201,20 @@
     "tests/native/test_AlarmLight_Deactivate.py::test_AlarmLight_Deactivate_keeps_symbols_when_inactive": "handwritten",
     "tests/native/test_AlarmLight_Deactivate.py::test_AlarmLight_Deactivate_removes_its_symbols": "handwritten"
    },
-   "fixture_markers": {},
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AlarmLight_Deactivate.py"
+    ],
+    "fakes": [
+     "tests/native/test_AlarmLight_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AlarmLight_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AlarmLight_Deactivate.py"
+    ]
+   },
    "ledger": {
     "status": "oracle_verified",
     "counts": {
@@ -292268,7 +292281,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "396b7610b",
+    "review_commit": "338cab0c6",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_AlarmLight_Deactivate.py::test_AlarmLight_Deactivate_removes_its_symbols",
     "source_inspected": true,
@@ -292313,7 +292326,20 @@
     "tests/native/test_AnimTask_RemoveSymbols.py::test_AnimTask_RemoveSymbols_keeps_symbols_when_inactive": "handwritten",
     "tests/native/test_AnimTask_RemoveSymbols.py::test_AnimTask_RemoveSymbols_removes_its_symbols": "handwritten"
    },
-   "fixture_markers": {},
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AnimTask_RemoveSymbols.py"
+    ],
+    "fakes": [
+     "tests/native/test_AnimTask_RemoveSymbols.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AnimTask_RemoveSymbols.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AnimTask_RemoveSymbols.py"
+    ]
+   },
    "ledger": {
     "status": "oracle_verified",
     "counts": {
@@ -292380,7 +292406,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "396b7610b",
+    "review_commit": "338cab0c6",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_AnimTask_RemoveSymbols.py::test_AnimTask_RemoveSymbols_removes_its_symbols",
     "source_inspected": true,
@@ -292425,7 +292451,20 @@
     "tests/native/test_AreaActivate_Deactivate.py::test_AreaActivate_Deactivate_keeps_symbols_when_inactive": "handwritten",
     "tests/native/test_AreaActivate_Deactivate.py::test_AreaActivate_Deactivate_removes_its_symbols": "handwritten"
    },
-   "fixture_markers": {},
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AreaActivate_Deactivate.py"
+    ],
+    "fakes": [
+     "tests/native/test_AreaActivate_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AreaActivate_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AreaActivate_Deactivate.py"
+    ]
+   },
    "ledger": {
     "status": "oracle_verified",
     "counts": {
@@ -292492,7 +292531,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "396b7610b",
+    "review_commit": "338cab0c6",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_AreaActivate_Deactivate.py::test_AreaActivate_Deactivate_removes_its_symbols",
     "source_inspected": true,
@@ -292537,7 +292576,20 @@
     "tests/native/test_Cabinet_RemoveSymbols.py::test_Cabinet_RemoveSymbols_keeps_symbols_when_inactive": "handwritten",
     "tests/native/test_Cabinet_RemoveSymbols.py::test_Cabinet_RemoveSymbols_removes_its_symbols": "handwritten"
    },
-   "fixture_markers": {},
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Cabinet_RemoveSymbols.py"
+    ],
+    "fakes": [
+     "tests/native/test_Cabinet_RemoveSymbols.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Cabinet_RemoveSymbols.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Cabinet_RemoveSymbols.py"
+    ]
+   },
    "ledger": {
     "status": "oracle_verified",
     "counts": {
@@ -292604,7 +292656,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "396b7610b",
+    "review_commit": "338cab0c6",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_Cabinet_RemoveSymbols.py::test_Cabinet_RemoveSymbols_removes_its_symbols",
     "source_inspected": true,
@@ -292649,7 +292701,20 @@
     "tests/native/test_Car_RemoveSymbols.py::test_Car_RemoveSymbols_keeps_symbols_when_inactive": "handwritten",
     "tests/native/test_Car_RemoveSymbols.py::test_Car_RemoveSymbols_removes_its_symbols": "handwritten"
    },
-   "fixture_markers": {},
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Car_RemoveSymbols.py"
+    ],
+    "fakes": [
+     "tests/native/test_Car_RemoveSymbols.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Car_RemoveSymbols.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Car_RemoveSymbols.py"
+    ]
+   },
    "ledger": {
     "status": "oracle_verified",
     "counts": {
@@ -292716,7 +292781,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "396b7610b",
+    "review_commit": "338cab0c6",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_Car_RemoveSymbols.py::test_Car_RemoveSymbols_removes_its_symbols",
     "source_inspected": true,
@@ -292761,7 +292826,20 @@
     "tests/native/test_ConditionalContainer_Deactivate.py::test_ConditionalContainer_Deactivate_keeps_symbols_when_inactive": "handwritten",
     "tests/native/test_ConditionalContainer_Deactivate.py::test_ConditionalContainer_Deactivate_removes_its_symbols": "handwritten"
    },
-   "fixture_markers": {},
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_ConditionalContainer_Deactivate.py"
+    ],
+    "fakes": [
+     "tests/native/test_ConditionalContainer_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ConditionalContainer_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ConditionalContainer_Deactivate.py"
+    ]
+   },
    "ledger": {
     "status": "oracle_verified",
     "counts": {
@@ -292828,7 +292906,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "396b7610b",
+    "review_commit": "338cab0c6",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_ConditionalContainer_Deactivate.py::test_ConditionalContainer_Deactivate_removes_its_symbols",
     "source_inspected": true,
@@ -292873,7 +292951,20 @@
     "tests/native/test_ConditionalSound_Deactivate.py::test_ConditionalSound_Deactivate_keeps_symbols_when_inactive": "handwritten",
     "tests/native/test_ConditionalSound_Deactivate.py::test_ConditionalSound_Deactivate_removes_its_symbols": "handwritten"
    },
-   "fixture_markers": {},
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_ConditionalSound_Deactivate.py"
+    ],
+    "fakes": [
+     "tests/native/test_ConditionalSound_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ConditionalSound_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ConditionalSound_Deactivate.py"
+    ]
+   },
    "ledger": {
     "status": "oracle_verified",
     "counts": {
@@ -292940,7 +293031,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "396b7610b",
+    "review_commit": "338cab0c6",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_ConditionalSound_Deactivate.py::test_ConditionalSound_Deactivate_removes_its_symbols",
     "source_inspected": true,
@@ -292985,7 +293076,20 @@
     "tests/native/test_ControlsMenu_Deactivate.py::test_ControlsMenu_Deactivate_keeps_symbols_when_inactive": "handwritten",
     "tests/native/test_ControlsMenu_Deactivate.py::test_ControlsMenu_Deactivate_removes_its_symbols": "handwritten"
    },
-   "fixture_markers": {},
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_ControlsMenu_Deactivate.py"
+    ],
+    "fakes": [
+     "tests/native/test_ControlsMenu_Deactivate.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ControlsMenu_Deactivate.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_ControlsMenu_Deactivate.py"
+    ]
+   },
    "ledger": {
     "status": "oracle_verified",
     "counts": {
@@ -293052,7 +293156,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "396b7610b",
+    "review_commit": "338cab0c6",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_ControlsMenu_Deactivate.py::test_ControlsMenu_Deactivate_removes_its_symbols",
     "source_inspected": true,
@@ -293097,7 +293201,20 @@
     "tests/native/test_CutScene_UnregisterVarsHandler.py::test_CutScene_UnregisterVarsHandler_keeps_symbols_when_inactive": "handwritten",
     "tests/native/test_CutScene_UnregisterVarsHandler.py::test_CutScene_UnregisterVarsHandler_removes_its_symbols": "handwritten"
    },
-   "fixture_markers": {},
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_CutScene_UnregisterVarsHandler.py"
+    ],
+    "fakes": [
+     "tests/native/test_CutScene_UnregisterVarsHandler.py"
+    ],
+    "direct_check": [
+     "tests/native/test_CutScene_UnregisterVarsHandler.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_CutScene_UnregisterVarsHandler.py"
+    ]
+   },
    "ledger": {
     "status": "oracle_verified",
     "counts": {
@@ -293164,7 +293281,7 @@
    "reasons": [],
    "manual_review": {
     "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
-    "review_commit": "396b7610b",
+    "review_commit": "338cab0c6",
     "reviewed_at": "2026-12-25",
     "test_node": "tests/native/test_CutScene_UnregisterVarsHandler.py::test_CutScene_UnregisterVarsHandler_removes_its_symbols",
     "source_inspected": true,
