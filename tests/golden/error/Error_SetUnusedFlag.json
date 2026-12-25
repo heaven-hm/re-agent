@@ -1,0 +1,321 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Error_SetUnusedFlag-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "427d483a516ee41cd31878e7601a7f548939d6114f8c481d693f2022f3183464",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Error_SetUnusedFlag:0",
+    "test_node": "tests/native/test_Error_SetUnusedFlag.py::test_Error_SetUnusedFlag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Error_SetUnusedFlag-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3ac002b6c437175106ee499a7282a92d779e3498304e7865a2c1c61fc56f547e",
+   "inputs": {
+    "args": [
+     1
+    ],
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Error_SetUnusedFlag:1",
+    "test_node": "tests/native/test_Error_SetUnusedFlag.py::test_Error_SetUnusedFlag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Error_SetUnusedFlag-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4ee15ec55368724f2099d40866719b094063b75bce4048a600c0b9db378071d5",
+   "inputs": {
+    "args": [
+     2147483648
+    ],
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Error_SetUnusedFlag:2",
+    "test_node": "tests/native/test_Error_SetUnusedFlag.py::test_Error_SetUnusedFlag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Error_SetUnusedFlag-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "30f44a8214b8dd60c4d71a7a9913f8efc2ae755ee38d8b60e24d54f61cb61e46",
+   "inputs": {
+    "args": [
+     2147483647
+    ],
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Error_SetUnusedFlag:3",
+    "test_node": "tests/native/test_Error_SetUnusedFlag.py::test_Error_SetUnusedFlag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Error_SetUnusedFlag-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2b9bd8c10d96b91929170a9cd9ac48e68b57f9ff3273c721b4f4e4adb9dd22e2",
+   "inputs": {
+    "args": [
+     4294967295
+    ],
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Error_SetUnusedFlag:4",
+    "test_node": "tests/native/test_Error_SetUnusedFlag.py::test_Error_SetUnusedFlag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Error_SetUnusedFlag-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1954c985158ed24cf13cef59a136ad7dde69df2fd85c419101f292a631599dad",
+   "inputs": {
+    "args": [
+     2779096485
+    ],
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Error_SetUnusedFlag:5",
+    "test_node": "tests/native/test_Error_SetUnusedFlag.py::test_Error_SetUnusedFlag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Error_SetUnusedFlag-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "ff00ff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7b967828c46cc5de15b0a8f37d2bb66c4cfdffec1cf756496c5a6c8baded219f",
+   "inputs": {
+    "args": [
+     16711935
+    ],
+    "mem": [
+     {
+      "addr": 9659004,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Error_SetUnusedFlag:6",
+    "test_node": "tests/native/test_Error_SetUnusedFlag.py::test_Error_SetUnusedFlag"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7c5bfa5b74a2a609d4624f2e8989951c874a1bd1965be9acddc528bf87b01af6",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:41:21Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4913328,
+  "arg_is_ptr": [],
+  "module": "error",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Error_SetUnusedFlag(int flag_value)",
+  "source": "src/error/Error_SetUnusedFlag.c",
+  "symbol": "Error_SetUnusedFlag"
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SoundSysMicrophone_GetPlayEvent-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561194,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e43a278a685130a6a23447353a92b076aa7ca34d056ea649ef57976c1d926dc8",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561194,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundSysMicrophone_GetPlayEvent:0",
+    "test_node": "tests/native/test_SoundSysMicrophone_GetPlayEvent.py::test_SoundSysMicrophone_GetPlayEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SoundSysMicrophone_GetPlayEvent-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561194,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cbf8e96e93f497bf4ce07a52960313a7a290e02888ac64491412c84a89b36c2b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561194,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundSysMicrophone_GetPlayEvent:1",
+    "test_node": "tests/native/test_SoundSysMicrophone_GetPlayEvent.py::test_SoundSysMicrophone_GetPlayEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SoundSysMicrophone_GetPlayEvent-2",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561194,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ea09224de8995a1ed78d6e2225614cce4ff9433c759224fb03550e59c45b2313",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561194,
+      "bytes": "7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundSysMicrophone_GetPlayEvent:2",
+    "test_node": "tests/native/test_SoundSysMicrophone_GetPlayEvent.py::test_SoundSysMicrophone_GetPlayEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SoundSysMicrophone_GetPlayEvent-3",
+   "expected": {
+    "eax": 128,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561194,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0f2230034eb4284f52b561dc6763f73e5599d552c116a89e9374df057fe1929a",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561194,
+      "bytes": "80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundSysMicrophone_GetPlayEvent:3",
+    "test_node": "tests/native/test_SoundSysMicrophone_GetPlayEvent.py::test_SoundSysMicrophone_GetPlayEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SoundSysMicrophone_GetPlayEvent-4",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561194,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7e2cb8ffcc535a95b16fb080f54a24aaff08095328cf399c3271a89afd0e8a47",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561194,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundSysMicrophone_GetPlayEvent:4",
+    "test_node": "tests/native/test_SoundSysMicrophone_GetPlayEvent.py::test_SoundSysMicrophone_GetPlayEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "f06503eb6aa5ad8c5ec4a0458e19943a873b05d4a29169e42b18125fcd1c7679",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:56:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5160400,
+  "arg_is_ptr": [],
+  "module": "sound",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/sound/SoundSysMicrophone_GetPlayEvent.c",
+  "symbol": "SoundSysMicrophone_GetPlayEvent"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AreaActivate_AddCriteria-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10987072,
+      "bytes": "010000001000000234120000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "924a59314890ef05b912fdb96f9864115916f00ac0a56aed45985f367f27bdeb",
+   "inputs": {
+    "args": [
+     33554448,
+     4660
+    ],
+    "mem": [
+     {
+      "addr": 10987072,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AreaActivate_AddCriteria:0",
+    "test_node": "tests/native/test_AreaActivate_AddCriteria.py::test_AreaActivate_AddCriteria"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AreaActivate_AddCriteria-1",
+   "expected": {
+    "eax": 2,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10987072,
+      "bytes": "01000000feca0000efbe0000010000001000000234120000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": {
+     "fcw": 895
+    }
+   },
+   "fixture_sha256": "daaf64fcf9cd5fa5cd3b5079e40e9ce55bfeddbd8ad4dd292801bd2cf2842d8b",
+   "inputs": {
+    "args": [
+     33554448,
+     4660
+    ],
+    "mem": [
+     {
+      "addr": 10987072,
+      "bytes": "01000000feca0000efbe0000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AreaActivate_AddCriteria:1",
+    "test_node": "tests/native/test_AreaActivate_AddCriteria.py::test_AreaActivate_AddCriteria"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5797d221922633103104bba574617cf83c75420e0ff32db64cce93021c255a94",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:58:16Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5261872,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "world",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/world/AreaActivate_AddCriteria.c",
+  "symbol": "AreaActivate_AddCriteria"
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Chunk_FormType-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "1111111122222222333333334444444400000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9e41fd01ef94e0f0cfc4a470209008d07d25a715b83ae59fbf3b0d3e1de6b84c",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "1111111122222222333333334444444400000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Chunk_FormType:0",
+    "test_node": "tests/native/test_Chunk_FormType.py::test_Chunk_FormType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Chunk_FormType-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "1111111122222222333333334444444401000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "48320b270d798724812cb57caf170091f58cacf8c958289f7feea3566abc12e2",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "1111111122222222333333334444444401000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Chunk_FormType:1",
+    "test_node": "tests/native/test_Chunk_FormType.py::test_Chunk_FormType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Chunk_FormType-2",
+   "expected": {
+    "eax": 2147483647,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222223333333344444444ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1f843ded80ade75d64d18877620cd1e83a445eaec93a4d0a8d053ff7614c7535",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222223333333344444444ffffff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Chunk_FormType:2",
+    "test_node": "tests/native/test_Chunk_FormType.py::test_Chunk_FormType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Chunk_FormType-3",
+   "expected": {
+    "eax": 2147483648,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "1111111122222222333333334444444400000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ff89e65a1c1525d836a5f05f9931cddaab1af7549d99d234700b88f171504560",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "1111111122222222333333334444444400000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Chunk_FormType:3",
+    "test_node": "tests/native/test_Chunk_FormType.py::test_Chunk_FormType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Chunk_FormType-4",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222223333333344444444ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6085a893444b37220074d616643338c6c4fd3b398838a30226a8457315d0bf5d",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222223333333344444444ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Chunk_FormType:4",
+    "test_node": "tests/native/test_Chunk_FormType.py::test_Chunk_FormType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Chunk_FormType-5",
+   "expected": {
+    "eax": 305419896,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "1111111122222222333333334444444478563412"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e244cf739d947f9e34553ea95690dcb639f87ce7755f23ccc501fb256c2adba0",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "1111111122222222333333334444444478563412"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Chunk_FormType:5",
+    "test_node": "tests/native/test_Chunk_FormType.py::test_Chunk_FormType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Chunk_FormType-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8bb43d098a96097b24e47ae9ef6fdf52c8c73b5408bed045c6e93752da057b65",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Chunk_FormType:6",
+    "test_node": "tests/native/test_Chunk_FormType.py::test_Chunk_FormType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "9abf4febdd89a854200f5169d88e7c00369b8ad77c4126b08ba86f5be55f3a81",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:37:08Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4945264,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "chunk",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/chunk/Chunk_FormType.c",
+  "symbol": "Chunk_FormType"
+ }
+}

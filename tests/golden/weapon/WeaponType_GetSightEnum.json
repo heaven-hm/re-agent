@@ -1,0 +1,187 @@
+{
+ "cases": [
+  {
+   "case_id": "test_WeaponType_GetSightEnum[0]-0",
+   "expected": {
+    "eax": 5694008,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5694008,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "78a8eb3957c7ffcbab9dcb9b887e510c15a7fb04e388c180580bc3b1d7e97472",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5694008,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetSightEnum:0",
+    "test_node": "tests/native/test_WeaponType_GetSightEnum.py::test_WeaponType_GetSightEnum[0]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetSightEnum[85]-1",
+   "expected": {
+    "eax": 5694008,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5694008,
+      "bytes": "5555555555555555555555555555555555555555555555555555555555555555"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5bd7bc70fb87e20c53e477c47b9d797c3df8582eda1914adef3906cf603c6d06",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5694008,
+      "bytes": "5555555555555555555555555555555555555555555555555555555555555555"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetSightEnum:1",
+    "test_node": "tests/native/test_WeaponType_GetSightEnum.py::test_WeaponType_GetSightEnum[85]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetSightEnum[170]-2",
+   "expected": {
+    "eax": 5694008,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5694008,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2a916634a4293125d4b050a5ea486020ff311edab87247bfee5ab28a0eda28f4",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5694008,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetSightEnum:2",
+    "test_node": "tests/native/test_WeaponType_GetSightEnum.py::test_WeaponType_GetSightEnum[170]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WeaponType_GetSightEnum[255]-3",
+   "expected": {
+    "eax": 5694008,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5694008,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a0e45c9174a901017c36629accda781b1ebbe7bcd7fad5b8418d4ba225e47e45",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5694008,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WeaponType_GetSightEnum:3",
+    "test_node": "tests/native/test_WeaponType_GetSightEnum.py::test_WeaponType_GetSightEnum[255]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "25ebb3b3a10c107d1a396a9af121598cda7e7ab6e127bf04760feeaa792bb6d3",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:58:02Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4275648,
+  "arg_is_ptr": [],
+  "module": "weapon",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/weapon/WeaponType_GetSightEnum.c",
+  "symbol": "WeaponType_GetSightEnum"
+ }
+}

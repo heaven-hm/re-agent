@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Door_GetType-0",
+   "expected": {
+    "eax": 22136,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5751232,
+      "bytes": "7856"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b6db7cef5ac0501a600e3d10e21d82ede72b67a4dd09225e84560089c1c772c1",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5751232,
+      "bytes": "7856"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Door_GetType:0",
+    "test_node": "tests/native/test_Door_GetType.py::test_Door_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "807ca5bb9c2c23edc7f362cf3327a383a389d189939feca98ea53d8f4ea82409",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:58:19Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4488480,
+  "arg_is_ptr": [],
+  "module": "world",
+  "nargs": 0,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/world/Door_GetType.c",
+  "symbol": "Door_GetType"
+ }
+}

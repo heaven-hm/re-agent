@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Vehicle_GetStateSizeEvent-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5562845,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ae30de116f3912dd6138ac70b60b5875b2edf9524b3e2623a68a036f4c51d1db",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5562845,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vehicle_GetStateSizeEvent:0",
+    "test_node": "tests/native/test_Vehicle_GetStateSizeEvent.py::test_Vehicle_GetStateSizeEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vehicle_GetStateSizeEvent-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5562845,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ca4340b37c1df22318b46b66a76ba981c167793b5f08f803e610b2f81e7e977b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5562845,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vehicle_GetStateSizeEvent:1",
+    "test_node": "tests/native/test_Vehicle_GetStateSizeEvent.py::test_Vehicle_GetStateSizeEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vehicle_GetStateSizeEvent-2",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5562845,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "662d8450acf9bb2ae0ce6c305d5ae61b2720cb97bdc362cc35445d40944700f7",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5562845,
+      "bytes": "7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vehicle_GetStateSizeEvent:2",
+    "test_node": "tests/native/test_Vehicle_GetStateSizeEvent.py::test_Vehicle_GetStateSizeEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vehicle_GetStateSizeEvent-3",
+   "expected": {
+    "eax": 128,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5562845,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "197a17f54ef71a83828b3b6f9d2d4c9506ecf97a4dacce93a2dd6b0973596333",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5562845,
+      "bytes": "80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vehicle_GetStateSizeEvent:3",
+    "test_node": "tests/native/test_Vehicle_GetStateSizeEvent.py::test_Vehicle_GetStateSizeEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Vehicle_GetStateSizeEvent-4",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5562845,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "56f1f623434cce7245a6286a27de7f4601d2e7e02f29dfbbdf8f46ed0533a836",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5562845,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Vehicle_GetStateSizeEvent:4",
+    "test_node": "tests/native/test_Vehicle_GetStateSizeEvent.py::test_Vehicle_GetStateSizeEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0159d7f71a9572d2c55fdbea09d6c91d8ceaa7ed84033d2b3baf84c99b4a96db",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:57:08Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5194000,
+  "arg_is_ptr": [],
+  "module": "vehicle",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/vehicle/Vehicle_GetStateSizeEvent.c",
+  "symbol": "Vehicle_GetStateSizeEvent"
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_EditRigidObjAttachedToBone_GetType-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12222596,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "443daf7aacd3561b3ad5e2f28b14d8003c92c89f003ef79ff1769daf90e1ad95",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12222596,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "EditRigidObjAttachedToBone_GetType:0",
+    "test_node": "tests/native/test_EditRigidObjAttachedToBone_GetType.py::test_EditRigidObjAttachedToBone_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_EditRigidObjAttachedToBone_GetType-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12222596,
+      "bytes": "0100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0314ccb320bc4e869af66bc3e6bfaf7eb148cd9a6df719b594ba9f023f818670",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12222596,
+      "bytes": "0100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "EditRigidObjAttachedToBone_GetType:1",
+    "test_node": "tests/native/test_EditRigidObjAttachedToBone_GetType.py::test_EditRigidObjAttachedToBone_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_EditRigidObjAttachedToBone_GetType-2",
+   "expected": {
+    "eax": 32767,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12222596,
+      "bytes": "ff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "349a1f81b58f4705a3fb4db3f62a3c630fe1520449ca956bd33254f9a97f13eb",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12222596,
+      "bytes": "ff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "EditRigidObjAttachedToBone_GetType:2",
+    "test_node": "tests/native/test_EditRigidObjAttachedToBone_GetType.py::test_EditRigidObjAttachedToBone_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_EditRigidObjAttachedToBone_GetType-3",
+   "expected": {
+    "eax": 32768,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12222596,
+      "bytes": "0080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "643095464be47f6a8ca638915006d388e9bab52f66dce0725cfbeb04e7f00e32",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12222596,
+      "bytes": "0080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "EditRigidObjAttachedToBone_GetType:3",
+    "test_node": "tests/native/test_EditRigidObjAttachedToBone_GetType.py::test_EditRigidObjAttachedToBone_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_EditRigidObjAttachedToBone_GetType-4",
+   "expected": {
+    "eax": 65535,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12222596,
+      "bytes": "ffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "05824a4d12b01ef56d6233aa7bac6b6186868f8d865e5ff97e4c655d732fd302",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12222596,
+      "bytes": "ffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "EditRigidObjAttachedToBone_GetType:4",
+    "test_node": "tests/native/test_EditRigidObjAttachedToBone_GetType.py::test_EditRigidObjAttachedToBone_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5a78d9d301c33cc447a8a477e8f9bb3c37d4c4254fd1db3f6709cf071b8431ea",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:41:18Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5262768,
+  "arg_is_ptr": [],
+  "module": "editrigidobjattachedtobone",
+  "nargs": 0,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/editrigidobjattachedtobone/EditRigidObjAttachedToBone_GetType.c",
+  "symbol": "EditRigidObjAttachedToBone_GetType"
+ }
+}

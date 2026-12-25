@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 998 |
-| - oracle bucket | 998 |
+| VERIFIED (total) | 1008 |
+| - oracle bucket | 1008 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 998 |
+| VERIFIED | 1008 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11992,6 +11992,126 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
 - Notes: Body fix for the takes-func-ptr bucket: the bare callback name Keys_WndProc was replaced by (uint32_t)igi_guest_function("Keys_WndProc"), the 32-bit guest address retail pushes before calling AppMain_RemoveWinProcCallback at 0x0048F4F0.
 
+### `SoundDefGroup_SetVolume` @ `0x004EB780`
+
+- Source: `src/sound/SoundDefGroup_SetVolume.c`
+- Test: `tests/native/test_SoundDefGroup_SetVolume.py::test_SoundDefGroup_SetVolume_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EB780: .
+- Fixture provenance: Seeds gSoundSetVolumeEvent at 0x00548817 with a non-0xFF event byte (avoiding TaskEvent_Alloc), the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SoundDefGroup_SetPitch` @ `0x004EB810`
+
+- Source: `src/sound/SoundDefGroup_SetPitch.c`
+- Test: `tests/native/test_SoundDefGroup_SetPitch.py::test_SoundDefGroup_SetPitch_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EB810: .
+- Fixture provenance: Seeds gSoundSetPitchEvent at 0x00548818 with a non-0xFF event byte (avoiding TaskEvent_Alloc), the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SoundDefGroup_SetGlobal` @ `0x004EB8A0`
+
+- Source: `src/sound/SoundDefGroup_SetGlobal.c`
+- Test: `tests/native/test_SoundDefGroup_SetGlobal.py::test_SoundDefGroup_SetGlobal_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EB8A0: .
+- Fixture provenance: Seeds gSoundSetGlobalEvent at 0x0054881B with a non-0xFF event byte (avoiding TaskEvent_Alloc), the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SoundSysDef_Find` @ `0x004E5F70`
+
+- Source: `src/sound/SoundSysDef_Find.c`
+- Test: `tests/native/test_SoundSysDef_Find.py::test_SoundSysDef_Find_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E5F70: .
+- Fixture provenance: Seeds gSoundFindEvent at 0x00548814 with a non-0xFF event byte (avoiding TaskEvent_Alloc), the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller SoundFindArg pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `MenuItem_ForwardPointer` @ `0x00505850`
+
+- Source: `src/menu/MenuItem_ForwardPointer.c`
+- Test: `tests/native/test_MenuItem_ForwardPointer.py::test_MenuItem_ForwardPointer_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00505850: .
+- Fixture provenance: Seeds globalData_0054e70a with a non-zero event byte, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `MenuItem_Commit` @ `0x00505710`
+
+- Source: `src/menu/MenuItem_Commit.c`
+- Test: `tests/native/test_MenuItem_Commit.py::test_MenuItem_Commit_forwards_and_clears_the_flag`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00505710: .
+- Fixture provenance: Seeds globalData_0054e71c with a non-zero event byte, the +0x4d flag byte, the +0x4e pending choice byte, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty with a clear flag.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; +0x4e latches 1 when the +0x4d flag is set, otherwise the sign-extended +0x4e byte, and +0x4d is cleared after the walk.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then clears the +0x4d byte.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `TypeWriterBox_Restart` @ `0x0041A9F0`
+
+- Source: `src/menu/TypeWriterBox_Restart.c`
+- Test: `tests/native/test_TypeWriterBox_Restart.py::test_TypeWriterBox_Restart_forwards_and_resets_the_counters`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041A9F0: .
+- Fixture provenance: Seeds MenuWindow_GetLoadEvent at 0x0053B914 with a non-zero event byte, the 0x00A96AE0 handler slot, a head/node list and non-zero counters at +0x60..+0x74; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer alone; the counters at +0x60, +0x64, +0x68, +0x70 and +0x74 are cleared and +0x6c becomes 0x10 after the walk.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack with a one-argument igi_call_guest, then resets the rollout counters.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Sector_WorldAdd` @ `0x004DE770`
+
+- Source: `src/world/Sector_WorldAdd.c`
+- Test: `tests/native/test_Sector_WorldAdd.py::test_Sector_WorldAdd_forwards_to_the_event_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DE770: .
+- Fixture provenance: Seeds World_GetEvent0 at 0x00548176, the 0x00A96AE0 handler slot, a carrier object at sector+0xe8 holding the list head at carrier+8, and a head/node list; two further cases leave the list empty and omit the carrier.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer in that order; an empty list or a null carrier calls nothing.
+- Side effects: walks the carrier+8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest.
+- Test result: 3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Script_GetArgLine` @ `0x004B8AD0`
+
+- Source: `src/script/Script_GetArgLine.c`
+- Test: `tests/native/test_Script_GetArgLine.py::test_Script_GetArgLine`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B8AD0: `mov eax,[esp+4]` (ScriptArgs), `mov ecx,[eax+4]`, `test ecx,ecx`; non-zero branches to `push ecx` / `push eax` / `call 0x4BD070` (Qvm_GetArgLine, `xor eax,eax; ret`) / `add esp,8` / `ret`; zero branches to `mov edx,[eax+8]` / `mov eax,[esp+8]` (index) / `mov ecx,[edx+eax*4]` / `mov eax,[ecx+0x24]` / `ret`.
+- Fixture provenance: tests/native/test_Script_GetArgLine.py seeds a ScriptArgs with args+4 = 0 and a two-level argument table whose entry carries 0x00123456 at +0x24, then a second case with args+4 = 1 (the Qvm_GetArgLine path).
+- Observables compared: eax (the argument line value) versus retail in both branches, the seeded ScriptArgs and argument table left untouched
+- Side effects: no memory writes; calls Qvm_GetArgLine() natively in the non-zero branch
+- Test result: passes at the submitted head: 2 differential case(s) IDENTICAL against retail in tests/native/test_Script_GetArgLine.py.
+- Limitations: none recorded
+- Notes: call-arity rule: Qvm_GetArgLine is declared (void) and its retail bytes read no stack slot, but the caller pushes two words for it and cleans them. The trailing pure arguments are dropped at the call site (tools/call_arity_drop_verified.txt row 0x004B8AD0).
+
+### `GraphNode_ParamsChanged` @ `0x00518890`
+
+- Source: `src/graphnode/GraphNode_ParamsChanged.c`
+- Test: `tests/native/test_GraphNode_ParamsChanged.py::test_GraphNode_ParamsChanged`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00518890: `push esi` / `mov esi,[esp+8]` (the task) / `mov eax,[esi+0x38]` (node index) / `mov ecx,[esi+0x14]` (graph) / `push eax` / `push ecx` / `call 0x4F9720` (Graph_GetNode) / `push eax` / `push esi` / `call 0x4D3710` (Task_Nothing, `xor eax,eax; ret`) / `add esp,0x10` / `pop esi` / `ret`.
+- Fixture provenance: tests/native/test_GraphNode_ParamsChanged.py seeds a task with graph 0x00B71000 at +0x14 and node index 4 at +0x38 over a zeroed Graph, so Graph_GetNode reports no node and Task_Nothing returns.
+- Observables compared: the task and Graph memory left untouched, return (void) and the callee chain versus retail
+- Side effects: calls Graph_GetNode and Task_Nothing natively; no memory writes
+- Test result: passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_GraphNode_ParamsChanged.py.
+- Limitations: none recorded
+- Notes: call-arity rule: Task_Nothing is declared (void) and reads no stack slot; retail pushes two words before the call and cleans 0x10 bytes after. The trailing pure arguments are dropped at the call site (tools/call_arity_drop_verified.txt row 0x00518890).
+
 ### `Offscreen_Blit` @ `0x00498290`
 
 - Source: `src/offscreen/Offscreen_Blit.c`
@@ -12154,7 +12274,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2401 retail-evidenced functions; only the entries
+1. Manually inspect the 2411 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

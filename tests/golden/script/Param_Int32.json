@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Param_Int32-0",
+   "expected": {
+    "eax": 2271560481,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10947708,
+      "bytes": "21436587"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d0e658a8ebd7e23da96afa62fdf6f8898b793c6f3ceb834db2bc4a055f047197",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10947708,
+      "bytes": "21436587"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Param_Int32:0",
+    "test_node": "tests/native/test_Param_Int32.py::test_Param_Int32"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "0c8a7a09bf4f69eca25808a9990c55bb103360b7cc1e878d5c6faaad883afbbe",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:54:09Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5181344,
+  "arg_is_ptr": [],
+  "module": "script",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Param_Int32.c",
+  "symbol": "Param_Int32"
+ }
+}

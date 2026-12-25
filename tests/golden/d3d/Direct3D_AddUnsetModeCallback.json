@@ -1,0 +1,77 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Direct3D_AddUnsetModeCallback_returns_the_pool_slot_the_callee_filled-0",
+   "expected": {
+    "eax": 12365112,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6070556,
+      "bytes": "38adbc00"
+     },
+     {
+      "addr": 12365088,
+      "bytes": "efbe000000009900f0be000001009900f1be000002009900f0a25c0000104000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "57d87bc2da545f4a4c259674b96353fc86a4150d5b94ba2dcc4bd49ec6f1a336",
+   "inputs": {
+    "args": [
+     4198400
+    ],
+    "mem": [
+     {
+      "addr": 6070556,
+      "bytes": "f0a25c00"
+     },
+     {
+      "addr": 12365088,
+      "bytes": "efbe000000009900f0be000001009900f1be0000020099000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Direct3D_AddUnsetModeCallback:0",
+    "test_node": "tests/native/test_Direct3D_AddUnsetModeCallback.py::test_Direct3D_AddUnsetModeCallback_returns_the_pool_slot_the_callee_filled"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "92ab96c5f5e1851dfdddf74e991dce32edc81bfef1f2a63e39171a92edd45ee0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:40:37Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4805088,
+  "arg_is_ptr": [],
+  "module": "d3d",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/d3d/Direct3D_AddUnsetModeCallback.c",
+  "symbol": "Direct3D_AddUnsetModeCallback"
+ }
+}

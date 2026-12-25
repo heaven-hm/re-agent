@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Human_GetType-0",
+   "expected": {
+    "eax": 4660,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6019832,
+      "bytes": "3412"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d18a0cb561a89f810ab7ece12eca0effd9bbd5ae5d3d15d3814cc2b59f749213",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6019832,
+      "bytes": "3412"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Human_GetType:0",
+    "test_node": "tests/native/test_Human_GetType.py::test_Human_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "2153b63516e55ae940c6583d2ec8bae76c88321f431dc9ea5cc6d46f1dca1f88",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:43:27Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4590560,
+  "arg_is_ptr": [],
+  "module": "human",
+  "nargs": 0,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/human/Human_GetType.c",
+  "symbol": "Human_GetType"
+ }
+}
