@@ -1118,6 +1118,7 @@ SkyDome_Color	0x0052CE90	cdecl	c3 at 0x0052CF92 -- `ret` with no immediate, cdec
 SoundGraph_Eval	0x004E7030	cdecl	c3 at 0x004E7128 -- `ret` with no immediate, cdecl
 CellMask_TestRect	0x004E5BA0	cdecl	c3 at 0x004E5C85 -- `ret` with no immediate, cdecl
 Matrix_SetYAxis	0x00414A60	cdecl	c3 at 0x00414E1F -- `ret` with no immediate, cdecl
+Regex_Substitute	0x004B0A80	cdecl	jmp at 0x004B0AD7 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 Particle2D_Open	0x004FCF50	cdecl	c3 at 0x004FD016 -- bare ret, the caller pops the leftover words (void Particle2D_Open(void))
 Viewport_Init	0x004E7D90	cdecl	c3 at 0x004E7E13 -- bare ret, the caller pops the leftover words (void Viewport_Init(void))
 MenuItemTask_Open	0x00504E10	cdecl	c3 at 0x00504EE0 -- bare ret, the caller pops the leftover words (void MenuItemTask_Open(void))

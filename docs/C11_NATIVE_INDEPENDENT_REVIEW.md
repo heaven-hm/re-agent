@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1155 |
-| - oracle bucket | 1155 |
+| VERIFIED (total) | 1156 |
+| - oracle bucket | 1156 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1155 |
+| VERIFIED | 1156 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13888,6 +13888,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Regex_Substitute` @ `0x004B0A80`
+
+- Source: `src/script/Regex_Substitute.c`
+- Test: `tests/native/test_Regex_Substitute.py::test_Regex_Substitute`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B0A80: retail at 0x004B0A80 walks the template byte by byte, copies literals into the output, and for a `/` followed by a digit calls Regex_GetGroup at 0x004B0A10 with the output tail, the remaining size, the source and the digit - 0x30, then re-measures the output length with a repne scasb scan before continuing.
+- Fixture provenance: tests/native/test_Regex_Substitute.py seeds the capture-group state at 0x009422E0 (a table of start/length dwords plus the group count at 0x009422E4), a template, a source string and an output buffer, and sweeps five shapes.
+- Observables compared: the whole output buffer for byte for byte versus retail, the capture-group globals and the source string for byte for byte versus retail (they must be unchanged), the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the substituted text lands in the output buffer for a matched digit, an out-of-range group yields an empty group, a slash without a digit stays literal, and a buffer of size 1 yields an empty string
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).
+
 ### `ComputerTextItem_Init` @ `0x0046B7F0`
 
 - Source: `src/menu/ComputerTextItem_Init.c`
@@ -14038,7 +14050,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2552 retail-evidenced functions; only the entries
+1. Manually inspect the 2553 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
