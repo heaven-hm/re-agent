@@ -22175,6 +22175,50 @@
    "source_inspected": true,
    "test_node": "tests/native/test_WideScreenFilter_Draw.py::test_WideScreenFilter_Draw",
    "test_result": "Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: an empty body and a shifted clip-window field store (+0xc to +0x8) both reddened the case; both mutants were confirmed on disk and in the dispatch table (active 2627) before the run."
+  },
+  "Keys_Install": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Keys_Install.py seeds the 12-byte key-state block at 0x005C8BA0 with 0xFF, a zeroed 16-entry WinProc table at 0x005C8D28 and an empty list header at 0x005C8DF0, then watches all three regions so the cleared flags, the installed byte and the stored callback word are compared byte for byte.",
+   "limitations": [
+    "The recovered signature is void with no arguments, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare callback name Keys_WndProc was replaced by (uint32_t)igi_guest_function(\"Keys_WndProc\"), the 32-bit guest address retail pushes before calling AppMain_AddWinProcCallback at 0x0048F490.",
+   "observables": [
+    "the key-state block at 0x005C8BA0 after the call versus retail (two dwords cleared, installed byte set)",
+    "the WinProc table at 0x005C8D28 and its list header at 0x005C8DF0 after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048A710: xor eax,eax; push 0x48a730; mov [0x5c8ba0],eax; mov [0x5c8ba4],eax; mov byte [0x5c8ba8],1; call 0x48f490; pop ecx; ret at 0x0048A72E (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "clears the two key-flag dwords, sets the installed byte and registers Keys_WndProc through AppMain_AddWinProcCallback",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_Keys_Install.py::test_Keys_Install_registers_the_window_procedure",
+   "test_result": "1 case passes; oracle_verified on this branch. Mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: see the completion report."
+  },
+  "Keys_Uninstall": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Keys_Uninstall.py seeds the 12-byte key-state block at 0x005C8BA0 with 0xFF, a WinProc table entry at 0x005C8D28 carrying the Keys_WndProc address 0x0048A730 linked into the list at 0x005C8DF0, then watches all three regions so the removed link, the zeroed callback word and the cleared installed byte are compared byte for byte.",
+   "limitations": [
+    "The recovered signature is void with no arguments, so eax is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the takes-func-ptr bucket: the bare callback name Keys_WndProc was replaced by (uint32_t)igi_guest_function(\"Keys_WndProc\"), the 32-bit guest address retail pushes before calling AppMain_RemoveWinProcCallback at 0x0048F4F0.",
+   "observables": [
+    "the key-state block at 0x005C8BA0 after the call versus retail (installed byte cleared)",
+    "the WinProc table at 0x005C8D28 and its list header at 0x005C8DF0 after the call versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0048A8A0: push 0x48a730; call 0x48f4f0; add esp,4; mov byte [0x5c8ba8],0; ret at 0x0048A8B4 (c3).",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "removes Keys_WndProc from the WinProc list and clears the installed byte",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_Keys_Uninstall.py::test_Keys_Uninstall_removes_the_window_procedure",
+   "test_result": "1 case passes; oracle_verified on this branch. Mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: see the completion report."
   }
  },
  "reviewed_at": "2026-12-25",
