@@ -17,14 +17,13 @@
 
 void PolyList_DrawItem(PolyList ** polyListPtr)
 {
+  rt_native_method_enter(0x0049A390u, "PolyList_DrawItem", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(polyListPtr)));
   uint32_t * item = (uint32_t *)igi_ptr((uintptr_t)(polyListPtr));
-  uint8_t stackBytes_10 [4];
-  uint32_t stackUint_c;
-  uint32_t stackUint_4;
+  uint8_t * renderNode = igi_guest_ptr(scratch_alloc(16u, 4u));
 
-  stackUint_c = globalData_00c311bc;
-  stackUint_4 = *item;
-  Primitive_Draw((RenderNode *)(uintptr_t)(stackBytes_10));
+  *((uint32_t *)igi_ptr((uintptr_t)((renderNode + 4)))) = globalData_00c311bc;
+  *((uint32_t *)igi_ptr((uintptr_t)((renderNode + 0xc)))) = *item;
+  Primitive_Draw(((RenderNode *)igi_ptr((uintptr_t)((renderNode)))));
   return;
 
 }
