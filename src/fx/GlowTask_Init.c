@@ -17,6 +17,7 @@
 
 void GlowTask_Init(void)
 {
+  rt_native_method_enter(0x004E9480u, "GlowTask_Init", 0u);
   uint32_t rootType;
 
   /* Retail evaluates the TaskType_SetHandler2 arguments right to left: it pushes the

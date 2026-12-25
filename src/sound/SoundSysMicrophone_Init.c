@@ -17,12 +17,13 @@
 
 void SoundSysMicrophone_Init(void)
 {
+  rt_native_method_enter(0x004EBC60u, "SoundSysMicrophone_Init", 0u);
   uint32_t rootType;
 
-  /* Retail calls Task_GetRootType, registers the type with TaskType_New (pool 0),
-     allocates one task event and installs three handler slots; the decompiled body
-     built two slots' type arguments from an uninitialised host local << 16 OR
-     global&0xffff and passed bare callbacks. */
+  /* Retail calls Task_GetRootType, registers the task type with pool count 0,
+     allocates one task event and installs three handler slots; the decompiled
+     body built two slots' type arguments from an uninitialised host local << 16
+     OR global&0xffff and passed bare callbacks. */
   rootType = Task_GetRootType();
   rootType = TaskType_New(string_SoundSysMicrophone_0054db6c,0x68,rootType,0);
   globalData_0054db68 = (uint16_t)rootType;

@@ -17,6 +17,7 @@
 
 void TerraDraw_Init(void)
 {
+  rt_native_method_enter(0x004E82C0u, "TerraDraw_Init", 0u);
   uint32_t rootType;
 
   /* Retail evaluates the TaskType_SetHandler2 arguments right to left: it pushes the
