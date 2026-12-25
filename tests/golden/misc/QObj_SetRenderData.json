@@ -1,0 +1,115 @@
+{
+ "cases": [
+  {
+   "case_id": "test_QObj_SetRenderData_stores_and_returns_the_data-0",
+   "expected": {
+    "eax": 50331664,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000030000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1aba0254367e8aa8c1a949c24d957966a13bb59c0f048df7f98ec3d37800752f",
+   "inputs": {
+    "args": [
+     33554448,
+     50331664
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffff0000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "QObj_SetRenderData:0",
+    "test_node": "tests/native/test_QObj_SetRenderData.py::test_QObj_SetRenderData_stores_and_returns_the_data"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_QObj_SetRenderData_follows_a_second_value-1",
+   "expected": {
+    "eax": 50331680,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000200000030000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f29b561f385a689b399d096089cc3b1c495a7d5fc017534968e3df530dd60d01",
+   "inputs": {
+    "args": [
+     33554448,
+     50331680
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffff0000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "QObj_SetRenderData:1",
+    "test_node": "tests/native/test_QObj_SetRenderData.py::test_QObj_SetRenderData_follows_a_second_value"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "722fe17739bcc2826028dd707e22fdc96580d5cb4da0261c51a46178094372f5",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:47:54Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5085168,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/QObj_SetRenderData.c",
+  "symbol": "QObj_SetRenderData"
+ }
+}

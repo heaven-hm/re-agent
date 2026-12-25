@@ -1,0 +1,187 @@
+{
+ "cases": [
+  {
+   "case_id": "test_EditCamera_GetFilterEnum[0]-0",
+   "expected": {
+    "eax": 10990184,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10990184,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dc763c13c9853c3592abedd57703420824fa97f459582a949e30eb905d9cfa08",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10990184,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "EditCamera_GetFilterEnum:0",
+    "test_node": "tests/native/test_EditCamera_GetFilterEnum.py::test_EditCamera_GetFilterEnum[0]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_EditCamera_GetFilterEnum[1]-1",
+   "expected": {
+    "eax": 10990184,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10990184,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1a93a620a1c8eb533ccebe759a55592b6677f7ba95ead1579ed18ffb0cb7c1ab",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10990184,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "EditCamera_GetFilterEnum:1",
+    "test_node": "tests/native/test_EditCamera_GetFilterEnum.py::test_EditCamera_GetFilterEnum[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_EditCamera_GetFilterEnum[2]-2",
+   "expected": {
+    "eax": 10990184,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10990184,
+      "bytes": "02000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "11846feb639593e75a52419466e12acc913ba451b130b5d592166ae29971a13d",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10990184,
+      "bytes": "02000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "EditCamera_GetFilterEnum:2",
+    "test_node": "tests/native/test_EditCamera_GetFilterEnum.py::test_EditCamera_GetFilterEnum[2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_EditCamera_GetFilterEnum[4294967295]-3",
+   "expected": {
+    "eax": 10990184,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10990184,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2b5e617f181b0d4f4ec47a4c0d194a217dc9041f14fbab78d859a6f889b6935d",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10990184,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "EditCamera_GetFilterEnum:3",
+    "test_node": "tests/native/test_EditCamera_GetFilterEnum.py::test_EditCamera_GetFilterEnum[4294967295]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fb65cd3bca72a775884340a714270ba80d4b7ee8575f4abb498f85cbce786638",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:41:12Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5279072,
+  "arg_is_ptr": [],
+  "module": "editcamera",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/editcamera/EditCamera_GetFilterEnum.c",
+  "symbol": "EditCamera_GetFilterEnum"
+ }
+}

@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_BoneDynCubeObj_GetType-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539352,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5132a0bd011f0e67698ad6de1ab5a2ed1542246991be5512c8daac8b7f6b025e",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539352,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneDynCubeObj_GetType:0",
+    "test_node": "tests/native/test_BoneDynCubeObj_GetType.py::test_BoneDynCubeObj_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BoneDynCubeObj_GetType-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539352,
+      "bytes": "0100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fad7a2561541cb8b0d7409c4835b53df4eb7f6e3e87ecbd07921fb1f95067921",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539352,
+      "bytes": "0100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneDynCubeObj_GetType:1",
+    "test_node": "tests/native/test_BoneDynCubeObj_GetType.py::test_BoneDynCubeObj_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BoneDynCubeObj_GetType-2",
+   "expected": {
+    "eax": 32767,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539352,
+      "bytes": "ff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "015b975e3323d52bdb4a356bb2f350bf3c634d64345123a1147feaeea29ecc2a",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539352,
+      "bytes": "ff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneDynCubeObj_GetType:2",
+    "test_node": "tests/native/test_BoneDynCubeObj_GetType.py::test_BoneDynCubeObj_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BoneDynCubeObj_GetType-3",
+   "expected": {
+    "eax": 32768,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539352,
+      "bytes": "0080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c72d2a580a4c88b17c51e4a03bca5192221338759bc41c420ac2a598f8b6e4f4",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539352,
+      "bytes": "0080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneDynCubeObj_GetType:3",
+    "test_node": "tests/native/test_BoneDynCubeObj_GetType.py::test_BoneDynCubeObj_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_BoneDynCubeObj_GetType-4",
+   "expected": {
+    "eax": 65535,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5539352,
+      "bytes": "ffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f98061cbfa54765460735ad310b5aa28dc0f2ec340b20caa490f8261d9dabcaa",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5539352,
+      "bytes": "ffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "BoneDynCubeObj_GetType:4",
+    "test_node": "tests/native/test_BoneDynCubeObj_GetType.py::test_BoneDynCubeObj_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "8fe816819c72223bc335b81c3d2187f01222a7ae6a6027586d0cf8bf7c2aed48",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:36:19Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5084688,
+  "arg_is_ptr": [],
+  "module": "anim",
+  "nargs": 0,
+  "ret_mask": 65535,
+  "signature": "",
+  "source": "src/anim/BoneDynCubeObj_GetType.c",
+  "symbol": "BoneDynCubeObj_GetType"
+ }
+}

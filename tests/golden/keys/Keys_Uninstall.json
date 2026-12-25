@@ -1,0 +1,83 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Keys_Uninstall_removes_the_window_procedure-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065056,
+      "bytes": "ffffffffffffffff00ffffff"
+     },
+     {
+      "addr": 6065448,
+      "bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 6065648,
+      "bytes": "f48d5c00f48d5c00f08d5c00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a79874d6ee58f66f82bc3f7176eb0db0d21cd0d6dac869f51033e98b7e4c4091",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6065056,
+      "bytes": "ffffffffffffffffffffffff"
+     },
+     {
+      "addr": 6065448,
+      "bytes": "f48d5c00f08d5c0030a74800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 6065648,
+      "bytes": "288d5c00f48d5c00288d5c00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Keys_Uninstall:0",
+    "test_node": "tests/native/test_Keys_Uninstall.py::test_Keys_Uninstall_removes_the_window_procedure"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a02a0b9a87ea3205263a260be05b111bc60e2ed531627248adec8ffe07c2b8f0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T07:12:59Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "1b3c18dcc4642c0f01b18a13aa30902522e4039a098976d26f75a6b726909438",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@ce8e0a1e1"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4761760,
+  "arg_is_ptr": [],
+  "module": "keys",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Keys_Uninstall(void)",
+  "source": "src/keys/Keys_Uninstall.c",
+  "symbol": "Keys_Uninstall"
+ }
+}

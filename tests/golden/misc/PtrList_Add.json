@@ -1,0 +1,183 @@
+{
+ "cases": [
+  {
+   "case_id": "test_PtrList_Add-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "bebafeca"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "11111111222222220100000008000000333333331000000200000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "60c6bab517b80e9ffb5badb105a1752373caf726864f54f39cbe349b70bde63c",
+   "inputs": {
+    "args": [
+     33554480,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "bebafeca"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "11111111222222220000000008000000333333330000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PtrList_Add:0",
+    "test_node": "tests/native/test_PtrList_Add.py::test_PtrList_Add"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PtrList_Add-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "bebafeca"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "11111111222222220200000008000000333333330000000010000002000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1c6fa7d6013ffda7652e8dd2e1688f5f1ff7457932b4cb5382baff5f469b9348",
+   "inputs": {
+    "args": [
+     33554480,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "bebafeca"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "11111111222222220100000008000000333333330000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PtrList_Add:1",
+    "test_node": "tests/native/test_PtrList_Add.py::test_PtrList_Add"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PtrList_Add-2",
+   "expected": {
+    "eax": 7,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "bebafeca"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "11111111222222220800000008000000333333330000000000000000000000000000000000000000000000000000000010000002"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cb0064ae891df093ee5ad2e0fcbf0709add17c033df54ddf37b9b3874d8f4f4e",
+   "inputs": {
+    "args": [
+     33554480,
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "bebafeca"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "11111111222222220700000008000000333333330000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PtrList_Add:2",
+    "test_node": "tests/native/test_PtrList_Add.py::test_PtrList_Add"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "618ee3d6144919864036778bde12d1928339e53fc0e5dba1fec6beed9766ab1a",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:47:51Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4944944,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "misc",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/PtrList_Add.c",
+  "symbol": "PtrList_Add"
+ }
+}

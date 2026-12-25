@@ -17,7 +17,8 @@
 
 void Keys_Uninstall(void)
 {
-  AppMain_RemoveWinProcCallback(Keys_WndProc);
+  rt_native_method_enter(0x0048A8A0u, "Keys_Uninstall", 0u);
+  AppMain_RemoveWinProcCallback((uint32_t)igi_guest_function("Keys_WndProc"));
   globalData_005c8ba8 = 0;
   return;
 

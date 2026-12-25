@@ -1,0 +1,147 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AnimTrigger_Shutdown[0]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561216,
+      "bytes": "ffffff"
+     },
+     {
+      "addr": 10874756,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8eae097ccac812e477895847020a2f34606a3f9a028235ef23f65ee1fd5ce464",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561216,
+      "bytes": "123456"
+     },
+     {
+      "addr": 10874756,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimTrigger_Shutdown:0",
+    "test_node": "tests/native/test_AnimTrigger_Shutdown.py::test_AnimTrigger_Shutdown[0]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AnimTrigger_Shutdown[3]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5561216,
+      "bytes": "ffffff"
+     },
+     {
+      "addr": 10873984,
+      "bytes": "000000005500000000000000"
+     },
+     {
+      "addr": 10873996,
+      "bytes": "010000005500000000000000"
+     },
+     {
+      "addr": 10874008,
+      "bytes": "020000005500000000000000"
+     },
+     {
+      "addr": 10874756,
+      "bytes": "03000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "369f4f193f7ca4d8e2657f9aaba38e2a744ade4aa7b713872e57657507c00986",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5561216,
+      "bytes": "123456"
+     },
+     {
+      "addr": 10873984,
+      "bytes": "000000005500000000000000"
+     },
+     {
+      "addr": 10873996,
+      "bytes": "010000005500000000000000"
+     },
+     {
+      "addr": 10874008,
+      "bytes": "020000005500000000000000"
+     },
+     {
+      "addr": 10874756,
+      "bytes": "03000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimTrigger_Shutdown:1",
+    "test_node": "tests/native/test_AnimTrigger_Shutdown.py::test_AnimTrigger_Shutdown[3]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "b29e21c518e1fa9602d8f32522d609e336d58fb2499fd5f6c8fb6a1265f022a4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:36:18Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5160896,
+  "arg_is_ptr": [],
+  "module": "anim",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void AnimTrigger_Shutdown(void)",
+  "source": "src/anim/AnimTrigger_Shutdown.c",
+  "symbol": "AnimTrigger_Shutdown"
+ }
+}

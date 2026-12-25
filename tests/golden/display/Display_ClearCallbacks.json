@@ -1,0 +1,347 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Display_ClearCallbacks[0]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12365308,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12365312,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "00500000000000000150000000000000025000000000000003500000000000000450000000000000055000000000000006500000000000000750000000000000085000000000000009500000000000000a500000000000000b500000000000000c500000000000000d500000000000000e500000000000000f5000000000000010500000000000001150000000000000125000000000000013500000000000001450000000000000155000000000000016500000000000001750000000000000185000000000000019500000000000001a500000000000001b500000000000001c500000000000001d500000000000001e500000000000001f50000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ebef5f1b358127733b16ec92da7e1649f0926adce33c29a31acb9f354b2670ee",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 12365308,
+      "bytes": "78560000"
+     },
+     {
+      "addr": 12365312,
+      "bytes": "bc9a0000"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "00500000000000000150000000000000025000000000000003500000000000000450000000000000055000000000000006500000000000000750000000000000085000000000000009500000000000000a500000000000000b500000000000000c500000000000000d500000000000000e500000000000000f5000000000000010500000000000001150000000000000125000000000000013500000000000001450000000000000155000000000000016500000000000001750000000000000185000000000000019500000000000001a500000000000001b500000000000001c500000000000001d500000000000001e500000000000001f50000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Display_ClearCallbacks:0",
+    "test_node": "tests/native/test_Display_ClearCallbacks.py::test_Display_ClearCallbacks[0]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Display_ClearCallbacks[3]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12365308,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12365312,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "00500000000000000150000000000000025000000000000003500000000000000450000000000000055000000000000006500000000000000750000000000000085000000000000009500000000000000a500000000000000b500000000000000c500000000000000d500000000000000e500000000000000f5000000000000010500000000000001150000000000000125000000000000013500000000000001450000000000000155000000000000016500000000000001750000000000000185000000000000019500000000000001a500000000000001b500000000000001c500000000000001d500000000000001e500000000000001f50000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cd9bdd9da8953c453d4891c264627ef26e4942eb86f0bdb3ffc6c6b12a0aff15",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 12365308,
+      "bytes": "78560000"
+     },
+     {
+      "addr": 12365312,
+      "bytes": "bc9a0000"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "00500000000100000150000001010000025000000201000003500000000000000450000000000000055000000000000006500000000000000750000000000000085000000000000009500000000000000a500000000000000b500000000000000c500000000000000d500000000000000e500000000000000f5000000000000010500000000000001150000000000000125000000000000013500000000000001450000000000000155000000000000016500000000000001750000000000000185000000000000019500000000000001a500000000000001b500000000000001c500000000000001d500000000000001e500000000000001f50000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Display_ClearCallbacks:1",
+    "test_node": "tests/native/test_Display_ClearCallbacks.py::test_Display_ClearCallbacks[3]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Display_ClearCallbacks[15]-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12365308,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12365312,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "00500000000000000150000000000000025000000000000003500000000000000450000000000000055000000000000006500000000000000750000000000000085000000000000009500000000000000a500000000000000b500000000000000c500000000000000d500000000000000e500000000000000f5000000000000010500000000000001150000000000000125000000000000013500000000000001450000000000000155000000000000016500000000000001750000000000000185000000000000019500000000000001a500000000000001b500000000000001c500000000000001d500000000000001e500000000000001f50000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "988a561fa4ef0ed3e69d64bc8a1b5cd59c9c75c6a735fefef103269f214b36a3",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 12365308,
+      "bytes": "78560000"
+     },
+     {
+      "addr": 12365312,
+      "bytes": "bc9a0000"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "00500000000100000150000001010000025000000201000003500000030100000450000004010000055000000501000006500000060100000750000007010000085000000801000009500000090100000a5000000a0100000b5000000b0100000c5000000c0100000d5000000d0100000e5000000e0100000f5000000000000010500000000000001150000000000000125000000000000013500000000000001450000000000000155000000000000016500000000000001750000000000000185000000000000019500000000000001a500000000000001b500000000000001c500000000000001d500000000000001e500000000000001f50000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Display_ClearCallbacks:2",
+    "test_node": "tests/native/test_Display_ClearCallbacks.py::test_Display_ClearCallbacks[15]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Display_ClearCallbacks[31]-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12365308,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12365312,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "00500000000000000150000000000000025000000000000003500000000000000450000000000000055000000000000006500000000000000750000000000000085000000000000009500000000000000a500000000000000b500000000000000c500000000000000d500000000000000e500000000000000f5000000000000010500000000000001150000000000000125000000000000013500000000000001450000000000000155000000000000016500000000000001750000000000000185000000000000019500000000000001a500000000000001b500000000000001c500000000000001d500000000000001e500000000000001f50000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "008a2dc8c20f3c7e70fe9e65b2846bc849b62e2335169c31cb64a7f8aa14d550",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 12365308,
+      "bytes": "78560000"
+     },
+     {
+      "addr": 12365312,
+      "bytes": "bc9a0000"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "00500000000100000150000001010000025000000201000003500000030100000450000004010000055000000501000006500000060100000750000007010000085000000801000009500000090100000a5000000a0100000b5000000b0100000c5000000c0100000d5000000d0100000e5000000e0100000f5000000f01000010500000100100001150000011010000125000001201000013500000130100001450000014010000155000001501000016500000160100001750000017010000185000001801000019500000190100001a5000001a0100001b5000001b0100001c5000001c0100001d5000001d0100001e5000001e0100001f50000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Display_ClearCallbacks:3",
+    "test_node": "tests/native/test_Display_ClearCallbacks.py::test_Display_ClearCallbacks[31]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Display_ClearCallbacks[32]-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12365308,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12365312,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "00500000000000000150000000000000025000000000000003500000000000000450000000000000055000000000000006500000000000000750000000000000085000000000000009500000000000000a500000000000000b500000000000000c500000000000000d500000000000000e500000000000000f5000000000000010500000000000001150000000000000125000000000000013500000000000001450000000000000155000000000000016500000000000001750000000000000185000000000000019500000000000001a500000000000001b500000000000001c500000000000001d500000000000001e500000000000001f50000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "51e864e64b8cab4a04670d2f4fbf3d08758be7a8ba54a6416f6eca26c653a115",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12365292,
+      "bytes": "34120000"
+     },
+     {
+      "addr": 12365308,
+      "bytes": "78560000"
+     },
+     {
+      "addr": 12365312,
+      "bytes": "bc9a0000"
+     },
+     {
+      "addr": 12749376,
+      "bytes": "00500000000100000150000001010000025000000201000003500000030100000450000004010000055000000501000006500000060100000750000007010000085000000801000009500000090100000a5000000a0100000b5000000b0100000c5000000c0100000d5000000d0100000e5000000e0100000f5000000f01000010500000100100001150000011010000125000001201000013500000130100001450000014010000155000001501000016500000160100001750000017010000185000001801000019500000190100001a5000001a0100001b5000001b0100001c5000001c0100001d5000001d0100001e5000001e0100001f5000001f010000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Display_ClearCallbacks:4",
+    "test_node": "tests/native/test_Display_ClearCallbacks.py::test_Display_ClearCallbacks[32]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "6ea3b7bb47ea3f3a1eb5fccb69bf022525997c012662f22545f087b6d4158586",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:40:53Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4790368,
+  "arg_is_ptr": [],
+  "module": "display",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Display_ClearCallbacks(void)",
+  "source": "src/display/Display_ClearCallbacks.c",
+  "symbol": "Display_ClearCallbacks"
+ }
+}

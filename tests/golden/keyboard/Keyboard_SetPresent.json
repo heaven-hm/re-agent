@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Keyboard_SetPresent-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12749921,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c5fb2fc0886cb712654167c4f8ce3d166f969f1dc82a52ef88a357061a00a362",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12749921,
+      "bytes": "ef"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_SetPresent:0",
+    "test_node": "tests/native/test_Keyboard_SetPresent.py::test_Keyboard_SetPresent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3a31d3e63a31405c8ec754dbe714fda1016e99300bedc77efe62c3cfcf1a9ea4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:43:49Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4784960,
+  "arg_is_ptr": [],
+  "module": "keyboard",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void Keyboard_SetPresent(void)",
+  "source": "src/keyboard/Keyboard_SetPresent.c",
+  "symbol": "Keyboard_SetPresent"
+ }
+}

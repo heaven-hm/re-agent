@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AppContext_GetQvmOnly-0",
+   "expected": {
+    "eax": 305419896,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065136,
+      "bytes": "78563412"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c7ed735046d2c3b227f07e3e0af556989c7ae9daccf589bdfd8f1b28a5c8f944",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6065136,
+      "bytes": "78563412"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AppContext_GetQvmOnly:0",
+    "test_node": "tests/native/test_AppContext_GetQvmOnly.py::test_AppContext_GetQvmOnly"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "27d36bde32846f46a13e1e74f76316c1bc55e5698c9d8ec5be83959da142a572",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:38:00Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4780864,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/AppContext_GetQvmOnly.c",
+  "symbol": "AppContext_GetQvmOnly"
+ }
+}

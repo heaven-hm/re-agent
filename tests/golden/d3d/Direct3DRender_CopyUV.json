@@ -1,0 +1,155 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Direct3DRender_CopyUV-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000803f000080bf00000000000000800000000000000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "163cf7035e40d4b40d0c6d6f0b8c4ca41c05cd34d3ac70206ef765626b955db4",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "0000803f000080bf0000000000000080efbeaddebebafeca"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Direct3DRender_CopyUV:0",
+    "test_node": "tests/native/test_Direct3DRender_CopyUV.py::test_Direct3DRender_CopyUV"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Direct3DRender_CopyUV-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000011111111222222221111111122222222"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d673dfe3216dacbb5d961be88a5ed9a62ad9f48e2108471969f209285168a459",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000011111111222222223333333344444444"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Direct3DRender_CopyUV:1",
+    "test_node": "tests/native/test_Direct3DRender_CopyUV.py::test_Direct3DRender_CopyUV"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Direct3DRender_CopyUV-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "754d95eb5ea5b1f91a331955e27e8269df7ef4fade8eda3ee6e19cc92ff5d01a",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Direct3DRender_CopyUV:2",
+    "test_node": "tests/native/test_Direct3DRender_CopyUV.py::test_Direct3DRender_CopyUV"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "114afb74f9f0880ba952cc91db611d18af847c4169f17afb53ce0ad6c10c67ce",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:40:35Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4848368,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "d3d",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Direct3DRender_CopyUV(int * intPtr)",
+  "source": "src/d3d/Direct3DRender_CopyUV.c",
+  "symbol": "Direct3DRender_CopyUV"
+ }
+}
