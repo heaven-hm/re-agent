@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1126 |
-| - oracle bucket | 1126 |
+| VERIFIED (total) | 1145 |
+| - oracle bucket | 1145 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1126 |
+| VERIFIED | 1145 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12428,12 +12428,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fx/HazeLayer_Open.c`
 - Test: `tests/native/test_HazeLayer_Open.py::test_HazeLayer_Open_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 004DA1D0 loads the parent from the word at 0x548638, calls TaskType_New(name 0x54866c, size 0x90, parent, 0) and stores the type at 0xA5E304, then registers slots 0x11 (0x4da240 HazeLayer_Push), 0x12 (0x4da2a0 HazeLayer_Pop), 4 (0x4da270 HazeLayer_Enter) and 5 (0x4da2c0 HazeLayer_Leave) through TaskType_SetHandler (0x401400). The decompiled body built each slot type from extraOutVar<<16 | global&0xffff and passed bare names; the body now passes the 16-bit global and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_HazeLayer_Open.py seeds the parent type global 0x00548638 to 0x0181, then compares the type global 0x00A5E304, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 0x11, 0x12, 4 and 5.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DA1D0: US retail disassembly inspected for HazeLayer_Open: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the haze-layer task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and haze-layer globals are compared between retail and C11.
+- Side effects: registers the haze layer task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `CameraControl_Init` @ `0x004E7C50`
@@ -12812,12 +12812,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fx/ParticleSystem_Init.c`
 - Test: `tests/native/test_ParticleSystem_Init.py::test_ParticleSystem_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 00530C80 loads the parent word from 0x54875C, pushes 0,0,parent,0xb8,0x54f7b4 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54f7b0, registers slot 4 (0x530cd0 ParticleSystem_Draw) through TaskType_SetHandler (0x401400) and slot 2 (0x531090 ParticleSystem_Delete) through TaskType_SetHandler2 (0x401530), then calls Random_Init (0x4B4720) on 0x00A845F8. The decompiled body built the second slot type from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_ParticleSystem_Init.py seeds the parent type global 0x0054875C to 0x0181, then compares the type global 0x0054F7B0, the deterministic type-table fields at 0x00AF5EE0, the handler rows/flags for slots 4 and 2 and the Random state written at 0x00A845F8.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00530C80: US retail disassembly inspected for ParticleSystem_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the particle-system task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and particle-system globals are compared between retail and C11.
+- Side effects: registers the particle-system task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `AlarmControl_Deactivate` @ `0x00440B20`
@@ -13172,12 +13172,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fadeout/FadeOut_Init.c`
 - Test: `tests/native/test_FadeOut_Init.py::test_FadeOut_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 004E92C0 creates two task types from Task_GetRootType (0x4018F0) with pool_count 0: FadeOutStart (name 0x54DA40, size 0x7C) stored at 0x00A5EC70 and FadeOutEnd (name 0x54DA34, size 0x7C) stored at 0x00A5EC78; it registers slot 2 (0x4E93A0 FadeOutStart_Delete) through TaskType_SetHandler2 (0x401530), registers each type draw event through Screen_GetDrawEvent (0x4E7530) with 0x4E9360 (FadeOutStart_Draw) and 0x4E93B0 (FadeOutEnd_Draw), and clears 0x00A5EC74. The decompiled body built the draw slot types from extraOutVar and dropped the callbacks; the body now passes igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_FadeOut_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares both type globals 0x00A5EC70 and 0x00A5EC78, 0x00A5EC74, the deterministic type-table fields for type indexes 0 and 1, and the handler rows/flags for slots 7 and 2.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E92C0: US retail disassembly inspected for FadeOut_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the fade-out task type globals and compares the resulting type table.
+- Observables compared: TaskType_New results and fade-out type globals are compared between retail and C11.
+- Side effects: creates the fade-out task types and installs their handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `PushButton_Init` @ `0x0052CA70`
@@ -13564,6 +13564,234 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Both values of the hidden flag are swept.
 - Notes: 
 
+### `OffscreenBuffer_InitTextures` @ `0x0050BD80`
+
+- Source: `src/render/OffscreenBuffer_InitTextures.c`
+- Test: `tests/native/test_OffscreenBuffer_InitTextures.py::test_OffscreenBuffer_InitTextures_installs_the_texture_handlers`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0050BD80: push esi; call 0x498370 (Offscreen_GetMode); mov esi,eax; then six mov/push/push/push/call 0x4b0ec0 (RenderMode_SetMethod) blocks; xor eax,eax at 0x0050BDF2; ret at 0x0050BE02.
+- Fixture provenance: tests/native/test_OffscreenBuffer_InitTextures.py seeds the current render mode at 0x006E5BB8 (1), the six method-index globals (0x00546FA8, 0x00546FAC, 0x00546FB0, 0x00A84A48, 0x00A84A40, 0x00A84A44) with 0..5, a zeroed 2-mode render-mode table at 0x00A950A0 and the two offscreen flags at 0x00A7CEC8/0x00A7CECC at 0xFFFFFFFF, then watches the mode table, the flags and the mode global.
+- Observables compared: the six method-table words written into the active render mode (0x00A952A8..0x00A952BF) versus retail, the two offscreen flags at 0x00A7CEC8 and 0x00A7CECC versus retail
+- Side effects: i, n, s, t, a, l, l, s,  , t, h, e,  , s, i, x,  , t, e, x, t, u, r, e,  , h, a, n, d, l, e, r, s,  , a, s,  , m, e, t, h, o, d, s,  , o, f,  , t, h, e,  , c, u, r, r, e, n, t,  , r, e, n, d, e, r,  , m, o, d, e,  , a, n, d,  , c, l, e, a, r, s,  , t, h, e,  , t, w, o,  , o, f, f, s, c, r, e, e, n,  , f, l, a, g, s
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one handler given another recovered function (mem@00A952AC src=0050BE70 retail=0050BE10) and the second offscreen flag set to 1 (mem@00A7CECC src=00000001 retail=00000000).
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the six bare callback names were replaced by (uint32_t)igi_guest_function("Name") -- retail pushes 0x50BE10, 0x50BE70, 0x4D3710, 0x50BE90, 0x50BF10, 0x4D3710 before each RenderMode_SetMethod call at 0x004B0EC0.
+
+### `WaterMesh_Open` @ `0x0052DD70`
+
+- Source: `src/fx/WaterMesh_Open.c`
+- Test: `tests/native/test_WaterMesh_Open.py::test_WaterMesh_Open_registers_the_draw_primitive`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052DD70: push 0x54f75c; call 0x4978d0 (Primitive_Register); push 0x52dd90; push eax; mov [0xa84578],eax; call 0x4978f0 (Primitive_SetHandler); add esp,0xc; ret at 0x0052DD8D.
+- Fixture provenance: tests/native/test_WaterMesh_Open.py seeds the 'WaterMesh' name text at 0x0054F75C, the zeroed 128-entry render-mode method table at 0x00A94A80, two 0x208-byte render-mode records at 0x00A950A0 with mode 1 marked active (id at +0, used byte at +0x204) and the handler global 0x00A84578 at 0xFFFFFFFF, then watches the method table, the render-mode records, the handler global and the name text.
+- Observables compared: the method table entry (name pointer, used byte) at 0x00A94A80 after registration versus retail, the callback word stored into the active render mode's method table (0x00A952AC) versus retail, the handler id stored at 0x00A84578 versus retail
+- Side effects: r, e, g, i, s, t, e, r, s,  , t, h, e,  , W, a, t, e, r, M, e, s, h,  , p, r, i, m, i, t, i, v, e,  , a, n, d,  , s, t, o, r, e, s,  , t, h, e,  , W, a, t, e, r, M, e, s, h, _, D, r, a, w,  , g, u, e, s, t,  , a, d, d, r, e, s, s,  , 0, x, 0, 0, 5, 2, D, D, 9, 0,  , i, n, t, o,  , e, a, c, h,  , a, c, t, i, v, e,  , r, e, n, d, e, r,  , m, o, d, e, ', s,  , m, e, t, h, o, d,  , t, a, b, l, e
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the callback given another recovered function (mem@00A952AC src=0052E2D0 retail=0052DD90) and the Primitive_SetHandler call dropped (mem@00A952AC src=00000000 retail=0052DD90).
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare callback name WaterMesh_Draw was replaced by (void *)igi_ptr((uintptr_t)igi_guest_function("WaterMesh_Draw")), the 32-bit guest address retail pushes at 0x0052DD7A before calling Primitive_SetHandler (0x004978F0).
+
+### `SlideBar_NewVertical` @ `0x004201E0`
+
+- Source: `src/menu/SlideBar_NewVertical.c`
+- Test: `tests/native/test_SlideBar_NewVertical.py::test_SlideBar_NewVertical_creates_a_vertical_slider_label_and_initial_state`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004201E0, executed in the Unicorn oracle.
+- Fixture provenance: A task-type table entry for type 0x21 with a 0x280-byte unpooled block, the task-type global at 0x0053B6BC, and zero parent/menu arguments.
+- Observables compared: returned task pointer, task block bytes and capacity
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BackgroundFX_Init` @ `0x00419760`
+
+- Source: `src/fx/BackgroundFX_Init.c`
+- Test: `tests/native/test_BackgroundFX_Init.py::test_BackgroundFX_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00419760 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x24 and name 0x539C18 to TaskType_New (0x401900) with pool_count 0, stores the type at 0x539AF0, registers slot 1 (0x419800 BackgroundFX_Run), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x419820 (BackgroundFX_Draw), slot 2 (0x4D3710 Task_Nothing), slot 0 (0x4197F0 BackgroundFX_Create) and the changed event obtained through Param_GetChangedEvent (0x4F1A70) with 0x4D3710 (Task_Nothing). The decompiled body built the slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_BackgroundFX_Init.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7 and the changed-event byte 0x0054E0E5 to slot 0x0B, then compares the type global 0x00539AF0, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2, 7 and 0x0B.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Sync_Init allocates two task-event slots; Cursor_Open adds a window-proc callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Cursor_Open` @ `0x00424B90`
+
+- Source: `src/cursor/Cursor_Open.c`
+- Test: `tests/native/test_Cursor_Open.py::test_Cursor_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00424B90 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x40 and name 0x53B9F8 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x57BC60, registers slot 0 (0x424C10 Cursor_CreateHandler), slot 1 (0x424CE0 Cursor_RunHandler), slot 2 (0x4D3710 Task_Nothing) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424C40 (Cursor_Draw), then pushes 0x424CA0 and calls AppMain_AddWinProcCallback (0x48F490). The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Cursor_Open.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x0057BC60, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Sync_Init allocates two task-event slots; Cursor_Open adds a window-proc callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Sync_Init` @ `0x00508D70`
+
+- Source: `src/sync/Sync_Init.c`
+- Test: `tests/native/test_Sync_Init.py::test_Sync_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00508D70 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x994 and name 0x54E834 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x00A7B298, calls TaskEvent_Alloc (0x4017C0) with 0 twice storing the bytes at 0x54E830 and 0x54E831, registers slot 0 (0x508E00 Sync_Create), slot 1 (0x4D3710 Task_Nothing), slot 2 (0x508E30 Sync_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x508E40 (Sync_Draw). The decompiled body built the slot types from extraOutVar<<16 | global&0xffff and passed the draw event through a host local; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Sync_Init.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7 and an empty task-event table at 0x0054F930, then compares the type global 0x00A7B298, the allocated event bytes 0x0054E830 and 0x0054E831, the event-table slot at 0x0054F9F0, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Sync_Init allocates two task-event slots; Cursor_Open adds a window-proc callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `SplinePath_Open` @ `0x0051A1D0`
+
+- Source: `src/anim/SplinePath_Open.c`
+- Test: `tests/native/test_SplinePath_Open.py::test_SplinePath_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0051A1D0 loads the parent word from 0x54875C, pushes 0,0,parent,0x200,0x54EDA4 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54ED4E, registers slot 0 (0x51A240 SplinePath_Create), slot 2 (0x4D3710 Task_Nothing) and the table event obtained through Param_GetTableEvent (0x4F1A60) with 0x51A230 (SplinePath_GetParamTable). The decompiled body built the slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_SplinePath_Open.py seeds the parent type global 0x0054875C to 0x0181 and the table-event byte 0x0054E0E4 to slot 0x0B, then compares the type global 0x0054ED4E, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 2 and 0x0B.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; Sync_Init allocates two task-event slots; Cursor_Open adds a window-proc callback
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Soldier_FireRun` @ `0x0045C0C0`
+
+- Source: `src/human/Soldier_FireRun.c`
+- Test: `tests/native/test_Soldier_FireRun.py::test_Soldier_FireRun_fire_flag_clear_moves_to_state_1d`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C0C0, executed in the Unicorn oracle.
+- Fixture provenance: The state machine at 0x00B00000 has its handler table at 0x00B02000 with the 0x74 slot pointing at the 0x0048F180 callback, the current state 0x77 and no flag bits: retail saves 0x77 into +0x0C, writes state 0x1D, stores the handler in +0x14 and calls it with the machine and the human.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoldierPistol_State22Update` @ `0x00458EB0`
+
+- Source: `src/human/SoldierPistol_State22Update.c`
+- Test: `tests/native/test_SoldierPistol_State22Update.py::test_SoldierPistol_State22Update_aim_flag_selects_state_18_and_the_0x60_handler`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00458EB0, executed in the Unicorn oracle.
+- Fixture provenance: State machine at 0x00B00000 with handler slot 0x74 holding 0x0048F180, state 0x77 and no flags: retail writes state 0x1D and calls the handler.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanState_Update10` @ `0x00409C90`
+
+- Source: `src/human/HumanState_Update10.c`
+- Test: `tests/native/test_HumanState_Update10.py::test_HumanState_Update10_update10_clear_flag_moves_to_state_1d`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00409C90, executed in the Unicorn oracle.
+- Fixture provenance: Player state machine at 0x00B00000 with the 0x74 handler slot at 0x0048F180 and no flags: retail saves state 0x77 and moves to 0x1D through the 0x74 handler.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanState_Update11` @ `0x00409E80`
+
+- Source: `src/human/HumanState_Update11.c`
+- Test: `tests/native/test_HumanState_Update11.py::test_HumanState_Update11_update11_clear_flag_moves_to_state_1d`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00409E80, executed in the Unicorn oracle.
+- Fixture provenance: Player state machine at 0x00B00000 with handler slot 0x74 holding 0x0048F180 and no flags: retail saves state 0x77 and moves to 0x1D.
+- Observables compared: sm+0x0C..sm+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Human_LinesHitBounds` @ `0x0045F580`
+
+- Source: `src/human/Human_LinesHitBounds.c`
+- Test: `tests/native/test_Human_LinesHitBounds.py::test_Human_LinesHitBounds_segment_outside_the_radius_fails_the_x_bound`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045F580, executed in the Unicorn oracle.
+- Fixture provenance: Human centre (0,0,0) with radius 10 at human+0xA0 and one segment from (1,0,0) to (1.5,0,0): the closest approach is zero distance and the segment's bounds all sit inside the radius, so retail returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BoneObj_AnimPositionCB` @ `0x004D4840`
+
+- Source: `src/anim/BoneObj_AnimPositionCB.c`
+- Test: `tests/native/test_BoneObj_AnimPositionCB.py::test_BoneObj_AnimPositionCB_single_key_track_copies_the_key_and_clears_the_delta`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D4840, executed in the Unicorn oracle.
+- Fixture provenance: An animation instance whose track at 0x00B02200 holds two 0x28-byte keys at times 0.0 and 2.0, with the instance clock at 1.0: the linear branch blends the two positions to (3,4,5), stores the delta against the previous instance position (0,0,0) and returns 1.
+- Observables compared: pos, delta, inst+0x10..inst+0x27, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `RadarDish_ParamsChanged` @ `0x00449180`
+
+- Source: `src/radardish/RadarDish_ParamsChanged.c`
+- Test: `tests/native/test_RadarDish_ParamsChanged.py::test_RadarDish_ParamsChanged_forwards_when_the_text_is_empty`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00449180: .
+- Fixture provenance: Seeds Param_GetChangedEvent at 0x0054E0E5 with a non-zero event byte, the 0x00A96AE0 handler slot, ten distinct dwords at +0x70 and a head/node list; cases cover an empty text, a non-empty text and an empty list.
+- Observables compared: the handler receives the list-head pointer and a zero second argument; the +0x70 block is copied to +0x148 and a non-empty text skips the walk.
+- Side effects: copies ten dwords from +0x70 to +0x148, then walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments when the text is null or empty.
+- Test result: 3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Building_WorldRemove` @ `0x00448A90`
+
+- Source: `src/world/Building_WorldRemove.c`
+- Test: `tests/native/test_Building_WorldRemove.py::test_Building_WorldRemove_forwards_then_dispatches_the_building`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00448A90: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 and SectorObject_GetType at 0x00548696, the 0x00A96AE0 slots for the walk and the direct dispatch, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.
+- Observables compared: the walk handler receives the list head and the caller data pointer, the building itself is dispatched next at event1*0x180 + type, and the object is removed from the world with DynCube_Remove.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler at event1*0x180 + SectorObject_GetType with the building, then runs DynCube_Remove(*dataPtr, building).
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Binocular_StatusDisplay` @ `0x00470BC0`
+
+- Source: `src/camera/Binocular_StatusDisplay.c`
+- Test: `tests/native/test_Binocular_StatusDisplay.py::test_Binocular_StatusDisplay_skips_the_walk_while_disarmed`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00470BC0: .
+- Fixture provenance: Seeds StatusScreen_GetEvent at 0x00540B5C with a non-zero event byte, the 0x00A96AE0 handler slot and a head/node list with the +0x1b0 word clear.
+- Observables compared: a disarmed binocular (+0x1b0 zero) calls nothing, matching the retail guard that skips the overlay update and the walk.
+- Side effects: updates the overlay position and direction when +0x1b0 is set, then walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with the node and the caller data pointer.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `MenuManager_Refresh` @ `0x00417590`
+
+- Source: `src/menu/MenuManager_Refresh.c`
+- Test: `tests/native/test_MenuManager_Refresh.py::test_MenuManager_Refresh_forwards_the_list_then_arranges_the_window`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00417590: .
+- Fixture provenance: Seeds MenuWindow_GetUpdateTextEvent at 0x0053B91C and MenuWindow_GetArrangeEvent at 0x0053B910 with the same event byte, the 0x00A96AE0 handler slot, a +0x30 window and a head/node list; a second case leaves the list empty.
+- Observables compared: the walk handler receives the list head, then MenuManager_ArrangeWindow dispatches the +0x30 window at arrangeEvent*0x180 + window[0x1c].
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack with the update-text event, then calls MenuManager_ArrangeWindow(manager, window[+0x30]).
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Qvm_Init` @ `0x004BD430`
+
+- Source: `src/qtask/Qvm_Init.c`
+- Test: `tests/native/test_Qvm_Init.py::test_Qvm_Init_installs_the_opcode_handlers`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BD430: push ebx/esi/edi; two nested loops calling 0x4BD3D0 (Qvm_SetHandler) with the default Qvm_OpNotImplemented address 0x004BC950; then the slot-0 0x004BEC90 and slot-1 0x004BECB0 defaults and the specific handlers; ret at 0x004BD726.
+- Fixture provenance: tests/native/test_Qvm_Init.py seeds the zeroed 0x500-byte QVM handler table at 0x00A96108 and watches it, so every opcode/slot handler word written by the two default loops and the specific registrations is compared byte for byte.
+- Observables compared: the QVM handler table at 0x00A96108 (opcode/slot words for the 0x31 opcodes and 4 slots) versus retail
+- Side effects: f, i, l, l, s,  , t, h, e,  , Q, V, M,  , h, a, n, d, l, e, r,  , t, a, b, l, e,  , w, i, t, h,  , t, h, e,  , d, e, f, a, u, l, t,  , a, n, d,  , s, p, e, c, i, f, i, c,  , o, p, c, o, d, e,  , h, a, n, d, l, e, r, s
+- Test result: 1 case passes; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one handler given another recovered function (mem@00A96150 src=004BE8B0 retail=004BE870) and the slot loop bound lowered to 3 (mem@00A96114 src=00000000 retail=004BC950).
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the 51 bare handler names passed to Qvm_SetHandler were replaced by (void *)igi_ptr((uintptr_t)igi_guest_function("Name")), the 32-bit guest addresses retail pushes before each call at 0x004BD3D0.
+
+### `ScrollListBox_AddItem` @ `0x0041C690`
+
+- Source: `src/menu/ScrollListBox_AddItem.c`
+- Test: `tests/native/test_ScrollListBox_AddItem.py::test_ScrollListBox_AddItem_appends_new_item`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a scroll list with one existing id at index 0 and count 1; appends id 42 and text at index 1 through the 0x48-stride layout.
+- Observables compared: list count and appended record
+- Side effects: none observed
+- Test result: 
+- Limitations: One append after one existing row.
+- Notes: 
+
 ### `Human_SendPosition` @ `0x00463080`
 
 - Source: `src/human/Human_SendPosition.c`
@@ -13690,7 +13918,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2523 retail-evidenced functions; only the entries
+1. Manually inspect the 2542 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

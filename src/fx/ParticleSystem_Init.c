@@ -25,7 +25,7 @@ void ParticleSystem_Init(void)
      the second slot's type from an uninitialised host local << 16 OR
      global&0xffff and passed bare callbacks. It then initialises a Random at
      0x00A845F8. */
-  type = TaskType_New(string_ParticleSystemDynCubeObj_0054f7b4,0xb8,globalData_0054875c,0);
+  type = TaskType_New(string_ParticleSystemDynCubeObj_0054f7b4,0xb8,globalData_0054875c,0, 0);
   globalData_0054f7b0 = (uint16_t)type;
   TaskType_SetHandler(type,4,(uint32_t)igi_guest_function("ParticleSystem_Draw"));
   TaskType_SetHandler2(globalData_0054f7b0,2,(uint32_t)igi_guest_function("ParticleSystem_Delete"));

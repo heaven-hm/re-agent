@@ -1,0 +1,97 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SlideBar_NewVertical_creates_a_vertical_slider_label_and_initial_state-0",
+   "expected": {
+    "eax": 822083612,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5486268,
+      "bytes": "2100"
+     },
+     {
+      "addr": 5486320,
+      "bytes": "736c6964657665727400"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "80020000"
+     },
+     {
+      "addr": 11494708,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "620a6b899a6abec56b2b629039ae6d624897ed9acfe649c19880e99357cc51da",
+   "inputs": {
+    "args": [
+     0,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5486268,
+      "bytes": "2100"
+     },
+     {
+      "addr": 5486320,
+      "bytes": "736c6964657665727400"
+     },
+     {
+      "addr": 11494676,
+      "bytes": "80020000"
+     },
+     {
+      "addr": 11494708,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SlideBar_NewVertical:0",
+    "test_node": "tests/native/test_SlideBar_NewVertical.py::test_SlideBar_NewVertical_creates_a_vertical_slider_label_and_initial_state"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a63f89ce832b045f261c3553e31bf70dffb5c21a974f1c67ff3bb99bc701a2dc",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T15:54:50Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9063d4c7954785c00df494308ed4890e857969f88a0eef7c49aa5f738e9bf9a0",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c495d8e92"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4325856,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "menu",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/menu/SlideBar_NewVertical.c",
+  "symbol": "SlideBar_NewVertical"
+ }
+}
