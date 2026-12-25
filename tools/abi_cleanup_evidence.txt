@@ -1112,4 +1112,10 @@ Qvm_Init	0x004BD430	cdecl	c3 at 0x004BD726 -- `ret` with no immediate, cdecl (vo
 ScrollListBox_AddItem	0x0041C690	cdecl	c3 at 0x0041C706 -- `ret` with no immediate, cdecl (void ScrollListBox_AddItem(const char * text2, int intValue))
 AnimData_Copy	0x004F3630	cdecl	ret at 0x004F3668 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 AnimData_Paste	0x004F3670	cdecl	ret at 0x004F36A8 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Hermite_Init	0x00518130	cdecl	c3 at 0x00518186 -- `ret` with no immediate, cdecl
+PointLightObj_Push	0x00531200	cdecl	c3 at 0x00531218 -- `ret` with no immediate, cdecl
+SkyDome_Color	0x0052CE90	cdecl	c3 at 0x0052CF92 -- `ret` with no immediate, cdecl
+SoundGraph_Eval	0x004E7030	cdecl	c3 at 0x004E7128 -- `ret` with no immediate, cdecl
+CellMask_TestRect	0x004E5BA0	cdecl	c3 at 0x004E5C85 -- `ret` with no immediate, cdecl
+Matrix_SetYAxis	0x00414A60	cdecl	c3 at 0x00414E1F -- `ret` with no immediate, cdecl
 Regex_Substitute	0x004B0A80	cdecl	jmp at 0x004B0AD7 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv

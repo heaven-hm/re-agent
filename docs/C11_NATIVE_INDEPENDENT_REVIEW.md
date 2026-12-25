@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1145 |
-| - oracle bucket | 1145 |
+| VERIFIED (total) | 1152 |
+| - oracle bucket | 1152 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1145 |
+| VERIFIED | 1152 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13816,6 +13816,90 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the copy went through raw integer locals).
 
+### `Hermite_Init` @ `0x00518130`
+
+- Source: `src/misc/Hermite_Init.c`
+- Test: `tests/native/test_Hermite_Init.py::test_Hermite_Init_hermite_curve_through_unit_tangents`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518130, executed in the Unicorn oracle.
+- Fixture provenance: The output buffer at 0x00B00000 receives the four end values: retail stores the third double at +0x00, the two 32-bit halves of the first double at +0x08/+0x0C, (2*first - 2*second) + third + fourth at +0x10 and (3*second - 3*first) - 2*third - fourth at +0x18.
+- Observables compared: out+0x00..out+0x1F, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `PointLightObj_Push` @ `0x00531200`
+
+- Source: `src/misc/PointLightObj_Push.c`
+- Test: `tests/native/test_PointLightObj_Push.py::test_PointLightObj_Push_push_forwards_position_colour_and_range`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00531200, executed in the Unicorn oracle.
+- Fixture provenance: PointLightObj at 0x00B00000 with the Vec3d at +0x20, the Vec3f at +0x68 and the float at +0x74; the active Light_PushPoint at 0x004DA8D0 receives them and fills the pool entry, so the watch covers the pool block and its counters.
+- Observables compared: 0xB03DF0, 0xB03F90, 0xB04200..0xB04227, 0xB04260, 0xB03E00..0xB03E27
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SkyDome_Color` @ `0x0052CE90`
+
+- Source: `src/fx/SkyDome_Color.c`
+- Test: `tests/native/test_SkyDome_Color.py::test_SkyDome_Color_skydome_blend_midway_returns_packed_colour`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052CE90, executed in the Unicorn oracle.
+- Fixture provenance: Four colour triples with blend 0.25 and depth 0.5: retail lerps (c0,c1) and (c2,c3) in single precision, lerps those two by depth and scales each channel by 255.0f before fistp qword. The returned packed colour is checked.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoundGraph_Eval` @ `0x004E7030`
+
+- Source: `src/sound/SoundGraph_Eval.c`
+- Test: `tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_soundgraph_interpolates_between_neighbours`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E7030, executed in the Unicorn oracle.
+- Fixture provenance: The graph table at 0x00B01000 holds 0..10: position 0.25 rounds to index 2 (0.25 * 10.0f), the lower node is at 0.2 and the upper at 0.3, so the interpolated value is 2.5.
+- Observables compared: out+0x00..0x03
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `CellMask_TestRect` @ `0x004E5BA0`
+
+- Source: `src/ai/CellMask_TestRect.c`
+- Test: `tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_cellmask_hit_on_the_seeded_bit`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E5BA0, executed in the Unicorn oracle.
+- Fixture provenance: A CellMask with shift 3 and size 16 whose first bit byte at mask+0x0C is 0x01: the rectangle at (0,0) with zero size lands on column 0, row 0, which is bit 0 of that byte, so retail returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetYAxis` @ `0x00414A60`
+
+- Source: `src/core/Matrix_SetYAxis.c`
+- Test: `tests/native/test_Matrix_SetYAxis.py::test_Matrix_SetYAxis_set_y_axis_for_a_diagonal_direction`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00414A60, executed in the Unicorn oracle.
+- Fixture provenance: Direction (0,0,1) has |z| above 0.95, which takes retail's steep branch: the helper axis is the X axis rotated onto Y and the cross product is normalised through fsqrt and fdivr before the nine matrix dwords are written.
+- Observables compared: matrix+0x00..matrix+0x23
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Regex_Substitute` @ `0x004B0A80`
+
+- Source: `src/script/Regex_Substitute.c`
+- Test: `tests/native/test_Regex_Substitute.py::test_Regex_Substitute`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B0A80: retail at 0x004B0A80 walks the template byte by byte, copies literals into the output, and for a `/` followed by a digit calls Regex_GetGroup at 0x004B0A10 with the output tail, the remaining size, the source and the digit - 0x30, then re-measures the output length with a repne scasb scan before continuing.
+- Fixture provenance: tests/native/test_Regex_Substitute.py seeds the capture-group state at 0x009422E0 (a table of start/length dwords plus the group count at 0x009422E4), a template, a source string and an output buffer, and sweeps five shapes.
+- Observables compared: the whole output buffer for byte for byte versus retail, the capture-group globals and the source string for byte for byte versus retail (they must be unchanged), the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the substituted text lands in the output buffer for a matched digit, an out-of-range group yields an empty group, a slash without a digit stays literal, and a buffer of size 1 yields an empty string
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13918,7 +14002,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2542 retail-evidenced functions; only the entries
+1. Manually inspect the 2549 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
