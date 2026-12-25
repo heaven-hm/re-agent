@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2826,
-  "measured_head": "merge of develop 6641a5369 with indirect-call batch 22",
+  "active": 2832,
+  "measured_head": "merge of develop 1d83098ad with indirect-call batch 22",
   "measured_at": "2026-12-26",
-  "source": "build/gen/src_dispatch.c from a configure+build of the merged head (g_src_compiled_total 5724, g_src_active_total 2826; includes Binocular_Unzoom, ComputerObject_Notify, Heli_RemoveFromWorld, MenuManager_CheckLanguage)"
+  "source": "build/gen/src_dispatch.c from a configure of the merged head (g_src_compiled_total 5724, g_src_active_total 2832; includes Binocular_Unzoom, ComputerObject_Notify, Heli_RemoveFromWorld, MenuManager_CheckLanguage)"
  }
 }
