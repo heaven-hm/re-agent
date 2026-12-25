@@ -15,27 +15,32 @@
  */
 #include "world.h"
 
+extern uint32_t src_guest_stack_alloc(uint32_t size);
+extern void src_guest_stack_free(uint32_t size);
+
 void AlarmControl_Deactivate(AlarmControl * alarmControl)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(alarmControl));
+  rt_native_method_enter(0x00440B20u, "AlarmControl_Deactivate", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(alarmControl)));
+  int32_t valueA = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((alarmControl)))));
   uint16_t type;
   int32_t deactivateEvent;
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
-
-  if (*(char *)(valueA + 0x2a8) != '\0') {
+  uint32_t frame = src_guest_stack_alloc(0xc0u);
+  char * task_name = (char *)igi_ptr((uintptr_t)(frame + 0u));
+  char * symbol_name = (char *)igi_ptr((uintptr_t)(frame + 0x40u));
+  if (*((char *)igi_ptr((uintptr_t)((valueA + 0x2a8)))) != '\0') {
     type = Terminal_GetType();
     deactivateEvent = Level_GetDeactivateEvent();
-    (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deactivateEvent * 0x180])(valueA);
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(valueA));
-    *(uint8_t *)(valueA + 0x2a8) = 0;
-    Game_DataSymbolLoad(stackBytes_80,string_s_isTrigger_0053c570,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isAlarm_0053c564,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-    Game_DataSymbolLoad(stackBytes_80,string_s_nTriggerLastTick_0053c550,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
+    { GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + (((uint32_t)type + (uint32_t)deactivateEvent * 0x180u) << 2)); uint32_t arguments[1] = { valueA }; (void)igi_call_guest(handler, 1u, arguments); }
+    Task_GetName(((char *)igi_ptr((uintptr_t)((task_name)))), ((Task *)igi_ptr((uintptr_t)((valueA)))));
+    *((uint8_t *)igi_ptr((uintptr_t)((valueA + 0x2a8)))) = 0;
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isTrigger_0053c570,task_name);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((symbol_name)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_isAlarm_0053c564,task_name);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((symbol_name)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(symbol_name))),string_s_nTriggerLastTick_0053c550,task_name);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((symbol_name)))));
   }
+  src_guest_stack_free(0xc0u);
   return;
 
 }
