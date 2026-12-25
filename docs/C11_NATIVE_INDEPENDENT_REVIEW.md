@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 935 |
-| - oracle bucket | 935 |
+| VERIFIED (total) | 936 |
+| - oracle bucket | 936 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 935 |
+| VERIFIED | 936 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11296,6 +11296,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr4 = path).
 
+### `PatrolPath_Find` @ `0x00453840`
+
+- Source: `src/patrolpath/PatrolPath_Find.c`
+- Test: `tests/native/test_PatrolPath_Find.py::test_PatrolPath_Find`
+- Oracle provenance: US retail 0x00453840: mov eax,[0x5bda70]; mov esi,[eax]; test esi,esi; je -> xor eax,eax; loop: push eax; call 0x453870 (PatrolPath_FromNode, eax-0x20); mov ecx,[eax+0x28]; cmp ecx,item_id; je -> return eax; mov eax,esi; mov esi,[esi]; test esi,esi; jne loop; return 0.
+- Fixture provenance: A three-node list (NODE1->NODE2->NODE3, NODE3 next 0) seeded at 0x00B00120/0x00B00220/0x00B00320 with id words at node+8 (path+0x28) for the three nodes, the head pointer 0x00B00120 in global 0x005BDA70 and item ids 0x2A, 0x2B and 0x99; the watch covers the three nodes' first 0x10 bytes.
+- Observables compared: eax (the matched path address or null) versus retail, the three node blocks byte for byte
+- Side effects: none: the body only reads the node list
+- Test result: 3 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded.
+- Limitations: The walk stops when a node's own next word is zero, so the last node is never matched; the third node exists only to keep the second node reachable.
+- Notes: The decompiled body stored the head as a host pointer (implicit-int-to-ptr-assign) and dereferenced the next node through it; the body now keeps guest addresses and translates each node through igi_ptr before calling PatrolPath_FromNode. The declared name-override locals are kept and the digest re-blessed for the bridge's rewritten form.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -11398,7 +11410,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2338 retail-evidenced functions; only the entries
+1. Manually inspect the 2339 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
