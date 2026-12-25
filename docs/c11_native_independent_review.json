@@ -320708,6 +320708,122 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "ScrollListBox_AddItem",
+   "address": "0x0041C690",
+   "module": "menu",
+   "source": "src/menu/ScrollListBox_AddItem.c",
+   "signature": "void ScrollListBox_AddItem(const char * text2, int intValue)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_ScrollListBox_AddItem.py::test_ScrollListBox_AddItem_appends_new_item",
+    "tests/native/test_ScrollListBox_AddItem.py::test_ScrollListBox_AddItem_duplicate_item_is_ignored"
+   ],
+   "test_files": [
+    "tests/native/test_ScrollListBox_AddItem.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_ScrollListBox_AddItem.py::test_ScrollListBox_AddItem_appends_new_item": "handwritten",
+    "tests/native/test_ScrollListBox_AddItem.py::test_ScrollListBox_AddItem_duplicate_item_is_ignored": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_ScrollListBox_AddItem.py"
+    ],
+    "watch": [
+     "tests/native/test_ScrollListBox_AddItem.py"
+    ],
+    "direct_check": [
+     "tests/native/test_ScrollListBox_AddItem.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0041C690: ScrollListBox_AddItem"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/ScrollListBox_AddItem.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+    "review_commit": "2d1452961",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_ScrollListBox_AddItem.py::test_ScrollListBox_AddItem_appends_new_item",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeds a scroll list with one existing id at index 0 and count 1; appends id 42 and text at index 1 through the 0x48-stride layout.",
+    "observables": [
+     "list count and appended record"
+    ],
+    "side_effects": [],
+    "test_result": "",
+    "limitations": [
+     "One append after one existing row."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -322988,8 +323104,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1142,
-  "VERIFIED_oracle_bucket": 1142,
+  "VERIFIED_total": 1143,
+  "VERIFIED_oracle_bucket": 1143,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -322997,7 +323113,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2792
+  "total_records": 2793
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -323011,7 +323127,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1142,
+  "VERIFIED": 1143,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,
