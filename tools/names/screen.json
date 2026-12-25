@@ -61,19 +61,13 @@
       "address": "004E7370",
       "locals": [
         {
-          "index": 3,
+          "index": 1,
           "original": "intValue2",
           "type": "int32_t",
           "name": "mode_word_count"
-        },
-        {
-          "index": 4,
-          "original": "uintPtr3",
-          "type": "uint32_t *",
-          "name": "active_mode_cursor"
         }
       ],
-      "body_digest": "9fba19901b804c10282817291529afd5185e92e54191cffaa640cfbf5fb66808"
+      "body_digest": "c172a7fc90a877984c7653399b7e7af32f450b9d4aef1f051e11e86dda8b011b"
     },
     "Screen_RequestMode": {
       "address": "004E7540",
