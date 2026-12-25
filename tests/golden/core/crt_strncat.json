@@ -1,0 +1,134 @@
+{
+ "cases": [
+  {
+   "case_id": "test_crt_strncat_appends_at_most_num_bytes-0",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "61626364"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "6465666700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ef76ab22217fd6e45210c58d2832819b30323a6c5b62eae72aebc62ffc4eb9a2",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480,
+     3
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "61626300"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "6465666700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "crt_strncat:0",
+    "test_node": "tests/native/test_crt_strncat.py::test_crt_strncat_appends_at_most_num_bytes"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_crt_strncat_with_zero_count_leaves_destination-1",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "61626300"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "6465666700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6a4b9ef570a944d11b528e3c4a5a48d5045fc0f1e700340dddd45035a9774c36",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "61626300"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "6465666700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "crt_strncat:1",
+    "test_node": "tests/native/test_crt_strncat.py::test_crt_strncat_with_zero_count_leaves_destination"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "5ac08980804a1edd696ea0f2c9808a0de6d1580d1a3e777540f06268ea00cca4",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T18:49:46Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "7ade3293d7d759302692341cdde6005a401d5033078a76fdaec8a15cbb3cc8d1",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@804cf723c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5335472,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "core",
+  "nargs": 3,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/crt_strncat.c",
+  "symbol": "crt_strncat"
+ }
+}
