@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 846 |
-| - oracle bucket | 846 |
+| VERIFIED (total) | 847 |
+| - oracle bucket | 847 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 846 |
+| VERIFIED | 847 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10228,6 +10228,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The third argument stays NULL, as the only caller passes NULL.
 - Notes: 
 
+### `HumanPlayer_UpdateEarRinging` @ `0x00411240`
+
+- Source: `src/human/HumanPlayer_UpdateEarRinging.c`
+- Test: `tests/native/test_HumanPlayer_UpdateEarRinging.py::test_HumanPlayer_UpdateEarRinging_clamps_expired_ear_ringing_to_zero`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00411240, executed in the Unicorn oracle.
+- Fixture provenance: Ear-ring timer 0.0f subtracts 0.006666667f and clamps to zero; idle sound slot skips the sound calls.
+- Observables compared: human+0xdc4, human+0xdc8
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10330,7 +10342,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2249 retail-evidenced functions; only the entries
+1. Manually inspect the 2250 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
