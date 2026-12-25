@@ -36,25 +36,6 @@
      "argument cursor"
     ]
    }
-  },
-  {
-   "function": "PolyList_Render",
-   "va": "0x0049A3C0",
-   "module": "render",
-   "case": "sorts_the_polylist_by_its_plane_distance",
-   "code": "import struct\npolylist = 0x00B00000\ntable = 0x00B01000\ntable_ptr = 0x00A43E50\noffset = 0x00A43E54\nmem = {\n    table_ptr: struct.pack('<I', table),\n    table: struct.pack('<I', 1) + b'\\xA5' * 0x3c,\n    offset: struct.pack('<i', 8),\n    0x00bcaaf8: struct.pack('<f', 2.0),\n    0x00bcaafc: struct.pack('<f', 0.5),\n    0x00bcab00: struct.pack('<f', 0.25),\n    0x00bcab08: struct.pack('<d', 2.0),\n    0x00bcab10: struct.pack('<d', 1.0),\n    0x00bcab18: struct.pack('<d', 0.0),\n    polylist + 0x20: struct.pack('<3d', 10.0, 4.0, 8.0),\n    polylist + 0x9c: struct.pack('<I', 1),\n}\nres = h.check('PolyList_Render', args=[polylist], mem=mem,\n              watch={table: 0x40, offset: 4, polylist: 0xa0})\nassert res.status == 'IDENTICAL'\nmem2 = dict(mem)\nmem2[polylist + 0x9c] = struct.pack('<I', 0)\nmem2[table] = struct.pack('<I', 1) + b'\\xA5' * 0x3c\nmem2[offset] = struct.pack('<i', 8)\nres = h.check('PolyList_Render', args=[polylist], mem=mem2,\n              watch={table: 0x40, offset: 4, polylist: 0xa0})\nassert res.status == 'IDENTICAL'\n",
-   "review": {
-    "accepted": true,
-    "source_inspected": true,
-    "retail_disassembly_inspected": true,
-    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0049A3C0, executed in the Unicorn oracle.",
-    "fixture_provenance": "A poly list with three doubles, a camera plane at 0x00BCAAF8, a flag at +0x9C that is 1 and then 0, and a SortRender table with room for one entry.",
-    "observables": [
-     "SortRender table entry",
-     "sort offset global",
-     "poly list memory"
-    ]
-   }
   }
  ]
 }

@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 965 |
-| - oracle bucket | 965 |
+| VERIFIED (total) | 969 |
+| - oracle bucket | 969 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 965 |
+| VERIFIED | 969 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11620,25 +11620,73 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
-### `Gun_ReadZoomArg` @ `0x004732F0`
+### `FPU_SetTruncate` @ `0x00498460`
 
-- Source: `src/weapon/Gun_ReadZoomArg.c`
-- Test: `tests/native/test_Gun_ReadZoomArg.py::test_Gun_ReadZoomArg_stores_the_zoom_tangent_from_the_script_argument`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004732F0, executed in the Unicorn oracle.
-- Fixture provenance: A WeaponInitArgs with a destination field, a ScriptArgs holding a constant-int expression and an argument index, for three different argument lists.
-- Observables compared: stored tangent float, argument cursor
+- Source: `src/misc/FPU_SetTruncate.c`
+- Test: `tests/native/test_FPU_SetTruncate.py::test_FPU_SetTruncate_sets_truncate_rounding`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00498460: 9b wait; d93d fnstcw word [0x006E5BC4]; 66810d or word [0x006E5BC4], 0x0C00; d92d fldcw word [0x006E5BC4]; c3 ret. Seeded control word 0x037F becomes 0x0F7F in both the saved global and the live FPCW.
+- Fixture provenance: tests/native/test_FPU_SetTruncate.py seeds the saved control-word global 0x006E5BC4 with 0x037F and watches the two bytes at that address; h.check compares the C11 body against the recompiled retail bytes for eax, the watched memory and the FPCW, and the dedicated test then asserts the live FPCW after the C11 call and after the retail Unicorn run are both 0x0F7F. A golden vector tests/golden/misc/FPU_SetTruncate.json recorded from the same run replays the comparison in CI without IGI.EXE.
+- Observables compared: the two-byte saved control word at 0x006E5BC4 (0x037F -> 0x0F7F) compared against retail, the live x87 control word (FPCW) of the C11 call and of the retail Unicorn run, both 0x0F7F, eax is not compared: the recovered signature is void (ret_mask 0)
+- Side effects: the live x87 control word is switched to truncate rounding (bits 10-11 set) and the copy at 0x006E5BC4 is stored with the same value
+- Test result: passed at 738a5a2c0: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: only the control word is compared; no floating-point value is computed by this function; eflags is not compared by the differential harness
+- Notes: The body reads the live x87 control word, ORs 0x0C00 (truncate rounding) into it, sets it and mirrors it into the guest global 0x006E5BC4, matching retail's fnstcw/or-word/fldcw sequence.
+
+### `FadeOut_SetRect` @ `0x004E90C0`
+
+- Source: `src/fadeout/FadeOut_SetRect.c`
+- Test: `tests/native/test_FadeOut_SetRect.py::test_FadeOut_SetRect_copies_fade_rect_into_scene`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E90C0, executed in the Unicorn oracle.
+- Fixture provenance: The four fade-rect globals at 0x00bcabb8 hold (10,20,30,40) and the clip-window id at 0x00542340 is seeded; retail copies the rect to the stack frame and forwards it, offset by +0x30, to Scene_SetRect.
+- Observables compared: fade+0x30..fade+0x7f, eax
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded
 - Notes: 
 
-### `Binocular_ParseArg` @ `0x00470CE0`
+### `Soldier_DieRun` @ `0x0045C700`
 
-- Source: `src/camera/Binocular_ParseArg.c`
-- Test: `tests/native/test_Binocular_ParseArg.py::test_Binocular_ParseArg_stores_three_binocular_tangents_from_script_arguments`
-- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470CE0, executed in the Unicorn oracle.
-- Fixture provenance: A destination structure with three float fields and a ScriptArgs holding three constant-int expressions; the cursor advances by three.
-- Observables compared: three stored tangents, argument cursor
+- Source: `src/human/Soldier_DieRun.c`
+- Test: `tests/native/test_Soldier_DieRun.py::test_Soldier_DieRun_advances_position_with_dead_handler`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C700, executed in the Unicorn oracle.
+- Fixture provenance: The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.
+- Observables compared: human+0x20..human+0x37, sm+0x14
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoldierFemale_DieUpdate` @ `0x004547B0`
+
+- Source: `src/human/SoldierFemale_DieUpdate.c`
+- Test: `tests/native/test_SoldierFemale_DieUpdate.py::test_SoldierFemale_DieUpdate_advances_position_with_dead_handler`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004547B0, executed in the Unicorn oracle.
+- Fixture provenance: The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.
+- Observables compared: human+0x20..human+0x37, sm+0x14
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoldierPistol_DieUpdate` @ `0x00459680`
+
+- Source: `src/human/SoldierPistol_DieUpdate.c`
+- Test: `tests/native/test_SoldierPistol_DieUpdate.py::test_SoldierPistol_DieUpdate_advances_position_with_dead_handler`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00459680, executed in the Unicorn oracle.
+- Fixture provenance: The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.
+- Observables compared: human+0x20..human+0x37, sm+0x14
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoldierRPG_DieUpdate` @ `0x00456920`
+
+- Source: `src/human/SoldierRPG_DieUpdate.c`
+- Test: `tests/native/test_SoldierRPG_DieUpdate.py::test_SoldierRPG_DieUpdate_advances_position_with_dead_handler`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00456920, executed in the Unicorn oracle.
+- Fixture provenance: The human position doubles at +0x20 and the delta triple at +0xD28 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.
+- Observables compared: human+0x20..human+0x37, sm+0x14
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded
@@ -11647,10 +11695,10 @@ Oracle bucket (1441 retail-evidenced functions):
 ### `PolyList_Render` @ `0x0049A3C0`
 
 - Source: `src/render/PolyList_Render.c`
-- Test: `tests/native/test_PolyList_Render.py::test_PolyList_Render_sorts_the_polylist_by_its_plane_distance`
+- Test: `tests/native/test_PolyList_Render.py::test_PolyList_Render_hidden_item_skips_queue`
 - Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0049A3C0, executed in the Unicorn oracle.
-- Fixture provenance: A poly list with three doubles, a camera plane at 0x00BCAAF8, a flag at +0x9C that is 1 and then 0, and a SortRender table with room for one entry.
-- Observables compared: SortRender table entry, sort offset global, poly list memory
+- Fixture provenance: A visible poly list (flag at +0x9c) at centre (2,4,6), a camera origin at 0x00bcab08 holding (1,2,3) and three axis weights (1,0.5,0.25): retail computes the x87 depth, queues the item through SortRender_Add and writes the list pointer into the returned id slot.
+- Observables compared: 0x00943E4C..0x00943E6B, 0x00A43E50..0x00A43E57, table, eax
 - Side effects: none observed
 - Test result: 
 - Limitations: none recorded
@@ -11758,7 +11806,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2368 retail-evidenced functions; only the entries
+1. Manually inspect the 2372 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
