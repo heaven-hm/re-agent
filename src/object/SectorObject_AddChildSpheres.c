@@ -26,14 +26,15 @@ void SectorObject_AddChildSpheres(Pool * pool2, Task * task2)
   }
   while (true) {
     uint32_t chain_address = *((uint32_t *)igi_ptr((uintptr_t)(child_address + 0x6cu)));
-    uint32_t sphere_owner = *((uint32_t *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(chain_address))) + 0xcu)));
+    uint32_t chain_node = *((uint32_t *)igi_ptr((uintptr_t)(chain_address)));
+    uint32_t sphere_owner = *((uint32_t *)igi_ptr((uintptr_t)(chain_node + 0xcu)));
     uint32_t sphere_address = *((uint32_t *)igi_ptr((uintptr_t)(sphere_owner + 0xcu)));
     uint32_t pool_base = *((uint32_t *)igi_ptr((uintptr_t)(pool_address)));
     uint32_t pool_index = *((uint32_t *)igi_ptr((uintptr_t)(pool_address + 8u)));
     uint32_t pool_table = *((uint32_t *)igi_ptr((uintptr_t)(pool_address + 4u)));
-    uint32_t slot = *((uint32_t *)igi_ptr((uintptr_t)(pool_table + pool_index * 4u))) *
-                        *((uint32_t *)igi_ptr((uintptr_t)(pool_address + 0x10u))) +
-                    pool_base;
+    uint32_t pool_entry = *((uint32_t *)igi_ptr((uintptr_t)(pool_table + pool_index * 4u)));
+    uint32_t slot_stride = *((uint32_t *)igi_ptr((uintptr_t)(pool_address + 0x10u)));
+    uint32_t slot = pool_entry * slot_stride + pool_base;
     uint32_t index_base = *((uint32_t *)igi_ptr((uintptr_t)(pool_address + 0x14u)));
     *((uint32_t *)igi_ptr((uintptr_t)(index_base + slot))) = pool_index;
     *((uint32_t *)igi_ptr((uintptr_t)(pool_address + 8u))) = pool_index + 1u;

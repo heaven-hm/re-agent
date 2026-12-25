@@ -18,7 +18,7 @@
 int CarAI_UpdateChase(CarAI * carAI)
 {
   rt_native_method_enter(0x00426000u, "CarAI_UpdateChase", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(carAI)));
-  uint32_t ai_address = (uint32_t)igi_guest_addr((const void *)(carAI));
+  uint32_t ai_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((carAI)))));
   uint32_t context_address = *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x4cu)));
   if (*((uint8_t *)igi_ptr((uintptr_t)(context_address + 0x91du))) == 0u) {
     *((uint32_t *)igi_ptr((uintptr_t)(ai_address + 0x74u))) = 0u;
