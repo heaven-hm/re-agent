@@ -62,8 +62,17 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
           GATE_MAIN_PARENT: ${{ vars.GATE_MAIN_PARENT }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # The checkout drops its credentials (persist-credentials: false), so the
+          # base branch fetch below needs the job's own read token or it asks for a
+          # username on stdin in this private repository. The header stays out of
+          # git's output and is only attached when a token is present.
+          git_fetch=(git)
+          if [ -n "${GITHUB_TOKEN:-}" ]; then
+            git_fetch=(git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')")
+          fi
           # The gate that judges a change must not come from the change. A pull
           # request that edits tools/igi_verify.py, the gate self-tests, or the
           # helper scripts would otherwise be judged by its own weaker rules.
@@ -115,7 +124,7 @@ jobs:
             fi
           fi
           if [ -z "$gate_commit" ] && [ -n "$base_branch" ] \
-             && git fetch --no-tags origin "+refs/heads/${base_branch}:refs/remotes/origin/${base_branch}" \
+             && "${git_fetch[@]}" fetch --no-tags origin "+refs/heads/${base_branch}:refs/remotes/origin/${base_branch}" \
              && git rev-parse --verify --quiet "origin/${base_branch}^{commit}" >/dev/null; then
             gate_commit="origin/${base_branch}"
             diff_args=(--base-ref "origin/${base_branch}")
@@ -223,10 +232,19 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           # Same rule as the required job: the gate that judges a change never
           # comes from the change itself.
+          # The checkout drops its credentials (persist-credentials: false), so the
+          # base branch fetch below needs the job's own read token or it asks for a
+          # username on stdin in this private repository. The header stays out of
+          # git's output and is only attached when a token is present.
+          git_fetch=(git)
+          if [ -n "${GITHUB_TOKEN:-}" ]; then
+            git_fetch=(git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')")
+          fi
           gate_commit=""
           # Same resolution as the required job, including the push-to-develop case: the
           # advisory differential must run the rules that were in force, not main's.
@@ -234,9 +252,9 @@ jobs:
             gate_commit="$(git rev-parse --verify --quiet 'HEAD^1')" || gate_commit=""
           fi
           if [ -z "$gate_commit" ] && [ "$EVENT_NAME" = "pull_request" ] && [ -n "${BASE_REF:-}" ] \
-             && git fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"; then
+             && "${git_fetch[@]}" fetch --no-tags origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"; then
             gate_commit="origin/${BASE_REF}"
-          elif [ -z "$gate_commit" ] && git fetch --no-tags origin "+refs/heads/develop:refs/remotes/origin/develop"; then
+          elif [ -z "$gate_commit" ] && "${git_fetch[@]}" fetch --no-tags origin "+refs/heads/develop:refs/remotes/origin/develop"; then
             gate_commit="origin/develop"
           fi
           if [ -z "$gate_commit" ]; then
