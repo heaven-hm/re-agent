@@ -469,6 +469,20 @@
    "measured": "activated by this rule change with its register row: 2578 -> 2580 active (+2) on the same tree, standalone bridge runs at ca0399103; the unrestricted rule measured +22",
    "test": "tests/native/test_GraphNode_ParamsChanged.py"
   },
+  "Display_Snapshot": {
+   "address": "0x00491D80",
+   "reason": "stack-struct-locals",
+   "rule": "body rewrite: mixed stack array and scalar locals replaced by guest scratch_alloc (vector-backed buffer)",
+   "measured": "body rewrite active in the stack-struct batch 1 head build (g_src_active_total 2660)",
+   "test": "tests/native/test_Display_Snapshot.py"
+  },
+  "HumanAI_SendSimple": {
+   "address": "0x00450D80",
+   "reason": "stack-struct-locals",
+   "rule": "body rewrite: mixed stack array and scalar locals replaced by guest scratch_alloc (vector-backed buffer)",
+   "measured": "body rewrite active in the stack-struct batch 1 head build (g_src_active_total 2660)",
+   "test": "tests/native/test_HumanAI_SendSimple.py"
+  },
   "SortRender_Init": {
    "address": "0x004B73C0",
    "reason": "takes-func-ptr",
