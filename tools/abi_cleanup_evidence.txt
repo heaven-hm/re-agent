@@ -1119,3 +1119,8 @@ SoundGraph_Eval	0x004E7030	cdecl	c3 at 0x004E7128 -- `ret` with no immediate, cd
 CellMask_TestRect	0x004E5BA0	cdecl	c3 at 0x004E5C85 -- `ret` with no immediate, cdecl
 Matrix_SetYAxis	0x00414A60	cdecl	c3 at 0x00414E1F -- `ret` with no immediate, cdecl
 Regex_Substitute	0x004B0A80	cdecl	jmp at 0x004B0AD7 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Vehicle_LoadState	0x004F4780	cdecl	bare ret at 0x004f47fb -- the arguments are popped by the caller (restores the three vehicle state blocks from the message block)
+Vehicle_SaveState	0x004F46E0	cdecl	bare ret at 0x004f477b -- the arguments are popped by the caller (writes the vehicle state into the two message blocks)
+AnimObj_SaveState	0x0052AC10	cdecl	bare ret at 0x0052ac47 -- the arguments are popped by the caller (copies the anim object blocks into the two message targets)
+SmoothQTask_Create	0x0051F140	cdecl	bare ret at 0x0051f1eb -- the arguments are popped by the caller (initialises the embedded VarString and the smooth station fields)
+Qvm_PushString	0x004BCE40	cdecl	bare ret at 0x004bceb3 -- the arguments are popped by the caller (pushes the type word and the rounded string with its word count)
