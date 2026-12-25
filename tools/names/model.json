@@ -7,41 +7,23 @@
         {
           "index": 0,
           "original": "direction",
-          "type": "char *",
-          "name": "path_cursor"
+          "type": "const char *",
+          "name": "path"
         },
         {
           "index": 1,
-          "original": "charValue1",
-          "type": "char",
-          "name": "path_char"
+          "original": "destination",
+          "type": "char *",
+          "name": "destination"
         },
         {
           "index": 2,
-          "original": "uintValue2",
+          "original": "pathIndex",
           "type": "uint32_t",
-          "name": "path_length"
-        },
-        {
-          "index": 3,
-          "original": "uintValue3",
-          "type": "uint32_t",
-          "name": "dword_count"
-        },
-        {
-          "index": 4,
-          "original": "charPtr4",
-          "type": "char *",
-          "name": "path_source"
-        },
-        {
-          "index": 5,
-          "original": "charPtr5",
-          "type": "char *",
-          "name": "path_target"
+          "name": "index"
         }
       ],
-      "body_digest": "6758254a4b24faefd76f8bf18073cf0a50299cadbb330ab391564c7ac41fb7c3"
+      "body_digest": "09f77f7a7f7c99af1b6ed9abbc998d5f8d013a30b958bd156b23310a15452c90"
     },
     "Model_SetAnimDir": {
       "address": "004CFC00",
@@ -49,41 +31,23 @@
         {
           "index": 0,
           "original": "direction",
-          "type": "char *",
-          "name": "path_cursor"
+          "type": "const char *",
+          "name": "path"
         },
         {
           "index": 1,
-          "original": "charValue1",
-          "type": "char",
-          "name": "path_char"
+          "original": "destination",
+          "type": "char *",
+          "name": "destination"
         },
         {
           "index": 2,
-          "original": "uintValue2",
+          "original": "pathIndex",
           "type": "uint32_t",
-          "name": "path_length"
-        },
-        {
-          "index": 3,
-          "original": "uintValue3",
-          "type": "uint32_t",
-          "name": "dword_count"
-        },
-        {
-          "index": 4,
-          "original": "charPtr4",
-          "type": "char *",
-          "name": "path_source"
-        },
-        {
-          "index": 5,
-          "original": "charPtr5",
-          "type": "char *",
-          "name": "path_target"
+          "name": "index"
         }
       ],
-      "body_digest": "afc9396c0029e0bec935d0b9348153d04721db3d08e8d2271a6f0eecf65b4964"
+      "body_digest": "681cfae904c8a2b8fa16a8b558be7754a1880d6e740072057ffb6b7d0e6120e5"
     },
     "Model_GetPoint": {
       "address": "00414E20",
