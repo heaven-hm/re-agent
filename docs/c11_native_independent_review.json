@@ -285293,6 +285293,622 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "OffscreenBuffer_AllocPalette",
+   "address": "0x0050BE90",
+   "module": "render",
+   "source": "src/render/OffscreenBuffer_AllocPalette.c",
+   "signature": "void OffscreenBuffer_AllocPalette(PaletteDesc * paletteDesc)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_OffscreenBuffer_AllocPalette.py::test_OffscreenBuffer_AllocPalette_busy_clear_low_pattern",
+    "tests/native/test_OffscreenBuffer_AllocPalette.py::test_OffscreenBuffer_AllocPalette_busy_clear_mid_pattern"
+   ],
+   "test_files": [
+    "tests/native/test_OffscreenBuffer_AllocPalette.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_OffscreenBuffer_AllocPalette.py::test_OffscreenBuffer_AllocPalette_busy_clear_low_pattern": "handwritten",
+    "tests/native/test_OffscreenBuffer_AllocPalette.py::test_OffscreenBuffer_AllocPalette_busy_clear_mid_pattern": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_OffscreenBuffer_AllocPalette.py"
+    ],
+    "watch": [
+     "tests/native/test_OffscreenBuffer_AllocPalette.py"
+    ],
+    "direct_check": [
+     "tests/native/test_OffscreenBuffer_AllocPalette.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_OffscreenBuffer_AllocPalette.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0050BE90: OffscreenBuffer_AllocPalette"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/render/OffscreenBuffer_AllocPalette.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "24a2410cd",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_OffscreenBuffer_AllocPalette.py::test_OffscreenBuffer_AllocPalette_busy_clear_low_pattern",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0050BE90: reads context = [descriptor], spins on byte [0x00A7CEC8] until zero, sets it to 1, writes 1 at context+4 and 0x00BC7A00 at context+8, copies 0x100 dwords from [descriptor+8] to 0x00BC8A00, then packs 0x100 16-bit entries from the 0x00BC8A01 cursor to 0x00BC7A00 and returns.",
+    "fixture_provenance": "tests/native/test_OffscreenBuffer_AllocPalette.py seeds a descriptor at 0x00B00000 holding the context pointer 0x00B01000 and a 0x100-dword palette source at 0x00B02000 (two different byte patterns), the busy byte at 0x00A7CEC8 set to 0, the copied palette area 0x00BC8A00 and the packed area 0x00BC7A00.",
+    "observables": [
+     "the descriptor/context blocks, the busy byte, the 0x400-byte copy at 0x00BC8A00 and the 0x200-byte packed area at 0x00BC7A00 versus retail, byte for byte",
+     "the return value and eflags (not compared by the differential harness)"
+    ],
+    "side_effects": [
+     "sets the busy byte at 0x00A7CEC8, writes context+4/+8, copies the palette block and writes the packed palette"
+    ],
+    "test_result": "passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+    "limitations": [
+     "The busy byte is only exercised in its clear state: a non-zero snapshot spins forever in retail and is not compared."
+    ],
+    "notes": "All three pointer levels (descriptor, context, source palette) are 32-bit guest addresses; the copy and the 16-bit packing stores go through igi_ptr, so no slot is dereferenced at host pointer width.",
+    "accepted": true,
+    "review_base_commit": "24a2410cd"
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanAI_InitEvents",
+   "address": "0x0044F380",
+   "module": "human",
+   "source": "src/human/HumanAI_InitEvents.c",
+   "signature": "void HumanAI_InitEvents(HumanAI * humanAI)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanAI_InitEvents.py::test_HumanAI_InitEvents_garbage_block",
+    "tests/native/test_HumanAI_InitEvents.py::test_HumanAI_InitEvents_zeroed_block"
+   ],
+   "test_files": [
+    "tests/native/test_HumanAI_InitEvents.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanAI_InitEvents.py::test_HumanAI_InitEvents_garbage_block": "handwritten",
+    "tests/native/test_HumanAI_InitEvents.py::test_HumanAI_InitEvents_zeroed_block": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanAI_InitEvents.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanAI_InitEvents.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanAI_InitEvents.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_HumanAI_InitEvents.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0044F380: HumanAI_InitEvents"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanAI_InitEvents.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "24a2410cd",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_HumanAI_InitEvents.py::test_HumanAI_InitEvents_garbage_block",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044F380: links the list at ai+0x810 to ai+0x814, zeroes 24 event records (0xC stride from ai+0x6F0, self links at +0 and +8, zero at +4), zeroes the 24 count dwords from ai+0x87C and the flag bytes ai+0x8E4..+0x8FB, appends 32 nodes (0x30 stride from ai+0xF0) through List_AddTail and clears ai+0x8E0.",
+    "fixture_provenance": "tests/native/test_HumanAI_InitEvents.py seeds a 0x900-byte HumanAI block at 0x00C00000, once zeroed and once filled with a non-zero byte pattern so every store is observable.",
+    "observables": [
+     "the whole 0x900-byte HumanAI block versus retail, byte for byte",
+     "the List_AddTail call placement against retail's 0x004AF8F0 effects"
+    ],
+    "side_effects": [
+     "rewrites the event slots, counts, flag bytes, the free list and the pending-event node chain"
+    ],
+    "test_result": "passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+    "limitations": [
+     "Only the 0x20 pending-event list is seeded; the 24 event slots and their counts start as fixture bytes, which both runs overwrite."
+    ],
+    "notes": "ai, the free list at ai+0x810 and the 32 pending-event nodes are 32-bit guest addresses; every write, including the List_AddTail call's list and node arguments, goes through igi_ptr.",
+    "accepted": true,
+    "review_base_commit": "24a2410cd"
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "HumanAI_NewEvent",
+   "address": "0x00450520",
+   "module": "human",
+   "source": "src/human/HumanAI_NewEvent.c",
+   "signature": "AIEvent * HumanAI_NewEvent(HumanAI * humanAI, AIMessage * aiMessage)",
+   "return_type": "AIEvent *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_HumanAI_NewEvent.py::test_HumanAI_NewEvent_full_message",
+    "tests/native/test_HumanAI_NewEvent.py::test_HumanAI_NewEvent_minimal_message",
+    "tests/native/test_HumanAI_NewEvent.py::test_HumanAI_NewEvent_unlinked_event"
+   ],
+   "test_files": [
+    "tests/native/test_HumanAI_NewEvent.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_HumanAI_NewEvent.py::test_HumanAI_NewEvent_full_message": "handwritten",
+    "tests/native/test_HumanAI_NewEvent.py::test_HumanAI_NewEvent_minimal_message": "handwritten",
+    "tests/native/test_HumanAI_NewEvent.py::test_HumanAI_NewEvent_unlinked_event": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_HumanAI_NewEvent.py"
+    ],
+    "watch": [
+     "tests/native/test_HumanAI_NewEvent.py"
+    ],
+    "direct_check": [
+     "tests/native/test_HumanAI_NewEvent.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_HumanAI_NewEvent.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 3,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 3,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 3
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00450520: HumanAI_NewEvent"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/human/HumanAI_NewEvent.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "3 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 3"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 3"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "24a2410cd",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_HumanAI_NewEvent.py::test_HumanAI_NewEvent_full_message",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450520: returns 0 when the event node link is 0, unlinks the node with List_Remove, stores message[0]/message[4] at event+8/+0xC, copies six dwords from message+0x10 into event+0x10 when present, writes TaskRef_Add(message+0x18) at event+0x2C and TaskRef_Add(message+0x14) at event+0x28 (0 when absent), bumps ai+0x8E0 and returns the event.",
+    "fixture_provenance": "tests/native/test_HumanAI_NewEvent.py seeds the HumanAI block at 0x00C00000 with the pending-event pointer at +0x810 and a counter at +0x8E0, an event node at 0x00B00000 with valid list links, a message at 0x00B01000 (with and without the six-dword payload, owner and target task), and the TaskRef arena globals for the two TaskRef_Add calls.",
+    "observables": [
+     "the event node (0x40 bytes), the message and payload blocks, both task ref-count cells, the arena globals, the arena slots and index cells versus retail",
+     "eax (the event pointer, or 0 on the unlinked-guard case)"
+    ],
+    "side_effects": [
+     "mutates the event node, registers two task references, bumps the event counter"
+    ],
+    "test_result": "passed at 24a2410cd: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+    "limitations": [
+     "The null pending-event pointer path is left out because retail dereferences [ebx] before testing ebx."
+    ],
+    "notes": "The event node, the payload block and both task pointers are translated through igi_ptr with 32-bit addresses; TaskRef_Add results are returned as guest slot addresses.",
+    "accepted": true,
+    "review_base_commit": "24a2410cd"
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "Level_ClearTaskIdTree",
+   "address": "0x004F1110",
+   "module": "core",
+   "source": "src/core/Level_ClearTaskIdTree.c",
+   "signature": "void Level_ClearTaskIdTree(Task * task2)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Level_ClearTaskIdTree.py::test_Level_ClearTaskIdTree_clears_root_and_first_child",
+    "tests/native/test_Level_ClearTaskIdTree.py::test_Level_ClearTaskIdTree_leaf_task"
+   ],
+   "test_files": [
+    "tests/native/test_Level_ClearTaskIdTree.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Level_ClearTaskIdTree.py::test_Level_ClearTaskIdTree_clears_root_and_first_child": "handwritten",
+    "tests/native/test_Level_ClearTaskIdTree.py::test_Level_ClearTaskIdTree_leaf_task": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Level_ClearTaskIdTree.py"
+    ],
+    "watch": [
+     "tests/native/test_Level_ClearTaskIdTree.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Level_ClearTaskIdTree.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_Level_ClearTaskIdTree.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004F1110: Level_ClearTaskIdTree"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/core/Level_ClearTaskIdTree.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "24a2410cd",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Level_ClearTaskIdTree.py::test_Level_ClearTaskIdTree_clears_root_and_first_child",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1110: calls Task_GetId on the task and clears the returned slot when it is not -1, then takes the first child pointer at task+8 and, while it is non-null and its own +0 link is non-zero, recurses into it and follows that link.",
+    "fixture_provenance": "tests/native/test_Level_ClearTaskIdTree.py seeds the task-id table at 0x00A71890 with TaskRef arena slot cells (0x00B42030..0x00B42070), the arena globals with count 2 (or 1) and slot positions, and task records at 0x00B00000/0x00B01000 whose child pointer at +8 is the first child.",
+    "observables": [
+     "the 16 KB task table, the arena globals, the map cells, the task records and the cleared table cells versus retail"
+    ],
+    "side_effects": [
+     "clears the task-id table cells and decrements the task reference counts through TaskRef_Remove"
+    ],
+    "test_result": "passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+    "limitations": [
+     "Level_ClearTaskId is the existing src body; the fixture keeps both removal paths on the no-swap arm so the pair stays comparable."
+    ],
+    "notes": "The task, child, child-list and table addresses are 32-bit guest addresses throughout; the recursive call itself passes an igi_ptr guest pointer.",
+    "accepted": true,
+    "review_base_commit": "24a2410cd"
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "FlatWater_Create",
+   "address": "0x0051D840",
+   "module": "flatwater",
+   "source": "src/flatwater/FlatWater_Create.c",
+   "signature": "void FlatWater_Create(FlatWater * flatWater)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_FlatWater_Create.py::test_FlatWater_Create_empty_list",
+    "tests/native/test_FlatWater_Create.py::test_FlatWater_Create_existing_head"
+   ],
+   "test_files": [
+    "tests/native/test_FlatWater_Create.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_FlatWater_Create.py::test_FlatWater_Create_empty_list": "handwritten",
+    "tests/native/test_FlatWater_Create.py::test_FlatWater_Create_existing_head": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_FlatWater_Create.py"
+    ],
+    "watch": [
+     "tests/native/test_FlatWater_Create.py"
+    ],
+    "direct_check": [
+     "tests/native/test_FlatWater_Create.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_FlatWater_Create.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0051D840: FlatWater_Create"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/flatwater/FlatWater_Create.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+    "review_commit": "24a2410cd",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_FlatWater_Create.py::test_FlatWater_Create_existing_head",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0051D840: stores the terrain at water+0x68, clears +0x70, writes 0x3F555550 at +0x7C, 0x46EA6000 at +0x78, 0x40140000 at +0x74 and zeroes +0x80/+0x84/+0x88, calls DynCube_ListAdd(terrain, water, -1), stores 0x00BA2000 at terrain+0xDFC and copies water+0x70 into 0x00BA2000 and water+0x74 into 0x00BA2004.",
+    "fixture_provenance": "tests/native/test_FlatWater_Create.py seeds the terrain global 0x00A44344, a 0xF00-byte terrain block at 0x00C10000 (with and without a list-0 head), the flat-water object at 0x00C00000, a 0x60-byte head object at 0x00C20000 and the 8-byte scratch block 0x00BA2000.",
+    "observables": [
+     "the water object (0x100 bytes), the terrain block, the head object, the scratch block and the terrain global versus retail",
+     "the DynCube_ListAdd call placement against retail's 0x004C6890 effects"
+    ],
+    "side_effects": [
+     "stamps the water object, links it into terrain list 0 (updating the previous head's prev link) and writes the terrain scratch block"
+    ],
+    "test_result": "passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run.",
+    "limitations": [
+     "Uses a seeded terrain and a stub list head rather than a live Terrain."
+    ],
+    "notes": "The terrain, water object and the 0x00BA2000 scratch block are written through 32-bit guest addresses with igi_ptr; DynCube_ListAdd receives guest pointers from igi_ptr.",
+    "accepted": true,
+    "review_base_commit": "24a2410cd"
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -287573,8 +288189,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 839,
-  "VERIFIED_oracle_bucket": 839,
+  "VERIFIED_total": 844,
+  "VERIFIED_oracle_bucket": 844,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -287582,7 +288198,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2495
+  "total_records": 2500
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -287596,7 +288212,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 839,
+  "VERIFIED": 844,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
