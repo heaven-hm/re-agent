@@ -18,8 +18,8 @@
 void MenuItem_Commit(MenuItem * menuItem, void * dataPtr)
 {
   rt_native_method_enter(0x00505710u, "MenuItem_Commit", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuItem)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
-  uint32_t item = (uint32_t)igi_guest_addr((const void *)(menuItem));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  uint32_t item = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuItem)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
   uint32_t committed = 1u;
   if (*(uint8_t *)igi_ptr((uintptr_t)(item + 0x4du)) == 0u)
     committed = (uint32_t)(int32_t)(int8_t)*(uint8_t *)igi_ptr((uintptr_t)(item + 0x4eu));

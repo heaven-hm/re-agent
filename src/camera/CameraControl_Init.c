@@ -17,14 +17,19 @@
 
 void CameraControl_Init(void)
 {
+  rt_native_method_enter(0x004E7C50u, "CameraControl_Init", 0u);
   uint32_t rootType;
-  uint16_t extraOutVar;
 
-  rootType = Task_GetRootType(0,0);
-  rootType = TaskType_New(string_CameraControlTask_0054d978,0x2c,rootType);
+  /* Retail calls Task_GetRootType with two zero argument words, registers the type with TaskType_New and
+     installs two slots. The decompiled body built the second type argument from an
+     uninitialised host local << 16 OR global&0xffff (a stale-register artefact);
+     retail loads the 16-bit type from 0x0054D974, and the fourth TaskType_New
+     argument is the leftover 0 from the Task_GetRootType push. */
+  rootType = Task_GetRootType();
+  rootType = TaskType_New(string_CameraControlTask_0054d978,0x2c,rootType,0);
   globalData_0054d974 = (uint16_t)rootType;
-  TaskType_SetHandler2(rootType,1,CameraControl_Run);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d974) & 0xFFFFULL))),2,Task_Nothing);
+  TaskType_SetHandler2(rootType,1,(uint32_t)igi_guest_function("CameraControl_Run"));
+  TaskType_SetHandler2(globalData_0054d974,2,(uint32_t)igi_guest_function("Task_Nothing"));
   return;
 
 }

@@ -183,3 +183,10 @@
 0x0044E860 AIFunction_IsEventBehind src/ai/AIFunction_IsEventBehind.c  # x87: fld m64, fsub m64, fld m32, fmul st, faddp, fcomp m64, fnstsw
 # --- unsupported-token batch 19 (2026-12-25) ---
 0x004C3110 Qvm_ProcessRigidObject src/qtask/Qvm_ProcessRigidObject.c  # unsupported-token: subpiece string copy
+# --- x87 float batch 19 (2026-12-25) ---
+0x0052D350 SkyDome_SetAngle src/fx/SkyDome_SetAngle.c  # x87: fld m32, fstp m32
+0x004659B0 HumanView_SetDip src/human/HumanView_SetDip.c  # x87: fld m32, fstp m32
+0x004647A0 HumanView_SetWeaponAngles src/human/HumanView_SetWeaponAngles.c  # x87: fld m32, fstp m32
+0x0046B7D0 ComputerButtonItem_SetPos src/menu/ComputerButtonItem_SetPos.c  # x87: fld m32, fstp m32
+0x00499FA0 Rain_SetAlpha src/fx/Rain_SetAlpha.c  # x87: fld m32, fmul m32, fistp m64
+
