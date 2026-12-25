@@ -24900,6 +24900,90 @@
    ],
    "notes": "",
    "accepted": true
+  },
+  "RadarDish_ParamsChanged": {
+   "test_node": "tests/native/test_RadarDish_ParamsChanged.py::test_RadarDish_ParamsChanged_forwards_when_the_text_is_empty",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00449180: .",
+   "fixture_provenance": "Seeds Param_GetChangedEvent at 0x0054E0E5 with a non-zero event byte, the 0x00A96AE0 handler slot, ten distinct dwords at +0x70 and a head/node list; cases cover an empty text, a non-empty text and an empty list.",
+   "observables": [
+    "the handler receives the list-head pointer and a zero second argument; the +0x70 block is copied to +0x148 and a non-empty text skips the walk."
+   ],
+   "side_effects": [
+    "copies ten dwords from +0x70 to +0x148, then walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments when the text is null or empty."
+   ],
+   "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
+  },
+  "Building_WorldRemove": {
+   "test_node": "tests/native/test_Building_WorldRemove.py::test_Building_WorldRemove_forwards_then_dispatches_the_building",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00448A90: .",
+   "fixture_provenance": "Seeds World_GetEvent1 at 0x00548177 and SectorObject_GetType at 0x00548696, the 0x00A96AE0 slots for the walk and the direct dispatch, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.",
+   "observables": [
+    "the walk handler receives the list head and the caller data pointer, the building itself is dispatched next at event1*0x180 + type, and the object is removed from the world with DynCube_Remove."
+   ],
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler at event1*0x180 + SectorObject_GetType with the building, then runs DynCube_Remove(*dataPtr, building)."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
+  },
+  "Binocular_StatusDisplay": {
+   "test_node": "tests/native/test_Binocular_StatusDisplay.py::test_Binocular_StatusDisplay_skips_the_walk_while_disarmed",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00470BC0: .",
+   "fixture_provenance": "Seeds StatusScreen_GetEvent at 0x00540B5C with a non-zero event byte, the 0x00A96AE0 handler slot and a head/node list with the +0x1b0 word clear.",
+   "observables": [
+    "a disarmed binocular (+0x1b0 zero) calls nothing, matching the retail guard that skips the overlay update and the walk."
+   ],
+   "side_effects": [
+    "updates the overlay position and direction when +0x1b0 is set, then walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with the node and the caller data pointer."
+   ],
+   "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
+  },
+  "MenuManager_Refresh": {
+   "test_node": "tests/native/test_MenuManager_Refresh.py::test_MenuManager_Refresh_forwards_the_list_then_arranges_the_window",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00417590: .",
+   "fixture_provenance": "Seeds MenuWindow_GetUpdateTextEvent at 0x0053B91C and MenuWindow_GetArrangeEvent at 0x0053B910 with the same event byte, the 0x00A96AE0 handler slot, a +0x30 window and a head/node list; a second case leaves the list empty.",
+   "observables": [
+    "the walk handler receives the list head, then MenuManager_ArrangeWindow dispatches the +0x30 window at arrangeEvent*0x180 + window[0x1c]."
+   ],
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack with the update-text event, then calls MenuManager_ArrangeWindow(manager, window[+0x30])."
+   ],
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "accepted": true,
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "reviewed_at": "2026-12-25"
   }
  },
  "reviewed_at": "2026-12-25",
