@@ -874,4 +874,6 @@ RainObj_FindCell	0x004F65E0	cdecl	c3 at 0x004F669B -- `ret` with no immediate, c
 RainObj_IsCameraCellVisible	0x004F7C20	cdecl	c3 at 0x004F7CB6 -- `ret` with no immediate, cdecl
 WaterMesh_Light	0x0052E180	cdecl	c3 at 0x0052E2C5 -- `ret` with no immediate, cdecl
 Missile_CopyParts	0x00429EF0	cdecl	c3 at 0x00429F7D -- `ret` with no immediate, cdecl
+AmmoList_Add	0x0047CE00	cdecl	ret at 0x0047CE4E -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+AmmoList_SetLimit	0x0047CE70	cdecl	ret at 0x0047CEBF -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 Anim_SetTime	0x004D65B0	cdecl	c3 at 0x004D65C9 -- `ret` with no immediate, cdecl (void Anim_SetTime(BoneObj * boneObj, int intValue, float floatValue))

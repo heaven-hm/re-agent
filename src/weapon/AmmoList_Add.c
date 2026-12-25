@@ -17,46 +17,37 @@
 
 void AmmoList_Add(AmmoList * ammoList, int intValue, int intValue2)
 {
+  rt_native_method_enter(0x0047CE00u, "AmmoList_Add", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(ammoList)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(intValue2));
   int32_t * list = (int32_t *)igi_ptr((uintptr_t)(ammoList));
   int32_t itemId = (int32_t)(intValue);
   int32_t num = (int32_t)(intValue2);
-  int32_t intValue1;
-  int32_t * ptrVal2;
-  int32_t * ptrVal3;
-  int32_t intValue4;
+  int32_t index;
+  int32_t entry = -1;
+  int32_t count = *list;
 
-  intValue4 = 0;
-  intValue1 = *list;
-  if (0 < intValue1) {
-    ptrVal3 = list + 1;
-    do {
-      if (*ptrVal3 == itemId) {
-        if (ptrVal3 != (int32_t *)0x0) {
-          ptrVal2 = ptrVal3 + 1;
-          *ptrVal2 = ptrVal3[1] + num;
-          goto label_0047ce38;
-        }
-        break;
-      }
-      intValue4 = intValue4 + 1;
-      ptrVal3 = ptrVal3 + 3;
-    } while (intValue4 < intValue1);
+  for (index = 0; index < count; index = index + 1) {
+    if (list[1 + index * 3] == itemId) {
+      entry = 1 + index * 3;
+      break;
+    }
   }
-  ptrVal3 = list + intValue1 * 3 + 1;
-  ptrVal2 = ptrVal3 + 1;
-  *ptrVal3 = itemId;
-  *ptrVal2 = num;
-  *list = *list + 1;
-label_0047ce38:
-  if (ptrVal3[2] != -1) {
-    if (*ptrVal2 < 0) {
-      *ptrVal2 = 0;
+  if (entry < 0) {
+    entry = 1 + count * 3;
+    list[entry] = itemId;
+    list[entry + 1] = num;
+    *list = *list + 1;
+  }
+  else {
+    list[entry + 1] = list[entry + 1] + num;
+  }
+  if (list[entry + 2] != -1) {
+    if (list[entry + 1] < 0) {
+      list[entry + 1] = 0;
       return;
     }
-    if (ptrVal3[2] < *ptrVal2) {
-      *ptrVal2 = ptrVal3[2];
+    if (list[entry + 2] < list[entry + 1]) {
+      list[entry + 1] = list[entry + 2];
     }
   }
   return;
-
 }
