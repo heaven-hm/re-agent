@@ -17,17 +17,21 @@
 
 int DateTime_Compare(const DateTime * left_date, const DateTime * right_date)
 {
-  uint32_t left_address = (uint32_t)igi_guest_addr((const void *)(left_date));
-  uint32_t right_address = (uint32_t)igi_guest_addr((const void *)(right_date));
+  rt_native_method_enter(0x0052D630u, "DateTime_Compare", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(left_date)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(right_date)));
+  uint32_t left_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((left_date)))));
+  uint32_t right_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((right_date)))));
   uint8_t left_byte;
   uint8_t * left_cursor;
   uint8_t * right_cursor;
   bool left_is_less;
-  uint8_t right_text [256];
-  uint8_t left_text [256];
+  uint8_t * right_text;
+  uint8_t * left_text;
+  right_text = (uint8_t *)igi_ptr(scratch_alloc(256u, 4u));
+  left_text = (uint8_t *)igi_ptr(scratch_alloc(256u, 4u));
 
-  DateTime_Format((const DateTime *)(uintptr_t)(left_address), (char *)(uintptr_t)(left_text), (int)(0x100), (int)(1), (int)(1), (int)(1));
-  DateTime_Format((const DateTime *)(uintptr_t)(right_address), (char *)(uintptr_t)(right_text), (int)(0x100), (int)(1), (int)(1), (int)(1));
+  DateTime_Format(((const DateTime *)igi_ptr((uintptr_t)((left_address)))), ((char *)igi_ptr((uintptr_t)((left_text)))), (int)(0x100), (int)(1), (int)(1), (int)(1));
+  DateTime_Format(((const DateTime *)igi_ptr((uintptr_t)((right_address)))), ((char *)igi_ptr((uintptr_t)((right_text)))), (int)(0x100), (int)(1), (int)(1), (int)(1));
+
   right_cursor = right_text;
   left_cursor = left_text;
   while( true ) {
@@ -40,8 +44,8 @@ int DateTime_Compare(const DateTime * left_date, const DateTime * right_date)
     left_byte = left_cursor[1];
     left_is_less = left_byte < right_cursor[1];
     if (left_byte != right_cursor[1]) break;
-    left_cursor = left_cursor + 2;
-    right_cursor = right_cursor + 2;
+    left_cursor = igi_ptr((uintptr_t)(left_cursor + 2));
+    right_cursor = igi_ptr((uintptr_t)(right_cursor + 2));
     if (left_byte == 0) {
       return (int)(0);
     }

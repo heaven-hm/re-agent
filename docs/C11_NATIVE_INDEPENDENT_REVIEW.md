@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1188 |
-| - oracle bucket | 1188 |
+| VERIFIED (total) | 1194 |
+| - oracle bucket | 1194 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1188 |
+| VERIFIED | 1194 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14320,6 +14320,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `DateTime_Compare` @ `0x0052D630`
+
+- Source: `src/datetime/DateTime_Compare.c`
+- Test: `tests/native/test_DateTime_Compare.py::test_DateTime_Compare`
+- Oracle provenance: US retail 0x0052D630 calls DateTime_Format (0x0052D4B0) twice with 0x100-byte stack text buffers and compares the formatted strings byte by byte, returning -1/0/1.
+- Fixture provenance: Three cases pass two 0x40-byte DateTime buffers (zero, simple flag bytes, and two dated records) to the two DateTime_Format paths; the two 256-byte formatting buffers are guest scratch.
+- Observables compared: eax (comparison result) versus retail, the two DateTime inputs, byte for byte, versus retail
+- Side effects: n, o, n, e, :,  , f, o, r, m, a, t, s,  , i, n, t, o,  , s, c, r, a, t, c, h,  , b, u, f, f, e, r, s,  , a, n, d,  , c, o, m, p, a, r, e, s,  , t, h, e, m
+- Test result: 3 dedicated cases passed against the US retail oracle at this head; golden vector recorded.
+- Limitations: Guest scratch temporaries are exempt from the differential comparison.
+- Notes: Both 256-byte local buffers replaced with guest scratch allocation; comparison loop preserved.
+
+### `Config_ResetGraphicOptions` @ `0x00403B70`
+
+- Source: `src/config/Config_ResetGraphicOptions.c`
+- Test: `tests/native/test_Config_ResetGraphicOptions.py::test_Config_ResetGraphicOptions`
+- Oracle provenance: US retail 0x00403B70 writes the default graphic options through Profile_GetActive, builds a six-word table on the stack (0,0,0,0x567C74,0,0), copies it to the caller buffer with rep movsl, and returns the caller buffer in eax.
+- Fixture provenance: One case passes a 0x40-byte ScriptValue buffer and watches the 0x40-byte out region against retail.
+- Observables compared: eax (returned ScriptValue pointer) versus retail, the 0x40-byte out buffer versus retail
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , d, e, f, a, u, l, t,  , g, r, a, p, h, i, c,  , o, p, t, i, o, n, s,  , i, n, t, o,  , t, h, e,  , a, c, t, i, v, e,  , p, r, o, f, i, l, e,  , a, n, d,  , t, h, e,  , c, a, l, l, e, r,  , b, u, f, f, e, r
+- Test result: 1 dedicated case passed against the US retail oracle at this head; golden vector recorded.
+- Limitations: Guest scratch temporaries are exempt from the differential comparison.
+- Notes: Six-pointer stack table moved to guest scratch as six 32-bit guest values; return value restored to the caller pointer (retail leaves it in eax).
+
+### `Config_ResetProfiles` @ `0x00405300`
+
+- Source: `src/config/Config_ResetProfiles.c`
+- Test: `tests/native/test_Config_ResetProfiles.py::test_Config_ResetProfiles`
+- Oracle provenance: US retail 0x00405300 resets the profile counters, calls Config_ResetGraphicOptions with a 24-byte stack buffer, clears the global option area, and returns.
+- Fixture provenance: One case pins a small guest region and exercises Config_ResetProfiles with the default globals.
+- Observables compared: the reset profile globals versus retail, the stack-backed Graph options buffer versus retail
+- Side effects: r, e, s, e, t, s,  , p, r, o, f, i, l, e,  , g, l, o, b, a, l,  , s, t, a, t, e,  , a, n, d,  , c, o, p, i, e, s,  , d, e, f, a, u, l, t,  , g, r, a, p, h, i, c,  , o, p, t, i, o, n, s
+- Test result: 1 dedicated case passed against the US retail oracle at this head; golden vector recorded.
+- Limitations: Guest scratch temporaries are exempt from the differential comparison.
+- Notes: The 24-byte local buffer passed to Config_ResetGraphicOptions lives in guest scratch; the pointer-to-pointer local was reduced to a single pointer with an igi_ptr wrapper.
+
+### `Movie_OpenSound` @ `0x00490B80`
+
+- Source: `src/movie/Movie_OpenSound.c`
+- Test: `tests/native/test_Movie_OpenSound.py::test_Movie_OpenSound`
+- Oracle provenance: US retail 0x00490B80 checks Sound_IsReady, strips the extension from the movie path into a 0x400-byte stack buffer, derives a sound name, and opens it when sound is ready.
+- Fixture provenance: One case passes a zeroed 0x40-byte Movie and an empty path string and watches the Movie region.
+- Observables compared: eax (open result) versus retail, the Movie region versus retail
+- Side effects: m, a, y,  , l, o, o, k,  , u, p,  , a, n, d,  , o, p, e, n,  , a,  , s, o, u, n, d,  , r, e, s, o, u, r, c, e
+- Test result: 1 dedicated case passed against the US retail oracle at this head; golden vector recorded.
+- Limitations: Guest scratch temporaries are exempt from the differential comparison.
+- Notes: The two 1024-byte path/sound buffers moved to guest scratch.
+
+### `SoundFree_File` @ `0x004E69E0`
+
+- Source: `src/sound/SoundFree_File.c`
+- Test: `tests/native/test_SoundFree_File.py::test_SoundFree_File`
+- Oracle provenance: US retail 0x004E69E0 extracts the file extension into a 12-byte stack buffer, upper-cases it, and releases the matching sound resource for the file.
+- Fixture provenance: One case seeds a FileInfo whose path points at a short filename and watches the FileInfo region.
+- Observables compared: the FileInfo region versus retail, the extension-derived sound lookup result versus retail
+- Side effects: m, a, y,  , u, n, l, o, a, d,  , a,  , s, o, u, n, d,  , r, e, s, o, u, r, c, e,  , f, o, r,  , t, h, e,  , f, i, l, e
+- Test result: 1 dedicated case passed against the US retail oracle at this head; golden vector recorded.
+- Limitations: Guest scratch temporaries are exempt from the differential comparison.
+- Notes: The 12-byte extension stack buffer moved to guest scratch.
+
+### `Sound_PlayName` @ `0x004E7180`
+
+- Source: `src/sound/Sound_PlayName.c`
+- Test: `tests/native/test_Sound_PlayName.py::test_Sound_PlayName`
+- Oracle provenance: US retail 0x004E7180 hashes the sound name, either copies the caller params or initializes defaults in an 88-byte stack buffer, increments the request counter, and calls SoundInst_Request.
+- Fixture provenance: One case supplies a short sound name and null params pointer, exercising the default parameter-initialization path.
+- Observables compared: eax (play result) versus retail, the sound-name globals and request counter versus retail
+- Side effects: i, n, c, r, e, m, e, n, t, s,  , t, h, e,  , s, o, u, n, d,  , r, e, q, u, e, s, t,  , c, o, u, n, t, e, r,  , a, n, d,  , r, e, q, u, e, s, t, s,  , o, n, e,  , s, o, u, n, d,  , i, n, s, t, a, n, c, e
+- Test result: 1 dedicated case passed against the US retail oracle at this head; golden vector recorded.
+- Limitations: Guest scratch temporaries are exempt from the differential comparison.
+- Notes: The 88-byte SoundParams stack buffer moved to guest scratch; the result follows retail return behavior.
+
 ### `Graph_PreDelete` @ `0x004FADB0`
 
 - Source: `src/graph/Graph_PreDelete.c`
@@ -14434,7 +14506,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2585 retail-evidenced functions; only the entries
+1. Manually inspect the 2591 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
