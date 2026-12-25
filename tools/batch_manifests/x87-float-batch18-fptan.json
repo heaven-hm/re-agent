@@ -1,0 +1,41 @@
+{
+ "name": "x87-float-batch18-fptan",
+ "rows": [
+  {
+   "function": "Gun_ReadZoomArg",
+   "va": "0x004732F0",
+   "module": "weapon",
+   "case": "stores_the_zoom_tangent_from_the_script_argument",
+   "code": "import struct\nfrom tests.param_fixtures import ARGS, int_fixture\nargs_ptr = 0x00B10000\nfield = 0x00B11000\nfor values, index in (([10, -3, 60], 0), ([8], 0), ([-12, 400], 0)):\n    mem = int_fixture(values, index)\n    mem[args_ptr] = struct.pack('<3I', field, ARGS, index)\n    mem[field] = b'\\xA5' * 4\n    res = h.check('Gun_ReadZoomArg', args=[0, args_ptr], mem=mem,\n                  watch={field: 4, args_ptr: 12})\n    assert res.status == 'IDENTICAL'\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004732F0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A WeaponInitArgs with a destination field, a ScriptArgs holding a constant-int expression and an argument index, for three different argument lists.",
+    "observables": [
+     "stored tangent float",
+     "argument cursor"
+    ]
+   }
+  },
+  {
+   "function": "Binocular_ParseArg",
+   "va": "0x00470CE0",
+   "module": "camera",
+   "case": "stores_three_binocular_tangents_from_script_arguments",
+   "code": "import struct\nfrom tests.param_fixtures import ARGS, int_fixture\nargs_ptr = 0x00B10000\nfield = 0x00B11000\nfor values in ([8, -12, 400], [10, 20, 30]):\n    mem = int_fixture(values, 0)\n    mem[args_ptr] = struct.pack('<3I', field, ARGS, 0)\n    mem[field] = b'\\xA5' * 12\n    res = h.check('Binocular_ParseArg', args=[0, args_ptr], mem=mem,\n                  watch={field: 12, args_ptr: 12})\n    assert res.status == 'IDENTICAL'\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470CE0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A destination structure with three float fields and a ScriptArgs holding three constant-int expressions; the cursor advances by three.",
+    "observables": [
+     "three stored tangents",
+     "argument cursor"
+    ]
+   }
+  }
+ ]
+}

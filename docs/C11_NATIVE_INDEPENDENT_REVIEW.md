@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 985 |
-| - oracle bucket | 985 |
+| VERIFIED (total) | 995 |
+| - oracle bucket | 995 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 985 |
+| VERIFIED | 995 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11872,6 +11872,126 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: A group whose recorded length exceeds the buffer size is only covered by the truncated case, which stops on the size bound.
 - Notes: Both tables are read through igi_ptr with 32-bit index arithmetic, replacing the decompiler's int64_t casts.
 
+### `Spas12_Create` @ `0x00472CA0`
+
+- Source: `src/misc/Spas12_Create.c`
+- Test: `tests/native/test_Spas12_Create.py::test_Spas12_Create_copies_spas12_identity_from_string`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00472CA0, executed in the Unicorn oracle.
+- Fixture provenance: A gun type selecting table entry zero, a benign active handler in that slot, and a seeded identity string.
+- Observables compared: gun identity words, identity trailing byte
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Weapon_GetType` @ `0x00413C80`
+
+- Source: `src/weapon/Weapon_GetType.c`
+- Test: `tests/native/test_Weapon_GetType.py::test_Weapon_GetType_returns_handler_lookup_result`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00413C80, executed in the Unicorn oracle.
+- Fixture provenance: A task type index and table selector that resolve to a benign active handler slot.
+- Observables compared: returned weapon type pointer
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Task_Broadcast` @ `0x00401D80`
+
+- Source: `src/qtask/Task_Broadcast.c`
+- Test: `tests/native/test_Task_Broadcast.py::test_Task_Broadcast_calls_slot_handler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00401D80: 0x00401D80..0x00401E3D: push depth; store task on depth stack; look up event handler in 0x00A96AE0 table using task+0x1C event and masked slot; call handler with task and data; recurse over task+8 children; pop depth..
+- Fixture provenance: Seeds a task with a terminal child sentinel at +0x08 and event index 7 at +0x1C, depth global 0x00AFA7E0 to 0, and the event-table slot for slot 2/index 7 with a fake two-arg handler. A second case uses a zero handler entry.
+- Observables compared: the slot handler receives the task and data arguments; the zero-handler case makes no handler call.
+- Side effects: writes the task to the 0x00AFA6E0 depth stack, dispatches through the 0x00A96AE0 event table, and restores the depth on exit.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Graph_ParseParam` @ `0x004FAE50`
+
+- Source: `src/graph/Graph_ParseParam.c`
+- Test: `tests/native/test_Graph_ParseParam.py::test_Graph_ParseParam`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004fae50: 004fae50 sub esp, 0x400; 004fae56 push ebx; 004fae57 push ebp; 004fae58 mov ebp, dword ptr [esp + 0x410]; 004fae5f push esi; 004fae60 push edi; 004fae61 mov edi, dword ptr [esp + 0x414]; 004fae68 mov esi, dword ptr [ebp]; 004fae6b xor ebx, ebx; 004fae6d mov eax, esi; 004fae6f mov byte ptr [edi + 0x68], bl; 004fae72 mov byte ptr [edi + 0x69], bl; 004fae75 push eax; 004fae76 mov eax, dword ptr [ebp + 4]; 004fae79 inc esi; 004fae7a push eax; 004fae7b call 0x4b8a20; 004fae80 mov ecx, dword ptr [ebp + 4]; 004fae83 mov eax, esi; 004fae85 push eax; 004fae86 push ecx; 004fae87 inc esi; 004fae88 call 0x4b8a20; 004fae8d mov dword ptr [edi + 0x58], eax; 004fae90 mov edx, dword ptr [ebp + 4]; 004fae93 push esi; 004fae94 push edx; 004fae95 call 0x4b8a20; 004fae9a push edi; 004fae9b mov dword ptr [edi + 0x5c], ebx; 004fae9e mov dword ptr [edi + 0x60], ebx; 004faea1 call 0x4f1050; 004faea6 push eax; 004faea7 lea eax, [esp + 0x30]; 004faeab push 0x54e4b0; 004faeb0 push eax; 004faeb1 call 0x4a53b3; 004faeb6 lea ecx, [esp + 0x38]; 004faeba push ecx; 004faebb push edi; 004faebc call 0x4f9ff0; 004faec1 add esp, 0x30; 004faec4 inc esi; 004faec5 mov dword ptr [ebp], esi; 004faec8 pop edi; 004faec9 pop esi; 004faeca pop ebp; 004faecb pop ebx; 004faecc add esp, 0x400; 004faed2 ret. The rewritten body backs the pseudo stack buffers with guest scratch_alloc so the callees write guest addresses.
+- Fixture provenance: tests/native/test_Graph_ParseParam.py seeds a 0x100-byte graph, a ParamCursor at +0 with an index and ScriptArgs pointer, three Expr constant nodes (3, 4, 5) behind argv, and fakes GraphOpen (0x004F9FF0) so the invalid-device file path loop is not entered. The h.check case compares graph+0x58/+0x5c/+0x60/+0x68/+0x69 and the advanced cursor index against the US retail oracle.
+- Observables compared: eax (void return) versus retail, graph+0x58 (second argument) and +0x5c/+0x60, graph+0x68/+0x69 cleared bytes, ParamCursor index advanced by 3
+- Side effects: Game_DataSymbolLoad writes the formatted graph filename into the guest scratch buffer, GraphOpen is faked in the fixture; the native still calls it with the formatted path
+- Test result: Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: an empty body and a cursor increment of +2 instead of +3 both reddened the case; both mutants were confirmed on disk and in the dispatch table (active 2627) before the run.
+- Limitations: GraphOpen is faked with no argument capture, so the formatted path buffer is not compared: the C11 path lives in guest scratch memory while retail writes its stack buffer, so the pointer values differ.; One argument triple (3, 4, 5) is compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: 
+
+### `PolyList_DrawItem` @ `0x0049A390`
+
+- Source: `src/render/PolyList_DrawItem.c`
+- Test: `tests/native/test_PolyList_DrawItem.py::test_PolyList_DrawItem`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0049a390: 0049a390 sub esp, 0x10; 0049a393 mov eax, dword ptr [0xc311bc]; 0049a398 mov ecx, dword ptr [esp + 0x14]; 0049a39c mov dword ptr [esp + 4], eax; 0049a3a0 lea eax, [esp]; 0049a3a4 mov edx, dword ptr [ecx]; 0049a3a6 push eax; 0049a3a7 mov dword ptr [esp + 0x10], edx; 0049a3ab call 0x497860; 0049a3b0 add esp, 0x14; 0049a3b3 ret. The rewritten body backs the pseudo stack buffers with guest scratch_alloc so the callees write guest addresses.
+- Fixture provenance: tests/native/test_PolyList_DrawItem.py seeds the *polyListPtr slot, the pointed item word, and globalData_00c311bc, with Primitive_Draw (0x00497860) faked so the dispatch table is not dereferenced. The recovered body was corrected to write the two RenderNode stores the decompiler dropped (node+4 = globalData_00c311bc, node+0xc = *polyListPtr) into the guest scratch node.
+- Observables compared: eax (void return) versus retail, globalData_00c311bc unchanged, the call to Primitive_Draw issued on both sides
+- Side effects: Primitive_Draw is faked in the fixture; the native builds the RenderNode in guest scratch memory
+- Test result: Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: an empty body and skipping the Primitive_Draw call both reddened the case; both mutants were confirmed on disk and in the dispatch table (active 2627) before the run.
+- Limitations: Primitive_Draw is faked with no argument capture, so the RenderNode field stores are not compared through the faked call: the node pointer is a guest scratch pointer on our side and a retail stack pointer in the oracle, and the two cannot be equal.; The corrected stores were recovered from the retail instructions at 0x49a393-0x49a3a7 and are not separately compared by this case.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: 
+
+### `WideScreenFilter_Draw` @ `0x004A3650`
+
+- Source: `src/misc/WideScreenFilter_Draw.c`
+- Test: `tests/native/test_WideScreenFilter_Draw.py::test_WideScreenFilter_Draw`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004a3650: 004a3650 sub esp, 0x24; 004a3653 push esi; 004a3654 push 0x10; 004a3656 call 0x497800; 004a365b mov ecx, dword ptr [0x936018]; 004a3661 mov esi, dword ptr [esp + 0x30]; 004a3665 push eax; 004a3666 push 0; 004a3668 mov dword ptr [eax + 4], ecx; 004a366b mov dword ptr [eax + 0xc], esi; 004a366e call 0x4978b0; 004a3673 mov eax, dword ptr [esi + 0x3c]; 004a3676 mov edx, dword ptr [esi + 0x38]; 004a3679 mov ecx, dword ptr [esi + 0x30]; 004a367c mov dword ptr [esp + 0x20], eax; 004a3680 mov dword ptr [esp + 0x1c], edx; 004a3684 mov edx, dword ptr [esi + 0x34]; 004a3687 lea eax, [esp + 0x10]; 004a368b push 0; 004a368d push eax; 004a368e mov dword ptr [esp + 0x2c], ecx; 004a3692 mov dword ptr [esp + 0x30], edx; 004a3696 call 0x4977b0; 004a369b add esp, 0x14; 004a369e pop esi; 004a369f add esp, 0x24; 004a36a2 ret. The rewritten body backs the pseudo stack buffers with guest scratch_alloc so the callees write guest addresses.
+- Fixture provenance: tests/native/test_WideScreenFilter_Draw.py seeds a task with four window fields at +0x30..+0x3c, globalData_00936018, the Frame_Alloc bump cursor at 0x00C00000 and a writable RenderQueue head slot. The recovered body was corrected to write the four task fields into the 0x24-byte guest scratch clip-window buffer that the decompiler had dropped.
+- Observables compared: eax (void return) versus retail, the Frame_Alloc bump cursor and high-water globals, globalData_00936018, the RenderQueue head slot and the clip-window allocation writes
+- Side effects: Frame_Alloc advances the frame cursor and writes two render-queue nodes, RenderQueue_Add links the filter and clip-window nodes into the queue head
+- Test result: Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: an empty body and a shifted clip-window field store (+0xc to +0x8) both reddened the case; both mutants were confirmed on disk and in the dispatch table (active 2627) before the run.
+- Limitations: The initial primitive render-node queue state and the task window fields are the only seeded values; uninitialised clip-window bytes outside the four written fields are not swept.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: 
+
+### `Gun_ReadZoomArg` @ `0x004732F0`
+
+- Source: `src/weapon/Gun_ReadZoomArg.c`
+- Test: `tests/native/test_Gun_ReadZoomArg.py::test_Gun_ReadZoomArg_stores_the_zoom_tangent_from_the_script_argument`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004732F0, executed in the Unicorn oracle.
+- Fixture provenance: A WeaponInitArgs with a destination field, a ScriptArgs holding a constant-int expression and an argument index, for three different argument lists.
+- Observables compared: stored tangent float, argument cursor
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Binocular_ParseArg` @ `0x00470CE0`
+
+- Source: `src/camera/Binocular_ParseArg.c`
+- Test: `tests/native/test_Binocular_ParseArg.py::test_Binocular_ParseArg_stores_three_binocular_tangents_from_script_arguments`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470CE0, executed in the Unicorn oracle.
+- Fixture provenance: A destination structure with three float fields and a ScriptArgs holding three constant-int expressions; the cursor advances by three.
+- Observables compared: three stored tangents, argument cursor
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Keys_Install` @ `0x0048A710`
+
+- Source: `src/keys/Keys_Install.c`
+- Test: `tests/native/test_Keys_Install.py::test_Keys_Install_registers_the_window_procedure`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048A710: xor eax,eax; push 0x48a730; mov [0x5c8ba0],eax; mov [0x5c8ba4],eax; mov byte [0x5c8ba8],1; call 0x48f490; pop ecx; ret at 0x0048A72E (c3).
+- Fixture provenance: tests/native/test_Keys_Install.py seeds the 12-byte key-state block at 0x005C8BA0 with 0xFF, a zeroed 16-entry WinProc table at 0x005C8D28 and an empty list header at 0x005C8DF0, then watches all three regions so the cleared flags, the installed byte and the stored callback word are compared byte for byte.
+- Observables compared: the key-state block at 0x005C8BA0 after the call versus retail (two dwords cleared, installed byte set), the WinProc table at 0x005C8D28 and its list header at 0x005C8DF0 after the call versus retail
+- Side effects: c, l, e, a, r, s,  , t, h, e,  , t, w, o,  , k, e, y, -, f, l, a, g,  , d, w, o, r, d, s, ,,  , s, e, t, s,  , t, h, e,  , i, n, s, t, a, l, l, e, d,  , b, y, t, e,  , a, n, d,  , r, e, g, i, s, t, e, r, s,  , K, e, y, s, _, W, n, d, P, r, o, c,  , t, h, r, o, u, g, h,  , A, p, p, M, a, i, n, _, A, d, d, W, i, n, P, r, o, c, C, a, l, l, b, a, c, k
+- Test result: 1 case passes; oracle_verified on this branch. Mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: see the completion report.
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare callback name Keys_WndProc was replaced by (uint32_t)igi_guest_function("Keys_WndProc"), the 32-bit guest address retail pushes before calling AppMain_AddWinProcCallback at 0x0048F490.
+
+### `Keys_Uninstall` @ `0x0048A8A0`
+
+- Source: `src/keys/Keys_Uninstall.c`
+- Test: `tests/native/test_Keys_Uninstall.py::test_Keys_Uninstall_removes_the_window_procedure`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0048A8A0: push 0x48a730; call 0x48f4f0; add esp,4; mov byte [0x5c8ba8],0; ret at 0x0048A8B4 (c3).
+- Fixture provenance: tests/native/test_Keys_Uninstall.py seeds the 12-byte key-state block at 0x005C8BA0 with 0xFF, a WinProc table entry at 0x005C8D28 carrying the Keys_WndProc address 0x0048A730 linked into the list at 0x005C8DF0, then watches all three regions so the removed link, the zeroed callback word and the cleared installed byte are compared byte for byte.
+- Observables compared: the key-state block at 0x005C8BA0 after the call versus retail (installed byte cleared), the WinProc table at 0x005C8D28 and its list header at 0x005C8DF0 after the call versus retail
+- Side effects: r, e, m, o, v, e, s,  , K, e, y, s, _, W, n, d, P, r, o, c,  , f, r, o, m,  , t, h, e,  , W, i, n, P, r, o, c,  , l, i, s, t,  , a, n, d,  , c, l, e, a, r, s,  , t, h, e,  , i, n, s, t, a, l, l, e, d,  , b, y, t, e
+- Test result: 1 case passes; oracle_verified on this branch. Mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: see the completion report.
+- Limitations: The recovered signature is void with no arguments, so eax is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the takes-func-ptr bucket: the bare callback name Keys_WndProc was replaced by (uint32_t)igi_guest_function("Keys_WndProc"), the 32-bit guest address retail pushes before calling AppMain_RemoveWinProcCallback at 0x0048F4F0.
+
 ### `AIDetector_Init` @ `0x004896C0`
 
 - Source: `src/ai/AIDetector_Init.c`
@@ -11998,7 +12118,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2388 retail-evidenced functions; only the entries
+1. Manually inspect the 2398 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

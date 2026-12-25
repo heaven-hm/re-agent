@@ -1,0 +1,21 @@
+{
+ "name": "x87-float-batch18",
+ "rows": [
+  {
+   "function": "Spas12_Create",
+   "va": "0x00472CA0",
+   "module": "misc",
+   "case": "copies_spas12_identity_from_string",
+   "code": "import struct\ngun = 0x00B00000\nmem = {0x005be3c6: struct.pack('<H',0), 0x00a96ae0: struct.pack('<I',0x00477BF0), 0x00540394: b'SPAS12\\x00' + b'\\x00'*9 + b'Z'}\nres = h.check('Spas12_Create', args=[gun], mem=mem, watch={gun+0x104: 0x11})\nassert res.status == 'IDENTICAL'\n",
+   "review": {"accepted": true, "source_inspected": true, "retail_disassembly_inspected": true, "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00472CA0, executed in the Unicorn oracle.", "fixture_provenance": "A gun type selecting table entry zero, a benign active handler in that slot, and a seeded identity string.", "observables": ["gun identity words", "identity trailing byte"]}
+  },
+  {
+   "function": "Weapon_GetType",
+   "va": "0x00413C80",
+   "module": "weapon",
+   "case": "returns_handler_lookup_result",
+   "code": "import struct\ntask = 0x00B00000\nmem = {task+0x1c: struct.pack('<H',0), 0x005391b1: b'\\x00', 0x00a96ae0: struct.pack('<I',0x00477BF0)}\nres = h.check('Weapon_GetType', args=[task], mem=mem)\nassert res.status == 'IDENTICAL'\n",
+   "review": {"accepted": true, "source_inspected": true, "retail_disassembly_inspected": true, "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00413C80, executed in the Unicorn oracle.", "fixture_provenance": "A task type index and table selector that resolve to a benign active handler slot.", "observables": ["returned weapon type pointer"]}
+  }
+ ]
+}

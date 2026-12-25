@@ -17,10 +17,11 @@
 
 void Keys_Install(void)
 {
+  rt_native_method_enter(0x0048A710u, "Keys_Install", 0u);
   globalData_005c8ba0 = 0;
   globalData_005c8ba4 = 0;
   globalData_005c8ba8 = 1;
-  AppMain_AddWinProcCallback(Keys_WndProc);
+  AppMain_AddWinProcCallback((uint32_t)igi_guest_function("Keys_WndProc"));
   return;
 
 }
