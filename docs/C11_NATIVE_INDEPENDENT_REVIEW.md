@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1040 |
-| - oracle bucket | 1040 |
+| VERIFIED (total) | 1088 |
+| - oracle bucket | 1088 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1040 |
+| VERIFIED | 1088 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12544,6 +12544,582 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr1 = (uint32_t *)((int32_t)uintPtr1 + ...)).
 
+### `Qvm_ProcessRigidObject` @ `0x004C3110`
+
+- Source: `src/qtask/Qvm_ProcessRigidObject.c`
+- Test: `tests/native/test_Qvm_ProcessRigidObject.py::test_Qvm_ProcessRigidObject_copies_rigid_object_payload_and_label`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004C3110, executed in the Unicorn oracle.
+- Fixture provenance: A rigid object payload with six transform words, ten tail words, three extents and a null model pointer, plus a label destination.
+- Observables compared: destination rigid object record, label string
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ToggleBox_Save` @ `0x0041E500`
+
+- Source: `src/menu/ToggleBox_Save.c`
+- Test: `tests/native/test_ToggleBox_Save.py::test_ToggleBox_Save_forwards_the_list_with_one_argument`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041E500: .
+- Fixture provenance: Seeds MenuWindow_GetSaveEvent at 0x0053B918 with a non-zero event byte, the 0x00A96AE0 handler slot and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer alone; the empty list calls nothing.
+- Side effects: checks VarString_HasExpr on the control +0xfc, evaluates through MenuExpr_Eval when set, then walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with one argument.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Human_AIEventHandler` @ `0x0045FDA0`
+
+- Source: `src/human/Human_AIEventHandler.c`
+- Test: `tests/native/test_Human_AIEventHandler.py::test_Human_AIEventHandler_forwards_when_the_human_differs`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0045FDA0: .
+- Fixture provenance: Seeds HumanAI_GetEventSlot at 0x0053C922 with a non-0xFF event byte, the 0x00A96AE0 handler slot, a head/node list and a message whose +0x14/+0x18 slots do not match the human; further cases match both slots (skip) and leave the list empty.
+- Observables compared: the handler receives the list-head pointer and the message pointer; a message whose two slots both equal the human calls nothing.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments only when the human differs from message+0x14 or message+0x18.
+- Test result: 3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Vehicle_Activate` @ `0x004F43E0`
+
+- Source: `src/vehicle/Vehicle_Activate.c`
+- Test: `tests/native/test_Vehicle_Activate.py::test_Vehicle_Activate_dispatches_the_object_and_the_carrier_list`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F43E0: .
+- Fixture provenance: Seeds World_GetEvent0 at 0x00548176, RigidDynCubeObj_GetType at 0x00547F42, the 0x00A96AE0 slots for the vehicle dispatch and the carrier walk, a carrier at vehicle+0xe8 and a head/node list; a second case omits the carrier.
+- Observables compared: the vehicle itself is dispatched with the message pointer, the activation byte +0x745 becomes 1, and the carrier list walk passes the list head and the message pointer.
+- Side effects: stores the +0x745 byte, dispatches the vehicle through the 0x00A96AE0 table at event0*0x180 + type, reads the carrier head at [vehicle+0xe8]+8, then walks it with the same handler table.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Vehicle_Deactivate` @ `0x004F44A0`
+
+- Source: `src/vehicle/Vehicle_Deactivate.c`
+- Test: `tests/native/test_Vehicle_Deactivate.py::test_Vehicle_Deactivate_dispatches_the_object_and_the_carrier_list`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F44A0: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, RigidDynCubeObj_GetType at 0x00547F42, the 0x00A96AE0 slots for the carrier walk and the vehicle dispatch, a carrier at vehicle+0xe8 and a head/node list; a second case omits the carrier.
+- Observables compared: the carrier list walk passes the list head and the message pointer, then the vehicle itself is dispatched with the message pointer; the activation byte +0x745 becomes 0.
+- Side effects: clears the +0x745 byte, reads the carrier head at [vehicle+0xe8]+8 and walks it through the 0x00A96AE0 table with event 1, then dispatches the vehicle at event1*0x180 + type.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `ExplodeObject_LeaveWorldHandler` @ `0x004824C0`
+
+- Source: `src/fx/ExplodeObject_LeaveWorldHandler.c`
+- Test: `tests/native/test_ExplodeObject_LeaveWorldHandler.py::test_ExplodeObject_LeaveWorldHandler_forwards_then_removes_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004824C0: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer; the object is removed from the world afterwards and its +0x234 byte is cleared.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs Sector_RemoveObject, DynCube_Remove(*dataPtr, object) and clears the +0x234 byte.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `DynCubeObj_DeactivateHandler` @ `0x004C5A10`
+
+- Source: `src/object/DynCubeObj_DeactivateHandler.c`
+- Test: `tests/native/test_DynCubeObj_DeactivateHandler.py::test_DynCubeObj_DeactivateHandler_forwards_then_removes_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004C5A10: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer; the object is removed from the world afterwards.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs DynCube_Remove(*dataPtr, task).
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SCamera_WorldRemove` @ `0x00443450`
+
+- Source: `src/scamera/SCamera_WorldRemove.c`
+- Test: `tests/native/test_SCamera_WorldRemove.py::test_SCamera_WorldRemove_forwards_then_removes_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00443450: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a head/node list and a world pointer in the caller data slot; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer; the object is removed from the sector and the world afterwards.
+- Side effects: walks the +8 list through the 0x00AFA6E0 depth stack, calls the 0x00A96AE0 handler with two arguments, then runs Sector_RemoveObject and DynCube_Remove(*dataPtr, object).
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Sector_WorldRemove` @ `0x004DE800`
+
+- Source: `src/world/Sector_WorldRemove.c`
+- Test: `tests/native/test_Sector_WorldRemove.py::test_Sector_WorldRemove_forwards_then_removes_the_object`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DE800: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177, the 0x00A96AE0 handler slot, a carrier at sector+0xe8 holding the list head at carrier+8, and a head/node list; a second case leaves the list empty.
+- Observables compared: the handler receives the list-head pointer and the caller data pointer; the sector objects are removed first and the empty list calls nothing.
+- Side effects: runs Sector_RemoveAllObjects, then walks the carrier+8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `Grenade_MakeNoise` @ `0x00476D40`
+
+- Source: `src/weapon/Grenade_MakeNoise.c`
+- Test: `tests/native/test_Grenade_MakeNoise.py::test_Grenade_MakeNoise_broadcasts_to_an_empty_human_list`
+- Oracle provenance: Retail builds the seven-dword AIMessage on its own stack (kind, -1, unk8, the radius float bits, group+0x20, group, 0) and calls HumanAI_Broadcast. The decompiled body passed a host stack address and truncated the float to an integer; the message now lives in guest scratch and the radius is stored as igi_float_bits. 00476d40 sub esp, 0x1c; 00476d43 mov eax, dword ptr [esp + 0x24]; 00476d47 mov edx, dword ptr [esp + 0x2c]; 00476d4b mov ecx, dword ptr [esp + 0x28]; 00476d4f mov dword ptr [esp], eax; 00476d53 mov eax, dword ptr [esp + 0x20]; 00476d57 mov dword ptr [esp + 0xc], edx; 00476d5b mov dword ptr [esp + 8], ecx; 00476d5f lea edx, [esp]; 00476d63 lea ecx, [eax + 0x20]; 00476d66 push edx; 00476d67 mov dword ptr [esp + 8], 0xffffffff; 00476d6f mov dword ptr [esp + 0x14], ecx; 00476d73 mov dword ptr [esp + 0x18], eax; 00476d77 mov dword ptr [esp + 0x1c], 0; 00476d7f call 0x450ce0; 00476d84 add esp, 0x20; 00476d87 ret
+- Fixture provenance: tests/native/test_Grenade_MakeNoise.py seeds an empty human list (count word 0 at 0x005BDC24) so HumanAI_Broadcast has nobody to notify, and passes kind 3, unk8 7 and radius 20.0.
+- Observables compared: eax versus retail, the guest message block built before the broadcast versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Only the empty-list path is compared: a populated human list needs HumanAI_Broadcast's CodePointer table seeded.
+- Notes: 
+
+### `DynCubeObj_Init` @ `0x004E5370`
+
+- Source: `src/object/DynCubeObj_Init.c`
+- Test: `tests/native/test_DynCubeObj_Init.py::test_DynCubeObj_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E5370: `mov ax,[0x548638]` / `push 0` / `push 0` / `push eax` / `push 0x68` / `push 0x548760` / `call 0x401900` (TaskType_New, four parameters) / `push 0x181` / `call TaskEvent_Alloc`; the results are stored at 0x0054875C and 0x0054875E.
+- Fixture provenance: tests/native/test_DynCubeObj_Init.py seeds the type name at 0x00548760, the parent word at 0x00548638 and sentinels at the two result globals, and compares the whole span.
+- Observables compared: the type handle stored at 0x0054875C and the event id at 0x0054875E versus retail, the seeded name and parent left untouched
+- Side effects: calls TaskType_New (native) and TaskEvent_Alloc (guest trampoline); writes the two globals
+- Test result: passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_DynCubeObj_Init.py.
+- Limitations: none recorded
+- Notes: call-arity rule: TaskType_New declares four parameters and the caller pushes five; the fifth is pure and dropped (tools/call_arity_drop_verified.txt row 0x004E5370).
+
+### `Lod_SendChanged` @ `0x004EDCC0`
+
+- Source: `src/render/Lod_SendChanged.c`
+- Test: `tests/native/test_Lod_SendChanged.py::test_Lod_SendChanged`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EDCC0: `mov eax,[0xA5EFD4]` / `test eax,eax` / `je 0x4EDCDF` / `push 0` / `call 0x4F1A70` (Param_GetChangedEvent) / `push eax` / `mov eax,[0xA5EFD4]` / `push eax` / `call 0x401D80` (Task_Broadcast) / `add esp,0xC` / `ret`.
+- Fixture provenance: tests/native/test_Lod_SendChanged.py seeds the LOD task global 0x00A5EFD4 with zero (the no-task branch) and compares the whole state.
+- Observables compared: the LOD task global and stack left untouched, return (void) versus retail
+- Side effects: no callee is called on the measured branch
+- Test result: passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_Lod_SendChanged.py.
+- Limitations: none recorded
+- Notes: call-arity rule: Param_GetChangedEvent is declared (void) and reads no stack slot; the caller pushes one word for it, which the rule drops (tools/call_arity_drop_verified.txt row 0x004EDCC0).
+
+### `GunCasing_DeleteHandler` @ `0x004784F0`
+
+- Source: `src/weapon/GunCasing_DeleteHandler.c`
+- Test: `tests/native/test_GunCasing_DeleteHandler.py::test_GunCasing_DeleteHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004784F0: `mov eax,[esp+4]` (the casing) / `push 0` / `push eax` / `call 0x416920` (Game_GetWorld, no parameters) / `push eax` / `call 0x4C6840` (DynCube_ListRemove) / `add esp,0xC` / `ret`.
+- Fixture provenance: tests/native/test_GunCasing_DeleteHandler.py seeds the game pointer 0x0057BABC and its world word at +0x20, then calls with a casing address and compares the world state.
+- Observables compared: the terrain and casing memory left as retail leaves it, return (void) versus retail
+- Side effects: calls Game_GetWorld (native) and DynCube_ListRemove (native)
+- Test result: passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_GunCasing_DeleteHandler.py.
+- Limitations: none recorded
+- Notes: call-arity rule: Game_GetWorld takes no parameters and reads no stack slot; the caller pushes two words, which the rule drops (tools/call_arity_drop_verified.txt row 0x004784F0).
+
+### `HumanView_SetWeaponTarget` @ `0x00464770`
+
+- Source: `src/human/HumanView_SetWeaponTarget.c`
+- Test: `tests/native/test_HumanView_SetWeaponTarget.py::test_HumanView_SetWeaponTarget_stores_the_weapon_target_angles`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00464770, executed in the Unicorn oracle.
+- Fixture provenance: HumanView block filled with 0xA5; two sets of four float arguments passed as IEEE bits.
+- Observables compared: four stored floats, shadow bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TransContext_ScaleSize` @ `0x00498040`
+
+- Source: `src/render/TransContext_ScaleSize.c`
+- Test: `tests/native/test_TransContext_ScaleSize.py::test_TransContext_ScaleSize_scales_the_size_by_the_global_factors_and_depth`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498040, executed in the Unicorn oracle.
+- Fixture provenance: A destination block, a two-float size pair, globals at 0x00BCAB28 (2.0, 0.5) and depth 2.0/4.0 as float bits.
+- Observables compared: two scaled floats, size and global bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `View_ScaleSize` @ `0x00470F70`
+
+- Source: `src/misc/View_ScaleSize.c`
+- Test: `tests/native/test_View_ScaleSize.py::test_View_ScaleSize_scales_the_size_by_the_context_and_depth`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470F70, executed in the Unicorn oracle.
+- Fixture provenance: A context block with scale floats at +0x48, a size pair, a destination and depth 2.0/4.0 as float bits.
+- Observables compared: two scaled floats, context and size bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Quat_SetAxisAngle` @ `0x004B4660`
+
+- Source: `src/misc/Quat_SetAxisAngle.c`
+- Test: `tests/native/test_Quat_SetAxisAngle.py::test_Quat_SetAxisAngle_builds_the_axis_angle_quaternion`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B4660, executed in the Unicorn oracle.
+- Fixture provenance: A quaternion block filled with 0xA5, axis (1,2,4) and angles 0.0 and 1.0 as float bits.
+- Observables compared: quaternion floats, axis bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetRotX` @ `0x004B3B60`
+
+- Source: `src/core/Matrix_SetRotX.c`
+- Test: `tests/native/test_Matrix_SetRotX.py::test_Matrix_SetRotX_builds_the_x_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3B60, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.
+- Observables compared: ten matrix dwords
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetRotY` @ `0x004B3BA0`
+
+- Source: `src/core/Matrix_SetRotY.c`
+- Test: `tests/native/test_Matrix_SetRotY.py::test_Matrix_SetRotY_builds_the_y_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3BA0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.
+- Observables compared: ten matrix dwords
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TerraDraw_Init` @ `0x004E82C0`
+
+- Source: `src/misc/TerraDraw_Init.c`
+- Test: `tests/native/test_TerraDraw_Init.py::test_TerraDraw_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004E82C0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x24 and name 0x54d9a4 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54d9a0, then pushes callback 0x4e8310 (TerraDraw_Draw), calls the no-argument Screen_GetDrawEvent (0x4E7530) for the slot and calls TaskType_SetHandler2 (0x401530) with type, slot and the pushed callback; slot 2 is registered with 0x4d3710 (Task_Nothing). The decompiled body dropped the callback argument and built the second slot type from extraOutVar<<16 | global&0xffff; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_TerraDraw_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw event global 0x005488C8 to slot 7, then compares the type global 0x0054D9A0, the deterministic type-table fields at 0x00AF5EE0, and the handler rows/flags for slots 7 and 2.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `GlowTask_Init` @ `0x004E9480`
+
+- Source: `src/fx/GlowTask_Init.c`
+- Test: `tests/native/test_GlowTask_Init.py::test_GlowTask_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004E9480 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x20 and name 0x54da54 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54da50, then pushes callback 0x4e94d0 (GlowTask_Draw), calls the no-argument Screen_GetDrawEvent (0x4E7530) for the slot and calls TaskType_SetHandler2 (0x401530) with type, slot and the pushed callback; slot 2 is registered with 0x4d3710 (Task_Nothing). The decompiled body dropped the callback argument and built the second slot type from extraOutVar<<16 | global&0xffff; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_GlowTask_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw event global 0x005488C8 to slot 7, then compares the type global 0x0054DA50, the deterministic type-table fields at 0x00AF5EE0, and the handler rows/flags for slots 7 and 2.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `SoundSysMicrophone_Init` @ `0x004EBC60`
+
+- Source: `src/sound/SoundSysMicrophone_Init.c`
+- Test: `tests/native/test_SoundSysMicrophone_Init.py::test_SoundSysMicrophone_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004EBC60 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x68 and name 0x54db6c to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the type at 0x54db68, calls TaskEvent_Alloc (0x4017C0) with 0 and stores the byte result at 0x54db6a, then registers slot 0 (0x4d3710 Task_Nothing) through TaskType_SetHandler (0x401400), slot 1 (0x4ebcd0 SoundSysMicrophone_Run) and slot 2 (0x4d3710) through TaskType_SetHandler2 (0x401530). The decompiled body built two slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_SoundSysMicrophone_Init.py seeds the root type global 0x0054F928 to 0x0181 and an empty task-event table at 0x0054F930, then compares the type global 0x0054DB68, the allocated event index byte 0x0054DB6A, the deterministic type-table fields at 0x00AF5EE0, the event-table slot at 0x0054F9F0 and the handler rows/flags for slots 0, 1 and 2.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `ParticleSystem_Init` @ `0x00530C80`
+
+- Source: `src/fx/ParticleSystem_Init.c`
+- Test: `tests/native/test_ParticleSystem_Init.py::test_ParticleSystem_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00530C80 loads the parent word from 0x54875C, pushes 0,0,parent,0xb8,0x54f7b4 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54f7b0, registers slot 4 (0x530cd0 ParticleSystem_Draw) through TaskType_SetHandler (0x401400) and slot 2 (0x531090 ParticleSystem_Delete) through TaskType_SetHandler2 (0x401530), then calls Random_Init (0x4B4720) on 0x00A845F8. The decompiled body built the second slot type from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ParticleSystem_Init.py seeds the parent type global 0x0054875C to 0x0181, then compares the type global 0x0054F7B0, the deterministic type-table fields at 0x00AF5EE0, the handler rows/flags for slots 4 and 2 and the Random state written at 0x00A845F8.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `AlarmControl_Deactivate` @ `0x00440B20`
+
+- Source: `src/world/AlarmControl_Deactivate.c`
+- Test: `tests/native/test_AlarmControl_Deactivate.py::test_AlarmControl_Deactivate_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x00440B20 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2A8, clears it after Task_GetName and removes the 3 script symbol(s) isTrigger, isAlarm, nTriggerLastTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00440BDC.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `Elevator_Deactivate` @ `0x0043E0A0`
+
+- Source: `src/world/Elevator_Deactivate.c`
+- Test: `tests/native/test_Elevator_Deactivate.py::test_Elevator_Deactivate_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x0043E0A0 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x1C0, clears it after Task_GetName and removes the 8 script symbol(s) vFloor, vLastFloor, isWantedFloor0..9, nInactive, nWantedFloor, isMoving, isStart, isStop through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043E1E6.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `Generator_Deactivate` @ `0x0043B790`
+
+- Source: `src/generator/Generator_Deactivate.c`
+- Test: `tests/native/test_Generator_Deactivate.py::test_Generator_Deactivate_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x0043B790 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x23D, clears it after Task_GetName and removes the 2 script symbol(s) isOn, nBackupTimer through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043B827.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `GenericTBA_RemoveSymbols` @ `0x004483F0`
+
+- Source: `src/object/GenericTBA_RemoveSymbols.c`
+- Test: `tests/native/test_GenericTBA_RemoveSymbols.py::test_GenericTBA_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x004483F0 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x248, clears it after Task_GetName and removes the 5 script symbol(s) isInUse, isLastInUse, isOn, isFinished, isFinishedThisTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x004484EE.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `Radio_Deactivate` @ `0x0043B250`
+
+- Source: `src/radio/Radio_Deactivate.c`
+- Test: `tests/native/test_Radio_Deactivate.py::test_Radio_Deactivate_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x0043B250 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x241, clears it after Task_GetName and removes the 1 script symbol(s) isOn through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x0043B2C9.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `SCameraControl_RemoveSymbols` @ `0x00440F30`
+
+- Source: `src/scameracontrol/SCameraControl_RemoveSymbols.c`
+- Test: `tests/native/test_SCameraControl_RemoveSymbols.py::test_SCameraControl_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x00440F30 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2A1, clears it after Task_GetName and removes the 1 script symbol(s) isDetection through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00440FA9.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `Siren_RemoveSymbols` @ `0x00449710`
+
+- Source: `src/world/Siren_RemoveSymbols.c`
+- Test: `tests/native/test_Siren_RemoveSymbols.py::test_Siren_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x00449710 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x2D2, clears it after Task_GetName and removes the 2 script symbol(s) isOn, isLastOn through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x004497A7.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `Terminal_RemoveSymbols` @ `0x00443B80`
+
+- Source: `src/terminal/Terminal_RemoveSymbols.c`
+- Test: `tests/native/test_Terminal_RemoveSymbols.py::test_Terminal_RemoveSymbols_removes_its_symbols`
+- Oracle provenance: US retail IGI.EXE disassembly at 0x00443B80 inspected against the C11 body.
+- Fixture provenance: The fixture seeds the symbol table with every name the handler removes plus one unrelated symbol, then compares the active and already-inactive branches against the recompiled retail guest. Retail guards on the activation byte at +0x248, clears it after Task_GetName and removes the 5 script symbol(s) isInUse, isLastInUse, isOn, isHacked, isHackedThisTick through Game_DataSymbolLoad / Script_RemoveSymbol, ending in a plain ret at 0x00443C7E.
+- Observables compared: the activation byte, the symbol table bucket list and eax
+- Side effects: t, h, e,  , a, c, t, i, v, a, t, i, o, n,  , b, y, t, e, ,,  , t, h, e,  , s, y, m, b, o, l,  , t, a, b, l, e,  , b, u, c, k, e, t,  , l, i, s, t,  , a, n, d,  , e, a, x
+- Test result: 2 differential case(s) passing against the recompiled retail guest.
+- Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
+- Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
+
+### `Graph_GetNodePos` @ `0x004F9770`
+
+- Source: `src/graph/Graph_GetNodePos.c`
+- Test: `tests/native/test_Graph_GetNodePos.py::test_Graph_GetNodePos_rops_and_translates_with_a_quarter_turn`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F9770, executed in the Unicorn oracle.
+- Fixture provenance: Node at (1,2,3) with a holder whose rotation block is the identity and whose origin is (10,20,30) at holder+0x20; the holder's +0x64 flag is set so retail takes the rotation path and adds the matrix origin (100,200,300) at matrix+0x20.
+- Observables compared: out+0x00..out+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Graph_GetWorldPos` @ `0x004F92E0`
+
+- Source: `src/graph/Graph_GetWorldPos.c`
+- Test: `tests/native/test_Graph_GetWorldPos.py::test_Graph_GetWorldPos_plain_group_origin_is_copied`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F92E0, executed in the Unicorn oracle.
+- Fixture provenance: group+0x64 set so retail rotates the group origin (10,20,30) by the identity block at matrix+0x70 and adds the matrix origin (100,200,300).
+- Observables compared: out+0x00..out+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Graph_SetWorldPos` @ `0x004F93B0`
+
+- Source: `src/graph/Graph_SetWorldPos.c`
+- Test: `tests/native/test_Graph_SetWorldPos.py::test_Graph_SetWorldPos_rotated_position_relative_to_the_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F93B0, executed in the Unicorn oracle.
+- Fixture provenance: group+0x64 clear so retail copies the six dwords of pos to group+0x20.
+- Observables compared: group+0x20..group+0x37
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Human_GetBonePos` @ `0x0048A340`
+
+- Source: `src/human/Human_GetBonePos.c`
+- Test: `tests/native/test_Human_GetBonePos.py::test_Human_GetBonePos_identity_bone_transform_adds_the_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0048A340, executed in the Unicorn oracle.
+- Fixture provenance: Bone 0 of the model at human+0x70 sits at (2,4,8); the identity rotation block at human+0x78/+0x84/+0x90 keeps it and the human position at +0x514 adds (0.5,1.5,2.5).
+- Observables compared: out+0x00..out+0x0b
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Smoke_Move` @ `0x00437AD0`
+
+- Source: `src/fx/Smoke_Move.c`
+- Test: `tests/native/test_Smoke_Move.py::test_Smoke_Move_matrix_product_then_delta`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00437AD0, executed in the Unicorn oracle.
+- Fixture provenance: The factor matrix at the MoveArg's +4 slot is the identity, so the smoke axes at smoke+0x130 (2,3,5) pass through unchanged and the delta at the +0 slot (10,20,30) is added into smoke+0x40.
+- Observables compared: smoke+0x40..smoke+0x57
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `FlatWater_ParamsChanged` @ `0x0051D8F0`
+
+- Source: `src/flatwater/FlatWater_ParamsChanged.c`
+- Test: `tests/native/test_FlatWater_ParamsChanged.py::test_FlatWater_ParamsChanged_averages_two_typed_children_and_clamps`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051D8F0, executed in the Unicorn oracle.
+- Fixture provenance: Task 0xBA2018 selects type 7; the child chain head -> child1 -> child2 -> child3 makes Task_FindChild and Task_FindNext visit child1 and child2, whose sums (4,4,4) are divided by the count 2 into 0xBA2008..0xBA2010; the three weights at water+0x80 are clamped: -1.0 to 0.0, 2.0 to 1.0, 0.25 unchanged.
+- Observables compared: 0x00BA2000..0x00BA2013, water+0x80..water+0x8b
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Device_SetName` @ `0x004b1290`
+
+- Source: `src/device/Device_SetName.c`
+- Test: `tests/native/test_Device_SetName.py::test_Device_SetName_copies_name_into_device_slot_one`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-empty device name and the destination slot at index 1 (0x0094372C + 0x8c).
+- Observables compared: copied device name bytes, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Device index 1 only.
+- Notes: 
+
+### `Model_SetDir` @ `0x004cfbd0`
+
+- Source: `src/model/Model_SetDir.c`
+- Test: `tests/native/test_Model_SetDir.py::test_Model_SetDir_copies_model_directory`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-empty model directory and a zeroed global destination at 0x00A4ED6C.
+- Observables compared: copied directory bytes, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single directory path.
+- Notes: 
+
+### `Model_SetAnimDir` @ `0x004cfc00`
+
+- Source: `src/model/Model_SetAnimDir.c`
+- Test: `tests/native/test_Model_SetAnimDir.py::test_Model_SetAnimDir_copies_animation_directory`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-empty animation directory and a zeroed global destination at 0x00A4EDF8.
+- Observables compared: copied directory bytes, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single directory path.
+- Notes: 
+
+### `Light_PushPoint` @ `0x004da8d0`
+
+- Source: `src/light/Light_PushPoint.c`
+- Test: `tests/native/test_Light_PushPoint.py::test_Light_PushPoint_pushes_point_into_ring_at_index_two`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-zero ring cursor and count at index 2 with position, colour, and range inputs; watches the ring storage and counters.
+- Observables compared: ring entry fields, ring counters, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single live ring push at index 2.
+- Notes: 
+
+### `Path_StripExtension` @ `0x004B1F30`
+
+- Source: `src/misc/Path_StripExtension.c`
+- Test: `tests/native/test_Path_StripExtension.py::test_Path_StripExtension_with_extension`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B1F30: measure the source path, walk back from its end until a dot (which is replaced by the terminator) or a directory separator (which stops the strip without a terminator), then copy the remaining prefix into the caller's buffer.
+- Fixture provenance: tests/native/test_Path_StripExtension.py seeds a 64-byte destination buffer and four source strings: a dotted name, a name without a dot, a directory path with an extension, and a leading dot.
+- Observables compared: eax (the destination buffer pointer) versus retail for all four cases, the destination buffer and the source string, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the stripped path into the caller's buffer
+- Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The size argument is not exercised as a bound: retail's body does not read it, and the fixture always passes a buffer larger than the source.
+- Notes: The decompiled body mixed host pointers with guest addresses in its index arithmetic; the rewrite keeps every offset in guest space through igi_ptr.
+
+### `Grid_Clear` @ `0x004B7C40`
+
+- Source: `src/render/Grid_Clear.c`
+- Test: `tests/native/test_Grid_Clear.py::test_Grid_Clear`
+- Oracle provenance: US retail 0x004B7C40: mov edx,[esp+4]; push esi; push edi; xor eax,eax; movsx ecx,word [edx+6]; mov edi,[edx+0xc]; shl ecx,1; mov esi,ecx; shr ecx,2; rep stosd; mov ecx,esi; and ecx,3; rep stosb; movsx ecx,word [edx+4]; movsx eax,word [edx+6]; imul ecx,eax; lea edi,[edx+0x10]; mov edx,ecx; xor eax,eax; shr ecx,2; rep stosd; mov ecx,edx; and ecx,3; rep stosb; pop edi; pop esi; ret.
+- Fixture provenance: Three cases seed a 0x50-byte grid header (int16 columns at +4, int16 rows at +6, pixel buffer pointer at +0xC) and a 0x40-byte pixel buffer, both pre-filled 0xA5, with (columns, rows) 5/3, 1/1 and 7/4; the watch covers the header block and the pixel buffer.
+- Observables compared: the pointer-buffer fill of rows*2 bytes, the inline fill of columns*rows bytes at grid+0x10
+- Side effects: zeroes the pixel buffer and the inline block at grid+0x10
+- Test result: 3 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded.
+- Limitations: Only non-negative sizes are exercised: retail sign-extends both words, so a negative word would drive a huge rep stos on both sides.
+- Notes: Gate-fail row cleared with a recorded retail differential; the body was rewritten with guest addresses (the recovered pointer-to-pointer read was a guest-read-width refusal, and a comment wording that read as a nested deref was reworded).
+
+### `BoneObj_SetOrientation` @ `0x004D5790`
+
+- Source: `src/anim/BoneObj_SetOrientation.c`
+- Test: `tests/native/test_BoneObj_SetOrientation.py::test_BoneObj_SetOrientation`
+- Oracle provenance: US retail 0x004D5790: mov eax,[esp+4]; mov ecx,[esp+8]; mov edx,[esp+0xc]; push esi; mov esi,[esp+0x14]; push edi; mov [eax],ecx; lea edi,[eax+8]; mov ecx,5; mov [eax+4],edx; rep movsd; pop edi; pop esi; ret -- eax is left untouched.
+- Fixture provenance: Two cases pass an OrientData block pre-filled 0x5A and a 5-dword quaternion (bone/mode 3/7 and 0/1, quats 0x11111111.. and 0xDEADBEEF/0/0x7F800000/0xFFC00000/0x80000000), watching the 0x28-byte out block.
+- Observables compared: the 0x28-byte OrientData block (bone, mode, five quaternion dwords)
+- Side effects: writes the 0x1c-byte OrientData record
+- Test result: 2 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded.
+- Limitations: none recorded
+- Notes: Gate-fail row cleared with a recorded retail differential; the decompiled body built host pointers from the guest address (implicit-int-to-ptr-assign) and was rewritten with guest addresses plus explicit igi_ptr stores.
+
+### `InputBox_SetText` @ `0x0041DC20`
+
+- Source: `src/menu/InputBox_SetText.c`
+- Test: `tests/native/test_InputBox_SetText.py::test_InputBox_SetText_copies_text_including_terminator`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the global input-box pointer at 0x0057BBCC and a non-empty ASCII text; watches the 0x54-offset destination.
+- Observables compared: copied input-box text including terminator, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single short text.
+- Notes: 
+
+### `ListBox_AddItem` @ `0x0041F2D0`
+
+- Source: `src/menu/ListBox_AddItem.c`
+- Test: `tests/native/test_ListBox_AddItem.py::test_ListBox_AddItem_appends_new_item`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a list with one existing item at index 0 and count 1; appends id 42 and text at index 1 through the 0x2c-stride layout.
+- Observables compared: list count and appended record
+- Side effects: none observed
+- Test result: 
+- Limitations: One append after one existing row.
+- Notes: 
+
+### `PictureBox_AddItem` @ `0x0041B870`
+
+- Source: `src/menu/PictureBox_AddItem.c`
+- Test: `tests/native/test_PictureBox_AddItem.py::test_PictureBox_AddItem_appends_new_item`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a picture list with one existing id at index 0 and count 1; appends id 42 and text at index 1 through the 0x48-stride layout.
+- Observables compared: list count and appended record
+- Side effects: none observed
+- Test result: 
+- Limitations: One append after one existing row.
+- Notes: 
+
+### `TextBox_AddItem` @ `0x0041B290`
+
+- Source: `src/menu/TextBox_AddItem.c`
+- Test: `tests/native/test_TextBox_AddItem.py::test_TextBox_AddItem_appends_new_item`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a text box list with one existing id at index 0 and count 1; appends id 42 and text at index 1 through the 0x108-stride layout.
+- Observables compared: list count and appended record
+- Side effects: none observed
+- Test result: 
+- Limitations: One append after one existing row.
+- Notes: 
+
 ### `Graph_Find` @ `0x004F9290`
 
 - Source: `src/graph/Graph_Find.c`
@@ -12658,7 +13234,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2437 retail-evidenced functions; only the entries
+1. Manually inspect the 2485 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

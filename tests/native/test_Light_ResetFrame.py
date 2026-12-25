@@ -17,4 +17,4 @@ def test_Light_ResetFrame(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Light_ResetFrame", setup=setup)
+    h.check("Light_ResetFrame", setup=setup, mem={0x00B00000: bytes(4)})

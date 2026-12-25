@@ -17,4 +17,4 @@ def test_LocalDevice_Control(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("LocalDevice_Control", setup=setup)
+    h.check("LocalDevice_Control", setup=setup, mem={0x00B00000: bytes(4)})

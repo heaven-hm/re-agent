@@ -17,33 +17,25 @@
 
 void Grid_Clear(Grid * grid)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(grid));
-  int16_t shortValue1;
-  uint32_t uintValue2;
-  int32_t intValue3;
-  uint32_t uintValue4;
-  uint32_t * uintPtr5;
+  rt_native_method_enter(0x004B7C40u, "Grid_Clear", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(grid)));
+  uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((grid)))));
+  int16_t pixel_row_bytes = *(const int16_t *)igi_ptr((uintptr_t)(group + 6u));
+  uint32_t pixel_buffer = *(const uint32_t *)igi_ptr((uintptr_t)(group + 0xcu));
+  uint32_t pixel_bytes = (uint32_t)((int32_t)pixel_row_bytes * 2);
+  int16_t grid_columns = *(const int16_t *)igi_ptr((uintptr_t)(group + 4u));
+  uint32_t inline_bytes = (uint32_t)((int32_t)grid_columns * (int32_t)pixel_row_bytes);
+  uint32_t index;
 
-  shortValue1 = *(int16_t *)(group + 6);
-  uintPtr5 = *(uint32_t **)(group + 0xc);
-  for (uintValue2 = ((int32_t)shortValue1 & 0x7fffffffU) >> 1; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
-    *uintPtr5 = 0;
-    uintPtr5 = uintPtr5 + 1;
-  }
-  for (intValue3 = ((int32_t)shortValue1 & 1U) << 1; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *(uint8_t *)uintPtr5 = 0;
-    uintPtr5 = (uint32_t *)((int32_t)uintPtr5 + 1);
-  }
-  uintValue4 = (int32_t)*(int16_t *)(group + 4) * (int32_t)*(int16_t *)(group + 6);
-  uintPtr5 = (uint32_t *)(group + 0x10);
-  for (uintValue2 = uintValue4 >> 2; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
-    *uintPtr5 = 0;
-    uintPtr5 = uintPtr5 + 1;
-  }
-  for (uintValue4 = uintValue4 & 3; uintValue4 != 0; uintValue4 = uintValue4 - 1) {
-    *(uint8_t *)uintPtr5 = 0;
-    uintPtr5 = (uint32_t *)((int32_t)uintPtr5 + 1);
-  }
+  /* Retail zeroes twice the word at grid+6 (as bytes) at the pointer held in grid+0xC,
+     then the product of the words at grid+4 and grid+6 (as bytes) inline at grid+0x10,
+     each fill in the dword-then-byte-tail `rep stos` shape. */
+  for (index = 0; index != (pixel_bytes >> 2); index = index + 1)
+    *(uint32_t *)igi_ptr((uintptr_t)(pixel_buffer + index * 4u)) = 0;
+  for (index = 0; index != (pixel_bytes & 3u); index = index + 1)
+    *(uint8_t *)igi_ptr((uintptr_t)(pixel_buffer + (pixel_bytes & 0xFFFFFFFCu) + index)) = 0;
+  for (index = 0; index != (inline_bytes >> 2); index = index + 1)
+    *(uint32_t *)igi_ptr((uintptr_t)(group + 0x10u + index * 4u)) = 0;
+  for (index = 0; index != (inline_bytes & 3u); index = index + 1)
+    *(uint8_t *)igi_ptr((uintptr_t)(group + 0x10u + (inline_bytes & 0xFFFFFFFCu) + index)) = 0;
   return;
-
 }

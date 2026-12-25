@@ -1,0 +1,387 @@
+{
+ "cases": [
+  {
+   "case_id": "test_game_cheat_keys-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5747092,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12331240,
+      "bytes": "14000000"
+     },
+     {
+      "addr": 12749922,
+      "bytes": "8000"
+     },
+     {
+      "addr": 12749951,
+      "bytes": "80"
+     },
+     {
+      "addr": 12749964,
+      "bytes": "80"
+     },
+     {
+      "addr": 12750178,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0a52ebe1cec40ee2c0d0cefe89a795db294bd3025f931b0c4b937185ec4ab4cd",
+   "inputs": {
+    "args": [
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5747092,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12331240,
+      "bytes": "14000000"
+     },
+     {
+      "addr": 12749922,
+      "bytes": "8000"
+     },
+     {
+      "addr": 12749951,
+      "bytes": "80"
+     },
+     {
+      "addr": 12749964,
+      "bytes": "80"
+     },
+     {
+      "addr": 12750178,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_CheatKeyPressed:0",
+    "test_node": "tests/test_us_verified_igire.py::test_game_cheat_keys"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_game_cheat_keys-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5747092,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12331240,
+      "bytes": "14000000"
+     },
+     {
+      "addr": 12749927,
+      "bytes": "8000"
+     },
+     {
+      "addr": 12749951,
+      "bytes": "80"
+     },
+     {
+      "addr": 12749964,
+      "bytes": "80"
+     },
+     {
+      "addr": 12750183,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b399528a474132137be1360f542878cc081c7417923a4336f3b81df04e04ee69",
+   "inputs": {
+    "args": [
+     5
+    ],
+    "mem": [
+     {
+      "addr": 5747092,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12331240,
+      "bytes": "14000000"
+     },
+     {
+      "addr": 12749927,
+      "bytes": "8000"
+     },
+     {
+      "addr": 12749951,
+      "bytes": "80"
+     },
+     {
+      "addr": 12749964,
+      "bytes": "80"
+     },
+     {
+      "addr": 12750183,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_CheatKeyPressed:1",
+    "test_node": "tests/test_us_verified_igire.py::test_game_cheat_keys"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_game_cheat_keys-2",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5747092,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12331240,
+      "bytes": "14000000"
+     },
+     {
+      "addr": 12749951,
+      "bytes": "80"
+     },
+     {
+      "addr": 12749953,
+      "bytes": "8000"
+     },
+     {
+      "addr": 12749964,
+      "bytes": "80"
+     },
+     {
+      "addr": 12750209,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e962fa245d6f9d103ffdb53e5e3a967e2144679477450fbc1e0b6200ae485406",
+   "inputs": {
+    "args": [
+     31
+    ],
+    "mem": [
+     {
+      "addr": 5747092,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12331240,
+      "bytes": "14000000"
+     },
+     {
+      "addr": 12749951,
+      "bytes": "80"
+     },
+     {
+      "addr": 12749953,
+      "bytes": "8000"
+     },
+     {
+      "addr": 12749964,
+      "bytes": "80"
+     },
+     {
+      "addr": 12750209,
+      "bytes": "0000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_CheatKeyPressed:2",
+    "test_node": "tests/test_us_verified_igire.py::test_game_cheat_keys"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_game_cheat_keys-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5747092,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12331240,
+      "bytes": "14000000"
+     },
+     {
+      "addr": 12749927,
+      "bytes": "8000"
+     },
+     {
+      "addr": 12749951,
+      "bytes": "80"
+     },
+     {
+      "addr": 12749964,
+      "bytes": "80"
+     },
+     {
+      "addr": 12750183,
+      "bytes": "8000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2dfaa0b2169ff4b2fec6f1f5782efcc1a1bc3eeda085f84169c75626c8cbd57f",
+   "inputs": {
+    "args": [
+     5
+    ],
+    "mem": [
+     {
+      "addr": 5747092,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12331240,
+      "bytes": "14000000"
+     },
+     {
+      "addr": 12749927,
+      "bytes": "8000"
+     },
+     {
+      "addr": 12749951,
+      "bytes": "80"
+     },
+     {
+      "addr": 12749964,
+      "bytes": "80"
+     },
+     {
+      "addr": 12750183,
+      "bytes": "8000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_CheatKeyPressed:3",
+    "test_node": "tests/test_us_verified_igire.py::test_game_cheat_keys"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "cf2e98a0fd70dffb256c54a8a772b9513c6a6249e477fe185c537825d34e7daf",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T10:27:28Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "daa30c0a8ec3cfce72bbef88c7dd83ac5907ee21efdb758e462ac3f8ce7a19ed",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@be0ed974b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4280352,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/Game_CheatKeyPressed.c",
+  "symbol": "Game_CheatKeyPressed"
+ }
+}

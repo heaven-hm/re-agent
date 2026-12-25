@@ -11,7 +11,7 @@ EXPECTED_ACTION_COUNT = 0x1B
 
 
 def test_Config_GetActionCount(h) -> None:
-    res = h.check("Config_GetActionCount")
+    res = h.check("Config_GetActionCount", mem={0x00B00000: bytes(4)})
     assert (res.eax & 0xFFFFFFFF) == EXPECTED_ACTION_COUNT, (
         f"eax={res.eax & 0xFFFFFFFF:#x}, expected {EXPECTED_ACTION_COUNT:#x}"
     )

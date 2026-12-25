@@ -5,7 +5,7 @@
  * Module    : misc
  * Signature : void TerraDraw_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Naming    : name-agrees
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,14 +17,19 @@
 
 void TerraDraw_Init(void)
 {
+  rt_native_method_enter(0x004E82C0u, "TerraDraw_Init", 0u);
   uint32_t rootType;
-  uint16_t extraOutVar;
 
-  rootType = Task_GetRootType(0,0);
-  globalData_0054d9a0 = TaskType_New(string_TerraDrawTask_0054d9a4,0x24,rootType);
-  rootType = Screen_GetDrawEvent(TerraDraw_Draw);
-  TaskType_SetHandler2(globalData_0054d9a0,rootType);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d9a0) & 0xFFFFULL))),2,Task_Nothing);
+  /* Retail evaluates the TaskType_SetHandler2 arguments right to left: it pushes the
+     callback 0x004E8310 (TerraDraw_Draw), calls the no-argument Screen_GetDrawEvent for
+     the draw slot, then passes type, slot and the pushed callback. The decompiled body
+     dropped the callback argument and built the second slot's type from an
+     uninitialised host local; the body now passes both explicitly. */
+  rootType = Task_GetRootType();
+  rootType = TaskType_New(string_TerraDrawTask_0054d9a4,0x24,rootType,0);
+  globalData_0054d9a0 = (uint16_t)rootType;
+  TaskType_SetHandler2(globalData_0054d9a0,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("TerraDraw_Draw"));
+  TaskType_SetHandler2(globalData_0054d9a0,2,(uint32_t)igi_guest_function("Task_Nothing"));
   return;
 
 }
