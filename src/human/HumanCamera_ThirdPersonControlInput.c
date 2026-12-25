@@ -17,46 +17,55 @@
 
 void HumanCamera_ThirdPersonControlInput(HumanCamera * humanCamera)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(humanCamera));
-  int32_t intValue1;
+  uint32_t camera = (uint32_t)igi_guest_addr((const void *)(humanCamera));
+  __typeof__(0.0L) distance;
+  __typeof__(0.0L) pitch;
+  __typeof__(0.0L) yaw;
 
-  intValue1 = Game_CheatKeyDown((int)(0x49));
-  if (intValue1 != 0) {
-    *(float *)(count + 0x110) = *(float *)(count + 0x110) - 512.0;
+  if (Game_CheatKeyDown(0x49) != 0) {
+    distance = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x110u)));
+    distance -= (__typeof__(0.0L))(__typeof__(0.0f))512.0;
+    *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x110u)) = (__typeof__(0.0f))distance;
   }
-  intValue1 = Game_CheatKeyDown((int)(0x51));
-  if (intValue1 != 0) {
-    *(float *)(count + 0x110) = *(float *)(count + 0x110) + 512.0;
+  if (Game_CheatKeyDown(0x51) != 0) {
+    distance = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x110u)));
+    distance += (__typeof__(0.0L))(__typeof__(0.0f))512.0;
+    *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x110u)) = (__typeof__(0.0f))distance;
   }
-  if (1024.0 <= *(float *)(count + 0x110)) {
-    if (409600.0 < *(float *)(count + 0x110)) {
-      *(uint32_t *)(count + 0x110) = 0x48c80000;
+  distance = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x110u)));
+  if ((__typeof__(0.0L))(__typeof__(0.0f))1024.0 <= distance) {
+    if ((__typeof__(0.0L))(__typeof__(0.0f))409600.0 < distance) {
+      *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x110u)) = 0x48c80000u;
     }
+  } else {
+    *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x110u)) = 0x44800000u;
   }
-  else {
-    *(uint32_t *)(count + 0x110) = 0x44800000;
+  if (Game_CheatKeyDown(0x48) != 0) {
+    pitch = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x108u)));
+    pitch -= (__typeof__(0.0L))(__typeof__(0.0f))0.08726647;
+    *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x108u)) = (__typeof__(0.0f))pitch;
   }
-  intValue1 = Game_CheatKeyDown((int)(0x48));
-  if (intValue1 != 0) {
-    *(float *)(count + 0x108) = *(float *)(count + 0x108) - 0.08726647;
+  if (Game_CheatKeyDown(0x50) != 0) {
+    pitch = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x108u)));
+    pitch += (__typeof__(0.0L))(__typeof__(0.0f))0.08726647;
+    *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x108u)) = (__typeof__(0.0f))pitch;
   }
-  intValue1 = Game_CheatKeyDown((int)(0x50));
-  if (intValue1 != 0) {
-    *(float *)(count + 0x108) = *(float *)(count + 0x108) + 0.08726647;
+  pitch = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x108u)));
+  if (pitch < -(__typeof__(0.0L))(__typeof__(0.0f))1.553343) {
+    *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x108u)) = 0xbfc6d3f2u;
   }
-  if (*(float *)(count + 0x108) < -1.553343) {
-    *(uint32_t *)(count + 0x108) = 0xbfc6d3f2;
+  if ((__typeof__(0.0L))(__typeof__(0.0f))1.553343 < pitch) {
+    *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x108u)) = 0x3fc6d3f2u;
   }
-  if (1.553343 < *(float *)(count + 0x108)) {
-    *(uint32_t *)(count + 0x108) = 0x3fc6d3f2;
+  if (Game_CheatKeyDown(0x4b) != 0) {
+    yaw = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x10cu)));
+    yaw -= (__typeof__(0.0L))(__typeof__(0.0f))0.08726647;
+    *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x10cu)) = (__typeof__(0.0f))yaw;
   }
-  intValue1 = Game_CheatKeyDown((int)(0x4b));
-  if (intValue1 != 0) {
-    *(float *)(count + 0x10c) = *(float *)(count + 0x10c) - 0.08726647;
-  }
-  intValue1 = Game_CheatKeyDown((int)(0x4d));
-  if (intValue1 != 0) {
-    *(float *)(count + 0x10c) = *(float *)(count + 0x10c) + 0.08726647;
+  if (Game_CheatKeyDown(0x4d) != 0) {
+    yaw = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(camera + 0x10cu)));
+    yaw += (__typeof__(0.0L))(__typeof__(0.0f))0.08726647;
+    *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(camera + 0x10cu)) = (__typeof__(0.0f))yaw;
   }
   return;
 
