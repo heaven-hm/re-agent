@@ -29,7 +29,7 @@ void ParamReal64x3_Format(uint32_t * uintPtr, ParamText * paramText)
     terminator_address = terminator_address + 1u;
   }
   Game_DataSymbolLoad((uint8_t *)igi_ptr((uintptr_t)(terminator_address)),
-                      (uint32_t)(uintptr_t)igi_ptr((uintptr_t)(0x0054E00Cu)),
+                      (uint8_t *)igi_ptr((uintptr_t)(0x0054E00Cu)),
                       *((uint32_t *)igi_ptr((uintptr_t)(value_address))),
                       *((uint32_t *)igi_ptr((uintptr_t)(value_address + 4u))),
                       *((uint32_t *)igi_ptr((uintptr_t)(value_address + 8u))),

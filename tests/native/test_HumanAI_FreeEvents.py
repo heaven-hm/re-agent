@@ -74,8 +74,10 @@ def test_HumanAI_FreeEvents_frees_two_of_three(h) -> None:
     mem[EVENT_THREE] = _event(0, PREVIOUS + 0x18)
     res = h.check("HumanAI_FreeEvents", [AI], mem=mem, watch=_watch())
     assert res.status == "IDENTICAL"
-    assert int.from_bytes(h.emu.read(EVENT_ONE, 4), "little") == AI + 0x814
-    assert int.from_bytes(h.emu.read(EVENT_TWO, 4), "little") == AI + 0x810
+    assert int.from_bytes(h.emu.read(EVENT_ONE, 4), "little") == EVENT_TWO
+    assert int.from_bytes(h.emu.read(EVENT_ONE + 4, 4), "little") == AI + 0x810
+    assert int.from_bytes(h.emu.read(EVENT_TWO, 4), "little") == AI + 0x814
+    assert int.from_bytes(h.emu.read(EVENT_TWO + 4, 4), "little") == EVENT_ONE
     assert int.from_bytes(h.emu.read(EVENT_THREE, 4), "little") == 0
 
 
