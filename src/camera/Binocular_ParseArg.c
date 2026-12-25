@@ -17,25 +17,24 @@
 
 void Binocular_ParseArg(void * dataPtr, ScriptArg * scriptArg)
 {
-  uint32_t unused = (uint32_t)igi_guest_addr((const void *)(dataPtr));
+  rt_native_method_enter(0x00470CE0u, "Binocular_ParseArg", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptArg)));
   uint32_t * valueA = (uint32_t *)igi_ptr((uintptr_t)(scriptArg));
-  int32_t intValue1;
-  float * floatPtr2;
-  int32_t argInt;
-  long double floatValue4;
+  int32_t arg_index;
+  uint32_t field_address;
+  int32_t arg_int;
+  __typeof__(1.0L) field_angle;
 
-  intValue1 = valueA[2];
-  floatPtr2 = (float *)*valueA;
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1));
-  floatValue4 = (long double)fptan((long double)(argInt / 2) * (long double)0.017453292);
-  floatPtr2[1] = (float)floatValue4;
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1 + 1));
-  floatValue4 = (long double)fptan((long double)(argInt / 2) * (long double)0.017453292);
-  floatPtr2[2] = (float)floatValue4;
-  argInt = Script_GetArgInt((ScriptArgs *)(uintptr_t)(valueA[1]), (int)(intValue1 + 2));
-  floatValue4 = (long double)fptan((long double)(argInt / 2) * (long double)0.017453292);
-  *floatPtr2 = (float)floatValue4;
-  valueA[2] = intValue1 + 3;
+  arg_index = valueA[2];
+  field_address = valueA[0];
+  arg_int = Script_GetArgInt((ScriptArgs *)igi_ptr((uintptr_t)(valueA[1])), arg_index);
+  field_angle = (__typeof__(1.0L))fptan((__typeof__(1.0))(arg_int / 2) * (__typeof__(1.0))igi_bits_float(0x3c8efa35u));
+  *(uint32_t *)igi_ptr((uintptr_t)(field_address + 4u)) = igi_float_bits((__typeof__(1.0))field_angle);
+  arg_int = Script_GetArgInt((ScriptArgs *)igi_ptr((uintptr_t)(valueA[1])), arg_index + 1);
+  field_angle = (__typeof__(1.0L))fptan((__typeof__(1.0))(arg_int / 2) * (__typeof__(1.0))igi_bits_float(0x3c8efa35u));
+  *(uint32_t *)igi_ptr((uintptr_t)(field_address + 8u)) = igi_float_bits((__typeof__(1.0))field_angle);
+  arg_int = Script_GetArgInt((ScriptArgs *)igi_ptr((uintptr_t)(valueA[1])), arg_index + 2);
+  field_angle = (__typeof__(1.0L))fptan((__typeof__(1.0))(arg_int / 2) * (__typeof__(1.0))igi_bits_float(0x3c8efa35u));
+  *(uint32_t *)igi_ptr((uintptr_t)(field_address)) = igi_float_bits((__typeof__(1.0))field_angle);
+  valueA[2] = arg_index + 3;
   return;
-
 }

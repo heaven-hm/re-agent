@@ -171,3 +171,6 @@
 # --- unsupported-token batch 18 (2026-12-25) ---
 0x00472CA0 Spas12_Create src/misc/Spas12_Create.c  # unsupported-token: indirect call via guest code pointer
 0x00413C80 Weapon_GetType src/weapon/Weapon_GetType.c  # unsupported-token: indirect call via guest code pointer
+# --- x87 float batch 18 fptan (2026-12-25) ---
+0x004732F0 Gun_ReadZoomArg src/weapon/Gun_ReadZoomArg.c  # x87: fild m32, fmul m32, fptan, fstp st, fstp m32
+0x00470CE0 Binocular_ParseArg src/camera/Binocular_ParseArg.c  # x87: fild m32, fmul m32, fptan, fstp st, fstp m32
