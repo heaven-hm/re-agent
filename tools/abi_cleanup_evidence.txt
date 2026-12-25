@@ -809,6 +809,8 @@ StateMachine_Init	0x004EC190	cdecl	c3 at 0x004EC1DF -- bare `ret`, six argument 
 HumanView_SetCamera	0x004658D0	cdecl	c3 at 0x00465901 -- bare `ret`, three pointer arguments are popped by the caller (void HumanView_SetCamera(HumanView * humanView, const double * pos, const Matrix * rot))
 ControlsMenu_GetKeyValue	0x00423080	cdecl	c3 at 0x00423098 -- bare `ret`, the caller pops the one argument (int ControlsMenu_GetKeyValue(int intValue))
 HumanPlayer_UpdateEarRinging	0x00411240	cdecl	c3 at 0x004112F9 -- `ret` with no immediate, cdecl
+Lexer_Init	0x004C0200	cdecl	c3 at 0x004C0229 -- `ret` with no immediate, cdecl ( * Signature : uint32_t Lexer_Init(uint32_t * lex, uint32_t reader, uint32_t buffer, uint32_t bufsize))
+Keyboard_WinProcCB	0x00490120	cdecl	c3 at 0x00490153 -- `ret` with no immediate, cdecl ( * Signature : uint32_t Keyboard_WinProcCB(uint32_t hwnd, uint32_t message, uint32_t wparam, uint32_t lparam))
 Script_GetArgInt	0x004B8A20	cdecl	c3 at 0x004B8A39 and 0x004B8A4D -- `ret` with no immediate, caller pops the arguments
 AnimData_ArgCount	0x004F3610	cdecl	c3 at 0x004F362C -- `ret` with no immediate, caller pops the arguments
 RocketPod_ParseArgs	0x00427D40	cdecl	c3 at 0x00427D62 -- `ret` with no immediate, caller pops the arguments
