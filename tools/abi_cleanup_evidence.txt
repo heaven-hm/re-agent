@@ -1016,3 +1016,5 @@ DynCubeObj_DeactivateHandler	0x004C5A10	cdecl	c3 (`ret`) at 004C5A9E -- cdecl re
 SCamera_WorldRemove	0x00443450	cdecl	c3 (`ret`) at 004434E4 -- cdecl return with no immediate; the callee pops no arguments
 Sector_WorldRemove	0x004DE800	cdecl	c3 (`ret`) at 004DE893 -- cdecl return with no immediate; the callee pops no arguments
 Grenade_MakeNoise	0x00476D40	cdecl	c3 at 0x00476D87 -- bare `ret`, caller pops the 4 argument(s)
+BoneObj_SetOrientation	0x004D5790	cdecl	c3 at 0x004D57B3 -- `ret` with no immediate, cdecl (void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2)): stores bone at +0, mode at +4, copies five quat dwords to +8
+Grid_Clear	0x004B7C40	cdecl	c3 at 0x004B7C7F -- `ret` with no immediate, cdecl (void Grid_Clear(Grid * grid)): zeroes twice the word at grid+6 bytes at the grid+0xC buffer, then columns*rows bytes at grid+0x10
