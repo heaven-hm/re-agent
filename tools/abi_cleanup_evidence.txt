@@ -801,3 +801,4 @@ VUMeter_Init	0x004712E0	cdecl	c3 at 0x00471304 -- `ret` with no immediate, cdecl
 Wildcard_Find	0x004B09C0	cdecl	c3 at 0x004B0A0D -- `ret` with no immediate, cdecl (int Wildcard_Find(int * intPtr, int * intPtr2, int * intPtr3, const char * text2, const char * str, int intValue))
 ParamString_Copy	0x004F04D0	cdecl	ret at 0x004F04F9 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 ParamType_New	0x004F19C0	cdecl	jmp at 0x004F19E5 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Path_SkipDevice	0x004B1E70	cdecl	ret at 0x004B1E81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv

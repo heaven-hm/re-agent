@@ -285293,6 +285293,122 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "Path_SkipDevice",
+   "address": "0x004B1E70",
+   "module": "misc",
+   "source": "src/misc/Path_SkipDevice.c",
+   "signature": "const char * Path_SkipDevice(const char * text)",
+   "return_type": "const char *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Path_SkipDevice.py::test_Path_SkipDevice"
+   ],
+   "test_files": [
+    "tests/native/test_Path_SkipDevice.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Path_SkipDevice.py::test_Path_SkipDevice": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Path_SkipDevice.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Path_SkipDevice.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 6,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 6,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 6
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004B1E70: Path_SkipDevice"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/Path_SkipDevice.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 6"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 6"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Path_SkipDevice.py::test_Path_SkipDevice",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B1E70: mov eax,[esp+4]; push eax; push 0; push 0; call 0x4b1e00 (Path_CopyNoDevice); add esp,0xc; ret -- the callee returns the text itself when it has no device separator and the text after the first colon otherwise, and that pointer is left in eax.",
+    "fixture_provenance": "tests/native/test_Path_SkipDevice.py seeds six texts (\"\", \"level.dat\", \"C:\\levels\\level.dat\", \"a:b\", \"device:\", \"no-device\") with a 0xCC tail and sweeps them.",
+    "observables": [
+     "the return (eax, the pointer Path_CopyNoDevice returns) versus retail",
+     "the seeded text bytes for byte versus retail (the callee copies nothing when the destination is NULL)",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "none: the destination buffer is NULL, so only the returned pointer is observable"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The decompiled body called Path_CopyNoDevice and then returned a NULL pointer constant, which the bridge refused as misdecompiled-ret-eax; retail leaves the callee return value in eax, so the body now returns it.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -287573,8 +287689,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 839,
-  "VERIFIED_oracle_bucket": 839,
+  "VERIFIED_total": 840,
+  "VERIFIED_oracle_bucket": 840,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -287582,7 +287698,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2495
+  "total_records": 2496
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -287596,7 +287712,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 839,
+  "VERIFIED": 840,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
