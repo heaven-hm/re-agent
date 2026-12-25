@@ -14,7 +14,7 @@ PIXELS = 0x00B00100
 
 
 def _mem(columns: int, rows: int, fill: int) -> dict:
-    header = b"\0" * 4 + struct.pack("<hhI", columns, rows, PIXELS) + b"\0" * 4
+    header = b"\0" * 4 + struct.pack("<hhI", columns, rows, 0) + struct.pack("<I", PIXELS)
     return {GRID: header + bytes([fill]) * 0x40, PIXELS: bytes([fill]) * 0x40}
 
 
