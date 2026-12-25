@@ -36,7 +36,7 @@ def test_FPU_SetTruncate_sets_truncate_rounding(h) -> None:
         return
 
     mem = {SAVED_CW: struct.pack("<H", 0x037F)}
-    h.check(0x00498460, [], mem=mem, watch={SAVED_CW: 2})
+    h.check("FPU_SetTruncate", [], mem=mem, watch={SAVED_CW: 2})
     assert h.emu.read(SAVED_CW, 2) == struct.pack("<H", RETURN_TAIL)
     # h.check compares the saved global and the C11-vs-recompiled body; the live control
     # word is only exposed by CALL_SRC on the C11 side and captured from Unicorn after the

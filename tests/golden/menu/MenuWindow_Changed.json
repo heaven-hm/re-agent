@@ -1,0 +1,73 @@
+{
+ "cases": [
+  {
+   "case_id": "test_MenuWindow_Changed_empty_text_without_manager_is_noop-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d64d52130d16cc62446f4cb55a084a747424658f0cb4d3b3fb4be975010d787b",
+   "inputs": {
+    "args": [
+     11534336,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "MenuWindow_Changed:0",
+    "test_node": "tests/native/test_MenuWindow_Changed.py::test_MenuWindow_Changed_empty_text_without_manager_is_noop"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "607d6a97b05be7595a86660254243243f991d905dcd77f37dcfac1d3868599be",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T07:20:43Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "dcf10b696c802509c2d9395f7f92dca8991e215096832e71eb5bea7a13bc6d94",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@751c10932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4342368,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "menu",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void MenuWindow_Changed(MenuWindow * menuWindow, const char * text)",
+  "source": "src/menu/MenuWindow_Changed.c",
+  "symbol": "MenuWindow_Changed"
+ }
+}

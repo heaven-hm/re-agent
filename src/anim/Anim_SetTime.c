@@ -17,13 +17,15 @@
 
 void Anim_SetTime(BoneObj * boneObj, int intValue, float floatValue)
 {
-  uint32_t object = (uint32_t)igi_guest_addr((const void *)(boneObj));
+  rt_native_method_enter(0x004D65B0u, "Anim_SetTime", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(boneObj)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)(floatValue));
+  uint32_t object = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((boneObj)))));
   uint32_t track = (uint32_t)(intValue);
-  uint32_t time = (uint32_t)(floatValue);
+  union { __typeof__(floatValue) value; uint32_t bits; } time;
   int32_t inst;
 
-  inst = Anim_GetInst((BoneObj *)(uintptr_t)(object), (int)(track));
-  *((uint32_t *)igi_ptr((uintptr_t)((inst + 0x2c)))) = time;
+  time.value = floatValue;
+  inst = Anim_GetInst(((BoneObj *)igi_ptr((uintptr_t)((object)))), (int)(track));
+  *((uint32_t *)igi_ptr((uintptr_t)((inst + 0x2c)))) = time.bits;
   return;
 
 }

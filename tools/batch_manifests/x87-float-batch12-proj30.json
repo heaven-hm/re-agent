@@ -1,0 +1,224 @@
+{
+ "name": "x87-float-batch12-proj30",
+ "rows": [
+  {
+   "function": "FadeOut_SetRect",
+   "va": "0x004E90C0",
+   "module": "fadeout",
+   "case": "copies_fade_rect_into_scene",
+   "code": "import struct\nfade = 0x00B00000\nmem = {\n    0x00BCABB8: struct.pack(\"<4f\", 10.0, 20.0, 30.0, 40.0),\n    0x00542340: struct.pack(\"<I\", 0x00B02000),\n}\nres = h.check(\"FadeOut_SetRect\", args=[fade], mem=mem, watch={fade: 0x80})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E90C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The four fade-rect globals at 0x00bcabb8 hold (10,20,30,40) and the clip-window id at 0x00542340 is seeded; retail copies the rect to the stack frame and forwards it, offset by +0x30, to Scene_SetRect.",
+    "observables": [
+     "fade+0x30..fade+0x7f",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "FadeOut_SetRect",
+   "va": "0x004E90C0",
+   "module": "fadeout",
+   "case": "copies_negative_fade_rect",
+   "code": "import struct\nfade = 0x00B00000\nmem = {\n    0x00BCABB8: struct.pack(\"<4f\", -2.5, 0.25, 12.75, 6.0),\n    0x00542340: struct.pack(\"<I\", 0x00B03000),\n}\nres = h.check(\"FadeOut_SetRect\", args=[fade], mem=mem, watch={fade: 0x80})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E90C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A negative-origin fade rect (-2.5,0.25,12.75,6.0); the halved size and the summed bounds remain exact binary fractions in the x87 store.",
+    "observables": [
+     "fade+0x30..fade+0x7f",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "Soldier_DieRun",
+   "va": "0x0045C700",
+   "module": "human",
+   "case": "advances_position_with_dead_handler",
+   "code": "import struct\nsm, human = 0x00B00000, 0x00B01000\nmem = {\n    human + 0x20: struct.pack(\"<3d\", 1.0, 2.0, 3.0),\n    human + 0xD38: struct.pack(\"<3d\", 0.5, -1.5, 2.25),\n    sm + 0x08: struct.pack(\"<I\", 1),\n    sm + 0x14: bytes(4),\n}\nres = h.check(\"Soldier_DieRun\", args=[sm, human], mem=mem, watch={human + 0x20: 0x18, sm + 0x14: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C700, executed in the Unicorn oracle.",
+    "fixture_provenance": "The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.",
+    "observables": [
+     "human+0x20..human+0x37",
+     "sm+0x14"
+    ]
+   }
+  },
+  {
+   "function": "Soldier_DieRun",
+   "va": "0x0045C700",
+   "module": "human",
+   "case": "advances_position_without_flag",
+   "code": "import struct\nsm, human = 0x00B00000, 0x00B01000\nmem = {\n    human + 0x20: struct.pack(\"<3d\", -4.0, 0.0, 8.5),\n    human + 0xD38: struct.pack(\"<3d\", 0.25, 0.25, -0.5),\n    sm + 0x08: struct.pack(\"<I\", 0),\n    sm + 0x14: bytes(4),\n}\nres = h.check(\"Soldier_DieRun\", args=[sm, human], mem=mem, watch={human + 0x20: 0x18, sm + 0x14: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C700, executed in the Unicorn oracle.",
+    "fixture_provenance": "The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (-4.0, 0.0, 8.5, 0.25, 0.25, -0.5); state-machine flag word at +0x08 is 0, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.",
+    "observables": [
+     "human+0x20..human+0x37",
+     "sm+0x14"
+    ]
+   }
+  },
+  {
+   "function": "SoldierFemale_DieUpdate",
+   "va": "0x004547B0",
+   "module": "human",
+   "case": "advances_position_with_dead_handler",
+   "code": "import struct\nsm, human = 0x00B00000, 0x00B01000\nmem = {\n    human + 0x20: struct.pack(\"<3d\", 1.0, 2.0, 3.0),\n    human + 0xD38: struct.pack(\"<3d\", 0.5, -1.5, 2.25),\n    sm + 0x08: struct.pack(\"<I\", 1),\n    sm + 0x14: bytes(4),\n}\nres = h.check(\"SoldierFemale_DieUpdate\", args=[sm, human], mem=mem, watch={human + 0x20: 0x18, sm + 0x14: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004547B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.",
+    "observables": [
+     "human+0x20..human+0x37",
+     "sm+0x14"
+    ]
+   }
+  },
+  {
+   "function": "SoldierFemale_DieUpdate",
+   "va": "0x004547B0",
+   "module": "human",
+   "case": "advances_position_without_flag",
+   "code": "import struct\nsm, human = 0x00B00000, 0x00B01000\nmem = {\n    human + 0x20: struct.pack(\"<3d\", -4.0, 0.0, 8.5),\n    human + 0xD38: struct.pack(\"<3d\", 0.25, 0.25, -0.5),\n    sm + 0x08: struct.pack(\"<I\", 0),\n    sm + 0x14: bytes(4),\n}\nres = h.check(\"SoldierFemale_DieUpdate\", args=[sm, human], mem=mem, watch={human + 0x20: 0x18, sm + 0x14: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004547B0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (-4.0, 0.0, 8.5, 0.25, 0.25, -0.5); state-machine flag word at +0x08 is 0, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.",
+    "observables": [
+     "human+0x20..human+0x37",
+     "sm+0x14"
+    ]
+   }
+  },
+  {
+   "function": "SoldierPistol_DieUpdate",
+   "va": "0x00459680",
+   "module": "human",
+   "case": "advances_position_with_dead_handler",
+   "code": "import struct\nsm, human = 0x00B00000, 0x00B01000\nmem = {\n    human + 0x20: struct.pack(\"<3d\", 1.0, 2.0, 3.0),\n    human + 0xD38: struct.pack(\"<3d\", 0.5, -1.5, 2.25),\n    sm + 0x08: struct.pack(\"<I\", 1),\n    sm + 0x14: bytes(4),\n}\nres = h.check(\"SoldierPistol_DieUpdate\", args=[sm, human], mem=mem, watch={human + 0x20: 0x18, sm + 0x14: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00459680, executed in the Unicorn oracle.",
+    "fixture_provenance": "The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.",
+    "observables": [
+     "human+0x20..human+0x37",
+     "sm+0x14"
+    ]
+   }
+  },
+  {
+   "function": "SoldierPistol_DieUpdate",
+   "va": "0x00459680",
+   "module": "human",
+   "case": "advances_position_without_flag",
+   "code": "import struct\nsm, human = 0x00B00000, 0x00B01000\nmem = {\n    human + 0x20: struct.pack(\"<3d\", -4.0, 0.0, 8.5),\n    human + 0xD38: struct.pack(\"<3d\", 0.25, 0.25, -0.5),\n    sm + 0x08: struct.pack(\"<I\", 0),\n    sm + 0x14: bytes(4),\n}\nres = h.check(\"SoldierPistol_DieUpdate\", args=[sm, human], mem=mem, watch={human + 0x20: 0x18, sm + 0x14: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00459680, executed in the Unicorn oracle.",
+    "fixture_provenance": "The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (-4.0, 0.0, 8.5, 0.25, 0.25, -0.5); state-machine flag word at +0x08 is 0, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.",
+    "observables": [
+     "human+0x20..human+0x37",
+     "sm+0x14"
+    ]
+   }
+  },
+  {
+   "function": "SoldierRPG_DieUpdate",
+   "va": "0x00456920",
+   "module": "human",
+   "case": "advances_position_with_dead_handler",
+   "code": "import struct\nsm, human = 0x00B00000, 0x00B01000\nmem = {\n    human + 0x20: struct.pack(\"<3d\", 1.0, 2.0, 3.0),\n    human + 0xD28: struct.pack(\"<3d\", 0.5, -1.5, 2.25),\n    sm + 0x08: struct.pack(\"<I\", 1),\n    sm + 0x14: bytes(4),\n}\nres = h.check(\"SoldierRPG_DieUpdate\", args=[sm, human], mem=mem, watch={human + 0x20: 0x18, sm + 0x14: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00456920, executed in the Unicorn oracle.",
+    "fixture_provenance": "The human position doubles at +0x20 and the delta triple at +0xD28 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.",
+    "observables": [
+     "human+0x20..human+0x37",
+     "sm+0x14"
+    ]
+   }
+  },
+  {
+   "function": "SoldierRPG_DieUpdate",
+   "va": "0x00456920",
+   "module": "human",
+   "case": "advances_position_without_flag",
+   "code": "import struct\nsm, human = 0x00B00000, 0x00B01000\nmem = {\n    human + 0x20: struct.pack(\"<3d\", -4.0, 0.0, 8.5),\n    human + 0xD28: struct.pack(\"<3d\", 0.25, 0.25, -0.5),\n    sm + 0x08: struct.pack(\"<I\", 0),\n    sm + 0x14: bytes(4),\n}\nres = h.check(\"SoldierRPG_DieUpdate\", args=[sm, human], mem=mem, watch={human + 0x20: 0x18, sm + 0x14: 4})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00456920, executed in the Unicorn oracle.",
+    "fixture_provenance": "The human position doubles at +0x20 and the delta triple at +0xD28 are seeded with (-4.0, 0.0, 8.5, 0.25, 0.25, -0.5); state-machine flag word at +0x08 is 0, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.",
+    "observables": [
+     "human+0x20..human+0x37",
+     "sm+0x14"
+    ]
+   }
+  },
+  {
+   "function": "PolyList_Render",
+   "va": "0x0049A3C0",
+   "module": "render",
+   "case": "queues_item_with_depth",
+   "code": "import struct\nitem, table = 0x00B00000, 0x00B02000\nmem = {\n    0x00A43E50: struct.pack(\"<I\", table),\n    0x00A43E54: struct.pack(\"<i\", 5),\n    table: struct.pack(\"<i\", 0),\n    item + 0x20: struct.pack(\"<3d\", 2.0, 4.0, 6.0),\n    item + 0x9C: struct.pack(\"<I\", 1),\n    0x00BCAAF8: struct.pack(\"<3f\", 1.0, 0.5, 0.25),\n    0x00BCAB08: struct.pack(\"<3d\", 1.0, 2.0, 3.0),\n}\nres = h.check(\"PolyList_Render\", args=[item], mem=mem, watch={table: 0x40, 0x00A43E50: 8, 0x00943E4C: 0x20})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0049A3C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "A visible poly list (flag at +0x9c) at centre (2,4,6), a camera origin at 0x00bcab08 holding (1,2,3) and three axis weights (1,0.5,0.25): retail computes the x87 depth, queues the item through SortRender_Add and writes the list pointer into the returned id slot.",
+    "observables": [
+     "0x00943E4C..0x00943E6B",
+     "0x00A43E50..0x00A43E57",
+     "table",
+     "eax"
+    ]
+   }
+  },
+  {
+   "function": "PolyList_Render",
+   "va": "0x0049A3C0",
+   "module": "render",
+   "case": "hidden_item_skips_queue",
+   "code": "import struct\nitem, table = 0x00B00000, 0x00B02000\nmem = {\n    0x00A43E50: struct.pack(\"<I\", table),\n    0x00A43E54: struct.pack(\"<i\", 5),\n    table: struct.pack(\"<i\", 0),\n    item + 0x9C: struct.pack(\"<I\", 0),\n}\nres = h.check(\"PolyList_Render\", args=[item], mem=mem, watch={table: 0x40, 0x00A43E50: 8})\nassert res.status == \"IDENTICAL\"\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0049A3C0, executed in the Unicorn oracle.",
+    "fixture_provenance": "The poly list's visible flag at +0x9c is zero, so retail returns before computing the depth or calling SortRender_Add; the queue counter stays unchanged.",
+    "observables": [
+     "table",
+     "0x00A43E50..0x00A43E57",
+     "eax"
+    ]
+   }
+  }
+ ]
+}
