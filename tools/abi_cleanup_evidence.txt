@@ -1154,3 +1154,4 @@ ControlsMenu_FindKey	0x00423860	cdecl	c3 at 0x004238AA -- `ret` with no immediat
 GuardGenerator_Spawn	0x00488000	cdecl	ret at 0x0048803F -- plain ret with no immediate, cdecl
 Quat_SetEuler	0x004B45A0	cdecl	c3 at 0x004B465A -- `ret` with no immediate, cdecl
 Matrix_SetAxisAngle	0x004B3EF0	cdecl	c3 at 0x004B4005 -- `ret` with no immediate, cdecl
+AreaActivate_Contains	0x005042B0	cdecl	c3 at 0x005043AD -- `ret` with no immediate, cdecl

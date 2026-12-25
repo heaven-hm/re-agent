@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1193 |
-| - oracle bucket | 1193 |
+| VERIFIED (total) | 1194 |
+| - oracle bucket | 1194 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1193 |
+| VERIFIED | 1194 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14392,6 +14392,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Guest scratch temporaries are exempt from the differential comparison.
 - Notes: The 88-byte SoundParams stack buffer moved to guest scratch; the result follows retail return behavior.
 
+### `AreaActivate_Contains` @ `0x005042B0`
+
+- Source: `src/world/AreaActivate_Contains.c`
+- Test: `tests/native/test_AreaActivate_Contains.py::test_AreaActivate_Contains_point_inside_the_box_extents`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005042B0, executed in the Unicorn oracle.
+- Fixture provenance: An AreaActivate at 0x00B00000 with its centre at +0x50 and an identity projection at +0x68 (+0x78, +0x88 on the diagonal) and unit extents at +0x90; the point (0.5, 0.25, -0.75) projects to itself and sits inside all six bounds, so retail returns 1 in AL.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14494,7 +14506,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2590 retail-evidenced functions; only the entries
+1. Manually inspect the 2591 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
