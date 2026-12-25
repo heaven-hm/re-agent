@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	226
+ceiling_active_untested	221
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -61,13 +61,11 @@ Viewport_Delete	no tests/native/test_Viewport_Delete.py and no evidence record; 
 Config_Read	no tests/native/test_Config_Read.py and no evidence record; nothing compares this body against retail
 Config_Write	no tests/native/test_Config_Write.py and no evidence record; nothing compares this body against retail
 
-# core: 15
+# core: 13
 AppContext_Open	no tests/native/test_AppContext_Open.py and no evidence record; nothing compares this body against retail
 File_Exists	no tests/native/test_File_Exists.py and no evidence record; nothing compares this body against retail
 Flow_DeleteHandler	no tests/native/test_Flow_DeleteHandler.py and no evidence record; nothing compares this body against retail
-Flow_New	no tests/native/test_Flow_New.py and no evidence record; nothing compares this body against retail
 GameMaterial_LoadParameters	no tests/native/test_GameMaterial_LoadParameters.py and no evidence record; nothing compares this body against retail
-Game_New	no tests/native/test_Game_New.py and no evidence record; nothing compares this body against retail
 Game_Start	no tests/native/test_Game_Start.py and no evidence record; nothing compares this body against retail
 LevelFlow_Changed	no tests/native/test_LevelFlow_Changed.py and no evidence record; nothing compares this body against retail
 LevelLoad	no tests/native/test_LevelLoad.py and no evidence record; nothing compares this body against retail
@@ -112,9 +110,8 @@ FlatSky_Delete	no tests/native/test_FlatSky_Delete.py and no evidence record; no
 # flatwater: 1
 FlatWater_Delete	no tests/native/test_FlatWater_Delete.py and no evidence record; nothing compares this body against retail
 
-# fx: 9
+# fx: 8
 BandFilter_Delete	no tests/native/test_BandFilter_Delete.py and no evidence record; nothing compares this body against retail
-GlowTask_New	no tests/native/test_GlowTask_New.py and no evidence record; nothing compares this body against retail
 HazeLayer_Delete	no tests/native/test_HazeLayer_Delete.py and no evidence record; nothing compares this body against retail
 LightmapTex_Free	no tests/native/test_LightmapTex_Free.py and no evidence record; nothing compares this body against retail
 Particle2D_Delete	no tests/native/test_Particle2D_Delete.py and no evidence record; nothing compares this body against retail
@@ -190,10 +187,9 @@ Text_Delete	no tests/native/test_Text_Delete.py and no evidence record; nothing 
 Text_Load	no tests/native/test_Text_Load.py and no evidence record; nothing compares this body against retail
 Text_SetString	no tests/native/test_Text_SetString.py and no evidence record; nothing compares this body against retail
 
-# misc: 17
+# misc: 16
 EditHazeLayer_Delete	no tests/native/test_EditHazeLayer_Delete.py and no evidence record; nothing compares this body against retail
 FadeOutEnd_Draw	no tests/native/test_FadeOutEnd_Draw.py and no evidence record; nothing compares this body against retail
-FadeOutEnd_New	no tests/native/test_FadeOutEnd_New.py and no evidence record; nothing compares this body against retail
 FadeOutStart_Delete	no tests/native/test_FadeOutStart_Delete.py and no evidence record; nothing compares this body against retail
 FadeOutStart_New	no tests/native/test_FadeOutStart_New.py and no evidence record; nothing compares this body against retail
 FlashTask_Delete	no tests/native/test_FlashTask_Delete.py and no evidence record; nothing compares this body against retail
@@ -278,7 +274,7 @@ SymbolTable_Destroy	no tests/native/test_SymbolTable_Destroy.py and no evidence 
 # sortrender: 1
 SortRender_Submit	no tests/native/test_SortRender_Submit.py and no evidence record; nothing compares this body against retail
 
-# sound: 12
+# sound: 11
 ConditionalContainer_Changed	no tests/native/test_ConditionalContainer_Changed.py and no evidence record; nothing compares this body against retail
 ConditionalContainer_Close	no tests/native/test_ConditionalContainer_Close.py and no evidence record; nothing compares this body against retail
 ConditionalSound_Changed	no tests/native/test_ConditionalSound_Changed.py and no evidence record; nothing compares this body against retail
@@ -289,7 +285,6 @@ SoundDefSound_Delete	no tests/native/test_SoundDefSound_Delete.py; its INSUFFICI
 SoundDefTriggerOnce_Delete	no tests/native/test_SoundDefTriggerOnce_Delete.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 SoundManager_Close	no tests/native/test_SoundManager_Close.py and no evidence record; nothing compares this body against retail
 SoundParams_New	no tests/native/test_SoundParams_New.py and no evidence record; nothing compares this body against retail
-SoundSys_NewController	no tests/native/test_SoundSys_NewController.py and no evidence record; nothing compares this body against retail
 SoundSys_NewDef	no tests/native/test_SoundSys_NewDef.py and no evidence record; nothing compares this body against retail
 
 # sublevel: 2
