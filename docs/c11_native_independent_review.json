@@ -302767,6 +302767,124 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "Task_Broadcast",
+   "address": "0x00401D80",
+   "module": "qtask",
+   "source": "src/qtask/Task_Broadcast.c",
+   "signature": "void Task_Broadcast(Task * task2, uint8_t byteValue, void * dataPtr)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Task_Broadcast.py::test_Task_Broadcast_calls_slot_handler",
+    "tests/native/test_Task_Broadcast.py::test_Task_Broadcast_skips_zero_handler"
+   ],
+   "test_files": [
+    "tests/native/test_Task_Broadcast.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Task_Broadcast.py::test_Task_Broadcast_calls_slot_handler": "handwritten",
+    "tests/native/test_Task_Broadcast.py::test_Task_Broadcast_skips_zero_handler": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Task_Broadcast.py"
+    ],
+    "setup": [
+     "tests/native/test_Task_Broadcast.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Task_Broadcast.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 2,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 2,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 2
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": false,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": false,
+    "edx_high_return": false,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00401D80: Task_Broadcast"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/qtask/Task_Broadcast.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "2 node(s) in 1 file"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 2"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 2"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+    "review_commit": "b0db37304",
+    "reviewed_at": "2026-12-24",
+    "test_node": "tests/native/test_Task_Broadcast.py::test_Task_Broadcast_calls_slot_handler",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00401D80: 0x00401D80..0x00401E3D: push depth; store task on depth stack; look up event handler in 0x00A96AE0 table using task+0x1C event and masked slot; call handler with task and data; recurse over task+8 children; pop depth..",
+    "fixture_provenance": "Seeds a task with a terminal child sentinel at +0x08 and event index 7 at +0x1C, depth global 0x00AFA7E0 to 0, and the event-table slot for slot 2/index 7 with a fake two-arg handler. A second case uses a zero handler entry.",
+    "observables": [
+     "the slot handler receives the task and data arguments; the zero-handler case makes no handler call."
+    ],
+    "side_effects": [
+     "writes the task to the 0x00AFA6E0 depth stack, dispatches through the 0x00A96AE0 event table, and restores the depth on exit."
+    ],
+    "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.",
+    "limitations": [
+     "Recorded from the dedicated differential fixture on this head."
+    ],
+    "notes": "",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -305047,8 +305165,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 985,
-  "VERIFIED_oracle_bucket": 985,
+  "VERIFIED_total": 986,
+  "VERIFIED_oracle_bucket": 986,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -305056,7 +305174,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2641
+  "total_records": 2642
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -305070,7 +305188,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 985,
+  "VERIFIED": 986,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
