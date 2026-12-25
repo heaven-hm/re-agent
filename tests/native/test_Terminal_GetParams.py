@@ -17,4 +17,4 @@ def test_Terminal_GetParams(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Terminal_GetParams", setup=setup)
+    h.check("Terminal_GetParams", setup=setup, mem={0x00B00000: bytes(4)})

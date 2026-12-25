@@ -14,4 +14,4 @@ import pytest
 def test_Task_Nothing(h) -> None:
     if not h.emu.has_func("Task_Nothing"):
         pytest.skip("Task_Nothing not in active table (catalog/rejected)")
-    h.check("Task_Nothing")
+    h.check("Task_Nothing", mem={0x00B00000: bytes(4)})
