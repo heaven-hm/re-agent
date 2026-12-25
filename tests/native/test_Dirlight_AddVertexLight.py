@@ -8,24 +8,10 @@ from __future__ import annotations
 import struct
 
 
-def test_Dirlight_AddVertexLight_adds_two_weighted_vertex_lights(h) -> None:
+def test_Dirlight_AddVertexLight_adds_weighted_light_to_two_vertices(h) -> None:
     import struct
-    light, arg = 0x00B00000, 0x00B01000
-    a1, group_base, weights, indices = 0x00B01100, 0x00B01200, 0x00B01300, 0x00B01340
-    ptr_a, ptr_b, out_a0, out_a1, out_b0, out_b1 = 0x00B01400, 0x00B01440, 0x00B01500, 0x00B01510, 0x00B01600, 0x00B01610
-    intensity = 0x00B01700
-    group = group_base + 4 + 1 * 0xc
-    mem = {light + 0x30: struct.pack('<3f', 1.0, 0.5, 0.25),
-           arg: struct.pack('<4I', 1, a1, ptr_a, ptr_b),
-           a1 + 0xc8: struct.pack('<I', group_base), a1 + 0x88: struct.pack('<I', intensity),
-           group: struct.pack('<3I', weights, indices, 2),
-           weights: struct.pack('<2f', 0.5, 0.25),
-           indices: struct.pack('<2I', 0, 1),
-           ptr_a: struct.pack('<2I', out_a0, out_a1), ptr_b: struct.pack('<2I', out_b0, out_b1),
-           out_a0: struct.pack('<4f', 1.0, 2.0, 3.0, 0.0), out_a1: struct.pack('<4f', 0.0, 0.0, 0.0, 0.0),
-           out_b0: struct.pack('<4f', 0.0, 0.0, 0.0, 0.0), out_b1: struct.pack('<4f', 0.0, 0.0, 0.0, 0.0),
-           intensity + 8: struct.pack('<f', 4096.0)}
-    res = h.check('Dirlight_AddVertexLight', args=[light, arg], mem=mem,
-                  watch={light: 0x60, arg: 0x10, a1: 0xd0, group: 0x10, weights: 8, indices: 8, ptr_a: 8, ptr_b: 8,
-                         out_a0: 0x10, out_a1: 0x10, out_b0: 0x10, out_b1: 0x10, intensity: 0x10})
+    light, arg, arg1, model, base = 0x00B00000, 0x00B01000, 0x00B02000, 0x00B03000, 0x00B04000
+    weights, targets, ptrs_a, ptrs_b, vertex_a, vertex_b = 0x00B05000, 0x00B06000, 0x00B07000, 0x00B08000, 0x00B09000, 0x00B0A000
+    mem = {light+0x30: struct.pack('<fff',1.0,2.0,3.0), arg: struct.pack('<4I',0,arg1,ptrs_a,ptrs_b), arg1+0x88: struct.pack('<I',model), arg1+0xc8: struct.pack('<I',base), model+8: struct.pack('<I',0x3F800000), base+4: struct.pack('<III',weights,targets,1), weights: struct.pack('<I',0x3F800000), targets: struct.pack('<I',7), ptrs_a+28: struct.pack('<I',vertex_a), ptrs_b+28: struct.pack('<I',vertex_b), vertex_a: struct.pack('<fff',10.0,11.0,12.0), vertex_b: struct.pack('<fff',20.0,21.0,22.0)}
+    res = h.check('Dirlight_AddVertexLight', args=[light,arg], mem=mem, watch={vertex_a: 12, vertex_b: 12})
     assert res.status == 'IDENTICAL'

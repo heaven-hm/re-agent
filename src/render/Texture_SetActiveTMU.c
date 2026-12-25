@@ -15,12 +15,18 @@
  */
 #include "render.h"
 
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
+
 void Texture_SetActiveTMU(int intValue)
 {
-  uint32_t tmu = (uint32_t)(intValue);
-  if ((CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fb8]) != (CodePointer *)0x0) {
-    (*(CodePointer *)(uintptr_t)(int64_t)((&globalData_00a94e84)[globalData_00546fb8]))(&tmu);
+  rt_native_method_enter(0x004B2610u, "Texture_SetActiveTMU", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t tmu = (uint32_t)intValue;
+  GuestCodePointer handler = igi_guest_code_pointer(0x00A94E84u + (uint32_t)globalData_00546fb8 * 4u);
+  if (handler != 0u) {
+    uint32_t argument_slot = scratch_alloc(4u, 4u);
+    *(uint32_t *)igi_ptr((uintptr_t)argument_slot) = tmu;
+    uint32_t arguments[1] = { argument_slot };
+    (void)igi_call_guest(handler, 1u, arguments);
   }
   return;
-
 }

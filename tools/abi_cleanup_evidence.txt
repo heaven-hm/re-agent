@@ -817,8 +817,35 @@ RocketPod_ParseArgs	0x00427D40	cdecl	c3 at 0x00427D62 -- `ret` with no immediate
 HumanAI_FreeParam	0x00451050	cdecl	c3 at 0x00451074 -- `ret` with no immediate, caller pops the arguments
 Anim_GetId	0x004D64C0	cdecl	c3 at 0x004D64D5 -- `ret` with no immediate, caller pops the arguments
 AreaActivate_Run	0x005048A0	cdecl	c3 (`ret`) at 00504966 -- cdecl return with no immediate; the callee pops no arguments
+SortRender_Add	0x004B72E0	cdecl	c3 at 0x004B7323 -- `ret` with no immediate, cdecl (int32_t SortRender_Add(int32_t entry_value_first, int32_t id_offset_step, int32_t entry_value_last))
+AmbientArea_New	0x0044C830	cdecl	c3 at 0x0044C858 -- bare `ret`, the caller pops the one argument (AmbientArea * AmbientArea_New(void * dataPtr))
+GraphStream_PeekByte	0x004FAA10	cdecl	c3 at 0x004FAA51 -- bare `ret`, caller pops the one argument (int GraphStream_PeekByte(GraphStream * graphStream))
+GraphStream_ReadInt	0x004FA850	cdecl	c3 at 0x004FA884 -- bare `ret`, caller pops the two arguments (char GraphStream_ReadInt(GraphStream * graphStream, int * intPtr))
+GraphStream_WriteInt	0x004FA620	cdecl	c3 at 0x004FA657 -- bare `ret`, caller pops the two arguments (char GraphStream_WriteInt(GraphStream * graphStream, int intValue))
+OffscreenBuffer_AllocPalette	0x0050BE90	cdecl	c3 at 0x0050BF0C -- `ret` with no immediate, cdecl (void OffscreenBuffer_AllocPalette(PaletteDesc * paletteDesc))
+HumanAI_InitEvents	0x0044F380	cdecl	c3 at 0x0044F40F -- `ret` with no immediate, cdecl (void HumanAI_InitEvents(HumanAI * humanAI))
+HumanAI_NewEvent	0x00450520	cdecl	c3 at 0x004505B5 -- `ret` with no immediate, cdecl (AIEvent * HumanAI_NewEvent(HumanAI * humanAI, AIMessage * aiMessage))
+Level_ClearTaskIdTree	0x004F1110	cdecl	c3 at 0x004F1150 -- `ret` with no immediate, cdecl (void Level_ClearTaskIdTree(Task * task2))
+FlatWater_Create	0x0051D840	cdecl	c3 at 0x0051D8AF -- `ret` with no immediate, cdecl (void FlatWater_Create(FlatWater * flatWater))
+HumanCamera_ThirdPersonControlInput	0x00482C30	cdecl	c3 at 0x00482D6C -- `ret` with no immediate, cdecl
+Dirlight_AddVertexLight	0x00526150	cdecl	c3 at 0x0052632C -- `ret` with no immediate, cdecl
+ConditionalSound_Create	0x00425050	cdecl	c3 at 0x004250CB -- bare `ret`, the one sound pointer is popped by the caller (void ConditionalSound_Create(ConditionalSound * conditionalSound))
+Sound_SetListener	0x00496E00	cdecl	c3 at 0x00496E34 -- bare `ret`, three pointer arguments are popped by the caller (void Sound_SetListener(const float * floatPtr, const double * pos, const double * vel))
+StationaryGun_GetMuzzle	0x00475310	cdecl	c3 at 0x0047533A -- bare `ret`, three pointer arguments are popped by the caller (void StationaryGun_GetMuzzle(StatGun * statGun, Vec3d * pos, Matrix * matrix2))
+RenderMode_Select	0x004B0F30	cdecl	c3 at 0x004B0F61 -- bare `ret`, the mode argument is popped by the caller (void RenderMode_Select(int intValue))
+Haze_GetVisible	0x004DA180	cdecl	c3 at 0x004DA1C1 -- bare `ret`, two pointer arguments are popped by the caller (void Haze_GetVisible(HazeLayer *** hazeLayerPtrPtr, int * intPtr))
+Controller_Setup	0x00507E90	cdecl	c3 at 0x00507EBD -- bare `ret`, the two argument dwords are popped by the caller (uint32_t Controller_Setup(uint32_t * param1, uint32_t param2))
+LevelTimer_Unregister	0x0051BD40	cdecl	c3 at 0x0051BDA7 -- bare `ret`, the caller pops the one pointer argument (void LevelTimer_Unregister(LevelTimer * levelTimer))
+Stream_Close	0x00495C80	cdecl	c3 (`ret`) at 00495CA8 -- cdecl return with no immediate; the callee pops no arguments
+Texture_SetActiveTMU	0x004B2610	cdecl	c3 (`ret`) at 004B2631 -- cdecl return with no immediate; the callee pops no arguments
+Texture_BeginList	0x004B25B0	cdecl	c3 (`ret`) at 004B25E1 -- cdecl return with no immediate; the callee pops no arguments
+Texture_GetActiveTMU	0x004B2640	cdecl	c3 (`ret`) at 004B2667 -- cdecl return with no immediate; the callee pops no arguments
+Texture_GetTMUs	0x004B2670	cdecl	c3 (`ret`) at 004B269A -- cdecl return with no immediate; the callee pops no arguments
+Iff_FindForm	0x00517890	cdecl	c3 (`ret`) at 005178D4 -- cdecl return with no immediate; the callee pops no arguments
+DynCube_CountSlots	0x004CE530	cdecl	c3 (`ret`) at 004CE5B2 -- cdecl return with no immediate; the callee pops no arguments
+Cabinet_Run	0x00444590	cdecl	c3 (`ret`) at 00444644 -- cdecl return with no immediate; the callee pops no arguments
+Path_SkipDevice	0x004B1E70	cdecl	ret at 0x004B1E81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 RainObj_FindCell	0x004F65E0	cdecl	c3 at 0x004F669B -- `ret` with no immediate, cdecl
 RainObj_IsCameraCellVisible	0x004F7C20	cdecl	c3 at 0x004F7CB6 -- `ret` with no immediate, cdecl
-Dirlight_AddVertexLight	0x00526150	cdecl	c3 at 0x0052632C -- `ret` with no immediate, cdecl
 WaterMesh_Light	0x0052E180	cdecl	c3 at 0x0052E2C5 -- `ret` with no immediate, cdecl
 Missile_CopyParts	0x00429EF0	cdecl	c3 at 0x00429F7D -- `ret` with no immediate, cdecl

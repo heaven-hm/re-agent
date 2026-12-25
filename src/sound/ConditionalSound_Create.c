@@ -17,25 +17,26 @@
 
 void ConditionalSound_Create(ConditionalSound * conditionalSound)
 {
-  int32_t section = (int32_t)igi_guest_addr((const void *)(conditionalSound));
-  VarString_Init((VarString *)(uintptr_t)(section + 0x20));
-  *(uint32_t *)(section + 0x90) = 0;
-  *(uint32_t *)(section + 0x98) = 0;
-  *(uint32_t *)(section + 0xa0) = 0;
-  *(uint32_t *)(section + 0x94) = 0;
-  *(uint32_t *)(section + 0x9c) = 0;
-  *(uint32_t *)(section + 0xa4) = 0;
-  *(uint8_t *)(section + 0x70) = 0;
-  *(uint8_t *)(section + 0xa8) = 0;
-  *(uint8_t *)(section + 0xa9) = 0;
-  *(uint8_t *)(section + 0xb0) = 0;
-  *(uint8_t *)(section + 0xb1) = 0;
-  *(uint8_t *)(section + 0xb2) = 0;
-  *(uint8_t *)(section + 0xb4) = 0;
-  *(uint8_t *)(section + 0xb3) = 0;
-  *(uint32_t *)(section + 0xac) = 0xffffffff;
-  *(uint32_t *)(section + 0x120) = 0;
-  *(uint8_t *)(section + 0x124) = 0;
+  rt_native_method_enter(0x00425050u, "ConditionalSound_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(conditionalSound)));
+  int32_t section = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((conditionalSound)))));
+  VarString_Init((VarString *)igi_ptr((uintptr_t)(section + 0x20)));
+  *((uint32_t *)igi_ptr((uintptr_t)((section + 0x90)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((section + 0x98)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((section + 0xa0)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((section + 0x94)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((section + 0x9c)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((section + 0xa4)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((section + 0x70)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((section + 0xa8)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((section + 0xa9)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb0)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb1)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb2)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb4)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((section + 0xb3)))) = 0;
+  *((uint32_t *)igi_ptr((uintptr_t)((section + 0xac)))) = 0xffffffff;
+  *((uint32_t *)igi_ptr((uintptr_t)((section + 0x120)))) = 0;
+  *((uint8_t *)igi_ptr((uintptr_t)((section + 0x124)))) = 0;
   return;
 
 }

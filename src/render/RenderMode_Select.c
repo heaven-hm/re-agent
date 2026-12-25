@@ -17,19 +17,15 @@
 
 void RenderMode_Select(int intValue)
 {
-  int32_t mode = (int32_t)(intValue);
-  int32_t intValue1;
-  uint32_t * entryOffset;
-  uint32_t * uintPtr3;
+  rt_native_method_enter(0x004B0F30u, "RenderMode_Select", 1u, (uint64_t)(uint32_t)(intValue));
+  uint32_t mode = (uint32_t)(intValue);
+  int32_t word_index;
 
-  if (mode != globalData_00a94a64) {
-    globalData_00a94a64 = mode;
-    entryOffset = &globalData_00a950a0 + mode * 0x82;
-    uintPtr3 = &globalData_00a94e80;
-    for (intValue1 = 0x82; intValue1 != 0; intValue1 = intValue1 + -1) {
-      *uintPtr3 = *entryOffset;
-      entryOffset = entryOffset + 1;
-      uintPtr3 = uintPtr3 + 1;
+  if (mode != *(uint32_t *)igi_ptr((uintptr_t)(0x00a94a64))) {
+    *(uint32_t *)igi_ptr((uintptr_t)(0x00a94a64)) = mode;
+    for (word_index = 0; word_index < 0x82; word_index = word_index + 1) {
+      *(uint32_t *)igi_ptr((uintptr_t)(0x00a94e80 + word_index * 4)) =
+          *(uint32_t *)igi_ptr((uintptr_t)(0x00a950a0 + mode * 0x208 + word_index * 4));
     }
   }
   return;

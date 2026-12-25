@@ -18,58 +18,51 @@
 void Dirlight_AddVertexLight(Dirlight * dirlight, VertexLightArg * vertexLightArg)
 {
   rt_native_method_enter(0x00526150u, "Dirlight_AddVertexLight", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dirlight)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vertexLightArg)));
-  int32_t delta = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dirlight)))));
-  uint32_t * arg = (uint32_t *)igi_ptr((uintptr_t)(vertexLightArg));
-  uint32_t light_index = arg[0];
-  uint32_t group_address = *(uint32_t *)igi_ptr((uintptr_t)(arg[1] + 0xc8u)) + 4u + light_index * 0xcu;
-  uint32_t intensity_address = *(uint32_t *)igi_ptr((uintptr_t)(arg[1] + 0x88u)) + 8u;
-  __typeof__(1.0) red;
-  __typeof__(1.0) green;
-  __typeof__(1.0) blue;
-  __typeof__(1.0) scale;
-  __typeof__(1.0) weight;
-  __typeof__(1.0) vertex_red;
-  __typeof__(1.0) vertex_green;
-  __typeof__(1.0) vertex_blue;
-  int32_t vertex_count;
-  int32_t vertex;
-  uint32_t weight_address;
-  uint32_t index_address;
-  uint32_t vertex_index;
-  uint32_t first_out;
-  uint32_t second_out;
+  uint32_t light = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dirlight)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vertexLightArg)))));
+  uint32_t light_context = *(uint32_t *)igi_ptr((uintptr_t)(arg + 4u));
+  uint32_t base = *(uint32_t *)igi_ptr((uintptr_t)(light_context + 0xc8u));
+  uint32_t index = *(uint32_t *)igi_ptr((uintptr_t)arg);
+  uint32_t entry = base + index * 12u + 4u;
+  uint32_t count = *(uint32_t *)igi_ptr((uintptr_t)(entry + 8u));
+  __typeof__(0.0L) color_x = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(light + 0x30u)));
+  __typeof__(0.0L) color_y = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(light + 0x34u)));
+  __typeof__(0.0L) color_z = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(light + 0x38u)));
+  uint32_t model = *(uint32_t *)igi_ptr((uintptr_t)(light_context + 0x88u));
+  __typeof__(0.0L) factor = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(model + 8u))) *
+                            (__typeof__(0.0L))(__typeof__(0.0f))0.00024414062;
 
-  red = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(delta + 0x30)));
-  green = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(delta + 0x34)));
-  blue = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(delta + 0x38)));
-  scale = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)intensity_address)) * (__typeof__(1.0))igi_bits_float(0x39800000u);
-  scale = scale + scale;
-  scale = scale * scale;
-  red = scale * red;
-  green = scale * green;
-  blue = scale * blue;
-  vertex_count = *(int32_t *)igi_ptr((uintptr_t)(group_address + 8u));
-  vertex = 0;
-  while (vertex < vertex_count) {
-    weight_address = *(uint32_t *)igi_ptr((uintptr_t)group_address);
-    index_address = *(uint32_t *)igi_ptr((uintptr_t)(group_address + 4u));
-    weight = (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(weight_address + (uint32_t)vertex * 4u)));
-    vertex_red = red * weight;
-    vertex_green = green * weight;
-    vertex_blue = blue * weight;
-    vertex_index = *(uint32_t *)igi_ptr((uintptr_t)(index_address + (uint32_t)vertex * 4u));
-    first_out = *(uint32_t *)igi_ptr((uintptr_t)(arg[2] + vertex_index * 4u));
-    second_out = *(uint32_t *)igi_ptr((uintptr_t)(arg[3] + vertex_index * 4u));
-    vertex_green = vertex_green + vertex_green;
-    vertex_blue = vertex_blue + vertex_blue;
-    vertex_red = (vertex_red + vertex_red) * (__typeof__(1.0))0.5;
-    *(uint32_t *)igi_ptr((uintptr_t)first_out) = igi_float_bits(vertex_red + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)first_out)));
-    *(uint32_t *)igi_ptr((uintptr_t)(first_out + 4u)) = igi_float_bits(vertex_green * (__typeof__(1.0))0.5 + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(first_out + 4u))));
-    *(uint32_t *)igi_ptr((uintptr_t)(first_out + 8u)) = igi_float_bits(vertex_blue * (__typeof__(1.0))0.5 + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(first_out + 8u))));
-    *(uint32_t *)igi_ptr((uintptr_t)second_out) = igi_float_bits(vertex_red + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)second_out)));
-    *(uint32_t *)igi_ptr((uintptr_t)(second_out + 4u)) = igi_float_bits(vertex_green * (__typeof__(1.0))0.5 + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(second_out + 4u))));
-    *(uint32_t *)igi_ptr((uintptr_t)(second_out + 8u)) = igi_float_bits(vertex_blue * (__typeof__(1.0))0.5 + (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(second_out + 8u))));
-    vertex = vertex + 1;
+  factor = factor + factor;
+  factor = factor * factor;
+  color_x = factor * color_x;
+  color_y = factor * color_y;
+  color_z = factor * color_z;
+  if ((int32_t)count > 0) {
+    uint32_t weights = *(uint32_t *)igi_ptr((uintptr_t)entry);
+    uint32_t targets = *(uint32_t *)igi_ptr((uintptr_t)(entry + 4u));
+    uint32_t pointers_a = *(uint32_t *)igi_ptr((uintptr_t)(arg + 8u));
+    uint32_t pointers_b = *(uint32_t *)igi_ptr((uintptr_t)(arg + 12u));
+    for (uint32_t item = 0; item < count; item++) {
+      __typeof__(0.0L) weight = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(weights + item * 4u)));
+      __typeof__(0.0L) value_x = color_x * weight;
+      __typeof__(0.0L) value_y = color_y * weight;
+      __typeof__(0.0L) value_z = color_z * weight;
+      uint32_t target = *(uint32_t *)igi_ptr((uintptr_t)(targets + item * 4u));
+      uint32_t target_a = *(uint32_t *)igi_ptr((uintptr_t)(pointers_a + target * 4u));
+      uint32_t target_b = *(uint32_t *)igi_ptr((uintptr_t)(pointers_b + target * 4u));
+      value_y = value_y + value_y;
+      value_z = value_z + value_z;
+      value_x = (value_x + value_x) * (__typeof__(0.0L))(__typeof__(0.0f))0.5;
+      for (uint32_t component = 0; component < 3u; component++) {
+        __typeof__(0.0L) existing = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(target_a + component * 4u)));
+        __typeof__(0.0L) add = component == 0u ? value_x : (component == 1u ? value_y * (__typeof__(0.0L))(__typeof__(0.0f))0.5
+                                                                             : value_z * (__typeof__(0.0L))(__typeof__(0.0f))0.5);
+        *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(target_a + component * 4u)) = (__typeof__(0.0f))(existing + add);
+        existing = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(target_b + component * 4u)));
+        *(__typeof__(0.0f) *)igi_ptr((uintptr_t)(target_b + component * 4u)) = (__typeof__(0.0f))(existing + add);
+      }
+    }
   }
   return;
+
 }

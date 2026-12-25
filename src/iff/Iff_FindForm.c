@@ -17,27 +17,24 @@
 
 IffNode * Iff_FindForm(IffNode * iffNode, int wanted_type)
 {
-  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(iffNode));
-  int32_t form_type = (int32_t)(wanted_type);
-  uint32_t * found_form;
-
-  do {
-    if (node == (uint32_t *)0x0) {
-      return (IffNode *)((uint32_t *)0x0);
-    }
-    if (node[4] == 0x464f524d) {
-      if (node[5] == form_type) {
-        return (IffNode *)(node);
+  rt_native_method_enter(0x00517890u, "Iff_FindForm", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(iffNode)), (uint64_t)(uint32_t)(wanted_type));
+  uint32_t node = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((iffNode)))));
+  uint32_t form_type = (uint32_t)wanted_type;
+  for (;;) {
+    if (node == 0u)
+      return (IffNode *)0;
+    if (*(uint32_t *)igi_ptr((uintptr_t)(node + 0x10u)) == 0x464F524Du) {
+      if (*(uint32_t *)igi_ptr((uintptr_t)(node + 0x14u)) == form_type)
+        return (IffNode *)igi_ptr((uintptr_t)node);
+      uint32_t child = *(uint32_t *)igi_ptr((uintptr_t)(node + 8u));
+      if (child != 0u) {
+        IffNode * nested_form = Iff_FindForm((IffNode *)igi_ptr((uintptr_t)child), wanted_type);
+        if (nested_form != (IffNode *)0)
+          return nested_form;
       }
-      if ((node[2] != 0) &&
-         (found_form = (uint32_t *)((uint32_t * (*)())Iff_FindForm)(node[2],form_type), found_form != (uint32_t *)0x0)) {
-        return (IffNode *)(found_form);
-      }
+    } else if (*(uint32_t *)igi_ptr((uintptr_t)(node + 0x14u)) == form_type) {
+      return (IffNode *)igi_ptr((uintptr_t)node);
     }
-    else if (node[5] == form_type) {
-      return (IffNode *)(node);
-    }
-    node = ((uint32_t *)igi_ptr((uintptr_t)(*node)));
-  } while( true );
-
+    node = *(uint32_t *)igi_ptr((uintptr_t)node);
+  }
 }

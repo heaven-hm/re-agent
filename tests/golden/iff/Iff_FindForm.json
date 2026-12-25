@@ -1,0 +1,190 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Iff_FindForm_finds_a_nested_form-0",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000004d524f4609000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "700000020000000010000002000000004d524f4601000000"
+     },
+     {
+      "addr": 33554544,
+      "bytes": "000000000000000000000000000000000000000005000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d1d036a099827798150a7c5e94c1eff82430621452cbc4ecc9c66a7fbcf908fc",
+   "inputs": {
+    "args": [
+     33554496,
+     9
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000004d524f4609000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "700000020000000010000002000000004d524f4601000000"
+     },
+     {
+      "addr": 33554544,
+      "bytes": "000000000000000000000000000000000000000005000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Iff_FindForm:0",
+    "test_node": "tests/native/test_Iff_FindForm.py::test_Iff_FindForm_finds_a_nested_form"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Iff_FindForm_falls_through_to_the_sibling-1",
+   "expected": {
+    "eax": 33554496,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000004d524f4609000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "000000000000000000000000000000000000000005000000"
+     },
+     {
+      "addr": 33554544,
+      "bytes": "400000020000000010000002000000004d524f4601000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2539f7998bde5e1a9110cc203fa9dd24dde84d7b5a3f929becdd1622296bddfa",
+   "inputs": {
+    "args": [
+     33554544,
+     5
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000004d524f4609000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "000000000000000000000000000000000000000005000000"
+     },
+     {
+      "addr": 33554544,
+      "bytes": "400000020000000010000002000000004d524f4601000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Iff_FindForm:1",
+    "test_node": "tests/native/test_Iff_FindForm.py::test_Iff_FindForm_falls_through_to_the_sibling"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Iff_FindForm_returns_null_when_absent-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000004d524f4601000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f9d0f3ab73e930ac61780f3fe6dd8a1e9b355dfffae16ccc7c869374dff6b049",
+   "inputs": {
+    "args": [
+     33554448,
+     77
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "000000000000000000000000000000004d524f4601000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Iff_FindForm:2",
+    "test_node": "tests/native/test_Iff_FindForm.py::test_Iff_FindForm_returns_null_when_absent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c858a87d937b99d919fc5b4fcf1f0c6e522c93fa177541de1e278d30f4a24cc0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T02:02:48Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "4486120782f4af22ab80c8d9b5610a7e222671c85f246e6a09d0dd5cfb012132",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@e6f160029"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5339280,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "iff",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/iff/Iff_FindForm.c",
+  "symbol": "Iff_FindForm"
+ }
+}
