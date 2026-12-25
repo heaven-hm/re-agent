@@ -9534,6 +9534,31 @@
    "test_node": "tests/native/test_LevelTimer_Register.py::test_LevelTimer_Register",
    "test_result": "2 differential case(s) passing: 1 against the Unicorn retail oracle (already-activated branch), 1 against the recompiled retail guest (activating branch, allocator shared)."
   },
+  "LevelTimer_Unregister": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_LevelTimer_Unregister.py seeds a Mem-block symbol table with GuardGeneratorTask_-1.isRun and GuardGeneratorTask_-1.nTick, a Mem-block task whose +0x68 active flag starts at 1, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls LevelTimer_Unregister and asserts the flag ends at 0.",
+   "limitations": [
+    "One case covers the single unconditional path; only the two symbols the body removes are seeded."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "the task active flag at task+0x68",
+    "the script symbol table entries removed for .isRun and .nTick"
+   ],
+   "oracle_provenance": "Retail reserves a 0xc0 frame (0051bd40 sub esp, 0xc0; 0051bd46 lea eax, [esp]; 0051bd4b mov esi, [esp+0xc8]; 0051bd54 call 0x4f1270 Task_GetName; 0051bd68 mov byte ptr [esi+0x68], 0; 0051bd6c call 0x4a53b3 Game_DataSymbolLoad with 0x53ba44 \"%s.isRun\"; 0051bd76 call 0x4b80a0 Script_RemoveSymbol; 0051bd8a call 0x4a53b3 with 0x541254 \"%s.nTick\"; 0051bd94 call 0x4b80a0; 0051bd9c mov byte ptr [esi+0x68], 0; 0051bda7 ret). The rewritten body backs the two frame buffers with guest scratch_alloc so the callees write guest addresses.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "75dce3155",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-frame-pseudo-locals generator lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers",
+    "Script_RemoveSymbol removes the .isRun and .nTick script symbols from the seeded table"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_LevelTimer_Unregister.py::test_LevelTimer_Unregister_removes_run_and_tick_symbols",
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head."
+  },
   "Level_Clear": {
    "accepted": true,
    "fixture_provenance": "Seeds the level root pointer to zero and watches the complete 0x4000-byte level task-id table, so the loop scans every slot and leaves the table clear.",

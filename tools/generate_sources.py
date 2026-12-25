@@ -261,6 +261,9 @@ IGI_HEADER = """/*
 /* Address of an indirect call target in the retail image. */
 typedef uint32_t (*CodePointer)();
 
+/* Host-owned guest scratch memory that lives for the process (runtime/src/memory.c). */
+uint32_t scratch_alloc(uint32_t size, uint32_t align);
+
 #include "globals.h"
 #include "natives.h"
 
@@ -988,6 +991,71 @@ def declare_pseudo_locals(body: str) -> str:
     return "\n".join(lines[: start + 1] + additions + lines[start + 1:])
 
 
+STACK_FRAME_BYTES_DECL = re.compile(
+    r"^(?P<indent>[ \t]+)(?P<type>uint8_t|uint32_t)\s+(?P<name>stackBytes_[0-9a-f]+)\s*"
+    r"\[(?P<count>\d+)\]\s*;[ \t]*$",
+    re.M,
+)
+
+
+def stack_frame_pseudo_use_is_safe(body: str, name: str) -> bool:
+    """True when every use of a stack-frame pseudo-local takes its address alone.
+
+    A pseudo-local backed by guest scratch memory is a pointer to its first
+    element. Indexing it (`name[index]`), assigning it to a pointer local and
+    passing it to a callee all keep that meaning. Addressing it through a
+    recovered field offset (`name + 0x10`), taking its address (`&name`),
+    measuring it (`sizeof name`) or truncating it through a scalar cast needs
+    the retail frame layout this rewrite does not know, so those uses keep the
+    body refused.
+    """
+    residual = re.sub(
+        r"^[ \t]*(?:uint8_t|uint32_t)\s*\*?\s*" + re.escape(name)
+        + r"\s*(?:\[[^\]]*\]|=[^;]*)?\s*;[ \t]*$",
+        "",
+        body,
+        flags=re.M,
+    )
+    for match in re.finditer(r"\b" + re.escape(name) + r"\b", residual):
+        before = residual[: match.start()].rstrip()
+        after = residual[match.end():].lstrip()
+        if after.startswith("["):
+            if before.endswith("&"):
+                return False
+            continue
+        if after.startswith((";", ",", ")")):
+            if before.endswith(("=", "(", ",")):
+                continue
+            if re.search(r"\(\s*[A-Za-z_][\w\s]*\*+\s*\)$", before):
+                continue
+        return False
+    return True
+
+
+def rewrite_stack_frame_pseudo_locals(body: str) -> str:
+    """Back Ghidra's stack-frame `stackBytes` pseudo-arrays with guest scratch memory.
+
+    Ghidra prints a retail stack buffer as `uint32_t stackBytes_XX[N]` or a byte
+    form `uint8_t stackBytes_XX[N]`, but its real location is the guest stack: a
+    host array's address is not a guest address the retail callees can use.
+    Replace the declaration with a pointer into guest scratch memory when all of
+    its uses take the address (assignment to a pointer local, passing to a
+    callee, indexing), and leave any body that reads the pseudo-local through a
+    recovered field offset untouched so the bridge still refuses it.
+    """
+    def replace(match: re.Match) -> str:
+        name = match.group("name")
+        if not stack_frame_pseudo_use_is_safe(body, name):
+            return match.group(0)
+        element = match.group("type")
+        width = 4 if element == "uint32_t" else 1
+        size = int(match.group("count")) * width
+        return (f"{match.group('indent')}{element} * {name} = "
+                f"igi_guest_ptr(scratch_alloc({size}u, 4u));")
+
+    return STACK_FRAME_BYTES_DECL.sub(replace, body)
+
+
 C_BASE_TYPES = {
     "void", "char", "short", "int", "long", "float", "double", "bool", "_Bool",
     "int8_t", "int16_t", "int32_t", "int64_t", "uint8_t", "uint16_t", "uint32_t",
@@ -1472,6 +1540,7 @@ def main() -> int:
         body = dedupe_declarations(body)
         body = upgrade_indexed_locals(body)
         body = declare_pseudo_locals(body)
+        body = rewrite_stack_frame_pseudo_locals(body)
         body = rewrite_numeric_pointer_casts(body)
 
         definition, _, remainder = body.partition("\n")

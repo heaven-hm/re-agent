@@ -200,6 +200,13 @@
    "rule": "body fix: (uint32_t)igi_guest_function(\"TransContext_DrawPrim\") for the callback argument",
    "measured": "activated by this body fix only: 2440 -> 2441 active with no native removed, standalone bridge run on IGI.EXE at e2d1b9f45",
    "test": "tests/native/test_TransContext_RegisterModeCB.py"
+  },
+  "LevelTimer_Unregister": {
+   "address": "0x0051BD40",
+   "reason": "stack-frame-pseudo-locals",
+   "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
+   "measured": "activated by this rule change only: 2492 -> 2527 active (+35) on the full regenerated tree, and 2492 -> 2493 with only this sampled body regenerated; standalone bridge runs on IGI.EXE at 75dce3155",
+   "test": "tests/native/test_LevelTimer_Unregister.py"
   }
  },
  "rule_changes": [
@@ -411,6 +418,22 @@
     }
    },
    "rejected_by_this_rule": []
+  },
+  {
+   "rule": "stack-frame pseudo-locals: the generator backs Ghidra stackBytes arrays with guest scratch memory when every use is address-only (tools/generate_sources.py rewrite_stack_frame_pseudo_locals); the bridge accepts the backed declaration and keeps refusing a pseudo-local read through a recovered field offset",
+   "branch": "bridge/stack-frame-pseudo-locals",
+   "activating": true,
+   "measured_with": "two standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01 at 75dce3155, base and head; the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json; the head run applied rewrite_stack_frame_pseudo_locals to the committed sources",
+   "measurement": {
+    "commit": "75dce3155",
+    "active_before": 2492,
+    "active_after": 2527,
+    "delta": 35,
+    "stack_frame_pseudo_locals_before": 459,
+    "stack_frame_pseudo_locals_after": 295,
+    "rewritten_sources": 254,
+    "conclusion": "the pass rewrote 254 sources (uint8_t and uint32_t stackBytes arrays whose uses are address-only). 35 bodies cleared every bridge stage and activated, 30 of them the deactivate/remove-symbols handlers whose 0xc0/0x80 byte buffers are now guest scratch; the other 219 rewritten bodies stayed rejected on their next blocker (uses-CodePointer, uses-float-double, gate-fail, ...). Bodies whose pseudo-local is addressed through a recovered field offset (name + off, &name, sizeof name, scalar cast) are not rewritten and are still refused."
+   }
   }
  ]
 }
