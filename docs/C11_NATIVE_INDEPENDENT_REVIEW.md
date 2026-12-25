@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1015 |
-| - oracle bucket | 1015 |
+| VERIFIED (total) | 1017 |
+| - oracle bucket | 1017 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1015 |
+| VERIFIED | 1017 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -12256,6 +12256,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the unknown-origin path is compared: the CRT path needs a live FILE record.
 - Notes: 
 
+### `Path_StripExtension` @ `0x004B1F30`
+
+- Source: `src/misc/Path_StripExtension.c`
+- Test: `tests/native/test_Path_StripExtension.py::test_Path_StripExtension_with_extension`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B1F30: measure the source path, walk back from its end until a dot (which is replaced by the terminator) or a directory separator (which stops the strip without a terminator), then copy the remaining prefix into the caller's buffer.
+- Fixture provenance: tests/native/test_Path_StripExtension.py seeds a 64-byte destination buffer and four source strings: a dotted name, a name without a dot, a directory path with an extension, and a leading dot.
+- Observables compared: eax (the destination buffer pointer) versus retail for all four cases, the destination buffer and the source string, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the stripped path into the caller's buffer
+- Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The size argument is not exercised as a bound: retail's body does not read it, and the fixture always passes a buffer larger than the source.
+- Notes: The decompiled body mixed host pointers with guest addresses in its index arithmetic; the rewrite keeps every offset in guest space through igi_ptr.
+
+### `Mtp_FindChunk` @ `0x004CEAA0`
+
+- Source: `src/misc/Mtp_FindChunk.c`
+- Test: `tests/native/test_Mtp_FindChunk.py::test_Mtp_FindChunk_first_chunk`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004CEAA0: read the byte-swapped total size at file+4, walk the chunk table starting at file+0xC comparing each byte-swapped chunk id with the requested id, return the chunk data pointer (entry+8) on a match, optionally write the byte-swapped chunk size through the out pointer, and stop when the next entry would pass file+8+total.
+- Fixture provenance: tests/native/test_Mtp_FindChunk.py seeds a two-chunk file (ids 0x11223344 and 0x55667788, sizes 0x20 and 0x10, total 0x50) and asks for the first id, the second id and an absent id.
+- Observables compared: eax (the chunk data pointer or null) versus retail for all three cases, the file image and the size out-parameter, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the byte-swapped chunk size through the optional out pointer when a chunk matches
+- Test result: passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The byte-swap is checked on two ids and two sizes only; a chunk whose size is not 4-byte aligned is not seeded.
+- Notes: The inline byte-swap expressions are kept verbatim from retail; the pointer arithmetic moves into guest space so no implicit int-to-pointer conversion remains.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -12358,7 +12382,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2418 retail-evidenced functions; only the entries
+1. Manually inspect the 2420 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

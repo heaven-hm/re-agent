@@ -16,7 +16,7 @@
 #include "misc.h"
 char * Path_StripExtension(char * text, int intValue, const char * text2)
 {
-  rt_native_method_enter(0x004B1F30u, "Path_StripExtension", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)intValue, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)));
+  rt_native_method_enter(0x004B1F30u, "Path_StripExtension", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)));
   uint32_t out_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(text)));
   uint32_t path_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(text2)));
   (void)intValue;

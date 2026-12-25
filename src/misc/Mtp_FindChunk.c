@@ -16,7 +16,7 @@
 #include "misc.h"
 void * Mtp_FindChunk(const void * dataPtr, unsigned int uintValue, unsigned int * uintPtr)
 {
-  rt_native_method_enter(0x004CEAA0u, "Mtp_FindChunk", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)uintValue, (uint64_t)(uint32_t)igi_guest_addr((const void *)(uintPtr)));
+  rt_native_method_enter(0x004CEAA0u, "Mtp_FindChunk", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)(uintValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(uintPtr)));
   uint32_t file_address = igi_guest_addr((const void *)igi_ptr((uintptr_t)(dataPtr)));
   uint32_t item_id = (uint32_t)uintValue;
   uint32_t raw_total = *(uint32_t *)igi_ptr((uintptr_t)(file_address + 4u));
