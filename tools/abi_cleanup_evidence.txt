@@ -836,3 +836,11 @@ RenderMode_Select	0x004B0F30	cdecl	c3 at 0x004B0F61 -- bare `ret`, the mode argu
 Haze_GetVisible	0x004DA180	cdecl	c3 at 0x004DA1C1 -- bare `ret`, two pointer arguments are popped by the caller (void Haze_GetVisible(HazeLayer *** hazeLayerPtrPtr, int * intPtr))
 Controller_Setup	0x00507E90	cdecl	c3 at 0x00507EBD -- bare `ret`, the two argument dwords are popped by the caller (uint32_t Controller_Setup(uint32_t * param1, uint32_t param2))
 LevelTimer_Unregister	0x0051BD40	cdecl	c3 at 0x0051BDA7 -- bare `ret`, the caller pops the one pointer argument (void LevelTimer_Unregister(LevelTimer * levelTimer))
+Stream_Close	0x00495C80	cdecl	c3 (`ret`) at 00495CA8 -- cdecl return with no immediate; the callee pops no arguments
+Texture_SetActiveTMU	0x004B2610	cdecl	c3 (`ret`) at 004B2631 -- cdecl return with no immediate; the callee pops no arguments
+Texture_BeginList	0x004B25B0	cdecl	c3 (`ret`) at 004B25E1 -- cdecl return with no immediate; the callee pops no arguments
+Texture_GetActiveTMU	0x004B2640	cdecl	c3 (`ret`) at 004B2667 -- cdecl return with no immediate; the callee pops no arguments
+Texture_GetTMUs	0x004B2670	cdecl	c3 (`ret`) at 004B269A -- cdecl return with no immediate; the callee pops no arguments
+Iff_FindForm	0x00517890	cdecl	c3 (`ret`) at 005178D4 -- cdecl return with no immediate; the callee pops no arguments
+DynCube_CountSlots	0x004CE530	cdecl	c3 (`ret`) at 004CE5B2 -- cdecl return with no immediate; the callee pops no arguments
+Cabinet_Run	0x00444590	cdecl	c3 (`ret`) at 00444644 -- cdecl return with no immediate; the callee pops no arguments
