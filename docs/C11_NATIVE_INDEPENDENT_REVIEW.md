@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1110 |
-| - oracle bucket | 1110 |
+| VERIFIED (total) | 1114 |
+| - oracle bucket | 1114 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1110 |
+| VERIFIED | 1114 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13396,6 +13396,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal1 = globalData_0058a9c8).
 
+### `ComputerLog_Open` @ `0x004688B0`
+
+- Source: `src/menu/ComputerLog_Open.c`
+- Test: `tests/native/test_ComputerLog_Open.py::test_ComputerLog_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004688B0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x24 and name 0x53F6E4 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BDC98, then registers slot 0 (0x468920 ComputerLog_Create), slot 1 (0x488700 SubLevel_Run), slot 2 (0x468BB0 ComputerLog_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x468BC0 (ComputerLog_Draw). The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerLog_Open.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BDC98, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; these four only register handlers
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerObjectives_Init` @ `0x00468E20`
+
+- Source: `src/menu/ComputerObjectives_Init.c`
+- Test: `tests/native/test_ComputerObjectives_Init.py::test_ComputerObjectives_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00468E20 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x38 and name 0x53F700 to TaskType_New (0x401900) with pool_count 0 (leftover stack zero) and stores the type at 0x5BDD70, then registers slot 0 (0x468E90 ComputerObjectives_Create), slot 1 (0x488700 SubLevel_Run), slot 2 (0x4D3710 Task_Nothing) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x469110 (ComputerObjectives_Draw). The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_ComputerObjectives_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BDD70, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; these four only register handlers
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `GameScreen_Init` @ `0x004851B0`
+
+- Source: `src/core/GameScreen_Init.c`
+- Test: `tests/native/test_GameScreen_Init.py::test_GameScreen_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004851B0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x28 and name 0x540A80 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5C8A28, then registers slot 0 (0x485220 GameScreen_Create), slot 1 (0x488700 SubLevel_Run), slot 2 (0x4D3710 Task_Nothing) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424280 (MenuWindow_Draw). The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_GameScreen_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005C8A28, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; these four only register handlers
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Shadow_Open` @ `0x004E0950`
+
+- Source: `src/misc/Shadow_Open.c`
+- Test: `tests/native/test_Shadow_Open.py::test_Shadow_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004E0950 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x124 and name 0x548740 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x00A5E36C, pushes 0x4E09D0 (Shadow_MagicObjEnterHandler) and calls RigidDynCubeObj_GetEvent2 (0x4C56F0) before TaskType_SetHandler (0x401400), then registers slot 1 (0x4D3710 Task_Nothing) and slot 2 (0x4E09C0 Shadow_Delete) through TaskType_SetHandler2 (0x401530). The decompiled body dropped the enter callback and built the slot types from extraOutVar<<16 | global&0xffff; the body now passes the getter slot and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Shadow_Open.py seeds the root type global 0x0054F928 to 0x0181 and the enter-event byte 0x00547F3E to slot 0x0C, then compares the type global 0x00A5E36C, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0x0C, 1 and 2.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; these four only register handlers
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13498,7 +13546,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2507 retail-evidenced functions; only the entries
+1. Manually inspect the 2511 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
