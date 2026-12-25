@@ -70,6 +70,15 @@ def _chain(chain: int, node: int, owner: int) -> dict[int, bytes]:
     }
 
 
+def _slot_address(index: int) -> int:
+    table_entries = (2, 3)
+    return POOL_BASE + table_entries[index] * POOL_STRIDE
+
+
+def _index_cell(index: int) -> int:
+    return POOL_INDEX_TABLE + _slot_address(index)
+
+
 def _watch() -> dict[int, int]:
     return {
         POOL: 0x20,
@@ -80,6 +89,8 @@ def _watch() -> dict[int, int]:
         SECOND_CHILD: 0x80,
         THIRD_CHILD: 0x80,
         KIDS_EMPTY: 4,
+        _index_cell(0): 4,
+        _index_cell(1): 4,
     }
 
 
@@ -88,6 +99,8 @@ def _mem(index: int) -> dict[int, bytes]:
         POOL: _pool(index),
         POOL_TABLE: struct.pack("<II", 2, 3),
         POOL_INDEX_TABLE: bytes(0x40),
+        _index_cell(0): bytes(4),
+        _index_cell(1): bytes(4),
         POOL_BASE: bytes(0x80),
         TASK: _task(FIRST_CHILD),
         KIDS_EMPTY: bytes(4),
@@ -103,14 +116,22 @@ def _mem(index: int) -> dict[int, bytes]:
     return memory
 
 
-def test_SectorObject_AddChildSpheres_single_child(h) -> None:
-    mem = _mem(1)
+def test_SectorObject_AddChildSpheres_no_child(h) -> None:
+    mem = _mem(0)
     mem[FIRST_CHILD] = _child(0, CHAIN_ONE, KIDS_EMPTY)
     res = h.check("SectorObject_AddChildSpheres", [POOL, TASK], mem=mem, watch=_watch())
     assert res.status == "IDENTICAL"
-    slot = POOL_BASE + 3 * POOL_STRIDE
-    assert struct.unpack("<IIII", h.emu.read(slot, 16)) == (1, 2, 3, 4)
-    assert int.from_bytes(h.emu.read(POOL_INDEX_TABLE + slot, 4), "little") == 1
+    assert int.from_bytes(h.emu.read(POOL + 8, 4), "little") == 0
+
+
+def test_SectorObject_AddChildSpheres_single_processed_child(h) -> None:
+    mem = _mem(1)
+    mem[FIRST_CHILD] = _child(SECOND_CHILD, CHAIN_ONE, KIDS_EMPTY)
+    mem[SECOND_CHILD] = _child(0, CHAIN_TWO, KIDS_EMPTY)
+    res = h.check("SectorObject_AddChildSpheres", [POOL, TASK], mem=mem, watch=_watch())
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<IIII", h.emu.read(_slot_address(1), 16)) == (1, 2, 3, 4)
+    assert int.from_bytes(h.emu.read(_index_cell(1), 4), "little") == 1
     assert int.from_bytes(h.emu.read(POOL + 8, 4), "little") == 2
 
 
@@ -121,8 +142,8 @@ def test_SectorObject_AddChildSpheres_two_of_three_children(h) -> None:
     mem[THIRD_CHILD] = _child(0, CHAIN_ONE, KIDS_EMPTY)
     res = h.check("SectorObject_AddChildSpheres", [POOL, TASK], mem=mem, watch=_watch())
     assert res.status == "IDENTICAL"
-    first_slot = POOL_BASE + 2 * POOL_STRIDE
-    second_slot = POOL_BASE
-    assert struct.unpack("<IIII", h.emu.read(first_slot, 16)) == (1, 2, 3, 4)
-    assert struct.unpack("<IIII", h.emu.read(second_slot, 16)) == (11, 12, 13, 14)
+    assert struct.unpack("<IIII", h.emu.read(_slot_address(0), 16)) == (1, 2, 3, 4)
+    assert struct.unpack("<IIII", h.emu.read(_slot_address(1), 16)) == (11, 12, 13, 14)
+    assert int.from_bytes(h.emu.read(_index_cell(0), 4), "little") == 0
+    assert int.from_bytes(h.emu.read(_index_cell(1), 4), "little") == 1
     assert int.from_bytes(h.emu.read(POOL + 8, 4), "little") == 2
