@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2577,
-  "measured_head": "develop dde0e69c3 + int-to-ptr batch 16",
+  "active": 2585,
+  "measured_head": "1b2401938",
   "measured_at": "2026-12-25",
-  "source": "build/gen/src_dispatch.c from a configure of the branch (Asm_Unescape, WeaponConfigContainer_Create and SoundSysDefParent_Create activated)"
+  "source": "build/gen/src_dispatch.c from a configure of swarm2700/indirect-call-batch16 at 1b2401938 (g_src_compiled_total, g_src_active_total)"
  }
 }
