@@ -1,0 +1,89 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Body_AddForce_copies_the_force_record_into_the_slot_and_counts_it-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333c0000002333333330200000033333333333333333333333333333333"
+     },
+     {
+      "addr": 33554576,
+      "bytes": "010a131c252e374049525b646d767f88919aa3acb5bec7d0"
+     },
+     {
+      "addr": 33554624,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa010a131c252e374049525b646d767f88919aa3acb5bec7d0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9b7cd25f9e9396371ec3b747c15bdfbb0f15bfe330f7d010d13117335278d839",
+   "inputs": {
+    "args": [
+     33554448,
+     33554576
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333c0000002333333330100000033333333333333333333333333333333"
+     },
+     {
+      "addr": 33554576,
+      "bytes": "010a131c252e374049525b646d767f88919aa3acb5bec7d0"
+     },
+     {
+      "addr": 33554624,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Body_AddForce:0",
+    "test_node": "tests/native/test_Body_AddForce.py::test_Body_AddForce_copies_the_force_record_into_the_slot_and_counts_it"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "dfa946d2c3c6cbe27ae87754c006e4f85ce853ae6204e3686dc95d2b62ea4983",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T13:30:07Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "da17d44d161622a65d2497396826c40efdbe598297c15be130b734e802ea8bbc",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@1ebe4bac0"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5164880,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "human",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Body_AddForce(Body * body, BodyForce * bodyForce)",
+  "source": "src/human/Body_AddForce.c",
+  "symbol": "Body_AddForce"
+ }
+}
