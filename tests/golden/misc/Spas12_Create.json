@@ -1,0 +1,91 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Spas12_Create_copies_spas12_identity_from_string-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5505940,
+      "bytes": "535041533132000000000000000000005a"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "0000"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "f07b4700"
+     },
+     {
+      "addr": 11534596,
+      "bytes": "535041533132000000000000000000005a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "53af9a78e4ea617dae2de5569b868f077ef7b031a39b2ca6986aed08cdcda03f",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 5505940,
+      "bytes": "535041533132000000000000000000005a"
+     },
+     {
+      "addr": 6022086,
+      "bytes": "0000"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "f07b4700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Spas12_Create:0",
+    "test_node": "tests/native/test_Spas12_Create.py::test_Spas12_Create_copies_spas12_identity_from_string"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "760b9fb11402bb80e3cf810fece7cb49219fba026620a88659af70399d10b20b",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:03:50Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9591646d18fd72d0cc9376fcf33098d42a979fd304f449c714a758889da2a9f7",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@524d3ff25"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4664480,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void Spas12_Create(Gun * gun)",
+  "source": "src/misc/Spas12_Create.c",
+  "symbol": "Spas12_Create"
+ }
+}
