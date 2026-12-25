@@ -801,6 +801,50 @@ VUMeter_Init	0x004712E0	cdecl	c3 at 0x00471304 -- `ret` with no immediate, cdecl
 Wildcard_Find	0x004B09C0	cdecl	c3 at 0x004B0A0D -- `ret` with no immediate, cdecl (int Wildcard_Find(int * intPtr, int * intPtr2, int * intPtr3, const char * text2, const char * str, int intValue))
 ParamString_Copy	0x004F04D0	cdecl	ret at 0x004F04F9 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 ParamType_New	0x004F19C0	cdecl	jmp at 0x004F19E5 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Body_Reset	0x004EC660	cdecl	c3 at 0x004EC69C -- bare `ret`, the one body pointer is popped by the caller (void Body_Reset(Body * body))
+SoundDefSound_Reset	0x004E8780	cdecl	c3 at 0x004E883A -- bare `ret`, the one sound definition pointer is popped by the caller (void SoundDefSound_Reset(SoundDefSound * soundDefSound))
+SoundDefTriggerOnce_Reset	0x004E99D0	cdecl	c3 at 0x004E9A96 -- bare `ret`, the one sound definition pointer is popped by the caller (void SoundDefTriggerOnce_Reset(SoundDefTriggerOnce * soundDefTriggerOnce))
+Human_LockInput	0x004635B0	cdecl	c3 at 0x004635D9 -- bare `ret`, the one human pointer is popped by the caller (void Human_LockInput(Human * human2))
+StateMachine_Init	0x004EC190	cdecl	c3 at 0x004EC1DF -- bare `ret`, six argument dwords are popped by the caller (uint32_t StateMachine_Init(uint32_t * stateMachine, uint32_t input, int32_t states, int32_t state, uint32_t comboCount, uint32_t combos))
+HumanView_SetCamera	0x004658D0	cdecl	c3 at 0x00465901 -- bare `ret`, three pointer arguments are popped by the caller (void HumanView_SetCamera(HumanView * humanView, const double * pos, const Matrix * rot))
+ControlsMenu_GetKeyValue	0x00423080	cdecl	c3 at 0x00423098 -- bare `ret`, the caller pops the one argument (int ControlsMenu_GetKeyValue(int intValue))
+HumanPlayer_UpdateEarRinging	0x00411240	cdecl	c3 at 0x004112F9 -- `ret` with no immediate, cdecl
+Lexer_Init	0x004C0200	cdecl	c3 at 0x004C0229 -- `ret` with no immediate, cdecl ( * Signature : uint32_t Lexer_Init(uint32_t * lex, uint32_t reader, uint32_t buffer, uint32_t bufsize))
+Keyboard_WinProcCB	0x00490120	cdecl	c3 at 0x00490153 -- `ret` with no immediate, cdecl ( * Signature : uint32_t Keyboard_WinProcCB(uint32_t hwnd, uint32_t message, uint32_t wparam, uint32_t lparam))
+Script_GetArgInt	0x004B8A20	cdecl	c3 at 0x004B8A39 and 0x004B8A4D -- `ret` with no immediate, caller pops the arguments
+AnimData_ArgCount	0x004F3610	cdecl	c3 at 0x004F362C -- `ret` with no immediate, caller pops the arguments
+RocketPod_ParseArgs	0x00427D40	cdecl	c3 at 0x00427D62 -- `ret` with no immediate, caller pops the arguments
+HumanAI_FreeParam	0x00451050	cdecl	c3 at 0x00451074 -- `ret` with no immediate, caller pops the arguments
+Anim_GetId	0x004D64C0	cdecl	c3 at 0x004D64D5 -- `ret` with no immediate, caller pops the arguments
+AreaActivate_Run	0x005048A0	cdecl	c3 (`ret`) at 00504966 -- cdecl return with no immediate; the callee pops no arguments
+SortRender_Add	0x004B72E0	cdecl	c3 at 0x004B7323 -- `ret` with no immediate, cdecl (int32_t SortRender_Add(int32_t entry_value_first, int32_t id_offset_step, int32_t entry_value_last))
+AmbientArea_New	0x0044C830	cdecl	c3 at 0x0044C858 -- bare `ret`, the caller pops the one argument (AmbientArea * AmbientArea_New(void * dataPtr))
+GraphStream_PeekByte	0x004FAA10	cdecl	c3 at 0x004FAA51 -- bare `ret`, caller pops the one argument (int GraphStream_PeekByte(GraphStream * graphStream))
+GraphStream_ReadInt	0x004FA850	cdecl	c3 at 0x004FA884 -- bare `ret`, caller pops the two arguments (char GraphStream_ReadInt(GraphStream * graphStream, int * intPtr))
+GraphStream_WriteInt	0x004FA620	cdecl	c3 at 0x004FA657 -- bare `ret`, caller pops the two arguments (char GraphStream_WriteInt(GraphStream * graphStream, int intValue))
+OffscreenBuffer_AllocPalette	0x0050BE90	cdecl	c3 at 0x0050BF0C -- `ret` with no immediate, cdecl (void OffscreenBuffer_AllocPalette(PaletteDesc * paletteDesc))
+HumanAI_InitEvents	0x0044F380	cdecl	c3 at 0x0044F40F -- `ret` with no immediate, cdecl (void HumanAI_InitEvents(HumanAI * humanAI))
+HumanAI_NewEvent	0x00450520	cdecl	c3 at 0x004505B5 -- `ret` with no immediate, cdecl (AIEvent * HumanAI_NewEvent(HumanAI * humanAI, AIMessage * aiMessage))
+Level_ClearTaskIdTree	0x004F1110	cdecl	c3 at 0x004F1150 -- `ret` with no immediate, cdecl (void Level_ClearTaskIdTree(Task * task2))
+FlatWater_Create	0x0051D840	cdecl	c3 at 0x0051D8AF -- `ret` with no immediate, cdecl (void FlatWater_Create(FlatWater * flatWater))
+HumanCamera_ThirdPersonControlInput	0x00482C30	cdecl	c3 at 0x00482D6C -- `ret` with no immediate, cdecl
+Dirlight_AddVertexLight	0x00526150	cdecl	c3 at 0x0052632C -- `ret` with no immediate, cdecl
+ConditionalSound_Create	0x00425050	cdecl	c3 at 0x004250CB -- bare `ret`, the one sound pointer is popped by the caller (void ConditionalSound_Create(ConditionalSound * conditionalSound))
+Sound_SetListener	0x00496E00	cdecl	c3 at 0x00496E34 -- bare `ret`, three pointer arguments are popped by the caller (void Sound_SetListener(const float * floatPtr, const double * pos, const double * vel))
+StationaryGun_GetMuzzle	0x00475310	cdecl	c3 at 0x0047533A -- bare `ret`, three pointer arguments are popped by the caller (void StationaryGun_GetMuzzle(StatGun * statGun, Vec3d * pos, Matrix * matrix2))
+RenderMode_Select	0x004B0F30	cdecl	c3 at 0x004B0F61 -- bare `ret`, the mode argument is popped by the caller (void RenderMode_Select(int intValue))
+Haze_GetVisible	0x004DA180	cdecl	c3 at 0x004DA1C1 -- bare `ret`, two pointer arguments are popped by the caller (void Haze_GetVisible(HazeLayer *** hazeLayerPtrPtr, int * intPtr))
+Controller_Setup	0x00507E90	cdecl	c3 at 0x00507EBD -- bare `ret`, the two argument dwords are popped by the caller (uint32_t Controller_Setup(uint32_t * param1, uint32_t param2))
+LevelTimer_Unregister	0x0051BD40	cdecl	c3 at 0x0051BDA7 -- bare `ret`, the caller pops the one pointer argument (void LevelTimer_Unregister(LevelTimer * levelTimer))
+Stream_Close	0x00495C80	cdecl	c3 (`ret`) at 00495CA8 -- cdecl return with no immediate; the callee pops no arguments
+Texture_SetActiveTMU	0x004B2610	cdecl	c3 (`ret`) at 004B2631 -- cdecl return with no immediate; the callee pops no arguments
+Texture_BeginList	0x004B25B0	cdecl	c3 (`ret`) at 004B25E1 -- cdecl return with no immediate; the callee pops no arguments
+Texture_GetActiveTMU	0x004B2640	cdecl	c3 (`ret`) at 004B2667 -- cdecl return with no immediate; the callee pops no arguments
+Texture_GetTMUs	0x004B2670	cdecl	c3 (`ret`) at 004B269A -- cdecl return with no immediate; the callee pops no arguments
+Iff_FindForm	0x00517890	cdecl	c3 (`ret`) at 005178D4 -- cdecl return with no immediate; the callee pops no arguments
+DynCube_CountSlots	0x004CE530	cdecl	c3 (`ret`) at 004CE5B2 -- cdecl return with no immediate; the callee pops no arguments
+Cabinet_Run	0x00444590	cdecl	c3 (`ret`) at 00444644 -- cdecl return with no immediate; the callee pops no arguments
+Path_SkipDevice	0x004B1E70	cdecl	ret at 0x004B1E81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 AIFunction_GetAlarmTriggerID	0x0044E3F0	cdecl	c3 at 0x0044E42E -- `ret` with no immediate, cdecl
 AIFunction_GetAlarmControlID	0x0044E430	cdecl	c3 at 0x0044E46E -- `ret` with no immediate, cdecl
 AIFunction_GetAlarmAccess	0x0044E470	cdecl	c3 at 0x0044E4AE -- `ret` with no immediate, cdecl

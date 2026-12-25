@@ -15,17 +15,21 @@
  */
 #include "graphstream.h"
 
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
+
 char GraphStream_WriteInt(GraphStream * graphStream, int intValue)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(graphStream));
+  rt_native_method_enter(0x004FA620u, "GraphStream_WriteInt", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(graphStream)), (uint64_t)(uint32_t)(intValue));
+  uint32_t stream = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((graphStream)))));
+  uint32_t fileHandle = *((uint32_t *)igi_ptr((uintptr_t)(stream + 4)));
   uint32_t value = (uint32_t)(intValue);
-  uint8_t localVar_8;
-  uint32_t localVar_7;
+  uint32_t writeBlock;
 
-  localVar_8 = 5;
-  localVar_7 = value;
-  File_Flush(*(uint32_t *)(text + 4));
-  File_Write(*(uint32_t *)(text + 4),&localVar_8,5);
+  /* Retail writes a five byte record: tag 5, then the value little-endian. */
+  writeBlock = scratch_alloc(8, 4);
+  *((uint8_t *)igi_ptr((uintptr_t)(writeBlock))) = 5;
+  *((uint32_t *)igi_ptr((uintptr_t)(writeBlock + 1))) = value;
+  File_Flush(((int32_t *)igi_ptr((uintptr_t)((fileHandle)))));
+  File_Write(((int32_t *)igi_ptr((uintptr_t)((fileHandle)))), writeBlock, 5);
   return (char)(1);
-
 }

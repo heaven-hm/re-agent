@@ -1,243 +1,211 @@
 {
-  "module": "iff",
-  "functions": {
-    "Iff_FindChunk": {
-      "address": "00517940",
-      "parameters": [
-        {
-          "index": 1,
-          "original": "intValue",
-          "type": "int",
-          "name": "wanted_id"
-        }
-      ],
-      "locals": [
-        {
-          "index": 0,
-          "original": "form_address",
-          "type": "int32_t",
-          "name": "form_address"
-        },
-        {
-          "index": 1,
-          "original": "chunk_id",
-          "type": "int32_t",
-          "name": "chunk_id"
-        },
-        {
-          "index": 2,
-          "original": "chunk",
-          "type": "uint32_t",
-          "name": "chunk"
-        }
-      ],
-      "body_digest": "9a4847ebcf091756028f05fe1d2bae065b3588df3cca2cff45c6ff1fc9d90ade"
-    },
-    "Iff_FindForm": {
-      "address": "00517890",
-      "parameters": [
-        {
-          "index": 1,
-          "original": "intValue",
-          "type": "int",
-          "name": "wanted_type"
-        }
-      ],
-      "locals": [
-        {
-          "index": 0,
-          "original": "num",
-          "type": "uint32_t *",
-          "name": "node"
-        },
-        {
-          "index": 1,
-          "original": "type",
-          "type": "int32_t",
-          "name": "form_type"
-        },
-        {
-          "index": 2,
-          "original": "uintPtr1",
-          "type": "uint32_t *",
-          "name": "found_form"
-        }
-      ],
-      "body_digest": "e4c8beb9d20e15e87b7ff51001a886530696de97ed9d3da8eea436b5ac5ea8a1"
-    },
-    "Iff_FindNextChunk": {
-      "address": "00517980",
-      "parameters": [
-        {
-          "index": 1,
-          "original": "intValue",
-          "type": "int",
-          "name": "wanted_id"
-        }
-      ],
-      "locals": [
-        {
-          "index": 0,
-          "original": "node_address",
-          "type": "int32_t",
-          "name": "node_address"
-        },
-        {
-          "index": 1,
-          "original": "chunk_id",
-          "type": "int32_t",
-          "name": "chunk_id"
-        }
-      ],
-      "body_digest": "3cd4a90b36e16d8d8007df96c4463de15c7dd6681e8458ad539a7719da21954b"
-    },
-    "Iff_FindNextForm": {
-      "address": "005178E0",
-      "parameters": [
-        {
-          "index": 1,
-          "original": "intValue",
-          "type": "int",
-          "name": "wanted_type"
-        }
-      ],
-      "locals": [
-        {
-          "index": 0,
-          "original": "num",
-          "type": "uint32_t *",
-          "name": "node"
-        },
-        {
-          "index": 1,
-          "original": "type",
-          "type": "int32_t",
-          "name": "form_type"
-        },
-        {
-          "index": 2,
-          "original": "uintPtr1",
-          "type": "uint32_t *",
-          "name": "found_form"
-        }
-      ],
-      "body_digest": "2c3e51b48e9e889056bd9fddafe46c280c07ec0d611820f84c2da2ca0eb352e4"
-    },
-    "Iff_Free": {
-      "address": "00517840",
-      "locals": [
-        {
-          "index": 0,
-          "original": "num",
-          "type": "uint32_t *",
-          "name": "node"
-        },
-        {
-          "index": 1,
-          "original": "uintPtr1",
-          "type": "uint32_t *",
-          "name": "next_node"
-        }
-      ],
-      "body_digest": "abb8dea8d05b19d746fe73de5c8e7dd7db5dddcc18bd5c7a4c1bf41764dece60"
-    },
-    "Iff_Parse": {
-      "address": "00517A00",
-      "locals": [
-        {
-          "index": 0,
-          "original": "data",
-          "type": "uint32_t",
-          "name": "blob_address"
-        },
-        {
-          "index": 1,
-          "original": "intValue1",
-          "type": "int32_t",
-          "name": "first_tag"
-        },
-        {
-          "index": 2,
-          "original": "uintValue2",
-          "type": "uint32_t",
-          "name": "root_node"
-        }
-      ],
-      "body_digest": "6ea6672f616a7f1a04e7d0f134ab0694496a3d66a71eefaebc69cfca4b9e30a1"
-    },
-    "Iff_ParseList": {
-      "address": "00517A30",
-      "parameters": [
-        {
-          "index": 1,
-          "original": "intValue",
-          "type": "int",
-          "name": "blob_size"
-        }
-      ],
-      "locals": [
-        {
-          "index": 0,
-          "original": "data",
-          "type": "uint32_t *",
-          "name": "blob"
-        },
-        {
-          "index": 1,
-          "original": "size",
-          "type": "int32_t",
-          "name": "size_limit"
-        },
-        {
-          "index": 2,
-          "original": "parent",
-          "type": "uint32_t",
-          "name": "parent_node"
-        },
-        {
-          "index": 3,
-          "original": "intValue1",
-          "type": "int32_t",
-          "name": "data_offset"
-        },
-        {
-          "index": 4,
-          "original": "intValue2",
-          "type": "int32_t",
-          "name": "chunk_tag"
-        },
-        {
-          "index": 5,
-          "original": "alloc",
-          "type": "uint32_t *",
-          "name": "node"
-        },
-        {
-          "index": 6,
-          "original": "uintValue4",
-          "type": "uint32_t",
-          "name": "chunk_size"
-        },
-        {
-          "index": 7,
-          "original": "uintValue5",
-          "type": "uint32_t",
-          "name": "offset"
-        },
-        {
-          "index": 8,
-          "original": "uintPtr6",
-          "type": "uint32_t *",
-          "name": "link_slot"
-        },
-        {
-          "index": 9,
-          "original": "localVar_4",
-          "type": "uint32_t *",
-          "name": "first_node"
-        }
-      ],
-      "body_digest": "906f528848db86d262c99021559da4f438598d4054f69c8b45f9f64820dd6616"
+ "module": "iff",
+ "functions": {
+  "Iff_FindChunk": {
+   "address": "00517940",
+   "parameters": [
+    {
+     "index": 1,
+     "original": "intValue",
+     "type": "int",
+     "name": "wanted_id"
     }
+   ],
+   "locals": [
+    {
+     "index": 0,
+     "original": "form_address",
+     "type": "int32_t",
+     "name": "form_address"
+    },
+    {
+     "index": 1,
+     "original": "chunk_id",
+     "type": "int32_t",
+     "name": "chunk_id"
+    },
+    {
+     "index": 2,
+     "original": "chunk",
+     "type": "uint32_t",
+     "name": "chunk"
+    }
+   ],
+   "body_digest": "9a4847ebcf091756028f05fe1d2bae065b3588df3cca2cff45c6ff1fc9d90ade"
+  },
+  "Iff_FindNextChunk": {
+   "address": "00517980",
+   "parameters": [
+    {
+     "index": 1,
+     "original": "intValue",
+     "type": "int",
+     "name": "wanted_id"
+    }
+   ],
+   "locals": [
+    {
+     "index": 0,
+     "original": "node_address",
+     "type": "int32_t",
+     "name": "node_address"
+    },
+    {
+     "index": 1,
+     "original": "chunk_id",
+     "type": "int32_t",
+     "name": "chunk_id"
+    }
+   ],
+   "body_digest": "3cd4a90b36e16d8d8007df96c4463de15c7dd6681e8458ad539a7719da21954b"
+  },
+  "Iff_FindNextForm": {
+   "address": "005178E0",
+   "parameters": [
+    {
+     "index": 1,
+     "original": "intValue",
+     "type": "int",
+     "name": "wanted_type"
+    }
+   ],
+   "locals": [
+    {
+     "index": 0,
+     "original": "num",
+     "type": "uint32_t *",
+     "name": "node"
+    },
+    {
+     "index": 1,
+     "original": "type",
+     "type": "int32_t",
+     "name": "form_type"
+    },
+    {
+     "index": 2,
+     "original": "uintPtr1",
+     "type": "uint32_t *",
+     "name": "found_form"
+    }
+   ],
+   "body_digest": "2c3e51b48e9e889056bd9fddafe46c280c07ec0d611820f84c2da2ca0eb352e4"
+  },
+  "Iff_Free": {
+   "address": "00517840",
+   "locals": [
+    {
+     "index": 0,
+     "original": "num",
+     "type": "uint32_t *",
+     "name": "node"
+    },
+    {
+     "index": 1,
+     "original": "uintPtr1",
+     "type": "uint32_t *",
+     "name": "next_node"
+    }
+   ],
+   "body_digest": "abb8dea8d05b19d746fe73de5c8e7dd7db5dddcc18bd5c7a4c1bf41764dece60"
+  },
+  "Iff_Parse": {
+   "address": "00517A00",
+   "locals": [
+    {
+     "index": 0,
+     "original": "data",
+     "type": "uint32_t",
+     "name": "blob_address"
+    },
+    {
+     "index": 1,
+     "original": "intValue1",
+     "type": "int32_t",
+     "name": "first_tag"
+    },
+    {
+     "index": 2,
+     "original": "uintValue2",
+     "type": "uint32_t",
+     "name": "root_node"
+    }
+   ],
+   "body_digest": "6ea6672f616a7f1a04e7d0f134ab0694496a3d66a71eefaebc69cfca4b9e30a1"
+  },
+  "Iff_ParseList": {
+   "address": "00517A30",
+   "parameters": [
+    {
+     "index": 1,
+     "original": "intValue",
+     "type": "int",
+     "name": "blob_size"
+    }
+   ],
+   "locals": [
+    {
+     "index": 0,
+     "original": "data",
+     "type": "uint32_t *",
+     "name": "blob"
+    },
+    {
+     "index": 1,
+     "original": "size",
+     "type": "int32_t",
+     "name": "size_limit"
+    },
+    {
+     "index": 2,
+     "original": "parent",
+     "type": "uint32_t",
+     "name": "parent_node"
+    },
+    {
+     "index": 3,
+     "original": "intValue1",
+     "type": "int32_t",
+     "name": "data_offset"
+    },
+    {
+     "index": 4,
+     "original": "intValue2",
+     "type": "int32_t",
+     "name": "chunk_tag"
+    },
+    {
+     "index": 5,
+     "original": "alloc",
+     "type": "uint32_t *",
+     "name": "node"
+    },
+    {
+     "index": 6,
+     "original": "uintValue4",
+     "type": "uint32_t",
+     "name": "chunk_size"
+    },
+    {
+     "index": 7,
+     "original": "uintValue5",
+     "type": "uint32_t",
+     "name": "offset"
+    },
+    {
+     "index": 8,
+     "original": "uintPtr6",
+     "type": "uint32_t *",
+     "name": "link_slot"
+    },
+    {
+     "index": 9,
+     "original": "localVar_4",
+     "type": "uint32_t *",
+     "name": "first_node"
+    }
+   ],
+   "body_digest": "906f528848db86d262c99021559da4f438598d4054f69c8b45f9f64820dd6616"
   }
+ }
 }
