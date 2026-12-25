@@ -93,19 +93,37 @@
       ],
       "locals": [
         {
-          "index": 4,
-          "original": "intValue2",
-          "type": "int32_t",
-          "name": "word_count"
+          "index": 0,
+          "original": "position",
+          "type": "const uint32_t *",
+          "name": "position"
         },
         {
-          "index": 5,
-          "original": "uintPtr3",
-          "type": "uint32_t *",
-          "name": "entry_cursor"
+          "index": 1,
+          "original": "color",
+          "type": "const uint32_t *",
+          "name": "color"
+        },
+        {
+          "index": 2,
+          "original": "range",
+          "type": "uint32_t",
+          "name": "range_bits"
+        },
+        {
+          "index": 3,
+          "original": "entryOffset",
+          "type": "int32_t",
+          "name": "entry_offset"
+        },
+        {
+          "index": 4,
+          "original": "wordIndex",
+          "type": "uint32_t",
+          "name": "word_index"
         }
       ],
-      "body_digest": "9596b72c0f6c8a2e924d3bc7fa5abc645d91ad13b5bf33a737fbc0ae84b9b07f"
+      "body_digest": "8ba50de657c8ea08765eaed4ccc577d90c8f3ed1204e0dafbbb83ea4280157dc"
     },
     "Light_PushSpot": {
       "address": "004DA950",
