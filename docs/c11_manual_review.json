@@ -11886,6 +11886,69 @@
    "test_node": "tests/native/test_MenuItemTask_Close.py::test_MenuItemTask_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "MenuItemTask_ForwardList": {
+   "accepted": true,
+   "fixture_provenance": "Seeds MenuItemTask_GetListEvent at 0x0054E70B, masks the event with 0xff, and points the 0x00A96AE0 slot at a faked two-argument active native; the second argument is a fixed 0x00400000.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "the handler receives the list-head pointer and the caller data pointer, in that order; an empty list calls nothing."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00505510: 00505510  8b442404                 mov eax, dword ptr [esp + 4]; 00505514  56                       push esi; 00505515  8b7008                   mov esi, dword ptr [eax + 8]; 00505518  833e00                   cmp dword ptr [esi], 0; 0050551b  7472                     je 0x50558f; 0050551d  85f6                     test esi, esi; 0050551f  746e                     je 0x50558f; 00505521  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00505527  57                       push edi; 00505528  8b7c2410                 mov edi, dword ptr [esp + 0x10]; 0050552c  8b16                     mov edx, dword ptr [esi]; 0050552e  85d2                     test edx, edx; 00505530  740a                     je 0x50553c; 00505532  8b02                     mov eax, dword ptr [edx]; 00505534  f7d8                     neg eax; 00505536  1bc0                     sbb eax, eax; 00505538  23c2                     and eax, edx; 0050553a  eb02                     jmp 0x50553e; 0050553c  33c0                     xor eax, eax; 0050553e  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 00505545  41                       inc ecx; 00505546  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 0050554c  e89ff8ffff               call 0x504df0; 00505551  25ff000000               and eax, 0xff; 00505556  33d2                     xor edx, edx; 00505558  668b561c                 mov dx, word ptr [esi + 0x1c]; 0050555c  8d0c40                   lea ecx, [eax + eax*2]; 0050555f  c1e107                   shl ecx, 7; 00505562  03ca                     add ecx, edx; 00505564  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 0050556b  85c0                     test eax, eax; 0050556d  7407                     je 0x505576; 0050556f  57                       push edi; 00505570  56                       push esi; 00505571  ffd0                     call eax; 00505573  83c408                   add esp, 8; 00505576  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 0050557c  49                       dec ecx; 0050557d  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00505583  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 0050558a  85f6                     test esi, esi; 0050558c  759e                     jne 0x50552c; 0050558e  5f                       pop edi; 0050558f  5e                       pop esi; 00505590  c3                       ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuItemTask_ForwardList.py::test_MenuItemTask_ForwardList_forwards_to_the_event_handler",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
+  "MenuItemTask_ForwardSyncEvent0": {
+   "accepted": true,
+   "fixture_provenance": "Seeds Sync_GetEvent0 at 0x0054E830, masks the event with 0xff, and points the 0x00A96AE0 slot at a faked two-argument active native; the second argument is a fixed 0x00400000.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "the handler receives the list-head pointer and the caller data pointer, in that order; an empty list calls nothing."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00505480: 00505480  8b442404                 mov eax, dword ptr [esp + 4]; 00505484  56                       push esi; 00505485  8b7008                   mov esi, dword ptr [eax + 8]; 00505488  833e00                   cmp dword ptr [esi], 0; 0050548b  7472                     je 0x5054ff; 0050548d  85f6                     test esi, esi; 0050548f  746e                     je 0x5054ff; 00505491  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00505497  57                       push edi; 00505498  8b7c2410                 mov edi, dword ptr [esp + 0x10]; 0050549c  8b16                     mov edx, dword ptr [esi]; 0050549e  85d2                     test edx, edx; 005054a0  740a                     je 0x5054ac; 005054a2  8b02                     mov eax, dword ptr [edx]; 005054a4  f7d8                     neg eax; 005054a6  1bc0                     sbb eax, eax; 005054a8  23c2                     and eax, edx; 005054aa  eb02                     jmp 0x5054ae; 005054ac  33c0                     xor eax, eax; 005054ae  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 005054b5  41                       inc ecx; 005054b6  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 005054bc  e89f3a0000               call 0x508f60; 005054c1  25ff000000               and eax, 0xff; 005054c6  33d2                     xor edx, edx; 005054c8  668b561c                 mov dx, word ptr [esi + 0x1c]; 005054cc  8d0c40                   lea ecx, [eax + eax*2]; 005054cf  c1e107                   shl ecx, 7; 005054d2  03ca                     add ecx, edx; 005054d4  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 005054db  85c0                     test eax, eax; 005054dd  7407                     je 0x5054e6; 005054df  57                       push edi; 005054e0  56                       push esi; 005054e1  ffd0                     call eax; 005054e3  83c408                   add esp, 8; 005054e6  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 005054ec  49                       dec ecx; 005054ed  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 005054f3  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 005054fa  85f6                     test esi, esi; 005054fc  759e                     jne 0x50549c; 005054fe  5f                       pop edi; 005054ff  5e                       pop esi; 00505500  c3                       ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuItemTask_ForwardSyncEvent0.py::test_MenuItemTask_ForwardSyncEvent0_forwards_to_the_event_handler",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
+  "MenuItemTask_ForwardSyncEvent1": {
+   "accepted": true,
+   "fixture_provenance": "Seeds Sync_GetEvent1 at 0x0054E831, masks the event with 0xff, and points the 0x00A96AE0 slot at a faked two-argument active native; the second argument is a fixed 0x00400000.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "the handler receives the list-head pointer and the caller data pointer, in that order; an empty list calls nothing."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x005053F0: 005053f0  8b442404                 mov eax, dword ptr [esp + 4]; 005053f4  56                       push esi; 005053f5  8b7008                   mov esi, dword ptr [eax + 8]; 005053f8  833e00                   cmp dword ptr [esi], 0; 005053fb  7472                     je 0x50546f; 005053fd  85f6                     test esi, esi; 005053ff  746e                     je 0x50546f; 00505401  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00505407  57                       push edi; 00505408  8b7c2410                 mov edi, dword ptr [esp + 0x10]; 0050540c  8b16                     mov edx, dword ptr [esi]; 0050540e  85d2                     test edx, edx; 00505410  740a                     je 0x50541c; 00505412  8b02                     mov eax, dword ptr [edx]; 00505414  f7d8                     neg eax; 00505416  1bc0                     sbb eax, eax; 00505418  23c2                     and eax, edx; 0050541a  eb02                     jmp 0x50541e; 0050541c  33c0                     xor eax, eax; 0050541e  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 00505425  41                       inc ecx; 00505426  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 0050542c  e83f3b0000               call 0x508f70; 00505431  25ff000000               and eax, 0xff; 00505436  33d2                     xor edx, edx; 00505438  668b561c                 mov dx, word ptr [esi + 0x1c]; 0050543c  8d0c40                   lea ecx, [eax + eax*2]; 0050543f  c1e107                   shl ecx, 7; 00505442  03ca                     add ecx, edx; 00505444  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 0050544b  85c0                     test eax, eax; 0050544d  7407                     je 0x505456; 0050544f  57                       push edi; 00505450  56                       push esi; 00505451  ffd0                     call eax; 00505453  83c408                   add esp, 8; 00505456  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 0050545c  49                       dec ecx; 0050545d  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00505463  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 0050546a  85f6                     test esi, esi; 0050546c  759e                     jne 0x50540c; 0050546e  5f                       pop edi; 0050546f  5e                       pop esi; 00505470  c3                       ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuItemTask_ForwardSyncEvent1.py::test_MenuItemTask_ForwardSyncEvent1_forwards_to_the_event_handler",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
   "MenuItemTask_New": {
    "accepted": true,
    "fixture_provenance": "The fixture seeds a task-type table entry at 0x00AF5EE4 + type*0x30 and the type word the constructor reads, calls it with a null parent, and asserts the allocated task's fields; each side allocates from its own heap, so eax is a pointer and the test compares the block's contents instead of the address.",
@@ -12401,6 +12464,90 @@
    "source_inspected": true,
    "test_node": "tests/native/test_MenuText_Shutdown.py::test_MenuText_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "MenuWindow_Draw": {
+   "accepted": true,
+   "fixture_provenance": "Seeds Screen_GetDrawEvent at 0x005488C8 with a non-zero event index, the 0x00A96AE0 handler slot for that event and head index 3 with a faked active native, plus a head node whose next pointer is a terminal node.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "the handler receives the list-head pointer; an empty list (head[0] == 0) calls nothing."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424280: 00424280  8b442404                 mov eax, dword ptr [esp + 4]; 00424284  56                       push esi; 00424285  8b7008                   mov esi, dword ptr [eax + 8]; 00424288  833e00                   cmp dword ptr [esi], 0; 0042428b  7466                     je 0x4242f3; 0042428d  85f6                     test esi, esi; 0042428f  7462                     je 0x4242f3; 00424291  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00424297  8b16                     mov edx, dword ptr [esi]; 00424299  85d2                     test edx, edx; 0042429b  740a                     je 0x4242a7; 0042429d  8b02                     mov eax, dword ptr [edx]; 0042429f  f7d8                     neg eax; 004242a1  1bc0                     sbb eax, eax; 004242a3  23c2                     and eax, edx; 004242a5  eb02                     jmp 0x4242a9; 004242a7  33c0                     xor eax, eax; 004242a9  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 004242b0  41                       inc ecx; 004242b1  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004242b7  e874320c00               call 0x4e7530; 004242bc  8d0c40                   lea ecx, [eax + eax*2]; 004242bf  33d2                     xor edx, edx; 004242c1  668b561c                 mov dx, word ptr [esi + 0x1c]; 004242c5  c1e107                   shl ecx, 7; 004242c8  03ca                     add ecx, edx; 004242ca  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 004242d1  85c0                     test eax, eax; 004242d3  7406                     je 0x4242db; 004242d5  56                       push esi; 004242d6  ffd0                     call eax; 004242d8  83c404                   add esp, 4; 004242db  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 004242e1  49                       dec ecx; 004242e2  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004242e8  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 004242ef  85f6                     test esi, esi; 004242f1  75a4                     jne 0x424297; 004242f3  5e                       pop esi; 004242f4  c3                       ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuWindow_Draw.py::test_MenuWindow_Draw_forwards_to_the_event_handler",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
+  "MenuWindow_ForwardLoad": {
+   "accepted": true,
+   "fixture_provenance": "Seeds MenuWindow_GetLoadEvent at 0x0053B914, the 0x00A96AE0 handler slot and a head/node list as for MenuWindow_Draw.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "the handler receives the list-head pointer; an empty list calls nothing."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424300: 00424300  8b442404                 mov eax, dword ptr [esp + 4]; 00424304  56                       push esi; 00424305  8b7008                   mov esi, dword ptr [eax + 8]; 00424308  833e00                   cmp dword ptr [esi], 0; 0042430b  7466                     je 0x424373; 0042430d  85f6                     test esi, esi; 0042430f  7462                     je 0x424373; 00424311  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00424317  8b16                     mov edx, dword ptr [esi]; 00424319  85d2                     test edx, edx; 0042431b  740a                     je 0x424327; 0042431d  8b02                     mov eax, dword ptr [edx]; 0042431f  f7d8                     neg eax; 00424321  1bc0                     sbb eax, eax; 00424323  23c2                     and eax, edx; 00424325  eb02                     jmp 0x424329; 00424327  33c0                     xor eax, eax; 00424329  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 00424330  41                       inc ecx; 00424331  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00424337  e834050000               call 0x424870; 0042433c  8d0c40                   lea ecx, [eax + eax*2]; 0042433f  33d2                     xor edx, edx; 00424341  668b561c                 mov dx, word ptr [esi + 0x1c]; 00424345  c1e107                   shl ecx, 7; 00424348  03ca                     add ecx, edx; 0042434a  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 00424351  85c0                     test eax, eax; 00424353  7406                     je 0x42435b; 00424355  56                       push esi; 00424356  ffd0                     call eax; 00424358  83c404                   add esp, 4; 0042435b  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00424361  49                       dec ecx; 00424362  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 00424368  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 0042436f  85f6                     test esi, esi; 00424371  75a4                     jne 0x424317; 00424373  5e                       pop esi; 00424374  c3                       ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuWindow_ForwardLoad.py::test_MenuWindow_ForwardLoad_forwards_to_the_event_handler",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
+  "MenuWindow_ForwardSave": {
+   "accepted": true,
+   "fixture_provenance": "Seeds MenuWindow_GetSaveEvent at 0x0053B918, the 0x00A96AE0 handler slot and a head/node list; the task object is the MenuWindow_ForwardSave Task argument.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "the handler receives the list-head pointer; an empty list calls nothing."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0041A120: 0041a120  8b442404                 mov eax, dword ptr [esp + 4]; 0041a124  56                       push esi; 0041a125  8b7008                   mov esi, dword ptr [eax + 8]; 0041a128  833e00                   cmp dword ptr [esi], 0; 0041a12b  7466                     je 0x41a193; 0041a12d  85f6                     test esi, esi; 0041a12f  7462                     je 0x41a193; 0041a131  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 0041a137  8b16                     mov edx, dword ptr [esi]; 0041a139  85d2                     test edx, edx; 0041a13b  740a                     je 0x41a147; 0041a13d  8b02                     mov eax, dword ptr [edx]; 0041a13f  f7d8                     neg eax; 0041a141  1bc0                     sbb eax, eax; 0041a143  23c2                     and eax, edx; 0041a145  eb02                     jmp 0x41a149; 0041a147  33c0                     xor eax, eax; 0041a149  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 0041a150  41                       inc ecx; 0041a151  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 0041a157  e824a70000               call 0x424880; 0041a15c  8d0c40                   lea ecx, [eax + eax*2]; 0041a15f  33d2                     xor edx, edx; 0041a161  668b561c                 mov dx, word ptr [esi + 0x1c]; 0041a165  c1e107                   shl ecx, 7; 0041a168  03ca                     add ecx, edx; 0041a16a  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 0041a171  85c0                     test eax, eax; 0041a173  7406                     je 0x41a17b; 0041a175  56                       push esi; 0041a176  ffd0                     call eax; 0041a178  83c404                   add esp, 4; 0041a17b  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 0041a181  49                       dec ecx; 0041a182  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 0041a188  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 0041a18f  85f6                     test esi, esi; 0041a191  75a4                     jne 0x41a137; 0041a193  5e                       pop esi; 0041a194  c3                       ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuWindow_ForwardSave.py::test_MenuWindow_ForwardSave_forwards_to_the_event_handler",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
+  "MenuWindow_ForwardUpdateText": {
+   "accepted": true,
+   "fixture_provenance": "Seeds MenuWindow_GetUpdateTextEvent at 0x0053B91C, the 0x00A96AE0 handler slot and a head/node list.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "the handler receives the list-head pointer; an empty list calls nothing."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00424380: 00424380  8b442404                 mov eax, dword ptr [esp + 4]; 00424384  56                       push esi; 00424385  8b7008                   mov esi, dword ptr [eax + 8]; 00424388  833e00                   cmp dword ptr [esi], 0; 0042438b  7466                     je 0x4243f3; 0042438d  85f6                     test esi, esi; 0042438f  7462                     je 0x4243f3; 00424391  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 00424397  8b16                     mov edx, dword ptr [esi]; 00424399  85d2                     test edx, edx; 0042439b  740a                     je 0x4243a7; 0042439d  8b02                     mov eax, dword ptr [edx]; 0042439f  f7d8                     neg eax; 004243a1  1bc0                     sbb eax, eax; 004243a3  23c2                     and eax, edx; 004243a5  eb02                     jmp 0x4243a9; 004243a7  33c0                     xor eax, eax; 004243a9  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 004243b0  41                       inc ecx; 004243b1  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004243b7  e8d4040000               call 0x424890; 004243bc  8d0c40                   lea ecx, [eax + eax*2]; 004243bf  33d2                     xor edx, edx; 004243c1  668b561c                 mov dx, word ptr [esi + 0x1c]; 004243c5  c1e107                   shl ecx, 7; 004243c8  03ca                     add ecx, edx; 004243ca  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 004243d1  85c0                     test eax, eax; 004243d3  7406                     je 0x4243db; 004243d5  56                       push esi; 004243d6  ffd0                     call eax; 004243d8  83c404                   add esp, 4; 004243db  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 004243e1  49                       dec ecx; 004243e2  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004243e8  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 004243ef  85f6                     test esi, esi; 004243f1  75a4                     jne 0x424397; 004243f3  5e                       pop esi; 004243f4  c3                       ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuWindow_ForwardUpdateText.py::test_MenuWindow_ForwardUpdateText_forwards_to_the_event_handler",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
   "MenuWindow_New": {
    "accepted": true,
@@ -17296,6 +17443,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_SoundDefGraph_SetVolume.py::test_SoundDefGraph_SetVolume_accepts_nonnegative_and_skips_negative",
    "test_result": ""
+  },
+  "SoundDefGroup_GetDuration": {
+   "accepted": true,
+   "fixture_provenance": "Seeds gSoundDurationEvent at 0x0054881A with a non-0xFF event byte (avoiding TaskEvent_Alloc), masks it with 0xff, and points the 0x00A96AE0 slot at a faked two-argument active native.",
+   "limitations": [
+    "Recorded from the dedicated differential fixture on this head."
+   ],
+   "notes": "The body replaces the decompiler CodePointer table/vtable call with igi_guest_code_pointer() + igi_call_guest() (or a direct recursive call where the decompiler rendered self-recursion as an indirect call).",
+   "observables": [
+    "the handler receives the list-head pointer and the caller data pointer, in that order; an empty list calls nothing."
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004EB9C0: 004eb9c0  8b442404                 mov eax, dword ptr [esp + 4]; 004eb9c4  56                       push esi; 004eb9c5  8b7008                   mov esi, dword ptr [eax + 8]; 004eb9c8  833e00                   cmp dword ptr [esi], 0; 004eb9cb  7472                     je 0x4eba3f; 004eb9cd  85f6                     test esi, esi; 004eb9cf  746e                     je 0x4eba3f; 004eb9d1  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 004eb9d7  57                       push edi; 004eb9d8  8b7c2410                 mov edi, dword ptr [esp + 0x10]; 004eb9dc  8b16                     mov edx, dword ptr [esi]; 004eb9de  85d2                     test edx, edx; 004eb9e0  740a                     je 0x4eb9ec; 004eb9e2  8b02                     mov eax, dword ptr [edx]; 004eb9e4  f7d8                     neg eax; 004eb9e6  1bc0                     sbb eax, eax; 004eb9e8  23c2                     and eax, edx; 004eb9ea  eb02                     jmp 0x4eb9ee; 004eb9ec  33c0                     xor eax, eax; 004eb9ee  89048de0a6af00           mov dword ptr [ecx*4 + 0xafa6e0], eax; 004eb9f5  41                       inc ecx; 004eb9f6  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004eb9fc  e80fadffff               call 0x4e6710; 004eba01  25ff000000               and eax, 0xff; 004eba06  33d2                     xor edx, edx; 004eba08  668b561c                 mov dx, word ptr [esi + 0x1c]; 004eba0c  8d0c40                   lea ecx, [eax + eax*2]; 004eba0f  c1e107                   shl ecx, 7; 004eba12  03ca                     add ecx, edx; 004eba14  8b048de06aa900           mov eax, dword ptr [ecx*4 + 0xa96ae0]; 004eba1b  85c0                     test eax, eax; 004eba1d  7407                     je 0x4eba26; 004eba1f  57                       push edi; 004eba20  56                       push esi; 004eba21  ffd0                     call eax; 004eba23  83c408                   add esp, 8; 004eba26  8b0de0a7af00             mov ecx, dword ptr [0xafa7e0]; 004eba2c  49                       dec ecx; 004eba2d  890de0a7af00             mov dword ptr [0xafa7e0], ecx; 004eba33  8b348de0a6af00           mov esi, dword ptr [ecx*4 + 0xafa6e0]; 004eba3a  85f6                     test esi, esi; 004eba3c  759e                     jne 0x4eb9dc; 004eba3e  5f                       pop edi; 004eba3f  5e                       pop esi; 004eba40  c3                       ret.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
+   "side_effects": [
+    "walks the +8 list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler with two arguments through igi_call_guest."
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_SoundDefGroup_GetDuration.py::test_SoundDefGroup_GetDuration_forwards_to_the_event_handler",
+   "test_result": "2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
   "SoundDefGroup_Info": {
    "accepted": true,
