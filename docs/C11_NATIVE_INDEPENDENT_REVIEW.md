@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 871 |
-| - oracle bucket | 871 |
+| VERIFIED (total) | 872 |
+| - oracle bucket | 872 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 871 |
+| VERIFIED | 872 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10528,6 +10528,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One seeded controller is swept.
 - Notes: 
 
+### `LevelTimer_Unregister` @ `0x0051BD40`
+
+- Source: `src/core/LevelTimer_Unregister.c`
+- Test: `tests/native/test_LevelTimer_Unregister.py::test_LevelTimer_Unregister_removes_run_and_tick_symbols`
+- Oracle provenance: Retail reserves a 0xc0 frame (0051bd40 sub esp, 0xc0; 0051bd46 lea eax, [esp]; 0051bd4b mov esi, [esp+0xc8]; 0051bd54 call 0x4f1270 Task_GetName; 0051bd68 mov byte ptr [esi+0x68], 0; 0051bd6c call 0x4a53b3 Game_DataSymbolLoad with 0x53ba44 "%s.isRun"; 0051bd76 call 0x4b80a0 Script_RemoveSymbol; 0051bd8a call 0x4a53b3 with 0x541254 "%s.nTick"; 0051bd94 call 0x4b80a0; 0051bd9c mov byte ptr [esi+0x68], 0; 0051bda7 ret). The rewritten body backs the two frame buffers with guest scratch_alloc so the callees write guest addresses.
+- Fixture provenance: tests/native/test_LevelTimer_Unregister.py seeds a Mem-block symbol table with GuardGeneratorTask_-1.isRun and GuardGeneratorTask_-1.nTick, a Mem-block task whose +0x68 active flag starts at 1, and the task-type name GuardGeneratorTask at 0x00AF5EE0, with the CRT free import stubbed for the oracle. It calls LevelTimer_Unregister and asserts the flag ends at 0.
+- Observables compared: eax (void return) versus retail, the task active flag at task+0x68, the script symbol table entries removed for .isRun and .nTick
+- Side effects: Task_GetName, Game_DataSymbolLoad and Script_RemoveSymbol write the chosen guest scratch buffers, Script_RemoveSymbol removes the .isRun and .nTick script symbols from the seeded table
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: One case covers the single unconditional path; only the two symbols the body removes are seeded.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10630,7 +10642,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2274 retail-evidenced functions; only the entries
+1. Manually inspect the 2275 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
