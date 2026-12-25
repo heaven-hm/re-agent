@@ -18,19 +18,23 @@
 void Screen_Init(void)
 {
   uint32_t rootType;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
   int32_t mode_word_count;
   uint32_t * active_mode_cursor;
 
-  globalData_005488c8 = TaskEvent_Alloc2((uint16_t)(0));
-  rootType = Task_GetRootType(0,0);
-  rootType = TaskType_New(string_Screen_005488d0,0x20,rootType);
+  /* Retail allocates the screen task event through TaskEvent_Alloc2(0) and stores it at
+     0x005488C8, builds the task type from Task_GetRootType() with pool count 0 at
+     0x00A5E618, registers slot 0 with Task_Nothing, slot 1 with SubLevel_Run and the draw
+     event through Screen_GetDrawEvent with Screen_Draw, zeroes 0x47 dwords at 0x00A5E940
+     and sets the two tail bytes. The decompiled body built three slot types from
+     uninitialised host locals and dropped the callbacks; the body now passes them
+     explicitly. */
+  globalData_005488c8 = TaskEvent_Alloc2((uint16_t)0);
+  rootType = Task_GetRootType();
+  rootType = TaskType_New(string_Screen_005488d0,0x20,rootType,0);
   globalData_00a5e618 = (uint16_t)rootType;
-  TaskType_SetHandler(rootType,0,Task_Nothing);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),1,SubLevel_Run);
-  rootType = Screen_GetDrawEvent(Screen_Draw);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_00a5e618) & 0xFFFFULL))),rootType);
+  TaskType_SetHandler(rootType,0,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler2(globalData_00a5e618,1,(uint32_t)igi_guest_function("SubLevel_Run"));
+  TaskType_SetHandler2(globalData_00a5e618,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("Screen_Draw"));
   active_mode_cursor = &globalData_00a5e940;
   for (mode_word_count = 0x47; mode_word_count != 0; mode_word_count = mode_word_count + -1) {
     *active_mode_cursor = 0;

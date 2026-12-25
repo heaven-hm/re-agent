@@ -18,14 +18,17 @@
 void PushButton_Init(void)
 {
   uint32_t type;
-  uint16_t extraOutVar;
 
-  type = MenuItem_GetType(0,0);
-  globalData_0054f718 = TaskType_New(string_PushButton_0054dee8,0x7c,type);
-  type = Screen_GetDrawEvent(PushButton_Draw);
-  TaskType_SetHandler2(globalData_0054f718,type);
-  type = MenuItemTask_GetListEvent(PushButton_AddToList);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f718) & 0xFFFFULL))),type);
+  /* Retail takes the parent from MenuItem_GetType(), creates the task type with pool
+     count 0 (the leftover stack zero) and stores it at 0x54F718, registers the draw
+     event through Screen_GetDrawEvent with PushButton_Draw, and registers the list
+     event through MenuItemTask_GetListEvent with PushButton_AddToList. The decompiled
+     body dropped both callback arguments and built the list-event type from an
+     uninitialised host local; the body now passes each callback explicitly. */
+  type = MenuItem_GetType();
+  globalData_0054f718 = (uint16_t)TaskType_New(string_PushButton_0054dee8,0x7c,type,0);
+  TaskType_SetHandler2(globalData_0054f718,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("PushButton_Draw"));
+  TaskType_SetHandler(globalData_0054f718,MenuItemTask_GetListEvent(),(uint32_t)igi_guest_function("PushButton_AddToList"));
   return;
 
 }
