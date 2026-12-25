@@ -449,6 +449,20 @@
    "rule": "generator pass: Ghidra stackBytes pseudo-arrays are backed by guest scratch_alloc and their address-taking uses become guest addresses",
    "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2627)",
    "test": "tests/native/test_WideScreenFilter_Draw.py"
+  },
+  "Keys_Install": {
+   "address": "0x0048A710",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: (uint32_t)igi_guest_function(\"Keys_WndProc\") for the callback argument",
+   "measured": "activated by this body fix only: 2577 -> 2579 active with no native removed, standalone bridge run on IGI.EXE at ce8e0a1e1",
+   "test": "tests/native/test_Keys_Install.py"
+  },
+  "Keys_Uninstall": {
+   "address": "0x0048A8A0",
+   "reason": "takes-func-ptr",
+   "rule": "body fix: (uint32_t)igi_guest_function(\"Keys_WndProc\") for the callback argument",
+   "measured": "activated by this body fix only: 2577 -> 2579 active with no native removed, standalone bridge run on IGI.EXE at ce8e0a1e1",
+   "test": "tests/native/test_Keys_Uninstall.py"
   }
  },
  "rule_changes": [
