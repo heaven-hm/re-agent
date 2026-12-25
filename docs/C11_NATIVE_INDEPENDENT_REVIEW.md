@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1042 |
-| - oracle bucket | 1042 |
+| VERIFIED (total) | 1043 |
+| - oracle bucket | 1043 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1042 |
+| VERIFIED | 1043 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12544,6 +12544,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr1 = (uint32_t *)((int32_t)uintPtr1 + ...)).
 
+### `Qvm_ProcessRigidObject` @ `0x004C3110`
+
+- Source: `src/qtask/Qvm_ProcessRigidObject.c`
+- Test: `tests/native/test_Qvm_ProcessRigidObject.py::test_Qvm_ProcessRigidObject_copies_rigid_object_payload_and_label`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004C3110, executed in the Unicorn oracle.
+- Fixture provenance: A rigid object payload with six transform words, ten tail words, three extents and a null model pointer, plus a label destination.
+- Observables compared: destination rigid object record, label string
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `DynCubeObj_Init` @ `0x004E5370`
 
 - Source: `src/object/DynCubeObj_Init.c`
@@ -12682,7 +12694,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2439 retail-evidenced functions; only the entries
+1. Manually inspect the 2440 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

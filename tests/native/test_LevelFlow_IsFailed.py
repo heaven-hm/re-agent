@@ -17,4 +17,4 @@ def test_LevelFlow_IsFailed(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("LevelFlow_IsFailed", setup=setup)
+    h.check("LevelFlow_IsFailed", setup=setup, mem={0x00B00000: bytes(4)})

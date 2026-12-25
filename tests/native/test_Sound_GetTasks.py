@@ -17,4 +17,4 @@ def test_Sound_GetTasks(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Sound_GetTasks", setup=setup)
+    h.check("Sound_GetTasks", setup=setup, mem={0x00B00000: bytes(4)})
