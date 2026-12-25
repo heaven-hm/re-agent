@@ -1015,3 +1015,4 @@ ExplodeObject_LeaveWorldHandler	0x004824C0	cdecl	c3 (`ret`) at 0048255B -- cdecl
 DynCubeObj_DeactivateHandler	0x004C5A10	cdecl	c3 (`ret`) at 004C5A9E -- cdecl return with no immediate; the callee pops no arguments
 SCamera_WorldRemove	0x00443450	cdecl	c3 (`ret`) at 004434E4 -- cdecl return with no immediate; the callee pops no arguments
 Sector_WorldRemove	0x004DE800	cdecl	c3 (`ret`) at 004DE893 -- cdecl return with no immediate; the callee pops no arguments
+Grenade_MakeNoise	0x00476D40	cdecl	c3 at 0x00476D87 -- bare `ret`, caller pops the 4 argument(s)
