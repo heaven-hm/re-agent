@@ -17,14 +17,15 @@
 
 void BackgroundFX_Init(void)
 {
+  rt_native_method_enter(0x00419760u, "BackgroundFX_Init", 0u);
   uint32_t rootType;
 
   /* Retail builds the task type from Task_GetRootType() with pool_count 0 and stores it at
      0x539AF0, registers slot 1 with BackgroundFX_Run, the draw event through
      Screen_GetDrawEvent with BackgroundFX_Draw, slot 2 with Task_Nothing, slot 0 with
      BackgroundFX_Create and the changed event obtained through Param_GetChangedEvent with
-     Task_Nothing. The decompiled body built the slot types from extraOutVar<<16 |
-     global&0xffff and passed bare callbacks; the body now passes the 16-bit global and
+     Task_Nothing. The decompiled body built the slot types from uninitialised host
+     locals and passed bare callbacks; the body now passes the 16-bit global and
      igi_guest_function callbacks. */
   rootType = Task_GetRootType();
   rootType = TaskType_New(string_BackgroundFX_00539c18,0x24,rootType,0,0);

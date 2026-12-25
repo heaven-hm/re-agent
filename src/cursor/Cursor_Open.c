@@ -17,6 +17,7 @@
 
 void Cursor_Open(void)
 {
+  rt_native_method_enter(0x00424B90u, "Cursor_Open", 0u);
   uint32_t rootType;
 
   /* Retail builds the task type from Task_GetRootType() with pool_count 0 and stores it at

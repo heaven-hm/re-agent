@@ -21,8 +21,13 @@ from __future__ import annotations
 
 import struct
 
+from tests.harness import u32
 from tests.unicorn_oracle import HEAP_IMPORT_STUBS
 
+WINPROC_TABLE = 0x005C8D28
+WINPROC_LIST = 0x005C8DF0
+WINPROC_ENTRY = 0x0C
+WINPROC_ENTRIES = 16
 ROOT_TYPE_GLOBAL = 0x0054F928
 TYPE_GLOBAL = 0x0057BC60
 DRAW_EVENT_GLOBAL = 0x005488C8
@@ -39,6 +44,8 @@ def _mem() -> dict[int, bytes]:
     return {
         ROOT_TYPE_GLOBAL: struct.pack("<H", 0x0181),
         DRAW_EVENT_GLOBAL: struct.pack("<I", DRAW_EVENT_SLOT),
+        WINPROC_TABLE: bytes(WINPROC_ENTRIES * WINPROC_ENTRY),
+        WINPROC_LIST: u32(WINPROC_LIST + 4, 0, WINPROC_LIST),
     }
 
 

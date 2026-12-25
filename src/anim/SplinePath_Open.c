@@ -17,13 +17,14 @@
 
 void SplinePath_Open(void)
 {
+  rt_native_method_enter(0x0051A1D0u, "SplinePath_Open", 0u);
   uint32_t type;
 
   /* Retail loads the parent word from 0x54875C, builds the task type with pool_count 0 and
      stores it at 0x54ED4E, registers slot 0 with SplinePath_Create, slot 2 with
      Task_Nothing and the table event obtained through Param_GetTableEvent with
      SplinePath_GetParamTable. The decompiled body built the slot types from
-     extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the
+     uninitialised host locals and passed bare callbacks; the body now passes the
      16-bit global and igi_guest_function callbacks. */
   type = TaskType_New(string_SplinePathDynCubeObj_0054eda4,0x200,globalData_0054875c,0,0);
   globalData_0054ed4e = (uint16_t)type;

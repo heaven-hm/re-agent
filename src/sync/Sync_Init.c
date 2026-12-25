@@ -17,13 +17,14 @@
 
 void Sync_Init(void)
 {
+  rt_native_method_enter(0x00508D70u, "Sync_Init", 0u);
   uint32_t rootType;
 
   /* Retail builds the task type from Task_GetRootType() with pool_count 0 and stores it at
      0x00A7B298, allocates two task events through TaskEvent_Alloc(0) at 0x54E830 and
      0x54E831, registers slot 0 with Sync_Create, slot 1 with Task_Nothing, slot 2 with
      Sync_Delete and the draw event through Screen_GetDrawEvent with Sync_Draw. The
-     decompiled body built the slot types from extraOutVar<<16 | global&0xffff and passed
+     decompiled body built the slot types from uninitialised host locals and passed
      the draw event through a host local; the body now passes the 16-bit global and
      igi_guest_function callbacks. */
   rootType = Task_GetRootType();
