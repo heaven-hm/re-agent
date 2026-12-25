@@ -17,35 +17,15 @@
 
 void Device_SetName(int device_index, const char * text)
 {
-  int32_t device = (int32_t)(device_index);
-  char * name_source = (char *)igi_ptr((uintptr_t)(text));
-  char name_char;
-  uint32_t name_length;
-  uint32_t dword_count;
-  char * name_cursor;
-  char * entry_name;
+  rt_native_method_enter(0x004B1290u, "Device_SetName", 2u, (uint64_t)(uint32_t)(device_index), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  const char * name = (const char *)igi_ptr((uintptr_t)(text));
+  char * device_name = (char *)&globalData_0094372c;
+  int32_t slot_offset = (int32_t)device_index * 0x8c;
+  uint32_t index;
 
-  name_length = 0xffffffff;
-  do {
-    name_cursor = name_source;
-    if (name_length == 0) break;
-    name_length = name_length - 1;
-    name_cursor = name_source + 1;
-    name_char = *name_source;
-    name_source = name_cursor;
-  } while (name_char != '\0');
-  name_length = ~name_length;
-  name_cursor = name_cursor - name_length;
-  entry_name = &globalData_0094372c + device * 0x8c;
-  for (dword_count = name_length >> 2; dword_count != 0; dword_count = dword_count - 1) {
-    *(uint32_t *)entry_name = *(uint32_t *)name_cursor;
-    name_cursor = name_cursor + 4;
-    entry_name = entry_name + 4;
-  }
-  for (name_length = name_length & 3; name_length != 0; name_length = name_length - 1) {
-    *entry_name = *name_cursor;
-    name_cursor = name_cursor + 1;
-    entry_name = entry_name + 1;
+  for (index = 0; ; index = index + 1) {
+    device_name[slot_offset + index] = name[index];
+    if (name[index] == '\0') break;
   }
   return;
 

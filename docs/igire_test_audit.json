@@ -2,9 +2,9 @@
  "generated_by": "tools/gen_igire_test_audit.py",
  "retail_exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "branch": {
-  "head": "198ff67e35ae32fc78bc5c8336afbcc913166751",
+  "head": "6393326eace97852bd412513a1e4ec65e945e046",
   "branch": "swarm2700/tasktype-arity-batch1",
-  "describe": "198ff67e3 Merge pull request #419 from heaven-hm/tests/debt-batch9",
+  "describe": "6393326ea Activate QObj_Open via TaskType_New arity fix",
   "base": "198ff67e35ae32fc78bc5c8336afbcc913166751",
   "develop": "a27023847193889096a3593d528707240c08a18f"
  },
@@ -17,16 +17,16 @@
  },
  "scope": {
   "active_natives": 2704,
-  "manifest_entries": 432,
-  "manifest_unique_names": 432,
-  "manifest_unique_addresses": 432,
+  "manifest_entries": 440,
+  "manifest_unique_names": 440,
+  "manifest_unique_addresses": 440,
   "manifest_sources_missing": [],
   "targets": 1102,
-  "native_test_files": 2709,
+  "native_test_files": 2716,
   "module_test_files": 60,
   "runtime_test_files": 99,
-  "test_modules_total": 2868,
-  "test_modules_reaching_oracle": 2688
+  "test_modules_total": 2875,
+  "test_modules_reaching_oracle": 2702
  },
  "suite": null,
  "verified_manifest": {
@@ -1822,6 +1822,94 @@
     "dedicated_file": "tests/native/test_MenuManager_RefreshScreen.py",
     "retail_oracle_test": "tests/native/test_MenuManager_RefreshScreen.py",
     "ledger_status": "not_tested",
+    "oracle_ok": 0
+   },
+   {
+    "name": "Device_SetName",
+    "addr": "0x004B1290",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/device/Device_SetName.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Device_SetName.py",
+    "retail_oracle_test": "tests/native/test_Device_SetName.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Model_SetDir",
+    "addr": "0x004CFBD0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/model/Model_SetDir.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Model_SetDir.py",
+    "retail_oracle_test": "tests/native/test_Model_SetDir.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Model_SetAnimDir",
+    "addr": "0x004CFC00",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/model/Model_SetAnimDir.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Model_SetAnimDir.py",
+    "retail_oracle_test": "tests/native/test_Model_SetAnimDir.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "Light_PushPoint",
+    "addr": "0x004DA8D0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/light/Light_PushPoint.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_Light_PushPoint.py",
+    "retail_oracle_test": "tests/native/test_Light_PushPoint.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "InputBox_SetText",
+    "addr": "0x0041DC20",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/menu/InputBox_SetText.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_InputBox_SetText.py",
+    "retail_oracle_test": "tests/native/test_InputBox_SetText.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "ListBox_AddItem",
+    "addr": "0x0041F2D0",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/menu/ListBox_AddItem.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_ListBox_AddItem.py",
+    "retail_oracle_test": "tests/native/test_ListBox_AddItem.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "PictureBox_AddItem",
+    "addr": "0x0041B870",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/menu/PictureBox_AddItem.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_PictureBox_AddItem.py",
+    "retail_oracle_test": "tests/native/test_PictureBox_AddItem.py",
+    "ledger_status": null,
+    "oracle_ok": 0
+   },
+   {
+    "name": "TextBox_AddItem",
+    "addr": "0x0041B290",
+    "manifest": "us_verified_catalog.txt",
+    "source": "src/menu/TextBox_AddItem.c",
+    "source_exists": true,
+    "dedicated_file": "tests/native/test_TextBox_AddItem.py",
+    "retail_oracle_test": "tests/native/test_TextBox_AddItem.py",
+    "ledger_status": null,
     "oracle_ok": 0
    },
    {
@@ -4784,8 +4872,8 @@
     "oracle_ok": 0
    }
   ],
-  "with_retail_oracle_test": 432,
-  "with_dedicated_file": 429,
+  "with_retail_oracle_test": 440,
+  "with_dedicated_file": 437,
   "without_retail_evidence": [
    "AITarget_CountState",
    "AITarget_GetState",
@@ -4950,6 +5038,14 @@
    "Missile_ReadModelArg",
    "MenuWindow_Changed",
    "MenuManager_RefreshScreen",
+   "Device_SetName",
+   "Model_SetDir",
+   "Model_SetAnimDir",
+   "Light_PushPoint",
+   "InputBox_SetText",
+   "ListBox_AddItem",
+   "PictureBox_AddItem",
+   "TextBox_AddItem",
    "TaskType_GetMask",
    "TaskEvent_Free",
    "TaskType_Free",
@@ -5225,7 +5321,7 @@
   "count": 1102,
   "with_passing_retail_comparison": 0,
   "without_passing_retail_comparison": 1102,
-  "without_dedicated_test_file": 229,
+  "without_dedicated_test_file": 226,
   "classes": {
    "PARTIALLY_TESTED": 1101,
    "NO_TEST": 1
@@ -6365,10 +6461,10 @@
    {
     "name": "AIDetection_Add",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_AIDetection_Add.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_ai.py"
+    "retail_oracle_tests": "tests/native/test_AIDetection_Add.py"
    },
    {
     "name": "AIDetection_Remove",
@@ -12701,10 +12797,10 @@
    {
     "name": "Random_Int",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Random_Int.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_misc.py"
+    "retail_oracle_tests": "tests/native/test_Random_Int.py"
    },
    {
     "name": "Random_Seed",
@@ -13605,10 +13701,10 @@
    {
     "name": "Sound_AddTask",
     "classification": "PARTIALLY_TESTED",
-    "dedicated_file": null,
+    "dedicated_file": "tests/native/test_Sound_AddTask.py",
     "ledger_status": "not_tested",
     "retail_oracle_ok": false,
-    "retail_oracle_tests": "tests/native/test_sound.py"
+    "retail_oracle_tests": "tests/native/test_Sound_AddTask.py"
    },
    {
     "name": "Sound_GetDurationEvent",
