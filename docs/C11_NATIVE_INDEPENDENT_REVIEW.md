@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 936 |
-| - oracle bucket | 936 |
+| VERIFIED (total) | 939 |
+| - oracle bucket | 939 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 936 |
+| VERIFIED | 939 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11260,6 +11260,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (bytePtr3 = bytePtr3 + 2).
 
+### `Asm_Unescape` @ `0x004BB110`
+
+- Source: `src/asm/Asm_Unescape.c`
+- Test: `tests/native/test_Asm_Unescape.py::test_Asm_Unescape`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004BB110: the body was rewritten from pointer increments (charPtr3 = source + 1) to guest addresses with igi_ptr() and an offset: copy src[1..] until the byte after the cursor is a quote, map a backslash escape n/r/t to 10/0x0D/9 and any other escaped byte to itself, then NUL-terminate; when src[1] is a quote only the NUL is written.
+- Fixture provenance: tests/native/test_Asm_Unescape.py seeds a 0xEE-filled destination and seven sources: the early-return form (src[1] is a quote), a plain body, the n/r/t escapes and an unknown escape.
+- Observables compared: the destination buffer for byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the destination buffer receives the unescaped text and its terminating NUL
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr3 = source + 1).
+
+### `WeaponConfigContainer_Create` @ `0x00407B50`
+
+- Source: `src/weapon/WeaponConfigContainer_Create.c`
+- Test: `tests/native/test_WeaponConfigContainer_Create.py::test_WeaponConfigContainer_Create`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00407B50: retail clears the container byte at +0x20 and copies the global string at 0x005690F0 into +0x21, measuring the length including its terminating NUL and copying dwords then the 0-3 byte tail; the decompiled body used a raw pointer to the global (charPtr4 = (char *)&globalData_005690f0) and was rewritten to guest addresses with igi_ptr().
+- Fixture provenance: tests/native/test_WeaponConfigContainer_Create.py seeds the global string at 0x005690F0 with four texts (empty, one byte, short, longer) and a 0xEE-filled 0x60-byte container.
+- Observables compared: the container buffer for byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the container holds a zero at +0x20 and the copied string at +0x21
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr4 = (char *)&globalData_005690f0).
+
+### `SoundSysDefParent_Create` @ `0x004E6000`
+
+- Source: `src/sound/SoundSysDefParent_Create.c`
+- Test: `tests/native/test_SoundSysDefParent_Create.py::test_SoundSysDefParent_Create`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E6000: retail measures the text including its terminating NUL, rewinds to its start and copies that many bytes into the SoundSysDef at +0x20, dwords first then the 0-3 byte tail; the decompiled body walked a pointer local (charPtr4 = path + 1) and was rewritten to guest addresses with igi_ptr().
+- Fixture provenance: tests/native/test_SoundSysDefParent_Create.py seeds five source texts (empty, one byte, a file name, a path, a single character) with a 0xCC tail and a 0xEE-filled 0x60-byte object.
+- Observables compared: the destination object for byte for byte versus retail, the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the object at +0x20 receives the copied text including its terminating NUL
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr4 = path).
+
 ### `MoveRigidObj_Deactivate` @ `0x0051F9E0`
 
 - Source: `src/physics/MoveRigidObj_Deactivate.c`
@@ -11410,7 +11446,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2339 retail-evidenced functions; only the entries
+1. Manually inspect the 2342 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

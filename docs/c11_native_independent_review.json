@@ -296477,6 +296477,354 @@
    "status": "VERIFIED"
   },
   {
+   "symbol": "Asm_Unescape",
+   "address": "0x004BB110",
+   "module": "asm",
+   "source": "src/asm/Asm_Unescape.c",
+   "signature": "void Asm_Unescape(char * dst, const char * src)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Asm_Unescape.py::test_Asm_Unescape"
+   ],
+   "test_files": [
+    "tests/native/test_Asm_Unescape.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Asm_Unescape.py::test_Asm_Unescape": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_Asm_Unescape.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Asm_Unescape.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 7,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 7,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 7
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004BB110: Asm_Unescape"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/asm/Asm_Unescape.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 7"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 7"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Asm_Unescape.py::test_Asm_Unescape",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004BB110: the body was rewritten from pointer increments (charPtr3 = source + 1) to guest addresses with igi_ptr() and an offset: copy src[1..] until the byte after the cursor is a quote, map a backslash escape n/r/t to 10/0x0D/9 and any other escaped byte to itself, then NUL-terminate; when src[1] is a quote only the NUL is written.",
+    "fixture_provenance": "tests/native/test_Asm_Unescape.py seeds a 0xEE-filled destination and seven sources: the early-return form (src[1] is a quote), a plain body, the n/r/t escapes and an unknown escape.",
+    "observables": [
+     "the destination buffer for byte for byte versus retail",
+     "the return (eax) versus retail",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "the destination buffer receives the unescaped text and its terminating NUL"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr3 = source + 1).",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "WeaponConfigContainer_Create",
+   "address": "0x00407B50",
+   "module": "weapon",
+   "source": "src/weapon/WeaponConfigContainer_Create.c",
+   "signature": "void WeaponConfigContainer_Create(WeaponConfigContainer * weaponConfigContainer)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_WeaponConfigContainer_Create.py::test_WeaponConfigContainer_Create"
+   ],
+   "test_files": [
+    "tests/native/test_WeaponConfigContainer_Create.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_WeaponConfigContainer_Create.py::test_WeaponConfigContainer_Create": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_WeaponConfigContainer_Create.py"
+    ],
+    "direct_check": [
+     "tests/native/test_WeaponConfigContainer_Create.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00407B50: WeaponConfigContainer_Create"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/weapon/WeaponConfigContainer_Create.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_WeaponConfigContainer_Create.py::test_WeaponConfigContainer_Create",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00407B50: retail clears the container byte at +0x20 and copies the global string at 0x005690F0 into +0x21, measuring the length including its terminating NUL and copying dwords then the 0-3 byte tail; the decompiled body used a raw pointer to the global (charPtr4 = (char *)&globalData_005690f0) and was rewritten to guest addresses with igi_ptr().",
+    "fixture_provenance": "tests/native/test_WeaponConfigContainer_Create.py seeds the global string at 0x005690F0 with four texts (empty, one byte, short, longer) and a 0xEE-filled 0x60-byte container.",
+    "observables": [
+     "the container buffer for byte for byte versus retail",
+     "the return (eax) versus retail",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "the container holds a zero at +0x20 and the copied string at +0x21"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr4 = (char *)&globalData_005690f0).",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
+   "symbol": "SoundSysDefParent_Create",
+   "address": "0x004E6000",
+   "module": "sound",
+   "source": "src/sound/SoundSysDefParent_Create.c",
+   "signature": "void SoundSysDefParent_Create(SoundSysDef * soundSysDef, const char * text)",
+   "return_type": "void",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_SoundSysDefParent_Create.py::test_SoundSysDefParent_Create"
+   ],
+   "test_files": [
+    "tests/native/test_SoundSysDefParent_Create.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_SoundSysDefParent_Create.py::test_SoundSysDefParent_Create": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_SoundSysDefParent_Create.py"
+    ],
+    "direct_check": [
+     "tests/native/test_SoundSysDefParent_Create.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004E6000: SoundSysDefParent_Create"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/sound/SoundSysDefParent_Create.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_SoundSysDefParent_Create.py::test_SoundSysDefParent_Create",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E6000: retail measures the text including its terminating NUL, rewinds to its start and copies that many bytes into the SoundSysDef at +0x20, dwords first then the 0-3 byte tail; the decompiled body walked a pointer local (charPtr4 = path + 1) and was rewritten to guest addresses with igi_ptr().",
+    "fixture_provenance": "tests/native/test_SoundSysDefParent_Create.py seeds five source texts (empty, one byte, a file name, a path, a single character) with a 0xCC tail and a 0xEE-filled 0x60-byte object.",
+    "observables": [
+     "the destination object for byte for byte versus retail",
+     "the return (eax) versus retail",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "the object at +0x20 receives the copied text including its terminating NUL"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr4 = path).",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "MoveRigidObj_Deactivate",
    "address": "0x0051F9E0",
    "module": "physics",
@@ -299246,8 +299594,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 936,
-  "VERIFIED_oracle_bucket": 936,
+  "VERIFIED_total": 939,
+  "VERIFIED_oracle_bucket": 939,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1469,
@@ -299255,7 +299603,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2592
+  "total_records": 2595
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -299269,7 +299617,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 936,
+  "VERIFIED": 939,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1402,
   "BLOCKED": 0,
