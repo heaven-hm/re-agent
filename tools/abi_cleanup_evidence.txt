@@ -1144,3 +1144,4 @@ Human_InitDamage	0x00489C30	cdecl	c3 at 0x00489C5D -- bare `ret`, caller pops th
 HumanAI_ClearMove	0x0044FF40	cdecl	c3 at 0x0044FF7D -- bare `ret`, caller pops the 1 argument(s)
 Grid_UpdateRow	0x004B7730	cdecl	c3 at 0x004B7796 -- bare `ret`, caller pops the 2 argument(s)
 Script_ClearRefs	0x004BAA90	cdecl	c3 at 0x004BAAB4 -- bare `ret`, caller pops the 1 argument(s)
+Sound_LoadResourceEntry	0x004E67B0	cdecl	c3 at 0x004E67C3 after `add esp,8` -- `ret` with no immediate, cdecl (void Sound_LoadResourceEntry(ResourceEntry * resourceEntry))

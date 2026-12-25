@@ -26019,6 +26019,27 @@
    ],
    "notes": "",
    "accepted": true
+  },
+  "Sound_LoadResourceEntry": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Sound_LoadResourceEntry.py seeds a resource entry whose name word points at \"gunshot1.wav\" and whose second word is 7, then calls with the entry address and watches the entry and the name.",
+   "limitations": [],
+   "notes": "call-arity rule: Sound_Load declares one parameter, so the second pushed word is pure and dropped at the call site (tools/call_arity_drop_verified.txt row 0x004E67B0). The drop now cuts at the comma itself, so a wrapped argument list stays a valid call.",
+   "observables": [
+    "the entry and name memory left as retail leaves them",
+    "return (void) versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004E67B0: `mov eax,[esp+4]` (the entry) / `mov ecx,[eax+4]` / `mov edx,[eax]` / `push ecx` / `push edx` / `call 0x495F70` (Sound_Load, declared with one parameter) / `add esp,8` / `ret` at 0x004E67C3.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "b83947057",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - verification gate lane",
+   "side_effects": [
+    "calls Sound_Load (guest trampoline) with the entry's name pointer"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Sound_LoadResourceEntry.py::test_Sound_LoadResourceEntry",
+   "test_result": "passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_Sound_LoadResourceEntry.py."
   }
  },
  "reviewed_at": "2026-12-25",
