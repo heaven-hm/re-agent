@@ -17,9 +17,8 @@
 
 void SkyDome_SetAngle(SkyDome * skyDome, float floatValue)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(skyDome));
-  uint32_t angle = (uint32_t)(floatValue);
-  *(uint32_t *)(data + 0x48) = angle;
+  rt_native_method_enter(0x0052D350u, "SkyDome_SetAngle", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(skyDome)), (uint64_t)(uint32_t)(floatValue));
+  int32_t data = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((skyDome)))));
+  *(uint32_t *)igi_ptr((uintptr_t)(data + 0x48)) = igi_float_bits(floatValue);
   return;
-
 }

@@ -17,4 +17,4 @@ def test_AppContext_IsUSA(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("AppContext_IsUSA", setup=setup)
+    h.check("AppContext_IsUSA", setup=setup, mem={0x00B00000: bytes(4)})

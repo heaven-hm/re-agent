@@ -17,4 +17,4 @@ def test_ParamEnum_FreeTypes(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("ParamEnum_FreeTypes", setup=setup)
+    h.check("ParamEnum_FreeTypes", setup=setup, mem={0x00B00000: bytes(4)})

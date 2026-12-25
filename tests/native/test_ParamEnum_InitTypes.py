@@ -17,4 +17,4 @@ def test_ParamEnum_InitTypes(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("ParamEnum_InitTypes", setup=setup)
+    h.check("ParamEnum_InitTypes", setup=setup, mem={0x00B00000: bytes(4)})

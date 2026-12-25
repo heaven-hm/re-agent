@@ -202,6 +202,9 @@ def test_src_sound_Sound_SetUnusedOff(h) -> None:
 
 def test_src_sound_SoundDefSound_Delete(h) -> None:
     check_native_file(h, 0x004E88E0, "SoundDefSound_Delete", "src/sound/SoundDefSound_Delete.c")
+    sound_def = bytearray(0x130)
+    sound_def[0xDD] = 1
+    h.check("SoundDefSound_Delete", args=[0x00B00000], mem={0x00B00000: bytes(sound_def)})
 
 
 def test_src_sound_SoundDefSound_Stop(h) -> None:
@@ -230,6 +233,9 @@ def test_src_sound_SoundDefSound_GetType(h) -> None:
 
 def test_src_sound_SoundDefTriggerOnce_Delete(h) -> None:
     check_native_file(h, 0x004E9B60, "SoundDefTriggerOnce_Delete", "src/sound/SoundDefTriggerOnce_Delete.c")
+    trigger_once = bytearray(0x138)
+    trigger_once[0xE2] = 1
+    h.check("SoundDefTriggerOnce_Delete", args=[0x00B00000], mem={0x00B00000: bytes(trigger_once)})
 
 
 def test_src_sound_SoundDefTriggerOnce_Find(h) -> None:

@@ -17,4 +17,4 @@ def test_Computer_GetView(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Computer_GetView", setup=setup)
+    h.check("Computer_GetView", setup=setup, mem={0x00B00000: bytes(4)})
