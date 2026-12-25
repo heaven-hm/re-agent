@@ -17,13 +17,11 @@
 
 void HumanView_SetWeaponAngles(HumanView * humanView, float floatValue, float floatValue2)
 {
-  int32_t vector = (int32_t)igi_guest_addr((const void *)(humanView));
-  uint32_t pitch = (uint32_t)(floatValue);
-  uint32_t yaw = (uint32_t)(floatValue2);
-  *(uint32_t *)(vector + 0x1d0) = pitch;
-  *(uint32_t *)(vector + 0x1dc) = yaw;
-  *(uint32_t *)(vector + 0x1cc) = pitch;
-  *(uint32_t *)(vector + 0x1d8) = yaw;
+  rt_native_method_enter(0x004647A0u, "HumanView_SetWeaponAngles", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanView)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue2));
+  int32_t vector = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanView)))));
+  *(uint32_t *)igi_ptr((uintptr_t)(vector + 0x1d0)) = igi_float_bits(floatValue);
+  *(uint32_t *)igi_ptr((uintptr_t)(vector + 0x1dc)) = igi_float_bits(floatValue2);
+  *(uint32_t *)igi_ptr((uintptr_t)(vector + 0x1cc)) = igi_float_bits(floatValue);
+  *(uint32_t *)igi_ptr((uintptr_t)(vector + 0x1d8)) = igi_float_bits(floatValue2);
   return;
-
 }

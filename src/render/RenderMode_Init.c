@@ -17,26 +17,20 @@
 
 void RenderMode_Init(void)
 {
-  int32_t intValue1;
-  uint32_t * uintPtr2;
+  rt_native_method_enter(0x004B0DC0u, "RenderMode_Init", 0u);
+  int32_t word_index;
 
-  uintPtr2 = &globalData_00a950a0;
-  for (intValue1 = 0x410; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 1;
+  for (word_index = 0; word_index < 0x410; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(0x00a950a0 + word_index * 4)) = 0;
   }
-  uintPtr2 = &globalData_00a94e80;
-  for (intValue1 = 0x82; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 1;
+  for (word_index = 0; word_index < 0x82; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(0x00a94e80 + word_index * 4)) = 0;
   }
-  uintPtr2 = &globalData_00a94a80;
-  for (intValue1 = 0x100; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr2 = 0;
-    uintPtr2 = uintPtr2 + 1;
+  for (word_index = 0; word_index < 0x100; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(0x00a94a80 + word_index * 4)) = 0;
   }
-  globalData_00942304 = 8;
-  globalData_00a94a64 = 0xffffffff;
+  *(uint32_t *)igi_ptr((uintptr_t)(0x00942304)) = 8;
+  *(uint32_t *)igi_ptr((uintptr_t)(0x00a94a64)) = 0xffffffff;
   return;
 
 }
