@@ -180,3 +180,30 @@ Missing to reach the real path:
 
 Until those are recovered from the retail disassembly the function stays uncovered
 and is not counted anywhere.
+
+## Blocked by an unmodelled CRT format call (1)
+
+`LevelLoad` (0x004F0E10) is active and the IGI-RE scenario
+(`tests/test_level_level.py::test_level_load_objects`, port map VERIFIED_MAPPING at the same
+address) was reproduced against the US retail image. Its body formats the level path through
+`Game_DataSymbolLoad` -> `_output`, which is a CRT-or-reserved callee over a guest pointer;
+the C11 call faults on the synthetic fixture (`h.check("LevelLoad", [dir, 25])` ->
+`status='DIFFERENT', detail='src_fault_signal_10'`), and faking the callee is not possible
+because a C11 body calls its callee directly rather than through guest dispatch (the same
+reason `Mem_Free` blocks the two `*_Close` natives above). It is not counted as covered and
+stays in `tools/active_test_debt.txt` until a symmetric CRT format seam exists.
+
+| Native | VA | Blocking callee | Measured result |
+| --- | --- | --- | --- |
+| `LevelLoad` | 0x004F0E10 | `Game_DataSymbolLoad` 0x004A53B3 -> `_output` | `src_fault_signal_10` on the IGI-RE fixture |
+
+Repro:
+
+```sh
+python3 - <<'PY'
+from tests.harness import harness
+h = harness()
+path = h.alloc(b"LOCAL:missions/location0/level1\0")
+print(h.emu.call_src("LevelLoad", path, 25))
+PY
+```
