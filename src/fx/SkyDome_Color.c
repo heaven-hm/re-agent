@@ -17,32 +17,58 @@
 
 uint32_t SkyDome_Color(const float * floatPtr, const float * floatPtr2, const float * floatPtr3, const float * floatPtr4, float floatValue, float floatValue4)
 {
-  uint32_t * vecC0 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
-  uint32_t * vecC1 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr2));
-  uint32_t * vecC2 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr3));
-  uint32_t * vecC3 = (uint32_t *)igi_ptr((uintptr_t)(floatPtr4));
-  __typeof__(1.0) unsignedValue = (__typeof__(1.0))(floatValue);
-  __typeof__(1.0) value = (__typeof__(1.0))(floatValue4);
-  __typeof__(1.0) r0 = (__typeof__(1.0))igi_bits_float(vecC0[0]);
-  __typeof__(1.0) r1 = (__typeof__(1.0))igi_bits_float(vecC1[0]);
-  __typeof__(1.0) r2 = (__typeof__(1.0))igi_bits_float(vecC2[0]);
-  __typeof__(1.0) r3 = (__typeof__(1.0))igi_bits_float(vecC3[0]);
-  __typeof__(1.0) g0 = (__typeof__(1.0))igi_bits_float(vecC0[1]);
-  __typeof__(1.0) g1 = (__typeof__(1.0))igi_bits_float(vecC1[1]);
-  __typeof__(1.0) g2 = (__typeof__(1.0))igi_bits_float(vecC2[1]);
-  __typeof__(1.0) g3 = (__typeof__(1.0))igi_bits_float(vecC3[1]);
-  __typeof__(1.0) b0 = (__typeof__(1.0))igi_bits_float(vecC0[2]);
-  __typeof__(1.0) b1 = (__typeof__(1.0))igi_bits_float(vecC1[2]);
-  __typeof__(1.0) b2 = (__typeof__(1.0))igi_bits_float(vecC2[2]);
-  __typeof__(1.0) b3 = (__typeof__(1.0))igi_bits_float(vecC3[2]);
-  __typeof__(1.0) mixR = (__typeof__(1.0f))((r1 - r0) * unsignedValue + r0);
-  __typeof__(1.0) mixG = (__typeof__(1.0f))((g1 - g0) * unsignedValue + g0);
-  __typeof__(1.0) mixB = (__typeof__(1.0f))((b1 - b0) * unsignedValue + b0);
-  uint32_t red = (uint32_t)(int64_t)ROUND(((((r3 - r2) * unsignedValue + r2) - mixR) * value + mixR) * 255.0);
-  uint32_t green = (uint32_t)(int64_t)ROUND(((((g3 - g2) * unsignedValue + g2) - mixG) * value + mixG) * 255.0);
-  uint32_t blue = (uint32_t)(int64_t)ROUND(((((b3 - b2) * unsignedValue + b2) - mixB) * value + mixB) * 255.0);
-  if (0xfe < (int32_t)red) red = 0xff;
-  if (0xfe < (int32_t)green) green = 0xff;
-  if (0xfe < (int32_t)blue) blue = 0xff;
-  return (uint32_t)((red << 8 | green) << 8 | blue);
+  rt_native_method_enter(0x0052CE90u, "SkyDome_Color", 6u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr3)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr4)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue4));
+  uint8_t * low = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
+  uint8_t * high = (uint8_t *)igi_ptr((uintptr_t)floatPtr2);
+  uint8_t * low2 = (uint8_t *)igi_ptr((uintptr_t)floatPtr3);
+  uint8_t * high2 = (uint8_t *)igi_ptr((uintptr_t)floatPtr4);
+  __typeof__(1.0) blend = (__typeof__(1.0))(floatValue);
+  __typeof__(1.0) depth = (__typeof__(1.0))(floatValue4);
+  __typeof__(1.0) lowX, lowY, lowZ, highX, highY, highZ;
+  __typeof__(1.0) fromA, fromB, fromC;
+  __typeof__(1.0) toA, toB, toC;
+  __typeof__(1.0) nearA, nearB, nearC;
+  __typeof__(1.0) farA, farB, farC;
+  __typeof__(1.0) red, green, blue;
+  uint32_t redByte, greenByte, blueByte;
+
+  lowX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low + 0x00))));
+  lowY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low + 0x04))));
+  lowZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low + 0x08))));
+  highX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high + 0x00))));
+  highY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high + 0x04))));
+  highZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high + 0x08))));
+  /* The first blend component stays on the x87 stack; the other two are stored
+   * to 32-bit slots (fstp dword) and therefore round to single precision. */
+  fromA = (highX - lowX) * blend + lowX;
+  fromB = (__typeof__(1.0))igi_bits_float(igi_float_bits((highY - lowY) * blend + lowY));
+  fromC = (__typeof__(1.0))igi_bits_float(igi_float_bits((highZ - lowZ) * blend + lowZ));
+  lowX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low2 + 0x00))));
+  lowY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low2 + 0x04))));
+  lowZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(low2 + 0x08))));
+  highX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high2 + 0x00))));
+  highY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high2 + 0x04))));
+  highZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(high2 + 0x08))));
+  toA = (highX - lowX) * blend + lowX;
+  toB = (__typeof__(1.0))igi_bits_float(igi_float_bits((highY - lowY) * blend + lowY));
+  toC = (__typeof__(1.0))igi_bits_float(igi_float_bits((highZ - lowZ) * blend + lowZ));
+  nearA = (toA - fromA) * depth + fromA;
+  nearB = (__typeof__(1.0))igi_bits_float(igi_float_bits((toB - fromB) * depth + fromB));
+  nearC = (__typeof__(1.0))igi_bits_float(igi_float_bits((toC - fromC) * depth + fromC));
+  red = nearA * 255.0;
+  green = nearB * 255.0;
+  blue = nearC * 255.0;
+  redByte = (uint32_t)(int32_t)(int64_t)ROUND(red);
+  if ((int32_t)redByte >= 0xFF) {
+    redByte = 0xFF;
+  }
+  greenByte = (uint32_t)(int32_t)(int64_t)ROUND(green);
+  if ((int32_t)greenByte >= 0xFF) {
+    greenByte = 0xFF;
+  }
+  blueByte = (uint32_t)(int32_t)(int64_t)ROUND(blue);
+  if ((int32_t)blueByte >= 0xFF) {
+    blueByte = 0xFF;
+  }
+  return ((redByte << 8 | greenByte) << 8 | blueByte);
 }

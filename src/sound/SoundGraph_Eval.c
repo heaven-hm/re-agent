@@ -17,32 +17,42 @@
 
 void SoundGraph_Eval(float * floatPtr, const float * floatPtr2, float floatValue)
 {
-  uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(floatPtr));
-  uint32_t * graph = (uint32_t *)igi_ptr((uintptr_t)(floatPtr2));
-  __typeof__(1.0) coordX = (__typeof__(1.0))(floatValue);
+  rt_native_method_enter(0x004E7030u, "SoundGraph_Eval", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(floatPtr2)), (uint64_t)(uint32_t)(floatValue));
+  uint8_t * out = (uint8_t *)igi_ptr((uintptr_t)floatPtr);
+  uint8_t * graph = (uint8_t *)igi_ptr((uintptr_t)floatPtr2);
+  __typeof__(1.0) position = (__typeof__(1.0))(floatValue);
+  __typeof__(1.0) tenStep = (__typeof__(1.0))igi_bits_float(0x3DCCCCCDu);
+  __typeof__(1.0) lower;
+  __typeof__(1.0) upper;
+  __typeof__(1.0) value0;
+  __typeof__(1.0) value1;
+  int32_t index;
+  int32_t next;
 
-  if (1.0 <= coordX) {
-    *out = graph[10];
+  if (!(position < 1.0)) {
+    *((uint32_t *)igi_ptr((uintptr_t)(out + 0x00))) = *((uint32_t *)igi_ptr((uintptr_t)(graph + 0x28)));
     return;
   }
-  if (coordX <= 0.0) {
-    *out = graph[0];
+  if (!(position > 0.0)) {
+    *((uint32_t *)igi_ptr((uintptr_t)(out + 0x00))) = *((uint32_t *)igi_ptr((uintptr_t)(graph + 0x00)));
     return;
   }
-  int32_t localVar_8 = (int32_t)(int64_t)ROUND(coordX * 10.0);
-  int32_t intValue1 = localVar_8 + 1;
-  __typeof__(1.0) lower = (__typeof__(1.0))((__typeof__(1.0f))localVar_8 * (__typeof__(1.0f))0.1);
-  __typeof__(1.0) upper = (__typeof__(1.0))((__typeof__(1.0f))intValue1 * (__typeof__(1.0f))0.1);
-  if (lower == coordX) {
-    *out = graph[localVar_8];
+  /* Retail multiplies by 10.0f and rounds with fistp qword, so the index follows
+   * the x87 control word (round to nearest even). */
+  index = (int32_t)(int64_t)ROUND(position * 10.0);
+  next = index + 1;
+  lower = (__typeof__(1.0))igi_bits_float(igi_float_bits((__typeof__(1.0))index * tenStep));
+  upper = (__typeof__(1.0))igi_bits_float(igi_float_bits((__typeof__(1.0))next * tenStep));
+  value0 = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(graph + index * 4))));
+  value1 = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(graph + next * 4))));
+  if (lower == position) {
+    *((uint32_t *)igi_ptr((uintptr_t)(out + 0x00))) = *((uint32_t *)igi_ptr((uintptr_t)(graph + index * 4)));
     return;
   }
-  if (upper == coordX) {
-    *out = graph[intValue1];
+  if (upper == position) {
+    *((uint32_t *)igi_ptr((uintptr_t)(out + 0x00))) = *((uint32_t *)igi_ptr((uintptr_t)(graph + next * 4)));
     return;
   }
-  __typeof__(1.0) bottom = (__typeof__(1.0))igi_bits_float(graph[localVar_8]);
-  __typeof__(1.0) top = (__typeof__(1.0))igi_bits_float(graph[intValue1]);
-  *out = igi_float_bits((__typeof__(1.0f))((coordX - lower) * ((top - bottom) / (upper - lower)) + bottom));
+  *((uint32_t *)igi_ptr((uintptr_t)(out + 0x00))) = igi_float_bits((position - lower) * ((value1 - value0) / (upper - lower)) + value0);
   return;
 }

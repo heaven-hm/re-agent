@@ -1,0 +1,129 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Hermite_Init_hermite_curve_through_unit_tangents-0",
+   "expected": {
+    "eax": 11534336,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0000000000000840000000000000f83f000000000000184000000000000021c00000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "17f6083b544b3a5828b4c4cdd0518156591b73497f80a9a71c29744602b3469f",
+   "inputs": {
+    "args": [
+     11534336,
+     0,
+     1073217536,
+     0,
+     1073741824,
+     0,
+     1074266112,
+     0,
+     1074790400
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Hermite_Init:0",
+    "test_node": "tests/native/test_Hermite_Init.py::test_Hermite_Init_hermite_curve_through_unit_tangents"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Hermite_Init_hermite_curve_with_half_steps-1",
+   "expected": {
+    "eax": 11534336,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "000000000000f03f000000000000e0bf000000000000004000000000000002c00000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3683d9ee6864fbdb82918b51c2e1adc42f589dd2227b22f08c79a8b2734a2a04",
+   "inputs": {
+    "args": [
+     11534336,
+     0,
+     3219128320,
+     0,
+     1070596096,
+     0,
+     1072693248,
+     0,
+     1074003968
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Hermite_Init:1",
+    "test_node": "tests/native/test_Hermite_Init.py::test_Hermite_Init_hermite_curve_with_half_steps"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a47e96bff5aac8076ee3d8b9006a05c58a67a5f757b4469f564893ce01cce8c0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T17:20:28Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "295dfc24c7b25cfa9aaf4fa5ad3fac48ed651b4cc44de7e5c6c52f6a54dee80e",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@1d6563f3e"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5341488,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 6,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/Hermite_Init.c",
+  "symbol": "Hermite_Init"
+ }
+}
