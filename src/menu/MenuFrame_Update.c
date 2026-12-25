@@ -17,21 +17,22 @@
 
 uint32_t MenuFrame_Update(int32_t param1, uint32_t param2)
 {
-  uint32_t type;
-  int32_t intValue2;
-  uint32_t * uintPtr3;
+  rt_native_method_enter(0x004225F0u, "MenuFrame_Update", 2u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)(param2));
+  uint32_t type = MenuWindow_GetType();
+  GuestCodePointer handler = igi_guest_code_pointer(0x00A96AE0u + ((type & 0xffffu) * 4u));
+  uint32_t arguments[2] = { (uint32_t)param1, param2 };
+  uint32_t * block = (uint32_t *)igi_ptr((uintptr_t)((uint32_t)param1 + 0x94u));
+  uint32_t index;
 
-  type = MenuWindow_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(param1,param2);
-  uintPtr3 = (uint32_t *)(param1 + 0x94);
-  for (intValue2 = 8; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr3 = 0;
-    uintPtr3 = uintPtr3 + 1;
+  (void)igi_call_guest(handler, 2u, arguments);
+  for (index = 0; index < 8; index = index + 1) {
+    block[index] = 0;
   }
-  *(uint8_t *)(param1 + 0x54) = 0;
-  *(uint32_t *)(param1 + 0x20) = 0xdc;
-  *(uint32_t *)(param1 + 0x24) = 0xdc;
-  *(uint32_t *)(param1 + 0x28) = 200;
-  *(uint32_t *)(param1 + 0x2c) = 0x28;
-  return 0;
+  *(uint8_t *)igi_ptr((uintptr_t)((uint32_t)param1 + 0x54u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)((uint32_t)param1 + 0x20u)) = 0xdc;
+  *(uint32_t *)igi_ptr((uintptr_t)((uint32_t)param1 + 0x24u)) = 0xdc;
+  *(uint32_t *)igi_ptr((uintptr_t)((uint32_t)param1 + 0x28u)) = 200;
+  *(uint32_t *)igi_ptr((uintptr_t)((uint32_t)param1 + 0x2cu)) = 0x28;
+  return 0xdc;
+
 }

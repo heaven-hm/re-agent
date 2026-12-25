@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1165 |
-| - oracle bucket | 1165 |
+| VERIFIED (total) | 1170 |
+| - oracle bucket | 1170 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1165 |
+| VERIFIED | 1170 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14008,6 +14008,66 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Particle2D_Open compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
 - Notes: 
 
+### `SectorObject_WorldAdd` @ `0x004DE970`
+
+- Source: `src/object/SectorObject_WorldAdd.c`
+- Test: `tests/native/test_SectorObject_WorldAdd.py::test_SectorObject_WorldAdd_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DE970: .
+- Fixture provenance: Seeds World_GetEvent0 at 0x00548176 with a non-zero event byte, the 0x00A96AE0 handler slot, two carriers at +0xe8 and +0x148 each pointing at a head, and a caller data slot; a second case leaves both lists empty.
+- Observables compared: the handler receives each list head with the caller data pointer, the +0xe8 list first and the +0x148 list second, and nothing is called when both lists are empty.
+- Side effects: walks the +0xe8 carrier list and the +0x148 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent0&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SectorObject_WorldRemove` @ `0x004DEA80`
+
+- Source: `src/object/SectorObject_WorldRemove.c`
+- Test: `tests/native/test_SectorObject_WorldRemove.py::test_SectorObject_WorldRemove_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DEA80: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a zeroed sector for Sector_RemoveAllObjects, two carriers at +0x148 and +0xe8 each pointing at a head, and a caller data slot; a second case leaves both lists empty.
+- Observables compared: the handler receives each list head with the caller data pointer, the +0x148 list first and the +0xe8 list second, after Sector_RemoveAllObjects ran on the sector.
+- Side effects: calls Sector_RemoveAllObjects(sector), then walks the +0x148 carrier list and the +0xe8 carrier list (head at carrier+8) through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `SectorInteriorObject_WorldRemove` @ `0x004DED30`
+
+- Source: `src/world/SectorInteriorObject_WorldRemove.c`
+- Test: `tests/native/test_SectorInteriorObject_WorldRemove.py::test_SectorInteriorObject_WorldRemove_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004DED30: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a world pointer in the caller data slot and a node at +0x50 for DynCube_Remove; a second case leaves both lists empty.
+- Observables compared: the handler receives the +8 list head and the +0xe8 list head with the caller data pointer, and the object is removed from the sector and the DynCube before the walk.
+- Side effects: calls Sector_RemoveObject(obj) and DynCube_Remove(*dataPtr, obj), then walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack and calls the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c] with the node and the data pointer.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `EditRigidObj_Deactivate` @ `0x004F3240`
+
+- Source: `src/editrigidobj/EditRigidObj_Deactivate.c`
+- Test: `tests/native/test_EditRigidObj_Deactivate.py::test_EditRigidObj_Deactivate_walks_the_seeded_lists`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F3240: .
+- Fixture provenance: Seeds World_GetEvent1 at 0x00548177 with a non-zero event byte, the 0x00A96AE0 handler slot, a +8 list head, a +0xe8 carrier list, a +0x50 node for DynCube_Remove, a world pointer in the message slot and a non-zero +0x198; a second case leaves both lists empty.
+- Observables compared: the handler receives the +8 list head and the +0xe8 list head with the message pointer, then the object is removed from the sector and the DynCube and +0x198 is cleared.
+- Side effects: walks the +8 list and the +0xe8 carrier list through the 0x00AFA6E0 depth stack with the 0x00A96AE0 handler at World_GetEvent1&0xff * 0x180 + node[0x1c], then calls Sector_RemoveObject(obj), DynCube_Remove(*msg, obj) and clears obj+0x198.
+- Test result: 2 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
+- Notes: 
+
+### `MenuFrame_Update` @ `0x004225F0`
+
+- Source: `src/menu/MenuFrame_Update.c`
+- Test: `tests/native/test_MenuFrame_Update.py::test_MenuFrame_Update_updates_frame_through_handler`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds the menu type global, the handler table entry at 0xA96AE0, and a 0x100-byte frame block; watches the full frame.
+- Observables compared: eax (0xdc) versus retail, handler invocation effect at frame+0x94, cleared fields and dimensions
+- Side effects: none observed
+- Test result: 
+- Limitations: Single menu type and handler.
+- Notes: 
+
 ### `ComputerStartup_Open` @ `0x004663D0`
 
 - Source: `src/menu/ComputerStartup_Open.c`
@@ -14158,7 +14218,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2562 retail-evidenced functions; only the entries
+1. Manually inspect the 2567 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
