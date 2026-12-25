@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1076 |
-| - oracle bucket | 1076 |
+| VERIFIED (total) | 1082 |
+| - oracle bucket | 1082 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1076 |
+| VERIFIED | 1082 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12988,6 +12988,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `CarAI_IsNear` @ `0x004260C0`
+
+- Source: `src/vehicle/CarAI_IsNear.c`
+- Test: `tests/native/test_CarAI_IsNear.py::test_CarAI_IsNear_distant_car_exceeds_the_threshold`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004260C0, executed in the Unicorn oracle.
+- Fixture provenance: Graph with taskType 0x0240 (node size 0x18), one node at (1,2,3) with an unrotated holder at the origin; the car's position block (carAI+0x4C + 0x20) is (0.5,1.5,2.0), so the squared distance is 1.5, below the 150994944.0 threshold at 0x00533648, and the branch returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerMap_InBounds` @ `0x0046A970`
+
+- Source: `src/menu/ComputerMap_InBounds.c`
+- Test: `tests/native/test_ComputerMap_InBounds.py::test_ComputerMap_InBounds_missing_limit_block_accepts_everything`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046A970, executed in the Unicorn oracle.
+- Fixture provenance: ComputerLimit_Get returns the slot at 0x005BDC68 plus 0x20; the limit block holds the centre (100,200) and a 0.5 factor at +0x18 which scales to a 1024 half extent. The position (1100,300) is 1000 and 100 away, so both bounds accept it and the function returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `CutScene_UnwrapAngles` @ `0x004F4940`
+
+- Source: `src/cutscene/CutScene_UnwrapAngles.c`
+- Test: `tests/native/test_CutScene_UnwrapAngles.py::test_CutScene_UnwrapAngles_second_key_wraps_past_both_pi_limits`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F4940, executed in the Unicorn oracle.
+- Fixture provenance: Two-key table at 0x00B00000: the first key sits at (3.0,0.0,0.5); the second key's X (-3.0) is more than pi below 3.0 so it gains 2*pi, its Y (4.0) is more than pi above 0.0 so it loses 2*pi, and its Z (-0.25) is already inside the band and is left untouched.
+- Observables compared: key1+0x3C..key1+0x47
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BoneObj_LerpVec` @ `0x004D3160`
+
+- Source: `src/anim/BoneObj_LerpVec.c`
+- Test: `tests/native/test_BoneObj_LerpVec.py::test_BoneObj_LerpVec_half_blend_between_two_vectors`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D3160, executed in the Unicorn oracle.
+- Fixture provenance: from (4,6,8) to (1,2,3) at blend 0.5: each component is (from - to) * 0.5 + to, and the fitted readings (2.5,4.0,5.5) show each difference, scale and add leg separately.
+- Observables compared: out+0x00..out+0x0B
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `BandFilter_SetColor` @ `0x004A2800`
+
+- Source: `src/fx/BandFilter_SetColor.c`
+- Test: `tests/native/test_BandFilter_SetColor.py::test_BandFilter_SetColor_in_range_channels_are_stored_verbatim`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004A2800, executed in the Unicorn oracle.
+- Fixture provenance: A zeroed filter block with (1.5,-0.25,0.5): the red channel clamps down to 1.0, the green climbs to 0.0 and the blue is stored unchanged, exercising both clamp ends and the pass-through store.
+- Observables compared: self+0x64..self+0x6F
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TerrainMesh_SetFog` @ `0x0050FD20`
+
+- Source: `src/render/TerrainMesh_SetFog.c`
+- Test: `tests/native/test_TerrainMesh_SetFog.py::test_TerrainMesh_SetFog_distance_above_the_cap_is_clamped`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0050FD20, executed in the Unicorn oracle.
+- Fixture provenance: Colour (0.25,1.5,-2.0) and distance 100: the green and blue channels clamp to 1.0 and 0.0 while red is kept, and the distance is stored unchanged in the fog global.
+- Observables compared: 0x00A7DA30..0x00A7DA3B, 0x00A7DA18..0x00A7DA1B
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -13090,7 +13162,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2473 retail-evidenced functions; only the entries
+1. Manually inspect the 2479 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

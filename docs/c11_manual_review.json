@@ -2652,6 +2652,23 @@
    "test_node": "tests/native/test_BandFilter_FillStripes.py::test_BandFilter_FillStripes_fills_striped_palette",
    "test_result": ""
   },
+  "BandFilter_SetColor": {
+   "accepted": true,
+   "fixture_provenance": "A zeroed filter block with (1.5,-0.25,0.5): the red channel clamps down to 1.0, the green climbs to 0.0 and the blue is stored unchanged, exercising both clamp ends and the pass-through store.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "self+0x64..self+0x6F"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004A2800, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BandFilter_SetColor.py::test_BandFilter_SetColor_in_range_channels_are_stored_verbatim",
+   "test_result": ""
+  },
   "BandFilter_SetFont": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_BandFilter_SetFont.py passes a text pointer 0x00A00000 and four IEEE-754 bit patterns (including 0x3F800000 and 0xC2480000), seeds the five globals with a sentinel, and asserts each global equals its argument dword.",
@@ -3127,6 +3144,23 @@
    "test_node": "tests/native/test_BoneObj_InitFade.py::test_BoneObj_InitFade_writes_the_four_dwords",
    "test_result": "passed at the batch head against the retail oracle; golden vectors recorded at that head and replayed by required CI without IGI.EXE."
   },
+  "BoneObj_LerpVec": {
+   "accepted": true,
+   "fixture_provenance": "from (4,6,8) to (1,2,3) at blend 0.5: each component is (from - to) * 0.5 + to, and the fitted readings (2.5,4.0,5.5) show each difference, scale and add leg separately.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "out+0x00..out+0x0B"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D3160, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_BoneObj_LerpVec.py::test_BoneObj_LerpVec_half_blend_between_two_vectors",
+   "test_result": ""
+  },
   "BoneObj_ReleaseBlendNodeData": {
    "accepted": true,
    "fixture_provenance": "Seeds a BlendNode whose +0x10 callback field is the fake active 0x0048F530 (1-arg cdecl) and whose +0x18 argument is 0xDEADBEEF; a second case leaves the callback zero.",
@@ -3498,6 +3532,23 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_CarAI_GetPedals.py::test_CarAI_GetPedals_clamps_throttle_above_one_and_hyperbolic_brake",
+   "test_result": ""
+  },
+  "CarAI_IsNear": {
+   "accepted": true,
+   "fixture_provenance": "Graph with taskType 0x0240 (node size 0x18), one node at (1,2,3) with an unrotated holder at the origin; the car's position block (carAI+0x4C + 0x20) is (0.5,1.5,2.0), so the squared distance is 1.5, below the 150994944.0 threshold at 0x00533648, and the branch returns 1.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004260C0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_CarAI_IsNear.py::test_CarAI_IsNear_distant_car_exceeds_the_threshold",
    "test_result": ""
   },
   "CarAI_UpdateChase": {
@@ -4052,6 +4103,23 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_ComputerMap_Delete.py::test_ComputerMap_Delete_deletes_without_view",
+   "test_result": ""
+  },
+  "ComputerMap_InBounds": {
+   "accepted": true,
+   "fixture_provenance": "ComputerLimit_Get returns the slot at 0x005BDC68 plus 0x20; the limit block holds the centre (100,200) and a 0.5 factor at +0x18 which scales to a 1024 half extent. The position (1100,300) is 1000 and 100 away, so both bounds accept it and the function returns 1.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046A970, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ComputerMap_InBounds.py::test_ComputerMap_InBounds_missing_limit_block_accepts_everything",
    "test_result": ""
   },
   "ComputerMap_LookAt": {
@@ -5401,6 +5469,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_CutScene_UnregisterVarsHandler.py::test_CutScene_UnregisterVarsHandler_removes_its_symbols",
    "test_result": "Two dedicated differential cases (active and inactive flag) green against the US retail oracle at the batch head; emptying all nine batch bodies reddened all nine active cases with memory DiffResult mismatches (active 2532, rejected 0)."
+  },
+  "CutScene_UnwrapAngles": {
+   "accepted": true,
+   "fixture_provenance": "Two-key table at 0x00B00000: the first key sits at (3.0,0.0,0.5); the second key's X (-3.0) is more than pi below 3.0 so it gains 2*pi, its Y (4.0) is more than pi above 0.0 so it loses 2*pi, and its Z (-0.25) is already inside the band and is left untouched.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "key1+0x3C..key1+0x47"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F4940, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_CutScene_UnwrapAngles.py::test_CutScene_UnwrapAngles_second_key_wraps_past_both_pi_limits",
+   "test_result": ""
   },
   "D3DQVertex_SetBlendStates": {
    "accepted": true,
@@ -22106,6 +22191,24 @@
    "source_inspected": true,
    "test_node": "tests/native/test_TerrainMesh_Init.py::test_TerrainMesh_Init_registers_the_render_method",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+  },
+  "TerrainMesh_SetFog": {
+   "accepted": true,
+   "fixture_provenance": "Colour (0.25,1.5,-2.0) and distance 100: the green and blue channels clamp to 1.0 and 0.0 while red is kept, and the distance is stored unchanged in the fog global.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "0x00A7DA30..0x00A7DA3B",
+    "0x00A7DA18..0x00A7DA1B"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0050FD20, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_TerrainMesh_SetFog.py::test_TerrainMesh_SetFog_distance_above_the_cap_is_clamped",
+   "test_result": ""
   },
   "TextBox_Shutdown": {
    "accepted": true,

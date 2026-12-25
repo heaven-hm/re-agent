@@ -5,7 +5,7 @@
  * Module    : vehicle
  * Signature : int CarAI_IsNear(CarAI * carAI, int intValue)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-placeholder-resolution (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,22 +17,26 @@
 
 int CarAI_IsNear(CarAI * carAI, int intValue)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(carAI));
-  uint32_t itemId = (uint32_t)(intValue);
+  rt_native_method_enter(0x004260C0u, "CarAI_IsNear", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(carAI)), (uint64_t)(uint32_t)(intValue));
+  uint8_t * self = (uint8_t *)igi_ptr((uintptr_t)carAI);
+  uint8_t * nodePos = ((uint8_t *)igi_ptr((uintptr_t)(igi_guest_ptr(scratch_alloc(0x18u, 8u)))));
   uint32_t node;
-  double * carPos;
-  double localVar_18;
-  double localVar_10;
-  double localVar_8;
+  uint8_t * carPos;
+  __typeof__(1.0) offsetX;
+  __typeof__(1.0) offsetY;
+  __typeof__(1.0) offsetZ;
+  __typeof__(1.0) distanceSq;
 
-  node = Graph_GetNode((Graph *)(uintptr_t)(*(uint32_t *)(aiState + 0x2c)), (int)(itemId));
-  Graph_GetNodePos((Vec3d *)(uintptr_t)(&localVar_18), (GraphNode *)(uintptr_t)(node));
-  carPos = (double *)CarAI_GetCarPos((CarAI *)(uintptr_t)(aiState));
-  if ((localVar_18 - *carPos) * (localVar_18 - *carPos) +
-      (localVar_10 - carPos[1]) * (localVar_10 - carPos[1]) +
-      (localVar_8 - carPos[2]) * (localVar_8 - carPos[2]) < 150994944.0) {
-    return (int)(1);
+  node = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(Graph_GetNode((Graph *)igi_ptr((uintptr_t)(*((uint32_t *)igi_ptr((uintptr_t)(self + 0x2c))))), intValue)))));
+  Graph_GetNodePos(((Vec3d *)igi_ptr((uintptr_t)(nodePos))), (GraphNode *)igi_ptr((uintptr_t)node));
+  carPos = (uint8_t *)igi_ptr((uintptr_t)CarAI_GetCarPos((CarAI *)igi_ptr((uintptr_t)self)));
+  offsetX = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodePos + 0x00))) - *((__typeof__(1.0) *)igi_ptr((uintptr_t)(carPos + 0x00)));
+  offsetY = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodePos + 0x08))) - *((__typeof__(1.0) *)igi_ptr((uintptr_t)(carPos + 0x08)));
+  offsetZ = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(nodePos + 0x10))) - *((__typeof__(1.0) *)igi_ptr((uintptr_t)(carPos + 0x10)));
+  distanceSq = offsetZ * offsetZ + offsetY * offsetY;
+  distanceSq = offsetX * offsetX + distanceSq;
+  if (!(distanceSq >= 150994944.0)) {
+    return 1;
   }
-  return (int)(0);
-
+  return 0;
 }
