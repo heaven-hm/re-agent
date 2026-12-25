@@ -937,6 +937,13 @@ Script_GetArgString	0x004B8A80	cdecl	c3 at 0x004B8AA3 and 0x004B8AC1 -- `ret` wi
 Missile_ReadModelArg	0x004298E0	cdecl	c3 at 0x00429902 -- `ret` with no immediate, caller pops the arguments
 MenuWindow_Changed	0x00424260	cdecl	c3 at 0x0042427F -- `ret` with no immediate, caller pops the arguments
 MenuManager_RefreshScreen	0x00419090	cdecl	c3 at 0x004190A5 -- `ret` with no immediate, caller pops the arguments
+ComputerObject_Create	0x004678F0	cdecl	ret at 0x004678FB -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+ComputerObject_Delete	0x00467960	cdecl	ret at 0x0046796B -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+QCube_RemoveCallback	0x004D2BD0	cdecl	ret at 0x004D2C0A -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+BinocularOverlay_New	0x00472600	cdecl	c3 at 0x00472628 -- bare `ret`, the caller pops the one argument (Task * BinocularOverlay_New(void * dataPtr))
+Computer_New	0x0046C020	cdecl	c3 at 0x0046C048 -- bare `ret`, the caller pops the one argument (Task * Computer_New(void * dataPtr))
+StatusMessageScreen_New	0x00486620	cdecl	c3 at 0x00486648 -- bare `ret`, the caller pops the one argument (StatusMessageScreen * StatusMessageScreen_New(void * dataPtr))
+HumanView_New	0x00464610	cdecl	c3 at 0x0046463F and 0x00464657 -- bare `ret`, the caller pops the one argument (Task * HumanView_New(Task * task))
 Offscreen_Blit	0x00498290	cdecl	c3 at 0x00498342 -- `ret` with no immediate, cdecl (void Offscreen_Blit(BlitPrim * blitPrim))
 MenuManager_AddItems	0x00418840	cdecl	c3 at 0x004188AD -- `ret` with no immediate, cdecl (void MenuManager_AddItems(MenuManager * menuManager, Task * task2))
 HumanAI_FreeEvents	0x004500C0	cdecl	c3 at 0x00450101 -- `ret` with no immediate, cdecl (void HumanAI_FreeEvents(HumanAI * humanAI))

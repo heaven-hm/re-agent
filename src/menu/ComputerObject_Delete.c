@@ -17,6 +17,6 @@
 
 uint32_t ComputerObject_Delete(void)
 {
-  QCube_RemoveCallback(ComputerObject_Notify);
-  return 0;
+  rt_native_method_enter(0x00467960u, "ComputerObject_Delete", 0u);
+  return QCube_RemoveCallback(0x00467900);
 }
