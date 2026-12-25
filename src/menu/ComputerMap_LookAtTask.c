@@ -22,7 +22,7 @@ void ComputerMap_LookAtTask(ComputerMap * computerMap, Task * task2)
 {
   rt_native_method_enter(0x00469CC0u, "ComputerMap_LookAtTask", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(computerMap)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(task2)));
   // Retail reserves a 0x58-byte frame, clears the dword at +0x50, asks the task's
-  // type handler (indexed by the 16-bit type at task+0x1c) to fill the frame as a
+  // type handler, indexed by the 16-bit type at task+0x1c, to fill the frame as a
   // Vec3d and then looks the computer map at that position.
   uint32_t map = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((computerMap)))));
   uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task2)))));

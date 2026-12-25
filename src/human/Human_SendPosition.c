@@ -24,7 +24,7 @@ void Human_SendPosition(Human * human2)
   // Retail builds a 0x28-byte position message on its stack: human at +0, a copy
   // of the six dwords at human+0x20 at +8, the world id from human+0xa0 at +0x20.
   // It then walks the task list from slot 8 and dispatches each task's type
-  // handler through the 0x00A96AE0 table with (task, message) as two arguments.
+  // handler through the 0x00A96AE0 table, passing the task and the message.
   uint32_t human = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((human2)))));
   uint32_t frame = src_guest_stack_alloc(0x28u);
   uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(frame));
