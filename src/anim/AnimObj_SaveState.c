@@ -17,34 +17,24 @@
 
 void AnimObj_SaveState(AnimObj * animObj, AnimObjSaveMsg * msg)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(animObj));
-  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
-  uint32_t * uintPtr4;
+  rt_native_method_enter(0x0052AC10u, "AnimObj_SaveState", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(animObj)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  uint32_t object_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((animObj)))));
+  uint32_t message_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg)))));
+  uint32_t primary = *(uint32_t *)igi_ptr((uintptr_t)(message_address));
+  uint32_t secondary = *(uint32_t *)igi_ptr((uintptr_t)(message_address + 8));
+  int32_t word_index;
 
-  uintPtr4 = (uint32_t *)*message;
-  uintPtr2 = (uint32_t *)(object + 0x20);
-  uintPtr3 = (uint32_t *)message[2];
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr3 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr3 = uintPtr3 + 1;
+  for (word_index = 0; word_index < 6; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(secondary + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(object_address + 0x20 + word_index * 4));
   }
-  uintPtr2 = (uint32_t *)(object + 0x70);
-  uintPtr3 = uintPtr4 + 6;
-  for (intValue1 = 10; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr3 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr3 = uintPtr3 + 1;
+  for (word_index = 0; word_index < 10; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(primary + 0x18 + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(object_address + 0x70 + word_index * 4));
   }
-  uintPtr2 = (uint32_t *)(object + 0x20);
-  for (intValue1 = 6; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr4 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  for (word_index = 0; word_index < 6; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(primary + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(object_address + 0x20 + word_index * 4));
   }
   return;
-
 }
