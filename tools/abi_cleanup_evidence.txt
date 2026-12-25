@@ -940,3 +940,7 @@ MenuManager_RefreshScreen	0x00419090	cdecl	c3 at 0x004190A5 -- `ret` with no imm
 ComputerObject_Create	0x004678F0	cdecl	ret at 0x004678FB -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 ComputerObject_Delete	0x00467960	cdecl	ret at 0x0046796B -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 QCube_RemoveCallback	0x004D2BD0	cdecl	ret at 0x004D2C0A -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+BinocularOverlay_New	0x00472600	cdecl	c3 at 0x00472628 -- bare `ret`, the caller pops the one argument (Task * BinocularOverlay_New(void * dataPtr))
+Computer_New	0x0046C020	cdecl	c3 at 0x0046C048 -- bare `ret`, the caller pops the one argument (Task * Computer_New(void * dataPtr))
+StatusMessageScreen_New	0x00486620	cdecl	c3 at 0x00486648 -- bare `ret`, the caller pops the one argument (StatusMessageScreen * StatusMessageScreen_New(void * dataPtr))
+HumanView_New	0x00464610	cdecl	c3 at 0x0046463F and 0x00464657 -- bare `ret`, the caller pops the one argument (Task * HumanView_New(Task * task))

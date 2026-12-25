@@ -2653,6 +2653,30 @@
    "test_node": "tests/native/test_BinocularOverlay_DrawHandler.py::test_BinocularOverlay_DrawHandler_copies_global_overlay_state_then_draws",
    "test_result": ""
   },
+  "BinocularOverlay_New": {
+   "reviewer": "Particle-1 (Capy allocator-parity lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "9ebeabb90",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_BinocularOverlay_New.py::test_BinocularOverlay_New_returns_the_task_it_allocated",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail (00472601) push 1; call Mem_PushMode, mov ax, word ptr [0x5401f8] (00472608), pushes 0, the register and the dataPtr argument to Task_New (00472612-00472616), keeps eax across Mem_PopMode (00472620) and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.",
+   "fixture_provenance": "tests/native/test_BinocularOverlay_New.py seeds the type global at 0x005401F8, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.",
+   "observables": [
+    "eax (the allocated task block) compared as its offset in each side heap arena versus retail",
+    "the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset",
+    "the seeded type global and type-table entry versus retail"
+   ],
+   "side_effects": [
+    "Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer."
+   ],
+   "notes": "",
+   "accepted": true
+  },
   "BinocularOverlay_SetPos": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_BinocularOverlay_SetPos.py seeds a 0x100-byte overlay and a 24-byte position, and watches the overlay region around the +0x60 target.",
@@ -4024,6 +4048,30 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_calls_handler_with_inner_object",
    "test_result": "3 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
+  "Computer_New": {
+   "reviewer": "Particle-1 (Capy allocator-parity lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "9ebeabb90",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Computer_New.py::test_Computer_New_returns_the_task_it_allocated",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail (0046C021) push 1; call Mem_PushMode, mov ax, word ptr [0x5be2c4] (0046C028), pushes 0, the register and the dataPtr argument to Task_New (0046C032-0046C036), keeps eax across Mem_PopMode and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.",
+   "fixture_provenance": "tests/native/test_Computer_New.py seeds the type global at 0x005BE2C4, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.",
+   "observables": [
+    "eax (the allocated task block) compared as its offset in each side heap arena versus retail",
+    "the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset",
+    "the seeded type global and type-table entry versus retail"
+   ],
+   "side_effects": [
+    "Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "ConditionalContainer_Activate": {
    "accepted": true,
@@ -10008,6 +10056,30 @@
    "source_inspected": true,
    "test_node": "tests/native/test_HumanView_GetMatrix.py::test_HumanView_GetMatrix_copies_the_ten_word_matrix",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+  },
+  "HumanView_New": {
+   "reviewer": "Particle-1 (Capy allocator-parity lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "9ebeabb90",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_HumanView_New.py::test_HumanView_New_returns_the_task_it_allocated",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail (00464610) branches on Mem_GetMode(): mode 0 sets the default mode (0046461A), creates the task from the word at 0x5bdc40 and clears the mode; the other path reads mov dx, word ptr [0x5bdc40] and returns Task_New eax directly (00464640-00464657). The body built the type from an uninitialised host local; it now passes the 16-bit global in both branches.",
+   "fixture_provenance": "tests/native/test_HumanView_New.py seeds the type global at 0x005BDC40, the mode byte at 0x009422FD (0 and 1 in two cases), a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.",
+   "observables": [
+    "eax (the allocated task block) compared as its offset in each side heap arena versus retail",
+    "the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset",
+    "the seeded type global and type-table entry versus retail"
+   ],
+   "side_effects": [
+    "Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "HumanView_SetCamera": {
    "accepted": true,
@@ -19075,6 +19147,30 @@
    "source_inspected": true,
    "test_node": "tests/native/test_StatusMessageScreen_GetMessage.py::test_StatusMessageScreen_GetMessage_stride",
    "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "StatusMessageScreen_New": {
+   "reviewer": "Particle-1 (Capy allocator-parity lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "9ebeabb90",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_StatusMessageScreen_New.py::test_StatusMessageScreen_New_returns_the_task_it_allocated",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail (00486621) push 1; call Mem_PushMode, mov ax, word ptr [0x540b08] (00486628), pushes 0, the register and the dataPtr argument to Task_New (00486632-00486636), keeps eax across Mem_PopMode and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.",
+   "fixture_provenance": "tests/native/test_StatusMessageScreen_New.py seeds the type global at 0x00540B08, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.",
+   "observables": [
+    "eax (the allocated task block) compared as its offset in each side heap arena versus retail",
+    "the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset",
+    "the seeded type global and type-table entry versus retail"
+   ],
+   "side_effects": [
+    "Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "StatusMessageScreen_RemoveLine": {
    "accepted": true,
