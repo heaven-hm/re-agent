@@ -1,0 +1,75 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ComputerObject_Delete_removes_the_seeded_callback-0",
+   "expected": {
+    "eax": 10809000,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10809000,
+      "bytes": "0000000000000000"
+     },
+     {
+      "addr": 10828004,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "79ca32abd48db331486dbf845f1023a0799aad3fbc6dc9d20579758ec377f3e7",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10809000,
+      "bytes": "0000000000794600"
+     },
+     {
+      "addr": 10828004,
+      "bytes": "a8eea400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerObject_Delete:0",
+    "test_node": "tests/native/test_ComputerObject_Delete.py::test_ComputerObject_Delete_removes_the_seeded_callback"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "4c43c3e80fbbc932d8479aaaab62d3b48034a951efb15103dd08796b69a02bf6",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T07:06:25Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "598528bccff230c0d6ef10764d674282f03114ed9808ac341622752e83250bbb",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@751c10932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4618592,
+  "arg_is_ptr": [],
+  "module": "menu",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/menu/ComputerObject_Delete.c",
+  "symbol": "ComputerObject_Delete"
+ }
+}

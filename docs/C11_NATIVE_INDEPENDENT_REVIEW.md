@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 935 |
-| - oracle bucket | 935 |
+| VERIFIED (total) | 938 |
+| - oracle bucket | 938 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 935 |
+| VERIFIED | 938 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11296,6 +11296,42 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr4 = path).
 
+### `QCube_RemoveCallback` @ `0x004D2BD0`
+
+- Source: `src/object/QCube_RemoveCallback.c`
+- Test: `tests/native/test_QCube_RemoveCallback.py::test_QCube_RemoveCallback_unlink_seeded_callback`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D2BD0, executed in the Unicorn oracle.
+- Fixture provenance: Seeded the QCube callback list at 0x00A4EEA8 with ComputerObject_Notify (0x00467900) as its only entry and the list head at 0x00A538E4.
+- Observables compared: eax vs retail, QCube callback list at 0x00A4EEA8, callback list head at 0x00A538E4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerObject_Create` @ `0x004678F0`
+
+- Source: `src/menu/ComputerObject_Create.c`
+- Test: `tests/native/test_ComputerObject_Create.py::test_ComputerObject_Create_registers_the_callback`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004678F0, executed in the Unicorn oracle.
+- Fixture provenance: Seeded the QCube callback list and head empty so ComputerObject_Create registers ComputerObject_Notify in the first slot.
+- Observables compared: eax vs retail, QCube callback list at 0x00A4EEA8, callback list head at 0x00A538E4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerObject_Delete` @ `0x00467960`
+
+- Source: `src/menu/ComputerObject_Delete.c`
+- Test: `tests/native/test_ComputerObject_Delete.py::test_ComputerObject_Delete_removes_the_seeded_callback`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00467960, executed in the Unicorn oracle.
+- Fixture provenance: Seeded the QCube callback list with ComputerObject_Notify as its only entry so ComputerObject_Delete unlinks it.
+- Observables compared: eax vs retail, QCube callback list at 0x00A4EEA8, callback list head at 0x00A538E4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -11398,7 +11434,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2338 retail-evidenced functions; only the entries
+1. Manually inspect the 2341 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
