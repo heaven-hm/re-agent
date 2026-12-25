@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2611,
-  "measured_head": "merge of develop b0db37304 with x87 batch 12 proj30",
+  "active": 2614,
+  "measured_head": "merge of develop 9ba881a3c with the QCube activation",
   "measured_at": "2026-12-25",
-  "source": "build/gen/src_dispatch.c from a configure of the merged head (FadeOut_SetRect, Soldier_DieRun, SoldierFemale_DieUpdate, SoldierPistol_DieUpdate, SoldierRPG_DieUpdate and PolyList_Render activated)"
+  "source": "build/gen/src_dispatch.c from the base configure plus the three QCube/ComputerObject activations"
  }
 }
