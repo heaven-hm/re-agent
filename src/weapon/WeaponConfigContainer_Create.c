@@ -24,7 +24,7 @@ void WeaponConfigContainer_Create(WeaponConfigContainer * weaponConfigContainer)
   uint32_t scan = source;
   uint32_t length;
   uint32_t from;
-  uint32_t to;
+  uint32_t target;
   uint32_t index;
   uint8_t value;
 
@@ -37,16 +37,16 @@ void WeaponConfigContainer_Create(WeaponConfigContainer * weaponConfigContainer)
   } while (value != 0);
   length = ~remaining;
   from = scan - length;
-  to = container + 0x21;
+  target = container + 0x21;
   for (index = length >> 2; index != 0; index = index - 1) {
-    *(uint32_t *)igi_ptr((uintptr_t)to) = *(const uint32_t *)igi_ptr((uintptr_t)from);
+    *(uint32_t *)igi_ptr((uintptr_t)target) = *(const uint32_t *)igi_ptr((uintptr_t)from);
     from = from + 4;
-    to = to + 4;
+    target = target + 4;
   }
   for (index = length & 3; index != 0; index = index - 1) {
-    *(uint8_t *)igi_ptr((uintptr_t)to) = *(const uint8_t *)igi_ptr((uintptr_t)from);
+    *(uint8_t *)igi_ptr((uintptr_t)target) = *(const uint8_t *)igi_ptr((uintptr_t)from);
     from = from + 1;
-    to = to + 1;
+    target = target + 1;
   }
   return;
 }

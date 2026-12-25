@@ -24,7 +24,7 @@ void SoundSysDefParent_Create(SoundSysDef * soundSysDef, const char * text)
   uint32_t scan = source;
   uint32_t length;
   uint32_t from;
-  uint32_t to;
+  uint32_t target;
   uint32_t index;
   uint8_t value;
 
@@ -36,16 +36,16 @@ void SoundSysDefParent_Create(SoundSysDef * soundSysDef, const char * text)
   } while (value != 0);
   length = ~remaining;
   from = scan - length;
-  to = data + 0x20;
+  target = data + 0x20;
   for (index = length >> 2; index != 0; index = index - 1) {
-    *(uint32_t *)igi_ptr((uintptr_t)to) = *(const uint32_t *)igi_ptr((uintptr_t)from);
+    *(uint32_t *)igi_ptr((uintptr_t)target) = *(const uint32_t *)igi_ptr((uintptr_t)from);
     from = from + 4;
-    to = to + 4;
+    target = target + 4;
   }
   for (index = length & 3; index != 0; index = index - 1) {
-    *(uint8_t *)igi_ptr((uintptr_t)to) = *(const uint8_t *)igi_ptr((uintptr_t)from);
+    *(uint8_t *)igi_ptr((uintptr_t)target) = *(const uint8_t *)igi_ptr((uintptr_t)from);
     from = from + 1;
-    to = to + 1;
+    target = target + 1;
   }
   return;
 }
