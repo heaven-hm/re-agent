@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1015 |
-| - oracle bucket | 1015 |
+| VERIFIED (total) | 1020 |
+| - oracle bucket | 1020 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1015 |
+| VERIFIED | 1020 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -12256,6 +12256,66 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the unknown-origin path is compared: the CRT path needs a live FILE record.
 - Notes: 
 
+### `SkyDome_SetAngle` @ `0x0052D350`
+
+- Source: `src/fx/SkyDome_SetAngle.c`
+- Test: `tests/native/test_SkyDome_SetAngle.py::test_SkyDome_SetAngle_stores_the_sky_dome_angle`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052D350, executed in the Unicorn oracle.
+- Fixture provenance: A skydome block filled with 0xA5 and two float angle arguments (2.5 and -1.25) passed as IEEE bits.
+- Observables compared: stored angle dword, shadow bytes around it
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanView_SetDip` @ `0x004659B0`
+
+- Source: `src/human/HumanView_SetDip.c`
+- Test: `tests/native/test_HumanView_SetDip.py::test_HumanView_SetDip_stores_the_dip_angle_and_clears_the_flag`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004659B0, executed in the Unicorn oracle.
+- Fixture provenance: A HumanView block filled with 0xA5, seed with float dip values 0.125 and 3.0 passed as IEEE bits.
+- Observables compared: stored dip dword, cleared +0x1c8 dword, shadow bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanView_SetWeaponAngles` @ `0x004647A0`
+
+- Source: `src/human/HumanView_SetWeaponAngles.c`
+- Test: `tests/native/test_HumanView_SetWeaponAngles.py::test_HumanView_SetWeaponAngles_stores_pitch_and_yaw_in_the_two_pairs`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004647A0, executed in the Unicorn oracle.
+- Fixture provenance: A HumanView block filled with 0xA5 and two float pairs (0.5/-0.25 and 1.0/2.0) passed as IEEE bits.
+- Observables compared: four stored angle dwords, shadow bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerButtonItem_SetPos` @ `0x0046B7D0`
+
+- Source: `src/menu/ComputerButtonItem_SetPos.c`
+- Test: `tests/native/test_ComputerButtonItem_SetPos.py::test_ComputerButtonItem_SetPos_stores_the_button_coordinates_in_both_pairs`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0046B7D0, executed in the Unicorn oracle.
+- Fixture provenance: A ComputerButtonItem block filled with 0xA5 and two coordinate pairs (12.5/3.75 and -2.0/0.5) passed as IEEE bits.
+- Observables compared: four stored coordinate dwords, shadow bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Rain_SetAlpha` @ `0x00499FA0`
+
+- Source: `src/fx/Rain_SetAlpha.c`
+- Test: `tests/native/test_Rain_SetAlpha.py::test_Rain_SetAlpha_grey_scales_the_alpha_from_minus_255`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00499FA0, executed in the Unicorn oracle.
+- Fixture provenance: A rain block zeroed and a 0.25 alpha argument passed as IEEE bits; ROUND(0.25 * -255.0) is -64.
+- Observables compared: stored grey dword, shadow bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -12358,7 +12418,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2418 retail-evidenced functions; only the entries
+1. Manually inspect the 2423 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

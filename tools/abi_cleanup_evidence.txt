@@ -982,3 +982,8 @@ Soldier_MountRun	0x0045C9B0	cdecl	c3 at 0x0045CA40 -- `ret` with no immediate, c
 SplinePathGuide_ParamsChanged	0x0051B2C0	cdecl	c3 at 0x0051B38A -- `ret` with no immediate, cdecl
 AIFunction_IsEventBehind	0x0044E860	cdecl	c3 at 0x0044E92F -- `ret` with no immediate, cdecl
 LocalDevice_Seek	0x0050A4D0	cdecl	c3 at 0x0050A501 -- bare `ret`, caller pops the 4 argument(s)
+SkyDome_SetAngle	0x0052D350	cdecl	c3 at 0x0052D35B -- `ret` with no immediate, cdecl
+HumanView_SetDip	0x004659B0	cdecl	c3 at 0x004659C8 -- `ret` with no immediate, cdecl
+HumanView_SetWeaponAngles	0x004647A0	cdecl	c3 at 0x004647C8 -- `ret` with no immediate, cdecl
+ComputerButtonItem_SetPos	0x0046B7D0	cdecl	c3 at 0x0046B7EC -- `ret` with no immediate, cdecl
+Rain_SetAlpha	0x00499FA0	cdecl	c3 at 0x00499FCC -- `ret` with no immediate, cdecl
