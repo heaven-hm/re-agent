@@ -12464,12 +12464,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/misc/FreeCamera_Init.c`
 - Test: `tests/native/test_FreeCamera_Init.py::test_FreeCamera_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 005310E0 pushes 0,0 and calls Task_GetRootType, pushes the parent and 0x90 and the name 0x54f7d4 to TaskType_New (0x401900) with pool_count 0, stores the type at 0x54f7d0, then registers slot 1 (0x531130 FreeCamera_Run) and slot 2 (0x4d3710 Task_Nothing) through TaskType_SetHandler2. The decompiled body built the type from extraOutVar<<16 | global&0xffff and passed bare names; the body now loads 0x0054F7D0 and resolves callbacks with igi_guest_function.
-- Fixture provenance: tests/native/test_FreeCamera_Init.py seeds the root type global 0x0054F928 to 0x0181, then compares the type global 0x0054F7D0, the type-table entry at 0x00AF5EE0, and the handler rows/flags for slots 1 and 2.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table and Pool_Init (FlashTask only) allocates a two-entry pool on both sides
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: FlashTask_Init compares the deterministic type-entry fields and the pool scalar parameters; the two pool pointer words name each side own arena and are not compared.
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x005310E0: US retail disassembly inspected for FreeCamera_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the free-camera task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and free-camera globals are compared between retail and C11.
+- Side effects: registers the free-camera task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `SkyDome_SetAngle` @ `0x0052D350`
@@ -12776,12 +12776,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/misc/TerraDraw_Init.c`
 - Test: `tests/native/test_TerraDraw_Init.py::test_TerraDraw_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 004E82C0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent from eax, size 0x24 and name 0x54d9a4 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x54d9a0, then pushes callback 0x4e8310 (TerraDraw_Draw), calls the no-argument Screen_GetDrawEvent (0x4E7530) for the slot and calls TaskType_SetHandler2 (0x401530) with type, slot and the pushed callback; slot 2 is registered with 0x4d3710 (Task_Nothing). The decompiled body dropped the callback argument and built the second slot type from extraOutVar<<16 | global&0xffff; the body now passes the 16-bit global and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_TerraDraw_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw event global 0x005488C8 to slot 7, then compares the type global 0x0054D9A0, the deterministic type-table fields at 0x00AF5EE0, and the handler rows/flags for slots 7 and 2.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; ParticleSystem_Init initialises the Random at 0x00A845F8 and SoundSysMicrophone_Init allocates a task-event slot
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E82C0: US retail disassembly inspected for TerraDraw_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the terrain-draw task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and terrain-draw globals are compared between retail and C11.
+- Side effects: registers the terrain-draw task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `GlowTask_Init` @ `0x004E9480`
@@ -13148,12 +13148,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/fx/Rain_Init.c`
 - Test: `tests/native/test_Rain_Init.py::test_Rain_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 00498AB0 calls Random_Init on 0x00C311D0, loads the parent word from 0x54875C, pushes 0,0,parent,0x56D0,0x543C5C to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the returned type at 0x00C311C0, registers slot 4 (0x498B80 Rain_Render) through TaskType_SetHandler (0x401400) and calls Direct3D_AddRestoreCallback (0x495200) with 0x498B00 (Rain_Restore). The decompiled body built the parent from extraOutVar<<16 | global&0xffff and passed bare callback names; the body now passes the 16-bit parent, pool count 0 and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_Rain_Init.py seeds the parent type global 0x0054875C to 0x0181, then compares the type global 0x00C311C0, the deterministic type-table fields at 0x00AF5EE0, the handler row/flag for slot 4 and the Random state written at 0x00C311D0.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00498AB0: US retail disassembly inspected for Rain_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the rain task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and rain globals are compared between retail and C11.
+- Side effects: registers the rain task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `Screen_Init` @ `0x004E7370`
@@ -13184,12 +13184,12 @@ Oracle bucket (1441 retail-evidenced functions):
 
 - Source: `src/misc/PushButton_Init.c`
 - Test: `tests/native/test_PushButton_Init.py::test_PushButton_Init_registers_its_task_type_and_handlers`
-- Oracle provenance: Retail 0052CA70 pushes 0,0 and calls MenuItem_GetType (0x505C80), pushes the parent, size 0x7C and name 0x54DEE8 to TaskType_New (0x401900) with pool_count 0 (the leftover stack zero), stores the type at 0x54F718, pushes 0x52CAD0 (PushButton_Draw) and calls Screen_GetDrawEvent (0x4E7530) before TaskType_SetHandler2 (0x401530), then pushes 0x52CAF0 (PushButton_AddToList) and calls MenuItemTask_GetListEvent (0x504DF0) before TaskType_SetHandler (0x401400). The decompiled body dropped the callbacks and built the list-event type from extraOutVar<<16 | global&0xffff; the body now passes the slot getters and igi_guest_function callbacks.
-- Fixture provenance: tests/native/test_PushButton_Init.py seeds the menu-item type global 0x0054E720 to 0x0181, the list-event global 0x0054E70B to 0x12 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x0054F718, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 7 and 0x12.
-- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
-- Side effects: TaskType_New writes the type table; Screen_Init allocates a task event slot and zeroes 0x47 dwords; Rain_Init initialises a Random and adds a Direct3D restore callback
-- Test result: 1 dedicated differential case green against the US retail oracle on this head.
-- Limitations: none recorded
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0052CA70: US retail disassembly inspected for PushButton_Init: Task_GetRootType followed by TaskType_New with five stack arguments and handler-table initialization..
+- Fixture provenance: Seeds the push-button task type state and compares the resulting type table.
+- Observables compared: TaskType_New result and push-button globals are compared between retail and C11.
+- Side effects: registers the push-button task type and its handlers.
+- Test result: 1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest.
+- Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
 ### `CarAI_IsNear` @ `0x004260C0`
