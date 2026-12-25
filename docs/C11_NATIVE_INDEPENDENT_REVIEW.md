@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1054 |
-| - oracle bucket | 1054 |
+| VERIFIED (total) | 1055 |
+| - oracle bucket | 1055 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1054 |
+| VERIFIED | 1055 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12652,6 +12652,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Grenade_MakeNoise` @ `0x00476D40`
+
+- Source: `src/weapon/Grenade_MakeNoise.c`
+- Test: `tests/native/test_Grenade_MakeNoise.py::test_Grenade_MakeNoise_broadcasts_to_an_empty_human_list`
+- Oracle provenance: Retail builds the seven-dword AIMessage on its own stack (kind, -1, unk8, the radius float bits, group+0x20, group, 0) and calls HumanAI_Broadcast. The decompiled body passed a host stack address and truncated the float to an integer; the message now lives in guest scratch and the radius is stored as igi_float_bits. 00476d40 sub esp, 0x1c; 00476d43 mov eax, dword ptr [esp + 0x24]; 00476d47 mov edx, dword ptr [esp + 0x2c]; 00476d4b mov ecx, dword ptr [esp + 0x28]; 00476d4f mov dword ptr [esp], eax; 00476d53 mov eax, dword ptr [esp + 0x20]; 00476d57 mov dword ptr [esp + 0xc], edx; 00476d5b mov dword ptr [esp + 8], ecx; 00476d5f lea edx, [esp]; 00476d63 lea ecx, [eax + 0x20]; 00476d66 push edx; 00476d67 mov dword ptr [esp + 8], 0xffffffff; 00476d6f mov dword ptr [esp + 0x14], ecx; 00476d73 mov dword ptr [esp + 0x18], eax; 00476d77 mov dword ptr [esp + 0x1c], 0; 00476d7f call 0x450ce0; 00476d84 add esp, 0x20; 00476d87 ret
+- Fixture provenance: tests/native/test_Grenade_MakeNoise.py seeds an empty human list (count word 0 at 0x005BDC24) so HumanAI_Broadcast has nobody to notify, and passes kind 3, unk8 7 and radius 20.0.
+- Observables compared: eax versus retail, the guest message block built before the broadcast versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Only the empty-list path is compared: a populated human list needs HumanAI_Broadcast's CodePointer table seeded.
+- Notes: 
+
 ### `Graph_GetNodePos` @ `0x004F9770`
 
 - Source: `src/graph/Graph_GetNodePos.c`
@@ -12826,7 +12838,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2451 retail-evidenced functions; only the entries
+1. Manually inspect the 2452 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

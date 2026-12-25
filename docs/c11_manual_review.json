@@ -8473,6 +8473,29 @@
    "test_node": "tests/native/test_Grenade_Close.py::test_Grenade_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "Grenade_MakeNoise": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Grenade_MakeNoise.py seeds an empty human list (count word 0 at 0x005BDC24) so HumanAI_Broadcast has nobody to notify, and passes kind 3, unk8 7 and radius 20.0.",
+   "limitations": [
+    "Only the empty-list path is compared: a populated human list needs HumanAI_Broadcast's CodePointer table seeded."
+   ],
+   "notes": "",
+   "observables": [
+    "eax versus retail",
+    "the guest message block built before the broadcast versus retail"
+   ],
+   "oracle_provenance": "Retail builds the seven-dword AIMessage on its own stack (kind, -1, unk8, the radius float bits, group+0x20, group, 0) and calls HumanAI_Broadcast. The decompiled body passed a host stack address and truncated the float to an integer; the message now lives in guest scratch and the radius is stored as igi_float_bits. 00476d40 sub esp, 0x1c; 00476d43 mov eax, dword ptr [esp + 0x24]; 00476d47 mov edx, dword ptr [esp + 0x2c]; 00476d4b mov ecx, dword ptr [esp + 0x28]; 00476d4f mov dword ptr [esp], eax; 00476d53 mov eax, dword ptr [esp + 0x20]; 00476d57 mov dword ptr [esp + 0xc], edx; 00476d5b mov dword ptr [esp + 8], ecx; 00476d5f lea edx, [esp]; 00476d63 lea ecx, [eax + 0x20]; 00476d66 push edx; 00476d67 mov dword ptr [esp + 8], 0xffffffff; 00476d6f mov dword ptr [esp + 0x14], ecx; 00476d73 mov dword ptr [esp + 0x18], eax; 00476d77 mov dword ptr [esp + 0x1c], 0; 00476d7f call 0x450ce0; 00476d84 add esp, 0x20; 00476d87 ret",
+   "retail_disassembly_inspected": true,
+   "review_commit": "033346ed9",
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Grenade_MakeNoise.py::test_Grenade_MakeNoise_broadcasts_to_an_empty_human_list",
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
+  },
   "Grid_Height": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_Grid_Height.py seeds a real sprite (frames pointer at +8, frame count at +0x14) and frame table so the real Sprite_Height native runs on the C11 side; two cases cover frame 0 (height 7 * 3) and frame 1 with a negative frame height (-2 * 5).",
