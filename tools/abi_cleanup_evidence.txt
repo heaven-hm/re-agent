@@ -933,5 +933,16 @@ SoldierRPG_DieUpdate	0x00456920	cdecl	c3 at 0x00456959 -- `ret` with no immediat
 SoldierFemale_DieUpdate	0x004547B0	cdecl	c3 at 0x004547E9 -- `ret` with no immediate, cdecl
 SoldierPistol_DieUpdate	0x00459680	cdecl	c3 at 0x004596B9 -- `ret` with no immediate, cdecl
 PolyList_Render	0x0049A3C0	cdecl	c3 at 0x0049A42D -- `ret` with no immediate, cdecl
+Script_GetArgString	0x004B8A80	cdecl	c3 at 0x004B8AA3 and 0x004B8AC1 -- `ret` with no immediate, caller pops the arguments
+Missile_ReadModelArg	0x004298E0	cdecl	c3 at 0x00429902 -- `ret` with no immediate, caller pops the arguments
+MenuWindow_Changed	0x00424260	cdecl	c3 at 0x0042427F -- `ret` with no immediate, caller pops the arguments
+MenuManager_RefreshScreen	0x00419090	cdecl	c3 at 0x004190A5 -- `ret` with no immediate, caller pops the arguments
+ComputerObject_Create	0x004678F0	cdecl	ret at 0x004678FB -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+ComputerObject_Delete	0x00467960	cdecl	ret at 0x0046796B -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+QCube_RemoveCallback	0x004D2BD0	cdecl	ret at 0x004D2C0A -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+BinocularOverlay_New	0x00472600	cdecl	c3 at 0x00472628 -- bare `ret`, the caller pops the one argument (Task * BinocularOverlay_New(void * dataPtr))
+Computer_New	0x0046C020	cdecl	c3 at 0x0046C048 -- bare `ret`, the caller pops the one argument (Task * Computer_New(void * dataPtr))
+StatusMessageScreen_New	0x00486620	cdecl	c3 at 0x00486648 -- bare `ret`, the caller pops the one argument (StatusMessageScreen * StatusMessageScreen_New(void * dataPtr))
+HumanView_New	0x00464610	cdecl	c3 at 0x0046463F and 0x00464657 -- bare `ret`, the caller pops the one argument (Task * HumanView_New(Task * task))
 Gun_ReadZoomArg	0x004732F0	cdecl	c3 at 0x00473329 -- `ret` with no immediate, cdecl
 Binocular_ParseArg	0x00470CE0	cdecl	c3 at 0x00470D67 -- `ret` with no immediate, cdecl

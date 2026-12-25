@@ -1,0 +1,50 @@
+{
+ "name": "proj29-qcube-callbacks",
+ "rows": [
+  {
+   "function": "QCube_RemoveCallback",
+   "va": "0x004D2BD0",
+   "module": "object",
+   "case": "unlink_seeded_callback",
+   "code": "import struct\ncallback_base = 0x00A4EEA8\ncallback_head = 0x00A538E4\ncallback = 0x00467900\nmem = {callback_base: struct.pack('<II', 0, callback), callback_head: struct.pack('<I', callback_base)}\nres = h.check('QCube_RemoveCallback', args=[callback], mem=mem, watch={callback_base: 8, callback_head: 4})\nassert res.eax == callback_base, hex(res.eax)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D2BD0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeded the QCube callback list at 0x00A4EEA8 with ComputerObject_Notify (0x00467900) as its only entry and the list head at 0x00A538E4.",
+    "observables": ["eax vs retail", "QCube callback list at 0x00A4EEA8", "callback list head at 0x00A538E4"]
+   }
+  },
+  {
+   "function": "ComputerObject_Create",
+   "va": "0x004678F0",
+   "module": "menu",
+   "case": "registers_the_callback",
+   "code": "callback_base = 0x00A4EEA8\ncallback_head = 0x00A538E4\nres = h.check('ComputerObject_Create', mem={callback_base: bytes(0x50), callback_head: bytes(4)}, watch={callback_base: 0x50, callback_head: 4})\nassert res.eax == callback_base, hex(res.eax)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004678F0, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeded the QCube callback list and head empty so ComputerObject_Create registers ComputerObject_Notify in the first slot.",
+    "observables": ["eax vs retail", "QCube callback list at 0x00A4EEA8", "callback list head at 0x00A538E4"]
+   }
+  },
+  {
+   "function": "ComputerObject_Delete",
+   "va": "0x00467960",
+   "module": "menu",
+   "case": "removes_the_seeded_callback",
+   "code": "import struct\ncallback_base = 0x00A4EEA8\ncallback_head = 0x00A538E4\ncallback = 0x00467900\nmem = {callback_base: struct.pack('<II', 0, callback), callback_head: struct.pack('<I', callback_base)}\nres = h.check('ComputerObject_Delete', mem=mem, watch={callback_base: 8, callback_head: 4})\nassert res.eax == callback_base, hex(res.eax)\n",
+   "review": {
+    "accepted": true,
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00467960, executed in the Unicorn oracle.",
+    "fixture_provenance": "Seeded the QCube callback list with ComputerObject_Notify as its only entry so ComputerObject_Delete unlinks it.",
+    "observables": ["eax vs retail", "QCube callback list at 0x00A4EEA8", "callback list head at 0x00A538E4"]
+   }
+  }
+ ]
+}

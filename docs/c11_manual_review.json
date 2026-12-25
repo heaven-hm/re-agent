@@ -2653,6 +2653,30 @@
    "test_node": "tests/native/test_BinocularOverlay_DrawHandler.py::test_BinocularOverlay_DrawHandler_copies_global_overlay_state_then_draws",
    "test_result": ""
   },
+  "BinocularOverlay_New": {
+   "reviewer": "Particle-1 (Capy allocator-parity lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "9ebeabb90",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_BinocularOverlay_New.py::test_BinocularOverlay_New_returns_the_task_it_allocated",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail (00472601) push 1; call Mem_PushMode, mov ax, word ptr [0x5401f8] (00472608), pushes 0, the register and the dataPtr argument to Task_New (00472612-00472616), keeps eax across Mem_PopMode (00472620) and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.",
+   "fixture_provenance": "tests/native/test_BinocularOverlay_New.py seeds the type global at 0x005401F8, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.",
+   "observables": [
+    "eax (the allocated task block) compared as its offset in each side heap arena versus retail",
+    "the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset",
+    "the seeded type global and type-table entry versus retail"
+   ],
+   "side_effects": [
+    "Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer."
+   ],
+   "notes": "",
+   "accepted": true
+  },
   "BinocularOverlay_SetPos": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_BinocularOverlay_SetPos.py seeds a 0x100-byte overlay and a 24-byte position, and watches the overlay region around the +0x60 target.",
@@ -3833,6 +3857,44 @@
    "test_node": "tests/native/test_ComputerObject_Close.py::test_ComputerObject_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "ComputerObject_Create": {
+   "accepted": true,
+   "fixture_provenance": "Seeded the QCube callback list and head empty so ComputerObject_Create registers ComputerObject_Notify in the first slot.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax vs retail",
+    "QCube callback list at 0x00A4EEA8",
+    "callback list head at 0x00A538E4"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004678F0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ComputerObject_Create.py::test_ComputerObject_Create_registers_the_callback",
+   "test_result": ""
+  },
+  "ComputerObject_Delete": {
+   "accepted": true,
+   "fixture_provenance": "Seeded the QCube callback list with ComputerObject_Notify as its only entry so ComputerObject_Delete unlinks it.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax vs retail",
+    "QCube callback list at 0x00A4EEA8",
+    "callback list head at 0x00A538E4"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00467960, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_ComputerObject_Delete.py::test_ComputerObject_Delete_removes_the_seeded_callback",
+   "test_result": ""
+  },
   "ComputerObject_GetEvent0": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_ComputerObject_GetEvent0.py seeds the byte at 0x0053F582 with 0, 5 and 0x7F, watches it and compares eax and the slot against the oracle; the test also asserts eax is the seeded slot and the global is untouched.",
@@ -4004,6 +4066,30 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ComputerStartup_SortDraw.py::test_ComputerStartup_SortDraw_calls_handler_with_inner_object",
    "test_result": "3 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
+  "Computer_New": {
+   "reviewer": "Particle-1 (Capy allocator-parity lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "9ebeabb90",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Computer_New.py::test_Computer_New_returns_the_task_it_allocated",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail (0046C021) push 1; call Mem_PushMode, mov ax, word ptr [0x5be2c4] (0046C028), pushes 0, the register and the dataPtr argument to Task_New (0046C032-0046C036), keeps eax across Mem_PopMode and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.",
+   "fixture_provenance": "tests/native/test_Computer_New.py seeds the type global at 0x005BE2C4, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.",
+   "observables": [
+    "eax (the allocated task block) compared as its offset in each side heap arena versus retail",
+    "the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset",
+    "the seeded type global and type-table entry versus retail"
+   ],
+   "side_effects": [
+    "Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "ConditionalContainer_Activate": {
    "accepted": true,
@@ -10007,6 +10093,30 @@
    "test_node": "tests/native/test_HumanView_GetMatrix.py::test_HumanView_GetMatrix_copies_the_ten_word_matrix",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
   },
+  "HumanView_New": {
+   "reviewer": "Particle-1 (Capy allocator-parity lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "9ebeabb90",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_HumanView_New.py::test_HumanView_New_returns_the_task_it_allocated",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail (00464610) branches on Mem_GetMode(): mode 0 sets the default mode (0046461A), creates the task from the word at 0x5bdc40 and clears the mode; the other path reads mov dx, word ptr [0x5bdc40] and returns Task_New eax directly (00464640-00464657). The body built the type from an uninitialised host local; it now passes the 16-bit global in both branches.",
+   "fixture_provenance": "tests/native/test_HumanView_New.py seeds the type global at 0x005BDC40, the mode byte at 0x009422FD (0 and 1 in two cases), a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.",
+   "observables": [
+    "eax (the allocated task block) compared as its offset in each side heap arena versus retail",
+    "the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset",
+    "the seeded type global and type-table entry versus retail"
+   ],
+   "side_effects": [
+    "Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer."
+   ],
+   "notes": "",
+   "accepted": true
+  },
   "HumanView_SetCamera": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_HumanView_SetCamera.py seeds a 0x200-byte view, a 24-byte position and a 40-byte rotation with byte patterns, and watches the view region.",
@@ -12494,6 +12604,26 @@
    "test_node": "tests/native/test_MenuManager_PushScreen.py::test_MenuManager_PushScreen",
    "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head."
   },
+  "MenuManager_RefreshScreen": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a menu manager with no attached window pointer at +0x30.",
+   "limitations": [
+    "No-window branch only; arrange-window call path is not exercised."
+   ],
+   "notes": "",
+   "observables": [
+    "menu manager remains unchanged",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuManager_RefreshScreen.py::test_MenuManager_RefreshScreen_no_attached_window_is_noop",
+   "test_result": ""
+  },
   "MenuManager_RequestScreen": {
    "accepted": true,
    "fixture_provenance": "Retail stores script argument 0 at menu+0x20 and the command fields 0 and 6;  argument 1 = 0 skips the language reapply. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
@@ -12748,6 +12878,26 @@
    "source_inspected": true,
    "test_node": "tests/native/test_MenuText_Shutdown.py::test_MenuText_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "MenuWindow_Changed": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a menu window with a null text pointer and zero manager reference at +0x44.",
+   "limitations": [
+    "No-manager branch only; refresh screen call path is not exercised."
+   ],
+   "notes": "",
+   "observables": [
+    "menu window remains unchanged",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_MenuWindow_Changed.py::test_MenuWindow_Changed_empty_text_without_manager_is_noop",
+   "test_result": ""
   },
   "MenuWindow_Draw": {
    "accepted": true,
@@ -13091,6 +13241,27 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_Missile_CopyParts.py::test_Missile_CopyParts_copies_part_records_and_negates_two_axes",
+   "test_result": ""
+  },
+  "Missile_ReadModelArg": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a parse message whose ScriptArgs string expression at index 0 yields model.",
+   "limitations": [
+    "Single model string and index."
+   ],
+   "notes": "",
+   "observables": [
+    "output string buffer",
+    "advanced index",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Missile_ReadModelArg.py::test_Missile_ReadModelArg_reads_model_string_and_advances_index",
    "test_result": ""
   },
   "Missile_SteerKeyboard": {
@@ -14765,6 +14936,25 @@
    "test_node": "tests/native/test_QCube_AddCallback.py::test_QCube_AddCallback_returns_the_slot_it_fills",
    "test_result": "8 passed for the group at head 7c8ba6a97 (2 cases here). Mutation A (body `return 0;` on every path, mutant text re-read from src after `cmake --build`): all 8 cases in the group's four test files went red (e.g. eax(src=00000000,retail=00BCAD30)). All four natives were confirmed still in build/gen/src_dispatch.c and absent from src_native_rejections.json, so the mutants ran natively. Activation check after every mutation build: the native stayed in build/gen/src_dispatch.c and out of src_native_rejections.json. Mutation B (return the callback argument): both cases red \u2014 eax(src=004D2B11,retail=00A4EEB8) and eax(src=004D2B11,retail=00A4EEA8). Equivalence claim tested: mutation C (return globalData_00a538e4, the global the body has just written) stays GREEN on both cases, and that is genuinely equivalent rather than a fixture gap \u2014 the body writes the slot address into that global and never rewrites it, so the returned value is byte-identical to eax; passes A and B show the same fixture rejects 0 and the callback."
   },
+  "QCube_RemoveCallback": {
+   "accepted": true,
+   "fixture_provenance": "Seeded the QCube callback list at 0x00A4EEA8 with ComputerObject_Notify (0x00467900) as its only entry and the list head at 0x00A538E4.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax vs retail",
+    "QCube callback list at 0x00A4EEA8",
+    "callback list head at 0x00A538E4"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D2BD0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_QCube_RemoveCallback.py::test_QCube_RemoveCallback_unlink_seeded_callback",
+   "test_result": ""
+  },
   "QCube_RunCallbacks": {
    "accepted": true,
    "fixture_provenance": "Two cases. (1) a two-node list whose callbacks are the real active native AppContext_SetActive (0x0048F140) and whose dataPtr is 0x80: the handler stores 0xFFFFFF80 into 0x005C8BFC, proving the call and its one argument; (2) a null list calls nothing and the sentinel survives.",
@@ -16071,29 +16261,24 @@
   },
   "Script_GetArgString": {
    "accepted": true,
-   "fixture_provenance": "tests/native/test_Script_GetArgString.py builds the real chain: ScriptArgs {count, vm=0, argv} at 0x00B00120, argv[] at 0x00B00100, Expr string-constant nodes (type=2 at +0, string pointer at +8) at 0x00B00000, a 16-byte sentinel-filled destination at 0x00B00200 and the call shape (args, index, buffer, size) that retail reads from [esp+4]/[esp+8]/[esp+0xc]/[esp+0x10]. Eight cases cover empty, one-byte, 'hello, world', a 15-character string, an over-long string, non-ASCII bytes, and indices 0, 1 and 2 of multi-argument arrays; both sides run the real Expr_EvalString chain, with nothing faked.",
+   "fixture_provenance": "Seeds a ScriptArgs string expression at index 0 with literal name and a zeroed output buffer.",
    "limitations": [
-    "Only the expression branch (ScriptArgs.vm == 0) is exercised; no fixture sets vm != 0, so the Qvm_GetStringArg path at 0x004BD040 is covered by the disassembly, not by a differential case.",
-    "The harness compares only the faked-call log, and this test declares no fakes, so the callee invocation is evidenced by the disassembly rather than by the test.",
-    "The buffer comparison proves the copy; the argument order on the vm path rests on the disassembly's push sequence rather than on execution."
+    "Non-qvm string expression path only; index 0."
    ],
-   "notes": "Retail's push order in the vm branch is arg0, arg1, arg2, arg3; it recomputes [esp+0xc] after each push, which is why the constant-branch reads look shifted. The C11 call Qvm_GetStringArg(args, index, buffer, size) matches it. Callee addresses come from the call rel32 operands at 0x004B8A9B (0x004BD040) and 0x004B8AB9 (0x004B8CE0).",
+   "notes": "",
    "observables": [
-    "eax versus retail for all 8 cases (the destination buffer address)",
-    "destination buffer 0x00B00200..+16 versus retail, byte for byte",
-    "guest memory 0x00B00000..+0x210 (ScriptArgs, argv, Expr nodes) versus retail",
-    "faked-call log versus retail (both empty: this test uses no fakes)"
+    "copied output buffer",
+    "return value",
+    "return and ABI state"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B8A80. The complete body is 8b442404 mov eax,[esp+4]; 8b4804 mov ecx,[eax+4]; 85c9 test ecx,ecx; 7419 je 0x4b8aa4; 8b4c2410 mov ecx,[esp+0x10]; 8b54240c mov edx,[esp+0xc]; 51 push ecx; 8b4c240c mov ecx,[esp+0xc]; 52 push edx; 51 push ecx; 50 push eax; e8a0450000 call 0x004BD040; 83c410 add esp,0x10; c3 ret. The je target 0x4b8aa4 is 8b542410 mov edx,[esp+0x10]; 8b4c240c mov ecx,[esp+0xc]; 52 push edx; 8b5008 mov edx,[eax+8]; 8b44240c mov eax,[esp+0xc]; 51 push ecx; 8b0c82 mov ecx,[edx+eax*4]; 51 push ecx; e8220200 call 0x004B8CE0; 83c40c add esp,0xc; c3 ret. Both branches tail-return the callee's eax, which is the destination buffer address.",
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
    "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-22",
-   "reviewer": "Particle-1 (AI agent, Capy) - independent review lane",
-   "side_effects": [
-    "writes the caller buffer: retail zero-fills it and copies the value truncated to size-1, so the padding is NUL rather than the sentinel, which the test asserts explicitly"
-   ],
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
    "source_inspected": true,
-   "test_node": "tests/native/test_Script_GetArgString.py::test_Script_GetArgString",
-   "test_result": "passed on 1eee622dd: full suite green (7297 passed, 1481 skipped, 0 failed, 9m39s); ledger records oracle_verified with oracle_ok=8, diff_identical=9 and 8 dedicated differential cases"
+   "test_node": "tests/native/test_Script_GetArgString.py::test_Script_GetArgString_evaluates_string_expression_at_index_zero",
+   "test_result": ""
   },
   "Script_Int16Value": {
    "accepted": true,
@@ -18998,6 +19183,30 @@
    "source_inspected": true,
    "test_node": "tests/native/test_StatusMessageScreen_GetMessage.py::test_StatusMessageScreen_GetMessage_stride",
    "test_result": "passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
+  },
+  "StatusMessageScreen_New": {
+   "reviewer": "Particle-1 (Capy allocator-parity lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "9ebeabb90",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_StatusMessageScreen_New.py::test_StatusMessageScreen_New_returns_the_task_it_allocated",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail (00486621) push 1; call Mem_PushMode, mov ax, word ptr [0x540b08] (00486628), pushes 0, the register and the dataPtr argument to Task_New (00486632-00486636), keeps eax across Mem_PopMode and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.",
+   "fixture_provenance": "tests/native/test_StatusMessageScreen_New.py seeds the type global at 0x00540B08, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.",
+   "observables": [
+    "eax (the allocated task block) compared as its offset in each side heap arena versus retail",
+    "the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset",
+    "the seeded type global and type-table entry versus retail"
+   ],
+   "side_effects": [
+    "Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [
+    "The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer."
+   ],
+   "notes": "",
+   "accepted": true
   },
   "StatusMessageScreen_RemoveLine": {
    "accepted": true,

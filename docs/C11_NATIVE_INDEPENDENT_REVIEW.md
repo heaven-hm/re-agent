@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 971 |
-| - oracle bucket | 971 |
+| VERIFIED (total) | 979 |
+| - oracle bucket | 979 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 971 |
+| VERIFIED | 979 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11704,6 +11704,102 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Missile_ReadModelArg` @ `0x004298E0`
+
+- Source: `src/vehicle/Missile_ReadModelArg.c`
+- Test: `tests/native/test_Missile_ReadModelArg.py::test_Missile_ReadModelArg_reads_model_string_and_advances_index`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a parse message whose ScriptArgs string expression at index 0 yields model.
+- Observables compared: output string buffer, advanced index, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single model string and index.
+- Notes: 
+
+### `QCube_RemoveCallback` @ `0x004D2BD0`
+
+- Source: `src/object/QCube_RemoveCallback.c`
+- Test: `tests/native/test_QCube_RemoveCallback.py::test_QCube_RemoveCallback_unlink_seeded_callback`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D2BD0, executed in the Unicorn oracle.
+- Fixture provenance: Seeded the QCube callback list at 0x00A4EEA8 with ComputerObject_Notify (0x00467900) as its only entry and the list head at 0x00A538E4.
+- Observables compared: eax vs retail, QCube callback list at 0x00A4EEA8, callback list head at 0x00A538E4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerObject_Create` @ `0x004678F0`
+
+- Source: `src/menu/ComputerObject_Create.c`
+- Test: `tests/native/test_ComputerObject_Create.py::test_ComputerObject_Create_registers_the_callback`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004678F0, executed in the Unicorn oracle.
+- Fixture provenance: Seeded the QCube callback list and head empty so ComputerObject_Create registers ComputerObject_Notify in the first slot.
+- Observables compared: eax vs retail, QCube callback list at 0x00A4EEA8, callback list head at 0x00A538E4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerObject_Delete` @ `0x00467960`
+
+- Source: `src/menu/ComputerObject_Delete.c`
+- Test: `tests/native/test_ComputerObject_Delete.py::test_ComputerObject_Delete_removes_the_seeded_callback`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00467960, executed in the Unicorn oracle.
+- Fixture provenance: Seeded the QCube callback list with ComputerObject_Notify as its only entry so ComputerObject_Delete unlinks it.
+- Observables compared: eax vs retail, QCube callback list at 0x00A4EEA8, callback list head at 0x00A538E4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `HumanView_New` @ `0x00464610`
+
+- Source: `src/human/HumanView_New.c`
+- Test: `tests/native/test_HumanView_New.py::test_HumanView_New_returns_the_task_it_allocated`
+- Oracle provenance: Retail (00464610) branches on Mem_GetMode(): mode 0 sets the default mode (0046461A), creates the task from the word at 0x5bdc40 and clears the mode; the other path reads mov dx, word ptr [0x5bdc40] and returns Task_New eax directly (00464640-00464657). The body built the type from an uninitialised host local; it now passes the 16-bit global in both branches.
+- Fixture provenance: tests/native/test_HumanView_New.py seeds the type global at 0x005BDC40, the mode byte at 0x009422FD (0 and 1 in two cases), a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.
+- Observables compared: eax (the allocated task block) compared as its offset in each side heap arena versus retail, the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset, the seeded type global and type-table entry versus retail
+- Side effects: Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer.
+- Notes: 
+
+### `Computer_New` @ `0x0046C020`
+
+- Source: `src/menu/Computer_New.c`
+- Test: `tests/native/test_Computer_New.py::test_Computer_New_returns_the_task_it_allocated`
+- Oracle provenance: Retail (0046C021) push 1; call Mem_PushMode, mov ax, word ptr [0x5be2c4] (0046C028), pushes 0, the register and the dataPtr argument to Task_New (0046C032-0046C036), keeps eax across Mem_PopMode and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.
+- Fixture provenance: tests/native/test_Computer_New.py seeds the type global at 0x005BE2C4, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.
+- Observables compared: eax (the allocated task block) compared as its offset in each side heap arena versus retail, the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset, the seeded type global and type-table entry versus retail
+- Side effects: Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer.
+- Notes: 
+
+### `BinocularOverlay_New` @ `0x00472600`
+
+- Source: `src/camera/BinocularOverlay_New.c`
+- Test: `tests/native/test_BinocularOverlay_New.py::test_BinocularOverlay_New_returns_the_task_it_allocated`
+- Oracle provenance: Retail (00472601) push 1; call Mem_PushMode, mov ax, word ptr [0x5401f8] (00472608), pushes 0, the register and the dataPtr argument to Task_New (00472612-00472616), keeps eax across Mem_PopMode (00472620) and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.
+- Fixture provenance: tests/native/test_BinocularOverlay_New.py seeds the type global at 0x005401F8, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.
+- Observables compared: eax (the allocated task block) compared as its offset in each side heap arena versus retail, the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset, the seeded type global and type-table entry versus retail
+- Side effects: Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer.
+- Notes: 
+
+### `StatusMessageScreen_New` @ `0x00486620`
+
+- Source: `src/menu/StatusMessageScreen_New.c`
+- Test: `tests/native/test_StatusMessageScreen_New.py::test_StatusMessageScreen_New_returns_the_task_it_allocated`
+- Oracle provenance: Retail (00486621) push 1; call Mem_PushMode, mov ax, word ptr [0x540b08] (00486628), pushes 0, the register and the dataPtr argument to Task_New (00486632-00486636), keeps eax across Mem_PopMode and returns it. The body built the type from an uninitialised host local << 16 OR global&0xffff; it now passes the 16-bit global and returns Task_New.
+- Fixture provenance: tests/native/test_StatusMessageScreen_New.py seeds the type global at 0x00540B08, a plain type-table entry at 0x00AF5EE4 + type*0x30 size 0x40, parent 0, and declares normalise_heap_ptr=0x20.
+- Observables compared: eax (the allocated task block) compared as its offset in each side heap arena versus retail, the task block at eax: capacity and first 0x20 bytes with in-arena pointers rebased to their offset, the seeded type global and type-table entry versus retail
+- Side effects: Mem_PushMode/Mem_PopMode and the Task_New -> Task_Alloc -> Mem_Alloc allocation run on both sides
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: The parent is zero so Task_New skips List_AddTail; a non-zero parent would store each side own arena pointer in the compared parent buffer.
+- Notes: 
+
 ### `Gun_ReadZoomArg` @ `0x004732F0`
 
 - Source: `src/weapon/Gun_ReadZoomArg.c`
@@ -11830,7 +11926,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2374 retail-evidenced functions; only the entries
+1. Manually inspect the 2382 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
