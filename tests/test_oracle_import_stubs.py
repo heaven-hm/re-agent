@@ -161,6 +161,21 @@ def test_two_allocations_in_one_run_do_not_alias(oracle: UnicornOracle) -> None:
         scratch.alloc(SCRATCH_HEAP_SIZE)
 
 
+def test_scratch_out_returns_the_block_the_stub_handed_the_retail_code(oracle: UnicornOracle) -> None:
+    """A fixture that compares the allocated block reads it from ``scratch_out``.
+
+    ``pages_out`` only carries the caller's buffer windows, so the block the stubbed
+    HeapAlloc returned is otherwise unreachable from the Python side.
+    """
+    blocks: dict[int, bytes] = {}
+    res, _ = oracle.run(OPERATOR_NEW, OPERATOR_NEW_ARGS, {},
+                        import_stubs=HEAP_IMPORT_STUBS, scratch_out=blocks)
+    assert res.status == "OK", res.detail
+    assert res.eax in blocks, f"no captured block at 0x{res.eax:08X}"
+    assert len(blocks[res.eax]) == 0x20
+    assert blocks[res.eax] == bytes(0x20)      # OPERATOR_NEW does not write into it
+
+
 def test_the_stack_adjustment_is_the_import_arity(oracle: UnicornOracle) -> None:
     """`pop_bytes` defaults to the real signature's size, and every slot names one."""
     wrong = [f"{slot:08X} {stub.name} args={stub.args}"

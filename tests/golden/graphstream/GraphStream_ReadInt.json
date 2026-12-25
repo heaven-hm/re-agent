@@ -1,0 +1,89 @@
+{
+ "cases": [
+  {
+   "case_id": "test_GraphStream_ReadInt-0",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6065144,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 9713344,
+      "bytes": "b0f14800"
+     },
+     {
+      "addr": 9713380,
+      "bytes": "b0f14800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "14cddccecffff8b3fdbb3431c3ddb02c8dda3c72402bb6877fa76c71e7f5787c",
+   "inputs": {
+    "args": [
+     33554480,
+     33554512
+    ],
+    "mem": [
+     {
+      "addr": 6065144,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 9713344,
+      "bytes": "b0f14800"
+     },
+     {
+      "addr": 9713380,
+      "bytes": "b0f14800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GraphStream_ReadInt:0",
+    "test_node": "tests/native/test_GraphStream_ReadInt.py::test_GraphStream_ReadInt"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fda0c73d2c07a32e26aff0dc3919cfd4e971fd7a8e956b9b6c748aef2286b12c",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T01:47:39Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "e46d2fb50c9c7fbf85b5d9ecb7dfdff74a80c0e917013db10f0431c797c30db2",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@75dce3155"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5220432,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "graphstream",
+  "nargs": 2,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/graphstream/GraphStream_ReadInt.c",
+  "symbol": "GraphStream_ReadInt"
+ }
+}

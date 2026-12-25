@@ -15,10 +15,17 @@
  */
 #include "menu.h"
 
+extern uint32_t scratch_alloc(uint32_t size, uint32_t align);
+
 int ControlsMenu_GetKeyValue(int intValue)
 {
+  rt_native_method_enter(0x00423080u, "ControlsMenu_GetKeyValue", 1u, (uint64_t)(uint32_t)(intValue));
   uint32_t index = (uint32_t)(intValue);
-  Config_GetKey((int)(index), (int *)(uintptr_t)(&index), (const char **)(uintptr_t)(0));
-  return (int)(index);
+  uint32_t valueSlot;
 
+  /* The out-word is written by retail code, so it lives in guest memory. */
+  valueSlot = scratch_alloc(4, 4);
+  *((uint32_t *)igi_ptr((uintptr_t)(valueSlot))) = 0;
+  Config_GetKey((int)(index), ((int *)igi_ptr((uintptr_t)((valueSlot)))), ((const char **)igi_ptr((uintptr_t)((0)))));
+  return (int)(*((uint32_t *)igi_ptr((uintptr_t)(valueSlot))));
 }
