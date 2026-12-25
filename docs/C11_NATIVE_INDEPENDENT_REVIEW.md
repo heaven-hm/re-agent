@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 845 |
-| - oracle bucket | 845 |
+| VERIFIED (total) | 851 |
+| - oracle bucket | 851 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 845 |
+| VERIFIED | 851 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10216,6 +10216,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One seeded view, position and rotation are swept.
 - Notes: 
 
+### `ConditionalSound_Create` @ `0x00425050`
+
+- Source: `src/sound/ConditionalSound_Create.c`
+- Test: `tests/native/test_ConditionalSound_Create.py::test_ConditionalSound_Create_initialises_the_embedded_string_and_fields`
+- Oracle provenance: The body 00425050 push esi; 00425051 mov esi, dword ptr [esp + 8]; 00425055 lea eax, [esi + 0x20]; 00425058 push eax; 00425059 call 0x4f1320; 0042505e xor eax, eax; 00425060 add esp, 4; 00425063 mov dword ptr [esi + 0x90], eax; 00425069 mov dword ptr [esi + 0x98], eax; 0042506f mov dword ptr [esi + 0xa0], eax; 00425075 mov dword ptr [esi + 0x94], eax; 0042507b mov dword ptr [esi + 0x9c], eax; 00425081 mov dword ptr [esi + 0xa4], eax; 00425087 mov byte ptr [esi + 0x70], al; 0042508a mov byte ptr [esi + 0xa8], al; 00425090 mov byte ptr [esi + 0xa9], al; 00425096 mov byte ptr [esi + 0xb0], al; 0042509c mov byte ptr [esi + 0xb1], al; 004250a2 mov byte ptr [esi + 0xb2], al; 004250a8 mov byte ptr [esi + 0xb4], al; 004250ae mov byte ptr [esi + 0xb3], al; 004250b4 mov dword ptr [esi + 0xac], 0xffffffff; 004250be mov dword ptr [esi + 0x120], eax; 004250c4 mov byte ptr [esi + 0x124], al; 004250ca pop esi; 004250cb ret
+- Fixture provenance: tests/native/test_ConditionalSound_Create.py seeds a 0x140-byte conditional sound with 0xFF and watches the whole region; VarString_Init initialises the embedded string at +0x20.
+- Observables compared: the embedded string initialised at +0x20 versus retail, every cleared dword and byte and the -1 at +0xac versus retail, every other byte of the watched 0x140-byte conditional sound versus retail
+- Side effects: initialises the embedded VarString and writes the default fields
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded struct layout is swept.
+- Notes: 
+
+### `Sound_SetListener` @ `0x00496E00`
+
+- Source: `src/sound/Sound_SetListener.c`
+- Test: `tests/native/test_Sound_SetListener.py::test_Sound_SetListener_copies_the_matrix_position_and_velocity`
+- Oracle provenance: The body 00496e00 push esi; 00496e01 mov esi, dword ptr [esp + 8]; 00496e05 push edi; 00496e06 mov ecx, 0xa; 00496e0b mov edi, 0x5ca160; 00496e10 rep movsd dword ptr es:[edi], dword ptr [esi]; 00496e12 mov esi, dword ptr [esp + 0x10]; 00496e16 mov ecx, 6; 00496e1b mov edi, 0x5ca138; 00496e20 rep movsd dword ptr es:[edi], dword ptr [esi]; 00496e22 mov esi, dword ptr [esp + 0x14]; 00496e26 mov ecx, 6; 00496e2b mov edi, 0x676ab8; 00496e30 rep movsd dword ptr es:[edi], dword ptr [esi]; 00496e32 pop edi; 00496e33 pop esi; 00496e34 ret
+- Fixture provenance: tests/native/test_Sound_SetListener.py seeds a 40-byte matrix, a 24-byte position and a 24-byte velocity, pre-fills the three destination globals with 0xFF and watches them.
+- Observables compared: the three destination globals versus retail, eax and the faked-call log versus retail
+- Side effects: writes the three listener globals
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded triple is swept.
+- Notes: 
+
+### `StationaryGun_GetMuzzle` @ `0x00475310`
+
+- Source: `src/world/StationaryGun_GetMuzzle.c`
+- Test: `tests/native/test_StationaryGun_GetMuzzle.py::test_StationaryGun_GetMuzzle_copies_the_muzzle_and_matrix`
+- Oracle provenance: The body 00475310 mov eax, dword ptr [esp + 4]; 00475314 push esi; 00475315 push edi; 00475316 mov edi, dword ptr [esp + 0x14]; 0047531a lea esi, [eax + 0x188]; 00475320 mov ecx, 0xa; 00475325 rep movsd dword ptr es:[edi], dword ptr [esi]; 00475327 mov edi, dword ptr [esp + 0x10]; 0047532b lea esi, [eax + 0x170]; 00475331 mov ecx, 6; 00475336 rep movsd dword ptr es:[edi], dword ptr [esi]; 00475338 pop edi; 00475339 pop esi; 0047533a ret
+- Fixture provenance: tests/native/test_StationaryGun_GetMuzzle.py seeds a 0x200-byte gun with a byte pattern and 0xFF-filled 24-byte position and 40-byte matrix buffers, and watches both outputs.
+- Observables compared: the 40-byte output matrix and the 24-byte output position versus retail
+- Side effects: writes the caller's position and matrix buffers
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded gun and output buffers are swept.
+- Notes: 
+
+### `RenderMode_Select` @ `0x004B0F30`
+
+- Source: `src/render/RenderMode_Select.c`
+- Test: `tests/native/test_RenderMode_Select.py::test_RenderMode_Select_copies_the_selected_mode_table`
+- Oracle provenance: The body 004b0f30 mov eax, dword ptr [esp + 4]; 004b0f34 mov ecx, dword ptr [0xa94a64]; 004b0f3a cmp eax, ecx; 004b0f3c je 0x4b0f61; 004b0f3e mov ecx, eax; 004b0f40 push esi; 004b0f41 shl ecx, 6; 004b0f44 add ecx, eax; 004b0f46 push edi; 004b0f47 mov edi, 0xa94e80; 004b0f4c mov dword ptr [0xa94a64], eax; 004b0f51 lea esi, [ecx*8 + 0xa950a0]; 004b0f58 mov ecx, 0x82; 004b0f5d rep movsd dword ptr es:[edi], dword ptr [esi]; 004b0f5f pop edi; 004b0f60 pop esi; 004b0f61 ret
+- Fixture provenance: tests/native/test_RenderMode_Select.py seeds the current-mode global and the two 0x82-word mode tables, and sweeps a changed mode (copies) and the same mode (leaves the copy alone).
+- Observables compared: the current-mode global and the copied mode table versus retail, the two cases (changed mode copies, same mode leaves the copy untouched)
+- Side effects: writes the current-mode global and the active mode table
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Two mode states (changed, unchanged) are swept at index 1.
+- Notes: 
+
+### `Haze_GetVisible` @ `0x004DA180`
+
+- Source: `src/fx/Haze_GetVisible.c`
+- Test: `tests/native/test_Haze_GetVisible.py::test_Haze_GetVisible_copies_the_layer_list_and_advances_the_cursor`
+- Oracle provenance: The body 004da180 mov eax, dword ptr [0xa5e300]; 004da185 mov ecx, dword ptr [esp + 4]; 004da189 push esi; 004da18a push edi; 004da18b lea edi, [eax*4 + 0xa546bc]; 004da192 mov eax, dword ptr [esp + 0x10]; 004da196 mov dword ptr [ecx], edi; 004da198 mov ecx, dword ptr [0xa5e2fc]; 004da19e mov esi, 0xa54694; 004da1a3 rep movsd dword ptr es:[edi], dword ptr [esi]; 004da1a5 mov edx, dword ptr [0xa5e2fc]; 004da1ab pop edi; 004da1ac mov dword ptr [eax], edx; 004da1ae mov ecx, dword ptr [0xa5e2fc]; 004da1b4 mov eax, dword ptr [0xa5e300]; 004da1b9 pop esi; 004da1ba add eax, ecx; 004da1bc mov dword ptr [0xa5e300], eax; 004da1c1 ret
+- Fixture provenance: tests/native/test_Haze_GetVisible.py seeds the cursor, layer count and two source layers, with 0xFF in the destination region and the two output words, and watches all of them.
+- Observables compared: the published list pointer, count and destination layer words versus retail, the advanced cursor global versus retail
+- Side effects: writes the caller outputs, the destination layer list and the cursor global
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: A two-layer list at cursor 0 is swept.
+- Notes: 
+
+### `Controller_Setup` @ `0x00507E90`
+
+- Source: `src/misc/Controller_Setup.c`
+- Test: `tests/native/test_Controller_Setup.py::test_Controller_Setup_writes_the_header_and_clears_the_tables`
+- Oracle provenance: The body 00507e90 mov edx, dword ptr [esp + 4]; 00507e94 mov eax, dword ptr [esp + 8]; 00507e98 push edi; 00507e99 mov ecx, 0x10; 00507e9e mov dword ptr [edx], eax; 00507ea0 xor eax, eax; 00507ea2 lea edi, [edx + 0x20]; 00507ea5 mov dword ptr [edx + 4], eax; 00507ea8 mov dword ptr [edx + 8], eax; 00507eab mov dword ptr [edx + 0xc], eax; 00507eae mov dword ptr [edx + 0x10], eax; 00507eb1 mov dword ptr [edx + 0x18], eax; 00507eb4 mov dword ptr [edx + 0x1c], eax; 00507eb7 mov dword ptr [edx + 0x14], eax; 00507eba rep stosd dword ptr es:[edi], eax; 00507ebc pop edi; 00507ebd ret
+- Fixture provenance: tests/native/test_Controller_Setup.py seeds an 0x80-byte controller with 0xFF and watches the whole region; the header write and both cleared tables are asserted after the call.
+- Observables compared: eax (0) versus retail, the stored header value and the cleared dwords versus retail
+- Side effects: writes the controller header and clears two tables
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded controller is swept.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10318,7 +10390,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2248 retail-evidenced functions; only the entries
+1. Manually inspect the 2254 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
