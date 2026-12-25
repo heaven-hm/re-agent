@@ -1,51 +1,48 @@
 {
  "schema": 1,
- "rule": "unparsed-source (a rejected file must name the function it claims to be)",
- "branch": "fix/unparsed-source-rejection",
- "activating": false,
- "measured_with": "two standalone bridge runs at 073cd745f, base and head, on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01; the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json",
+ "rule": "float/double scalar parameter marshalling: a scalar float or double parameter is passed by value in its 4- or 8-byte stack slot (caller-cleaned) and the trampoline bit-copies the slot into the host value; a body that instead casts the parameter to an integer is refused as float-param-converted-to-int",
+ "branch": "bridge/float-param-marshal",
+ "activating": true,
+ "measured_with": "standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, base and head, on the same tree; the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json",
  "measurement": {
-  "commit": "073cd745f",
-  "active_before": 1695,
-  "active_after": 1695,
-  "delta": 0,
-  "rejected_before": 4016,
-  "rejected_after": 4016,
-  "unparsed_source_before": 2,
-  "unparsed_source_after": 2,
-  "unnamed_unparsed_records_before": 2,
-  "unnamed_unparsed_records_after": 0,
-  "conclusion": "activates nothing: the two unparsed files (Error_Show, Warning_Show -- variadic, so a parameter is literally '...') stay rejected, but their records now name the function and the reason instead of leaving an anonymous entry. The same run proved the accounting: 5724 source files = 1708 dispatched + 4016 rejected, 0 with no recorded reason."
+  "commit": "484807ef4",
+  "active_before": 2539,
+  "active_after": 2540,
+  "delta": 1,
+  "unsafe_param_type_before": 15,
+  "unsafe_param_type_after": 2,
+  "float_param_converted_to_int_after": 12,
+  "uses_float_double_after": 29,
+  "conclusion": "with the converted-to-int guard the rule activates one native (Anim_SetTime, 0x004D65B0) whose recovered body stores the slot bits; HandiCamFilter_New would activate without the guard but its body converted the float to an integer, which retail does not do, so it is refused instead. The thirteen rows that left unsafe-param-type were either activated (one), re-bucketed as float-param-converted-to-int (twelve) or stopped at another safety stage."
  },
  "measurements": [
   {
-   "run": "raw token scan",
-   "active": 1694,
-   "takes_func_ptr_rejections": 45,
-   "note": "Expr_IsUnary rejected with evidence token Expr_Precedence, which appears only in a comment"
+   "run": "rule only, no guard",
+   "active_before": 2539,
+   "active_after": 2541,
+   "delta": 2,
+   "unsafe_param_type_before": 15,
+   "unsafe_param_type_after": 2,
+   "uses_float_double_after": 33,
+   "activated": [
+    "Anim_SetTime",
+    "HandiCamFilter_New"
+   ],
+   "note": "both activations were measured DIFFERENT against retail: the recovered bodies did (uint32_t)(floatValue), converting the IEEE value to an integer instead of storing the slot bits"
   },
   {
-   "run": "comments and strings stripped",
-   "active": 1695,
-   "takes_func_ptr_rejections": 44,
-   "note": "Expr_IsUnary active; its dedicated test tests/native/test_Expr_IsUnary.py already exists and sweeps opcodes 0..0x40 plus 0x7FFFFFFF/0x80000000/0xFFFFFFFF"
-  },
-  {
-   "run": "head with the naming fix",
-   "active": 1695,
-   "rejected_source_files": 4016,
-   "unparsed_source_records": 2,
-   "unnamed_unparsed_records": 0,
-   "accounting": {
-    "source_files": 5724,
-    "dispatched": 1708,
-    "rejected": 4016,
-    "left_with_no_recorded_reason": 0,
-    "records_with_no_function_name": 0
-   }
+   "run": "rule with the float-param-converted-to-int guard",
+   "active_before": 2539,
+   "active_after": 2540,
+   "delta": 1,
+   "float_param_converted_to_int_after": 12,
+   "activated": [
+    "Anim_SetTime"
+   ],
+   "note": "Anim_SetTime's body was rewritten to bit-copy its float parameter through a union; its differential is IDENTICAL in tests/native/test_Anim_SetTime.py"
   }
  ],
- "rejected_by_this_rule": 2,
+ "rejected_by_this_rule": 12,
  "records": {
   "AppMain_WinMain": {
    "address": "0x0048F530",
@@ -397,6 +394,13 @@
    "measured": "activated by the stack-frame pseudo-locals rule change (35 activations measured 2492 -> 2527 on the full regenerated tree at 75dce3155); this batch body is active in the batch head build (g_src_active_total 2572)",
    "test": "tests/native/test_MenuScreen_Deactivate.py"
   },
+  "Anim_SetTime": {
+   "address": "0x004D65B0",
+   "reason": "unsafe-param-type",
+   "rule": "float/double scalar parameter marshalling (bit-copy of the 4-byte stack slot into a host float) plus a body rewrite that stores the slot bits instead of converting them to an integer",
+   "measured": "activated by this rule change only: 2539 -> 2540 active (+1), unsafe-param-type 15 -> 2, with the guard for float-param-converted-to-int holding 12 rows out; standalone bridge runs on IGI.EXE at 484807ef4",
+   "test": "tests/native/test_Anim_SetTime.py"
+  },
   "MoveRigidObj_Deactivate": {
    "address": "0x0051F9E0",
    "reason": "stack-frame-pseudo-locals",
@@ -650,6 +654,22 @@
     "stack_frame_pseudo_locals_after": 295,
     "rewritten_sources": 254,
     "conclusion": "the pass rewrote 254 sources (uint8_t and uint32_t stackBytes arrays whose uses are address-only). 35 bodies cleared every bridge stage and activated, 30 of them the deactivate/remove-symbols handlers whose 0xc0/0x80 byte buffers are now guest scratch; the other 219 rewritten bodies stayed rejected on their next blocker (uses-CodePointer, uses-float-double, gate-fail, ...). Bodies whose pseudo-local is addressed through a recovered field offset (name + off, &name, sizeof name, scalar cast) are not rewritten and are still refused."
+   }
+  },
+  {
+   "rule": "float/double scalar parameter marshalling: a scalar float or double parameter is passed by value in its 4- or 8-byte stack slot (caller-cleaned) and the trampoline bit-copies the slot into the host value; a body that instead casts the parameter to an integer is refused as float-param-converted-to-int",
+   "branch": "bridge/float-param-marshal",
+   "activating": true,
+   "measured_with": "standalone bridge runs on IGI.EXE dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, base and head, on the same tree; the active set is the meta rows of src_dispatch.c and the rejected set is src_native_rejections.json",
+   "measurement": {
+    "commit": "484807ef4",
+    "active_before": 2539,
+    "active_after": 2540,
+    "delta": 1,
+    "unsafe_param_type_before": 15,
+    "unsafe_param_type_after": 2,
+    "float_param_converted_to_int_after": 12,
+    "conclusion": "one native activates with a body that stores the float slot bits (Anim_SetTime); the twelve bodies that converted their float parameter to an integer are refused rather than activated"
    }
   }
  ]

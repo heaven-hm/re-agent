@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 939 |
-| - oracle bucket | 939 |
+| VERIFIED (total) | 940 |
+| - oracle bucket | 940 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 939 |
+| VERIFIED | 940 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11296,6 +11296,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (charPtr4 = path).
 
+### `Anim_SetTime` @ `0x004D65B0`
+
+- Source: `src/anim/Anim_SetTime.c`
+- Test: `tests/native/test_Anim_SetTime.py::test_Anim_SetTime`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004D65B0: `mov eax,[esp+8]` (the track), `mov ecx,[esp+4]` (the BoneObj), `push eax` / `push ecx` / `call 0x4D6460` (Anim_GetInst), then `mov edx,[esp+0x14]` (the float parameter's stack slot after the two pushes) and `mov [eax+0x2c],edx` at 0x004D65C6, `ret` at 0x004D65C9 with eax = the animation instance.
+- Fixture provenance: tests/native/test_Anim_SetTime.py seeds a bone object, a 0x84-strided track table, the node/holder/instance chain Anim_GetInst walks at inst 0x00B40000, and a sentinel at inst+0x2c, then calls with three float bit patterns (0x3F800000, 0x40000000, 0xBF800000) on tracks 0-2.
+- Observables compared: the dword stored at inst+0x2c (the float slot bits) versus retail, the neighbouring word at inst+0x28 left untouched, eax (the animation instance pointer path) versus retail
+- Side effects: stores one dword in the animation instance; calls Anim_GetInst natively
+- Test result: passes at the submitted head: 3 differential case(s) IDENTICAL against retail in tests/native/test_Anim_SetTime.py.
+- Limitations: none recorded
+- Notes: float-param marshalling rule: the trampoline bit-copies the 4-byte stack slot into a host float and the body stores the slot bits through a union of __typeof__(floatValue) and uint32_t; the decompiled `(uint32_t)(floatValue)` converted the value to an integer and was DIFFERENT against retail (mem@00B4002CASrc=00000001, retail=3F800000) until the body was rewritten.
+
 ### `MoveRigidObj_Deactivate` @ `0x0051F9E0`
 
 - Source: `src/physics/MoveRigidObj_Deactivate.c`
@@ -11446,7 +11458,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2342 retail-evidenced functions; only the entries
+1. Manually inspect the 2343 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
