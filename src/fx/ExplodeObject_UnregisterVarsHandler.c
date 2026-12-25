@@ -17,15 +17,16 @@
 
 void ExplodeObject_UnregisterVarsHandler(ExplodeObject * explodeObject)
 {
-  int32_t object = (int32_t)igi_guest_addr((const void *)(explodeObject));
-  uint8_t stackBytes_c0 [64];
-  uint8_t stackBytes_80 [128];
+  rt_native_method_enter(0x00481FF0u, "ExplodeObject_UnregisterVarsHandler", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(explodeObject)));
+  int32_t object = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((explodeObject)))));
+  uint8_t * stackBytes_c0 = igi_guest_ptr(scratch_alloc(64u, 4u));
+  uint8_t * stackBytes_80 = igi_guest_ptr(scratch_alloc(128u, 4u));
 
-  if (*(char *)(object + 0x191) != '\0') {
-    Task_GetName((char *)(uintptr_t)(stackBytes_c0), (Task *)(uintptr_t)(object));
-    Game_DataSymbolLoad(stackBytes_80,string_s_isExploded_0053be2c,stackBytes_c0);
-    Script_RemoveSymbol((const char *)(uintptr_t)(stackBytes_80));
-    *(uint8_t *)(object + 0x191) = 0;
+  if (*((char *)igi_ptr((uintptr_t)((object + 0x191)))) != '\0') {
+    Task_GetName(((char *)igi_ptr((uintptr_t)((stackBytes_c0)))), ((Task *)igi_ptr((uintptr_t)((object)))));
+    Game_DataSymbolLoad(((void *)igi_ptr((uintptr_t)(stackBytes_80))),string_s_isExploded_0053be2c,stackBytes_c0);
+    Script_RemoveSymbol(((const char *)igi_ptr((uintptr_t)((stackBytes_80)))));
+    *((uint8_t *)igi_ptr((uintptr_t)((object + 0x191)))) = 0;
   }
   return;
 
