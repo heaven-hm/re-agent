@@ -829,6 +829,12 @@ Level_ClearTaskIdTree	0x004F1110	cdecl	c3 at 0x004F1150 -- `ret` with no immedia
 FlatWater_Create	0x0051D840	cdecl	c3 at 0x0051D8AF -- `ret` with no immediate, cdecl (void FlatWater_Create(FlatWater * flatWater))
 HumanCamera_ThirdPersonControlInput	0x00482C30	cdecl	c3 at 0x00482D6C -- `ret` with no immediate, cdecl
 Dirlight_AddVertexLight	0x00526150	cdecl	c3 at 0x0052632C -- `ret` with no immediate, cdecl
+ConditionalSound_Create	0x00425050	cdecl	c3 at 0x004250CB -- bare `ret`, the one sound pointer is popped by the caller (void ConditionalSound_Create(ConditionalSound * conditionalSound))
+Sound_SetListener	0x00496E00	cdecl	c3 at 0x00496E34 -- bare `ret`, three pointer arguments are popped by the caller (void Sound_SetListener(const float * floatPtr, const double * pos, const double * vel))
+StationaryGun_GetMuzzle	0x00475310	cdecl	c3 at 0x0047533A -- bare `ret`, three pointer arguments are popped by the caller (void StationaryGun_GetMuzzle(StatGun * statGun, Vec3d * pos, Matrix * matrix2))
+RenderMode_Select	0x004B0F30	cdecl	c3 at 0x004B0F61 -- bare `ret`, the mode argument is popped by the caller (void RenderMode_Select(int intValue))
+Haze_GetVisible	0x004DA180	cdecl	c3 at 0x004DA1C1 -- bare `ret`, two pointer arguments are popped by the caller (void Haze_GetVisible(HazeLayer *** hazeLayerPtrPtr, int * intPtr))
+Controller_Setup	0x00507E90	cdecl	c3 at 0x00507EBD -- bare `ret`, the two argument dwords are popped by the caller (uint32_t Controller_Setup(uint32_t * param1, uint32_t param2))
 Stream_Close	0x00495C80	cdecl	c3 (`ret`) at 00495CA8 -- cdecl return with no immediate; the callee pops no arguments
 Texture_SetActiveTMU	0x004B2610	cdecl	c3 (`ret`) at 004B2631 -- cdecl return with no immediate; the callee pops no arguments
 Texture_BeginList	0x004B25B0	cdecl	c3 (`ret`) at 004B25E1 -- cdecl return with no immediate; the callee pops no arguments
