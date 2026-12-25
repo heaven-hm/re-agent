@@ -18,8 +18,8 @@
 void Sector_WorldAdd(Sector * sector, void ** dataPtr)
 {
   rt_native_method_enter(0x004DE770u, "Sector_WorldAdd", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sector)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
-  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sector)))));
-  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t task = (uint32_t)igi_guest_addr((const void *)(sector));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t carrier = *(uint32_t *)igi_ptr((uintptr_t)(task + 0xe8u));
   uint32_t node = 0u;
   if (carrier != 0u)

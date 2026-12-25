@@ -18,8 +18,8 @@
 void MenuItem_ForwardPointer(MenuItem * obj, void * dataPtr)
 {
   rt_native_method_enter(0x00505850u, "MenuItem_ForwardPointer", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(obj)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
-  uint32_t task_addr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((obj)))));
-  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint32_t task_addr = (uint32_t)igi_guest_addr((const void *)(obj));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(dataPtr));
   uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(task_addr + 8u));
   if (node != 0u && *(uint32_t *)igi_ptr((uintptr_t)node) != 0u) {
     do {

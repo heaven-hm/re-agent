@@ -18,8 +18,8 @@
 void SoundSysDef_Find(Task * task, SoundFindArg * soundFindArg)
 {
   rt_native_method_enter(0x004E5F70u, "SoundSysDef_Find", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(task)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundFindArg)));
-  uint32_t task_addr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((task)))));
-  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundFindArg)))));
+  uint32_t task_addr = (uint32_t)igi_guest_addr((const void *)(task));
+  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(soundFindArg));
   uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(task_addr + 8u));
   if (node != 0u && *(uint32_t *)igi_ptr((uintptr_t)node) != 0u) {
     do {
