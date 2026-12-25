@@ -1,0 +1,416 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Regex_Substitute-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "a000000202000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6162632048454c4c2064656600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "616263202f302064656600"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "48454c4c4f2100"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "00000000050000000100000002000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7464767d32d0189038111f75c552e0a05ca51726c21614dfa6c0951b3ef29d17",
+   "inputs": {
+    "args": [
+     33554448,
+     64,
+     33554528,
+     33554560
+    ],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "a000000202000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "616263202f302064656600"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "48454c4c4f2100"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "00000000050000000100000002000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Substitute:0",
+    "test_node": "tests/native/test_Regex_Substitute.py::test_Regex_Substitute"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Substitute-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "a000000202000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "78585979000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "782f317900"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "616258595a636400"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "00000000020000000200000003000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0fc2638ae05d79515a765976c6637929c422e2ccfdc2e99b44394c3edd2daca1",
+   "inputs": {
+    "args": [
+     33554448,
+     64,
+     33554528,
+     33554560
+    ],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "a000000202000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "782f317900"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "616258595a636400"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "00000000020000000200000003000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Substitute:1",
+    "test_node": "tests/native/test_Regex_Substitute.py::test_Regex_Substitute"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Substitute-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "a000000201000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "61620000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "612f6200"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "616258595a636400"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "0000000002000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "28526748197b0f116ce7e45215640ac14e9c4963f0f60ff2d9b2acb372b1d631",
+   "inputs": {
+    "args": [
+     33554448,
+     64,
+     33554528,
+     33554560
+    ],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "a000000201000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "612f6200"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "616258595a636400"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "0000000002000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Substitute:2",
+    "test_node": "tests/native/test_Regex_Substitute.py::test_Regex_Substitute"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Substitute-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "a000000201000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6e7a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "6e2f397a00"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "616258595a636400"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "0000000002000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "488509fd89e66fabb57ea777e69ea0526625bfca2e567d27d15a8ac09755376d",
+   "inputs": {
+    "args": [
+     33554448,
+     64,
+     33554528,
+     33554560
+    ],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "a000000201000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "6e2f397a00"
+     },
+     {
+      "addr": 33554560,
+      "bytes": "616258595a636400"
+     },
+     {
+      "addr": 33554592,
+      "bytes": "0000000002000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Substitute:3",
+    "test_node": "tests/native/test_Regex_Substitute.py::test_Regex_Substitute"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Substitute-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "7000000201000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "61626300"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "616258595a636400"
+     },
+     {
+      "addr": 33554544,
+      "bytes": "0000000002000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "571ace5d082b1e5577a27dec630f1e6dfbe24a7c95b29f8c96fd79fc78af6c64",
+   "inputs": {
+    "args": [
+     33554448,
+     1,
+     33554480,
+     33554512
+    ],
+    "mem": [
+     {
+      "addr": 9708256,
+      "bytes": "7000000201000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "00"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "61626300"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "616258595a636400"
+     },
+     {
+      "addr": 33554544,
+      "bytes": "0000000002000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Substitute:4",
+    "test_node": "tests/native/test_Regex_Substitute.py::test_Regex_Substitute"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "fac095a2dd728553cff58f99230747ac1212e6329eb8c01b7873dba0ad93fdd5",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T17:24:15Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "f1850eb6d80ecc3be8a665f64d08436d3789211afbf1c3cf149443c839abfa39",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@b96c344ac"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4917888,
+  "arg_is_ptr": [
+   0,
+   2,
+   3
+  ],
+  "module": "script",
+  "nargs": 4,
+  "ret_mask": 0,
+  "signature": "void Regex_Substitute(char * text, int intValue, const char * text2, const char * src)",
+  "source": "src/script/Regex_Substitute.c",
+  "symbol": "Regex_Substitute"
+ }
+}

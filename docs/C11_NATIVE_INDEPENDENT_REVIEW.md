@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1149 |
-| - oracle bucket | 1149 |
+| VERIFIED (total) | 1161 |
+| - oracle bucket | 1161 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1149 |
+| VERIFIED | 1161 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13816,6 +13816,150 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the copy went through raw integer locals).
 
+### `Hermite_Init` @ `0x00518130`
+
+- Source: `src/misc/Hermite_Init.c`
+- Test: `tests/native/test_Hermite_Init.py::test_Hermite_Init_hermite_curve_through_unit_tangents`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00518130, executed in the Unicorn oracle.
+- Fixture provenance: The output buffer at 0x00B00000 receives the four end values: retail stores the third double at +0x00, the two 32-bit halves of the first double at +0x08/+0x0C, (2*first - 2*second) + third + fourth at +0x10 and (3*second - 3*first) - 2*third - fourth at +0x18.
+- Observables compared: out+0x00..out+0x1F, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `PointLightObj_Push` @ `0x00531200`
+
+- Source: `src/misc/PointLightObj_Push.c`
+- Test: `tests/native/test_PointLightObj_Push.py::test_PointLightObj_Push_push_forwards_position_colour_and_range`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00531200, executed in the Unicorn oracle.
+- Fixture provenance: PointLightObj at 0x00B00000 with the Vec3d at +0x20, the Vec3f at +0x68 and the float at +0x74; the active Light_PushPoint at 0x004DA8D0 receives them and fills the pool entry, so the watch covers the pool block and its counters.
+- Observables compared: 0xB03DF0, 0xB03F90, 0xB04200..0xB04227, 0xB04260, 0xB03E00..0xB03E27
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SkyDome_Color` @ `0x0052CE90`
+
+- Source: `src/fx/SkyDome_Color.c`
+- Test: `tests/native/test_SkyDome_Color.py::test_SkyDome_Color_skydome_blend_midway_returns_packed_colour`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0052CE90, executed in the Unicorn oracle.
+- Fixture provenance: Four colour triples with blend 0.25 and depth 0.5: retail lerps (c0,c1) and (c2,c3) in single precision, lerps those two by depth and scales each channel by 255.0f before fistp qword. The returned packed colour is checked.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoundGraph_Eval` @ `0x004E7030`
+
+- Source: `src/sound/SoundGraph_Eval.c`
+- Test: `tests/native/test_SoundGraph_Eval.py::test_SoundGraph_Eval_soundgraph_interpolates_between_neighbours`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E7030, executed in the Unicorn oracle.
+- Fixture provenance: The graph table at 0x00B01000 holds 0..10: position 0.25 rounds to index 2 (0.25 * 10.0f), the lower node is at 0.2 and the upper at 0.3, so the interpolated value is 2.5.
+- Observables compared: out+0x00..0x03
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `CellMask_TestRect` @ `0x004E5BA0`
+
+- Source: `src/ai/CellMask_TestRect.c`
+- Test: `tests/native/test_CellMask_TestRect.py::test_CellMask_TestRect_cellmask_hit_on_the_seeded_bit`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E5BA0, executed in the Unicorn oracle.
+- Fixture provenance: A CellMask with shift 3 and size 16 whose first bit byte at mask+0x0C is 0x01: the rectangle at (0,0) with zero size lands on column 0, row 0, which is bit 0 of that byte, so retail returns 1.
+- Observables compared: eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetYAxis` @ `0x00414A60`
+
+- Source: `src/core/Matrix_SetYAxis.c`
+- Test: `tests/native/test_Matrix_SetYAxis.py::test_Matrix_SetYAxis_set_y_axis_for_a_diagonal_direction`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00414A60, executed in the Unicorn oracle.
+- Fixture provenance: Direction (0,0,1) has |z| above 0.95, which takes retail's steep branch: the helper axis is the X axis rotated onto Y and the cross product is normalised through fsqrt and fdivr before the nine matrix dwords are written.
+- Observables compared: matrix+0x00..matrix+0x23
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Regex_Substitute` @ `0x004B0A80`
+
+- Source: `src/script/Regex_Substitute.c`
+- Test: `tests/native/test_Regex_Substitute.py::test_Regex_Substitute`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B0A80: retail at 0x004B0A80 walks the template byte by byte, copies literals into the output, and for a `/` followed by a digit calls Regex_GetGroup at 0x004B0A10 with the output tail, the remaining size, the source and the digit - 0x30, then re-measures the output length with a repne scasb scan before continuing.
+- Fixture provenance: tests/native/test_Regex_Substitute.py seeds the capture-group state at 0x009422E0 (a table of start/length dwords plus the group count at 0x009422E4), a template, a source string and an output buffer, and sweeps five shapes.
+- Observables compared: the whole output buffer for byte for byte versus retail, the capture-group globals and the source string for byte for byte versus retail (they must be unchanged), the return (eax) versus retail, eflags after the call (not compared by the harness)
+- Side effects: the substituted text lands in the output buffer for a matched digit, an out-of-range group yields an empty group, a slash without a digit stays literal, and a buffer of size 1 yields an empty string
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the template cursor and output scan were raw pointer locals).
+
+### `Vehicle_LoadState` @ `0x004F4780`
+
+- Source: `src/vehicle/Vehicle_LoadState.c`
+- Test: `tests/native/test_Vehicle_LoadState.py::test_Vehicle_LoadState_restores_the_three_blocks`
+- Oracle provenance: The body 004f4780 mov eax, dword ptr [esp + 8]; 004f4784 mov edx, dword ptr [esp + 4]; 004f4788 push esi; 004f4789 push edi; 004f478a mov eax, dword ptr [eax]; 004f478c lea ecx, [edx + 0x108]; 004f4792 mov esi, eax; 004f4794 mov edi, dword ptr [esi]; 004f4796 mov dword ptr [ecx], edi; 004f4798 mov edi, dword ptr [esi + 4]; 004f479b mov dword ptr [ecx + 4], edi; 004f479e lea edi, [edx + 0x70]; 004f47a1 mov esi, dword ptr [esi + 8]; 004f47a4 mov dword ptr [ecx + 8], esi; 004f47a7 lea esi, [eax + 0x28]; 004f47aa mov ecx, 0xa; 004f47af rep movsd dword ptr es:[edi], dword ptr [esi]; 004f47b1 mov ecx, dword ptr [eax + 0x50]; 004f47b4 pop edi; 004f47b5 mov dword ptr [edx + 0x720], ecx; 004f47bb mov ecx, dword ptr [eax + 0x54]; 004f47be mov dword ptr [edx + 0x724], ecx; 004f47c4 mov ecx, dword ptr [eax + 0x58]; 004f47c7 mov dword ptr [edx + 0x728], ecx; 004f47cd mov ecx, dword ptr [eax + 0x5c]; 004f47d0 mov dword ptr [edx + 0x72c], ecx; 004f47d6 mov ecx, dword ptr [eax + 0x60]; 004f47d9 mov dword ptr [edx + 0x730], ecx; 004f47df mov ecx, dword ptr [eax + 0x64]; 004f47e2 mov dword ptr [edx + 0x734], ecx; 004f47e8 mov ecx, dword ptr [eax + 0x68]; 004f47eb mov dword ptr [edx + 0x738], ecx; 004f47f1 mov eax, dword ptr [eax + 0x6c]; 004f47f4 mov dword ptr [edx + 0x73c], eax; 004f47fa pop esi; 004f47fb ret
+- Fixture provenance: tests/native/test_Vehicle_LoadState.py seeds a 0x740-byte Vehicle with 0xCC, a message slot holding a 0x80-byte state block, and watches the whole Vehicle.
+- Observables compared: the three restored dwords at +0x108, the ten at +0x70 and the eight at +0x720 versus retail
+- Side effects: writes the three Vehicle state blocks
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded Vehicle and state block are swept.
+- Notes: 
+
+### `Vehicle_SaveState` @ `0x004F46E0`
+
+- Source: `src/vehicle/Vehicle_SaveState.c`
+- Test: `tests/native/test_Vehicle_SaveState.py::test_Vehicle_SaveState_writes_both_message_blocks`
+- Oracle provenance: The body 004f46e0 mov edx, dword ptr [esp + 4]; 004f46e4 push ebx; 004f46e5 push ebp; 004f46e6 mov ebp, dword ptr [esp + 0x10]; 004f46ea lea ecx, [edx + 0x108]; 004f46f0 push esi; 004f46f1 mov eax, dword ptr [ebp]; 004f46f4 push edi; 004f46f5 mov edi, dword ptr [ecx]; 004f46f7 mov esi, eax; 004f46f9 lea ebx, [edx + 0x20]; 004f46fc mov dword ptr [esi], edi; 004f46fe mov edi, dword ptr [ecx + 4]; 004f4701 mov dword ptr [esi + 4], edi; 004f4704 mov ecx, dword ptr [ecx + 8]; 004f4707 lea edi, [eax + 0x10]; 004f470a mov dword ptr [esi + 8], ecx; 004f470d mov ecx, 6; 004f4712 mov esi, ebx; 004f4714 rep movsd dword ptr es:[edi], dword ptr [esi]; 004f4716 mov edi, dword ptr [ebp + 8]; 004f4719 mov ecx, 6; 004f471e mov esi, ebx; 004f4720 rep movsd dword ptr es:[edi], dword ptr [esi]; 004f4722 lea esi, [edx + 0x70]; 004f4725 lea edi, [eax + 0x28]; 004f4728 mov ecx, 0xa; 004f472d rep movsd dword ptr es:[edi], dword ptr [esi]; 004f472f mov ecx, dword ptr [edx + 0x720]; 004f4735 pop edi; 004f4736 mov dword ptr [eax + 0x50], ecx; 004f4739 mov ecx, dword ptr [edx + 0x724]; 004f473f mov dword ptr [eax + 0x54], ecx; 004f4742 mov ecx, dword ptr [edx + 0x728]; 004f4748 mov dword ptr [eax + 0x58], ecx; 004f474b mov ecx, dword ptr [edx + 0x72c]; 004f4751 mov dword ptr [eax + 0x5c], ecx; 004f4754 mov ecx, dword ptr [edx + 0x730]; 004f475a mov dword ptr [eax + 0x60], ecx; 004f475d mov ecx, dword ptr [edx + 0x734]; 004f4763 mov dword ptr [eax + 0x64], ecx; 004f4766 mov ecx, dword ptr [edx + 0x738]; 004f476c mov dword ptr [eax + 0x68], ecx; 004f476f mov edx, dword ptr [edx + 0x73c]; 004f4775 pop esi; 004f4776 pop ebp; 004f4777 mov dword ptr [eax + 0x6c], edx; 004f477a pop ebx; 004f477b ret
+- Fixture provenance: tests/native/test_Vehicle_SaveState.py seeds a 0x740-byte Vehicle and a message record naming two output blocks (0x80 and 0x40 bytes), both pre-filled and watched.
+- Observables compared: the primary block fields at +0x00..+0x6c versus retail, the six dwords copied to the secondary block versus retail
+- Side effects: writes the two message blocks
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded Vehicle and two output blocks are swept.
+- Notes: 
+
+### `AnimObj_SaveState` @ `0x0052AC10`
+
+- Source: `src/anim/AnimObj_SaveState.c`
+- Test: `tests/native/test_AnimObj_SaveState.py::test_AnimObj_SaveState_copies_the_blocks_into_both_message_targets`
+- Oracle provenance: The body 0052ac10 push ebx; 0052ac11 mov ebx, dword ptr [esp + 8]; 0052ac15 push esi; 0052ac16 push edi; 0052ac17 mov edi, dword ptr [esp + 0x14]; 0052ac1b lea edx, [ebx + 0x20]; 0052ac1e mov ecx, 6; 0052ac23 mov esi, edx; 0052ac25 mov eax, dword ptr [edi]; 0052ac27 mov edi, dword ptr [edi + 8]; 0052ac2a rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac2c lea esi, [ebx + 0x70]; 0052ac2f lea edi, [eax + 0x18]; 0052ac32 mov ecx, 0xa; 0052ac37 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac39 mov ecx, 6; 0052ac3e mov esi, edx; 0052ac40 mov edi, eax; 0052ac42 rep movsd dword ptr es:[edi], dword ptr [esi]; 0052ac44 pop edi; 0052ac45 pop esi; 0052ac46 pop ebx; 0052ac47 ret
+- Fixture provenance: tests/native/test_AnimObj_SaveState.py seeds a 0x100-byte AnimObj and a message record naming a 0x60-byte primary and 0x20-byte secondary block, both watched.
+- Observables compared: the 0x20-section copied to both message targets versus retail, the 0x70-section copied at primary+0x18 versus retail
+- Side effects: writes the two message blocks
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded AnimObj and two output blocks are swept.
+- Notes: 
+
+### `SmoothQTask_Create` @ `0x0051F140`
+
+- Source: `src/qtask/SmoothQTask_Create.c`
+- Test: `tests/native/test_SmoothQTask_Create.py::test_SmoothQTask_Create_initialises_the_embedded_string_and_fields`
+- Oracle provenance: The body 0051f140 push esi; 0051f141 mov esi, dword ptr [esp + 8]; 0051f145 lea eax, [esi + 0xa8]; 0051f14b push eax; 0051f14c call 0x4f1320; 0051f151 mov ecx, 0x3f800000; 0051f156 xor eax, eax; 0051f158 mov dword ptr [esi + 0x38], ecx; 0051f15b mov dword ptr [esi + 0x48], ecx; 0051f15e mov dword ptr [esi + 0x58], ecx; 0051f161 add esp, 4; 0051f164 mov ecx, 0x3ff00000; 0051f169 mov dword ptr [esi + 0x20], eax; 0051f16c mov dword ptr [esi + 0x28], eax; 0051f16f mov dword ptr [esi + 0x30], eax; 0051f172 mov dword ptr [esi + 0x60], eax; 0051f175 mov dword ptr [esi + 0x68], eax; 0051f178 mov dword ptr [esi + 0x88], eax; 0051f17e mov dword ptr [esi + 0x80], eax; 0051f184 mov dword ptr [esi + 0x70], eax; 0051f187 mov dword ptr [esi + 0x78], eax; 0051f18a mov dword ptr [esi + 0x90], eax; 0051f190 mov dword ptr [esi + 0x98], eax; 0051f196 mov dword ptr [esi + 0xa0], eax; 0051f19c mov dword ptr [esi + 0x24], eax; 0051f19f mov dword ptr [esi + 0x2c], eax; 0051f1a2 mov dword ptr [esi + 0x34], eax; 0051f1a5 mov dword ptr [esi + 0x3c], eax; 0051f1a8 mov dword ptr [esi + 0x40], eax; 0051f1ab mov dword ptr [esi + 0x44], eax; 0051f1ae mov dword ptr [esi + 0x4c], eax; 0051f1b1 mov dword ptr [esi + 0x50], eax; 0051f1b4 mov dword ptr [esi + 0x54], eax; 0051f1b7 mov dword ptr [esi + 0x5c], eax; 0051f1ba mov byte ptr [esi + 0xf8], al; 0051f1c0 mov dword ptr [esi + 0x64], eax; 0051f1c3 mov dword ptr [esi + 0x6c], eax; 0051f1c6 mov dword ptr [esi + 0x8c], eax; 0051f1cc mov dword ptr [esi + 0x84], eax; 0051f1d2 mov dword ptr [esi + 0x74], eax; 0051f1d5 mov dword ptr [esi + 0x7c], eax; 0051f1d8 mov dword ptr [esi + 0x94], eax; 0051f1de mov dword ptr [esi + 0x9c], ecx; 0051f1e4 mov dword ptr [esi + 0xa4], ecx; 0051f1ea pop esi; 0051f1eb ret
+- Fixture provenance: tests/native/test_SmoothQTask_Create.py seeds a 0x110-byte SmoothQTask with 0xEE and watches the whole task; VarString_Init runs for real on both sides.
+- Observables compared: the cleared fields, the three 0x3f800000 and two 0x3ff00000 constants versus retail, the VarString fields initialised at +0xa8 versus retail
+- Side effects: initialises the embedded VarString and the task fields
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded SmoothQTask is swept.
+- Notes: 
+
+### `Qvm_PushString` @ `0x004BCE40`
+
+- Source: `src/qtask/Qvm_PushString.c`
+- Test: `tests/native/test_Qvm_PushString.py::test_Qvm_PushString_pushes_the_type_and_the_string_with_its_word_count`
+- Oracle provenance: The body 004bce40 push ebx; 004bce41 push ebp; 004bce42 push esi; 004bce43 mov esi, dword ptr [esp + 0x14]; 004bce47 push edi; 004bce48 mov edi, esi; 004bce4a or ecx, 0xffffffff; 004bce4d xor eax, eax; 004bce4f repne scasb al, byte ptr es:[edi]; 004bce51 mov edx, dword ptr [esp + 0x14]; 004bce55 mov ebx, dword ptr [esp + 0x1c]; 004bce59 not ecx; 004bce5b mov eax, dword ptr [edx + 0x1c]; 004bce5e mov edi, dword ptr [edx + 0x28]; 004bce61 add ecx, 3; 004bce64 and ecx, 0xfffffffc; 004bce67 dec eax; 004bce68 mov dword ptr [edx + 0x1c], eax; 004bce6b mov dword ptr [edi + eax*4], ebx; 004bce6e mov edi, dword ptr [edx + 0x18]; 004bce71 mov ebx, ecx; 004bce73 mov ecx, dword ptr [edx + 0x24]; 004bce76 shr ebx, 2; 004bce79 sub edi, ebx; 004bce7b mov eax, edi; 004bce7d mov dword ptr [edx + 0x18], edi; 004bce80 mov edi, esi; 004bce82 lea ebp, [ecx + eax*4]; 004bce85 or ecx, 0xffffffff; 004bce88 xor eax, eax; 004bce8a repne scasb al, byte ptr es:[edi]; 004bce8c not ecx; 004bce8e sub edi, ecx; 004bce90 mov eax, ecx; 004bce92 mov esi, edi; 004bce94 mov edi, ebp; 004bce96 shr ecx, 2; 004bce99 rep movsd dword ptr es:[edi], dword ptr [esi]; 004bce9b mov ecx, eax; 004bce9d and ecx, 3; 004bcea0 rep movsb byte ptr es:[edi], byte ptr [esi]; 004bcea2 mov eax, dword ptr [edx + 0x18]; 004bcea5 mov ecx, dword ptr [edx + 0x24]; 004bcea8 dec eax; 004bcea9 pop edi; 004bceaa mov dword ptr [edx + 0x18], eax; 004bcead pop esi; 004bceae mov dword ptr [ecx + eax*4], ebx; 004bceb1 pop ebp; 004bceb2 pop ebx; 004bceb3 ret
+- Fixture provenance: tests/native/test_Qvm_PushString.py seeds a 0x40-byte Qvm with a type cursor at 3 and a string index at 4, a 0x60-byte string arena, a 0x20-byte type arena and the text buffer.
+- Observables compared: the decremented type index and stored type word versus retail, the string index, the copied string bytes and the word count versus retail
+- Side effects: pushes the type word and the string onto the Qvm stacks
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded Qvm state and one five-byte string are swept.
+- Notes: 
+
 ### `SectorObject_WorldAdd` @ `0x004DE970`
 
 - Source: `src/object/SectorObject_WorldAdd.c`
@@ -13966,7 +14110,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2546 retail-evidenced functions; only the entries
+1. Manually inspect the 2558 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
