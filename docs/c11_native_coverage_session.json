@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2485,
-  "measured_head": "a0cbb0f92",
+  "active": 2500,
+  "measured_head": "85b82f053 merge of develop e6f160029 with pointer-width batch 7",
   "measured_at": "2026-12-25",
-  "source": "build/gen/src_dispatch.c from a configure of swarm2700/indirect-call-batch14 at a0cbb0f92 (g_src_compiled_total, g_src_active_total)"
+  "source": "build/gen/src_dispatch.c from a configure+build of the merged head (g_src_compiled_total, g_src_active_total 2500)"
  }
 }
