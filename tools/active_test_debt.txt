@@ -20,15 +20,14 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	230
+ceiling_active_untested	229
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
 AddAmmo_Run	no tests/native/test_AddAmmo_Run.py and no evidence record; nothing compares this body against retail
 
-# ai: 8
+# ai: 7
 AIActivate_Check	no tests/native/test_AIActivate_Check.py and no evidence record; nothing compares this body against retail
-AIActivate_End	no tests/native/test_AIActivate_End.py; its INSUFFICIENT_EVIDENCE record describes a comparison nobody can re-run from the repository
 AIClaim_Release	no tests/native/test_AIClaim_Release.py and no evidence record; nothing compares this body against retail
 AIDetection_Add	no tests/native/test_AIDetection_Add.py and no evidence record; nothing compares this body against retail
 AIDetection_Shutdown	no tests/native/test_AIDetection_Shutdown.py and no evidence record; nothing compares this body against retail
