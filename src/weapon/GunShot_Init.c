@@ -18,21 +18,24 @@
 void GunShot_Init(void)
 {
   uint32_t rootType;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
-  uint16_t extraOutVar02;
 
-  rootType = Task_GetRootType(0,0);
-  globalData_005be3ce = TaskType_New(string_GunShot_00540890,0xc38,rootType);
-  globalData_005be3cc = TaskEvent_Alloc(0);
-  TaskType_SetHandler(globalData_005be3ce,0,GunShot_Create);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),1,GunShot_Run);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),2,GunShot_Delete);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),4,GunShot_Render);
-  rootType = Weapon_GetFireEvent(GunShot_FireHandler);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005be3ce) & 0xFFFFULL))),rootType);
-  Script_RegisterConstant((const char *)(uintptr_t)(string_TASKTYPE_GUNSHOT_0054087c), (int)(globalData_005be3ce));
+  /* Retail builds the task type from Task_GetRootType() with pool_count 0 and stores it at
+     0x5BE3CE, allocates a task event through TaskEvent_Alloc(0) and stores the byte at
+     0x5BE3CC, registers slot 0 with GunShot_Create, slot 1 with GunShot_Run, slot 2 with
+     GunShot_Delete, slot 4 with GunShot_Render and the fire event obtained through
+     Weapon_GetFireEvent with GunShot_FireHandler, then registers the TASKTYPE_GUNSHOT
+     constant. The decompiled body built the slot types from uninitialised host locals and
+     passed bare callbacks; the body now passes the 16-bit type global and
+     igi_guest_function callbacks. */
+  rootType = Task_GetRootType();
+  globalData_005be3ce = (uint16_t)TaskType_New(string_GunShot_00540890,0xc38,rootType,0,0);
+  *(uint8_t *)igi_ptr((uintptr_t)(0x005BE3CCu)) = (uint8_t)TaskEvent_Alloc(0);
+  TaskType_SetHandler(globalData_005be3ce,0,(uint32_t)igi_guest_function("GunShot_Create"));
+  TaskType_SetHandler2(globalData_005be3ce,1,(uint32_t)igi_guest_function("GunShot_Run"));
+  TaskType_SetHandler2(globalData_005be3ce,2,(uint32_t)igi_guest_function("GunShot_Delete"));
+  TaskType_SetHandler(globalData_005be3ce,4,(uint32_t)igi_guest_function("GunShot_Render"));
+  TaskType_SetHandler(globalData_005be3ce,Weapon_GetFireEvent(),(uint32_t)igi_guest_function("GunShot_FireHandler"));
+  Script_RegisterConstant(string_TASKTYPE_GUNSHOT_0054087c, (int)globalData_005be3ce);
   return;
 
 }

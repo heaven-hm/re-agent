@@ -5,7 +5,7 @@
  * Module    : camera
  * Signature : void Viewport_Init(void)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Naming    : catalog (name-agrees)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -18,25 +18,27 @@
 void Viewport_Init(void)
 {
   uint32_t rootType;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  int32_t intValue2;
-  uint32_t * uintPtr3;
+  int32_t mode_word_count;
 
-  rootType = Task_GetRootType(0,0);
-  rootType = TaskType_New(string_ViewportQTask_0054d990,200,rootType);
+  /* Retail builds the task type from Task_GetRootType() with pool_count 0 and stores it at
+     0x54D98C, registers slot 1 with SubLevel_Run, slot 2 with Viewport_Delete and the draw
+     event obtained through Screen_GetDrawEvent with ViewportQTask_DrawHandler, sets the flag
+     byte at 0x00A5EC64, adds Viewport_ResetFrame as a display frame callback, calls
+     Viewport_ResetFrame and zeroes 15 dwords at 0x00A5EBE0. The decompiled body built the
+     slot types from uninitialised host locals and walked the clear loop with a pointer
+     local; the body now passes the 16-bit type global, igi_guest_function callbacks and
+     igi_ptr stores. */
+  rootType = Task_GetRootType();
+  rootType = TaskType_New(string_ViewportQTask_0054d990,0xc8,rootType,0,0);
   globalData_0054d98c = (uint16_t)rootType;
-  TaskType_SetHandler2(rootType,1,SubLevel_Run);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054d98c) & 0xFFFFULL))),2,Viewport_Delete);
-  rootType = Screen_GetDrawEvent(ViewportQTask_DrawHandler);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054d98c) & 0xFFFFULL))),rootType);
+  TaskType_SetHandler2(rootType,1,(uint32_t)igi_guest_function("SubLevel_Run"));
+  TaskType_SetHandler2(globalData_0054d98c,2,(uint32_t)igi_guest_function("Viewport_Delete"));
+  TaskType_SetHandler2(globalData_0054d98c,Screen_GetDrawEvent(),(uint32_t)igi_guest_function("ViewportQTask_DrawHandler"));
   globalData_00a5ec64 = 1;
-  Display_AddFrameCallback(Viewport_ResetFrame);
+  Display_AddFrameCallback((uint32_t)igi_guest_function("Viewport_ResetFrame"));
   Viewport_ResetFrame();
-  uintPtr3 = &globalData_00a5ebe0;
-  for (intValue2 = 0xf; intValue2 != 0; intValue2 = intValue2 + -1) {
-    *uintPtr3 = 0;
-    uintPtr3 = uintPtr3 + 1;
+  for (mode_word_count = 0xf; mode_word_count != 0; mode_word_count = mode_word_count + -1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(0x00A5EBE0u + (uint32_t)(0xf - mode_word_count) * 4u)) = 0u;
   }
   return;
 
