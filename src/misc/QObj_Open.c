@@ -19,6 +19,7 @@
 
 void QObj_Open(void)
 {
+  rt_native_method_enter(0x004D9730u, "QObj_Open", 0u);
   uint32_t rootType;
 
   TaskEvent_Set((uint16_t)(0), (uint8_t)(4));
@@ -26,8 +27,8 @@ void QObj_Open(void)
   TaskEvent_Set((uint16_t)(0), (uint8_t)(6));
   TaskEvent_Set((uint16_t)(0), (uint8_t)(7));
   globalData_0054863a = TaskEvent_Alloc(0);
-  rootType = Task_GetRootType(0,0);
-  globalData_00548638 = TaskType_New((uint32_t *)igi_ptr((uintptr_t)US_QOBJ_PARAM_TABLE), 0x50, rootType);
+  rootType = Task_GetRootType();
+  globalData_00548638 = TaskType_New((uint32_t *)igi_ptr((uintptr_t)US_QOBJ_PARAM_TABLE), 0x50, rootType, 0, 0);
   return;
 
 }

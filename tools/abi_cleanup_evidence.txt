@@ -1048,7 +1048,44 @@ Model_SetDir	0x004CFBD0	cdecl	c3 at 0x004CFBF8 -- `ret` with no immediate, cdecl
 Model_SetAnimDir	0x004CFC00	cdecl	c3 at 0x004CFC28 -- `ret` with no immediate, cdecl (void Model_SetAnimDir(const char * dir))
 Light_PushPoint	0x004DA8D0	cdecl	c3 at 0x004DA947 -- `ret` with no immediate, cdecl (void Light_PushPoint(const Vec3d * position_in, const Vec3f * color_in, float range_in))
 Path_StripExtension	0x004B1F30	cdecl	c3 at 0x004B1F97 -- `ret` with no immediate, cdecl
-HumanAI_SendSimple	0x00450D80	cdecl	c3 at 0x00450DB3 -- plain ret, caller cleans the three arguments
-Human_SendPosition	0x00463080	cdecl	c3 at 0x00463106 -- plain ret, caller cleans the one argument
-Display_Snapshot	0x00491D80	cdecl	c3 at 0x00491DA1 -- plain ret, caller cleans the one argument
-ComputerMap_LookAtTask	0x00469CC0	cdecl	c3 at 0x00469CF4 -- plain ret, caller cleans the two arguments
+BoneObj_SetOrientation	0x004D5790	cdecl	c3 at 0x004D57B3 -- `ret` with no immediate, cdecl (void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2)): stores bone at +0, mode at +4, copies five quat dwords to +8
+Grid_Clear	0x004B7C40	cdecl	c3 at 0x004B7C7F -- `ret` with no immediate, cdecl (void Grid_Clear(Grid * grid)): zeroes twice the word at grid+6 bytes at the grid+0xC buffer, then columns*rows bytes at grid+0x10
+InputBox_SetText	0x0041DC20	cdecl	c3 at 0x0041DC4D -- `ret` with no immediate, cdecl (void InputBox_SetText(const char * text2))
+ListBox_AddItem	0x0041F2D0	cdecl	c3 at 0x0041F339 -- `ret` with no immediate, cdecl (void ListBox_AddItem(const char * text2, int intValue))
+PictureBox_AddItem	0x0041B870	cdecl	c3 at 0x0041B8D3 -- `ret` with no immediate, cdecl (void PictureBox_AddItem(const char * text, int intValue))
+TextBox_AddItem	0x0041B290	cdecl	c3 at 0x0041B300 -- `ret` with no immediate, cdecl (void TextBox_AddItem(const char * text2, int intValue))
+QObj_Open	0x004D9730	cdecl	ret at 0x004D97A1 -- plain ret, caller pops arguments
+Graph_Find	0x004F9290	cdecl	ret at 0x004F92D4 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Rain_Init	0x00498AB0	cdecl	c3 at 0x00498AF4 -- bare ret, the caller pops the leftover words (void Rain_Init(void))
+PushButton_Init	0x0052CA70	cdecl	c3 at 0x0052CAC4 -- bare ret, the caller pops the leftover words (void PushButton_Init(void))
+FadeOut_Init	0x004E92C0	cdecl	c3 at 0x004E9351 -- bare ret, the caller pops the leftover words (void FadeOut_Init(void))
+Screen_Init	0x004E7370	cdecl	c3 at 0x004E73F5 -- bare ret, the caller pops the leftover words (void Screen_Init(void))
+CarAI_IsNear	0x004260C0	cdecl	c3 at 0x0042612A -- `ret` with no immediate, cdecl
+ComputerMap_InBounds	0x0046A970	cdecl	c3 at 0x0046A9DC -- `ret` with no immediate, cdecl
+CutScene_UnwrapAngles	0x004F4940	cdecl	c3 at 0x004F4AFF -- `ret` with no immediate, cdecl
+BoneObj_LerpVec	0x004D3160	cdecl	c3 at 0x004D31BE -- `ret` with no immediate, cdecl
+BandFilter_SetColor	0x004A2800	cdecl	c3 at 0x004A288E -- `ret` with no immediate, cdecl
+TerrainMesh_SetFog	0x0050FD20	cdecl	c3 at 0x0050FE16 -- `ret` with no immediate, cdecl
+Display_Snapshot	0x00491D80	cdecl	c3 at 0x00491DA1 -- `ret` with no immediate, cdecl (void Display_Snapshot(void * dataPtr))
+HumanAI_SendSimple	0x00450D80	cdecl	c3 at 0x00450DB3 -- `ret` with no immediate, cdecl (uint32_t HumanAI_SendSimple(uint32_t task, uint32_t type, uint32_t flags)); eax is the callee residual, held by tools/ret_mask_holds.txt
+SortRender_Init	0x004B73C0	cdecl	c3 at 0x004B73DD -- `ret` with no immediate, cdecl (void SortRender_Init(void))
+BoneObj_NewParentSource	0x004D46E0	cdecl	c3 at 0x004D4704 -- `ret` with no immediate, cdecl (BlendSource * BoneObj_NewParentSource(Bone * bone2))
+BoneObj_NewOrientationSource	0x004D5700	cdecl	c3 at 0x004D5741 -- `ret` with no immediate, cdecl (BlendSource * BoneObj_NewOrientationSource(int intValue, int intValue2, const Quat * quat2))
+Matrix_SetRotZ	0x004B3BE0	cdecl	c3 at 0x004B3BFF -- `ret` with no immediate, cdecl
+BackgroundFX_SetTransform	0x004192E0	cdecl	c3 at 0x00419319 -- `ret` with no immediate, cdecl
+Body_SetMass	0x004EC5E0	cdecl	c3 at 0x004EC625 -- `ret` with no immediate, cdecl
+Body_SetBox	0x004ECED0	cdecl	c3 at 0x004ECF42 -- `ret` with no immediate, cdecl
+CamTask_Init	0x00530220	cdecl	ret with no immediate -- caller pops arguments
+HumanAI_NewMoveItem	0x00452080	cdecl	ret at 0x004520B5 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+ComputerObjectives_Init	0x00468E20	cdecl	c3 at 0x00468E8E -- bare ret, the caller pops the leftover words (void ComputerObjectives_Init(void))
+ComputerLog_Open	0x004688B0	cdecl	c3 at 0x0046891E -- bare ret, the caller pops the leftover words (void ComputerLog_Open(void))
+GameScreen_Init	0x004851B0	cdecl	c3 at 0x0048521E -- bare ret, the caller pops the leftover words (void GameScreen_Init(void))
+Shadow_Open	0x004E0950	cdecl	c3 at 0x004E09B4 -- bare ret, the caller pops the leftover words (void Shadow_Open(void))
+ParticleSystem_IsVisible	0x00530F20	cdecl	c3 at 0x00531029 -- `ret` with no immediate, cdecl
+SplinePath_GetTangent	0x0051A370	cdecl	c3 at 0x0051A49A -- `ret` with no immediate, cdecl
+HumanPlayer_BodyLeanRun	0x0040DFC0	cdecl	c3 at 0x0040E295 -- `ret` with no immediate, cdecl
+BoneObj_AnimCollectEvents	0x004D4DC0	cdecl	c3 at 0x004D4F07 -- `ret` with no immediate, cdecl
+WaterMesh_SetEdgeFlags	0x0052FBA0	cdecl	c3 at 0x0052FBDA -- `ret` with no immediate, cdecl
+Vec3_TriangleCoords	0x004B2D90	cdecl	c3 at 0x004B30AE -- `ret` with no immediate, cdecl
+Human_SendPosition	0x00463080	cdecl	c3 at 0x00463106 -- `ret` with no immediate, cdecl (void Human_SendPosition(Human * human2))
+ComputerMap_LookAtTask	0x00469CC0	cdecl	c3 at 0x00469CF4 -- `ret` with no immediate, cdecl (void ComputerMap_LookAtTask(ComputerMap * computerMap, Task * task2))

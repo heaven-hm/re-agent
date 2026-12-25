@@ -17,17 +17,15 @@
 
 void Body_SetMass(Body * body, float floatValue, float floatValue2, float floatValue3, float floatValue4)
 {
-  float * valueB = (float *)igi_ptr((uintptr_t)(body));
-  double mass = (double)(floatValue);
-  double indexX = (double)(floatValue2);
-  double indexY = (double)(floatValue3);
-  double indexZ = (double)(floatValue4);
-  *valueB = mass;
-  valueB[3] = 1.0 / indexX;
-  valueB[4] = 1.0 / indexY;
-  valueB[5] = 1.0 / indexZ;
-  valueB[1] = 1.0 / mass;
-  Body_Reset((Body *)(uintptr_t)(valueB));
-  return;
+  rt_native_method_enter(0x004EC5E0u, "Body_SetMass", 5u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(body)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue2), (uint64_t)(uint32_t)(floatValue3), (uint64_t)(uint32_t)(floatValue4));
+  uint32_t * valueB = (uint32_t *)igi_ptr((uintptr_t)(body));
+  __typeof__(1.0) mass = (__typeof__(1.0))floatValue;
 
+  valueB[0] = igi_float_bits(floatValue);
+  valueB[3] = igi_float_bits((__typeof__(1.0f))(1.0 / (__typeof__(1.0))floatValue2));
+  valueB[4] = igi_float_bits((__typeof__(1.0f))(1.0 / (__typeof__(1.0))floatValue3));
+  valueB[5] = igi_float_bits((__typeof__(1.0f))(1.0 / (__typeof__(1.0))floatValue4));
+  valueB[1] = igi_float_bits((__typeof__(1.0f))(1.0 / mass));
+  Body_Reset((Body *)igi_ptr((uintptr_t)(body)));
+  return;
 }

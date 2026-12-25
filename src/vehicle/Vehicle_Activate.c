@@ -18,8 +18,8 @@
 void Vehicle_Activate(Vehicle * vehicle, void * msg)
 {
   rt_native_method_enter(0x004F43E0u, "Vehicle_Activate", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(vehicle)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(vehicle));
-  uint32_t arg = (uint32_t)igi_guest_addr((const void *)(msg));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vehicle)))));
+  uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((msg)))));
   *(uint8_t *)igi_ptr((uintptr_t)(task + 0x745u)) = 1u;
   uint32_t event_id = World_GetEvent0() & 0xffu;
   uint32_t type = (uint32_t)(uint16_t)RigidDynCubeObj_GetType();

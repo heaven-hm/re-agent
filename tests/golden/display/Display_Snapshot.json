@@ -1,7 +1,7 @@
 {
  "cases": [
   {
-   "case_id": "test_Display_Snapshot_builds_the_render_node_and_draws-0",
+   "case_id": "test_Display_Snapshot_builds_render_node_and_calls_primitive_draw-0",
    "expected": {
     "eax": 0,
     "ebp": "uncompared",
@@ -12,7 +12,7 @@
     "mem": [
      {
       "addr": 5514044,
-      "bytes": "07000000"
+      "bytes": "a5a5a5a5"
      }
     ],
     "status": "IDENTICAL",
@@ -20,21 +20,21 @@
      "fcw": 895
     }
    },
-   "fixture_sha256": "091bfcf7f0509c945207738415613fddfcfcf2f4e29ac2a428fac4940669c8b5",
+   "fixture_sha256": "e1d19ba37120a749947be1546dbf9817af8bb429377427a64d752ecc8abcca82",
    "inputs": {
     "args": [
-     11755520
+     11669504
     ],
     "mem": [
      {
       "addr": 5514044,
-      "bytes": "07000000"
+      "bytes": "a5a5a5a5"
      }
     ]
    },
    "provenance": {
     "fixture_id": "Display_Snapshot:0",
-    "test_node": "tests/native/test_Display_Snapshot.py::test_Display_Snapshot_builds_the_render_node_and_draws"
+    "test_node": "tests/native/test_Display_Snapshot.py::test_Display_Snapshot_builds_render_node_and_calls_primitive_draw"
    },
    "uncompared": {
     "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
@@ -45,17 +45,17 @@
    }
   }
  ],
- "content_hash": "cd6d05a7ba86c29b16e6c9c9e00e82abf30d63d175833cfb8aef1c4d403117a6",
+ "content_hash": "3fa42d49ee4efdcf2f0a78c5068ed1bcf27dda0680abf49e3d0b2e50ba9b23ae",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-25T15:15:40Z",
+  "at": "2026-12-25T10:40:03Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "2fb0d6b73b8407cd4323899d6a1a157c60884507915f8c8b17d6a76c6d74d9f8",
+  "igi1_sha256": "ff4af76ef5f607ae60df69ecc52a75c073c271b2a15978ad7c01691261f92444",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@c4a86ed09"
+  "tree": "HEAD@ca4e0ed0a"
  },
  "schema": "igi-golden-vector/1",
  "target": {

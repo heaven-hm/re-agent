@@ -5,7 +5,7 @@
  * Module    : display
  * Signature : void Display_Snapshot(void * dataPtr)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -15,21 +15,17 @@
  */
 #include "display.h"
 
-extern uint32_t src_guest_stack_alloc(uint32_t size);
-extern void src_guest_stack_free(uint32_t size);
-
 void Display_Snapshot(void * dataPtr)
 {
   rt_native_method_enter(0x00491D80u, "Display_Snapshot", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)));
-  // Retail builds a 16-byte RenderNode on its stack: the snapshot primitive at +4
-  // and the caller's data pointer at +0xc, then draws the node.
-  uint32_t data = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
-  uint32_t frame = src_guest_stack_alloc(0x10u);
-  uint32_t * node = (uint32_t *)igi_ptr((uintptr_t)(frame));
+  uint32_t dest = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dataPtr)))));
+  uint8_t * renderNode = igi_guest_ptr(scratch_alloc(16u, 4u));
+  uint32_t snapshotPrim;
 
-  node[1] = (uint32_t)Display_GetSnapshotPrim();
-  node[3] = data;
-  Primitive_Draw(((RenderNode *)igi_ptr((uintptr_t)((frame)))));
-  src_guest_stack_free(0x10u);
+  snapshotPrim = Display_GetSnapshotPrim();
+  *((uint32_t *)igi_ptr((uintptr_t)((renderNode + 4)))) = snapshotPrim;
+  *((uint32_t *)igi_ptr((uintptr_t)((renderNode + 0xc)))) = dest;
+  Primitive_Draw(((RenderNode *)igi_ptr((uintptr_t)((renderNode)))));
   return;
+
 }
