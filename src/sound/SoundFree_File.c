@@ -17,16 +17,19 @@
 
 void SoundFree_File(FileInfo * fileInfo)
 {
+  rt_native_method_enter(0x004E69E0u, "SoundFree_File", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(fileInfo)));
   uint32_t * filePtr = (uint32_t *)igi_ptr((uintptr_t)(fileInfo));
   uint8_t byteValue1;
   uint8_t * bytePtr2;
   int32_t intValue3;
   uint8_t * bytePtr4;
   bool byteValue5;
-  uint8_t abStack_c [12];
+  uint8_t * abStack_c;
+  abStack_c = (uint8_t *)igi_ptr(scratch_alloc(12u, 4u));
 
-  if (*(char *)(filePtr + 2) == '\0') {
-    Path_GetExtension(abStack_c,10,*filePtr);
+
+  if (*((char *)igi_ptr((uintptr_t)((filePtr + 2)))) == '\0') {
+    Path_GetExtension(abStack_c,10,((void *)igi_ptr((uintptr_t)(*filePtr))));
     Str_ToUpper(abStack_c);
     bytePtr4 = &globalData_005488c0;
     bytePtr2 = abStack_c;
@@ -42,13 +45,13 @@ label_004e6a42:
       byteValue1 = bytePtr2[1];
       byteValue5 = byteValue1 < bytePtr4[1];
       if (byteValue1 != bytePtr4[1]) goto label_004e6a42;
-      bytePtr2 = bytePtr2 + 2;
-      bytePtr4 = bytePtr4 + 2;
+      bytePtr2 = igi_ptr((uintptr_t)(bytePtr2 + 2));
+      bytePtr4 = igi_ptr((uintptr_t)(bytePtr4 + 2));
     } while (byteValue1 != 0);
     intValue3 = 0;
 label_004e6a47:
     if (intValue3 == 0) {
-      Sound_FreeResource((const char *)(uintptr_t)(*filePtr));
+      Sound_FreeResource(((const char *)igi_ptr((uintptr_t)((*filePtr)))));
       return;
     }
     bytePtr4 = &globalData_005488b8;
@@ -65,13 +68,13 @@ label_004e6a8e:
       byteValue1 = bytePtr2[1];
       byteValue5 = byteValue1 < bytePtr4[1];
       if (byteValue1 != bytePtr4[1]) goto label_004e6a8e;
-      bytePtr2 = bytePtr2 + 2;
-      bytePtr4 = bytePtr4 + 2;
+      bytePtr2 = igi_ptr((uintptr_t)(bytePtr2 + 2));
+      bytePtr4 = igi_ptr((uintptr_t)(bytePtr4 + 2));
     } while (byteValue1 != 0);
     intValue3 = 0;
 label_004e6a93:
     if (intValue3 == 0) {
-      Sound_Unload((const char *)(uintptr_t)(*filePtr));
+      Sound_Unload(((const char *)igi_ptr((uintptr_t)((*filePtr)))));
     }
   }
   return;
