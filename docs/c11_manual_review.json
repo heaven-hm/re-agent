@@ -24171,6 +24171,30 @@
    "reviewer": "Particle-1 (Capy independent verification lane, AGENTS.md section 11)",
    "reviewed_at": "2026-12-24"
   },
+  "Graph_Find": {
+   "test_node": "tests/native/test_Graph_Find.py::test_Graph_Find",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F9290: retail walks the list from *0x00A77248, reads the task pointer through the reference at node+8, reads the id at task+0x50 (asking Task_GetId, which scans the task table at 0x00A71890, when it is -1 and storing the answer back), and returns the first task whose id matches; the decompiled body walked raw pointers and was rewritten to guest addresses with igi_ptr().",
+   "fixture_provenance": "tests/native/test_Graph_Find.py builds the graph list (head pointer at 0x00A77248, two nodes whose +8 holds a pointer to a slot with the task pointer), two task blocks with the id at +0x50 and the task table at 0x00A71890, and sweeps four lookups: a direct id match, a miss, the lazy Task_GetId path and -1.",
+   "observables": [
+    "the return (eax, the matching task pointer or NULL) versus retail",
+    "the task id dword the lazy Task_GetId path writes at task+0x50 versus retail",
+    "the seeded graph nodes, reference slots and task table for byte for byte versus retail"
+   ],
+   "side_effects": [
+    "a -1 task id is filled in from Task_GetId and stored back at task+0x50"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr3 = globalData_00a77248). The first rewrite read the task directly from node+8 and faulted; the retail instruction mov edi, dword ptr [eax] proved the extra indirection through the reference at node+8, and the fixture models it.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewed_at": "2026-12-25"
+  },
   "SortRender_Init": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_SortRender_Init.py seeds the 'SortRender' name text at 0x005471E0, the zeroed 128-entry render-mode method table at 0x00A94A80, two 0x208-byte render-mode records at 0x00A950A0 with mode 1 marked active (id at +0, used byte at +0x204) and the handler global 0x00943E48 at 0xFFFFFFFF, then watches the method table, the render-mode records, the handler global and the name text.",

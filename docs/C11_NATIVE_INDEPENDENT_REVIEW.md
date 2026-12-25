@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1091 |
-| - oracle bucket | 1091 |
+| VERIFIED (total) | 1092 |
+| - oracle bucket | 1092 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1091 |
+| VERIFIED | 1092 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -13132,6 +13132,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Graph_Find` @ `0x004F9290`
+
+- Source: `src/graph/Graph_Find.c`
+- Test: `tests/native/test_Graph_Find.py::test_Graph_Find`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F9290: retail walks the list from *0x00A77248, reads the task pointer through the reference at node+8, reads the id at task+0x50 (asking Task_GetId, which scans the task table at 0x00A71890, when it is -1 and storing the answer back), and returns the first task whose id matches; the decompiled body walked raw pointers and was rewritten to guest addresses with igi_ptr().
+- Fixture provenance: tests/native/test_Graph_Find.py builds the graph list (head pointer at 0x00A77248, two nodes whose +8 holds a pointer to a slot with the task pointer), two task blocks with the id at +0x50 and the task table at 0x00A71890, and sweeps four lookups: a direct id match, a miss, the lazy Task_GetId path and -1.
+- Observables compared: the return (eax, the matching task pointer or NULL) versus retail, the task id dword the lazy Task_GetId path writes at task+0x50 versus retail, the seeded graph nodes, reference slots and task table for byte for byte versus retail
+- Side effects: a -1 task id is filled in from Task_GetId and stored back at task+0x50
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (uintPtr3 = globalData_00a77248). The first rewrite read the task directly from node+8 and faulted; the retail instruction mov edi, dword ptr [eax] proved the extra indirection through the reference at node+8, and the fixture models it.
+
 ### `SortRender_Init` @ `0x004B73C0`
 
 - Source: `src/sortrender/SortRender_Init.c`
@@ -13270,7 +13282,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2488 retail-evidenced functions; only the entries
+1. Manually inspect the 2489 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
