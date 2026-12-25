@@ -17,4 +17,4 @@ def test_HumanAttach_Close(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("HumanAttach_Close", setup=setup)
+    h.check("HumanAttach_Close", setup=setup, mem={0x00B00000: bytes(4)})

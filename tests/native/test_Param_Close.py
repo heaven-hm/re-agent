@@ -17,4 +17,4 @@ def test_Param_Close(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Param_Close", setup=setup)
+    h.check("Param_Close", setup=setup, mem={0x00B00000: bytes(4)})

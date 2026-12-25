@@ -11,7 +11,7 @@ ENUM_BASE = 0x005C10F0
 
 
 def test_AmmoType_GetEnum(h) -> None:
-    res = h.check("AmmoType_GetEnum", [])
+    res = h.check("AmmoType_GetEnum", [], mem={0x00B00000: bytes(4)})
     assert (res.eax & 0xFFFFFFFF) == ENUM_BASE, (
         f"returned {res.eax & 0xFFFFFFFF:#x}, expected {ENUM_BASE:#x}"
     )

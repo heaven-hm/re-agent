@@ -17,4 +17,4 @@ def test_Weapon_InitEvents(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Weapon_InitEvents", setup=setup)
+    h.check("Weapon_InitEvents", setup=setup, mem={0x00B00000: bytes(4)})

@@ -17,4 +17,4 @@ def test_ParticleSystem_Shutdown(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("ParticleSystem_Shutdown", setup=setup)
+    h.check("ParticleSystem_Shutdown", setup=setup, mem={0x00B00000: bytes(4)})

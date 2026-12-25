@@ -17,4 +17,4 @@ def test_EngineEvents_Init(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("EngineEvents_Init", setup=setup)
+    h.check("EngineEvents_Init", setup=setup, mem={0x00B00000: bytes(4)})

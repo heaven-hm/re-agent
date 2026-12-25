@@ -17,4 +17,4 @@ def test_Error_ResetHandlers(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Error_ResetHandlers", setup=setup)
+    h.check("Error_ResetHandlers", setup=setup, mem={0x00B00000: bytes(4)})

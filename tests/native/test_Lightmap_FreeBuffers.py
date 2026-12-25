@@ -17,4 +17,4 @@ def test_Lightmap_FreeBuffers(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Lightmap_FreeBuffers", setup=setup)
+    h.check("Lightmap_FreeBuffers", setup=setup, mem={0x00B00000: bytes(4)})
