@@ -196,3 +196,10 @@
 0x004B4660 Quat_SetAxisAngle src/misc/Quat_SetAxisAngle.c  # x87: fld m32, fmul m32, fsin, fmul m32, fstp m32, fcos, fstp m32
 0x004B3B60 Matrix_SetRotX src/core/Matrix_SetRotX.c  # x87: fld m32, fsin, fcos, fstp m32, fchs
 0x004B3BA0 Matrix_SetRotY src/core/Matrix_SetRotY.c  # x87: fld m32, fsin, fcos, fstp m32, fchs
+# --- x87 batch 14 proj30 (2026-12-25) ---
+0x004F9770 Graph_GetNodePos src/graph/Graph_GetNodePos.c  # x87: fld m64, fadd m64, fstp m64, fst m64, fld m32, fmul st, fmul m64, faddp
+0x004F92E0 Graph_GetWorldPos src/graph/Graph_GetWorldPos.c  # x87: fld m32, fmul m64, faddp, fstp m64, fld m64, fadd m64
+0x004F93B0 Graph_SetWorldPos src/graph/Graph_SetWorldPos.c  # x87: fld m64, fsub m64, fld m32, fmul st, faddp, fstp m64
+0x0048A340 Human_GetBonePos src/human/Human_GetBonePos.c  # x87: fld m32, fmul m32, faddp, fstp m32, fadd m32
+0x00437AD0 Smoke_Move src/fx/Smoke_Move.c  # x87: fld m32, fmul m64, faddp, fstp m64, fld m64, fadd m64
+0x0051D8F0 FlatWater_ParamsChanged src/flatwater/FlatWater_ParamsChanged.c  # x87: fld m32, fadd m32, fstp m32, fild m32, fdivr m32, fmul m32, fld m32, fcomp m32, fnstsw

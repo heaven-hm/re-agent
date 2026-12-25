@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1074 |
-| - oracle bucket | 1074 |
+| VERIFIED (total) | 1087 |
+| - oracle bucket | 1087 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1074 |
+| VERIFIED | 1087 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12916,6 +12916,162 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Comparison runs through Emu.diff (same-process recompiled retail guest) because the fixture allocates through Mem_Alloc and the Unicorn oracle stubs HeapAlloc with different addresses.; EFLAGS are not compared by the harness.
 - Notes: Body corrected against the disassembly in this branch; see the PR body for the instruction evidence.
 
+### `Graph_GetNodePos` @ `0x004F9770`
+
+- Source: `src/graph/Graph_GetNodePos.c`
+- Test: `tests/native/test_Graph_GetNodePos.py::test_Graph_GetNodePos_rops_and_translates_with_a_quarter_turn`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F9770, executed in the Unicorn oracle.
+- Fixture provenance: Node at (1,2,3) with a holder whose rotation block is the identity and whose origin is (10,20,30) at holder+0x20; the holder's +0x64 flag is set so retail takes the rotation path and adds the matrix origin (100,200,300) at matrix+0x20.
+- Observables compared: out+0x00..out+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Graph_GetWorldPos` @ `0x004F92E0`
+
+- Source: `src/graph/Graph_GetWorldPos.c`
+- Test: `tests/native/test_Graph_GetWorldPos.py::test_Graph_GetWorldPos_plain_group_origin_is_copied`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F92E0, executed in the Unicorn oracle.
+- Fixture provenance: group+0x64 set so retail rotates the group origin (10,20,30) by the identity block at matrix+0x70 and adds the matrix origin (100,200,300).
+- Observables compared: out+0x00..out+0x17
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Graph_SetWorldPos` @ `0x004F93B0`
+
+- Source: `src/graph/Graph_SetWorldPos.c`
+- Test: `tests/native/test_Graph_SetWorldPos.py::test_Graph_SetWorldPos_rotated_position_relative_to_the_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004F93B0, executed in the Unicorn oracle.
+- Fixture provenance: group+0x64 clear so retail copies the six dwords of pos to group+0x20.
+- Observables compared: group+0x20..group+0x37
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Human_GetBonePos` @ `0x0048A340`
+
+- Source: `src/human/Human_GetBonePos.c`
+- Test: `tests/native/test_Human_GetBonePos.py::test_Human_GetBonePos_identity_bone_transform_adds_the_position`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0048A340, executed in the Unicorn oracle.
+- Fixture provenance: Bone 0 of the model at human+0x70 sits at (2,4,8); the identity rotation block at human+0x78/+0x84/+0x90 keeps it and the human position at +0x514 adds (0.5,1.5,2.5).
+- Observables compared: out+0x00..out+0x0b
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Smoke_Move` @ `0x00437AD0`
+
+- Source: `src/fx/Smoke_Move.c`
+- Test: `tests/native/test_Smoke_Move.py::test_Smoke_Move_matrix_product_then_delta`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00437AD0, executed in the Unicorn oracle.
+- Fixture provenance: The factor matrix at the MoveArg's +4 slot is the identity, so the smoke axes at smoke+0x130 (2,3,5) pass through unchanged and the delta at the +0 slot (10,20,30) is added into smoke+0x40.
+- Observables compared: smoke+0x40..smoke+0x57
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `FlatWater_ParamsChanged` @ `0x0051D8F0`
+
+- Source: `src/flatwater/FlatWater_ParamsChanged.c`
+- Test: `tests/native/test_FlatWater_ParamsChanged.py::test_FlatWater_ParamsChanged_averages_two_typed_children_and_clamps`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0051D8F0, executed in the Unicorn oracle.
+- Fixture provenance: Task 0xBA2018 selects type 7; the child chain head -> child1 -> child2 -> child3 makes Task_FindChild and Task_FindNext visit child1 and child2, whose sums (4,4,4) are divided by the count 2 into 0xBA2008..0xBA2010; the three weights at water+0x80 are clamped: -1.0 to 0.0, 2.0 to 1.0, 0.25 unchanged.
+- Observables compared: 0x00BA2000..0x00BA2013, water+0x80..water+0x8b
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Device_SetName` @ `0x004b1290`
+
+- Source: `src/device/Device_SetName.c`
+- Test: `tests/native/test_Device_SetName.py::test_Device_SetName_copies_name_into_device_slot_one`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-empty device name and the destination slot at index 1 (0x0094372C + 0x8c).
+- Observables compared: copied device name bytes, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Device index 1 only.
+- Notes: 
+
+### `Model_SetDir` @ `0x004cfbd0`
+
+- Source: `src/model/Model_SetDir.c`
+- Test: `tests/native/test_Model_SetDir.py::test_Model_SetDir_copies_model_directory`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-empty model directory and a zeroed global destination at 0x00A4ED6C.
+- Observables compared: copied directory bytes, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single directory path.
+- Notes: 
+
+### `Model_SetAnimDir` @ `0x004cfc00`
+
+- Source: `src/model/Model_SetAnimDir.c`
+- Test: `tests/native/test_Model_SetAnimDir.py::test_Model_SetAnimDir_copies_animation_directory`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-empty animation directory and a zeroed global destination at 0x00A4EDF8.
+- Observables compared: copied directory bytes, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single directory path.
+- Notes: 
+
+### `Light_PushPoint` @ `0x004da8d0`
+
+- Source: `src/light/Light_PushPoint.c`
+- Test: `tests/native/test_Light_PushPoint.py::test_Light_PushPoint_pushes_point_into_ring_at_index_two`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a non-zero ring cursor and count at index 2 with position, colour, and range inputs; watches the ring storage and counters.
+- Observables compared: ring entry fields, ring counters, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single live ring push at index 2.
+- Notes: 
+
+### `Path_StripExtension` @ `0x004B1F30`
+
+- Source: `src/misc/Path_StripExtension.c`
+- Test: `tests/native/test_Path_StripExtension.py::test_Path_StripExtension_with_extension`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B1F30: measure the source path, walk back from its end until a dot (which is replaced by the terminator) or a directory separator (which stops the strip without a terminator), then copy the remaining prefix into the caller's buffer.
+- Fixture provenance: tests/native/test_Path_StripExtension.py seeds a 64-byte destination buffer and four source strings: a dotted name, a name without a dot, a directory path with an extension, and a leading dot.
+- Observables compared: eax (the destination buffer pointer) versus retail for all four cases, the destination buffer and the source string, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the stripped path into the caller's buffer
+- Test result: passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The size argument is not exercised as a bound: retail's body does not read it, and the fixture always passes a buffer larger than the source.
+- Notes: The decompiled body mixed host pointers with guest addresses in its index arithmetic; the rewrite keeps every offset in guest space through igi_ptr.
+
+### `Grid_Clear` @ `0x004B7C40`
+
+- Source: `src/render/Grid_Clear.c`
+- Test: `tests/native/test_Grid_Clear.py::test_Grid_Clear`
+- Oracle provenance: US retail 0x004B7C40: mov edx,[esp+4]; push esi; push edi; xor eax,eax; movsx ecx,word [edx+6]; mov edi,[edx+0xc]; shl ecx,1; mov esi,ecx; shr ecx,2; rep stosd; mov ecx,esi; and ecx,3; rep stosb; movsx ecx,word [edx+4]; movsx eax,word [edx+6]; imul ecx,eax; lea edi,[edx+0x10]; mov edx,ecx; xor eax,eax; shr ecx,2; rep stosd; mov ecx,edx; and ecx,3; rep stosb; pop edi; pop esi; ret.
+- Fixture provenance: Three cases seed a 0x50-byte grid header (int16 columns at +4, int16 rows at +6, pixel buffer pointer at +0xC) and a 0x40-byte pixel buffer, both pre-filled 0xA5, with (columns, rows) 5/3, 1/1 and 7/4; the watch covers the header block and the pixel buffer.
+- Observables compared: the pointer-buffer fill of rows*2 bytes, the inline fill of columns*rows bytes at grid+0x10
+- Side effects: zeroes the pixel buffer and the inline block at grid+0x10
+- Test result: 3 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded.
+- Limitations: Only non-negative sizes are exercised: retail sign-extends both words, so a negative word would drive a huge rep stos on both sides.
+- Notes: Gate-fail row cleared with a recorded retail differential; the body was rewritten with guest addresses (the recovered pointer-to-pointer read was a guest-read-width refusal, and a comment wording that read as a nested deref was reworded).
+
+### `BoneObj_SetOrientation` @ `0x004D5790`
+
+- Source: `src/anim/BoneObj_SetOrientation.c`
+- Test: `tests/native/test_BoneObj_SetOrientation.py::test_BoneObj_SetOrientation`
+- Oracle provenance: US retail 0x004D5790: mov eax,[esp+4]; mov ecx,[esp+8]; mov edx,[esp+0xc]; push esi; mov esi,[esp+0x14]; push edi; mov [eax],ecx; lea edi,[eax+8]; mov ecx,5; mov [eax+4],edx; rep movsd; pop edi; pop esi; ret -- eax is left untouched.
+- Fixture provenance: Two cases pass an OrientData block pre-filled 0x5A and a 5-dword quaternion (bone/mode 3/7 and 0/1, quats 0x11111111.. and 0xDEADBEEF/0/0x7F800000/0xFFC00000/0x80000000), watching the 0x28-byte out block.
+- Observables compared: the 0x28-byte OrientData block (bone, mode, five quaternion dwords)
+- Side effects: writes the 0x1c-byte OrientData record
+- Test result: 2 dedicated differential case(s) green against the US retail oracle at this head; golden vector recorded.
+- Limitations: none recorded
+- Notes: Gate-fail row cleared with a recorded retail differential; the decompiled body built host pointers from the guest address (implicit-int-to-ptr-assign) and was rewritten with guest addresses plus explicit igi_ptr stores.
+
 ### `Rain_Init` @ `0x00498AB0`
 
 - Source: `src/fx/Rain_Init.c`
@@ -13066,7 +13222,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2471 retail-evidenced functions; only the entries
+1. Manually inspect the 2484 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

@@ -1037,6 +1037,19 @@ Radio_Deactivate	0x0043B250	cdecl	c3 at 0x0043B2C9 -- plain ret, caller cleans t
 SCameraControl_RemoveSymbols	0x00440F30	cdecl	c3 at 0x00440FA9 -- plain ret, caller cleans the one argument
 Siren_RemoveSymbols	0x00449710	cdecl	c3 at 0x004497A7 -- plain ret, caller cleans the one argument
 Terminal_RemoveSymbols	0x00443B80	cdecl	c3 at 0x00443C7E -- plain ret, caller cleans the one argument
+Graph_GetNodePos	0x004F9770	cdecl	c3 at 0x004F9852 -- `ret` with no immediate, cdecl
+Graph_GetWorldPos	0x004F92E0	cdecl	c3 at 0x004F9390 -- `ret` with no immediate, cdecl
+Graph_SetWorldPos	0x004F93B0	cdecl	c3 at 0x004F9449 -- `ret` with no immediate, cdecl
+Human_GetBonePos	0x0048A340	cdecl	c3 at 0x0048A438 -- `ret` with no immediate, cdecl
+Smoke_Move	0x00437AD0	cdecl	c3 at 0x00437B81 -- `ret` with no immediate, cdecl
+FlatWater_ParamsChanged	0x0051D8F0	cdecl	c3 at 0x0051DA5D -- `ret` with no immediate, cdecl
+Device_SetName	0x004B1290	cdecl	c3 at 0x004B12CC -- `ret` with no immediate, cdecl (void Device_SetName(int device_index, const char * text))
+Model_SetDir	0x004CFBD0	cdecl	c3 at 0x004CFBF8 -- `ret` with no immediate, cdecl (void Model_SetDir(const char * dir))
+Model_SetAnimDir	0x004CFC00	cdecl	c3 at 0x004CFC28 -- `ret` with no immediate, cdecl (void Model_SetAnimDir(const char * dir))
+Light_PushPoint	0x004DA8D0	cdecl	c3 at 0x004DA947 -- `ret` with no immediate, cdecl (void Light_PushPoint(const Vec3d * position_in, const Vec3f * color_in, float range_in))
+Path_StripExtension	0x004B1F30	cdecl	c3 at 0x004B1F97 -- `ret` with no immediate, cdecl
+BoneObj_SetOrientation	0x004D5790	cdecl	c3 at 0x004D57B3 -- `ret` with no immediate, cdecl (void BoneObj_SetOrientation(OrientData * orientData, int intValue, int intValue2, const Quat * quat2)): stores bone at +0, mode at +4, copies five quat dwords to +8
+Grid_Clear	0x004B7C40	cdecl	c3 at 0x004B7C7F -- `ret` with no immediate, cdecl (void Grid_Clear(Grid * grid)): zeroes twice the word at grid+6 bytes at the grid+0xC buffer, then columns*rows bytes at grid+0x10
 Rain_Init	0x00498AB0	cdecl	c3 at 0x00498AF4 -- bare ret, the caller pops the leftover words (void Rain_Init(void))
 PushButton_Init	0x0052CA70	cdecl	c3 at 0x0052CAC4 -- bare ret, the caller pops the leftover words (void PushButton_Init(void))
 FadeOut_Init	0x004E92C0	cdecl	c3 at 0x004E9351 -- bare ret, the caller pops the leftover words (void FadeOut_Init(void))
