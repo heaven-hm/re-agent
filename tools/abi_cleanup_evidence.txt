@@ -870,6 +870,10 @@ ConditionalContainer_Deactivate	0x00487980	cdecl	c3 at 0x004879D9 -- `ret` with 
 ConditionalSound_Deactivate	0x004254A0	cdecl	c3 at 0x00425553 -- `ret` with no immediate, cdecl (void ConditionalSound_Deactivate(ConditionalSound * conditionalSound))
 ControlsMenu_Deactivate	0x00423D30	cdecl	c3 at 0x00423DA0 -- `ret` with no immediate, cdecl (void ControlsMenu_Deactivate(ControlsMenu * controlsMenu))
 CutScene_UnregisterVarsHandler	0x004F5050	cdecl	c3 at 0x004F50DC -- `ret` with no immediate, cdecl (void CutScene_UnregisterVarsHandler(CutScene * cutScene))
+RainObj_FindCell	0x004F65E0	cdecl	c3 at 0x004F669B -- `ret` with no immediate, cdecl
+RainObj_IsCameraCellVisible	0x004F7C20	cdecl	c3 at 0x004F7CB6 -- `ret` with no immediate, cdecl
+WaterMesh_Light	0x0052E180	cdecl	c3 at 0x0052E2C5 -- `ret` with no immediate, cdecl
+Missile_CopyParts	0x00429EF0	cdecl	c3 at 0x00429F7D -- `ret` with no immediate, cdecl
 Door_RemoveSymbols	0x00447BE0	cdecl	c3 at 0x00447CF4 -- `ret` with no immediate, cdecl (void Door_RemoveSymbols(Door * door))
 EditVariable_Deactivate	0x00488B30	cdecl	c3 at 0x00488B82 -- `ret` with no immediate, cdecl (void EditVariable_Deactivate(EditVariable * editVariable))
 ExplodeObject_UnregisterVarsHandler	0x00481FF0	cdecl	c3 at 0x00482042 -- `ret` with no immediate, cdecl (void ExplodeObject_UnregisterVarsHandler(ExplodeObject * explodeObject))

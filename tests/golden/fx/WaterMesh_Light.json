@@ -1,0 +1,263 @@
+{
+ "cases": [
+  {
+   "case_id": "test_WaterMesh_Light_adds_weighted_fog_colours_to_the_water_colour-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11538432,
+      "bytes": "0000c03f0000104000008440"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "00000000000000000000a03f"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0000000000000000000000000000803f00000040000080400000000000000000"
+     },
+     {
+      "addr": 11546636,
+      "bytes": "0000803f0000004000008040"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11551200,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11551204,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11551208,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11551216,
+      "bytes": "20000000"
+     },
+     {
+      "addr": 11553364,
+      "bytes": "0000003f0000803e0000003e"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9ebbd3fe2341158a91c02b0a3abbd1cabe0d2dd04a21784bab4c3c3bc64a2beb",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432,
+     11542528
+    ],
+    "mem": [
+     {
+      "addr": 11538432,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "00000000000000000000a03f"
+     },
+     {
+      "addr": 11546636,
+      "bytes": "0000803f0000004000008040"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11551200,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11551204,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11551208,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11551216,
+      "bytes": "20000000"
+     },
+     {
+      "addr": 11553364,
+      "bytes": "0000003f0000803e0000003e"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WaterMesh_Light:0",
+    "test_node": "tests/native/test_WaterMesh_Light.py::test_WaterMesh_Light_adds_weighted_fog_colours_to_the_water_colour"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_WaterMesh_Light_adds_weighted_fog_colours_to_the_water_colour-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11538432,
+      "bytes": "0000003f0000803e0000003e"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 11542560,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 11546624,
+      "bytes": "0000000000000000000000000000803f00000040000080400000000000000000"
+     },
+     {
+      "addr": 11546636,
+      "bytes": "0000803f0000004000008040"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11551200,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11551204,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11551208,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11551216,
+      "bytes": "20000000"
+     },
+     {
+      "addr": 11553364,
+      "bytes": "0000003f0000803e0000003e"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "abb7aaa5aa52ba956d08c3ece062e8abc1032ea81f39cd7191412f95d82c2af5",
+   "inputs": {
+    "args": [
+     11534336,
+     11538432,
+     11542560
+    ],
+    "mem": [
+     {
+      "addr": 11538432,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 11542528,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 11542560,
+      "bytes": "000000000000000000000000"
+     },
+     {
+      "addr": 11546636,
+      "bytes": "0000803f0000004000008040"
+     },
+     {
+      "addr": 11550720,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11551200,
+      "bytes": "0030b000"
+     },
+     {
+      "addr": 11551204,
+      "bytes": "0040b000"
+     },
+     {
+      "addr": 11551208,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 11551216,
+      "bytes": "20000000"
+     },
+     {
+      "addr": 11553364,
+      "bytes": "0000003f0000803e0000003e"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "WaterMesh_Light:1",
+    "test_node": "tests/native/test_WaterMesh_Light.py::test_WaterMesh_Light_adds_weighted_fog_colours_to_the_water_colour"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "89c26b4862acea797813656cc1073359fc19fa910e4e90500bc3308219b1cf06",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T03:47:57Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "84a9127ad1e4215085109eb8315049ed5ddd2a9f264e0eaf4866cb0fa5c468d1",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@c2ca8d75b"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5431680,
+  "arg_is_ptr": [
+   0,
+   1,
+   2
+  ],
+  "module": "fx",
+  "nargs": 3,
+  "ret_mask": 0,
+  "signature": "void WaterMesh_Light(WaterMesh * waterMesh, float * floatPtr, const float * floatPtr2)",
+  "source": "src/fx/WaterMesh_Light.c",
+  "symbol": "WaterMesh_Light"
+ }
+}

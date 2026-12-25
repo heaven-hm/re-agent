@@ -17,49 +17,36 @@
 
 void Missile_CopyParts(Missile * missile)
 {
-  int32_t matrix = (int32_t)igi_guest_addr((const void *)(missile));
-  uint32_t * uintPtr1;
-  int32_t intValue2;
-  int32_t intValue3;
-  uint32_t * uintPtr4;
-  int32_t intValue5;
-  uint32_t * uintPtr6;
-  uint32_t * uintPtr7;
+  rt_native_method_enter(0x00429EF0u, "Missile_CopyParts", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(missile)));
+  int32_t matrix = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((missile)))));
+  int32_t model = *(int32_t *)igi_ptr((uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)(matrix + 0x1b4)) + 0x2d4));
+  int32_t source;
+  int32_t destination;
+  int32_t part;
+  int32_t word;
 
-  intValue5 = 0;
-  intValue3 = *(int32_t *)(*(int32_t *)(matrix + 0x1b4) + 0x2d4);
-  if (0 < *(int32_t *)(intValue3 + 0x28)) {
-    uintPtr4 = (uint32_t *)(matrix + 0x748);
-    uintPtr1 = (uint32_t *)(intValue3 + 0x2c);
+  part = 0;
+  if (0 < *(int32_t *)igi_ptr((uintptr_t)(model + 0x28))) {
+    source = model + 0x2c;
+    destination = matrix + 0x748;
     do {
-      intValue5 = intValue5 + 1;
-      uintPtr6 = uintPtr1;
-      uintPtr7 = uintPtr4;
-      for (intValue2 = 7; intValue2 != 0; intValue2 = intValue2 + -1) {
-        *uintPtr7 = *uintPtr6;
-        uintPtr6 = uintPtr6 + 1;
-        uintPtr7 = uintPtr7 + 1;
+      for (word = 0; word < 7; word = word + 1) {
+        *(uint32_t *)igi_ptr((uintptr_t)(destination + word * 4)) = *(uint32_t *)igi_ptr((uintptr_t)(source + word * 4));
       }
-      uintPtr1 = uintPtr1 + 7;
-      uintPtr4 = uintPtr4 + 7;
-    } while (intValue5 < *(int32_t *)(intValue3 + 0x28));
+      part = part + 1;
+      source = source + 0x1c;
+      destination = destination + 0x1c;
+    } while (part < *(int32_t *)igi_ptr((uintptr_t)(model + 0x28)));
   }
-  uintPtr1 = (uint32_t *)(matrix + 0x748);
-  uintPtr4 = (uint32_t *)(matrix + 0x780);
-  for (intValue3 = 7; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *uintPtr4 = *uintPtr1;
-    uintPtr1 = uintPtr1 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  for (word = 0; word < 7; word = word + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(matrix + 0x780 + word * 4)) = *(uint32_t *)igi_ptr((uintptr_t)(matrix + 0x748 + word * 4));
   }
-  *(float *)(matrix + 0x794) = -*(float *)(matrix + 0x794);
-  uintPtr1 = (uint32_t *)(matrix + 0x764);
-  uintPtr4 = (uint32_t *)(matrix + 0x79c);
-  for (intValue3 = 7; intValue3 != 0; intValue3 = intValue3 + -1) {
-    *uintPtr4 = *uintPtr1;
-    uintPtr1 = uintPtr1 + 1;
-    uintPtr4 = uintPtr4 + 1;
+  *(uint32_t *)igi_ptr((uintptr_t)(matrix + 0x794)) = igi_float_bits(
+      -(__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(matrix + 0x794))));
+  for (word = 0; word < 7; word = word + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(matrix + 0x79c + word * 4)) = *(uint32_t *)igi_ptr((uintptr_t)(matrix + 0x764 + word * 4));
   }
-  *(float *)(matrix + 0x7b0) = -*(float *)(matrix + 0x7b0);
+  *(uint32_t *)igi_ptr((uintptr_t)(matrix + 0x7b0)) = igi_float_bits(
+      -(__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(matrix + 0x7b0))));
   return;
-
 }
