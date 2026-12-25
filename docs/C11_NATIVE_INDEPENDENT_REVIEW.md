@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1055 |
-| - oracle bucket | 1055 |
+| VERIFIED (total) | 1064 |
+| - oracle bucket | 1064 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1055 |
+| VERIFIED | 1064 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -12664,6 +12664,114 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the empty-list path is compared: a populated human list needs HumanAI_Broadcast's CodePointer table seeded.
 - Notes: 
 
+### `DynCubeObj_Init` @ `0x004E5370`
+
+- Source: `src/object/DynCubeObj_Init.c`
+- Test: `tests/native/test_DynCubeObj_Init.py::test_DynCubeObj_Init`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004E5370: `mov ax,[0x548638]` / `push 0` / `push 0` / `push eax` / `push 0x68` / `push 0x548760` / `call 0x401900` (TaskType_New, four parameters) / `push 0x181` / `call TaskEvent_Alloc`; the results are stored at 0x0054875C and 0x0054875E.
+- Fixture provenance: tests/native/test_DynCubeObj_Init.py seeds the type name at 0x00548760, the parent word at 0x00548638 and sentinels at the two result globals, and compares the whole span.
+- Observables compared: the type handle stored at 0x0054875C and the event id at 0x0054875E versus retail, the seeded name and parent left untouched
+- Side effects: calls TaskType_New (native) and TaskEvent_Alloc (guest trampoline); writes the two globals
+- Test result: passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_DynCubeObj_Init.py.
+- Limitations: none recorded
+- Notes: call-arity rule: TaskType_New declares four parameters and the caller pushes five; the fifth is pure and dropped (tools/call_arity_drop_verified.txt row 0x004E5370).
+
+### `Lod_SendChanged` @ `0x004EDCC0`
+
+- Source: `src/render/Lod_SendChanged.c`
+- Test: `tests/native/test_Lod_SendChanged.py::test_Lod_SendChanged`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004EDCC0: `mov eax,[0xA5EFD4]` / `test eax,eax` / `je 0x4EDCDF` / `push 0` / `call 0x4F1A70` (Param_GetChangedEvent) / `push eax` / `mov eax,[0xA5EFD4]` / `push eax` / `call 0x401D80` (Task_Broadcast) / `add esp,0xC` / `ret`.
+- Fixture provenance: tests/native/test_Lod_SendChanged.py seeds the LOD task global 0x00A5EFD4 with zero (the no-task branch) and compares the whole state.
+- Observables compared: the LOD task global and stack left untouched, return (void) versus retail
+- Side effects: no callee is called on the measured branch
+- Test result: passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_Lod_SendChanged.py.
+- Limitations: none recorded
+- Notes: call-arity rule: Param_GetChangedEvent is declared (void) and reads no stack slot; the caller pushes one word for it, which the rule drops (tools/call_arity_drop_verified.txt row 0x004EDCC0).
+
+### `GunCasing_DeleteHandler` @ `0x004784F0`
+
+- Source: `src/weapon/GunCasing_DeleteHandler.c`
+- Test: `tests/native/test_GunCasing_DeleteHandler.py::test_GunCasing_DeleteHandler`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004784F0: `mov eax,[esp+4]` (the casing) / `push 0` / `push eax` / `call 0x416920` (Game_GetWorld, no parameters) / `push eax` / `call 0x4C6840` (DynCube_ListRemove) / `add esp,0xC` / `ret`.
+- Fixture provenance: tests/native/test_GunCasing_DeleteHandler.py seeds the game pointer 0x0057BABC and its world word at +0x20, then calls with a casing address and compares the world state.
+- Observables compared: the terrain and casing memory left as retail leaves it, return (void) versus retail
+- Side effects: calls Game_GetWorld (native) and DynCube_ListRemove (native)
+- Test result: passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_GunCasing_DeleteHandler.py.
+- Limitations: none recorded
+- Notes: call-arity rule: Game_GetWorld takes no parameters and reads no stack slot; the caller pushes two words, which the rule drops (tools/call_arity_drop_verified.txt row 0x004784F0).
+
+### `HumanView_SetWeaponTarget` @ `0x00464770`
+
+- Source: `src/human/HumanView_SetWeaponTarget.c`
+- Test: `tests/native/test_HumanView_SetWeaponTarget.py::test_HumanView_SetWeaponTarget_stores_the_weapon_target_angles`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00464770, executed in the Unicorn oracle.
+- Fixture provenance: HumanView block filled with 0xA5; two sets of four float arguments passed as IEEE bits.
+- Observables compared: four stored floats, shadow bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `TransContext_ScaleSize` @ `0x00498040`
+
+- Source: `src/render/TransContext_ScaleSize.c`
+- Test: `tests/native/test_TransContext_ScaleSize.py::test_TransContext_ScaleSize_scales_the_size_by_the_global_factors_and_depth`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00498040, executed in the Unicorn oracle.
+- Fixture provenance: A destination block, a two-float size pair, globals at 0x00BCAB28 (2.0, 0.5) and depth 2.0/4.0 as float bits.
+- Observables compared: two scaled floats, size and global bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `View_ScaleSize` @ `0x00470F70`
+
+- Source: `src/misc/View_ScaleSize.c`
+- Test: `tests/native/test_View_ScaleSize.py::test_View_ScaleSize_scales_the_size_by_the_context_and_depth`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00470F70, executed in the Unicorn oracle.
+- Fixture provenance: A context block with scale floats at +0x48, a size pair, a destination and depth 2.0/4.0 as float bits.
+- Observables compared: two scaled floats, context and size bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Quat_SetAxisAngle` @ `0x004B4660`
+
+- Source: `src/misc/Quat_SetAxisAngle.c`
+- Test: `tests/native/test_Quat_SetAxisAngle.py::test_Quat_SetAxisAngle_builds_the_axis_angle_quaternion`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B4660, executed in the Unicorn oracle.
+- Fixture provenance: A quaternion block filled with 0xA5, axis (1,2,4) and angles 0.0 and 1.0 as float bits.
+- Observables compared: quaternion floats, axis bytes
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetRotX` @ `0x004B3B60`
+
+- Source: `src/core/Matrix_SetRotX.c`
+- Test: `tests/native/test_Matrix_SetRotX.py::test_Matrix_SetRotX_builds_the_x_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3B60, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.
+- Observables compared: ten matrix dwords
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Matrix_SetRotY` @ `0x004B3BA0`
+
+- Source: `src/core/Matrix_SetRotY.c`
+- Test: `tests/native/test_Matrix_SetRotY.py::test_Matrix_SetRotY_builds_the_y_rotation_matrix`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004B3BA0, executed in the Unicorn oracle.
+- Fixture provenance: A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.
+- Observables compared: ten matrix dwords
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `Graph_GetNodePos` @ `0x004F9770`
 
 - Source: `src/graph/Graph_GetNodePos.c`
@@ -12838,7 +12946,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2452 retail-evidenced functions; only the entries
+1. Manually inspect the 2461 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

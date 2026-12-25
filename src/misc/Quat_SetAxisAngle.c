@@ -17,20 +17,17 @@
 
 void Quat_SetAxisAngle(Quat * quat2, const Vec3f * vec3F, float floatValue)
 {
-  float * quat = (float *)igi_ptr((uintptr_t)(quat2));
-  float * axis = (float *)igi_ptr((uintptr_t)(vec3F));
-  double angle = (double)(floatValue);
-  float floatValue1;
-  long double floatValue2;
+  rt_native_method_enter(0x004B4660u, "Quat_SetAxisAngle", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(quat2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3F)), (uint64_t)(uint32_t)(floatValue));
+  int32_t quat = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((quat2)))));
+  int32_t axis = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vec3F)))));
+  __typeof__(1.0) half_angle = (__typeof__(1.0))floatValue * (__typeof__(1.0))igi_bits_float(0x3f000000u);
+  __typeof__(1.0) sine = (__typeof__(1.0))fsin(half_angle);
+  __typeof__(1.0) cosine = (__typeof__(1.0))fcos(half_angle);
 
-  floatValue2 = (long double)fsin((long double)angle * (long double)0.5);
-  *quat = (float)(floatValue2 * (long double)*axis);
-  quat[1] = (float)(floatValue2 * (long double)axis[1]);
-  floatValue1 = axis[2];
-  quat[4] = 0.0;
-  quat[2] = (float)(floatValue2 * (long double)floatValue1);
-  floatValue2 = (long double)fcos((long double)angle * (long double)0.5);
-  quat[3] = (float)floatValue2;
+  *(uint32_t *)igi_ptr((uintptr_t)(quat)) = igi_float_bits((__typeof__(1.0f))(sine * (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(axis)))));
+  *(uint32_t *)igi_ptr((uintptr_t)(quat + 4)) = igi_float_bits((__typeof__(1.0f))(sine * (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(axis + 4)))));
+  *(uint32_t *)igi_ptr((uintptr_t)(quat + 8)) = igi_float_bits((__typeof__(1.0f))(sine * (__typeof__(1.0))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(axis + 8)))));
+  *(uint32_t *)igi_ptr((uintptr_t)(quat + 0x10)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(quat + 0xc)) = igi_float_bits((__typeof__(1.0f))cosine);
   return;
-
 }
