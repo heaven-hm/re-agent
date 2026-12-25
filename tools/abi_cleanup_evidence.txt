@@ -927,6 +927,16 @@ MagicObjContainer_Event	0x004E0890	cdecl	c3 (`ret`) at 004E0910 -- cdecl return 
 ConditionalContainer_ForwardEvent4	0x004879E0	cdecl	c3 (`ret`) at 00487A60 -- cdecl return with no immediate; the callee pops no arguments
 SoundDefGroup_GetRange	0x004EB930	cdecl	c3 (`ret`) at 004EB9B0 -- cdecl return with no immediate; the callee pops no arguments
 FPU_SetTruncate	0x00498460	cdecl	ret at 0x00498476 -- the function takes no arguments and returns through a plain ret (9b wait / d93d fnstcw / 66810d or word / d92d fldcw); signature from symbols/symbols.tsv
+FadeOut_SetRect	0x004E90C0	cdecl	c3 at 0x004E9100 -- `ret` with no immediate, cdecl
+Soldier_DieRun	0x0045C700	cdecl	c3 at 0x0045C739 -- `ret` with no immediate, cdecl
+SoldierRPG_DieUpdate	0x00456920	cdecl	c3 at 0x00456959 -- `ret` with no immediate, cdecl
+SoldierFemale_DieUpdate	0x004547B0	cdecl	c3 at 0x004547E9 -- `ret` with no immediate, cdecl
+SoldierPistol_DieUpdate	0x00459680	cdecl	c3 at 0x004596B9 -- `ret` with no immediate, cdecl
+PolyList_Render	0x0049A3C0	cdecl	c3 at 0x0049A42D -- `ret` with no immediate, cdecl
+Script_GetArgString	0x004B8A80	cdecl	c3 at 0x004B8AA3 and 0x004B8AC1 -- `ret` with no immediate, caller pops the arguments
+Missile_ReadModelArg	0x004298E0	cdecl	c3 at 0x00429902 -- `ret` with no immediate, caller pops the arguments
+MenuWindow_Changed	0x00424260	cdecl	c3 at 0x0042427F -- `ret` with no immediate, caller pops the arguments
+MenuManager_RefreshScreen	0x00419090	cdecl	c3 at 0x004190A5 -- `ret` with no immediate, caller pops the arguments
 ComputerObject_Create	0x004678F0	cdecl	ret at 0x004678FB -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 ComputerObject_Delete	0x00467960	cdecl	ret at 0x0046796B -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 QCube_RemoveCallback	0x004D2BD0	cdecl	ret at 0x004D2C0A -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
