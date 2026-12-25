@@ -17,36 +17,29 @@
 
 void ModelLODSettings_Changed(ModelLODSettings * modelLODSettings)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(modelLODSettings));
-  float floatValue1;
-  float * floatPtr2;
-  int32_t find;
-  float * floatPtr4;
-  int32_t intValue5;
+  rt_native_method_enter(0x004EDB60u, "ModelLODSettings_Changed", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(modelLODSettings)));
+  uint32_t settings = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(modelLODSettings))));
+  uint8_t * data = (uint8_t *)igi_ptr((uintptr_t)modelLODSettings);
+  int32_t index;
+  uint32_t found;
+  __typeof__(1.0) current;
+  __typeof__(1.0) previous;
+  __typeof__(1.0) scale = (__typeof__(1.0))igi_bits_float(0x45800000u);
 
-  find = 0;
-  floatPtr2 = (float *)(text + 0x30);
-  floatPtr4 = floatPtr2;
-  do {
-    if ((find != 0) && (*floatPtr4 < floatPtr4[-1])) {
-      *floatPtr4 = floatPtr4[-1];
+  for (index = 1; index < 5; index++) {
+    current = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(data + 0x30 + index * 4))));
+    previous = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(data + 0x2c + index * 4))));
+    if (!(current >= previous)) {
+      *((uint32_t *)igi_ptr((uintptr_t)(data + 0x30 + index * 4))) = *((uint32_t *)igi_ptr((uintptr_t)(data + 0x2c + index * 4)));
     }
-    find = find + 1;
-    floatPtr4 = floatPtr4 + 1;
-  } while (find < 5);
-  find = VirModel_Find((const char *)(uintptr_t)(text + 0x20));
-  if (find != 0) {
-    *(uint32_t *)(find + 0x24) = 1;
-    intValue5 = 5;
-    floatPtr4 = (float *)(find + 0x28);
-    do {
-      floatValue1 = *floatPtr2;
-      floatPtr2 = floatPtr2 + 1;
-      intValue5 = intValue5 + -1;
-      *floatPtr4 = floatValue1 * 4096.0;
-      floatPtr4 = floatPtr4 + 1;
-    } while (intValue5 != 0);
+  }
+  found = (uint32_t)VirModel_Find(((const char *)igi_ptr((uintptr_t)((settings + 0x20)))));
+  if (found != 0) {
+    *((uint32_t *)igi_ptr((uintptr_t)(found + 0x24))) = 1;
+    for (index = 0; index < 5; index++) {
+      current = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(data + 0x30 + index * 4))));
+      *((uint32_t *)igi_ptr((uintptr_t)(found + 0x28 + index * 4))) = igi_float_bits(current * scale);
+    }
   }
   return;
-
 }

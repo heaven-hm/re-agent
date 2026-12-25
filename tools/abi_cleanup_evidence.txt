@@ -801,3 +801,12 @@ VUMeter_Init	0x004712E0	cdecl	c3 at 0x00471304 -- `ret` with no immediate, cdecl
 Wildcard_Find	0x004B09C0	cdecl	c3 at 0x004B0A0D -- `ret` with no immediate, cdecl (int Wildcard_Find(int * intPtr, int * intPtr2, int * intPtr3, const char * text2, const char * str, int intValue))
 ParamString_Copy	0x004F04D0	cdecl	ret at 0x004F04F9 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 ParamType_New	0x004F19C0	cdecl	jmp at 0x004F19E5 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+AIFunction_GetAlarmTriggerID	0x0044E3F0	cdecl	c3 at 0x0044E42E -- `ret` with no immediate, cdecl
+AIFunction_GetAlarmControlID	0x0044E430	cdecl	c3 at 0x0044E46E -- `ret` with no immediate, cdecl
+AIFunction_GetAlarmAccess	0x0044E470	cdecl	c3 at 0x0044E4AE -- `ret` with no immediate, cdecl
+AIFunction_GetGunnerID	0x0044E4B0	cdecl	c3 at 0x0044E4EE -- `ret` with no immediate, cdecl
+Vec3d_Cross	0x004B3190	cdecl	c3 at 0x004B31E5 -- `ret` with no immediate, cdecl
+Mesh3D_GetModelVertex	0x004D09E0	cdecl	c3 at 0x004D0A4A -- `ret` with no immediate, cdecl
+ModelLODSettings_Changed	0x004EDB60	cdecl	c3 at 0x004EDBC2 -- `ret` with no immediate, cdecl
+Scene_SetRect	0x00497680	cdecl	c3 at 0x004976FC -- `ret` with no immediate, cdecl
+Contact_Classify	0x004FC870	cdecl	c3 at 0x004FC8DD -- `ret` with no immediate, cdecl
