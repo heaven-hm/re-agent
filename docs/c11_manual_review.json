@@ -19212,6 +19212,115 @@
    "notes": "",
    "accepted": true
   },
+  "OffscreenBuffer_AllocPalette": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_OffscreenBuffer_AllocPalette.py seeds a descriptor at 0x00B00000 holding the context pointer 0x00B01000 and a 0x100-dword palette source at 0x00B02000 (two different byte patterns), the busy byte at 0x00A7CEC8 set to 0, the copied palette area 0x00BC8A00 and the packed area 0x00BC7A00.",
+   "limitations": [
+    "The busy byte is only exercised in its clear state: a non-zero snapshot spins forever in retail and is not compared."
+   ],
+   "notes": "All three pointer levels (descriptor, context, source palette) are 32-bit guest addresses; the copy and the 16-bit packing stores go through igi_ptr, so no slot is dereferenced at host pointer width.",
+   "observables": [
+    "the descriptor/context blocks, the busy byte, the 0x400-byte copy at 0x00BC8A00 and the 0x200-byte packed area at 0x00BC7A00 versus retail, byte for byte",
+    "the return value and eflags (not compared by the differential harness)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0050BE90: reads context = [descriptor], spins on byte [0x00A7CEC8] until zero, sets it to 1, writes 1 at context+4 and 0x00BC7A00 at context+8, copies 0x100 dwords from [descriptor+8] to 0x00BC8A00, then packs 0x100 16-bit entries from the 0x00BC8A01 cursor to 0x00BC7A00 and returns.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "sets the busy byte at 0x00A7CEC8, writes context+4/+8, copies the palette block and writes the packed palette"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_OffscreenBuffer_AllocPalette.py::test_OffscreenBuffer_AllocPalette_busy_clear_low_pattern",
+   "test_result": "passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run."
+  },
+  "HumanAI_InitEvents": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_HumanAI_InitEvents.py seeds a 0x900-byte HumanAI block at 0x00C00000, once zeroed and once filled with a non-zero byte pattern so every store is observable.",
+   "limitations": [
+    "Only the 0x20 pending-event list is seeded; the 24 event slots and their counts start as fixture bytes, which both runs overwrite."
+   ],
+   "notes": "ai, the free list at ai+0x810 and the 32 pending-event nodes are 32-bit guest addresses; every write, including the List_AddTail call's list and node arguments, goes through igi_ptr.",
+   "observables": [
+    "the whole 0x900-byte HumanAI block versus retail, byte for byte",
+    "the List_AddTail call placement against retail's 0x004AF8F0 effects"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0044F380: links the list at ai+0x810 to ai+0x814, zeroes 24 event records (0xC stride from ai+0x6F0, self links at +0 and +8, zero at +4), zeroes the 24 count dwords from ai+0x87C and the flag bytes ai+0x8E4..+0x8FB, appends 32 nodes (0x30 stride from ai+0xF0) through List_AddTail and clears ai+0x8E0.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "rewrites the event slots, counts, flag bytes, the free list and the pending-event node chain"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanAI_InitEvents.py::test_HumanAI_InitEvents_garbage_block",
+   "test_result": "passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run."
+  },
+  "HumanAI_NewEvent": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_HumanAI_NewEvent.py seeds the HumanAI block at 0x00C00000 with the pending-event pointer at +0x810 and a counter at +0x8E0, an event node at 0x00B00000 with valid list links, a message at 0x00B01000 (with and without the six-dword payload, owner and target task), and the TaskRef arena globals for the two TaskRef_Add calls.",
+   "limitations": [
+    "The null pending-event pointer path is left out because retail dereferences [ebx] before testing ebx."
+   ],
+   "notes": "The event node, the payload block and both task pointers are translated through igi_ptr with 32-bit addresses; TaskRef_Add results are returned as guest slot addresses.",
+   "observables": [
+    "the event node (0x40 bytes), the message and payload blocks, both task ref-count cells, the arena globals, the arena slots and index cells versus retail",
+    "eax (the event pointer, or 0 on the unlinked-guard case)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450520: returns 0 when the event node link is 0, unlinks the node with List_Remove, stores message[0]/message[4] at event+8/+0xC, copies six dwords from message+0x10 into event+0x10 when present, writes TaskRef_Add(message+0x18) at event+0x2C and TaskRef_Add(message+0x14) at event+0x28 (0 when absent), bumps ai+0x8E0 and returns the event.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "mutates the event node, registers two task references, bumps the event counter"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanAI_NewEvent.py::test_HumanAI_NewEvent_full_message",
+   "test_result": "passed at 24a2410cd: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run."
+  },
+  "Level_ClearTaskIdTree": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Level_ClearTaskIdTree.py seeds the task-id table at 0x00A71890 with TaskRef arena slot cells (0x00B42030..0x00B42070), the arena globals with count 2 (or 1) and slot positions, and task records at 0x00B00000/0x00B01000 whose child pointer at +8 is the first child.",
+   "limitations": [
+    "Level_ClearTaskId is the existing src body; the fixture keeps both removal paths on the no-swap arm so the pair stays comparable."
+   ],
+   "notes": "The task, child, child-list and table addresses are 32-bit guest addresses throughout; the recursive call itself passes an igi_ptr guest pointer.",
+   "observables": [
+    "the 16 KB task table, the arena globals, the map cells, the task records and the cleared table cells versus retail"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004F1110: calls Task_GetId on the task and clears the returned slot when it is not -1, then takes the first child pointer at task+8 and, while it is non-null and its own +0 link is non-zero, recurses into it and follows that link.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "clears the task-id table cells and decrements the task reference counts through TaskRef_Remove"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Level_ClearTaskIdTree.py::test_Level_ClearTaskIdTree_clears_root_and_first_child",
+   "test_result": "passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run."
+  },
+  "FlatWater_Create": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_FlatWater_Create.py seeds the terrain global 0x00A44344, a 0xF00-byte terrain block at 0x00C10000 (with and without a list-0 head), the flat-water object at 0x00C00000, a 0x60-byte head object at 0x00C20000 and the 8-byte scratch block 0x00BA2000.",
+   "limitations": [
+    "Uses a seeded terrain and a stub list head rather than a live Terrain."
+   ],
+   "notes": "The terrain, water object and the 0x00BA2000 scratch block are written through 32-bit guest addresses with igi_ptr; DynCube_ListAdd receives guest pointers from igi_ptr.",
+   "observables": [
+    "the water object (0x100 bytes), the terrain block, the head object, the scratch block and the terrain global versus retail",
+    "the DynCube_ListAdd call placement against retail's 0x004C6890 effects"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0051D840: stores the terrain at water+0x68, clears +0x70, writes 0x3F555550 at +0x7C, 0x46EA6000 at +0x78, 0x40140000 at +0x74 and zeroes +0x80/+0x84/+0x88, calls DynCube_ListAdd(terrain, water, -1), stores 0x00BA2000 at terrain+0xDFC and copies water+0x70 into 0x00BA2000 and water+0x74 into 0x00BA2004.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (AI agent, Capy) - body-pointer-width lane",
+   "side_effects": [
+    "stamps the water object, links it into terrain list 0 (updating the previous head's prev link) and writes the terrain scratch block"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_FlatWater_Create.py::test_FlatWater_Create_existing_head",
+   "test_result": "passed at 24a2410cd: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run."
+  },
   "Path_SkipDevice": {
    "test_node": "tests/native/test_Path_SkipDevice.py::test_Path_SkipDevice",
    "source_inspected": true,
