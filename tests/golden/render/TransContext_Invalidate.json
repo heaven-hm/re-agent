@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_TransContext_Invalidate-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 7232432,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1de602a097dacbe89bdf2a40d7ef5a991988bd908ee671afc120f741691cb129",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 7232432,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "TransContext_Invalidate:0",
+    "test_node": "tests/native/test_TransContext_Invalidate.py::test_TransContext_Invalidate"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "9933be3f688190149a900e9318af7d38250be8f14b513114788760628de98126",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:52:52Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4816592,
+  "arg_is_ptr": [],
+  "module": "render",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void TransContext_Invalidate(void)",
+  "source": "src/render/TransContext_Invalidate.c",
+  "symbol": "TransContext_Invalidate"
+ }
+}

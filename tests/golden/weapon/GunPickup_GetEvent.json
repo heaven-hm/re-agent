@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_GunPickup_GetEvent-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5504480,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "aeaad41141728c4b10b301e5f039c6bff099937557c02802fbf354f4469cfb88",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5504480,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GunPickup_GetEvent:0",
+    "test_node": "tests/native/test_GunPickup_GetEvent.py::test_GunPickup_GetEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GunPickup_GetEvent-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5504480,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ed6cb7f9f54ab30b918ffcf80c18113b251becc491e91ad88f1abb669cb59461",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5504480,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GunPickup_GetEvent:1",
+    "test_node": "tests/native/test_GunPickup_GetEvent.py::test_GunPickup_GetEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GunPickup_GetEvent-2",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5504480,
+      "bytes": "ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "12935794b9b85d5146ef529ac427973c2d43478a7ebe5b25f5c678c3a5743009",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5504480,
+      "bytes": "ffffff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GunPickup_GetEvent:2",
+    "test_node": "tests/native/test_GunPickup_GetEvent.py::test_GunPickup_GetEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GunPickup_GetEvent-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5504480,
+      "bytes": "00000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2e22515ec640e07dddc46e07604742a978aeab5495754c95a45acfc0b04f3f85",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5504480,
+      "bytes": "00000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GunPickup_GetEvent:3",
+    "test_node": "tests/native/test_GunPickup_GetEvent.py::test_GunPickup_GetEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_GunPickup_GetEvent-4",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5504480,
+      "bytes": "ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dbe27e863f19cfd70f5ef8da979560adfb4a9cd69c875dae87cafb18fb75851a",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5504480,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GunPickup_GetEvent:4",
+    "test_node": "tests/native/test_GunPickup_GetEvent.py::test_GunPickup_GetEvent"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "544a3a9a8ef0bb54d873148de9b8fac0604bbeec4e88518389defa5551527332",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:57:30Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4639088,
+  "arg_is_ptr": [],
+  "module": "weapon",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/weapon/GunPickup_GetEvent.c",
+  "symbol": "GunPickup_GetEvent"
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "cases": [
+  {
+   "case_id": "test_RainObj_CreateHandler_EmptyList-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d8d8ecd171f0d2740c832687a5598855ae174b44c4bf904d8cd353913352475c",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainObj_CreateHandler:0",
+    "test_node": "tests/native/test_RainObj_CreateHandler.py::test_RainObj_CreateHandler_EmptyList"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RainObj_CreateHandler_OccupiedList-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "1111111122222222333333331000000200000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4b418dc6a33e37c47b17ecaec567707014905f251de25ae9eb74c11400377919",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "1111111122222222333333330000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainObj_CreateHandler:1",
+    "test_node": "tests/native/test_RainObj_CreateHandler.py::test_RainObj_CreateHandler_OccupiedList"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "143b9f046f7f115852d3e8684290cacc6152327ffa4aff2557bf487ab7113630",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:41:57Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5204992,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "fx",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void RainObj_CreateHandler(RainObj * rainObj)",
+  "source": "src/fx/RainObj_CreateHandler.c",
+  "symbol": "RainObj_CreateHandler"
+ }
+}

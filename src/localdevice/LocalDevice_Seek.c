@@ -15,27 +15,26 @@
  */
 #include "localdevice.h"
 
-int LocalDevice_Seek(int intValue, LocalFile * localFile, long longValue, int intValue2)
+int LocalDevice_Seek(int intValue, LocalFile * localFile, int32_t longValue, int intValue2)
 {
-  uint32_t dev = (uint32_t)(intValue);
-  int32_t filePtr = (int32_t)igi_guest_addr((const void *)(localFile));
+  rt_native_method_enter(0x0050A4D0u, "LocalDevice_Seek", 4u, (uint64_t)(uint32_t)(intValue), (uint64_t)(uint32_t)igi_guest_addr((const void *)(localFile)), (uint64_t)(uint32_t)(longValue), (uint64_t)(uint32_t)(intValue2));
+  int32_t filePtr = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((localFile)))));
   uint32_t offset = (uint32_t)(longValue);
   int32_t whence = (int32_t)(intValue2);
-  uint32_t uintValue1;
+  uint32_t origin;
 
+  /* whence 0/1/2 are the CRT origins; anything else falls out with eax = whence - 2. */
   if (whence == 0) {
-    uintValue1 = 0;
+    origin = 0;
   }
   else if (whence == 1) {
-    uintValue1 = 1;
+    origin = 1;
+  }
+  else if (whence == 2) {
+    origin = 2;
   }
   else {
-    if (whence != 2) {
-      return (int)(0);
-    }
-    uintValue1 = 2;
+    return (int)(whence - 2);
   }
-  Crt_FileSeek(*((uint32_t *)igi_ptr((uintptr_t)((filePtr + 0x98)))),offset,uintValue1);
-  return (int)(0);
-
+  return (int)(Crt_FileSeek(*((uint32_t *)igi_ptr((uintptr_t)(filePtr + 0x98))), (int32_t)offset, (int32_t)origin));
 }

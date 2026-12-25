@@ -1,0 +1,87 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HeightMap_Enter-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12156224,
+      "bytes": "00000000000000000800000000000000"
+     },
+     {
+      "addr": 12156404,
+      "bytes": "03000000"
+     },
+     {
+      "addr": 12197976,
+      "bytes": "08000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5486228a073c4a5f110aff4dd20770bc20a561932e88c7b102278cbb10ebf08d",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 12156224,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 12156404,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 12197976,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HeightMap_Enter:0",
+    "test_node": "tests/native/test_HeightMap_Enter.py::test_HeightMap_Enter"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "20151096ce7d03eba7b93eab0b3f66164ff3f17c72530093e2411e6634a4c57c",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:58:25Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5271296,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "world",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void HeightMap_Enter(HeightMap * heightMap2)",
+  "source": "src/world/HeightMap_Enter.c",
+  "symbol": "HeightMap_Enter"
+ }
+}

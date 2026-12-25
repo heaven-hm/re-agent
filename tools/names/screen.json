@@ -87,25 +87,12 @@
         {
           "index": 1,
           "original": "flag",
-          "type": "uint32_t",
+          "type": "uint8_t",
           "name": "mode_flags"
         }
       ],
-      "locals": [
-        {
-          "index": 0,
-          "original": "intValue1",
-          "type": "int32_t",
-          "name": "mode_word_count"
-        },
-        {
-          "index": 1,
-          "original": "uintPtr2",
-          "type": "uint32_t *",
-          "name": "pending_mode_cursor"
-        }
-      ],
-      "body_digest": "645c5b3b6fa4119b3754cba45557ab9a5cd2b2116229afad3ebd2a626d273883"
+      "locals": [],
+      "body_digest": "e32bc8bd3cb317f556210fbaf2c1e0e13e49d1f38c41837bc936a3c137cadd4f"
     }
   }
 }

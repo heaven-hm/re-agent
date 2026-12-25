@@ -1,0 +1,319 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ComputerLog_Add[0]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020252,
+      "bytes": "100000020101000002010000030100000401000005010000060100000701000008010000090100000a0100000b0100000c0100000d0100000e0100000f010000100100001101000012010000130100001401000015010000160100001701000018010000190100001a0100001b0100001c0100001d0100001e0100001f010000200100002101000022010000230100002401000025010000260100002701000028010000290100002a0100002b0100002c0100002d0100002e0100002f01000030010000310100003201000033010000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6e657720636f6d7075746572206c6f67206c696e6500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "70aa01d3cfd5e581328c01366bd94da7254e11371b88ef001b1471d2e00a3773",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 6020252,
+      "bytes": "000100000101000002010000030100000401000005010000060100000701000008010000090100000a0100000b0100000c0100000d0100000e0100000f010000100100001101000012010000130100001401000015010000160100001701000018010000190100001a0100001b0100001c0100001d0100001e0100001f010000200100002101000022010000230100002401000025010000260100002701000028010000290100002a0100002b0100002c0100002d0100002e0100002f01000030010000310100003201000033010000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6e657720636f6d7075746572206c6f67206c696e6500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerLog_Add:0",
+    "test_node": "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[0]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerLog_Add[1]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020252,
+      "bytes": "000100001000000202010000030100000401000005010000060100000701000008010000090100000a0100000b0100000c0100000d0100000e0100000f010000100100001101000012010000130100001401000015010000160100001701000018010000190100001a0100001b0100001c0100001d0100001e0100001f010000200100002101000022010000230100002401000025010000260100002701000028010000290100002a0100002b0100002c0100002d0100002e0100002f01000030010000310100003201000033010000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6e657720636f6d7075746572206c6f67206c696e6500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "570ae5e6d23f23bd42adeb10ba1ca49ec6e364e14983c9fc3e9c5a3c21b50bef",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 6020252,
+      "bytes": "000100000101000002010000030100000401000005010000060100000701000008010000090100000a0100000b0100000c0100000d0100000e0100000f010000100100001101000012010000130100001401000015010000160100001701000018010000190100001a0100001b0100001c0100001d0100001e0100001f010000200100002101000022010000230100002401000025010000260100002701000028010000290100002a0100002b0100002c0100002d0100002e0100002f01000030010000310100003201000033010000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6e657720636f6d7075746572206c6f67206c696e6500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerLog_Add:1",
+    "test_node": "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerLog_Add[49]-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020252,
+      "bytes": "000100000101000002010000030100000401000005010000060100000701000008010000090100000a0100000b0100000c0100000d0100000e0100000f010000100100001101000012010000130100001401000015010000160100001701000018010000190100001a0100001b0100001c0100001d0100001e0100001f010000200100002101000022010000230100002401000025010000260100002701000028010000290100002a0100002b0100002c0100002d0100002e0100002f01000030010000100000023201000033010000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "32000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6e657720636f6d7075746572206c6f67206c696e6500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a864163ac35cc9659d727d73c19a29d90175f34454479c8d6552a29ffb14855e",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 6020252,
+      "bytes": "000100000101000002010000030100000401000005010000060100000701000008010000090100000a0100000b0100000c0100000d0100000e0100000f010000100100001101000012010000130100001401000015010000160100001701000018010000190100001a0100001b0100001c0100001d0100001e0100001f010000200100002101000022010000230100002401000025010000260100002701000028010000290100002a0100002b0100002c0100002d0100002e0100002f01000030010000310100003201000033010000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "31000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6e657720636f6d7075746572206c6f67206c696e6500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerLog_Add:2",
+    "test_node": "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[49]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerLog_Add[50]-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020252,
+      "bytes": "0101000002010000030100000401000005010000060100000701000008010000090100000a0100000b0100000c0100000d0100000e0100000f010000100100001101000012010000130100001401000015010000160100001701000018010000190100001a0100001b0100001c0100001d0100001e0100001f010000200100002101000022010000230100002401000025010000260100002701000028010000290100002a0100002b0100002c0100002d0100002e0100002f0100003001000031010000100000023201000033010000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "32000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6e657720636f6d7075746572206c6f67206c696e6500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "20deae597e8ab6c8848b24915f356e9f25f8b9d4fa86884af76d7238e79e7290",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 6020252,
+      "bytes": "000100000101000002010000030100000401000005010000060100000701000008010000090100000a0100000b0100000c0100000d0100000e0100000f010000100100001101000012010000130100001401000015010000160100001701000018010000190100001a0100001b0100001c0100001d0100001e0100001f010000200100002101000022010000230100002401000025010000260100002701000028010000290100002a0100002b0100002c0100002d0100002e0100002f01000030010000310100003201000033010000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "32000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6e657720636f6d7075746572206c6f67206c696e6500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerLog_Add:3",
+    "test_node": "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[50]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ComputerLog_Add[51]-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020252,
+      "bytes": "0101000002010000030100000401000005010000060100000701000008010000090100000a0100000b0100000c0100000d0100000e0100000f010000100100001101000012010000130100001401000015010000160100001701000018010000190100001a0100001b0100001c0100001d0100001e0100001f010000200100002101000022010000230100002401000025010000260100002701000028010000290100002a0100002b0100002c0100002d0100002e0100002f0100003001000031010000310100001000000233010000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "33000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6e657720636f6d7075746572206c6f67206c696e6500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "47b966e443fa41838e02ee2159163019e21097bf87381ba8bcb12c6c8ae28f16",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 6020252,
+      "bytes": "000100000101000002010000030100000401000005010000060100000701000008010000090100000a0100000b0100000c0100000d0100000e0100000f010000100100001101000012010000130100001401000015010000160100001701000018010000190100001a0100001b0100001c0100001d0100001e0100001f010000200100002101000022010000230100002401000025010000260100002701000028010000290100002a0100002b0100002c0100002d0100002e0100002f01000030010000310100003201000033010000"
+     },
+     {
+      "addr": 6020460,
+      "bytes": "33000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6e657720636f6d7075746572206c6f67206c696e6500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerLog_Add:4",
+    "test_node": "tests/native/test_ComputerLog_Add.py::test_ComputerLog_Add[51]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "dc8eec1359a5e668dc6e43e6f2931577900db0fe7c61f3b4d7eb18c1037913d0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:44:33Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4623840,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "menu",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void ComputerLog_Add(const char * text)",
+  "source": "src/menu/ComputerLog_Add.c",
+  "symbol": "ComputerLog_Add"
+ }
+}

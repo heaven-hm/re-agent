@@ -1,0 +1,2007 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Keyboard_VKToDIK-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5a51cfe38ed5db81fb74948b78355ce0107e9adab7cf6d229dd0d8acdbef2aea",
+   "inputs": {
+    "args": [
+     17,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:0",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "97d213d905c17125297e7368dee031143dd3cfb6ae071a8894e720e6ebc85cc2",
+   "inputs": {
+    "args": [
+     17,
+     65536
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:1",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-2",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1ae7702a042c3246cda6fc095ca928e22d7bacc99c845b0fb63cec5f5f1c7145",
+   "inputs": {
+    "args": [
+     17,
+     8323072
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:2",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-3",
+   "expected": {
+    "eax": 128,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "06c00727e5cb6d3de6abb6f5a59871e26d6a46247820cc098d96b112ca9adba6",
+   "inputs": {
+    "args": [
+     17,
+     16777216
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:3",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-4",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5a40a6f0639c6d2f542bd0e86e2e8307adf5992610674c426d48cd860ff122b7",
+   "inputs": {
+    "args": [
+     17,
+     33488896
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:4",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-5",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bf7c2b818f84e2b22341eff180ce261a86e6ac76722272e1b8358543636e6a63",
+   "inputs": {
+    "args": [
+     17,
+     4294967295
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:5",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4772014500b6bd4b0fd30a0dd4524e327374b998232f4624d8acb312388f6572",
+   "inputs": {
+    "args": [
+     18,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:6",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-7",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "09f1ddef774656579c0149eab792eef43070ab94929438b87cd080c33cd9d6cb",
+   "inputs": {
+    "args": [
+     18,
+     65536
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:7",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-8",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e663e8531656631618395c909c341814c89e78a3a0275472ecde4f57acc89ac1",
+   "inputs": {
+    "args": [
+     18,
+     8323072
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:8",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-9",
+   "expected": {
+    "eax": 128,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2f9c827413e6dc889e5fd6110f1d1ba9dd6be4b5fa2721a9347919566c311555",
+   "inputs": {
+    "args": [
+     18,
+     16777216
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:9",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-10",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "70860dbc867df9f19f76beed421962aad97de79ae0c224908f34384b2cdb554b",
+   "inputs": {
+    "args": [
+     18,
+     33488896
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:10",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-11",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f35ac24b8bf55b71e51d7b92800e0f641adff25822af56d76b3aaf3514361740",
+   "inputs": {
+    "args": [
+     18,
+     4294967295
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:11",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-12",
+   "expected": {
+    "eax": 201,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "82fe2bc3eedcad222f94a67ce31748d798714aff0363c3d7bebadc42aa212566",
+   "inputs": {
+    "args": [
+     33,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:12",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-13",
+   "expected": {
+    "eax": 201,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0c7a638396537fc42cea7c11ed9f7ed6c1f6a74895545cf252273ad487ab7540",
+   "inputs": {
+    "args": [
+     33,
+     65536
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:13",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-14",
+   "expected": {
+    "eax": 201,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2dd979ea9a1d129976db2d38d5d401601dd9c95bfc151b1e6d72715e20af999e",
+   "inputs": {
+    "args": [
+     33,
+     8323072
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:14",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-15",
+   "expected": {
+    "eax": 201,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "19318c1a2ec9ba7fed62e97ae863b27f59a715e35dd53bb40ac74bff02e54129",
+   "inputs": {
+    "args": [
+     33,
+     16777216
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:15",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-16",
+   "expected": {
+    "eax": 201,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "966607f6d81fa90cc0228f8409cf26e4f534111bcf1918811325c5fa476847da",
+   "inputs": {
+    "args": [
+     33,
+     33488896
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:16",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-17",
+   "expected": {
+    "eax": 201,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ce59ceaed4102c50cd508eaae6309b995bad102e838d2782ead061e7ccf09069",
+   "inputs": {
+    "args": [
+     33,
+     4294967295
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:17",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-18",
+   "expected": {
+    "eax": 209,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e32365f7848bd6ee992670ca20186f9e51bb13eb8e73730d98b9d18d68b2eb81",
+   "inputs": {
+    "args": [
+     34,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:18",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-19",
+   "expected": {
+    "eax": 209,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dcaa4b81baa564ce91350f498ecd2941dcf59752348fad07f81c3af9a2be65e7",
+   "inputs": {
+    "args": [
+     34,
+     65536
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:19",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-20",
+   "expected": {
+    "eax": 209,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f09ae418eeefdba8ee9eafa58128db85939866fd3c76592f47702067b443069d",
+   "inputs": {
+    "args": [
+     34,
+     8323072
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:20",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-21",
+   "expected": {
+    "eax": 209,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f24579be02d64e8f11b421ebe3023d80269a5b9838e4c242de0161cede2f2f33",
+   "inputs": {
+    "args": [
+     34,
+     16777216
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:21",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-22",
+   "expected": {
+    "eax": 209,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7660abac57d8b301e257732d07ae41aba9a5706ee6d37bdfbe9f5e94749620e4",
+   "inputs": {
+    "args": [
+     34,
+     33488896
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:22",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-23",
+   "expected": {
+    "eax": 209,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4f799960e29f59613c1b4637a92b2005b22db2e14bf4b8914bf62d6a4cf9d880",
+   "inputs": {
+    "args": [
+     34,
+     4294967295
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:23",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-24",
+   "expected": {
+    "eax": 203,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4d382f008e17e1317833184625c534ebda8ee78eb46509fc1323f745bd916361",
+   "inputs": {
+    "args": [
+     37,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:24",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-25",
+   "expected": {
+    "eax": 203,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "921427204ce4cd3129f3817f9f429654b861f91a807694de686f6d69b9d60a70",
+   "inputs": {
+    "args": [
+     37,
+     65536
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:25",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-26",
+   "expected": {
+    "eax": 203,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7c118f19709516b3a38967b964546908f7eef22f42a8e83bb258d31d6c74f505",
+   "inputs": {
+    "args": [
+     37,
+     8323072
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:26",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-27",
+   "expected": {
+    "eax": 203,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cbf21a89b692f99f05a49872a2fa38b60820950e1fab9b16131c89ec4483051e",
+   "inputs": {
+    "args": [
+     37,
+     16777216
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:27",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-28",
+   "expected": {
+    "eax": 203,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "df5f5f7653f3f7686040f86290de4b4ce68d90c8a76e8ca9f39805985574e3df",
+   "inputs": {
+    "args": [
+     37,
+     33488896
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:28",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-29",
+   "expected": {
+    "eax": 203,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d3ee5890fb8e2ab1ba773af7aee21ce6c97edae3ec106ec31d42e4d7391b3eaa",
+   "inputs": {
+    "args": [
+     37,
+     4294967295
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:29",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-30",
+   "expected": {
+    "eax": 200,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7547d2f66205aff282f161f81332b773dbf36ddb6a14fedc3c714e09191db51f",
+   "inputs": {
+    "args": [
+     38,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:30",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-31",
+   "expected": {
+    "eax": 200,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f9f965169439b0bbfdfa355a4629ed031df4f5f587a4601a7932b8dae7d30623",
+   "inputs": {
+    "args": [
+     38,
+     65536
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:31",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-32",
+   "expected": {
+    "eax": 200,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "278a3cd8e6e5d8d4f2efd24e046a807666aee06be1cfcd854a2b48e7c2718813",
+   "inputs": {
+    "args": [
+     38,
+     8323072
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:32",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-33",
+   "expected": {
+    "eax": 200,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1403b1a59aaa946503ee45f12355d2bd32fb54bc5c4467058e88b38924d09297",
+   "inputs": {
+    "args": [
+     38,
+     16777216
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:33",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-34",
+   "expected": {
+    "eax": 200,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "88424be65db71396104209c66a33fc9afb9688f6eeb11b69e04744e20c1e455d",
+   "inputs": {
+    "args": [
+     38,
+     33488896
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:34",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-35",
+   "expected": {
+    "eax": 200,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5dcff7f2b6031051bea94639b9a439279604e19debb0a93ec19162d2c7a20939",
+   "inputs": {
+    "args": [
+     38,
+     4294967295
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:35",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-36",
+   "expected": {
+    "eax": 205,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "44c6eeae50de807cc40e3b72a6a563211399aebc9b5ee9ac79e5f3aa79bda995",
+   "inputs": {
+    "args": [
+     39,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:36",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-37",
+   "expected": {
+    "eax": 205,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "006af1a433269fd6f5bee10ec88336e117639aef59ead0e2a0c49cd2328410c8",
+   "inputs": {
+    "args": [
+     39,
+     65536
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:37",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-38",
+   "expected": {
+    "eax": 205,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6d8fea1f57d7d8eed526dbe1f34b22b5f81bdb1791f3595beba3b883582f9759",
+   "inputs": {
+    "args": [
+     39,
+     8323072
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:38",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-39",
+   "expected": {
+    "eax": 205,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d17d84103fef12d4c9465abeb4eb6ff79beae53af75c5dc372db26e883c0a37a",
+   "inputs": {
+    "args": [
+     39,
+     16777216
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:39",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-40",
+   "expected": {
+    "eax": 205,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "81b884e338dc84036afcd7b7c90bc9edf29127da4ceb759c20a3418f3ed0d6c9",
+   "inputs": {
+    "args": [
+     39,
+     33488896
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:40",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-41",
+   "expected": {
+    "eax": 205,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7e23fa5efe8a1187e873ef16317b9ae4c1638687e13bbd563f517fa2e4cc6689",
+   "inputs": {
+    "args": [
+     39,
+     4294967295
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:41",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-42",
+   "expected": {
+    "eax": 208,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0a6f5895940e96415aea4a9316f0abd7d125760c14cb9d59361320e6113c2023",
+   "inputs": {
+    "args": [
+     40,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:42",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-43",
+   "expected": {
+    "eax": 208,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "154daa14cba751c5ec66e430f795831db15b468ca51ee1f1f8ef163f12c763ac",
+   "inputs": {
+    "args": [
+     40,
+     65536
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:43",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-44",
+   "expected": {
+    "eax": 208,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e9bef32c55108f86a36a6c395b84c2b89c345acd4a285dc9cfd123361c1efcca",
+   "inputs": {
+    "args": [
+     40,
+     8323072
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:44",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-45",
+   "expected": {
+    "eax": 208,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e426be43799a04208e07ccf924827ecb6ddc3529b29c73e3c5877454925eb424",
+   "inputs": {
+    "args": [
+     40,
+     16777216
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:45",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-46",
+   "expected": {
+    "eax": 208,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9c884fbfaf4d9959eca24a50bbbd8b0c4d3a5c2f2cab18bf96113aff0383b076",
+   "inputs": {
+    "args": [
+     40,
+     33488896
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:46",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-47",
+   "expected": {
+    "eax": 208,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "686ed33aa8ee001135a7a64cc1ea202e6316e8b8935eb10743d2352bee70de89",
+   "inputs": {
+    "args": [
+     40,
+     4294967295
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:47",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-48",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "77b78b9571af8d657a195137282d559d46a0967c8c64ba1f85cee83e1cd2d801",
+   "inputs": {
+    "args": [
+     65,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:48",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-49",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "676ab8ed379faa2512088a88937c2d9113fb009ee8c961e086e3ca21972c5945",
+   "inputs": {
+    "args": [
+     65,
+     65536
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:49",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-50",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a3d83f53982469b714be8756ffae40f5b7ae5f9c42596783c3aa3d4cc1b15222",
+   "inputs": {
+    "args": [
+     65,
+     8323072
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:50",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-51",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bfcb12a97e0b756f532f5274239168e7516d75efbfceee2a06ea5b82c85d8276",
+   "inputs": {
+    "args": [
+     65,
+     16777216
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:51",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-52",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4c80d403b8ec1961ce2715c1785d6590e9e7215b24f5b3cee9bc775afb23282a",
+   "inputs": {
+    "args": [
+     65,
+     33488896
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:52",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-53",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "624cf8aa4e935631f21b7f9f9a932f8ded1caa86f0c6e9b3f40d4b727f15e2be",
+   "inputs": {
+    "args": [
+     65,
+     4294967295
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:53",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-54",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "55c9efc8d36d59d544c96be2fd5ace1cb5a969794ee8d68436c08de47bfef9ca",
+   "inputs": {
+    "args": [
+     255,
+     0
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:54",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-55",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0406643c5ed37cb70af843dbd6d46c37e07420b8d0d1cbf4ea381f04d0cd79ff",
+   "inputs": {
+    "args": [
+     255,
+     65536
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:55",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-56",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cb9d7c601ff2146ced872a87d313f379eed729e99fb09656283a16c10b018c1b",
+   "inputs": {
+    "args": [
+     255,
+     8323072
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:56",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-57",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9f397ea03f959fd8445f4924fb890d6385f81594b6347ab0868bdc0cc3fe528d",
+   "inputs": {
+    "args": [
+     255,
+     16777216
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:57",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-58",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "509d340132b41c9576c983b148c3b9ded8b20cb47601f07266a0ce2193166f4c",
+   "inputs": {
+    "args": [
+     255,
+     33488896
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:58",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Keyboard_VKToDIK-59",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "39055733bdceab0a5f4c083d783622faba30eb8112b942fbf952b0c52ba096e0",
+   "inputs": {
+    "args": [
+     255,
+     4294967295
+    ],
+    "mem": []
+   },
+   "provenance": {
+    "fixture_id": "Keyboard_VKToDIK:59",
+    "test_node": "tests/native/test_Keyboard_VKToDIK.py::test_Keyboard_VKToDIK"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "23a782a4f09589148f86bdc9597decb03a5d7e1165c1759ccb8416f8c83daa56",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:44:10Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4784528,
+  "arg_is_ptr": [],
+  "module": "keyboard",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/keyboard/Keyboard_VKToDIK.c",
+  "symbol": "Keyboard_VKToDIK"
+ }
+}

@@ -3904,7 +3904,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004C1840	RigidDynCubeObj_LineHit	void RigidDynCubeObj_LineHit(RigidDynCubeObj * obj, CollLineQuery * collLineQuery)	anim	PASS	5/6	callgraph	1.0	RigidDynCubeObj_Setup	RigidDynCubeObj_LineHit	reference-verified-callgraph
 004C2F90	MagicObj_LoadDirEntry	void MagicObj_LoadDirEntry(DirEntry * dirEntry)	object	PASS	5/6	callgraph	1.000	DynObj_ParseConfigFile_4	MagicObj_LoadDirEntry	us-multisignal-verified
 004C3010	RigidDynCubeObj_CreateHandler	void RigidDynCubeObj_CreateHandler(RigidDynCubeObj * rigidDynCubeObj, RigidCreateArg * rigidCreateArg)	anim	PASS	5/6	callgraph	0.833	RigidDynCubeObj_Action	RigidDynCubeObj_CreateHandler	reference-verified-callgraph
-004C3110	Qvm_ProcessRigidObject	uint32_t Qvm_ProcessRigidObject(int32_t param1, uint32_t * param2)	qtask	PASS	5/6	catalog-only	0.0	Qvm_ProcessRigidObject	RigidDynCubeObj_GetInfo	catalog
+004C3110	Qvm_ProcessRigidObject	uint32_t Qvm_ProcessRigidObject(int32_t param1, uint32_t * param2)	qtask	PASS	5/6	name-agrees	1.0	Qvm_ProcessRigidObject	RigidDynCubeObj_GetInfo	catalog
 004C31F0	RigidDynCubeObj_Cleanup	uint32_t RigidDynCubeObj_Cleanup(int32_t param1, uint32_t * param2, uint32_t param3, uint32_t param4, uint32_t param5, double param6, double param7, double param8, double param9, double param10, double param11, double param12, double param13, double param14, uint32_t param15, double param16)	anim	PASS	5/6	catalog-only	0.667	RigidDynCubeObj_Cleanup	RigidDynCubeObj_DrawCellMask	catalog
 004C3440	DynCubeObj_GetPosition	int32_t DynCubeObj_GetPosition(int32_t object)	object	PASS	5/6	callgraph	1.0	DynObj_UpdateDynTree_4	DynCubeObj_GetPosition	reference-placeholder-resolution
 004C3450	RigidDynCubeObj_Open	void RigidDynCubeObj_Open(void)	anim	PASS	5/6	callgraph	1.0	RigidDynCubeObj_Init	RigidDynCubeObj_Open	reference-verified-callgraph
@@ -4352,7 +4352,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004E7400	Screen_Draw	void Screen_Draw(Task * task2)	screen	PASS	5/6	callgraph	1.000	Sound_InvokeSetMode	Screen_Draw	us-multisignal-verified
 004E7500	Screen_Shutdown	void Screen_Shutdown(void)	screen	PASS	5/6	callgraph	1.0	Screen_Update	Screen_Shutdown	reference-verified-callgraph
 004E7530	Screen_GetDrawEvent	uint32_t Screen_GetDrawEvent(void)	screen	PASS	5/6	callgraph	1.0	StatusScreen_GetEvent	Screen_GetDrawEvent	reference-verified-callgraph
-004E7540	Screen_RequestMode	uint32_t Screen_RequestMode(uint32_t * mode, uint32_t flag)	screen	FAIL	4/6	callgraph	1.0	Screen_Process	Screen_RequestMode	reference-verified-callgraph
+004E7540	Screen_RequestMode	uint32_t Screen_RequestMode(uint32_t * mode, uint8_t flag)	screen	FAIL	4/6	callgraph	1.0	Screen_Process	Screen_RequestMode	reference-verified-callgraph
 004E7580	Screen_New	Task * Screen_New(void * dataPtr)	screen	PASS	5/6	callgraph	1.0	SoundSys_SetMasterVolume_9	Screen_New	reference-placeholder-resolution
 004E75A0	Screen_GetFrame	int Screen_GetFrame(void)	screen	PASS	5/6	callgraph	1.0	SoundSys_SetFrequency_9	Screen_GetFrame	reference-placeholder-resolution
 004E75B0	Screen_GetType	uint16_t Screen_GetType(void)	screen	PASS	5/6	callgraph	1.0	SoundSys_StopSoundSample_9	Screen_GetType	reference-placeholder-resolution
@@ -5196,7 +5196,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 0050A430	LocalDevice_Close	int LocalDevice_Close(int intValue, LocalFile * localFile)	localdevice	PASS	5/6	callgraph	1.000	AnimSpline_Invoke4_50A430	LocalDevice_Close	us-multisignal-verified
 0050A450	LocalDevice_Read	int LocalDevice_Read(int intValue, LocalFile * localFile, void * buf, int intValue2)	localdevice	PASS	5/6	callgraph	1.0	Physics_ApplyImpulse_10	LocalDevice_Read	reference-placeholder-resolution
 0050A490	LocalDevice_Write	int LocalDevice_Write(int intValue, LocalFile * localFile, const void * buf, int intValue2)	localdevice	PASS	5/6	callgraph	1.0	Physics_UpdateForces_10	LocalDevice_Write	reference-placeholder-resolution
-0050A4D0	LocalDevice_Seek	int LocalDevice_Seek(int intValue, LocalFile * localFile, long longValue, int intValue2)	localdevice	PASS	5/6	callgraph	1.000	AnimSpline_Invoke4_50A4D0	LocalDevice_Seek	us-multisignal-verified
+0050A4D0	LocalDevice_Seek	int LocalDevice_Seek(int intValue, LocalFile * localFile, int32_t longValue, int intValue2)	localdevice	PASS	5/6	callgraph	1.000	AnimSpline_Invoke4_50A4D0	LocalDevice_Seek	us-multisignal-verified
 0050A510	LocalDevice_Size	int LocalDevice_Size(int intValue, LocalFile * localFile)	localdevice	PASS	5/6	callgraph	1.000	Physics_SolveConstraints_10	LocalDevice_Size	us-multisignal-verified
 0050A550	LocalDevice_Tell	int LocalDevice_Tell(int intValue, LocalFile * localFile)	localdevice	PASS	5/6	callgraph	1.000	Physics_CalculateSplineLength_11	LocalDevice_Tell	us-multisignal-verified
 0050A570	LocalDevice_Eof	int LocalDevice_Eof(int intValue, LocalFile * localFile)	localdevice	PASS	5/6	callgraph	1.0	AnimSpline_Invoke11	LocalDevice_Eof	reference-verified-callgraph

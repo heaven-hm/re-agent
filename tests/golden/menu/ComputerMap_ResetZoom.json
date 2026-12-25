@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ComputerMap_ResetZoom-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6020512,
+      "bytes": "0000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4235f40d417d6a49b25f366c2f21f0dae23e6f7578c4e7005c9f35b492fe7970",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6020512,
+      "bytes": "efbe"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ComputerMap_ResetZoom:0",
+    "test_node": "tests/native/test_ComputerMap_ResetZoom.py::test_ComputerMap_ResetZoom"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "50f58759062345d0f20ed30bbc3eb0ad969c43789275f7f42c97d672088709bc",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:44:53Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4631360,
+  "arg_is_ptr": [],
+  "module": "menu",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void ComputerMap_ResetZoom(void)",
+  "source": "src/menu/ComputerMap_ResetZoom.c",
+  "symbol": "ComputerMap_ResetZoom"
+ }
+}

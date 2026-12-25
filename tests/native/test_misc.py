@@ -126,6 +126,7 @@ def test_src_misc_Random_Next(h) -> None:
 
 def test_src_misc_Random_Int(h) -> None:
     check_native_file(h, 0x004B47C0, "Random_Int", "src/misc/Random_Int.c")
+    h.check("Random_Int", args=[0x00B00000, 7], mem={0x00B00000: bytes(12)}, watch={0x00B00000: 12})
 
 
 def test_src_misc_Random_Seed(h) -> None:

@@ -1,0 +1,511 @@
+{
+ "cases": [
+  {
+   "case_id": "test_RainDynCubeObj_GetHits[0]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "df1084a75f0a532258ea32fd16ca43079403dacb6aadd8e4c07ec2b663ebe194",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480,
+     33554512
+    ],
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554512,
+      "bytes": "63000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainDynCubeObj_GetHits:0",
+    "test_node": "tests/native/test_RainDynCubeObj_GetHits.py::test_RainDynCubeObj_GetHits[0]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RainDynCubeObj_GetHits[1]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33571480,
+      "bytes": "0a000000"
+     },
+     {
+      "addr": 33571504,
+      "bytes": "282d0002000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000"
+     },
+     {
+      "addr": 33571568,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ab82dfb0fa31a7071b80ff136aa95ac0095ae71197544edaf59d21f0037e631b",
+   "inputs": {
+    "args": [
+     33571504,
+     33571536,
+     33571568
+    ],
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "1000000200000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33571480,
+      "bytes": "0a000000"
+     },
+     {
+      "addr": 33571504,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33571568,
+      "bytes": "63000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainDynCubeObj_GetHits:1",
+    "test_node": "tests/native/test_RainDynCubeObj_GetHits.py::test_RainDynCubeObj_GetHits[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RainDynCubeObj_GetHits[129]-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "10000002000000000000000000000000000000000000000000000000b0420002"
+     },
+     {
+      "addr": 33571480,
+      "bytes": "0a000000"
+     },
+     {
+      "addr": 33588536,
+      "bytes": "11000000"
+     },
+     {
+      "addr": 33588560,
+      "bytes": "282d0002c86f00020000000000000000000000000000000000000000000000000a0000001100000000000000000000000000000000000000000000000000000002000000000000000000000000000000"
+     },
+     {
+      "addr": 33588624,
+      "bytes": "02000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0cf2f7d3307d9621cb8e761bbd5fefbbd222443da3aa4405c234e2a6044db5bc",
+   "inputs": {
+    "args": [
+     33588560,
+     33588592,
+     33588624
+    ],
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "10000002000000000000000000000000000000000000000000000000b0420002"
+     },
+     {
+      "addr": 33571480,
+      "bytes": "0a000000"
+     },
+     {
+      "addr": 33588536,
+      "bytes": "11000000"
+     },
+     {
+      "addr": 33588560,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33588624,
+      "bytes": "63000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainDynCubeObj_GetHits:2",
+    "test_node": "tests/native/test_RainDynCubeObj_GetHits.py::test_RainDynCubeObj_GetHits[129]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RainDynCubeObj_GetHits[255]-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "10000002b042000250850002f0c70002900a0102304d0102d08f010270d20102"
+     },
+     {
+      "addr": 33571480,
+      "bytes": "0a000000"
+     },
+     {
+      "addr": 33588536,
+      "bytes": "0b000000"
+     },
+     {
+      "addr": 33605592,
+      "bytes": "0c000000"
+     },
+     {
+      "addr": 33622648,
+      "bytes": "0d000000"
+     },
+     {
+      "addr": 33639704,
+      "bytes": "0e000000"
+     },
+     {
+      "addr": 33656760,
+      "bytes": "0f000000"
+     },
+     {
+      "addr": 33673816,
+      "bytes": "10000000"
+     },
+     {
+      "addr": 33690872,
+      "bytes": "11000000"
+     },
+     {
+      "addr": 33690896,
+      "bytes": "282d0002c86f000268b2000208f50002a8370102487a0102e8bc010288ff01020a0000000b0000000c0000000d0000000e0000000f000000100000001100000008000000000000000000000000000000"
+     },
+     {
+      "addr": 33690960,
+      "bytes": "08000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "71e760659123534c4d12601ef0b2cf4eced6ad3647c418f5a245b2b51be14c08",
+   "inputs": {
+    "args": [
+     33690896,
+     33690928,
+     33690960
+    ],
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "10000002b042000250850002f0c70002900a0102304d0102d08f010270d20102"
+     },
+     {
+      "addr": 33571480,
+      "bytes": "0a000000"
+     },
+     {
+      "addr": 33588536,
+      "bytes": "0b000000"
+     },
+     {
+      "addr": 33605592,
+      "bytes": "0c000000"
+     },
+     {
+      "addr": 33622648,
+      "bytes": "0d000000"
+     },
+     {
+      "addr": 33639704,
+      "bytes": "0e000000"
+     },
+     {
+      "addr": 33656760,
+      "bytes": "0f000000"
+     },
+     {
+      "addr": 33673816,
+      "bytes": "10000000"
+     },
+     {
+      "addr": 33690872,
+      "bytes": "11000000"
+     },
+     {
+      "addr": 33690896,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33690960,
+      "bytes": "63000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainDynCubeObj_GetHits:3",
+    "test_node": "tests/native/test_RainDynCubeObj_GetHits.py::test_RainDynCubeObj_GetHits[255]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RainDynCubeObj_GetHits[38]-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "0000000010000002b04200020000000000000000508500020000000000000000"
+     },
+     {
+      "addr": 33571480,
+      "bytes": "0b000000"
+     },
+     {
+      "addr": 33588536,
+      "bytes": "0c000000"
+     },
+     {
+      "addr": 33605592,
+      "bytes": "0f000000"
+     },
+     {
+      "addr": 33605616,
+      "bytes": "282d0002c86f000268b2000200000000000000000000000000000000000000000b0000000c0000000f000000000000000000000000000000000000000000000003000000000000000000000000000000"
+     },
+     {
+      "addr": 33605680,
+      "bytes": "03000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "34b12009deb07f7c3e2f051ab8f55de89dbb68d22c0b1f7d24f3a898d8e35324",
+   "inputs": {
+    "args": [
+     33605616,
+     33605648,
+     33605680
+    ],
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "0000000010000002b04200020000000000000000508500020000000000000000"
+     },
+     {
+      "addr": 33571480,
+      "bytes": "0b000000"
+     },
+     {
+      "addr": 33588536,
+      "bytes": "0c000000"
+     },
+     {
+      "addr": 33605592,
+      "bytes": "0f000000"
+     },
+     {
+      "addr": 33605616,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33605680,
+      "bytes": "63000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainDynCubeObj_GetHits:4",
+    "test_node": "tests/native/test_RainDynCubeObj_GetHits.py::test_RainDynCubeObj_GetHits[38]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RainDynCubeObj_GetHits[128]-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "0000000000000000000000000000000000000000000000000000000010000002"
+     },
+     {
+      "addr": 33571480,
+      "bytes": "11000000"
+     },
+     {
+      "addr": 33571504,
+      "bytes": "282d000200000000000000000000000000000000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000"
+     },
+     {
+      "addr": 33571568,
+      "bytes": "01000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "db98fb8fd183db2ff832f1a413188deeb8c250b4b825314b24822d7129bc27c5",
+   "inputs": {
+    "args": [
+     33571504,
+     33571536,
+     33571568
+    ],
+    "mem": [
+     {
+      "addr": 10972324,
+      "bytes": "0000000000000000000000000000000000000000000000000000000010000002"
+     },
+     {
+      "addr": 33571480,
+      "bytes": "11000000"
+     },
+     {
+      "addr": 33571504,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33571568,
+      "bytes": "63000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RainDynCubeObj_GetHits:5",
+    "test_node": "tests/native/test_RainDynCubeObj_GetHits.py::test_RainDynCubeObj_GetHits[128]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a5f3cf8aad255f44236f8b9e707f16c7cb48b039230b11158588a1d8a0e5c893",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:41:55Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5210432,
+  "arg_is_ptr": [
+   0,
+   1,
+   2
+  ],
+  "module": "fx",
+  "nargs": 3,
+  "ret_mask": 0,
+  "signature": "void RainDynCubeObj_GetHits(void ** dataPtr, int * intPtr, int * intPtr2)",
+  "source": "src/fx/RainDynCubeObj_GetHits.c",
+  "symbol": "RainDynCubeObj_GetHits"
+ }
+}

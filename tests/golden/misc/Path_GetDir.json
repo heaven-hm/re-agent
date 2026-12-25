@@ -1,0 +1,150 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Path_GetDir_returns_the_destination_and_cuts_after_the_separator-0",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 0,
+      "bytes": ""
+     },
+     {
+      "addr": 33554448,
+      "bytes": "6d6170735c6c6576656c310066696c652e646174000000000000000000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "6d6170735c6c6576656c315c66696c652e64617400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c60c4b799e823be7e9abf34d1e91ea45c29f6590605c6684b50b4926affedc1b",
+   "inputs": {
+    "args": [
+     33554448,
+     32,
+     33554496
+    ],
+    "mem": [
+     {
+      "addr": 0,
+      "bytes": ""
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "6d6170735c6c6576656c315c66696c652e64617400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_GetDir:0",
+    "test_node": "tests/native/test_Path_GetDir.py::test_Path_GetDir_returns_the_destination_and_cuts_after_the_separator"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Path_GetDir_returns_the_destination_when_there_is_no_separator-1",
+   "expected": {
+    "eax": 33554448,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 0,
+      "bytes": ""
+     },
+     {
+      "addr": 33554448,
+      "bytes": "006c61696e66696c652e64617400000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "706c61696e66696c652e64617400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ff7e577a4d952634ac4e2bbf778f6336eb50b0d4219deb6d7b78b39fb26e677a",
+   "inputs": {
+    "args": [
+     33554448,
+     32,
+     33554496
+    ],
+    "mem": [
+     {
+      "addr": 0,
+      "bytes": ""
+     },
+     {
+      "addr": 33554448,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 33554496,
+      "bytes": "706c61696e66696c652e64617400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Path_GetDir:1",
+    "test_node": "tests/native/test_Path_GetDir.py::test_Path_GetDir_returns_the_destination_when_there_is_no_separator"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "c932e62f6fb9dc222e9156f3686298eace1cf3a049d8307f3f40d020943743f3",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:47:48Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4923104,
+  "arg_is_ptr": [
+   0,
+   2
+  ],
+  "module": "misc",
+  "nargs": 3,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/misc/Path_GetDir.c",
+  "symbol": "Path_GetDir"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Game_GetEvent11-0",
+   "expected": {
+    "eax": 153,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "000000000000000000000099000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "effe1303cfa1df8a65f4be2dd9cd4ca3b1d7c94b5d27065ab0a41ed2077fe210",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "000000000000000000000099000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetEvent11:0",
+    "test_node": "tests/native/test_Game_GetEvent11.py::test_Game_GetEvent11"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a46078c6ab784855ad12241da5f630b38148ae36b7470f5e7c99dc8f0f3c6ece",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:39:13Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4286560,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/core/Game_GetEvent11.c",
+  "symbol": "Game_GetEvent11"
+ }
+}

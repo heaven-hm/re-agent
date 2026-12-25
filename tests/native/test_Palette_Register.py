@@ -17,4 +17,4 @@ def test_Palette_Register(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("Palette_Register", setup=setup)
+    h.check("Palette_Register", setup=setup, mem={0x00B00000: bytes(4)})

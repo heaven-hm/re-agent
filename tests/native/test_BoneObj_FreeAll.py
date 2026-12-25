@@ -17,4 +17,4 @@ def test_BoneObj_FreeAll(h) -> None:
                 out.append(0)
         return tuple(out)
 
-    h.check("BoneObj_FreeAll", setup=setup)
+    h.check("BoneObj_FreeAll", setup=setup, mem={0x00B00000: bytes(4)})

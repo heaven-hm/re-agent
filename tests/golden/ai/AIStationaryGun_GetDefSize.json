@@ -1,0 +1,336 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AIStationaryGun_GetDefSize-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "60000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "582ebae2695d6c00d023c720f40a5ef03957771f2ce1046ff992f05fa1cbeb83",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIStationaryGun_GetDefSize:0",
+    "test_node": "tests/native/test_AIStationaryGun_GetDefSize.py::test_AIStationaryGun_GetDefSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIStationaryGun_GetDefSize-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "60000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c76d9ab7c400f6b2243837f9d86a8587780ae5c7b0415fe5ce0f028d4b00d06b",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "01000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIStationaryGun_GetDefSize:1",
+    "test_node": "tests/native/test_AIStationaryGun_GetDefSize.py::test_AIStationaryGun_GetDefSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIStationaryGun_GetDefSize-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "60000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2773e14a1e475e8964e8a7d51879bf5fce3fc36d0de3a767a11f763a7ecb4789",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "60000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIStationaryGun_GetDefSize:2",
+    "test_node": "tests/native/test_AIStationaryGun_GetDefSize.py::test_AIStationaryGun_GetDefSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIStationaryGun_GetDefSize-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "60000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6b387dc7efb6d24b4e54a35dbdeb3595b4a0753358d66041e4ac0e32fece7a2b",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "ffffff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIStationaryGun_GetDefSize:3",
+    "test_node": "tests/native/test_AIStationaryGun_GetDefSize.py::test_AIStationaryGun_GetDefSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIStationaryGun_GetDefSize-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "60000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2a7ba296430624796b7f33cd69995bb421eeecfa71b9ad08accae9db9818fa22",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "00000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIStationaryGun_GetDefSize:4",
+    "test_node": "tests/native/test_AIStationaryGun_GetDefSize.py::test_AIStationaryGun_GetDefSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIStationaryGun_GetDefSize-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "60000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bf66f6fec64162fc2a9400ccb9f22c675270bbe0bb1ad23d8c2028dcd176e445",
+   "inputs": {
+    "args": [
+     33554448,
+     33554480
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 33554480,
+      "bytes": "ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIStationaryGun_GetDefSize:5",
+    "test_node": "tests/native/test_AIStationaryGun_GetDefSize.py::test_AIStationaryGun_GetDefSize"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "abb24810c400acc0c26455ada785d33a67a4b7d72e7fb968976d25999d17182c",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:35:10Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4651856,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "ai",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void AIStationaryGun_GetDefSize(void * task, int * size)",
+  "source": "src/ai/AIStationaryGun_GetDefSize.c",
+  "symbol": "AIStationaryGun_GetDefSize"
+ }
+}
