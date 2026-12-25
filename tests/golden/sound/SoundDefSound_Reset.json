@@ -1,0 +1,71 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SoundDefSound_Reset_writes_the_default_fields-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffff0000803f0000803f0000803f000000000000803f0000803f0000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000080bf0000000000000000ffffffffffffffffffffffffffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1ff7e28e00388a82566012d92fee282befbc15dd10c1e72d5fbb55be4c230fca",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SoundDefSound_Reset:0",
+    "test_node": "tests/native/test_SoundDefSound_Reset.py::test_SoundDefSound_Reset_writes_the_default_fields"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "15166659862a182f1593c721dbbd0a86050d97c69728925749414423449516c3",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-24T22:27:19Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "1e0a2fa37b5d7c6335a412425730fa6494bae4075ab3775d0a9089bbec91c41b",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@e2d1b9f45"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5146496,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "sound",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void SoundDefSound_Reset(SoundDefSound * soundDefSound)",
+  "source": "src/sound/SoundDefSound_Reset.c",
+  "symbol": "SoundDefSound_Reset"
+ }
+}
