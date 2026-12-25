@@ -4045,6 +4045,28 @@
    "test_node": "tests/igire/compmap_log_test.py::test_on_tab[16-0]",
    "test_result": "16 differential cases green against the US retail oracle on this head."
   },
+  "ComputerLog_Open": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "94b8994df",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_ComputerLog_Open.py::test_ComputerLog_Open_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 004688B0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x24 and name 0x53F6E4 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BDC98, then registers slot 0 (0x468920 ComputerLog_Create), slot 1 (0x488700 SubLevel_Run), slot 2 (0x468BB0 ComputerLog_Delete) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x468BC0 (ComputerLog_Draw). The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_ComputerLog_Open.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BDC98, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; these four only register handlers"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
+  },
   "ComputerLog_Shutdown": {
    "accepted": true,
    "fixture_provenance": "tests/igire/compmap_log_test.py seeds the task-type id 0x55 at 0x005BDC98 and its 0x30-byte entry at 0x00AF5EE0 + id*0x30 with used=1 and pooled=0 so the real TaskType_Free runs on our side; the entry is compared after the call.",
@@ -4363,6 +4385,28 @@
    "source_inspected": true,
    "test_node": "tests/native/test_ComputerObject_SetFlags.py::test_ComputerObject_SetFlags_returns_the_flags_it_stores",
    "test_result": "7 passed for the group at head 3e14df66a (2 cases here). Mutation A (body `return 0;`, mutant text re-read from src after `cmake --build`): all 7 cases in the group's five test files went red. Mutation B (plausible-but-wrong return, same on-disk re-read): all 7 cases red, including eax(src=02000010,retail=5A5A0007) and eax(src=02000010,retail=0000C0DE) when the body returned the object pointer.  Activation check after every mutation build (crew rule): all five stayed in build/gen/src_dispatch.c and none is named in build/gen/src_native_rejections.json, and each failure detail shows src=00000000 against a non-zero retail eax, so the mutated body executed natively instead of being refused by the bridge and falling back to guest code."
+  },
+  "ComputerObjectives_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "94b8994df",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_ComputerObjectives_Init.py::test_ComputerObjectives_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 00468E20 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x38 and name 0x53F700 to TaskType_New (0x401900) with pool_count 0 (leftover stack zero) and stores the type at 0x5BDD70, then registers slot 0 (0x468E90 ComputerObjectives_Create), slot 1 (0x488700 SubLevel_Run), slot 2 (0x4D3710 Task_Nothing) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x469110 (ComputerObjectives_Draw). The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_ComputerObjectives_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005BDD70, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; these four only register handlers"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
   },
   "ComputerStartup_Close": {
    "accepted": true,
@@ -6352,6 +6396,30 @@
    "test_node": "tests/native/test_Display_SetClearColor.py::test_Display_SetClearColor_returns_the_masked_red_channel",
    "test_result": "6 passed for the group at head 3fa2014fa (2 cases here). Mutation A (`return 0;`): both red. Mutation B (return red unmasked, `return red;`): measured in both fixture orders \u2014 with the ORIGINAL fixture the mutant is green on the 0x7F case and red only on 0x1234 (eax(src=00001234,retail=00000034)), so the reported 'second mutation is equivalent' was input-local, not a property of the function; with the STRENGTHENED 0xFFFFFF7F case both are red (eax(src=FFFFFF7F,retail=0000007F)). Activation check after every mutation build, read from the bridge's own records: the function is present in build/gen/src_dispatch.c and its source_file does not appear in build/gen/src_native_rejections.json, and the failure detail carries the mutant's own eax. (Substring-matching the rejections file is not a valid check here: it lists other natives' callees, and RenderMode_SetMethod appears in it only as a callee.) "
   },
+  "Display_Snapshot": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Display_Snapshot.py seeds globalData_0054233c (the snapshot primitive id) at 0x0054233C, passes destination 0x00B21000, and fakes Primitive_Draw (0x00497860) with no argument capture so the dispatch table is not dereferenced. The h.check case compares the snapshot global and the boundary effects against the US retail oracle.",
+   "limitations": [
+    "Primitive_Draw is faked with no argument capture, so the RenderNode stores (node+4 snapshot primitive, node+0xc destination) are not directly compared through the faked call: the node pointer is guest scratch on our side and a stack pointer in the oracle.",
+    "One destination argument is compared."
+   ],
+   "notes": "",
+   "observables": [
+    "eax (void return) versus retail",
+    "globalData_0054233c unchanged",
+    "the call to Primitive_Draw issued on both sides"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00491d80: 00491d80 sub esp, 0x10; 00491d83 call 0x491dd0; 00491d88 mov dword ptr [esp + 4], eax; 00491d8c mov eax, dword ptr [esp + 0x14]; 00491d90 lea ecx, [esp]; 00491d94 mov dword ptr [esp + 0xc], eax; 00491d98 push ecx; 00491d99 call 0x497860; 00491d9e add esp, 0x14; 00491da1 ret. The rewritten body backs the removed mixed stack array/scalar locals with guest scratch_alloc so the callees see guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-struct batch lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "Primitive_Draw is faked in the fixture; the native writes the RenderNode into guest scratch memory"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Display_Snapshot.py::test_Display_Snapshot_builds_render_node_and_calls_primitive_draw",
+   "test_result": "Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: removing the Primitive_Draw call reddened the case; the mutant was confirmed on disk and in the dispatch table (active 2660) before the run."
+  },
   "Display_UnsetMode": {
    "accepted": true,
    "fixture_provenance": "Seeds the display-enabled byte 0x005CA02D, method index 2 in 0x00542320, a fake handler 0x0048F530 at table slot 0x00A94E84+8 and mode pointer argument. A second case sets the enabled byte to zero.",
@@ -7732,6 +7800,28 @@
    "source_inspected": true,
    "test_node": "tests/native/test_GameMaterial_SetActive.py::test_GameMaterial_SetActive",
    "test_result": "1 differential case(s) passing against the Unicorn retail oracle at this branch head."
+  },
+  "GameScreen_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "94b8994df",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_GameScreen_Init.py::test_GameScreen_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 004851B0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x28 and name 0x540A80 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5C8A28, then registers slot 0 (0x485220 GameScreen_Create), slot 1 (0x488700 SubLevel_Run), slot 2 (0x4D3710 Task_Nothing) and the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424280 (MenuWindow_Draw). The decompiled body built three slot types from extraOutVar<<16 | global&0xffff and passed bare callbacks; the body now passes the 16-bit global and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_GameScreen_Init.py seeds the root type global 0x0054F928 to 0x0181 and the draw-event global 0x005488C8 to slot 7, then compares the type global 0x005C8A28, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0, 1, 2 and 7.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; these four only register handlers"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
   },
   "GameScreen_New": {
    "accepted": true,
@@ -10112,6 +10202,32 @@
    "source_inspected": true,
    "test_node": "tests/native/test_HumanAI_Send.py::test_HumanAI_Send_dispatches_message",
    "test_result": "1 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
+  },
+  "HumanAI_SendSimple": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_HumanAI_SendSimple.py seeds a 0x40-byte Task at 0x00B21000 with message type 2 at +0x1c, event slot 0x0053C922 = 0, and the event dispatch entry at 0x00A96AE8 to DiscardTerrain_Visit (0x0052C0B0), which sets 0x00B12BB8 to 1. The h.check case compares the task and dispatch regions and the handler's global write against the US retail oracle. HumanAI_Send executes a real handler on both sides rather than being faked, because fakes only replace guest-dispatch calls.",
+   "limitations": [
+    "The AIMessage contents built in guest scratch are not directly compared: the message pointer is guest scratch on our side and a stack pointer in the oracle, so the dispatched handler sees the pointer but the contents are only implied by the matching handler side effect.",
+    "eax is masked by the recorded ret-mask hold because retail returns the callee residual eax and no caller reads it.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "",
+   "observables": [
+    "eax held by tools/ret_mask_holds.txt (body returns the callee residual eax)",
+    "Task region unchanged",
+    "event dispatch table unchanged",
+    "DiscardTerrain_Visit global 0x00B12BB8 becomes 1"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450d80: 00450d80 sub esp, 0x1c; 00450d83 mov eax, dword ptr [esp + 0x24]; 00450d87 mov ecx, dword ptr [esp + 0x28]; 00450d8b mov dword ptr [esp], eax; 00450d8f xor eax, eax; 00450d91 mov dword ptr [esp + 0x18], eax; 00450d95 mov dword ptr [esp + 0x14], eax; 00450d99 mov dword ptr [esp + 0x10], eax; 00450d9d mov eax, dword ptr [esp + 0x20]; 00450da1 lea edx, [esp]; 00450da5 mov dword ptr [esp + 8], ecx; 00450da9 push edx; 00450daa push eax; 00450dab call 0x450d50; 00450db0 add esp, 0x24; 00450db3 ret. The rewritten body backs the removed mixed stack array/scalar locals with guest scratch_alloc so the callees see guest addresses.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-25",
+   "reviewer": "Particle-1 (Capy stack-struct batch lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "side_effects": [
+    "HumanAI_Send dispatches through the event table to DiscardTerrain_Visit, which writes globalData_00b12bb8 = 1"
+   ],
+   "source_inspected": true,
+   "test_node": "tests/native/test_HumanAI_SendSimple.py::test_HumanAI_SendSimple_builds_message_and_calls_humanai_send",
+   "test_result": "Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: removing the HumanAI_Send call reddened the case with mem@00B12BB8(src=00000000,retail=00000001); the mutant was confirmed on disk and in the dispatch table (active 2660) before the run."
   },
   "HumanCamera_CleanupList": {
    "accepted": true,
@@ -18525,6 +18641,28 @@
    "test_node": "tests/native/test_ShadowTask_Close.py::test_ShadowTask_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
   },
+  "Shadow_Open": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "94b8994df",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_Shadow_Open.py::test_Shadow_Open_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 004E0950 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x124 and name 0x548740 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x00A5E36C, pushes 0x4E09D0 (Shadow_MagicObjEnterHandler) and calls RigidDynCubeObj_GetEvent2 (0x4C56F0) before TaskType_SetHandler (0x401400), then registers slot 1 (0x4D3710 Task_Nothing) and slot 2 (0x4E09C0 Shadow_Delete) through TaskType_SetHandler2 (0x401530). The decompiled body dropped the enter callback and built the slot types from extraOutVar<<16 | global&0xffff; the body now passes the getter slot and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_Shadow_Open.py seeds the root type global 0x0054F928 to 0x0181 and the enter-event byte 0x00547F3E to slot 0x0C, then compares the type global 0x00A5E36C, the deterministic type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 0x0C, 1 and 2.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; these four only register handlers"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
+  },
   "SimpointObjContainer_SetAutoDelete": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_SimpointObjContainer_SetAutoDelete.py places the container at 0x00A00000 and 0x00B00000, sweeps the flag slot over 0, 1, 0x7F, 0x80, 0xFF, 0x100, 0x12345678 and 0xFFFFFFFF, and watches base+0x60; a third case seeds four bytes and asserts the neighbours are untouched.",
@@ -24385,56 +24523,6 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_World_Shutdown.py::test_World_Shutdown_unmaps_and_frees_the_world_slots",
    "test_result": "1 case passes; oracle_verified on the from-scratch build of this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: one TaskEvent_Free call dropped and one unmap argument changed."
-  },
-  "Display_Snapshot": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_Display_Snapshot.py seeds globalData_0054233c (the snapshot primitive id) at 0x0054233C, passes destination 0x00B21000, and fakes Primitive_Draw (0x00497860) with no argument capture so the dispatch table is not dereferenced. The h.check case compares the snapshot global and the boundary effects against the US retail oracle.",
-   "limitations": [
-    "Primitive_Draw is faked with no argument capture, so the RenderNode stores (node+4 snapshot primitive, node+0xc destination) are not directly compared through the faked call: the node pointer is guest scratch on our side and a stack pointer in the oracle.",
-    "One destination argument is compared."
-   ],
-   "notes": "",
-   "observables": [
-    "eax (void return) versus retail",
-    "globalData_0054233c unchanged",
-    "the call to Primitive_Draw issued on both sides"
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00491d80: 00491d80 sub esp, 0x10; 00491d83 call 0x491dd0; 00491d88 mov dword ptr [esp + 4], eax; 00491d8c mov eax, dword ptr [esp + 0x14]; 00491d90 lea ecx, [esp]; 00491d94 mov dword ptr [esp + 0xc], eax; 00491d98 push ecx; 00491d99 call 0x497860; 00491d9e add esp, 0x14; 00491da1 ret. The rewritten body backs the removed mixed stack array/scalar locals with guest scratch_alloc so the callees see guest addresses.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy stack-struct batch lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "side_effects": [
-    "Primitive_Draw is faked in the fixture; the native writes the RenderNode into guest scratch memory"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Display_Snapshot.py::test_Display_Snapshot_builds_render_node_and_calls_primitive_draw",
-   "test_result": "Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: removing the Primitive_Draw call reddened the case; the mutant was confirmed on disk and in the dispatch table (active 2660) before the run."
-  },
-  "HumanAI_SendSimple": {
-   "accepted": true,
-   "fixture_provenance": "tests/native/test_HumanAI_SendSimple.py seeds a 0x40-byte Task at 0x00B21000 with message type 2 at +0x1c, event slot 0x0053C922 = 0, and the event dispatch entry at 0x00A96AE8 to DiscardTerrain_Visit (0x0052C0B0), which sets 0x00B12BB8 to 1. The h.check case compares the task and dispatch regions and the handler's global write against the US retail oracle. HumanAI_Send executes a real handler on both sides rather than being faked, because fakes only replace guest-dispatch calls.",
-   "limitations": [
-    "The AIMessage contents built in guest scratch are not directly compared: the message pointer is guest scratch on our side and a stack pointer in the oracle, so the dispatched handler sees the pointer but the contents are only implied by the matching handler side effect.",
-    "eax is masked by the recorded ret-mask hold because retail returns the callee residual eax and no caller reads it.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
-   ],
-   "notes": "",
-   "observables": [
-    "eax held by tools/ret_mask_holds.txt (body returns the callee residual eax)",
-    "Task region unchanged",
-    "event dispatch table unchanged",
-    "DiscardTerrain_Visit global 0x00B12BB8 becomes 1"
-   ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00450d80: 00450d80 sub esp, 0x1c; 00450d83 mov eax, dword ptr [esp + 0x24]; 00450d87 mov ecx, dword ptr [esp + 0x28]; 00450d8b mov dword ptr [esp], eax; 00450d8f xor eax, eax; 00450d91 mov dword ptr [esp + 0x18], eax; 00450d95 mov dword ptr [esp + 0x14], eax; 00450d99 mov dword ptr [esp + 0x10], eax; 00450d9d mov eax, dword ptr [esp + 0x20]; 00450da1 lea edx, [esp]; 00450da5 mov dword ptr [esp + 8], ecx; 00450da9 push edx; 00450daa push eax; 00450dab call 0x450d50; 00450db0 add esp, 0x24; 00450db3 ret. The rewritten body backs the removed mixed stack array/scalar locals with guest scratch_alloc so the callees see guest addresses.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (Capy stack-struct batch lane; AGENTS.md section 11 evidence inspected against US retail)",
-   "side_effects": [
-    "HumanAI_Send dispatches through the event table to DiscardTerrain_Visit, which writes globalData_00b12bb8 = 1"
-   ],
-   "source_inspected": true,
-   "test_node": "tests/native/test_HumanAI_SendSimple.py::test_HumanAI_SendSimple_builds_message_and_calls_humanai_send",
-   "test_result": "Dedicated differential case green against the US retail oracle at the batch head. Mutation evidence: removing the HumanAI_Send call reddened the case with mem@00B12BB8(src=00000000,retail=00000001); the mutant was confirmed on disk and in the dispatch table (active 2660) before the run."
   }
  },
  "reviewed_at": "2026-12-25",
