@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Game_GetEvent1-0",
+   "expected": {
+    "eax": 90,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "005a00000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b49193b9b27d3c1ec7c53487b01b873d9987aaf3a116a0bb105bb0f467136c1a",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5477696,
+      "bytes": "005a00000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Game_GetEvent1:0",
+    "test_node": "tests/native/test_Game_GetEvent1.py::test_Game_GetEvent1"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "1022831fc49daceb6d1ec743bccf978573d5f0a1a3007731e53dfe1dbfb17006",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:39:13Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4286432,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/core/Game_GetEvent1.c",
+  "symbol": "Game_GetEvent1"
+ }
+}

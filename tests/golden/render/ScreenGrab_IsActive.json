@@ -1,0 +1,363 @@
+{
+ "cases": [
+  {
+   "case_id": "test_ScreenGrab_IsActive-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "00"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d36eff465fe98807bedcaca7c70f524766702fc810428b939e02babf1d706b9a",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "00"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ScreenGrab_IsActive:0",
+    "test_node": "tests/native/test_ScreenGrab_IsActive.py::test_ScreenGrab_IsActive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ScreenGrab_IsActive-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "00"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3415dd5dfd6299e4e103e24563a5d4d56e613d9a3a8676a86244c4380da3fb49",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "00"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ScreenGrab_IsActive:1",
+    "test_node": "tests/native/test_ScreenGrab_IsActive.py::test_ScreenGrab_IsActive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ScreenGrab_IsActive-2",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "01"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1e1fb4afadb7071c12a924a2fc57c1b699aad8f3ca98c1aec81bdefd3f58815e",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "01"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ScreenGrab_IsActive:2",
+    "test_node": "tests/native/test_ScreenGrab_IsActive.py::test_ScreenGrab_IsActive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ScreenGrab_IsActive-3",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "01"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3f519cfae4991ea60cf9586cabddb815c9c1ea4658ba1879fc2c354a4085b316",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "01"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ScreenGrab_IsActive:3",
+    "test_node": "tests/native/test_ScreenGrab_IsActive.py::test_ScreenGrab_IsActive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ScreenGrab_IsActive-4",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "80"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3d5a19c33b6a208840eea7be8c8a8d8597a1dc0ff8c3cd4954a372e063d3e972",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "80"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ScreenGrab_IsActive:4",
+    "test_node": "tests/native/test_ScreenGrab_IsActive.py::test_ScreenGrab_IsActive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ScreenGrab_IsActive-5",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "00"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "970b2a8055befb8492d656aeec3d81a756cb0e4f9f28fc076c3b95c1e4b5a206",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "00"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ScreenGrab_IsActive:5",
+    "test_node": "tests/native/test_ScreenGrab_IsActive.py::test_ScreenGrab_IsActive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_ScreenGrab_IsActive-6",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "ff"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0335671feb793d4639281b19ff695087bbadf0aebe85927793d522bb79ac46f2",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10947674,
+      "bytes": "ff"
+     },
+     {
+      "addr": 10947675,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "ScreenGrab_IsActive:6",
+    "test_node": "tests/native/test_ScreenGrab_IsActive.py::test_ScreenGrab_IsActive"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "b366005356748c5a0b197716ee85f77190c81663a044bd794ec7aac86fc8da80",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:51:41Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5171520,
+  "arg_is_ptr": [],
+  "module": "render",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/render/ScreenGrab_IsActive.c",
+  "symbol": "ScreenGrab_IsActive"
+ }
+}

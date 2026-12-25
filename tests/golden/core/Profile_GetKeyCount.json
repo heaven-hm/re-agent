@@ -1,0 +1,75 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Profile_GetKeyCount-0",
+   "expected": {
+    "eax": 7,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12331196,
+      "bytes": "07000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "db3f3d77f3f8115b64c1f24b50949a6f4a02b4ff2b921bc7841a10bb6abc1634",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 12329860,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 12331196,
+      "bytes": "07000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Profile_GetKeyCount:0",
+    "test_node": "tests/native/test_Profile_GetKeyCount.py::test_Profile_GetKeyCount"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "b598058ec7abedc7099ce64525ccb5a8f70bf1b1dd4a932320c6df0c420ea79c",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:40:01Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4219360,
+  "arg_is_ptr": [],
+  "module": "core",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/Profile_GetKeyCount.c",
+  "symbol": "Profile_GetKeyCount"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "cases": [
+  {
+   "case_id": "test_OffscreenBuffer_DeAllocPalette-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10997448,
+      "bytes": "ff00ffffffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "437ac85e3d54cd4cb451dbc031ca1660556f9ba862da155733d6fcc2e950eedd",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 10997448,
+      "bytes": "ffffffffffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "OffscreenBuffer_DeAllocPalette:0",
+    "test_node": "tests/native/test_OffscreenBuffer_DeAllocPalette.py::test_OffscreenBuffer_DeAllocPalette"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "48e075e22cb90ec6dc26c43da91ea85dd9937b47b28b28c04678cb4eb1e77f92",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:51:28Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5291792,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "render",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void OffscreenBuffer_DeAllocPalette(Palette *palette2)",
+  "source": "src/render/OffscreenBuffer_DeAllocPalette.c",
+  "symbol": "OffscreenBuffer_DeAllocPalette"
+ }
+}

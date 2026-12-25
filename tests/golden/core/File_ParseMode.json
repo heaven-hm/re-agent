@@ -1,0 +1,251 @@
+{
+ "cases": [
+  {
+   "case_id": "test_File_ParseMode_first_entry-0",
+   "expected": {
+    "eax": 11,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5458544,
+      "bytes": "0b00000016000000"
+     },
+     {
+      "addr": 5533444,
+      "bytes": "0010b0000011b00000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "73696e676c6500"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "73696e676c6500"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "6d756c746900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1a713c0b78c5c8ab4b6e2973d357ba407462ae9b524116122ff53f7ea162a6e2",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 5458544,
+      "bytes": "0b00000016000000"
+     },
+     {
+      "addr": 5533444,
+      "bytes": "0010b0000011b00000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "73696e676c6500"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "73696e676c6500"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "6d756c746900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "File_ParseMode:0",
+    "test_node": "tests/native/test_File_ParseMode.py::test_File_ParseMode_first_entry"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_File_ParseMode_second_entry-1",
+   "expected": {
+    "eax": 22,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5458544,
+      "bytes": "0b00000016000000"
+     },
+     {
+      "addr": 5533444,
+      "bytes": "0010b0000011b00000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "6d756c746900"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "73696e676c6500"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "6d756c746900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "77167ba71c8d19274ce5249f0a74ebdd35056459ce5fa4093d0fd6bbf02656fc",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 5458544,
+      "bytes": "0b00000016000000"
+     },
+     {
+      "addr": 5533444,
+      "bytes": "0010b0000011b00000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "6d756c746900"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "73696e676c6500"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "6d756c746900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "File_ParseMode:1",
+    "test_node": "tests/native/test_File_ParseMode.py::test_File_ParseMode_second_entry"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_File_ParseMode_no_match-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5458544,
+      "bytes": "0b00000016000000"
+     },
+     {
+      "addr": 5533444,
+      "bytes": "0010b0000011b00000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "6f7468657200"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "73696e676c6500"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "6d756c746900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b3193125dd3b6001e0aa9832009e3387d0b115deb3a9ac4bd30bd87eaad6e098",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 5458544,
+      "bytes": "0b00000016000000"
+     },
+     {
+      "addr": 5533444,
+      "bytes": "0010b0000011b00000000000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "6f7468657200"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "73696e676c6500"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "6d756c746900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "File_ParseMode:2",
+    "test_node": "tests/native/test_File_ParseMode.py::test_File_ParseMode_no_match"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "2bae22e6a27960d64fc97c020f6f7b1192804f762ed8441ad2163205178bd1d3",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T06:55:48Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "b7b7e1abb0b613c31c81b40dc0dae18d74dacf4a3cfdcbd9f0ce0de04eb98127",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@16a4ddbc6"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4920864,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/File_ParseMode.c",
+  "symbol": "File_ParseMode"
+ }
+}

@@ -1,0 +1,305 @@
+{
+ "cases": [
+  {
+   "case_id": "test_File_FindLoaded[1]-0",
+   "expected": {
+    "eax": 33554528,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9714032,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "0000aaaa"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 33554556,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "88776655"
+     },
+     {
+      "addr": 33554636,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "ccbbaa99"
+     },
+     {
+      "addr": 33554716,
+      "bytes": "efbeadde"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f53b4f198d1bc575bb439e9aa301fe7944929a9f419a614d3d6a887415f6cae0",
+   "inputs": {
+    "args": [
+     287454020
+    ],
+    "mem": [
+     {
+      "addr": 9714032,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "0000aaaa"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 33554556,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "88776655"
+     },
+     {
+      "addr": 33554636,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "ccbbaa99"
+     },
+     {
+      "addr": 33554716,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "File_FindLoaded:0",
+    "test_node": "tests/native/test_File_FindLoaded.py::test_File_FindLoaded[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_File_FindLoaded[2]-1",
+   "expected": {
+    "eax": 33554608,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 9714032,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "0000aaaa"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 33554556,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "88776655"
+     },
+     {
+      "addr": 33554636,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "ccbbaa99"
+     },
+     {
+      "addr": 33554716,
+      "bytes": "efbeadde"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "63704a2a20293138ea814ff234ac91b7079f10b2299b7e8ef9c3a93d47b832df",
+   "inputs": {
+    "args": [
+     1432778632
+    ],
+    "mem": [
+     {
+      "addr": 9714032,
+      "bytes": "10000002"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "60000002"
+     },
+     {
+      "addr": 33554472,
+      "bytes": "0000aaaa"
+     },
+     {
+      "addr": 33554476,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554528,
+      "bytes": "b0000002"
+     },
+     {
+      "addr": 33554552,
+      "bytes": "44332211"
+     },
+     {
+      "addr": 33554556,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554608,
+      "bytes": "00010002"
+     },
+     {
+      "addr": 33554632,
+      "bytes": "88776655"
+     },
+     {
+      "addr": 33554636,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 33554688,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 33554712,
+      "bytes": "ccbbaa99"
+     },
+     {
+      "addr": 33554716,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "File_FindLoaded:1",
+    "test_node": "tests/native/test_File_FindLoaded.py::test_File_FindLoaded[2]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "cd7c58ffc4589a7ec4b6a85f6bd4e0aaabee03ae28b5c485fcf0348ea24ce2fb",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:38:45Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4922000,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "core",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/core/File_FindLoaded.c",
+  "symbol": "File_FindLoaded"
+ }
+}

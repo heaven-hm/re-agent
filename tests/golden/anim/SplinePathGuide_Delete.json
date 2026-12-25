@@ -1,0 +1,279 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SplinePathGuide_Delete-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11024224,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "00000000080000000001b00000eeffc000eeffc000eeffc000eeffc000eeffc000eeffc000eeffc0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "745eb21dbba263ee23f28e8047e9bd2ab077660160bfbfb86bf75820048730ce",
+   "inputs": {
+    "args": [
+     11534592
+    ],
+    "mem": [
+     {
+      "addr": 11024224,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "01000000080000000001b00000eeffc000eeffc000eeffc000eeffc000eeffc000eeffc000eeffc0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplinePathGuide_Delete:0",
+    "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplinePathGuide_Delete-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11024224,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "01000000080000000002b0000001b00000eeffc000eeffc000eeffc000eeffc000eeffc000eeffc0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a6ab9f4f34a4b27a2598e8f48d4bc1df507f394ccc2d0aed06deff77e9ae7ede",
+   "inputs": {
+    "args": [
+     11534592
+    ],
+    "mem": [
+     {
+      "addr": 11024224,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "02000000080000000002b0000001b00000eeffc000eeffc000eeffc000eeffc000eeffc000eeffc0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplinePathGuide_Delete:1",
+    "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplinePathGuide_Delete-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11024224,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "01000000080000000002b0000002b00000eeffc000eeffc000eeffc000eeffc000eeffc000eeffc0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a97e678893ea15946da000ffbe40a727bb29b6991f918e05db14982cccb18624",
+   "inputs": {
+    "args": [
+     11534592
+    ],
+    "mem": [
+     {
+      "addr": 11024224,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "02000000080000000001b0000002b00000eeffc000eeffc000eeffc000eeffc000eeffc000eeffc0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplinePathGuide_Delete:2",
+    "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplinePathGuide_Delete-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11024224,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "02000000080000000002b0000003b0000001b00000eeffc000eeffc000eeffc000eeffc000eeffc0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e86c3fbafbd7c576296be257f8d0277f0ef65d170d66cf599d9376b1348351fb",
+   "inputs": {
+    "args": [
+     11534592
+    ],
+    "mem": [
+     {
+      "addr": 11024224,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "03000000080000000002b0000003b0000001b00000eeffc000eeffc000eeffc000eeffc000eeffc0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplinePathGuide_Delete:3",
+    "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SplinePathGuide_Delete-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11024224,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "03000000080000000002b0000004b0000003b0000004b00000eeffc000eeffc000eeffc000eeffc0"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fa185008bbaad9f7c8394693f339d3610eae07ab1a26614b09dd8e855b3c218b",
+   "inputs": {
+    "args": [
+     11534592
+    ],
+    "mem": [
+     {
+      "addr": 11024224,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534336,
+      "bytes": "04000000080000000002b0000001b0000003b0000004b00000eeffc000eeffc000eeffc000eeffc0"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SplinePathGuide_Delete:4",
+    "test_node": "tests/native/test_SplinePathGuide_Delete.py::test_SplinePathGuide_Delete"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "9f803bf6586efdeddf2fd7a935c8862955311e487956b1dca1c278d748f45423",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:36:36Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5353104,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "anim",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void SplinePathGuide_Delete(SplinePathGuide * splinePathGuide)",
+  "source": "src/anim/SplinePathGuide_Delete.c",
+  "symbol": "SplinePathGuide_Delete"
+ }
+}
