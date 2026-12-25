@@ -5,7 +5,7 @@
  * Module    : sound
  * Signature : void SoundSysDefParent_Create(SoundSysDef * soundSysDef, const char * text)
  * Evidence  : CFG gate PASS, structural score 1.0, confidence 5/6
- * Naming    : reference-verified-callgraph (callgraph)
+ * Naming    : reference-placeholder-resolution (callgraph)
  * Target    : IGI.EXE, US retail v1.0
  * Binary    : SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01
  *
@@ -17,36 +17,35 @@
 
 void SoundSysDefParent_Create(SoundSysDef * soundSysDef, const char * text)
 {
-  int32_t data = (int32_t)igi_guest_addr((const void *)(soundSysDef));
-  char * path = (char *)igi_ptr((uintptr_t)(text));
-  char charValue1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-  char * charPtr4;
-  char * charPtr5;
+  rt_native_method_enter(0x004E6000u, "SoundSysDefParent_Create", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundSysDef)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)));
+  uint32_t data = igi_addr(((const void *)igi_ptr((uintptr_t)((soundSysDef)))));
+  uint32_t source = igi_addr(((const void *)igi_ptr((uintptr_t)((text)))));
+  uint32_t remaining = 0xffffffffu;
+  uint32_t scan = source;
+  uint32_t length;
+  uint32_t from;
+  uint32_t to;
+  uint32_t index;
+  uint8_t value;
 
-  uintValue2 = 0xffffffff;
   do {
-    charPtr4 = path;
-    if (uintValue2 == 0) break;
-    uintValue2 = uintValue2 - 1;
-    charPtr4 = path + 1;
-    charValue1 = *path;
-    path = charPtr4;
-  } while (charValue1 != '\0');
-  uintValue2 = ~uintValue2;
-  charPtr4 = charPtr4 - uintValue2;
-  charPtr5 = (char *)(data + 0x20);
-  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *(uint32_t *)charPtr5 = *(uint32_t *)charPtr4;
-    charPtr4 = charPtr4 + 4;
-    charPtr5 = charPtr5 + 4;
+    if (remaining == 0) break;
+    remaining = remaining - 1;
+    value = *(const uint8_t *)igi_ptr((uintptr_t)scan);
+    scan = scan + 1;
+  } while (value != 0);
+  length = ~remaining;
+  from = scan - length;
+  to = data + 0x20;
+  for (index = length >> 2; index != 0; index = index - 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)to) = *(const uint32_t *)igi_ptr((uintptr_t)from);
+    from = from + 4;
+    to = to + 4;
   }
-  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
-    *charPtr5 = *charPtr4;
-    charPtr4 = charPtr4 + 1;
-    charPtr5 = charPtr5 + 1;
+  for (index = length & 3; index != 0; index = index - 1) {
+    *(uint8_t *)igi_ptr((uintptr_t)to) = *(const uint8_t *)igi_ptr((uintptr_t)from);
+    from = from + 1;
+    to = to + 1;
   }
   return;
-
 }

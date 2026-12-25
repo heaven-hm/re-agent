@@ -17,37 +17,36 @@
 
 void WeaponConfigContainer_Create(WeaponConfigContainer * weaponConfigContainer)
 {
-  int32_t count = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((weaponConfigContainer)))));
-  char charValue1;
-  uint32_t uintValue2;
-  uint32_t uintValue3;
-  char * charPtr4;
-  char * charPtr5;
+  rt_native_method_enter(0x00407B50u, "WeaponConfigContainer_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(weaponConfigContainer)));
+  uint32_t container = igi_addr(((const void *)igi_ptr((uintptr_t)((weaponConfigContainer)))));
+  uint32_t source = 0x005690F0u;
+  uint32_t remaining = 0xffffffffu;
+  uint32_t scan = source;
+  uint32_t length;
+  uint32_t from;
+  uint32_t to;
+  uint32_t index;
+  uint8_t value;
 
-  *((uint8_t *)igi_ptr((uintptr_t)((count + 0x20)))) = 0;
-  uintValue2 = 0xffffffff;
-  charPtr4 = (char *)&globalData_005690f0;
+  *(uint8_t *)igi_ptr((uintptr_t)(container + 0x20)) = 0;
   do {
-    charPtr5 = charPtr4;
-    if (uintValue2 == 0) break;
-    uintValue2 = uintValue2 - 1;
-    charPtr5 = charPtr4 + 1;
-    charValue1 = *charPtr4;
-    charPtr4 = charPtr5;
-  } while (charValue1 != '\0');
-  uintValue2 = ~uintValue2;
-  charPtr4 = charPtr5 - uintValue2;
-  charPtr5 = ((char *)igi_ptr((uintptr_t)((count + 0x21))));
-  for (uintValue3 = uintValue2 >> 2; uintValue3 != 0; uintValue3 = uintValue3 - 1) {
-    *((uint32_t *)igi_ptr((uintptr_t)(charPtr5))) = *((uint32_t *)igi_ptr((uintptr_t)(charPtr4)));
-    charPtr4 = charPtr4 + 4;
-    charPtr5 = charPtr5 + 4;
+    if (remaining == 0) break;
+    remaining = remaining - 1;
+    value = *(const uint8_t *)igi_ptr((uintptr_t)scan);
+    scan = scan + 1;
+  } while (value != 0);
+  length = ~remaining;
+  from = scan - length;
+  to = container + 0x21;
+  for (index = length >> 2; index != 0; index = index - 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)to) = *(const uint32_t *)igi_ptr((uintptr_t)from);
+    from = from + 4;
+    to = to + 4;
   }
-  for (uintValue2 = uintValue2 & 3; uintValue2 != 0; uintValue2 = uintValue2 - 1) {
-    *charPtr5 = *charPtr4;
-    charPtr4 = charPtr4 + 1;
-    charPtr5 = charPtr5 + 1;
+  for (index = length & 3; index != 0; index = index - 1) {
+    *(uint8_t *)igi_ptr((uintptr_t)to) = *(const uint8_t *)igi_ptr((uintptr_t)from);
+    from = from + 1;
+    to = to + 1;
   }
   return;
-
 }
