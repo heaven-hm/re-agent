@@ -1,0 +1,327 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Gun_ReadZoomArg_stores_the_zoom_tangent_from_the_script_argument-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "01000000000000000a0000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0100000000000000fdffffff0000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534400,
+      "bytes": "01000000000000003c0000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0000b0002000b0004000b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "03000000000000000001b000"
+     },
+     {
+      "addr": 11534656,
+      "bytes": "000000002001b0000000000000000000"
+     },
+     {
+      "addr": 11534688,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0010b1002001b00001000000"
+     },
+     {
+      "addr": 11603968,
+      "bytes": "422db33d"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c7e9ac1e94a51b28f35f131840a4a3f540194909a791a6e24f852f29badab432",
+   "inputs": {
+    "args": [
+     0,
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "01000000000000000a0000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0100000000000000fdffffff0000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534400,
+      "bytes": "01000000000000003c0000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0000b0002000b0004000b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "03000000000000000001b000"
+     },
+     {
+      "addr": 11534656,
+      "bytes": "000000002001b0000000000000000000"
+     },
+     {
+      "addr": 11534688,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0010b1002001b00000000000"
+     },
+     {
+      "addr": 11603968,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_ReadZoomArg:0",
+    "test_node": "tests/native/test_Gun_ReadZoomArg.py::test_Gun_ReadZoomArg_stores_the_zoom_tangent_from_the_script_argument"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Gun_ReadZoomArg_stores_the_zoom_tangent_from_the_script_argument-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0100000000000000080000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "01000000000000000001b000"
+     },
+     {
+      "addr": 11534656,
+      "bytes": "000000002001b0000000000000000000"
+     },
+     {
+      "addr": 11534688,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0010b1002001b00001000000"
+     },
+     {
+      "addr": 11603968,
+      "bytes": "ca358f3d"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "86daf7bbfda7bdd63bd86b8a3d50ca6715a28780d773bd5b623428aaf2ed7352",
+   "inputs": {
+    "args": [
+     0,
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0100000000000000080000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0000b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "01000000000000000001b000"
+     },
+     {
+      "addr": 11534656,
+      "bytes": "000000002001b0000000000000000000"
+     },
+     {
+      "addr": 11534688,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0010b1002001b00000000000"
+     },
+     {
+      "addr": 11603968,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_ReadZoomArg:1",
+    "test_node": "tests/native/test_Gun_ReadZoomArg.py::test_Gun_ReadZoomArg_stores_the_zoom_tangent_from_the_script_argument"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Gun_ReadZoomArg_stores_the_zoom_tangent_from_the_script_argument-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0100000000000000f4ffffff0000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0100000000000000900100000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0000b0002000b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "02000000000000000001b000"
+     },
+     {
+      "addr": 11534656,
+      "bytes": "000000002001b0000000000000000000"
+     },
+     {
+      "addr": 11534688,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0010b1002001b00001000000"
+     },
+     {
+      "addr": 11603968,
+      "bytes": "e440d7bd"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ef2d41a179c7387d3ed9f139ff6f8830c8586b0d6e5d73ecbb67042fd38ba94b",
+   "inputs": {
+    "args": [
+     0,
+     11599872
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "0100000000000000f4ffffff0000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534368,
+      "bytes": "0100000000000000900100000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11534592,
+      "bytes": "0000b0002000b000"
+     },
+     {
+      "addr": 11534624,
+      "bytes": "02000000000000000001b000"
+     },
+     {
+      "addr": 11534656,
+      "bytes": "000000002001b0000000000000000000"
+     },
+     {
+      "addr": 11534688,
+      "bytes": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a"
+     },
+     {
+      "addr": 11599872,
+      "bytes": "0010b1002001b00000000000"
+     },
+     {
+      "addr": 11603968,
+      "bytes": "a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Gun_ReadZoomArg:2",
+    "test_node": "tests/native/test_Gun_ReadZoomArg.py::test_Gun_ReadZoomArg_stores_the_zoom_tangent_from_the_script_argument"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a597ea706a2edb25eef888a1b0c4766b7b655fcfacc7edc86059622a27e8a021",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T06:52:20Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "312c0866a4f7023b3f36d4e5780364bd96a51ab5b0b7e5d49aa93fe5ac528a70",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@751c10932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4666096,
+  "arg_is_ptr": [
+   0,
+   1
+  ],
+  "module": "weapon",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Gun_ReadZoomArg(void * dataPtr, WeaponInitArgs * weaponInitArgs)",
+  "source": "src/weapon/Gun_ReadZoomArg.c",
+  "symbol": "Gun_ReadZoomArg"
+ }
+}

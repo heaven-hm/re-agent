@@ -899,3 +899,6 @@ PhysicsObjType_Find	0x004EE140	cdecl	jmp at 0x004EE188 -- the function returns t
 Asm_Unescape	0x004BB110	cdecl	jmp at 0x004BB147 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 WeaponConfigContainer_Create	0x00407B50	cdecl	ret at 0x00407B81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 SoundSysDefParent_Create	0x004E6000	cdecl	ret at 0x004E602C -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Gun_ReadZoomArg	0x004732F0	cdecl	c3 at 0x00473329 -- `ret` with no immediate, cdecl
+Binocular_ParseArg	0x00470CE0	cdecl	c3 at 0x00470D67 -- `ret` with no immediate, cdecl
+PolyList_Render	0x0049A3C0	cdecl	c3 at 0x0049A42D -- `ret` with no immediate, cdecl

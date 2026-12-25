@@ -155,3 +155,7 @@
 0x004F7C20 RainObj_IsCameraCellVisible src/fx/RainObj_IsCameraCellVisible.c  # x87: fld m32, fmul m32, fstp m32, fabs, fcompp, fnstsw
 0x0052E180 WaterMesh_Light src/fx/WaterMesh_Light.c  # x87: fld m32, fmul m32, fst m32, fstp m32, fcomp m32, fdivr, fsqrt, faddp, fnstsw
 0x00429EF0 Missile_CopyParts src/vehicle/Missile_CopyParts.c  # x87: fld m32, fchs, fstp m32
+# --- x87 float batch 18 (2026-12-25) ---
+0x004732F0 Gun_ReadZoomArg src/weapon/Gun_ReadZoomArg.c  # x87: fild m32, fmul m32, fptan, fstp st, fstp m32
+0x00470CE0 Binocular_ParseArg src/camera/Binocular_ParseArg.c  # x87: fild m32, fmul m32, fptan, fstp st, fstp m32
+0x0049A3C0 PolyList_Render src/render/PolyList_Render.c  # x87: fld m64, fsub m64, fld m32, fmul, faddp, fstp m32
