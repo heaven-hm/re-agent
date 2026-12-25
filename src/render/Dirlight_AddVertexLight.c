@@ -20,15 +20,15 @@ void Dirlight_AddVertexLight(Dirlight * dirlight, VertexLightArg * vertexLightAr
   rt_native_method_enter(0x00526150u, "Dirlight_AddVertexLight", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dirlight)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vertexLightArg)));
   uint32_t light = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((dirlight)))));
   uint32_t arg = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((vertexLightArg)))));
-  uint32_t arg1 = *(uint32_t *)igi_ptr((uintptr_t)(arg + 4u));
-  uint32_t base = *(uint32_t *)igi_ptr((uintptr_t)(arg1 + 0xc8u));
+  uint32_t light_context = *(uint32_t *)igi_ptr((uintptr_t)(arg + 4u));
+  uint32_t base = *(uint32_t *)igi_ptr((uintptr_t)(light_context + 0xc8u));
   uint32_t index = *(uint32_t *)igi_ptr((uintptr_t)arg);
   uint32_t entry = base + index * 12u + 4u;
   uint32_t count = *(uint32_t *)igi_ptr((uintptr_t)(entry + 8u));
   __typeof__(0.0L) color_x = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(light + 0x30u)));
   __typeof__(0.0L) color_y = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(light + 0x34u)));
   __typeof__(0.0L) color_z = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(light + 0x38u)));
-  uint32_t model = *(uint32_t *)igi_ptr((uintptr_t)(arg1 + 0x88u));
+  uint32_t model = *(uint32_t *)igi_ptr((uintptr_t)(light_context + 0x88u));
   __typeof__(0.0L) factor = (__typeof__(0.0L))igi_bits_float(*(uint32_t *)igi_ptr((uintptr_t)(model + 8u))) *
                             (__typeof__(0.0L))(__typeof__(0.0f))0.00024414062;
 
