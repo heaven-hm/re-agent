@@ -1563,49 +1563,29 @@
    "test_node": "tests/native/test_AmbientArea_New.py::test_AmbientArea_New_returns_the_task_it_allocated",
    "test_result": "1 dedicated differential case green against the US retail oracle on this head."
   },
-  "AmbientArea_Set": {
-   "accepted": true,
-   "fixture_provenance": "Seeds a 0x100-byte ambient area and distinct position, size, matrix and sound-name inputs; watches the whole area.",
-   "limitations": [
-    "Single non-empty sound name."
-   ],
-   "notes": "",
-   "observables": [
-    "copied fields at +0x20, +0x38, +0x50 and +0x94",
-    "return and ABI state"
-   ],
-   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_AmbientArea_Set.py::test_AmbientArea_Set_copies_vectors_matrix_and_sound_name",
-   "test_result": ""
-  },
   "AmmoList_Add": {
    "accepted": true,
-   "fixture_provenance": "tests/native/test_AmmoList_Add.py seeds an AmmoList buffer (dword count then 3-dword entries of item id, count and limit) in three states (empty, two entries with one limit -1, one entry at its limit) and sweeps four (item, amount) pairs per list: a match, a negative amount, a new id and an amount above the limit.",
+   "fixture_provenance": "tests/native/test_AmmoList_Add.py seeds a list with one entry and checks four cases: a new item appended, an existing item topped up, an amount clamped to a limit, and a negative amount reset to zero.",
    "limitations": [
-    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    "Only two entries are ever in the list; a full list is not swept."
    ],
-   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal2 = ptrVal3 + 1); the index rewrite clears that without changing behaviour.",
+   "notes": "The decompiled body indexed a host pointer directly; the rewrite keeps every offset in guest space through igi_ptr.",
    "observables": [
-    "the whole seeded AmmoList buffer for byte for byte versus retail",
-    "the return (eax) versus retail",
-    "eflags after the call (not compared by the harness)"
+    "eax versus retail for all four cases",
+    "the whole ammo list region (count, ids, amounts, limits), byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047CE00: the body was rewritten from the decompiled pointer walk (ptrVal2 = ptrVal3 + 1) to entry indices over the host-mapped list: find the entry whose id matches, add the amount to its count, append a new entry and bump the count when the id is absent, then clamp - a limit other than -1 turns a negative count into 0 and caps a count at the limit.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047CE00: scan the ammo list's entries (three dwords each: item id, amount, limit) for the requested id after the count at offset 0; append an entry when absent, otherwise add to its amount, then clamp the amount against the limit unless the limit is -1 (reset to 0 when the amount is negative, cap at the limit when it exceeds it).",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewer": "Particle-1 (AI agent, Capy) - x87 ledger lane",
    "side_effects": [
-    "the matching entry count or a new entry plus the list count are written into the list buffer"
+    "increments the list count when appending a new entry",
+    "writes the entry's amount, clamped against its limit"
    ],
    "source_inspected": true,
-   "test_node": "tests/native/test_AmmoList_Add.py::test_AmmoList_Add",
-   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+   "test_node": "tests/native/test_AmmoList_Add.py::test_AmmoList_Add_appends_new_item",
+   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
   "AmmoList_Find": {
    "accepted": true,
@@ -1632,27 +1612,27 @@
   },
   "AmmoList_SetLimit": {
    "accepted": true,
-   "fixture_provenance": "tests/native/test_AmmoList_SetLimit.py seeds an AmmoList buffer in the same three states and sweeps four (item, limit) pairs per list: an update of an existing entry, a limit below the current count, a limit of -1 and a new id.",
+   "fixture_provenance": "tests/native/test_AmmoList_SetLimit.py seeds a list with one entry and checks four cases: a new entry, an existing entry clamped down, an unlimited (-1) limit, and a negative amount reset to zero.",
    "limitations": [
-    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
-    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    "A newly appended entry's amount is left as the seeded zero rather than being swept across values."
    ],
-   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (ptrVal2 = ptrVal3 + 2); the index rewrite clears that without changing behaviour.",
+   "notes": "The rewrite replaces the host-pointer indexing with guest-address access through igi_ptr.",
    "observables": [
-    "the whole seeded AmmoList buffer for byte for byte versus retail",
-    "the return (eax) versus retail",
-    "eflags after the call (not compared by the harness)"
+    "eax versus retail for all four cases",
+    "the whole ammo list region (count, ids, amounts, limits), byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
    ],
-   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047CE70: the body was rewritten from the decompiled pointer walk (ptrVal2 = ptrVal3 + 2) to entry indices: store the limit into the matching entry or append an entry with the id and limit, then clamp - with a limit other than -1 a negative count becomes 0 and a count above the limit becomes the limit.",
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0047CE70: find the entry for the requested id (appending one when absent), write the new limit at entry+2, then clamp the amount at entry+1 unless the limit is -1 (reset to 0 when the amount is negative, cap at the limit when it exceeds it).",
    "retail_disassembly_inspected": true,
    "reviewed_at": "2026-12-25",
-   "reviewer": "Particle-1 (AI agent, Capy) - gate-fail script/qtask lane",
+   "reviewer": "Particle-1 (AI agent, Capy) - x87 ledger lane",
    "side_effects": [
-    "the matching entry limit (or a new entry) and the clamped count are written into the list buffer"
+    "writes the entry's limit and clamps its amount",
+    "increments the list count when appending a new entry"
    ],
    "source_inspected": true,
-   "test_node": "tests/native/test_AmmoList_SetLimit.py::test_AmmoList_SetLimit",
-   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+   "test_node": "tests/native/test_AmmoList_SetLimit.py::test_AmmoList_SetLimit_clamps_amount",
+   "test_result": "passed at 6fc8efe21: 4 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE."
   },
   "AmmoPickup_Close": {
    "accepted": true,
@@ -2511,6 +2491,23 @@
    "source_inspected": true,
    "test_node": "tests/native/test_AreaActivate_Close.py::test_AreaActivate_Close",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "AreaActivate_Contains": {
+   "accepted": true,
+   "fixture_provenance": "An AreaActivate at 0x00B00000 with its centre at +0x50 and an identity projection at +0x68 (+0x78, +0x88 on the diagonal) and unit extents at +0x90; the point (0.5, 0.25, -0.75) projects to itself and sits inside all six bounds, so retail returns 1 in AL.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "eax"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x005042B0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AreaActivate_Contains.py::test_AreaActivate_Contains_point_inside_the_box_extents",
+   "test_result": ""
   },
   "AreaActivate_Deactivate": {
    "accepted": true,
@@ -5558,6 +5555,48 @@
    "test_node": "tests/native/test_Config_PlayerGetActiveMission.py::test_Config_PlayerGetActiveMission_writes_the_script_value",
    "test_result": "passes at the submitted head: 3 differential case(s) IDENTICAL against retail in tests/native/test_Config_PlayerGetActiveMission.py."
   },
+  "Config_ResetGraphicOptions": {
+   "accepted": true,
+   "fixture_provenance": "One case passes a 0x40-byte ScriptValue buffer and watches the 0x40-byte out region against retail.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "Six-pointer stack table moved to guest scratch as six 32-bit guest values; return value restored to the caller pointer (retail leaves it in eax).",
+   "observables": [
+    "eax (returned ScriptValue pointer) versus retail",
+    "the 0x40-byte out buffer versus retail"
+   ],
+   "oracle_provenance": "US retail 0x00403B70 writes the default graphic options through Profile_GetActive, builds a six-word table on the stack (0,0,0,0x567C74,0,0), copies it to the caller buffer with rep movsl, and returns the caller buffer in eax.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "writes the default graphic options into the active profile and the caller buffer",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_ResetGraphicOptions.py::test_Config_ResetGraphicOptions",
+   "test_result": "1 dedicated case passed against the US retail oracle at this head; golden vector recorded."
+  },
+  "Config_ResetProfiles": {
+   "accepted": true,
+   "fixture_provenance": "One case pins a small guest region and exercises Config_ResetProfiles with the default globals.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "The 24-byte local buffer passed to Config_ResetGraphicOptions lives in guest scratch; the pointer-to-pointer local was reduced to a single pointer with an igi_ptr wrapper.",
+   "observables": [
+    "the reset profile globals versus retail",
+    "the stack-backed Graph options buffer versus retail"
+   ],
+   "oracle_provenance": "US retail 0x00405300 resets the profile counters, calls Config_ResetGraphicOptions with a 24-byte stack buffer, clears the global option area, and returns.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "resets profile global state and copies default graphic options",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Config_ResetProfiles.py::test_Config_ResetProfiles",
+   "test_result": "1 dedicated case passed against the US retail oracle at this head; golden vector recorded."
+  },
   "Config_SetActivePlayerProfileIndex": {
    "accepted": true,
    "fixture_provenance": "Retail stores script argument 0 into the active profile index at 0x00bc2384. The fixture seeds the script arguments and the guest buffers the body writes, with sentinel bytes and a non-zero profile index where the body scales by one, and compares the copied ScriptValue, eax and the written state against the retail oracle.",
@@ -6283,6 +6322,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_D3DTex_Unregister.py::test_D3DTex_Unregister",
    "test_result": "1 dedicated case passed against the retail oracle; golden vector recorded."
+  },
+  "DateTime_Compare": {
+   "accepted": true,
+   "fixture_provenance": "Three cases pass two 0x40-byte DateTime buffers (zero, simple flag bytes, and two dated records) to the two DateTime_Format paths; the two 256-byte formatting buffers are guest scratch.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "Both 256-byte local buffers replaced with guest scratch allocation; comparison loop preserved.",
+   "observables": [
+    "eax (comparison result) versus retail",
+    "the two DateTime inputs, byte for byte, versus retail"
+   ],
+   "oracle_provenance": "US retail 0x0052D630 calls DateTime_Format (0x0052D4B0) twice with 0x100-byte stack text buffers and compares the formatted strings byte by byte, returning -1/0/1.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "none: formats into scratch buffers and compares them",
+   "source_inspected": true,
+   "test_node": "tests/native/test_DateTime_Compare.py::test_DateTime_Compare",
+   "test_result": "3 dedicated cases passed against the US retail oracle at this head; golden vector recorded."
   },
   "DateTime_FormatMs": {
    "accepted": true,
@@ -9761,6 +9821,24 @@
    "source_inspected": true,
    "test_node": "tests/native/test_GuardGenerator_Delete.py::test_GuardGenerator_Delete",
    "test_result": "1 differential case(s) passing at the build of this head; the body calls the handler through igi_call_guest."
+  },
+  "GuardGenerator_Spawn": {
+   "accepted": true,
+   "fixture_provenance": "A GuardGenerator block with its template pointer at +0x7C cleared.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "the unchanged GuardGenerator block",
+    "void return"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x00488000, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_GuardGenerator_Spawn.py::test_GuardGenerator_Spawn_returns_when_no_guard_template_is_attached",
+   "test_result": ""
   },
   "GuardGenerator_WorldAdd": {
    "accepted": true,
@@ -14317,6 +14395,23 @@
    "test_node": "tests/native/test_MagicObj_RunHandler.py::test_MagicObj_RunHandler_calls_the_list_handler",
    "test_result": "3 differential case(s) passing at the build of this head; the handler is called through igi_call_guest."
   },
+  "Matrix_SetAxisAngle": {
+   "accepted": true,
+   "fixture_provenance": "A 0x28-byte matrix block seeded with 0xA5, axis (0.6, 0.8, 1.0) and angle 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "ten matrix floats"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B3EF0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Matrix_SetAxisAngle.py::test_Matrix_SetAxisAngle_builds_an_axis_angle_rotation_matrix",
+   "test_result": ""
+  },
   "Matrix_SetRotX": {
    "accepted": true,
    "fixture_provenance": "A 0x28-byte matrix block filled with 0xA5 and angles 0.0 and 1.0 as float bits.",
@@ -16011,6 +16106,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_MoveRigidObj_Shutdown.py::test_MoveRigidObj_Shutdown",
    "test_result": "dedicated case green against the retail oracle at the batch head in a from-scratch build; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE"
+  },
+  "Movie_OpenSound": {
+   "accepted": true,
+   "fixture_provenance": "One case passes a zeroed 0x40-byte Movie and an empty path string and watches the Movie region.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "The two 1024-byte path/sound buffers moved to guest scratch.",
+   "observables": [
+    "eax (open result) versus retail",
+    "the Movie region versus retail"
+   ],
+   "oracle_provenance": "US retail 0x00490B80 checks Sound_IsReady, strips the extension from the movie path into a 0x400-byte stack buffer, derives a sound name, and opens it when sound is ready.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "may look up and open a sound resource",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Movie_OpenSound.py::test_Movie_OpenSound",
+   "test_result": "1 dedicated case passed against the US retail oracle at this head; golden vector recorded."
   },
   "Mp5sd_Unzoom": {
    "accepted": true,
@@ -17829,6 +17945,23 @@
    "test_node": "tests/native/test_Quat_SetAxisAngle.py::test_Quat_SetAxisAngle_builds_the_axis_angle_quaternion",
    "test_result": ""
   },
+  "Quat_SetEuler": {
+   "accepted": true,
+   "fixture_provenance": "A 0x14-byte quaternion block seeded with 0xA5 and Euler angles 0.5, -0.25 and 1.0 as float bits.",
+   "limitations": [],
+   "notes": "",
+   "observables": [
+    "four quaternion floats"
+   ],
+   "oracle_provenance": "US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385148143f9679915a01) at 0x004B45A0, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Quat_SetEuler.py::test_Quat_SetEuler_builds_a_quaternion_from_euler_angles",
+   "test_result": ""
+  },
   "QvmAsm_Init": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_QvmAsm_Init.py pre-fills the six assembler state words with 0xDEADBEEF and watches them; QvmAsm_RegisterOps (the retail tail jump at 0x004BBCA0) runs for real on both sides.",
@@ -19031,26 +19164,6 @@
    "side_effects": [],
    "source_inspected": true,
    "test_node": "tests/native/test_Scene_QueueClipWindow.py::test_Scene_QueueClipWindow_copies_the_primitive_and_queues_it",
-   "test_result": ""
-  },
-  "Scene_Select": {
-   "accepted": true,
-   "fixture_provenance": "Seeds a scene block with 0x13 dwords and the increment counter; watches the copy target and counter.",
-   "limitations": [
-    "Non-queueing branch only."
-   ],
-   "notes": "",
-   "observables": [
-    "copied 0x13 dwords at 0x00bcaba0",
-    "counter increment"
-   ],
-   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
-   "retail_disassembly_inspected": true,
-   "reviewed_at": "2026-12-26",
-   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
-   "side_effects": [],
-   "source_inspected": true,
-   "test_node": "tests/native/test_Scene_Select.py::test_Scene_Select_copies_scene_without_queueing",
    "test_result": ""
   },
   "Scene_SetRect": {
@@ -21779,6 +21892,27 @@
    "test_node": "tests/native/test_SoundDefTriggerOnce_Reset.py::test_SoundDefTriggerOnce_Reset_writes_the_default_fields",
    "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head."
   },
+  "SoundFree_File": {
+   "accepted": true,
+   "fixture_provenance": "One case seeds a FileInfo whose path points at a short filename and watches the FileInfo region.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "The 12-byte extension stack buffer moved to guest scratch.",
+   "observables": [
+    "the FileInfo region versus retail",
+    "the extension-derived sound lookup result versus retail"
+   ],
+   "oracle_provenance": "US retail 0x004E69E0 extracts the file extension into a 12-byte stack buffer, upper-cases it, and releases the matching sound resource for the file.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "may unload a sound resource for the file",
+   "source_inspected": true,
+   "test_node": "tests/native/test_SoundFree_File.py::test_SoundFree_File",
+   "test_result": "1 dedicated case passed against the US retail oracle at this head; golden vector recorded."
+  },
   "SoundGraph_Eval": {
    "accepted": true,
    "fixture_provenance": "The graph table at 0x00B01000 holds 0..10: position 0.25 rounds to index 2 (0.25 * 10.0f), the lower node is at 0.2 and the upper at 0.3, so the interpolated value is 2.5.",
@@ -22231,6 +22365,27 @@
    "source_inspected": true,
    "test_node": "tests/native/test_Sound_LoadResourceEntry.py::test_Sound_LoadResourceEntry",
    "test_result": "passes at the submitted head: 1 differential case(s) IDENTICAL against retail in tests/native/test_Sound_LoadResourceEntry.py."
+  },
+  "Sound_PlayName": {
+   "accepted": true,
+   "fixture_provenance": "One case supplies a short sound name and null params pointer, exercising the default parameter-initialization path.",
+   "limitations": [
+    "Guest scratch temporaries are exempt from the differential comparison."
+   ],
+   "notes": "The 88-byte SoundParams stack buffer moved to guest scratch; the result follows retail return behavior.",
+   "observables": [
+    "eax (play result) versus retail",
+    "the sound-name globals and request counter versus retail"
+   ],
+   "oracle_provenance": "US retail 0x004E7180 hashes the sound name, either copies the caller params or initializes defaults in an 88-byte stack buffer, increments the request counter, and calls SoundInst_Request.",
+   "retail_disassembly_inspected": true,
+   "review_commit": "804cf723c",
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - PROJ-20 local-stack-array slice",
+   "side_effects": "increments the sound request counter and requests one sound instance",
+   "source_inspected": true,
+   "test_node": "tests/native/test_Sound_PlayName.py::test_Sound_PlayName",
+   "test_result": "1 dedicated case passed against the US retail oracle at this head; golden vector recorded."
   },
   "Sound_RemoveTask": {
    "accepted": true,
@@ -26191,6 +26346,46 @@
    "source_inspected": true,
    "test_node": "tests/native/test_crt_strncat.py::test_crt_strncat_appends_at_most_num_bytes",
    "test_result": "2 dedicated differential case(s) green against the US retail oracle on this head."
+  },
+  "AmbientArea_Set": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a 0x100-byte ambient area and distinct position, size, matrix and sound-name inputs; watches the whole area.",
+   "limitations": [
+    "Single non-empty sound name."
+   ],
+   "notes": "",
+   "observables": [
+    "copied fields at +0x20, +0x38, +0x50 and +0x94",
+    "return and ABI state"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_AmbientArea_Set.py::test_AmbientArea_Set_copies_vectors_matrix_and_sound_name",
+   "test_result": ""
+  },
+  "Scene_Select": {
+   "accepted": true,
+   "fixture_provenance": "Seeds a scene block with 0x13 dwords and the increment counter; watches the copy target and counter.",
+   "limitations": [
+    "Non-queueing branch only."
+   ],
+   "notes": "",
+   "observables": [
+    "copied 0x13 dwords at 0x00bcaba0",
+    "counter increment"
+   ],
+   "oracle_provenance": "Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (AI agent, Capy) - batch golden-vector lane",
+   "side_effects": [],
+   "source_inspected": true,
+   "test_node": "tests/native/test_Scene_Select.py::test_Scene_Select_copies_scene_without_queueing",
+   "test_result": ""
   }
  },
  "reviewed_at": "2026-12-25",
