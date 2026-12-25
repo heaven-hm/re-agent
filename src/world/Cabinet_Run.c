@@ -17,41 +17,40 @@
 
 void Cabinet_Run(Cabinet * cabinet)
 {
-  int32_t count = (int32_t)igi_guest_addr((const void *)(cabinet));
-  int32_t * ptrVal1;
-  int32_t intValue2;
-  uint32_t uintValue3;
-  uint32_t * uintPtr4;
-
-  uintPtr4 = *(uint32_t **)(count + 8);
-  if ((*uintPtr4 != 0) && (uintPtr4 != (uint32_t *)0x0)) {
+  rt_native_method_enter(0x00444590u, "Cabinet_Run", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(cabinet)));
+  uint32_t count = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((cabinet)))));
+  uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(count + 8u));
+  if (node != 0u && *(uint32_t *)igi_ptr((uintptr_t)node) != 0u) {
     do {
-      ptrVal1 = (int32_t *)*uintPtr4;
-      if (ptrVal1 == (int32_t *)0x0) {
-        uintValue3 = 0;
+      uint32_t first = *(uint32_t *)igi_ptr((uintptr_t)node);
+      uint32_t value = 0u;
+      if (first != 0u && *(uint32_t *)igi_ptr((uintptr_t)first) != 0u)
+        value = first;
+      *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6E0u + globalData_00afa7e0 * 4u)) = value;
+      globalData_00afa7e0 = globalData_00afa7e0 + 1u;
+      uint32_t event_index = (uint16_t)*(uint32_t *)igi_ptr((uintptr_t)(node + 0x1cu));
+      GuestCodePointer handler = igi_guest_code_pointer(0x00A970E0u + event_index * 4u);
+      if (handler != 0u) {
+        uint32_t arguments[1] = { node };
+        (void)igi_call_guest(handler, 1u, arguments);
       }
-      else {
-        uintValue3 = -(uint32_t)(*ptrVal1 != 0) & (uint32_t)ptrVal1;
-      }
-      (&globalData_00afa6e0)[globalData_00afa7e0] = uintValue3;
-      globalData_00afa7e0 = globalData_00afa7e0 + 1;
-      if (*(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr4[7] * 4) != (CodePointer *)0x0) {
-        (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)(uint16_t)uintPtr4[7] * 4))(uintPtr4);
-      }
-      uintPtr4 = *(uint32_t **)(&globalData_00afa6dc + globalData_00afa7e0 * 4);
-      globalData_00afa7e0 = globalData_00afa7e0 + -1;
-    } while (uintPtr4 != (uint32_t *)0x0);
+      node = *(uint32_t *)igi_ptr((uintptr_t)(0x00AFA6DCu + globalData_00afa7e0 * 4u));
+      globalData_00afa7e0 = globalData_00afa7e0 - 1u;
+    } while (node != 0u);
   }
-  intValue2 = *(int32_t *)(count + 0xe8);
-  if ((intValue2 != 0) && (*(char *)(count + 0x130) != '\0')) {
-    (**(CodePointer **)(&globalData_00a970e0 + (uint32_t)*(uint16_t *)(intValue2 + 0x1c) * 4))(intValue2);
+  uint32_t secondary = *(uint32_t *)igi_ptr((uintptr_t)(count + 0xe8u));
+  if (secondary != 0u && *(uint8_t *)igi_ptr((uintptr_t)(count + 0x130u)) != 0u) {
+    uint32_t event_index = (uint16_t)*(uint32_t *)igi_ptr((uintptr_t)(secondary + 0x1cu));
+    GuestCodePointer handler = igi_guest_code_pointer(0x00A970E0u + event_index * 4u);
+    uint32_t arguments[1] = { secondary };
+    (void)igi_call_guest(handler, 1u, arguments);
   }
-  if (*(int32_t *)(count + 0x124) + 2 < *(int32_t *)(globalData_00bc2360 + 0x68)) {
-    *(uint8_t *)(count + 0x11f) = 0;
-    *(uint8_t *)(count + 0x120) = *(uint8_t *)(count + 0x11f);
+  uint32_t world = *(uint32_t *)igi_ptr((uintptr_t)0x00BC2360u);
+  if (*(int32_t *)igi_ptr((uintptr_t)(count + 0x124u)) + 2 < *(int32_t *)igi_ptr((uintptr_t)(world + 0x68u))) {
+    *(uint8_t *)igi_ptr((uintptr_t)(count + 0x11fu)) = 0u;
+    *(uint8_t *)igi_ptr((uintptr_t)(count + 0x120u)) = *(uint8_t *)igi_ptr((uintptr_t)(count + 0x11fu));
     return;
   }
-  *(uint8_t *)(count + 0x120) = *(uint8_t *)(count + 0x11f);
+  *(uint8_t *)igi_ptr((uintptr_t)(count + 0x120u)) = *(uint8_t *)igi_ptr((uintptr_t)(count + 0x11fu));
   return;
-
 }

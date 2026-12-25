@@ -17,10 +17,19 @@
 
 void Stream_Close(void)
 {
+  rt_native_method_enter(0x00495C80u, "Stream_Close", 0u);
   if (globalData_005ca194 != 0) {
-    File_Close((File *)(uintptr_t)(globalData_005ca194));
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca190)) + 0x48))(globalData_005ca190);
-    (**(CodePointer **)((*(uint32_t *)igi_ptr((uintptr_t)globalData_005ca190)) + 8))(globalData_005ca190);
+    File_Close(((File *)igi_ptr((uintptr_t)((globalData_005ca194)))));
+    uint32_t stream = globalData_005ca190;
+    uint32_t vtable = *(uint32_t *)igi_ptr((uintptr_t)stream);
+    GuestCodePointer close_handler = igi_guest_code_pointer(vtable + 0x48u);
+    uint32_t arguments[1] = { stream };
+    (void)igi_call_guest(close_handler, 1u, arguments);
+    stream = globalData_005ca190;
+    vtable = *(uint32_t *)igi_ptr((uintptr_t)stream);
+    GuestCodePointer release_handler = igi_guest_code_pointer(vtable + 8u);
+    arguments[0] = stream;
+    (void)igi_call_guest(release_handler, 1u, arguments);
   }
   return;
 

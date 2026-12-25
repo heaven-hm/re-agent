@@ -367,5 +367,50 @@ class TestNarrowParamWaiver(unittest.TestCase):
         self.assertFalse(bridge.narrow_param_read_is_safe([], 4, 1, "movsx"))
 
 
+try:
+    import generate_sources as source_gen  # noqa: E402
+except ModuleNotFoundError:
+    source_gen = None
+
+
+@unittest.skipIf(source_gen is None, "generate_sources dependencies not installed")
+class TestStackFramePseudoLocals(unittest.TestCase):
+    def test_uint32_array_becomes_guest_scratch_pointer(self) -> None:
+        body = (
+            "void f(void)\n{\n  uint32_t stackBytes_18 [2];\n"
+            "  uint32_t * word;\n  stackBytes_18[0] = 7;\n"
+            "  word = stackBytes_18;\n  g(stackBytes_18, word);\n}\n"
+        )
+        out = source_gen.rewrite_stack_frame_pseudo_locals(body)
+        self.assertIn("uint32_t * stackBytes_18 = igi_guest_ptr(scratch_alloc(8u, 4u));", out)
+        self.assertNotIn("stackBytes_18 [2]", out)
+
+    def test_uint8_array_uses_its_byte_count(self) -> None:
+        body = (
+            "void f(void)\n{\n  uint8_t stackBytes_c0 [64];\n"
+            "  fill((char *)(uintptr_t)(stackBytes_c0));\n}\n"
+        )
+        out = source_gen.rewrite_stack_frame_pseudo_locals(body)
+        self.assertIn("uint8_t * stackBytes_c0 = igi_guest_ptr(scratch_alloc(64u, 4u));", out)
+        self.assertTrue(source_gen.stack_frame_pseudo_use_is_safe(out, "stackBytes_c0"))
+
+    def test_recovered_field_offset_use_is_left_alone(self) -> None:
+        for use in (
+            "g(stackBytes_18 + 4);",
+            "g(&stackBytes_18);",
+            "n = sizeof stackBytes_18;",
+            "n = (LONG)stackBytes_18;",
+        ):
+            body = (
+                "void f(void)\n{\n  uint32_t stackBytes_18 [2];\n"
+                f"  {use}\n}}\n"
+            )
+            out = source_gen.rewrite_stack_frame_pseudo_locals(body)
+            self.assertEqual(out, body, use)
+            self.assertFalse(
+                source_gen.stack_frame_pseudo_use_is_safe(body, "stackBytes_18"), use
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
