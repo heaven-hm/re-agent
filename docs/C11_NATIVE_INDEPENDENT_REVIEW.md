@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 839 |
-| - oracle bucket | 839 |
+| VERIFIED (total) | 840 |
+| - oracle bucket | 840 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 839 |
+| VERIFIED | 840 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -10144,6 +10144,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The symbols.tsv CFG gate row is FAIL (slot scan plus a rep movsd clone) and the tools/gate_fail_differential_evidence.txt row clears it as DIFFERENTIAL_VERIFIED; the decompiled body assigned pointer arithmetic (entryOffset = entryOffset + 1) and returned 0 where retail leaves the slot index in eax, so the body was rewritten to igi_ptr() indexing and returns the slot.
 
+### `SortRender_Add` @ `0x004B72E0`
+
+- Source: `src/sortrender/SortRender_Add.c`
+- Test: `tests/native/test_SortRender_Add.py::test_SortRender_Add`
+- Oracle provenance: US retail 0x004B72E0: mov edx,[0xa43e50]; mov ecx,[edx]; lea eax,[ecx+ecx*2]; inc ecx; mov [edx],ecx; mov ecx,[0xa43e54]; lea eax,[edx+eax*4+8]; lea edx,[ecx+0x943e4c]; mov [eax+4],edx; add [0xa43e54],param2; mov [eax],param1; mov [eax+8],param3; mov eax,[eax+4]; ret.
+- Fixture provenance: Two cases seed the table pointer at 0x00A43E50 with a guest buffer (count 0 and count 2, tail filled 0xA5) and the running offset at 0x00A43E54 (0 and 5), pass (param1, param2, param3), and watch the whole 0x40-byte table plus the offset dword.
+- Observables compared: eax (the appended entry's id word) versus retail, the table head count and the appended three-dword entry, the running offset at 0x00A43E54
+- Side effects: appends a three-dword entry to the sort-render list at 0x00A43E50 and advances the byte offset at 0x00A43E54
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head; golden vector recorded.
+- Limitations: none recorded
+- Notes: The decompiled body used pointer arithmetic (p + count*3 + 2 and p[1]) that the bridge flagged as a local-stack-array; the rewritten body computes the entry from the guest address directly and keeps the retail order (id word read before the offset grows).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -10246,7 +10258,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2242 retail-evidenced functions; only the entries
+1. Manually inspect the 2243 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

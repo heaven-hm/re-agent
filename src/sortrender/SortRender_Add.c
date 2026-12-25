@@ -17,16 +17,25 @@
 
 int32_t SortRender_Add(int32_t param1, int32_t param2, int32_t param3)
 {
-  int32_t * ptrVal1;
-  int32_t intValue2;
+  rt_native_method_enter(0x004B72E0u, "SortRender_Add", 3u, (uint64_t)(uint32_t)(param1), (uint64_t)(uint32_t)(param2), (uint64_t)(uint32_t)(param3));
+  rt_native_method_enter(0x004B72E0u, "SortRender_Add", 3u,
+                         (uint64_t)(uint32_t)(param1),
+                         (uint64_t)(uint32_t)(param2),
+                         (uint64_t)(uint32_t)(param3));
+  uint32_t table = globalData_00a43e50;
+  int32_t count = *(const int32_t *)igi_ptr((uintptr_t)(table));
+  uint32_t entry;
+  uint32_t id;
 
-  ptrVal1 = globalData_00a43e50;
-  intValue2 = (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a43e50));
-  (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a43e50)) = intValue2 + 1;
-  ptrVal1 = ptrVal1 + intValue2 * 3 + 2;
-  ptrVal1[1] = (int32_t)(&globalData_00943e4c + globalData_00a43e54);
+  /* Retail bumps the count at the table head, appends a three-dword entry at
+     table + (count*3 + 2)*4 (param1, the id, param3) and returns the id word. The id is
+     `0x00943e4c + globalData_00a43e54`, computed before the offset grows by param2. */
+  *(int32_t *)igi_ptr((uintptr_t)(table)) = count + 1;
+  entry = table + (uint32_t)(count * 3 + 2) * 4u;
+  id = 0x00943E4Cu + (uint32_t)globalData_00a43e54;
+  *(uint32_t *)igi_ptr((uintptr_t)(entry + 4u)) = id;
   globalData_00a43e54 = globalData_00a43e54 + param2;
-  *ptrVal1 = param1;
-  ptrVal1[2] = param3;
-  return ptrVal1[1];
+  *(uint32_t *)igi_ptr((uintptr_t)(entry)) = (uint32_t)param1;
+  *(uint32_t *)igi_ptr((uintptr_t)(entry + 8u)) = (uint32_t)param3;
+  return (int32_t)id;
 }
