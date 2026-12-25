@@ -1,0 +1,227 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Sound_IsReady-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3f572047840798bd718da1df1b0dfa6e724543239d2b352611ac1b05c6bca731",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sound_IsReady:0",
+    "test_node": "tests/native/test_Sound_IsReady.py::test_Sound_IsReady"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Sound_IsReady-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "01"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e572fb2050b631a849f0d297c7a6cb37cc9a80f576796fdea39c7495fa666088",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "01"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sound_IsReady:1",
+    "test_node": "tests/native/test_Sound_IsReady.py::test_Sound_IsReady"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Sound_IsReady-2",
+   "expected": {
+    "eax": 127,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3c4ffbd8f22149bf1e2a8ae3cc7257e5e14b8646a39809f7006d2e5025987156",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sound_IsReady:2",
+    "test_node": "tests/native/test_Sound_IsReady.py::test_Sound_IsReady"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Sound_IsReady-3",
+   "expected": {
+    "eax": 128,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "80"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4f28b03fb6b9fe80845e34de8c5a52e831a32c585518fbe4e0a0c2e5e82629ef",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "80"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sound_IsReady:3",
+    "test_node": "tests/native/test_Sound_IsReady.py::test_Sound_IsReady"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Sound_IsReady-4",
+   "expected": {
+    "eax": 255,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "ff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4ffc485c34f77f6d91f729a25ad79cb96998c31bb32ec4e5fc8ffbd99a9a26c1",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 6832361,
+      "bytes": "ff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Sound_IsReady:4",
+    "test_node": "tests/native/test_Sound_IsReady.py::test_Sound_IsReady"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "14f0a8f78ec362590b9548404d09eaa844fc08e500c6b29ca31ce841739a4293",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:56:09Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4807856,
+  "arg_is_ptr": [],
+  "module": "sound",
+  "nargs": 0,
+  "ret_mask": 255,
+  "signature": "",
+  "source": "src/sound/Sound_IsReady.c",
+  "symbol": "Sound_IsReady"
+ }
+}

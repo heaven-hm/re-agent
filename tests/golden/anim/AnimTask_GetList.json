@@ -1,0 +1,187 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AnimTask_GetList[0]-0",
+   "expected": {
+    "eax": 10972200,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1cd36b66dad4d11c8cf6c53113b10bf2b343afc26910719c9620296d0886117b",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10972200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimTask_GetList:0",
+    "test_node": "tests/native/test_AnimTask_GetList.py::test_AnimTask_GetList[0]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AnimTask_GetList[85]-1",
+   "expected": {
+    "eax": 10972200,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972200,
+      "bytes": "5555555555555555555555555555555555555555555555555555555555555555"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "962442259ed91b70e7b6ac779df4b0fc72aeeaf594ac4fa3c343eeb652ddd616",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10972200,
+      "bytes": "5555555555555555555555555555555555555555555555555555555555555555"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimTask_GetList:1",
+    "test_node": "tests/native/test_AnimTask_GetList.py::test_AnimTask_GetList[85]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AnimTask_GetList[170]-2",
+   "expected": {
+    "eax": 10972200,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972200,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "49814f87577095161d35c4ae48fd2f680ecb270aae583423176867eeb37f1b42",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10972200,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimTask_GetList:2",
+    "test_node": "tests/native/test_AnimTask_GetList.py::test_AnimTask_GetList[170]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AnimTask_GetList[255]-3",
+   "expected": {
+    "eax": 10972200,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10972200,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "142115e9732d97d849eec3a2769b1a5faf4dc632888b2629da00ce75ac684ffe",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10972200,
+      "bytes": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimTask_GetList:3",
+    "test_node": "tests/native/test_AnimTask_GetList.py::test_AnimTask_GetList[255]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "00fcedbcb60aeb1667f76ee9394dad94cc524101a06f05496ecc067588dc7ae9",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:36:10Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5194064,
+  "arg_is_ptr": [],
+  "module": "anim",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/anim/AnimTask_GetList.c",
+  "symbol": "AnimTask_GetList"
+ }
+}

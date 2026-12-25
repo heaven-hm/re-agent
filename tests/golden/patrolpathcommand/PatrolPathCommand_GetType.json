@@ -1,0 +1,239 @@
+{
+ "cases": [
+  {
+   "case_id": "test_PatrolPathCommand_GetType-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aabbccdd0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dca5672d6e13c2700c59393801953e64e6fb4fa00c8709f5aeca08b894b4c712",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aabbccdd0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PatrolPathCommand_GetType:0",
+    "test_node": "tests/native/test_PatrolPathCommand_GetType.py::test_PatrolPathCommand_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PatrolPathCommand_GetType-1",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aabbccdd0000000000000000000000000000000000000000000000000000000001000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ce7b04445ab44becbac487a94b12513c8408e1c1162887b8340a3dce43e16af1",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aabbccdd0000000000000000000000000000000000000000000000000000000001000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PatrolPathCommand_GetType:1",
+    "test_node": "tests/native/test_PatrolPathCommand_GetType.py::test_PatrolPathCommand_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PatrolPathCommand_GetType-2",
+   "expected": {
+    "eax": 2147483647,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aabbccdd00000000000000000000000000000000000000000000000000000000ffffff7f"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9cdddb7ad1c61a01b2191995573442bd552cc94605bf06dbe9565e03c002c531",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aabbccdd00000000000000000000000000000000000000000000000000000000ffffff7f"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PatrolPathCommand_GetType:2",
+    "test_node": "tests/native/test_PatrolPathCommand_GetType.py::test_PatrolPathCommand_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PatrolPathCommand_GetType-3",
+   "expected": {
+    "eax": 2147483648,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aabbccdd0000000000000000000000000000000000000000000000000000000000000080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ea8ec983dc5ef369fe78d4adeeb9c15b754491dce025e660595c490dc51d5913",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aabbccdd0000000000000000000000000000000000000000000000000000000000000080"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PatrolPathCommand_GetType:3",
+    "test_node": "tests/native/test_PatrolPathCommand_GetType.py::test_PatrolPathCommand_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PatrolPathCommand_GetType-4",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aabbccdd00000000000000000000000000000000000000000000000000000000ffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5c5d153b6329893834f78a6baf979e9064a98800d71f519665a11a7fd24f5066",
+   "inputs": {
+    "args": [
+     33554448
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "aabbccdd00000000000000000000000000000000000000000000000000000000ffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PatrolPathCommand_GetType:4",
+    "test_node": "tests/native/test_PatrolPathCommand_GetType.py::test_PatrolPathCommand_GetType"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "63f925138f36ea2b1fea7bd317f33396b9a3d60d7be9e688373d37596a8e5b04",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:49:48Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4535616,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "patrolpathcommand",
+  "nargs": 1,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/patrolpathcommand/PatrolPathCommand_GetType.c",
+  "symbol": "PatrolPathCommand_GetType"
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "cases": [
+  {
+   "case_id": "test_RenderMode_SetMethod_returns_the_word_index_it_stores-0",
+   "expected": {
+    "eax": 263,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11097280,
+      "bytes": "110e4b00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c2f906ae6185ff88f6092b26d65f65806e53f643aa0976c0127db4b5017c0204",
+   "inputs": {
+    "args": [
+     2,
+     3,
+     4918801
+    ],
+    "mem": [
+     {
+      "addr": 11097280,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RenderMode_SetMethod:0",
+    "test_node": "tests/native/test_RenderMode_SetMethod.py::test_RenderMode_SetMethod_returns_the_word_index_it_stores"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_RenderMode_SetMethod_index_follows_both_arguments-1",
+   "expected": {
+    "eax": 137,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11096776,
+      "bytes": "220e4b00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "aa6181cb8b8254e9bc8031183abb792b786f8c2edde1d8b4d4bc4ad5e8e95089",
+   "inputs": {
+    "args": [
+     1,
+     7,
+     4918818
+    ],
+    "mem": [
+     {
+      "addr": 11096776,
+      "bytes": "00000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "RenderMode_SetMethod:1",
+    "test_node": "tests/native/test_RenderMode_SetMethod.py::test_RenderMode_SetMethod_index_follows_both_arguments"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "544e4b3bfa539929d841d28e455975ae48257ba66194d08751c19d9ebf3d34a3",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:51:37Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4918976,
+  "arg_is_ptr": [],
+  "module": "render",
+  "nargs": 3,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/render/RenderMode_SetMethod.c",
+  "symbol": "RenderMode_SetMethod"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Param_Angle-0",
+   "expected": {
+    "eax": 1432778632,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10947716,
+      "bytes": "88776655"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "517fb5b7c8250616801a6b5a0724df425f6c89ca7ccb03df8bfbf2260e55a490",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10947716,
+      "bytes": "88776655"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Param_Angle:0",
+    "test_node": "tests/native/test_Param_Angle.py::test_Param_Angle"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "3c6016ef9184dca2e1cfc4d7b4c3e6c530336127d3c788c0ad1193767f028daf",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:53:57Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5181216,
+  "arg_is_ptr": [],
+  "module": "script",
+  "nargs": 0,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Param_Angle.c",
+  "symbol": "Param_Angle"
+ }
+}

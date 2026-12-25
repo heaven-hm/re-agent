@@ -17,26 +17,35 @@
 
 void Soldier_MountRun(HumanSM * humanStateMachine, Human * human2)
 {
-  int32_t stateMachine = (int32_t)igi_guest_addr((const void *)(humanStateMachine));
-  int32_t human = (int32_t)igi_guest_addr((const void *)(human2));
-  CodePointer * charPtr1;
+  rt_native_method_enter(0x0045C9B0u, "Soldier_MountRun", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanStateMachine)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(human2)));
+  uint8_t * stateMachine = (uint8_t *)igi_ptr((uintptr_t)humanStateMachine);
+  uint8_t * human = (uint8_t *)igi_ptr((uintptr_t)human2);
   uint32_t climbObject;
+  uint32_t previousState;
+  uint32_t table;
+  GuestCodePointer handler;
+  uint32_t arguments[2] = { (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(humanStateMachine)))), (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(human2)))) };
+  __typeof__(1.0) mountTimer = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x210))));
+  __typeof__(1.0) mountFlag = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(human + 0x170))));
+  int32_t mountIdle = !(mountTimer > 0.0 || mountTimer < 0.0);
+  int32_t mountBusy = (mountFlag > 0.0 || mountFlag < 0.0);
 
-  climbObject = Human_GetClimbObject((Human *)(uintptr_t)(human));
-  if (((*(float *)(human + 0x210) != 0.0) && (*(float *)(human + 0x170) == 0.0)) ||
-     ((*(uint32_t *)(stateMachine + 8) & 0x20000) != 0)) {
-    HumanView_UnlockPitch((HumanView *)(uintptr_t)(*(uint32_t *)(human + 0x4ec)));
-    Human_UnfreezeView((Human *)(uintptr_t)(human));
-    StationaryGun_Release((StatGun *)(uintptr_t)(climbObject));
-    Human_EndUse((Human *)(uintptr_t)(human));
-    Human_SetClimbObject(human,0);
-    Human_ClearPlatform((Human *)(uintptr_t)(human));
-    *(uint32_t *)(stateMachine + 0xc) = *(uint32_t *)(stateMachine + 0x10);
-    *(uint32_t *)(stateMachine + 0x10) = 0;
-    charPtr1 = (CodePointer *)**(uint32_t **)(stateMachine + 4);
-    *(CodePointer **)(stateMachine + 0x14) = charPtr1;
-    (*charPtr1)(stateMachine,human);
+  climbObject = (uint32_t)Human_GetClimbObject((Human *)igi_ptr((uintptr_t)human2));
+  if (!((mountIdle == 0 ? mountBusy == 0 : 0) != 0 || (*((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x08))) & 0x20000u) != 0u)) {
+    return;
   }
+  HumanView_UnlockPitch(((HumanView *)igi_ptr((uintptr_t)((*((uint32_t *)igi_ptr((uintptr_t)(human + 0x4ec))))))));
+  Human_UnfreezeView((Human *)igi_ptr((uintptr_t)human2));
+  StationaryGun_Release(((StatGun *)igi_ptr((uintptr_t)(climbObject))));
+  Human_EndUse((Human *)igi_ptr((uintptr_t)human2));
+  Human_SetClimbObject((int32_t)(uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(human2)))), 0);
+  Human_ClearPlatform((Human *)igi_ptr((uintptr_t)human2));
+  previousState = *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10)));
+  *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x0c))) = previousState;
+  *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x10))) = 0u;
+  table = *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x04)));
+  handler = igi_guest_code_pointer(table);
+  *((uint32_t *)igi_ptr((uintptr_t)(stateMachine + 0x14))) = handler;
+  (void)igi_call_guest(handler, 2u, arguments);
   return;
-
 }

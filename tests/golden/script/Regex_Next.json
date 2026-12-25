@@ -1,0 +1,1437 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Regex_Next-0",
+   "expected": {
+    "eax": 3199577251,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0b1b1cad7829364ca1c8a36e272f05301cbffbf6d8f8f309df8e84214ee14d84",
+   "inputs": {
+    "args": [
+     33554448,
+     0,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:0",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-1",
+   "expected": {
+    "eax": 2593228927,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e0baf5a7c300752d1b5b3715647abc76f8e4e1f75af9a10d2ee881a72865918d",
+   "inputs": {
+    "args": [
+     33554448,
+     0,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:1",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-2",
+   "expected": {
+    "eax": 2593228927,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ab59ada13a0db9fc985ac3b56fbc21c061f5f2eb096f32f567a7d36f762aab5f",
+   "inputs": {
+    "args": [
+     33554448,
+     0,
+     2
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:2",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-3",
+   "expected": {
+    "eax": 2593228927,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d28c7b6c7a956c99407eda22cd083d599516e099d2d9b8dfb66da53aa14d7239",
+   "inputs": {
+    "args": [
+     33554448,
+     0,
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:3",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-4",
+   "expected": {
+    "eax": 1919508567,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "08f1808a2f8e791611813ed167b9f904322bdd9f1bb832c0d1c2240e20da6bc3",
+   "inputs": {
+    "args": [
+     33554448,
+     1,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:4",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-5",
+   "expected": {
+    "eax": 1313160243,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4aacc82887d428080bd988002c13d7b16dd93701dfcc2b6dcbfb1e6f51ac2e97",
+   "inputs": {
+    "args": [
+     33554448,
+     1,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:5",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-6",
+   "expected": {
+    "eax": 1313160243,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dd472b72233715fc822ffc1731c235446f266a64d195118b75ff06caf3d9475d",
+   "inputs": {
+    "args": [
+     33554448,
+     1,
+     2
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:6",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-7",
+   "expected": {
+    "eax": 1313160243,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b5fec3948a1a171ae218e43493ccc7432f83f668c79dee682b5a1d62eeeefadf",
+   "inputs": {
+    "args": [
+     33554448,
+     1,
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:7",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-8",
+   "expected": {
+    "eax": 639439883,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6ddd04975fb42a19768a7cb46b784d47e534736a4f47742064c2a82348987c0f",
+   "inputs": {
+    "args": [
+     33554448,
+     2,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:8",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-9",
+   "expected": {
+    "eax": 49934567,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8bc4ec13fd980c33cce030f98e7291ea25a296cf7f8db98be8aca82b8cc8fcd7",
+   "inputs": {
+    "args": [
+     33554448,
+     2,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:9",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-10",
+   "expected": {
+    "eax": 49934567,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "70d54a67d3c509c0413c9eb6320b1d27fb11409928a299f6114c34e5a30738af",
+   "inputs": {
+    "args": [
+     33554448,
+     2,
+     2
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:10",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-11",
+   "expected": {
+    "eax": 49934567,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fa9dd663147e7a3ae825f7630f75cc3cfe142b05f93ea926e598df75b93bc95a",
+   "inputs": {
+    "args": [
+     33554448,
+     2,
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:11",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-12",
+   "expected": {
+    "eax": 1111044135,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "27d4bbb1e346c141216de66553d810b1f955e10325d9353934c91e575304456a",
+   "inputs": {
+    "args": [
+     33554448,
+     5,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:12",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-13",
+   "expected": {
+    "eax": 504695811,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d70a4b7e17310d338be7d7215e212a8a4d17b6a5b29673b6a486a717bee68516",
+   "inputs": {
+    "args": [
+     33554448,
+     5,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:13",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-14",
+   "expected": {
+    "eax": 504695811,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "26dd0e7905cf3df17d89e7560e378d16cb81785cc8d918230dc0de6a0cc9c0c7",
+   "inputs": {
+    "args": [
+     33554448,
+     5,
+     2
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:14",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-15",
+   "expected": {
+    "eax": 504695811,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1fab7b2ce5bc0de8a3f60d86c49d4b10b28c774b02ad0d95151e7e58c6314f5e",
+   "inputs": {
+    "args": [
+     33554448,
+     5,
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:15",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-16",
+   "expected": {
+    "eax": 3334321323,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "59af1de2af29577789b1a54b75e7b2e7bcf8f2874640b05be74734d7b7647aa7",
+   "inputs": {
+    "args": [
+     33554448,
+     10,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:16",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-17",
+   "expected": {
+    "eax": 2727972999,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "07aa7f00dc5b7b48c8152e96558c617a70874fe3b06c8d732ca69d8b59f58cf1",
+   "inputs": {
+    "args": [
+     33554448,
+     10,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:17",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-18",
+   "expected": {
+    "eax": 2727972999,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4de32c92deab21d51b60343a1443241f77d94b47dc2b98db6b56bf88b2e7bcfa",
+   "inputs": {
+    "args": [
+     33554448,
+     10,
+     2
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:18",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-19",
+   "expected": {
+    "eax": 2727972999,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "25cd895824374f4f5f9dcbffb12a1381d1ebb849532f8f082c758b0a1ed63b60",
+   "inputs": {
+    "args": [
+     33554448,
+     10,
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:19",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-20",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "97904f8c6177beaf2a099d7ecd8731998b5b33420387ca88760baa34ad5cb4f3",
+   "inputs": {
+    "args": [
+     33554448,
+     -1,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:20",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-21",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "550a198d34ccff2ed44dc2f098b502369cb740e122d6c52490508b7c3b61cf89",
+   "inputs": {
+    "args": [
+     33554448,
+     -1,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:21",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-22",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "64e82582fe6d25ab613360d54e146a2eafe9ec8a78465da56f23e8d24d6e4a1a",
+   "inputs": {
+    "args": [
+     33554448,
+     -1,
+     2
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:22",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-23",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8cde784b7b9312dbe6b8b3d0354bba1256cd57140bfab090bfe437bdddfdc748",
+   "inputs": {
+    "args": [
+     33554448,
+     -1,
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:23",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-24",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b8b1475503153a4f2fa64f151ac9fe06afe719a964e50e67ca9d8fd74a2af8ce",
+   "inputs": {
+    "args": [
+     33554448,
+     -2,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:24",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-25",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d7f09d15623e133e89e7f3eb2faf808c95dfabba5ade8add1201fd903ab91919",
+   "inputs": {
+    "args": [
+     33554448,
+     -2,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:25",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-26",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c21c58e0c53c27bd2f10c847857e7d20a77278591586c472264ed4c8f3b2113b",
+   "inputs": {
+    "args": [
+     33554448,
+     -2,
+     2
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:26",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-27",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a5031b3c91a668bec1a95a9a24c7191ca38fb32c8a2f6dd476fa3921e5eb8051",
+   "inputs": {
+    "args": [
+     33554448,
+     -2,
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:27",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-28",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4271427f029d826210faa54d283f24b8bac93f50ae1990b0570ea46e63dad347",
+   "inputs": {
+    "args": [
+     33554448,
+     -2147483648,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:28",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-29",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e64b5e18d8055d947d4be0135792f543a1f8df2f3b6fc12e2dce11157acf1562",
+   "inputs": {
+    "args": [
+     33554448,
+     -2147483648,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:29",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-30",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "69482d767c4d80d2ca1db53ba61360396babe6f9c0312632edd7112cd129d1e0",
+   "inputs": {
+    "args": [
+     33554448,
+     -2147483648,
+     2
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:30",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Regex_Next-31",
+   "expected": {
+    "eax": 4294967295,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8bc027791f55d80bc17a2ab4cf3b5ab1c9d16c5a7ea80880f00e78a76e20703d",
+   "inputs": {
+    "args": [
+     33554448,
+     -2147483648,
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58616a737c858e97a0a9b2bbc4cdd6dfe8f1fa030c151e273039424b545d666f78818a939ca5aeb7c0c9d2dbe4edf6ff08111a232c353e475059626b747d868f98a1aab3bcc5ced7e0e9f2fb040d161f28313a434c555e677079828b949da6afb8c1cad3dce5eef70009121b242d363f48515a636c757e879099a2abb4bdc6cfd8e1eaf3fc050e172029323b444d565f68717a838c959ea7b0b9c2cbd4dde6eff8010a"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Regex_Next:31",
+    "test_node": "tests/native/test_Regex_Next.py::test_Regex_Next"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "e1b44438568887a68a0ddf527c13a5e470d4a0b85238c82975f9cc5b48eb2aa0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:54:52Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4917152,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "script",
+  "nargs": 3,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/Regex_Next.c",
+  "symbol": "Regex_Next"
+ }
+}

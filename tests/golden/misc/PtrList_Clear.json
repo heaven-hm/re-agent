@@ -1,0 +1,244 @@
+{
+ "cases": [
+  {
+   "case_id": "test_PtrList_Clear-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222220800000008000000333333330000000001100000021000000310000004100000051000000610000007100000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b981ad1a300a598d34d943b75b167806798b6243905344d1a479bb0f2c21c627",
+   "inputs": {
+    "args": [
+     33554448,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222220800000008000000333333330010000001100000021000000310000004100000051000000610000007100000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PtrList_Clear:0",
+    "test_node": "tests/native/test_PtrList_Clear.py::test_PtrList_Clear"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PtrList_Clear-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222220800000008000000333333330010000001100000021000000000000004100000051000000610000007100000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1622b5d8a9b412d6592bb42e887dbd03f1b43ae7352fa07cf0e2af2d4c46de5f",
+   "inputs": {
+    "args": [
+     33554448,
+     3
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222220800000008000000333333330010000001100000021000000310000004100000051000000610000007100000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PtrList_Clear:1",
+    "test_node": "tests/native/test_PtrList_Clear.py::test_PtrList_Clear"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PtrList_Clear-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222220800000008000000333333330010000001100000021000000310000004100000051000000610000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a9a5bf7ceead7d0460c7308576fbff5417ca0e03eef1831b88fbcd05307bd569",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222220800000008000000333333330010000001100000021000000310000004100000051000000610000007100000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PtrList_Clear:2",
+    "test_node": "tests/native/test_PtrList_Clear.py::test_PtrList_Clear"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PtrList_Clear-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222220800000008000000000000000010000001100000021000000310000004100000051000000610000007100000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8773b34fef4a25a3af426baeae29bdb44c883ec65de2571a57c7042b670ba4d1",
+   "inputs": {
+    "args": [
+     33554448,
+     -1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222220800000008000000333333330010000001100000021000000310000004100000051000000610000007100000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PtrList_Clear:3",
+    "test_node": "tests/native/test_PtrList_Clear.py::test_PtrList_Clear"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_PtrList_Clear-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "00000000222222220800000008000000333333330010000001100000021000000310000004100000051000000610000007100000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4277fc08ac494f7b00c1cef74864ae63f6805bdd09da78cdec6fb4b4c223eb62",
+   "inputs": {
+    "args": [
+     33554448,
+     -5
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "11111111222222220800000008000000333333330010000001100000021000000310000004100000051000000610000007100000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "PtrList_Clear:4",
+    "test_node": "tests/native/test_PtrList_Clear.py::test_PtrList_Clear"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "387681d010b22c64398fc65cf45a54f0bae38aeb0b5a779bbc69090f6464b85c",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:47:52Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4944976,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "misc",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void PtrList_Clear(PtrList * ptrList, int intValue)",
+  "source": "src/misc/PtrList_Clear.c",
+  "symbol": "PtrList_Clear"
+ }
+}

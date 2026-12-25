@@ -53,49 +53,39 @@
       "address": "00498290",
       "locals": [
         {
-          "index": 1,
-          "original": "uintValue1",
+          "index": 0,
+          "original": "prim_address",
           "type": "uint32_t",
-          "name": "row_width"
+          "name": "prim_address"
+        },
+        {
+          "index": 1,
+          "original": "screen_width",
+          "type": "uint32_t",
+          "name": "screen_width"
         },
         {
           "index": 2,
-          "original": "uintValue2",
-          "type": "uint32_t",
-          "name": "width_remaining"
-        },
-        {
-          "index": 4,
-          "original": "uintPtr4",
-          "type": "uint32_t *",
-          "name": "destination"
-        },
-        {
-          "index": 5,
-          "original": "uintPtr5",
-          "type": "uint32_t *",
-          "name": "source"
-        },
-        {
-          "index": 6,
-          "original": "uintPtr6",
-          "type": "uint32_t *",
-          "name": "source_cursor"
-        },
-        {
-          "index": 7,
-          "original": "uintPtr7",
-          "type": "uint32_t *",
-          "name": "destination_cursor"
-        },
-        {
-          "index": 8,
-          "original": "stackInt_8",
+          "original": "requested_width",
           "type": "int32_t",
-          "name": "rows_remaining"
+          "name": "requested_width"
+        },
+        {
+          "index": 3,
+          "original": "copy_width",
+          "type": "int32_t",
+          "name": "copy_width"
         }
       ],
-      "body_digest": "1d82c8578738739a3e187a88fb4f5a2a2cd265a5be6a36b097b6401f89dd3c87"
+      "body_digest": "fa8b5a8662e4bbc56d5db246144dae64e541c5b22eb30165e8757feec4e49dcd",
+      "parameters": [
+        {
+          "index": 0,
+          "original": "blitPrim",
+          "type": "BlitPrim *",
+          "name": "blitPrim"
+        }
+      ]
     }
   }
 }

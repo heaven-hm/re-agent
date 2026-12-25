@@ -1,0 +1,5361 @@
+{
+ "cases": [
+  {
+   "case_id": "test_SymbolTable_Hash[1]-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4b315a576500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fa7c58909a1cffe56fb42bbf28ebc6bc38611c478359c856eee6e10cb907e99c",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4b315a576500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:0",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "68465743455079596e00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c2c908cbe95e95bf51684d368533e117bb4271dd89d8b13560438c1126412f2d",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "68465743455079596e00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:1",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4662343000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9d20c13b24b450bd28d1b0c30f4d95f514923851591dd66565de5d9f4b1fc817",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4662343000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:2",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "424d575861534372555a6f4c3700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f9b0782d1474a88ed47213701182fa9c3b944e08fb6f704208fa77240c14796c",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "424d575861534372555a6f4c3700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:3",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "3475626200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e931a0772a0fb5aca650d5359c7c7ee8978ab4dbd8866235df8c8df046c8692b",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "3475626200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:4",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-5",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4f0ff61c8af8a44a1bf66bcecca996d1b565239785356126bf5acf92b7807e2d",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:5",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-6",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "61373379526e39425562486f574337464a6f00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "33e9f71fb5b772e7bcb8b6986dbb092209ec41dd06e01c48fe88214fc9f255c8",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "61373379526e39425562486f574337464a6f00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:6",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-7",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6f526f57443773366241303500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "af5ace0bde2808b0261aff80abd60904dc75b791b9b730a8778807b9abf01427",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6f526f57443773366241303500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:7",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-8",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "3650676c4f5532736856763455395447363800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "62839c912fa105ecda6057682f38a1da633d38cc8deb604dfbc5461f070a886e",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "3650676c4f5532736856763455395447363800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:8",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-9",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "473035516d74734c39334631374700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6970b9a3e9cc5e1784e138a7675d85c8fb81e7310554d24d02860052bb34da23",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "473035516d74734c39334631374700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:9",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-10",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4c31634570565a7a41516c784a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "99cf212cdbda42fef0cfa4bbcb442067b29d6c6f1108ca38bcda314308a05e59",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4c31634570565a7a41516c784a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:10",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-11",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "585256786643514767586b48307a78465562456374543100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f61cb598c3d23af9575b7387ec25f90ded1bdf9f2d8ce94d5ec9499c20293279",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "585256786643514767586b48307a78465562456374543100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:11",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-12",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4c4c7a506b6b476f3961586d4935324a6f7a477700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "9deef99129363f5251b8230f7db223ae861de943ef5d44e44d0488ac0e0f809c",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4c4c7a506b6b476f3961586d4935324a6f7a477700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:12",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-13",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "77443572514a4d3855617959315f383337564700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "603bd4cce38644925f71490e647e95c99468ead79f86dd048d09c9d57a8f567c",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "77443572514a4d3855617959315f383337564700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:13",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-14",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "48584a6e4200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d11d0eafc9348dd1fa4eae71a0e0aa2cbbccbf4de49f41b044884151331ef8ea",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "48584a6e4200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:14",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-15",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "453200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6ee3336b39b112c379cc0ec8458f77c1bb456231003d714789821c720fd2fa60",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "453200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:15",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-16",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4b4a6d374741465f7741776100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a14a60ab7e57a86865f94a1c3d54dc215ab0e4ad9c1be5d0bafec729362a9495",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4b4a6d374741465f7741776100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:16",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-17",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "494e594e76444d625a6f4f6c4a4c6c32665a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "03edd8fcd17c9035efdba174fa73fe03502c88ce8b52f185e04027f42cd56488",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "494e594e76444d625a6f4f6c4a4c6c32665a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:17",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-18",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5a315f36716330375265663262436157577200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "59b3de49dcbc022856eb4e0ed5c0eb169c8344700379f10776ab3d2114c0054b",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5a315f36716330375265663262436157577200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:18",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-19",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "72685a4e6c77736500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0381a4dd2ce50162980ecda353444058a39f264db77aa6fb9a5d783cea7b75a3",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "72685a4e6c77736500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:19",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-20",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6228dca2459b8d35a82a1a92af02cbcaae77b828f4382398ad6dcab8f20f4d7e",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:20",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-21",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c7dac304ad4c67990e5b188e08d45ba05579adb73ba86afad1ab5d48fbe4ee35",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:21",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-22",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "616200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1b73c761ed058132e893e0946bec2f2787d8428ef507b21551a716667a9a0fbe",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "616200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:22",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-23",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "626100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fb51701b57d102c0bb06a89e4f54f918ff466c8bc66fd815b9535f303df158ca",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "626100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:23",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-24",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e7900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "24093e0048b797681a62c0541f3dc2ff19bbce8235f8a9232fea21bdd2c5b2ed",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e7900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:24",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-25",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f5ed0365be575e15093c1259740dae43b14be438653fc5862b9a2b9efb017a0f",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:25",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-26",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "466c6f775f526571756573744576656e7400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2ec2b0cb10e98250817169748a18a9c06aaad54b86bda5f8616bd90fbf58e88e",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "466c6f775f526571756573744576656e7400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:26",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-27",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "78787878787878787878787878787878787878787878787800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "53836e38ba03b623bab30960b169367e07470da0b1801b27c1dd5c357f280158",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "78787878787878787878787878787878787878787878787800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:27",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-28",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e471035479ef60f6a73d5e9ef5baa1546f39c08e9bc4b51291f9b45746770f8a",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:28",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-29",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "8081feff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6ece07933d2eb6cfc3ace012a4c27a4d3342b20cd895fa56dd26b22f49d4274f",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "8081feff00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:29",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1]-30",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2443ecfd87a72dabe61fa8bb73aceb808289bacee7a596e47dbfaa843d20611a",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffff00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:30",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-31",
+   "expected": {
+    "eax": 6,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6b7148376b5100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6f474293b9bf7192987c777943f3e000ef38bc19db7d412d8f30ad3996567007",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6b7148376b5100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:31",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-32",
+   "expected": {
+    "eax": 5,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "50547344537546456800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "15482b4fa9e403254c85303521cba0cb12b0f2089d2faea141ceaf1244cee7ae",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "50547344537546456800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:32",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-33",
+   "expected": {
+    "eax": 4,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d0d0afc0a72d503e52f48c088376a8493265903b4a1fda23f0eaff2ab2c528e1",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:33",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-34",
+   "expected": {
+    "eax": 6,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7641596d716771345547396e3800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0740fc8ff56f75dfff64cd1347c0fd7aff1adc4b97cabd5c3a86940d984d28d7",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7641596d716771345547396e3800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:34",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-35",
+   "expected": {
+    "eax": 5,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "425f39626f627a6a6355386b435447524249306f00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0f4ef4367d360355ec97bcea5150fd8d4df7d4ad1aebade43040611c39e99079",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "425f39626f627a6a6355386b435447524249306f00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:35",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-36",
+   "expected": {
+    "eax": 2,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5a5348436f4850627a524b5a75514f42645674693800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f1013de82d04d1d1a4c8a75b97dcf3911b2bca45535362541558cb760bb35e13",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5a5348436f4850627a524b5a75514f42645674693800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:36",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-37",
+   "expected": {
+    "eax": 3,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "3364746531657400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ed095cb8e83adb2090de504e35f2f7df105031993bb6cb1b657be9dafb1065cb",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "3364746531657400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:37",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-38",
+   "expected": {
+    "eax": 2,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "566b414b7169614a333100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ce6ddd17fbd88a53a7cd9f7f8a6cdfcceb9b8f1fcc2f5db7a2c926b94bdc474e",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "566b414b7169614a333100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:38",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-39",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4c5f00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "57be7c8365af51e4223ef11d4220ce9b126407202ddbfd4004bb1d0e32d39c86",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4c5f00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:39",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-40",
+   "expected": {
+    "eax": 3,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "38344b446b5f3200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d3ce1bc187db379e459643bef3161e5af334a3b17d595ff3a24df6c5512ad747",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "38344b446b5f3200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:40",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-41",
+   "expected": {
+    "eax": 6,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4e4763796d77676e4b5234424c6d46673751797347466200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4c35fb9598fdceb238b81a933187691bb93947b5cb56011e6d821babcbe9e6d9",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4e4763796d77676e4b5234424c6d46673751797347466200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:41",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-42",
+   "expected": {
+    "eax": 2,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4e327a3473626b6d31755a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ceae938aeb49663289aa1e2a5b6f8a592cf9a5236a32ee0e02b66afcd0c639ab",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4e327a3473626b6d31755a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:42",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-43",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "596976426e7252673079364a7735333052494600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "56cf280b051937ba8e342d3dbe6018f5d8d1841992f305b2c64e8169b9014b46",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "596976426e7252673079364a7735333052494600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:43",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-44",
+   "expected": {
+    "eax": 6,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7065556366696b6b35496e7257764d47307100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7fff7a21d345494978727d1d86a2488b0976b34ff29ea33e604d5c463afd01c0",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7065556366696b6b35496e7257764d47307100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:44",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-45",
+   "expected": {
+    "eax": 6,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "767668737032374d5838543300"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "47f5d839feea388bcff72f6070dfaa52060da78ebcc317054575d2e7184a48b0",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "767668737032374d5838543300"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:45",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-46",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "694c4a5867756341657932596a30697600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "10537336925c83ff6cf880a40fe918d09942fc77754a0b37091dd8e82b292276",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "694c4a5867756341657932596a30697600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:46",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-47",
+   "expected": {
+    "eax": 3,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4e4c593600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a9b6f15a626b0475b3089a2c1d672040d10e325faa49d2cdf165c5c48abf7e35",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4e4c593600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:47",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-48",
+   "expected": {
+    "eax": 4,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "654b4a6f4b6637727834734b4900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "48f0205fc58ec99c49b360238c08fe90ccbbb03a3aa4d6460d99e0ebb018e2a2",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "654b4a6f4b6637727834734b4900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:48",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-49",
+   "expected": {
+    "eax": 3,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4434726700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "46a44c99380ac5b82fb4aa9e335bf909d4ba861de58ddf266fc8d1e271afd75f",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4434726700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:49",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-50",
+   "expected": {
+    "eax": 5,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5f7300"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2cecc742609a5551c28d33bd829452bbbd8fe0a07406478ba28ab29e58d4595a",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5f7300"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:50",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-51",
+   "expected": {
+    "eax": 6,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "aefdbe06b38b914a7556b8ec058881c0ded6ae39d81efdd81fa0b8edea8e8d0e",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:51",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-52",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "2b694969aa4ebee1cb514be34db2cfdadea8d24f5917fd5e2900f5df43755529",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:52",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-53",
+   "expected": {
+    "eax": 3,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "616200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cdaf4bf0000d3c428fb3793501eef31c395deb59a5a49411cb446b386982a2e7",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "616200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:53",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-54",
+   "expected": {
+    "eax": 6,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "626100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c5697b2a40d21f1cf2ab1f0efd5cf23eacd7a0dfe51610f4a589e670cb9cd849",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "626100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:54",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-55",
+   "expected": {
+    "eax": 2,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e7900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8c5aaa4fb2bb661f3068538ee539c4cbd3142d86f8d0930a2b70b2e83579deae",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e7900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:55",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-56",
+   "expected": {
+    "eax": 3,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "393a0268dfee543d514143a791affa1c6772f5489c8237fc24f8cabc1b50d911",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:56",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-57",
+   "expected": {
+    "eax": 4,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "466c6f775f526571756573744576656e7400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "613b7d73c8cb27a1ae2907ab9ab736665a2b99160712cbb8278531c342de0405",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "466c6f775f526571756573744576656e7400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:57",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-58",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "78787878787878787878787878787878787878787878787800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4a507c0de3ba9294f2584f60de555643deeb553c2ef453da7c20422e2c54abed",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "78787878787878787878787878787878787878787878787800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:58",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-59",
+   "expected": {
+    "eax": 5,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ab7ff8255a1d8fe28ee01620ebb64f0a25d15108603459c85875351e2d459805",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:59",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-60",
+   "expected": {
+    "eax": 5,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "8081feff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "91cd75b00d78000f9387724eafacfc6409715a2a19442bc4eb9c79df44124f38",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "8081feff00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:60",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[7]-61",
+   "expected": {
+    "eax": 2,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8ba2d48e0fbdf1a9ea71610bfb62eb2a67ed9ef4c807520db5a20feb26efeb2b",
+   "inputs": {
+    "args": [
+     33554448,
+     7
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffff00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:61",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[7]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-62",
+   "expected": {
+    "eax": 14,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4e00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f93f6993628724888cdf67077cacf92569ad87db786b8fa0c0c77497449c9f0d",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4e00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:62",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-63",
+   "expected": {
+    "eax": 49,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "616641685f3359636d70594c416b68436b52706b563100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0726dd2a938a7d554bee4177297ddbf168ac9fa8e66291424c1cb94af891fbc7",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "616641685f3359636d70594c416b68436b52706b563100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:63",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-64",
+   "expected": {
+    "eax": 57,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4235387900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e1020ca1b06aed7c56f636e4da58c4d877f5091cb2c371858b78aa009536f8b8",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4235387900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:64",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-65",
+   "expected": {
+    "eax": 22,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "355f734a71544575676e507563626159393600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6e6b5be75374b7fe9e34083932702878e8a00b98f7a76b38f7d38b77c8c13b81",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "355f734a71544575676e507563626159393600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:65",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-66",
+   "expected": {
+    "eax": 21,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "554d75437a757a65653500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5591354892acdd6af9affcb11b5700196e6b9ca8e353498b2b981b1e22766930",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "554d75437a757a65653500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:66",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-67",
+   "expected": {
+    "eax": 57,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "394d394468716e594e583900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ec1de4fdce90fa0b660f079f1691db3349abbfcd49e7ffb95abade3120cedce3",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "394d394468716e594e583900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:67",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-68",
+   "expected": {
+    "eax": 57,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "3253455177716c496e746d7078665f72663900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a7d791cdd721921ea011f2c55259ca3bad4d4375f33d7cd3e8a1a9f8f542ecd9",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "3253455177716c496e746d7078665f72663900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:68",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-69",
+   "expected": {
+    "eax": 57,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "66504b5076376f79387463756c755900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5c11fd96fc4efa5418b390df5d7de9fc0ab87f579e1efe45cf471f55aa9758e4",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "66504b5076376f79387463756c755900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:69",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-70",
+   "expected": {
+    "eax": 37,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "343574707667494e4c5a4d66706f625a707a6500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "67d36fcea7856edf78014c350fd0ea5877afe8ab9399f9ee6d1c152d3d221c19",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "343574707667494e4c5a4d66706f625a707a6500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:70",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-71",
+   "expected": {
+    "eax": 19,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4a32655565624f617300"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3586f85d75955ff615d62bf65cadc8f029d5e2a1ce114f6b828d837f8038bc59",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4a32655565624f617300"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:71",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-72",
+   "expected": {
+    "eax": 39,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "464532316a6747585975654700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1838454496cc94d026176bbd5b14b9405d5c9fa4e0764072da1ed535646356c9",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "464532316a6747585975654700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:72",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-73",
+   "expected": {
+    "eax": 21,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6c6c586a6a5f32757467544730354d7369346e6a493500"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c508cfdbc29a181b0654b6d53c269bab8bac0818176a3497182335e1e3e991d9",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6c6c586a6a5f32757467544730354d7369346e6a493500"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:73",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-74",
+   "expected": {
+    "eax": 17,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6358755f344e5a52354a303756536e6c7442496b6454325100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4474f19ae427937a1079b00113a730d2e284d9ef70f06a85a0198851b24f669f",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6358755f344e5a52354a303756536e6c7442496b6454325100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:74",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-75",
+   "expected": {
+    "eax": 2,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7158655238435a4200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ab9ad2ed13f3bcaf269a241d53a3e51bda09bfa0a1ac4e9c439c47518399e1d6",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7158655238435a4200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:75",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-76",
+   "expected": {
+    "eax": 1,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "714943314944617a30766b7146625950364100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "bda9f7f580f2e6255430dde61b7e9a0b433ed78731a1138ce809676d5afee320",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "714943314944617a30766b7146625950364100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:76",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-77",
+   "expected": {
+    "eax": 38,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "626453774c694c6969713930727a4b7a6c4e6600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b49ab162e30fc58db5f812cb7c720d6275deac1a058a009e207dbba98e5a5829",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "626453774c694c6969713930727a4b7a6c4e6600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:77",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-78",
+   "expected": {
+    "eax": 16,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "46616c487547345000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "de5e1b393ab4e07e8afdcd171a60fea44807a1677d374a7e0dd76903a5a02653",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "46616c487547345000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:78",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-79",
+   "expected": {
+    "eax": 22,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "36524f556f7075465245386f54417600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "664a0f63bb5d6fa98149b594d9f55c6f8ebe2f79ada57346f4e0d6ef65a0e29a",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "36524f556f7075465245386f54417600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:79",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-80",
+   "expected": {
+    "eax": 43,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4e355535507239506f64356557475033786b00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a8734caf80c08d5e4c777cf8074db70ecc097ed10826f01ca8007b8c342e91b7",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4e355535507239506f64356557475033786b00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:80",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-81",
+   "expected": {
+    "eax": 13,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5859336e74745374314a786b535356444d00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "15491d037f4815dc79d81fcaa41a5958f95e125368d26cb827314f306b8b7734",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5859336e74745374314a786b535356444d00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:81",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-82",
+   "expected": {
+    "eax": 33,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "a304d9a2369c8f475dd132b05d759e73cb4e921374e1a6ab2571f15bcd8df5ed",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:82",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-83",
+   "expected": {
+    "eax": 34,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f02a8ad7bfa9af56a30a5a9762a2d14a5d94c526a524cdff94314d970f1d3c7f",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:83",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-84",
+   "expected": {
+    "eax": 2,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "616200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "50c883c03b88fdaed1d63706f1974be292350212d578a6c9483098252b298cc1",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "616200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:84",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-85",
+   "expected": {
+    "eax": 33,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "626100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e1b353c733b5d13a8036443bcce05764110d673b7f0cf7002ffeba4d2f1dd368",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "626100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:85",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-86",
+   "expected": {
+    "eax": 57,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e7900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0b43c0f8be176f1be41ca6422c6457d82fc3167662726fd886c34f00bbd4d83f",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e7900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:86",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-87",
+   "expected": {
+    "eax": 14,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "77535ee6065e8e37b2be2bd9d036b9c1d7bac611ada1a5f9675f75f39f135f43",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:87",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-88",
+   "expected": {
+    "eax": 52,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "466c6f775f526571756573744576656e7400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b8076d8eec4f7143471c04c60584ddc3a8f91d94a98c5048ffedaeef3afb82d4",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "466c6f775f526571756573744576656e7400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:88",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-89",
+   "expected": {
+    "eax": 56,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "78787878787878787878787878787878787878787878787800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e6f45e552800ad3cb3dcb486909aa8e2b55e0a948d6008192748de0466b46015",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "78787878787878787878787878787878787878787878787800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:89",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-90",
+   "expected": {
+    "eax": 58,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fc4b6cffd98756820c6699490ea29c82e3c1ddb88217a3571de94c1a128ffa00",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:90",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-91",
+   "expected": {
+    "eax": 63,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "8081feff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5e1672af760645a24b2fdbf8bf71f29c9ad6f3dbe51d1232b9d49021740baaa1",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "8081feff00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:91",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[64]-92",
+   "expected": {
+    "eax": 31,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "33f5fbb34578fcdfe1289a3b44073ac8345cac073d077f72d1365b2311370e79",
+   "inputs": {
+    "args": [
+     33554448,
+     64
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffff00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:92",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[64]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-93",
+   "expected": {
+    "eax": 464,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "31683400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d9a5c394c9d6449042b815451a1e6d24ab30b689fbb425ec4475876a18cb622f",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "31683400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:93",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-94",
+   "expected": {
+    "eax": 535,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "38474b796c6a71426e374b5557596446527a544f00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f2f12577792638d1c693261d1720a98ab6fdddbbae1584f1b9d482adbb4b6779",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "38474b796c6a71426e374b5557596446527a544f00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:94",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-95",
+   "expected": {
+    "eax": 73,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7947316b4955634839665a7100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7c608f20368138179176cd69be3b5a25f919648b681dbfa9b959df32a1275aa8",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7947316b4955634839665a7100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:95",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-96",
+   "expected": {
+    "eax": 515,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "677256356638396939584e3038515253664331367000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "75b2d424c0008ca4f1efcbc2f777555edacbca51a5e08486d62a3b2bc6a50ea1",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "677256356638396939584e3038515253664331367000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:96",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-97",
+   "expected": {
+    "eax": 353,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "375a34427a6b357543694e354600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "033a8f09ff9d651c78e2342f8cd4fab28dd4680eac83a7176da5ad504ba0c79a",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "375a34427a6b357543694e354600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:97",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-98",
+   "expected": {
+    "eax": 116,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "68424d4941356800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "dfbeccbb67f2661cdcc8d3314016d6f4c33abbecbe37adbb4fbbe80a4e89839a",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "68424d4941356800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:98",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-99",
+   "expected": {
+    "eax": 135,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "73727079564a61386d48434c62624f394d7030716e6c00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "7cb4201d4b13a407857ac2d17c886dc5d5d7bfa3bb104b121d7ff32fb1673c96",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "73727079564a61386d48434c62624f394d7030716e6c00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:99",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-100",
+   "expected": {
+    "eax": 444,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6a496d72744c5771305200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e2a5a3bf93dd645f6372180fe6615f473a864b023a6d9ddb48a5291fd0e506c3",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6a496d72744c5771305200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:100",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-101",
+   "expected": {
+    "eax": 278,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "59325a31396b497746413168586e4b00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "212ea6b7f4df18449c3fde40232a55db83c2f1b6c41996eea9ee48c638ab6790",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "59325a31396b497746413168586e4b00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:101",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-102",
+   "expected": {
+    "eax": 731,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6e735a67345a62684b5661497300"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5048d106244cbb008e870283dc0ee18b985a8eb77cc64c854d9666fbfefb2c91",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6e735a67345a62684b5661497300"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:102",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-103",
+   "expected": {
+    "eax": 942,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "57553950696547784b5a74424752775748756168435400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "30a9a61e83f1a4ecf62f4189268854f7b7b013cf25a10814f28c048f6adb212d",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "57553950696547784b5a74424752775748756168435400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:103",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-104",
+   "expected": {
+    "eax": 229,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7774497a765955524b46685035797900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "956c90396c89d6ab081b534495e4aa02048fd96d2c1a53b84f928efee412852b",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7774497a765955524b46685035797900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:104",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-105",
+   "expected": {
+    "eax": 696,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4a61724f4d553300"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5f5147522be4f1883ba110ebcc8d3e09bdd8d30e9d48bec4ec6ea9c0c0d054da",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4a61724f4d553300"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:105",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-106",
+   "expected": {
+    "eax": 391,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "3055476d36444d30484136565474536b434e51486d78486100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d68ea0f601e623f8527aad4942b55911fb15b702bb3b21250f740165105427e5",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "3055476d36444d30484136565474536b434e51486d78486100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:106",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-107",
+   "expected": {
+    "eax": 129,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "794c42397a76324e4c395553343856654656704f385000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "05abe76d40244e6437d898b40569a72b3c425e6b7d097e068eb2b7d657331cb1",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "794c42397a76324e4c395553343856654656704f385000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:107",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-108",
+   "expected": {
+    "eax": 759,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4f6241554f6a4f58367a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "56c63ad55d7d04911c52204e5f521828567dc21355a81ee4f4fbf478d3966117",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "4f6241554f6a4f58367a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:108",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-109",
+   "expected": {
+    "eax": 1005,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "316c58655f584d617700"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ead30b28251bb3e44ce502d10b0ef38399b38ca73b3eebc9de2edb4ad5ccf74f",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "316c58655f584d617700"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:109",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-110",
+   "expected": {
+    "eax": 456,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5a5441325249746a4400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "1893429f1e2181b3e6897b8ad33790398536d562c5d8c363e6844e3440479c01",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "5a5441325249746a4400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:110",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-111",
+   "expected": {
+    "eax": 143,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "466b4447637247675600"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "eaa055fd48b79d3d74d8f7e66f706f1f7b966b51462706388123c3fde385d2af",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "466b4447637247675600"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:111",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-112",
+   "expected": {
+    "eax": 144,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "426577655143626b4754376b53667a4f53724d00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "db9c3cdfed6bed63a3b22107f219c9f06924b67245f1e1d2e38277e2a74405f3",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "426577655143626b4754376b53667a4f53724d00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:112",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-113",
+   "expected": {
+    "eax": 97,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3b75deb539231b571ae9ca2b41aab332b2161714bd51bb12e429b1c192085910",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:113",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-114",
+   "expected": {
+    "eax": 98,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "3ae8dd3141592c740ccc474a3ba501d8c0a0cdc235099cf93b9e46deb631883f",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "6200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:114",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-115",
+   "expected": {
+    "eax": 139,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "616200"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fc82fe8bfcf0ae4dc846b5d53f841d2980b208d3520ab5155d48b32e996fbda1",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "616200"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:115",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-116",
+   "expected": {
+    "eax": 170,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "626100"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "39386c25a5123060922dc3070173fdf5f1e75acafe05294fba8fff31fb38b81e",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "626100"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:116",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-117",
+   "expected": {
+    "eax": 580,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e7900"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8d1e77e20c6258d7646a7d99bea4651c4f24062523d2a444c34734a1adc690ba",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e7900"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:117",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-118",
+   "expected": {
+    "eax": 80,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "14db71e2b2bafb258207572cec011b0b6959153caf7ea645ad2ee3ae55f6e8fa",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "436f6e6669675f49734765726d616e00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:118",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-119",
+   "expected": {
+    "eax": 261,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "466c6f775f526571756573744576656e7400"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f9f2e8a75feed4b75aafdea5b646472a844778d650c8506ab741b99b99bf9362",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "466c6f775f526571756573744576656e7400"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:119",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-120",
+   "expected": {
+    "eax": 430,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "78787878787878787878787878787878787878787878787800"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ae783ce4ee4876bfa20de1e4b8cc2f60fca3aa354925d97584603ef3d6ac52d3",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "78787878787878787878787878787878787878787878787800"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:120",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-121",
+   "expected": {
+    "eax": 213,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ce4ac720771f5f715e90aac16619229ec22cead6bcb219936141a7f1e3d755ec",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:121",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-122",
+   "expected": {
+    "eax": 638,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "8081feff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "d8c71e4244258fd9e447d6f25857b9a356cf4b9ff9fa10e4aa58e31985412149",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "8081feff00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:122",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_SymbolTable_Hash[1021]-123",
+   "expected": {
+    "eax": 13,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffff00"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "cbd330d5388931029e48b474398291845b3f6cb4e544d87c96a98d55803d3d6b",
+   "inputs": {
+    "args": [
+     33554448,
+     1021
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "ffffffffffffffff00"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "SymbolTable_Hash:123",
+    "test_node": "tests/native/test_SymbolTable_Hash.py::test_SymbolTable_Hash[1021]"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "ed15c37f5e8ef3d547c0833a49e8ecfbf1ed47959df8650f3b2d7def63cd6dc5",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T08:55:36Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "9aa2c2cceb166c6969fa17f319edb38a26b0eb8811975bf88ceac0968b0ab333",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@d89e28a7a"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4982064,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "script",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/script/SymbolTable_Hash.c",
+  "symbol": "SymbolTable_Hash"
+ }
+}

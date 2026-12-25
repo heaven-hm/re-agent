@@ -17,15 +17,15 @@
 
 void Body_Free(Body * body)
 {
+  rt_native_method_enter(0x004EC630u, "Body_Free", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(body)));
   uint32_t * valueB = (uint32_t *)igi_ptr((uintptr_t)(body));
-  int32_t intValue1;
+  int32_t word_index;
 
   if (valueB[0x15] != 0) {
-    Mem_Free((void *)(uintptr_t)(valueB[0x15]));
+    Mem_Free((void *)igi_ptr((uintptr_t)(valueB[0x15])));
     valueB[0x15] = 0;
-    for (intValue1 = 0x19; intValue1 != 0; intValue1 = intValue1 + -1) {
-      *valueB = 0;
-      valueB = valueB + 1;
+    for (word_index = 0; word_index < 0x19; word_index = word_index + 1) {
+      valueB[word_index] = 0;
     }
   }
   return;

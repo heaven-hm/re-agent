@@ -1,0 +1,107 @@
+{
+ "cases": [
+  {
+   "case_id": "test_QvmAsm_Init_clears_the_assembler_state_and_registers_the_ops-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 10763968,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10763972,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10763976,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10763980,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10763988,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 10763992,
+      "bytes": "00000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "963cb10d658ee07ecd6432ac96f333b7754a91bf6282baefca729dcd5fecaff1",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 10763968,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 10763972,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 10763976,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 10763980,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 10763988,
+      "bytes": "efbeadde"
+     },
+     {
+      "addr": 10763992,
+      "bytes": "efbeadde"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "QvmAsm_Init:0",
+    "test_node": "tests/native/test_QvmAsm_Init.py::test_QvmAsm_Init_clears_the_assembler_state_and_registers_the_ops"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "9b2454148f679687faa8cdabbb055b1c5a0e129497aa5c20bfafb2358cf06e07",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T07:02:11Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "cb2c649f4b0a308cab6bc0c70bcd6ca55f36c1faedeea72a96d2294f472266fc",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@751c10932"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4963456,
+  "arg_is_ptr": [],
+  "module": "qtask",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void QvmAsm_Init(void)",
+  "source": "src/qtask/QvmAsm_Init.c",
+  "symbol": "QvmAsm_Init"
+ }
+}

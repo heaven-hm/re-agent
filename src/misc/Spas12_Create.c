@@ -17,16 +17,18 @@
 
 void Spas12_Create(Gun * gun)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(gun));
-  uint32_t type;
+  rt_native_method_enter(0x00472CA0u, "Spas12_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(gun)));
+  uint32_t gun_addr = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((gun)))));
+  uint32_t gun_type = (uint32_t)Gun_GetType() & 0xffffu;
+  GuestCodePointer handler = igi_guest_code_pointer(0x00a96ae0u + gun_type * 4u);
+  uint32_t arguments[2] = { gun_addr, 0u };
 
-  type = Gun_GetType();
-  (*(CodePointer *)(&globalData_00a96ae0)[type & 0xffff])(group,0);
-  *(uint32_t *)(group + 0x104) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 0);
-  *(uint32_t *)(group + 0x108) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 4);
-  *(uint32_t *)(group + 0x10c) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 8);
-  *(uint32_t *)(group + 0x110) = igi_subpiece32((const void *)&(string_WEAPON_ID_SPAS12_00540394), 12);
-  *(char *)(group + 0x114) = string_WEAPON_ID_SPAS12_00540394[0x10];
+  (void)igi_call_guest(handler, 2u, arguments);
+  for (uint32_t word = 0; word < 4u; word++) {
+    *(uint32_t *)igi_ptr((uintptr_t)(gun_addr + 0x104u + word * 4u)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(0x00540394u + word * 4u));
+  }
+  *(uint8_t *)igi_ptr((uintptr_t)(gun_addr + 0x114u)) = *(uint8_t *)igi_ptr((uintptr_t)0x005403a4u);
   return;
 
 }

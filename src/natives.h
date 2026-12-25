@@ -2958,7 +2958,7 @@ int LocalDevice_Init(const char * text);
 LocalFile * LocalDevice_Open(int intValue, const char * text, int intValue2);
 int LocalDevice_Read(int intValue, LocalFile * localFile, void * buf, int intValue2);
 void LocalDevice_Register(void);
-int LocalDevice_Seek(int intValue, LocalFile * localFile, long longValue, int intValue2);
+int LocalDevice_Seek(int intValue, LocalFile * localFile, int32_t longValue, int intValue2);
 int LocalDevice_Size(int intValue, LocalFile * localFile);
 int LocalDevice_Tell(int intValue, LocalFile * localFile);
 void LocalDevice_Unregister(void);

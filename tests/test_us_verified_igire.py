@@ -2264,6 +2264,52 @@ def test_graphstream_write_family(h) -> None:
 
 
 # ---------------------------------------------------------------------------
+# scenario entries for the four newly verified natives (menu, vehicle, script)
+# ---------------------------------------------------------------------------
+
+def test_menu_manager_refresh_screen_is_a_noop_without_a_window(h) -> None:
+    menu = 0x00B00000
+    mem = {menu: bytes(0x40)}
+    res = h.check("MenuManager_RefreshScreen", [menu], mem=mem, watch={menu: 0x40})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(menu, 0x40) == bytes(0x40)
+
+
+def test_menu_window_changed_is_a_noop_without_text_or_manager(h) -> None:
+    menu = 0x00B00000
+    mem = {menu: bytes(0x50)}
+    res = h.check("MenuWindow_Changed", [menu, 0], mem=mem, watch={menu: 0x50})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(menu, 0x50) == bytes(0x50)
+
+
+def test_missile_read_model_arg_copies_the_model_string_and_advances(h) -> None:
+    msg, args, array, expr = 0x00B00000, 0x00B10000, 0x00B11000, 0x00B12000
+    text, buf = 0x00B13000, 0x00B14000
+    mem = {msg: _dwords(buf, args, 0), args: _dwords(0, 0, array),
+           array: _dwords(0, expr),
+           expr: b"\x02\x00" + bytes(6) + _dwords(text),
+           text: b"model\0", buf: bytes(0x20)}
+    res = h.check("Missile_ReadModelArg", [0, msg], mem=mem,
+                  watch={msg: 12, buf: 0x20})
+    assert res.status == "IDENTICAL"
+    assert struct.unpack("<I", h.emu.read(msg + 8, 4))[0] == 1
+    assert h.emu.read(buf, 1) == b"\x20"
+
+
+def test_script_get_arg_string_evaluates_the_string_expression(h) -> None:
+    args, array, expr = 0x00B10000, 0x00B11000, 0x00B12000
+    text, buf = 0x00B13000, 0x00B14000
+    mem = {args: _dwords(0, 0, array), array: _dwords(0, expr),
+           expr: b"\x02\x00" + bytes(6) + _dwords(text),
+           text: b"name\0", buf: bytes(0x20)}
+    res = h.check("Script_GetArgString", [args, 0, buf, 0x10], mem=mem,
+                  watch={buf: 0x20})
+    assert res.status == "IDENTICAL"
+    assert h.emu.read(buf, 1) == b"\x20"
+
+
+# ---------------------------------------------------------------------------
 # coverage
 # ---------------------------------------------------------------------------
 
