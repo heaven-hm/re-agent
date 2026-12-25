@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 967 |
-| - oracle bucket | 967 |
+| VERIFIED (total) | 977 |
+| - oracle bucket | 977 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1469 |
 | - oracle bucket | 1402 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 967 |
+| VERIFIED | 977 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1402 |
 | BLOCKED | 0 |
@@ -11632,6 +11632,126 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: only the control word is compared; no floating-point value is computed by this function; eflags is not compared by the differential harness
 - Notes: The body reads the live x87 control word, ORs 0x0C00 (truncate rounding) into it, sets it and mirrors it into the guest global 0x006E5BC4, matching retail's fnstcw/or-word/fldcw sequence.
 
+### `FadeOut_SetRect` @ `0x004E90C0`
+
+- Source: `src/fadeout/FadeOut_SetRect.c`
+- Test: `tests/native/test_FadeOut_SetRect.py::test_FadeOut_SetRect_copies_fade_rect_into_scene`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004E90C0, executed in the Unicorn oracle.
+- Fixture provenance: The four fade-rect globals at 0x00bcabb8 hold (10,20,30,40) and the clip-window id at 0x00542340 is seeded; retail copies the rect to the stack frame and forwards it, offset by +0x30, to Scene_SetRect.
+- Observables compared: fade+0x30..fade+0x7f, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Soldier_DieRun` @ `0x0045C700`
+
+- Source: `src/human/Soldier_DieRun.c`
+- Test: `tests/native/test_Soldier_DieRun.py::test_Soldier_DieRun_advances_position_with_dead_handler`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0045C700, executed in the Unicorn oracle.
+- Fixture provenance: The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.
+- Observables compared: human+0x20..human+0x37, sm+0x14
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoldierFemale_DieUpdate` @ `0x004547B0`
+
+- Source: `src/human/SoldierFemale_DieUpdate.c`
+- Test: `tests/native/test_SoldierFemale_DieUpdate.py::test_SoldierFemale_DieUpdate_advances_position_with_dead_handler`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004547B0, executed in the Unicorn oracle.
+- Fixture provenance: The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.
+- Observables compared: human+0x20..human+0x37, sm+0x14
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoldierPistol_DieUpdate` @ `0x00459680`
+
+- Source: `src/human/SoldierPistol_DieUpdate.c`
+- Test: `tests/native/test_SoldierPistol_DieUpdate.py::test_SoldierPistol_DieUpdate_advances_position_with_dead_handler`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00459680, executed in the Unicorn oracle.
+- Fixture provenance: The human position doubles at +0x20 and the delta triple at +0xD38 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.
+- Observables compared: human+0x20..human+0x37, sm+0x14
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `SoldierRPG_DieUpdate` @ `0x00456920`
+
+- Source: `src/human/SoldierRPG_DieUpdate.c`
+- Test: `tests/native/test_SoldierRPG_DieUpdate.py::test_SoldierRPG_DieUpdate_advances_position_with_dead_handler`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00456920, executed in the Unicorn oracle.
+- Fixture provenance: The human position doubles at +0x20 and the delta triple at +0xD28 are seeded with (1.0, 2.0, 3.0, 0.5, -1.5, 2.25); state-machine flag word at +0x08 is 1, so the dead-state handler store at +0x14 is exercised only when bit 0 is set.
+- Observables compared: human+0x20..human+0x37, sm+0x14
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `PolyList_Render` @ `0x0049A3C0`
+
+- Source: `src/render/PolyList_Render.c`
+- Test: `tests/native/test_PolyList_Render.py::test_PolyList_Render_hidden_item_skips_queue`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x0049A3C0, executed in the Unicorn oracle.
+- Fixture provenance: A visible poly list (flag at +0x9c) at centre (2,4,6), a camera origin at 0x00bcab08 holding (1,2,3) and three axis weights (1,0.5,0.25): retail computes the x87 depth, queues the item through SortRender_Add and writes the list pointer into the returned id slot.
+- Observables compared: 0x00943E4C..0x00943E6B, 0x00A43E50..0x00A43E57, table, eax
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `Missile_ReadModelArg` @ `0x004298E0`
+
+- Source: `src/vehicle/Missile_ReadModelArg.c`
+- Test: `tests/native/test_Missile_ReadModelArg.py::test_Missile_ReadModelArg_reads_model_string_and_advances_index`
+- Oracle provenance: Original US retail Project IGI v1.0 IGI.EXE, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01, executed in the Unicorn oracle.
+- Fixture provenance: Seeds a parse message whose ScriptArgs string expression at index 0 yields model.
+- Observables compared: output string buffer, advanced index, return and ABI state
+- Side effects: none observed
+- Test result: 
+- Limitations: Single model string and index.
+- Notes: 
+
+### `QCube_RemoveCallback` @ `0x004D2BD0`
+
+- Source: `src/object/QCube_RemoveCallback.c`
+- Test: `tests/native/test_QCube_RemoveCallback.py::test_QCube_RemoveCallback_unlink_seeded_callback`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004D2BD0, executed in the Unicorn oracle.
+- Fixture provenance: Seeded the QCube callback list at 0x00A4EEA8 with ComputerObject_Notify (0x00467900) as its only entry and the list head at 0x00A538E4.
+- Observables compared: eax vs retail, QCube callback list at 0x00A4EEA8, callback list head at 0x00A538E4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerObject_Create` @ `0x004678F0`
+
+- Source: `src/menu/ComputerObject_Create.c`
+- Test: `tests/native/test_ComputerObject_Create.py::test_ComputerObject_Create_registers_the_callback`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x004678F0, executed in the Unicorn oracle.
+- Fixture provenance: Seeded the QCube callback list and head empty so ComputerObject_Create registers ComputerObject_Notify in the first slot.
+- Observables compared: eax vs retail, QCube callback list at 0x00A4EEA8, callback list head at 0x00A538E4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
+### `ComputerObject_Delete` @ `0x00467960`
+
+- Source: `src/menu/ComputerObject_Delete.c`
+- Test: `tests/native/test_ComputerObject_Delete.py::test_ComputerObject_Delete_removes_the_seeded_callback`
+- Oracle provenance: US retail IGI.EXE (SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01) at 0x00467960, executed in the Unicorn oracle.
+- Fixture provenance: Seeded the QCube callback list with ComputerObject_Notify as its only entry so ComputerObject_Delete unlinks it.
+- Observables compared: eax vs retail, QCube callback list at 0x00A4EEA8, callback list head at 0x00A538E4
+- Side effects: none observed
+- Test result: 
+- Limitations: none recorded
+- Notes: 
+
 ### `HumanView_New` @ `0x00464610`
 
 - Source: `src/human/HumanView_New.c`
@@ -11782,7 +11902,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2370 retail-evidenced functions; only the entries
+1. Manually inspect the 2380 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

@@ -156,6 +156,13 @@
 0x004F7C20 RainObj_IsCameraCellVisible src/fx/RainObj_IsCameraCellVisible.c  # x87: fld m32, fmul m32, fstp m32, fabs, fcompp, fnstsw
 0x0052E180 WaterMesh_Light src/fx/WaterMesh_Light.c  # x87: fld m32, fmul m32, fst m32, fstp m32, fcomp m32, fdivr, fsqrt, faddp, fnstsw
 0x00429EF0 Missile_CopyParts src/vehicle/Missile_CopyParts.c  # x87: fld m32, fchs, fstp m32
+# --- x87 batch 12 proj30 (2026-12-25) ---
+0x004E90C0 FadeOut_SetRect src/fadeout/FadeOut_SetRect.c  # x87: fld m32, fstp m32
+0x0045C700 Soldier_DieRun src/human/Soldier_DieRun.c  # x87: fld m64, fadd m64, fstp m64
+0x00456920 SoldierRPG_DieUpdate src/human/SoldierRPG_DieUpdate.c  # x87: fld m64, fadd m64, fstp m64
+0x004547B0 SoldierFemale_DieUpdate src/human/SoldierFemale_DieUpdate.c  # x87: fld m64, fadd m64, fstp m64
+0x00459680 SoldierPistol_DieUpdate src/human/SoldierPistol_DieUpdate.c  # x87: fld m64, fadd m64, fstp m64
+0x0049A3C0 PolyList_Render src/render/PolyList_Render.c  # x87: fld m64, fsub m64, fld m32, fmul st, faddp, fstp m32
 0x00483390 HumanCamera_MovementControlInput src/human/HumanCamera_MovementControlInput.c  # x87: fld m32, fsub/fadd m32, fmul m32, fcomp m32, fstp m32
 # --- vehicle read-keys batch 1 (2026-12-25) ---
 0x0042F8A0 Car_ReadKeys src/vehicle/Car_ReadKeys.c  # x87: fild m32, fstp m32, fld m32, fsub m64, fld m64, fcomp st(1), fnstsw, fstp st(0), fadd m64
