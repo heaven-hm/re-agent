@@ -899,3 +899,8 @@ PhysicsObjType_Find	0x004EE140	cdecl	jmp at 0x004EE188 -- the function returns t
 Asm_Unescape	0x004BB110	cdecl	jmp at 0x004BB147 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 WeaponConfigContainer_Create	0x00407B50	cdecl	ret at 0x00407B81 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
 SoundSysDefParent_Create	0x004E6000	cdecl	ret at 0x004E602C -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Offscreen_Blit	0x00498290	cdecl	c3 at 0x00498342 -- `ret` with no immediate, cdecl (void Offscreen_Blit(BlitPrim * blitPrim))
+MenuManager_AddItems	0x00418840	cdecl	c3 at 0x004188AD -- `ret` with no immediate, cdecl (void MenuManager_AddItems(MenuManager * menuManager, Task * task2))
+HumanAI_FreeEvents	0x004500C0	cdecl	c3 at 0x00450101 -- `ret` with no immediate, cdecl (void HumanAI_FreeEvents(HumanAI * humanAI))
+CarAI_UpdateChase	0x00426000	cdecl	c3 at 0x004260B8 -- `ret` with no immediate, cdecl (int CarAI_UpdateChase(CarAI * carAI))
+SectorObject_AddChildSpheres	0x004DCBA0	cdecl	c3 at 0x004DCC19 -- `ret` with no immediate, cdecl (void SectorObject_AddChildSpheres(Pool * pool2, Task * task2))
