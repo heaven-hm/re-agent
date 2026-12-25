@@ -17,21 +17,22 @@
 
 void SoundParams_Init(SoundParams * soundParams)
 {
-  int32_t param = (int32_t)igi_guest_addr((const void *)(soundParams));
-  SoundParams_InitBasic((SoundParams *)(uintptr_t)(param));
-  *(uint32_t *)(param + 0x20) = 0;
-  *(uint32_t *)(param + 0x28) = 0;
-  *(uint32_t *)(param + 0x30) = 0;
-  *(uint32_t *)(param + 0x38) = 0;
-  *(uint32_t *)(param + 0x40) = 0;
-  *(uint32_t *)(param + 0x48) = 0;
-  *(uint32_t *)(param + 0x24) = 0;
-  *(uint32_t *)(param + 0x2c) = 0;
-  *(uint32_t *)(param + 0x34) = 0;
-  *(uint32_t *)(param + 0x3c) = 0;
-  *(uint32_t *)(param + 0x44) = 0;
-  *(uint32_t *)(param + 0x4c) = 0;
-  *(uint32_t *)(param + 0x50) = 0;
+  rt_native_method_enter(0x004974A0u, "SoundParams_Init", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(soundParams)));
+  int32_t param = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((soundParams)))));
+  SoundParams_InitBasic((SoundParams *)igi_ptr((uintptr_t)(param)));
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x20)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x28)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x30)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x38)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x40)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x48)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x24)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x2c)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x34)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x3c)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x44)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x4c)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(param + 0x50)) = 0;
   return;
 
 }
