@@ -26701,6 +26701,27 @@
    "notes": "",
    "accepted": true
   },
+  "Body_Init": {
+   "accepted": true,
+   "fixture_provenance": "tests/native/test_Body_Init.py seeds a 0x70-byte body object at 0x00B04200 with 0xA5 and passes two float sets (12.0, 1.0, 2.0, 3.0) and (6.0, 2.0, 4.0, 8.0) with maxForces 0, watching the whole body object.",
+   "limitations": [
+    "The maxForces argument is 0 so Body_AllocForces takes its no-allocation branch; the Mem_Alloc path is not compared.",
+    "EFLAGS are not compared by the harness."
+   ],
+   "notes": "Body fix for the float-param-converted-to-int bucket: the decompiled body converted the four float parameters to integers first; it now forwards floatValue..floatValue4 unchanged to Body_SetBox (retail pushes the float stack slots straight through).",
+   "observables": [
+    "the 0x70-byte Body object at 0x00B04200 after the call versus retail (mass and box inertia from Body_SetBox, force count at +0x58 and pointer at +0x54 from Body_AllocForces)"
+   ],
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004ECEA0: it forwards the four float arguments to Body_SetBox (0x004ECED0) and then calls Body_AllocForces (0x004EC5B0) with the maxForces argument; ret at the end of the frame.",
+   "retail_disassembly_inspected": true,
+   "reviewed_at": "2026-12-26",
+   "reviewer": "Particle-1 (Capy, PROJ-27 lane; measurements recorded from its own differential runs, AGENTS.md section 11)",
+   "side_effects": "writes the body mass and box inertia through Body_SetBox and the force count through Body_AllocForces",
+   "source_inspected": true,
+   "status": "VERIFIED",
+   "test_node": "tests/native/test_Body_Init.py::test_Body_Init_sets_the_box_and_allocates_forces",
+   "test_result": "2 cases pass; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the first two float arguments swapped (DIFFERENT on the box), and the Body_AllocForces call dropped (DIFFERENT on the force count word)."
+  },
   "HumanAI_FreeEvent": {
    "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
    "review_commit": "0ec8e4bf5",
