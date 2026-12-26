@@ -1,0 +1,191 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AnimObj_Open_registers_its_task_type_and_handlers-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "8101"
+     },
+     {
+      "addr": 5562842,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5562844,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5562845,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5562846,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5562847,
+      "bytes": "0e"
+     },
+     {
+      "addr": 5567640,
+      "bytes": "0000"
+     },
+     {
+      "addr": 5570356,
+      "bytes": "01"
+     },
+     {
+      "addr": 5570740,
+      "bytes": "01"
+     },
+     {
+      "addr": 5571124,
+      "bytes": "01"
+     },
+     {
+      "addr": 5574196,
+      "bytes": "01"
+     },
+     {
+      "addr": 5574580,
+      "bytes": "01"
+     },
+     {
+      "addr": 5574964,
+      "bytes": "01"
+     },
+     {
+      "addr": 5575348,
+      "bytes": "01"
+     },
+     {
+      "addr": 5575732,
+      "bytes": "01"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "10374d00"
+     },
+     {
+      "addr": 11104480,
+      "bytes": "10374d00"
+     },
+     {
+      "addr": 11106016,
+      "bytes": "10374d00"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "30a25200"
+     },
+     {
+      "addr": 11119840,
+      "bytes": "d0ab5200"
+     },
+     {
+      "addr": 11121376,
+      "bytes": "00ac5200"
+     },
+     {
+      "addr": 11122912,
+      "bytes": "10ac5200"
+     },
+     {
+      "addr": 11124448,
+      "bytes": "50ac5200"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "78f654005801000081010000"
+     },
+     {
+      "addr": 11493108,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11493124,
+      "bytes": "0001"
+     },
+     {
+      "addr": 11493128,
+      "bytes": "ffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "ed705807b0a44bfd7c42aa4888e6c6ec4b7a6e711837377d16176c31872a622d",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5537602,
+      "bytes": "8101"
+     },
+     {
+      "addr": 5562842,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5562844,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5562845,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5562846,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5562847,
+      "bytes": "0e"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AnimObj_Open:0",
+    "test_node": "tests/native/test_AnimObj_Open.py::test_AnimObj_Open_registers_its_task_type_and_handlers"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "d913ceb9f94ae6c95a9befb028c38cefb8eab19160feb9c3c89ed99ee1b1ec06",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-26T00:13:43Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "bc585e468e791f01aefa9a837779ffbb25d45ab7bd933ab17ce8eb7509357b5c",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@b15511815"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5417712,
+  "arg_is_ptr": [],
+  "module": "anim",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void AnimObj_Open(void)",
+  "source": "src/anim/AnimObj_Open.c",
+  "symbol": "AnimObj_Open"
+ }
+}

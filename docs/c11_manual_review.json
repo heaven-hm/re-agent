@@ -26612,6 +26612,94 @@
    "accepted": true,
    "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
    "reviewed_at": "2026-12-26"
+  },
+  "Container_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "627bd1d7f",
+   "reviewed_at": "2026-12-26",
+   "test_node": "tests/native/test_Container_Init.py::test_Container_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 00505C90 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x20 and name 0x54E76C to TaskType_New (0x401900) with pool_count 0 and stores the type at 0xA7A7BC, registers slot 1 (0x488700 SubLevel_Run), the enter event through RigidDynCubeObj_GetEvent2 (0x4C56F0) with 0x4E0890 (MagicObjContainer_Event), the event-4 slot through RigidDynCubeObj_GetEvent4 (0x4C5800) with 0x4879E0 (ConditionalContainer_ForwardEvent4), the world event 1 through World_GetEvent1 (0x4CEA20) with 0x487E20 (GuardGenerator_WorldRemove) and world event 0 through World_GetEvent0 (0x4CEA10) with 0x487D90 (GuardGenerator_WorldAdd). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_Container_Init.py seeds the root type global 0x0054F928 to 0x0181, the event bytes 0x00547F3E (0x0A), 0x00547F40 (0x0B), 0x00548177 (0x0C) and 0x00548176 (0x0D), then compares the type global 0x00A7A7BC, the type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 1, 0x0A, 0x0B, 0x0C and 0x0D.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; MenuItem_Open allocates three task-event slots"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
+  },
+  "MenuItem_Open": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "627bd1d7f",
+   "reviewed_at": "2026-12-26",
+   "test_node": "tests/native/test_MenuItem_Open.py::test_MenuItem_Open_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 00505630 calls TaskEvent_Alloc (0x4017C0) three times, storing the bytes at 0x54E71E, 0x54E71D and 0x54E71C, then pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x54 and name 0x54E724 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54E720, registers slot 1 (0x488700 SubLevel_Run), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424280 (MenuWindow_Draw), the find event through MenuItem_GetFindEvent (0x505C50) with 0x505840 (MenuItem_Identify), the select event through MenuItem_GetSelectEvent (0x505C60) with 0x5057C0 (MenuItem_Select), the pointer event through MenuItemTask_GetPointerEvent (0x504E00) with 0x505850 (MenuItem_ForwardPointer) and the commit event through MenuItem_GetCommitEvent (0x505C70) with 0x505710 (MenuItem_Commit). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_MenuItem_Open.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7, the pointer-event byte 0x0054E70A to 0x23 and an empty task-event table at 0x0054F930, then compares the type global 0x0054E720, the allocated event bytes 0x0054E71E / 0x0054E71D / 0x0054E71C (0x20, 0x21, 0x22), the event slot, the type-table fields and the handler rows/flags for slots 1, 7, 0x20, 0x21, 0x22 and 0x23.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; MenuItem_Open allocates three task-event slots"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
+  },
+  "AnimObj_Open": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "627bd1d7f",
+   "reviewed_at": "2026-12-26",
+   "test_node": "tests/native/test_AnimObj_Open.py::test_AnimObj_Open_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 0052AAF0 pushes 0,0 and calls RigidDynCubeObj_GetType (0x4C48C0), pushes the parent, size 0x158 and name 0x54F678 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54F498, registers slot 1, slot 0 and slot 2 with 0x4D3710 (Task_Nothing), the control event through Vehicle_GetControlEvent (0x4F40D0) with 0x52A230 (AnimObj_Control), the input-info event through Vehicle_GetInputInfoEvent (0x4F40E0) with 0x52ABD0 (AnimObj_GetInputInfo), the state-size event through Vehicle_GetStateSizeEvent (0x4F4110) with 0x52AC00 (AnimObj_GetStateSize), the save event through Vehicle_GetSaveEvent (0x4F4120) with 0x52AC10 (AnimObj_SaveState) and the load event through Vehicle_GetLoadEvent (0x4F4130) with 0x52AC50 (AnimObj_LoadState). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_AnimObj_Open.py seeds the parent type global 0x00547F42 to 0x0181 and the event bytes 0x0054E1DA (0x0A), 0x0054E1DC (0x0B), 0x0054E1DD (0x0C), 0x0054E1DE (0x0D) and 0x0054E1DF (0x0E), then compares the type global 0x0054F498, the type-table fields and the handler rows/flags for slots 0, 1, 2 and 0x0A through 0x0E.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; MenuItem_Open allocates three task-event slots"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
+  },
+  "Computer_Init": {
+   "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "627bd1d7f",
+   "reviewed_at": "2026-12-26",
+   "test_node": "tests/native/test_Computer_Init.py::test_Computer_Init_registers_its_task_type_and_handlers",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail 0046BA60 pushes 0,0 and calls RigidDynCubeObj_GetType (0x4C48C0), pushes the parent, size 0x198 and name 0x53FDA0 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BE2C4, registers slot 0 (0x46BB10 Computer_Create), slot 1 (0x46BD50 Computer_RunHandler), slot 2 (0x46BF80 Computer_Destroy) and the events 7, 8 and 13 through Game_GetEvent7 (0x416830), Game_GetEvent8 (0x416850) and Game_GetEvent13 (0x416880) with 0x45F920 (Task_FalseHandler). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.",
+   "fixture_provenance": "tests/native/test_Computer_Init.py seeds the parent type global 0x00547F42 to 0x0181 and the game event flag bytes 0x00539547 (0x0A), 0x00539548 (0x0B) and 0x0053954D (0x0C), then compares the type global 0x005BE2C4, the type-table fields and the handler rows/flags for slots 0, 1, 2 and 0x0A, 0x0B, 0x0C.",
+   "observables": [
+    "the seeded task-type global after the call versus retail",
+    "the type-table entry fields at 0x00AF5EE0 versus retail",
+    "the handler rows and registration flags written for each slot versus retail"
+   ],
+   "side_effects": [
+    "TaskType_New writes the type table; MenuItem_Open allocates three task-event slots"
+   ],
+   "test_result": "1 dedicated differential case green against the US retail oracle on this head.",
+   "limitations": [],
+   "notes": "",
+   "accepted": true
   }
  },
  "reviewed_at": "2026-12-25",
