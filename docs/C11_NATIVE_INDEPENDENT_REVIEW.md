@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1224 |
-| - oracle bucket | 1224 |
+| VERIFIED (total) | 1226 |
+| - oracle bucket | 1226 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1224 |
+| VERIFIED | 1226 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14764,6 +14764,30 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Two cases: one truncated append and the num 0 guard.
 - Notes: 
 
+### `EditCamera_Create` @ `0x00508290`
+
+- Source: `src/editcamera/EditCamera_Create.c`
+- Test: `tests/native/test_EditCamera_Create.py::test_EditCamera_Create_sets_default_fields`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00508290: store the edit camera defaults (enabled bytes at +0x94/+0x95/+0x96, -1 at +0x8c/+0x90, zeroed vectors, scales 1.0 at +0x88, -1.0 at +0x98 and 0.5 at +0xd0), copy the 23 bytes of the camera-filter literal at 0x00543E38 over camera+0xa9, and clear camera+0xcc.
+- Fixture provenance: tests/native/test_EditCamera_Create.py seeds a 0x100-byte camera block with 0x5A filler and the literal at 0x00543E38, checks the camera at 0x00C00000 and again at 0x00C00040 to prove the argument is followed, and asserts the resulting bytes.
+- Observables compared: eax versus retail for both camera placements, the whole 0x100-byte camera block and the literal region, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the default camera fields and the copied 23-byte literal into the caller's camera
+- Test result: passed at 6fc8efe21: 2 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The literal is seeded by the fixture rather than read from the retail image; the .data page holding 0x00543E38 is uninitialised in IGI.EXE.
+- Notes: The decompiled body boxed the guest camera pointer as an int and followed it through host dereferences; the rewrite keeps every store, the literal copy and the pointer arithmetic in guest space through igi_ptr.
+
+### `Vehicle_CountInCriteria` @ `0x004F4560`
+
+- Source: `src/vehicle/Vehicle_CountInCriteria.c`
+- Test: `tests/native/test_Vehicle_CountInCriteria.py::test_Vehicle_CountInCriteria_counts_both_candidates`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004F4560: read the candidate list pointer from global 0x00A76C40, walk its count at +0 and candidate pointers from +8, call AreaActivate_Contains with the message's area object and the candidate point at candidate+0x20, and increment the message counter at +4 for each hit; a null list or a non-positive count returns untouched.
+- Fixture provenance: tests/native/test_Vehicle_CountInCriteria.py seeds the candidate-list global, one or two candidate points and a message area object (double centre, unit axes, extent 10), and checks a two-hit case, a one-hit case and an empty list.
+- Observables compared: eax versus retail for all three cases, the 0x10-byte message block and the candidate list region, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: increments the message's hit counter at +4 once per candidate inside the area
+- Test result: passed at 6fc8efe21: 3 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The candidate list is seeded flat and never mutated by the callee in this fixture; a callee that relocates the list is not exercised.
+- Notes: The decompiled body read the candidate list through a host pointer and passed host pointers to the active AreaActivate_Contains callee; the rewrite keeps the list walk, the per-iteration reload of the global and the message counter in guest space through igi_ptr.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14866,7 +14890,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2621 retail-evidenced functions; only the entries
+1. Manually inspect the 2623 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

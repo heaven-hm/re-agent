@@ -1179,3 +1179,6 @@ EditorRigidObj_Open	0x005033F0	cdecl	c3 at 0x005034B3 -- bare ret, the caller po
 HumanAttach_Open	0x00465A10	cdecl	c3 at 0x00465ABD -- bare ret, the caller pops the leftover words (void HumanAttach_Open(void))
 BoneDynCubeObj_Open	0x004D7550	cdecl	c3 at 0x004D7617 -- bare ret, the caller pops the leftover words (void BoneDynCubeObj_Open(void))
 TaskEvent_Alloc	0x004017C0	cdecl	c3 at 0x0040180B -- bare ret, caller cleans the one argument (uint16_t type)
+
+EditCamera_Create	0x00508290	cdecl	c3 at 0x0050840C -- `ret` with no immediate, cdecl (void EditCamera_Create(EditCamera * editCamera))
+Vehicle_CountInCriteria	0x004F4560	cdecl	c3 at 0x004F45A6 -- `ret` with no immediate, cdecl (void Vehicle_CountInCriteria(CountMsg * msg))

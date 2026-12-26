@@ -17,22 +17,26 @@
 
 void Vehicle_CountInCriteria(CountMsg * msg)
 {
-  uint32_t * message = (uint32_t *)igi_ptr((uintptr_t)(msg));
-  char charValue1;
-  int32_t intValue2;
-  int32_t intValue3;
-
-  if ((globalData_00a76c40 != (int32_t *)0x0) && (intValue2 = (*(uint32_t *)igi_ptr((uintptr_t)globalData_00a76c40)), 0 < intValue2)) {
-    intValue3 = 8;
-    do {
-      charValue1 = AreaActivate_Contains((AreaActivate *)(uintptr_t)(*message), (Vec3d *)(uintptr_t)(*(int32_t *)igi_ptr((uintptr_t)(intValue3 + (intptr_t)globalData_00a76c40)) + 0x20));
-      if (charValue1 != '\0') {
-        message[1] = message[1] + 1;
-      }
-      intValue3 = intValue3 + 4;
-      intValue2 = intValue2 + -1;
-    } while (intValue2 != 0);
+  rt_native_method_enter(0x004F4560u, "Vehicle_CountInCriteria", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(msg)));
+  uint32_t message = igi_guest_addr((const void *)igi_ptr((uintptr_t)(msg)));
+  uint32_t candidates = globalData_00a76c40;
+  if (candidates == 0) {
+    return;
   }
-  return;
-
+  int32_t remaining = *(int32_t *)igi_ptr((uintptr_t)(candidates));
+  if (remaining <= 0) {
+    return;
+  }
+  uint32_t entry_offset = 8u;
+  while (remaining != 0) {
+    /* Retail reloads the candidate list every iteration because the callee may move it. */
+    candidates = globalData_00a76c40;
+    uint32_t area_address = *(uint32_t *)igi_ptr((uintptr_t)(candidates + entry_offset)) + 0x20u;
+    uint32_t position = *(uint32_t *)igi_ptr((uintptr_t)(message));
+    if (AreaActivate_Contains(((AreaActivate *)igi_ptr((uintptr_t)((position)))), ((Vec3d *)igi_ptr((uintptr_t)((area_address))))) != 0) {
+      *(uint32_t *)igi_ptr((uintptr_t)(message + 4u)) = *(uint32_t *)igi_ptr((uintptr_t)(message + 4u)) + 1u;
+    }
+    entry_offset += 4u;
+    remaining -= 1;
+  }
 }

@@ -15,49 +15,45 @@
  */
 #include "editcamera.h"
 
+
 void EditCamera_Create(EditCamera * editCamera)
 {
-  int32_t errorCode = (int32_t)igi_guest_addr((const void *)(editCamera));
-  int32_t intValue1;
-  char * charPtr2;
-  uint32_t * uintPtr3;
+  rt_native_method_enter(0x00508290u, "EditCamera_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(editCamera)));
+  uint32_t camera = igi_guest_addr((const void *)igi_ptr((uintptr_t)(editCamera)));
 
-  *((uint8_t *)igi_ptr((uintptr_t)((errorCode + 0x94)))) = 1;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x8c)))) = 0xffffffff;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x90)))) = 0xffffffff;
-  *((uint8_t *)igi_ptr((uintptr_t)((errorCode + 0x95)))) = 1;
-  *((uint8_t *)igi_ptr((uintptr_t)((errorCode + 0x96)))) = 1;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x20)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x28)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x30)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x24)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x2c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x34)))) = 0;
-  *((uint8_t *)igi_ptr((uintptr_t)((errorCode + 0xa8)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x3c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x40)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x44)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x38)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x88)))) = 0x3f800000;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x98)))) = 0xbf800000;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0x9c)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0xa0)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0xa4)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0xd0)))) = 0x3f000000;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0xd4)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0xd8)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0xdc)))) = 0;
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0xe0)))) = 0;
-  charPtr2 = string_CAMERAFILTER_TYPE_NONE_00543e38;
-  uintPtr3 = ((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0xa9))));
-  for (intValue1 = 5; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr3 = *((uint32_t *)igi_ptr((uintptr_t)(charPtr2)));
-    charPtr2 = charPtr2 + 4;
-    uintPtr3 = uintPtr3 + 1;
+  *(uint8_t *)igi_ptr((uintptr_t)(camera + 0x94u)) = 1;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x8cu)) = 0xffffffffu;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x90u)) = 0xffffffffu;
+  *(uint8_t *)igi_ptr((uintptr_t)(camera + 0x95u)) = 1;
+  *(uint8_t *)igi_ptr((uintptr_t)(camera + 0x96u)) = 1;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x20u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x28u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x30u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x24u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x2cu)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x34u)) = 0;
+  *(uint8_t *)igi_ptr((uintptr_t)(camera + 0xa8u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x3cu)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x40u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x44u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x38u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x88u)) = 0x3f800000u;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x98u)) = 0xbf800000u;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0x9cu)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0xa0u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0xa4u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0xd0u)) = 0x3f000000u;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0xd4u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0xd8u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0xdcu)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0xe0u)) = 0;
+  /* Retail copies the 23 bytes of the "camera filter type none" literal (five dwords, a word
+     and a byte) over camera+0xa9. */
+  uint32_t literal_address = 0x00543e38u;
+  uint32_t filter_cursor = camera + 0xa9u;
+  for (uint32_t offset = 0; offset < 23u; offset += 1u) {
+    *(char *)igi_ptr((uintptr_t)(filter_cursor + offset)) =
+        *(char *)igi_ptr((uintptr_t)(literal_address + offset));
   }
-  *((uint16_t *)igi_ptr((uintptr_t)(uintPtr3))) = *((uint16_t *)igi_ptr((uintptr_t)(charPtr2)));
-  *(char *)igi_ptr((uintptr_t)((intptr_t)uintPtr3 + 2)) = charPtr2[2];
-  *((uint32_t *)igi_ptr((uintptr_t)((errorCode + 0xcc)))) = 0;
-  return;
-
+  *(uint32_t *)igi_ptr((uintptr_t)(camera + 0xccu)) = 0;
 }
