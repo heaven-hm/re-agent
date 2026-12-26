@@ -17,54 +17,50 @@
 
 int AsciiBox_Wrap(Text * text2, Sprite * sprite, char * text3, int intValue)
 {
-  uint32_t task = (uint32_t)igi_guest_addr((const void *)(text2));
-  uint32_t font = (uint32_t)igi_guest_addr((const void *)(sprite));
-  char * text = (char *)igi_ptr((uintptr_t)(text3));
+  rt_native_method_enter(0x0041CB40u, "AsciiBox_Wrap", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(sprite)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text3)), (uint64_t)(uint32_t)(intValue));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text2)))));
+  uint32_t start = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text3)))));
   int32_t width = (int32_t)(intValue);
-  char charValue1;
-  char * charPtr2;
-  int32_t width2;
-  char * charPtr4;
-  int32_t localVar_4;
+  int32_t lines = 0;
+  uint32_t cursor = start;
+  uint32_t word_end = start;
+  uint32_t scan;
+  char value = *(const char *)igi_ptr((uintptr_t)cursor);
+  int32_t text_width;
 
-  localVar_4 = 0;
-  if (text == (char *)0x0) {
-    return (int)(0);
-  }
-  charValue1 = *text;
-  charPtr4 = text;
-  while (charPtr2 = charPtr4, charValue1 != '\0') {
-    while ((((charValue1 != '\0' && (charValue1 != ' ')) && (charValue1 != '\t')) && (charValue1 != '\n'))) {
-      charValue1 = charPtr2[1];
-      charPtr2 = charPtr2 + 1;
+  while ((word_end = cursor, value != '\0')) {
+    while ((value != '\0') && (value != ' ') && (value != '\t') && (value != '\n')) {
+      scan = word_end + 1;
+      value = *(const char *)igi_ptr((uintptr_t)scan);
+      word_end = scan;
     }
-    charValue1 = *charPtr2;
-    *charPtr2 = '\0';
-    Text_SetString((Text *)(uintptr_t)(task), (const char *)(uintptr_t)(text));
-    *charPtr2 = charValue1;
-    width2 = Text_GetWidth((Text *)(uintptr_t)(task));
-    if ((width < width2) && (charPtr4 != text)) {
-      charPtr4[-1] = '\0';
-      localVar_4 = localVar_4 + 1;
-      text = charPtr4;
+    value = *(const char *)igi_ptr((uintptr_t)word_end);
+    *(char *)igi_ptr((uintptr_t)word_end) = '\0';
+    Text_SetString((Text *)igi_ptr((uintptr_t)task), (const char *)igi_ptr((uintptr_t)start));
+    *(char *)igi_ptr((uintptr_t)word_end) = value;
+    text_width = Text_GetWidth((Text *)igi_ptr((uintptr_t)task));
+    if ((width < text_width) && (cursor != start)) {
+      *(char *)igi_ptr((uintptr_t)(cursor - 1)) = '\0';
+      lines = lines + 1;
+      start = cursor;
     }
-    switch(*charPtr2) {
+    switch (value) {
     case '\0':
-      localVar_4 = localVar_4 + 1;
-      charPtr4 = charPtr2;
+      lines = lines + 1;
+      cursor = word_end;
       break;
     case '\t':
     case ' ':
-      charPtr4 = charPtr2 + 1;
+      cursor = word_end + 1;
       break;
     case '\n':
-      text = charPtr2 + 1;
-      localVar_4 = localVar_4 + 1;
-      *charPtr2 = '\0';
-      charPtr4 = text;
+      start = word_end + 1;
+      lines = lines + 1;
+      *(char *)igi_ptr((uintptr_t)word_end) = '\0';
+      cursor = start;
+      break;
     }
-    charValue1 = *charPtr4;
+    value = *(const char *)igi_ptr((uintptr_t)cursor);
   }
-  return (int)(localVar_4);
-
+  return lines;
 }
