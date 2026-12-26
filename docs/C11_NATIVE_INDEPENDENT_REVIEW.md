@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1212 |
-| - oracle bucket | 1212 |
+| VERIFIED (total) | 1216 |
+| - oracle bucket | 1216 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1212 |
+| VERIFIED | 1216 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14620,6 +14620,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The node carries no task references (both reference words zero).
 - Notes: 
 
+### `HumanAttach_Open` @ `0x00465A10`
+
+- Source: `src/human/HumanAttach_Open.c`
+- Test: `tests/native/test_HumanAttach_Open.py::test_HumanAttach_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00465A10 pushes 0,0 and calls EditRigidObjAttachedToBone_GetType (0x504DB0), pushes the parent, size 0x140 and name 0x53F4F0 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BDC48, registers slot 0 (0x465AC0 HumanAttach_Create), slot 1 (0x465AE0 HumanAttach_Run), the event 9 through Game_GetEvent9 (0x416840) with 0x465B00 (HumanAttach_Detach), events 8 and 13 through Game_GetEvent8 (0x416850) and Game_GetEvent13 (0x416880) with 0x45F920 (Task_FalseHandler), and the detection event through AIDetection_GetEvent0 (0x489610) with 0x465B80 (HumanAttach_Detect). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_HumanAttach_Open.py seeds the parent type global 0x00BA8084 to 0x0181 and the event bytes 0x00539549 (0x0A), 0x00539548 (0x0B), 0x0053954D (0x0C) and 0x0054127C (0x0D), then compares the type global 0x005BDC48, the type-table fields and the handler rows/flags for slots 0, 1, 0x0A, 0x0B, 0x0C and 0x0D.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; PhysicsObj_Open and BoneDynCubeObj_Open allocate task-event slots; PhysicsObj_Open clears 0xA774B8
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `BoneDynCubeObj_Open` @ `0x004D7550`
+
+- Source: `src/anim/BoneDynCubeObj_Open.c`
+- Test: `tests/native/test_BoneDynCubeObj_Open.py::test_BoneDynCubeObj_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004D7550 loads the parent word from 0x54875C, pushes 0,0,parent,size 0xD8 and name 0x54861C to TaskType_New (0x401900) and stores the type at 0x548618, allocates one task event through TaskEvent_Alloc (0x4017C0) into the byte 0x54861A, registers slot 4 (0x5124C0 BoneDynCubeObj_EnterHandler), slot 7 (0x4D9480 BoneDynCubeObj_GetInfo), slot 9 (0x4D7620 BoneDynCubeObj_LineHit), slot 8 (0x4D88D0 BoneDynCubeObj_CollLine), the allocated event slot (0x4F4390 Vehicle_CollFilter), the world event 0 through World_GetEvent0 (0x4CEA10) with 0x4D94F0 (BoneDynCubeObj_ActivateHandler) and slot 6 (0x4D95A0 BoneDynCubeObj_MoveHandler). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_BoneDynCubeObj_Open.py seeds the parent type global 0x0054875C to 0x0181, the world-event byte 0x00548176 to 0x0A and an empty task-event table at 0x0054F930, then compares the type global 0x00548618, the allocated event byte 0x0054861A (0x20), the event slot, the type-table fields and the handler rows/flags for slots 4, 6, 7, 8, 9, 0x20 and 0x0A.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; PhysicsObj_Open and BoneDynCubeObj_Open allocate task-event slots; PhysicsObj_Open clears 0xA774B8
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `PhysicsObj_Open` @ `0x004FB1B0`
+
+- Source: `src/physics/PhysicsObj_Open.c`
+- Test: `tests/native/test_PhysicsObj_Open.py::test_PhysicsObj_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 004FB1B0 pushes 0,0 and calls RigidDynCubeObj_GetType (0x4C48C0), pushes the parent, size 0x720 and name 0x54E4D0 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0xA774B0, allocates three task events through TaskEvent_Alloc (0x4017C0) into the bytes 0x54E4CC, 0x54E4CD and 0x54E4CE, registers slot 0 (0x4FB290 PhysicsObj_CreateHandler), slot 2 (0x4FB2A0 PhysicsObj_DeleteHandler), slot 1 (0x4FB2B0 PhysicsObj_RunHandler), slot 0xC (0x4F4390 Vehicle_CollFilter), the motion event through PhysicsObj_GetMotionEvent (0x4FC850) with 0x4FB2C0 (PhysicsObj_GetPointMotion) and the free event through PhysicsObjType_GetFreeEvent (0x4EE100) with 0x42DA70 (Rotor_FreeDef), then clears 0xA774B8. The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_PhysicsObj_Open.py seeds the parent type global 0x00547F42 to 0x0181, the free-event byte 0x0054DC32 to 0x0A, a sentinel at 0x00A774B8 and an empty task-event table at 0x0054F930, then compares the type global 0x00A774B0, the three allocated event bytes (0x20, 0x21, 0x22), the cleared word 0x00A774B8, the type-table fields and the handler rows/flags for slots 0, 1, 2, 0x0C, 0x21 and 0x0A.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; PhysicsObj_Open and BoneDynCubeObj_Open allocate task-event slots; PhysicsObj_Open clears 0xA774B8
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `EditorRigidObj_Open` @ `0x005033F0`
+
+- Source: `src/misc/EditorRigidObj_Open.c`
+- Test: `tests/native/test_EditorRigidObj_Open.py::test_EditorRigidObj_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 005033F0 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x20 and name 0x54E638 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54E634, registers slots 4, 9, 0xA, 0xB, 7 and 8 and the near-clip event through QCube_GetNearClipEvent (0x4D14D0) and both world events through World_GetEvent1 (0x4CEA20) and World_GetEvent0 (0x4CEA10) with a null handler. The decompiled body built the slot types from uninitialised host locals; the body now passes the 16-bit type global.
+- Fixture provenance: tests/native/test_EditorRigidObj_Open.py seeds the root type global 0x0054F928 to 0x0181 and the event bytes 0x00548440 (0x0A), 0x00548177 (0x0B) and 0x00548176 (0x0C), then compares the type global 0x0054E634, the type-table fields and the handler rows/flags for slots 4, 7, 8, 9, 0x0A, 0x0B, 0x0C, 0x0A (near clip), 0x0B and 0x0C (world events), asserting every row holds a null handler.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; PhysicsObj_Open and BoneDynCubeObj_Open allocate task-event slots; PhysicsObj_Open clears 0xA774B8
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14722,7 +14770,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2609 retail-evidenced functions; only the entries
+1. Manually inspect the 2613 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
