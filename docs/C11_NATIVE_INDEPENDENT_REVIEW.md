@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1210 |
-| - oracle bucket | 1210 |
+| VERIFIED (total) | 1211 |
+| - oracle bucket | 1211 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1210 |
+| VERIFIED | 1211 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14596,6 +14596,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Body_Init` @ `0x004ECEA0`
+
+- Source: `src/human/Body_Init.c`
+- Test: `tests/native/test_Body_Init.py::test_Body_Init_sets_the_box_and_allocates_forces`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004ECEA0: it forwards the four float arguments to Body_SetBox (0x004ECED0) and then calls Body_AllocForces (0x004EC5B0) with the maxForces argument; ret at the end of the frame.
+- Fixture provenance: tests/native/test_Body_Init.py seeds a 0x70-byte body object at 0x00B04200 with 0xA5 and passes two float sets (12.0, 1.0, 2.0, 3.0) and (6.0, 2.0, 4.0, 8.0) with maxForces 0, watching the whole body object.
+- Observables compared: the 0x70-byte Body object at 0x00B04200 after the call versus retail (mass and box inertia from Body_SetBox, force count at +0x58 and pointer at +0x54 from Body_AllocForces)
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , b, o, d, y,  , m, a, s, s,  , a, n, d,  , b, o, x,  , i, n, e, r, t, i, a,  , t, h, r, o, u, g, h,  , B, o, d, y, _, S, e, t, B, o, x,  , a, n, d,  , t, h, e,  , f, o, r, c, e,  , c, o, u, n, t,  , t, h, r, o, u, g, h,  , B, o, d, y, _, A, l, l, o, c, F, o, r, c, e, s
+- Test result: 2 cases pass; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the first two float arguments swapped (DIFFERENT on the box), and the Body_AllocForces call dropped (DIFFERENT on the force count word).
+- Limitations: The maxForces argument is 0 so Body_AllocForces takes its no-allocation branch; the Mem_Alloc path is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the float-param-converted-to-int bucket: the decompiled body converted the four float parameters to integers first; it now forwards floatValue..floatValue4 unchanged to Body_SetBox (retail pushes the float stack slots straight through).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14698,7 +14710,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2607 retail-evidenced functions; only the entries
+1. Manually inspect the 2608 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
