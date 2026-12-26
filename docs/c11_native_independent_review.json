@@ -330600,6 +330600,135 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "AIClaim_Set",
+   "address": "0x00453300",
+   "module": "ai",
+   "source": "src/ai/AIClaim_Set.c",
+   "signature": "Claim * AIClaim_Set(void * dataPtr, char character)",
+   "return_type": "Claim *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_claims_node",
+    "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_release_walk_exhausted",
+    "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_releases_head",
+    "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_releases_second_node",
+    "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_unlinked_claim_node"
+   ],
+   "test_files": [
+    "tests/native/test_AIClaim_Set.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_claims_node": "handwritten",
+    "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_release_walk_exhausted": "handwritten",
+    "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_releases_head": "handwritten",
+    "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_releases_second_node": "handwritten",
+    "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_unlinked_claim_node": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_AIClaim_Set.py"
+    ],
+    "watch": [
+     "tests/native/test_AIClaim_Set.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AIClaim_Set.py"
+    ],
+    "memory_assert": [
+     "tests/native/test_AIClaim_Set.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 5,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 5,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 5
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 00453300: AIClaim_Set"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/ai/AIClaim_Set.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "5 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 5"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 5"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - x87 ledger lane",
+    "review_commit": "6fc8efe21",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_claims_node",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x00453300: read the low byte of the second argument, and with a non-zero byte move the claim node held at 0x0057D758 (when its successor link is non-null) to the tail of the list at 0x005BDA28 and stamp the task word at node+8 while returning the node; with a zero byte walk the list at 0x005BDA28 for the node whose task word matches, move it to 0x0057D758 and return zero; a null node or an exhausted walk returns zero untouched.",
+    "fixture_provenance": "tests/native/test_AIClaim_Set.py seeds both list headers with valid tail sentinels and linked claim nodes, and checks the claim path, the unlinked claim node, the release path at the head and at a second node, and the exhausted walk.",
+    "observables": [
+     "eax versus retail for all five cases",
+     "the claim slot, the claimed-list header and every seeded node, byte for byte, versus retail",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "relinks the claim node between the two list heads and stamps the task word at node+8"
+    ],
+    "test_result": "passed at 6fc8efe21: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "Both list headers are seeded with sentinel tails; a list whose tail is null is not exercised."
+    ],
+    "notes": "The decompiled body followed the guest list links as host pointers and read the claim node's task word through them; the rewrite keeps the list walk, the relink and the task store in guest space through igi_ptr, and the narrow character argument is registered in tools/narrow_param_verified.txt.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -332880,8 +333009,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1226,
-  "VERIFIED_oracle_bucket": 1226,
+  "VERIFIED_total": 1227,
+  "VERIFIED_oracle_bucket": 1227,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -332889,7 +333018,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2876
+  "total_records": 2877
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -332903,7 +333032,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1226,
+  "VERIFIED": 1227,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,

@@ -1,0 +1,532 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AIClaim_Set_claims_node-0",
+   "expected": {
+    "eax": 11538432,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5756760,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 6019624,
+      "bytes": "00000000000000000010b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "2cda5b000015b0000000c0000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538944,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539200,
+      "bytes": "0014b00000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "000000000013b000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539712,
+      "bytes": "0010b00000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539968,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4bd18d51da06ba03e9c631357a2d33e450e0c03b414fd2c844d00f1ef72eeb74",
+   "inputs": {
+    "args": [
+     12582912,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 5756760,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 6019624,
+      "bytes": "00000000000000000015b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0014b0000013b000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539712,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539968,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIClaim_Set:0",
+    "test_node": "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_claims_node"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIClaim_Set_unlinked_claim_node-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5756760,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 6019624,
+      "bytes": "00000000000000000015b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538944,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539712,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539968,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "0469b847aedf8b3924fd18bf3ca5d822b8b48d93a015627b80f60f9f87fce21d",
+   "inputs": {
+    "args": [
+     12582912,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 5756760,
+      "bytes": "0010b000"
+     },
+     {
+      "addr": 6019624,
+      "bytes": "00000000000000000015b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539712,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539968,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIClaim_Set:1",
+    "test_node": "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_unlinked_claim_node"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIClaim_Set_releases_head-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5756760,
+      "bytes": "00000000000000000010b000"
+     },
+     {
+      "addr": 6019624,
+      "bytes": "0010b000000000000015b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "5cd757000016b0000000c0000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538944,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539200,
+      "bytes": "0014b00000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "000000000013b000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539712,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539968,
+      "bytes": "0010b00000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "8c6a93b55559ac8df55584c55093fd0ce7034f9782e3f346b9fa112d83c50bbc",
+   "inputs": {
+    "args": [
+     12582912,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5756760,
+      "bytes": "00000000000000000016b000"
+     },
+     {
+      "addr": 6019624,
+      "bytes": "0010b000000000000015b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0014b0000013b0000000c0000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539712,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539968,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIClaim_Set:2",
+    "test_node": "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_releases_head"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIClaim_Set_releases_second_node-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5756760,
+      "bytes": "00000000000000000011b000"
+     },
+     {
+      "addr": 6019624,
+      "bytes": "0010b000000000000015b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0011b0000013b000341200000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "5cd757000016b0000000c0000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538944,
+      "bytes": "000000000013b000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539200,
+      "bytes": "0012b00000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539712,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539968,
+      "bytes": "0011b00000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e749c40c69355714258d20b578fe989ded4b8aadc04ea7f821cede0d7db1d1d0",
+   "inputs": {
+    "args": [
+     12582912,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5756760,
+      "bytes": "00000000000000000016b000"
+     },
+     {
+      "addr": 6019624,
+      "bytes": "0010b000000000000015b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0011b0000013b000341200000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "0012b0000013b0000000c0000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539712,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539968,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIClaim_Set:3",
+    "test_node": "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_releases_second_node"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AIClaim_Set_release_walk_exhausted-4",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5756760,
+      "bytes": "00000000000000000016b000"
+     },
+     {
+      "addr": 6019624,
+      "bytes": "0010b000000000000015b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0011b0000013b000341200000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "000000000013b000785600000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538944,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539712,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539968,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "fa7cbdd204d6ae64f9503992d605e8681233856e57797ab3216e2a02a66396f0",
+   "inputs": {
+    "args": [
+     12582912,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 5756760,
+      "bytes": "00000000000000000016b000"
+     },
+     {
+      "addr": 6019624,
+      "bytes": "0010b000000000000015b000"
+     },
+     {
+      "addr": 11538432,
+      "bytes": "0011b0000013b000341200000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11538688,
+      "bytes": "000000000013b000785600000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539200,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539456,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539712,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "addr": 11539968,
+      "bytes": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AIClaim_Set:4",
+    "test_node": "tests/native/test_AIClaim_Set.py::test_AIClaim_Set_release_walk_exhausted"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "39d4eedb8dd8bc7c0bdc9f88e6e2395b8afdc626871bb42d7c5f746ad23297c0",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-26T03:42:08Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "5f5d1f2a9636e52a234139ac7968b285dce64e974e670bd1dfe1d0d054f2ac0d",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@5c1d6a9fc"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4535040,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "ai",
+  "nargs": 2,
+  "ret_mask": 4294967295,
+  "signature": "",
+  "source": "src/ai/AIClaim_Set.c",
+  "symbol": "AIClaim_Set"
+ }
+}
