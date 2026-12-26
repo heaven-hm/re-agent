@@ -17,6 +17,7 @@
 
 void ScreenGrab_Save(char * dir)
 {
+  rt_native_method_enter(0x004EE6B0u, "ScreenGrab_Save", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dir)));
   char * direction = (char *)igi_ptr((uintptr_t)(dir));
   char active;
   int32_t open_004B1510;
@@ -25,8 +26,10 @@ void ScreenGrab_Save(char * dir)
   int32_t mode3;
   uint32_t uintValue6;
   char * charPtr7;
-  uint8_t localVar_800 [1024];
-  uint8_t localVar_400 [1024];
+  uint8_t * localVar_800;
+  uint8_t * localVar_400;
+  localVar_800 = (uint8_t *)igi_ptr(scratch_alloc(1024u, 4u));
+  localVar_400 = (uint8_t *)igi_ptr(scratch_alloc(1024u, 4u));
 
   active = ScreenGrab_IsActive();
   if (active != '\0') {
@@ -41,12 +44,12 @@ void ScreenGrab_Save(char * dir)
     }
     else {
       uintValue6 = 0xffffffff;
-      charPtr7 = direction;
+      charPtr7 = ((char *)igi_ptr((uintptr_t)(direction)));
       do {
         if (uintValue6 == 0) break;
         uintValue6 = uintValue6 - 1;
         active = *charPtr7;
-        charPtr7 = charPtr7 + 1;
+        charPtr7 = ((char *)igi_ptr((uintptr_t)((charPtr7 + 1))));
       } while (active != '\0');
       active = direction[~uintValue6 - 1];
       if ((active == '\\') || (active == '/')) {
@@ -57,18 +60,18 @@ void ScreenGrab_Save(char * dir)
     Game_DataSymbolLoad(localVar_400,string_s_empty_dat_0054dcfc,localVar_800);
     open_004B1510 = File_Open_004B1510(localVar_400,&globalData_00538354);
     if (open_004B1510 == 0) {
-      Warning_Show((const char *)(uintptr_t)(string_s_DOESN_T_EXIST_0054dce8), localVar_800);
+      Warning_Show(((const char *)igi_ptr((uintptr_t)((string_s_DOESN_T_EXIST_0054dce8)))), localVar_800);
       return;
     }
-    File_Close((File *)(uintptr_t)(open_004B1510));
+    File_Close(((File *)igi_ptr((uintptr_t)((open_004B1510)))));
     do {
-      Game_DataSymbolLoad(localVar_400,string_s_A_07d_tga_0054dcd8,localVar_800,globalData_00a70c64);
+      Game_DataSymbolLoad(localVar_400,string_s_A_07d_tga_0054dcd8,localVar_800);
       open_004B1510 = File_Open_004B1510(localVar_400,&globalData_0053b604);
       if (open_004B1510 == 0) {
         globalData_0054dcbc = 1;
       }
       else {
-        File_Close((File *)(uintptr_t)(open_004B1510));
+        File_Close(((File *)igi_ptr((uintptr_t)((open_004B1510)))));
       }
       globalData_00a70c64 = globalData_00a70c64 + globalData_0054dcbc;
     } while (open_004B1510 != 0);
@@ -78,24 +81,32 @@ void ScreenGrab_Save(char * dir)
     }
     open_004B1510 = Display_GetMode();
     mode = Display_GetMode();
-    open_004B1510 = Mem_Alloc(*(int32_t *)(open_004B1510 + 8) * *(int32_t *)(mode + 4) * 3);
+    {
+      int32_t grab_width = *((int32_t *)igi_ptr((uintptr_t)((open_004B1510 + 8))));
+      int32_t grab_height = *((int32_t *)igi_ptr((uintptr_t)((mode + 4))));
+      open_004B1510 = Mem_Alloc(grab_width * grab_height * 3, 4);
+    }
     if (active == '\0') {
       Mem_ClearMode();
     }
     if (open_004B1510 != 0) {
       mode = File_Open_004B1510(localVar_400,&globalData_00538354);
       if (mode != 0) {
-        Display_Snapshot((void *)(uintptr_t)(open_004B1510));
+        Display_Snapshot(((void *)igi_ptr((uintptr_t)((open_004B1510)))));
         mode2 = Display_GetMode();
         mode2 = Display_GetMode();
-        Tga_WriteHeader((void *)(uintptr_t)((void *)(mode)), (TgaHeader *)(uintptr_t)((TgaHeader *)(&globalData_00a70c48)), (uint16_t)((uint16_t)(*(uint32_t *)(mode2 + 4))), (uint16_t)((uint16_t)0));
+        Tga_WriteHeader(((void *)igi_ptr((uintptr_t)((((void *)igi_ptr((uintptr_t)((mode)))))))), (TgaHeader *)igi_ptr((uintptr_t)0x00A70C48u), (uint16_t)((uint16_t)(*((uint32_t *)igi_ptr((uintptr_t)((mode2 + 4)))))), (uint16_t)((uint16_t)0));
         mode2 = Display_GetMode();
         mode3 = Display_GetMode();
-        File_Write(mode,open_004B1510,*(int32_t *)(mode2 + 8) * *(int32_t *)(mode3 + 4) * 3);
-        File_Flush(mode);
-        File_Close((File *)(uintptr_t)(mode));
+        {
+          int32_t write_width = *((int32_t *)igi_ptr((uintptr_t)((mode2 + 8))));
+          int32_t write_height = *((int32_t *)igi_ptr((uintptr_t)((mode3 + 4))));
+          File_Write(((void *)igi_ptr((uintptr_t)(mode))),open_004B1510,write_width * write_height * 3);
+        }
+        File_Flush(((void *)igi_ptr((uintptr_t)(mode))));
+        File_Close(((File *)igi_ptr((uintptr_t)((mode)))));
       }
-      Mem_Free((void *)(uintptr_t)(open_004B1510));
+      Mem_Free(((void *)igi_ptr((uintptr_t)((open_004B1510)))));
     }
   }
   return;
