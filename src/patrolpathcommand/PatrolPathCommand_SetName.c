@@ -17,19 +17,23 @@
 
 void PatrolPathCommand_SetName(PatrolCommand * patrol_command)
 {
-  int32_t command_address = (int32_t)igi_guest_addr((const void *)(patrol_command));
+  rt_native_method_enter(0x004534B0u, "PatrolPathCommand_SetName", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(patrol_command)));
+  int32_t command_address = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((patrol_command)))));
   int32_t command_kind;
-  uint8_t message_text [1024];
+  uint8_t * message_text;
+  message_text = (uint8_t *)igi_ptr(scratch_alloc(1024u, 4u));
 
   command_kind = *((int32_t *)igi_ptr((uintptr_t)((command_address + 0x20))));
   if ((((command_kind == -1) || (command_kind == 6)) || (command_kind == 7)) || (command_kind == 4)) {
-    Game_DataSymbolLoad(message_text,(&globalPointer_string_Play_animation_parameter_is_pre_0053dfd8)[command_kind * 2]);
+    uint32_t format = *(uint32_t *)igi_ptr((uintptr_t)(0x0053DFD8u + (uint32_t)command_kind * 8u));
+    Game_DataSymbolLoad(message_text, format, 0u);
   }
   else {
-    Game_DataSymbolLoad(message_text,(&globalPointer_string_Plays_predefined_animation_d_0053dfdc)[command_kind * 2],
+    uint32_t format = *(uint32_t *)igi_ptr((uintptr_t)(0x0053DFDCu + (uint32_t)command_kind * 8u));
+    Game_DataSymbolLoad(message_text, format,
                         *((uint32_t *)igi_ptr((uintptr_t)((command_address + 0x24)))));
   }
-  Debug_Log(command_address,message_text);
+  Debug_Log();
   return;
 
 }

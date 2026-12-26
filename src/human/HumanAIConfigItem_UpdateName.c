@@ -17,15 +17,17 @@
 
 void HumanAIConfigItem_UpdateName(HumanAIConfigItem * humanAIConfigItem)
 {
-  int32_t item = (int32_t)igi_guest_addr((const void *)(humanAIConfigItem));
+  rt_native_method_enter(0x00406D40u, "HumanAIConfigItem_UpdateName", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAIConfigItem)));
+  int32_t item = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAIConfigItem)))));
   uint32_t name;
   uint32_t difficultyName;
-  uint8_t localVar_100 [256];
+  uint8_t * localVar_100;
+  localVar_100 = (uint8_t *)igi_ptr(scratch_alloc(256u, 4u));
 
   name = AIType_GetName((int)(*((uint32_t *)igi_ptr((uintptr_t)((item + 0x24))))));
   difficultyName = Config_GetDifficultyName((int)(*((uint32_t *)igi_ptr((uintptr_t)((item + 0x20))))));
-  Game_DataSymbolLoad(localVar_100,string_s_s_00538400,name,difficultyName);
-  Debug_Log(item,localVar_100);
+  Game_DataSymbolLoad(localVar_100,string_s_s_00538400,name);
+  Debug_Log();
   return;
 
 }
