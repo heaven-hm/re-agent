@@ -529,6 +529,13 @@
    "rule": "call-arity drop: pure trailing call arguments a shorter callee never reads are dropped at the call site",
    "measured": "activated by its register row in this change: 2780 -> 2781 active (+1) on the same tree, standalone bridge runs at 804cf723c",
    "test": "tests/native/test_Sound_LoadResourceEntry.py"
+  },
+  "Body_Init": {
+   "address": "0x004ECEA0",
+   "reason": "float-param-converted-to-int",
+   "rule": "body fix: forward the float parameters to Body_SetBox instead of converting them to integers",
+   "measured": "activated by this body fix only: 2819 -> 2820 active with no native removed, standalone bridge run on IGI.EXE at develop 385dae1bc",
+   "test": "tests/native/test_Body_Init.py"
   }
  },
  "rule_changes": [

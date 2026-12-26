@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1207 |
-| - oracle bucket | 1207 |
+| VERIFIED (total) | 1213 |
+| - oracle bucket | 1213 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1207 |
+| VERIFIED | 1213 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14548,6 +14548,78 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the word cursor and line start were raw pointer locals).
 
+### `Computer_Init` @ `0x0046BA60`
+
+- Source: `src/menu/Computer_Init.c`
+- Test: `tests/native/test_Computer_Init.py::test_Computer_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0046BA60 pushes 0,0 and calls RigidDynCubeObj_GetType (0x4C48C0), pushes the parent, size 0x198 and name 0x53FDA0 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x5BE2C4, registers slot 0 (0x46BB10 Computer_Create), slot 1 (0x46BD50 Computer_RunHandler), slot 2 (0x46BF80 Computer_Destroy) and the events 7, 8 and 13 through Game_GetEvent7 (0x416830), Game_GetEvent8 (0x416850) and Game_GetEvent13 (0x416880) with 0x45F920 (Task_FalseHandler). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Computer_Init.py seeds the parent type global 0x00547F42 to 0x0181 and the game event flag bytes 0x00539547 (0x0A), 0x00539548 (0x0B) and 0x0053954D (0x0C), then compares the type global 0x005BE2C4, the type-table fields and the handler rows/flags for slots 0, 1, 2 and 0x0A, 0x0B, 0x0C.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; MenuItem_Open allocates three task-event slots
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `MenuItem_Open` @ `0x00505630`
+
+- Source: `src/menu/MenuItem_Open.c`
+- Test: `tests/native/test_MenuItem_Open.py::test_MenuItem_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00505630 calls TaskEvent_Alloc (0x4017C0) three times, storing the bytes at 0x54E71E, 0x54E71D and 0x54E71C, then pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x54 and name 0x54E724 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54E720, registers slot 1 (0x488700 SubLevel_Run), the draw event through Screen_GetDrawEvent (0x4E7530) with 0x424280 (MenuWindow_Draw), the find event through MenuItem_GetFindEvent (0x505C50) with 0x505840 (MenuItem_Identify), the select event through MenuItem_GetSelectEvent (0x505C60) with 0x5057C0 (MenuItem_Select), the pointer event through MenuItemTask_GetPointerEvent (0x504E00) with 0x505850 (MenuItem_ForwardPointer) and the commit event through MenuItem_GetCommitEvent (0x505C70) with 0x505710 (MenuItem_Commit). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_MenuItem_Open.py seeds the root type global 0x0054F928 to 0x0181, the draw-event global 0x005488C8 to slot 7, the pointer-event byte 0x0054E70A to 0x23 and an empty task-event table at 0x0054F930, then compares the type global 0x0054E720, the allocated event bytes 0x0054E71E / 0x0054E71D / 0x0054E71C (0x20, 0x21, 0x22), the event slot, the type-table fields and the handler rows/flags for slots 1, 7, 0x20, 0x21, 0x22 and 0x23.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; MenuItem_Open allocates three task-event slots
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Container_Init` @ `0x00505C90`
+
+- Source: `src/object/Container_Init.c`
+- Test: `tests/native/test_Container_Init.py::test_Container_Init_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 00505C90 pushes 0,0 and calls Task_GetRootType (0x4018F0), pushes the parent, size 0x20 and name 0x54E76C to TaskType_New (0x401900) with pool_count 0 and stores the type at 0xA7A7BC, registers slot 1 (0x488700 SubLevel_Run), the enter event through RigidDynCubeObj_GetEvent2 (0x4C56F0) with 0x4E0890 (MagicObjContainer_Event), the event-4 slot through RigidDynCubeObj_GetEvent4 (0x4C5800) with 0x4879E0 (ConditionalContainer_ForwardEvent4), the world event 1 through World_GetEvent1 (0x4CEA20) with 0x487E20 (GuardGenerator_WorldRemove) and world event 0 through World_GetEvent0 (0x4CEA10) with 0x487D90 (GuardGenerator_WorldAdd). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_Container_Init.py seeds the root type global 0x0054F928 to 0x0181, the event bytes 0x00547F3E (0x0A), 0x00547F40 (0x0B), 0x00548177 (0x0C) and 0x00548176 (0x0D), then compares the type global 0x00A7A7BC, the type-table fields at 0x00AF5EE0 and the handler rows/flags for slots 1, 0x0A, 0x0B, 0x0C and 0x0D.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; MenuItem_Open allocates three task-event slots
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `AnimObj_Open` @ `0x0052AAF0`
+
+- Source: `src/anim/AnimObj_Open.c`
+- Test: `tests/native/test_AnimObj_Open.py::test_AnimObj_Open_registers_its_task_type_and_handlers`
+- Oracle provenance: Retail 0052AAF0 pushes 0,0 and calls RigidDynCubeObj_GetType (0x4C48C0), pushes the parent, size 0x158 and name 0x54F678 to TaskType_New (0x401900) with pool_count 0 and stores the type at 0x54F498, registers slot 1, slot 0 and slot 2 with 0x4D3710 (Task_Nothing), the control event through Vehicle_GetControlEvent (0x4F40D0) with 0x52A230 (AnimObj_Control), the input-info event through Vehicle_GetInputInfoEvent (0x4F40E0) with 0x52ABD0 (AnimObj_GetInputInfo), the state-size event through Vehicle_GetStateSizeEvent (0x4F4110) with 0x52AC00 (AnimObj_GetStateSize), the save event through Vehicle_GetSaveEvent (0x4F4120) with 0x52AC10 (AnimObj_SaveState) and the load event through Vehicle_GetLoadEvent (0x4F4130) with 0x52AC50 (AnimObj_LoadState). The decompiled body built the slot types from uninitialised host locals and passed bare callbacks; the body now passes the 16-bit type global and igi_guest_function callbacks.
+- Fixture provenance: tests/native/test_AnimObj_Open.py seeds the parent type global 0x00547F42 to 0x0181 and the event bytes 0x0054E1DA (0x0A), 0x0054E1DC (0x0B), 0x0054E1DD (0x0C), 0x0054E1DE (0x0D) and 0x0054E1DF (0x0E), then compares the type global 0x0054F498, the type-table fields and the handler rows/flags for slots 0, 1, 2 and 0x0A through 0x0E.
+- Observables compared: the seeded task-type global after the call versus retail, the type-table entry fields at 0x00AF5EE0 versus retail, the handler rows and registration flags written for each slot versus retail
+- Side effects: TaskType_New writes the type table; MenuItem_Open allocates three task-event slots
+- Test result: 1 dedicated differential case green against the US retail oracle on this head.
+- Limitations: none recorded
+- Notes: 
+
+### `Body_Init` @ `0x004ECEA0`
+
+- Source: `src/human/Body_Init.c`
+- Test: `tests/native/test_Body_Init.py::test_Body_Init_sets_the_box_and_allocates_forces`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004ECEA0: it forwards the four float arguments to Body_SetBox (0x004ECED0) and then calls Body_AllocForces (0x004EC5B0) with the maxForces argument; ret at the end of the frame.
+- Fixture provenance: tests/native/test_Body_Init.py seeds a 0x70-byte body object at 0x00B04200 with 0xA5 and passes two float sets (12.0, 1.0, 2.0, 3.0) and (6.0, 2.0, 4.0, 8.0) with maxForces 0, watching the whole body object.
+- Observables compared: the 0x70-byte Body object at 0x00B04200 after the call versus retail (mass and box inertia from Body_SetBox, force count at +0x58 and pointer at +0x54 from Body_AllocForces)
+- Side effects: w, r, i, t, e, s,  , t, h, e,  , b, o, d, y,  , m, a, s, s,  , a, n, d,  , b, o, x,  , i, n, e, r, t, i, a,  , t, h, r, o, u, g, h,  , B, o, d, y, _, S, e, t, B, o, x,  , a, n, d,  , t, h, e,  , f, o, r, c, e,  , c, o, u, n, t,  , t, h, r, o, u, g, h,  , B, o, d, y, _, A, l, l, o, c, F, o, r, c, e, s
+- Test result: 2 cases pass; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the first two float arguments swapped (DIFFERENT on the box), and the Body_AllocForces call dropped (DIFFERENT on the force count word).
+- Limitations: The maxForces argument is 0 so Body_AllocForces takes its no-allocation branch; the Mem_Alloc path is not compared.; EFLAGS are not compared by the harness.
+- Notes: Body fix for the float-param-converted-to-int bucket: the decompiled body converted the four float parameters to integers first; it now forwards floatValue..floatValue4 unchanged to Body_SetBox (retail pushes the float stack slots straight through).
+
+### `HumanAI_FreeEvent` @ `0x0044FE50`
+
+- Source: `src/human/HumanAI_FreeEvent.c`
+- Test: `tests/native/test_HumanAI_FreeEvent.py::test_HumanAI_FreeEvent_returns_the_node_to_the_free_list`
+- Oracle provenance: Retail unlinks the event node from its list, drops the two task references it carries, then puts the node on the HumanAI free list at +0x810 and decrements the event count at +0x8e0. The host-width counter access was rewritten through igi_ptr. 0044fe50 push esi; 0044fe51 mov esi, dword ptr [esp + 0xc]; 0044fe55 push esi; 0044fe56 call 0x4af960; 0044fe5b mov eax, dword ptr [esi + 0x2c]; 0044fe5e add esp, 4; 0044fe61 test eax, eax; 0044fe63 je 0x44fe75; 0044fe65 push eax; 0044fe66 call 0x401b20; 0044fe6b add esp, 4; 0044fe6e mov dword ptr [esi + 0x2c], 0; 0044fe75 mov eax, dword ptr [esi + 0x28]; 0044fe78 test eax, eax; 0044fe7a je 0x44fe8c; 0044fe7c push eax; 0044fe7d call 0x401b20; 0044fe82 add esp, 4; 0044fe85 mov dword ptr [esi + 0x28], 0; 0044fe8c mov dword ptr [esi + 4], 0; 0044fe93 mov dword ptr [esi], 0; 0044fe99 push esi; 0044fe9a mov esi, dword ptr [esp + 0xc]; 0044fe9e lea eax, [esi + 0x810]; 0044fea4 push eax; 0044fea5 call 0x4af8f0; 0044feaa mov eax, dword ptr [esi + 0x8e0]; 0044feb0 add esp, 8; 0044feb3 dec eax; 0044feb4 mov dword ptr [esi + 0x8e0], eax; 0044feba pop esi; 0044febb ret
+- Fixture provenance: tests/native/test_HumanAI_FreeEvent.py seeds a 0x1000-byte HumanAI with the free-list tail at +0x818 and a count of 3 at +0x8e0, plus an event node linked between a previous and next node.
+- Observables compared: eax versus retail, the free list and event count after the call versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The node carries no task references (both reference words zero).
+- Notes: 
+
 ### `Path_GetExtension` @ `0x004B1E90`
 
 - Source: `src/misc/Path_GetExtension.c`
@@ -14662,7 +14734,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2604 retail-evidenced functions; only the entries
+1. Manually inspect the 2610 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
