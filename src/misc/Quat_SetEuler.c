@@ -17,6 +17,7 @@
 
 void Quat_SetEuler(Quat * quat2, float floatValue, float floatValue10, float floatValue11)
 {
+  rt_native_method_enter(0x004B45A0u, "Quat_SetEuler", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(quat2)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue10), (uint64_t)(uint32_t)(floatValue11));
   uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(quat2));
   __typeof__(1.0) axisX = (__typeof__(1.0))(floatValue);
   __typeof__(1.0) axisY = (__typeof__(1.0))(floatValue10);

@@ -17,11 +17,11 @@
 
 void Script_Shutdown(void)
 {
+  rt_native_method_enter(0x004B8CC0u, "Script_Shutdown", 0u);
   Debug_Log();
   Debug_Log();
   Debug_Log();
   Debug_Log();
   Script_FreeSymbols();
   return;
-
 }

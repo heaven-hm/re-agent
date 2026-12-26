@@ -17,42 +17,23 @@
 
 void BinocularOverlay_InitGrid(char * text, int intValue)
 {
-  int32_t grid = (int32_t)igi_guest_addr((const void *)(text));
-  uint32_t num = (uint32_t)(intValue);
-  uint32_t * uintPtr1;
-  int32_t intValue2;
-  int32_t intValue3;
-  uint32_t * uintPtr4;
-  uint32_t * uintPtr5;
+  uint32_t grid_address = (uint32_t)igi_guest_addr((const void *)(text));
+  uint32_t template_address = 0x00534038;
+  uint32_t cell;
+  int32_t row_index;
+  int32_t word_index;
 
-  uintPtr1 = (uint32_t *)(grid + 0xe00);
-  intValue3 = 0x40;
-  do {
-    uintPtr4 = &globalData_00534038;
-    uintPtr5 = uintPtr1 + 0x380;
-    for (intValue2 = 0xe; intValue2 != 0; intValue2 = intValue2 + -1) {
-      *uintPtr5 = *uintPtr4;
-      uintPtr4 = uintPtr4 + 1;
-      uintPtr5 = uintPtr5 + 1;
+  for (row_index = 0; row_index < 0x40; row_index = row_index + 1) {
+    cell = grid_address + 0xe00 + row_index * 0xe * 4;
+    for (word_index = 0; word_index < 0xe; word_index = word_index + 1) {
+      *(uint32_t *)igi_ptr((uintptr_t)(cell + 0xe00 + word_index * 4)) =
+          *(uint32_t *)igi_ptr((uintptr_t)(template_address + word_index * 4));
+      *(uint32_t *)igi_ptr((uintptr_t)(cell + word_index * 4)) =
+          *(uint32_t *)igi_ptr((uintptr_t)(template_address + word_index * 4));
+      *(uint32_t *)igi_ptr((uintptr_t)(cell - 0xe00 + word_index * 4)) =
+          *(uint32_t *)igi_ptr((uintptr_t)(template_address + word_index * 4));
     }
-    uintPtr4 = &globalData_00534038;
-    uintPtr5 = uintPtr1;
-    for (intValue2 = 0xe; intValue2 != 0; intValue2 = intValue2 + -1) {
-      *uintPtr5 = *uintPtr4;
-      uintPtr4 = uintPtr4 + 1;
-      uintPtr5 = uintPtr5 + 1;
-    }
-    uintPtr4 = uintPtr1 + -0x380;
-    uintPtr1 = uintPtr1 + 0xe;
-    intValue3 = intValue3 + -1;
-    uintPtr5 = &globalData_00534038;
-    for (intValue2 = 0xe; intValue2 != 0; intValue2 = intValue2 + -1) {
-      *uintPtr4 = *uintPtr5;
-      uintPtr5 = uintPtr5 + 1;
-      uintPtr4 = uintPtr4 + 1;
-    }
-  } while (intValue3 != 0);
-  *(uint32_t *)(grid + 0x2a00) = num;
+  }
+  *(uint32_t *)igi_ptr((uintptr_t)(grid_address + 0x2a00)) = (uint32_t)(intValue);
   return;
-
 }
