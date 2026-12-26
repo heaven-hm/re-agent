@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1204 |
-| - oracle bucket | 1204 |
+| VERIFIED (total) | 1205 |
+| - oracle bucket | 1205 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1204 |
+| VERIFIED | 1205 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14524,6 +14524,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: One seeded grid and template are swept.
 - Notes: 
 
+### `Sprite_StringWidth` @ `0x004B7050`
+
+- Source: `src/render/Sprite_StringWidth.c`
+- Test: `tests/native/test_Sprite_StringWidth.py::test_Sprite_StringWidth`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7050: retail at 0x004B7050 measures the text, asks Sprite_Advance for the default advance, then asks Grid_Get for each character glyph index: index 0 falls back to the advance, any other index reads the int16 width at frames-0x14+index*0x24 and adds it to the running total.
+- Fixture provenance: tests/native/test_Sprite_StringWidth.py a sprite whose grid maps A to glyph 1 and B to glyph 3, a frames block with advance 5 at frame 1 and glyph widths 7 and 11, and the texts ABZ, A, Z and the empty string.
+- Observables compared: the return (eax, the summed width) versus retail, the sprite, grid and frames blocks for byte for byte versus retail (they must be unchanged), eflags after the call (not compared by the harness)
+- Side effects: the glyph-index lookup, the advance fallback and the running width total match retail on every case
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the text cursor and totals were raw pointer locals).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14626,7 +14638,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2601 retail-evidenced functions; only the entries
+1. Manually inspect the 2602 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

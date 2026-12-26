@@ -1165,3 +1165,4 @@ MenuManager_CheckLanguage	0x00418790	cdecl	c3 (`ret`) at 004187E1 -- cdecl retur
 Script_Shutdown	0x004B8CC0	cdecl	jmp at 0x004b8cd4 to the final callee (tail call) -- the arguments are popped by the caller (logs four messages and frees the script symbols)
 NoiseQTask_Create	0x00520200	cdecl	bare ret at 0x005202ed -- the arguments are popped by the caller (initialises the embedded VarString and the noise station fields)
 BinocularOverlay_InitGrid	0x00471280	cdecl	bare ret at 0x004712d7 -- the arguments are popped by the caller (fills the 0x40-column grid from the template and stores the mode)
+Sprite_StringWidth	0x004B7050	cdecl	add esp, 8 then ret at 0x004B70E0 -- the callee pops both dword arguments after the result is in eax; signature from symbols/symbols.tsv
