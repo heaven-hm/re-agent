@@ -17,21 +17,22 @@
 
 void HumanAI_FreeEvent(HumanAI * humanAI, AIEvent * aiEvent)
 {
-  int32_t aiState = (int32_t)igi_guest_addr((const void *)(humanAI));
+  rt_native_method_enter(0x0044FE50u, "HumanAI_FreeEvent", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(humanAI)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(aiEvent)));
+  int32_t aiState = (int32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((humanAI)))));
   uint32_t * entry = (uint32_t *)igi_ptr((uintptr_t)(aiEvent));
-  List_Remove((Node *)(uintptr_t)(entry));
+  List_Remove(((Node *)igi_ptr((uintptr_t)((entry)))));
   if (entry[0xb] != 0) {
-    TaskRef_Remove((Task **)(uintptr_t)(entry[0xb]));
+    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((entry[0xb])))));
     entry[0xb] = 0;
   }
   if (entry[10] != 0) {
-    TaskRef_Remove((Task **)(uintptr_t)(entry[10]));
+    TaskRef_Remove(((Task **)igi_ptr((uintptr_t)((entry[10])))));
     entry[10] = 0;
   }
   entry[1] = 0;
   *entry = 0;
-  List_AddTail((List *)(uintptr_t)(aiState + 0x810), (Node *)(uintptr_t)(entry));
-  *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x8e0)) = *(int32_t *)(uintptr_t)(int64_t)((aiState + 0x8e0)) + -1;
+  List_AddTail(((List *)igi_ptr((uintptr_t)((aiState + 0x810)))), ((Node *)igi_ptr((uintptr_t)((entry)))));
+  *((int32_t *)igi_ptr((uintptr_t)((aiState + 0x8e0)))) = *((int32_t *)igi_ptr((uintptr_t)((aiState + 0x8e0)))) + -1;
   return;
 
 }
