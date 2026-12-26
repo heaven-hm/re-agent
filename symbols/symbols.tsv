@@ -19,7 +19,7 @@ address	name	signature	module	gate	confidence	verification	callgraph_score	catal
 004015D0	Task_Unlink	void Task_Unlink(Task * task)	qtask	PASS	5/6	callgraph	1.0	QTask_AllocateEvent	Task_Unlink	reference-verified-callgraph
 004015F0	Task_Delete	void Task_Delete(Task * task2)	qtask	PASS	5/6	callgraph	1.000	QTask_FindType	Task_Delete	us-multisignal-verified
 00401780	Task_DeleteChildren	void Task_DeleteChildren(Task * task2)	qtask	PASS	5/6	callgraph	1.0	QTask_CleanupTypes	Task_DeleteChildren	reference-verified-callgraph
-004017C0	TaskEvent_Alloc	uint32_t TaskEvent_Alloc(uint32_t type)	qtask	PASS	5/6	callgraph	0.986	QTask_UnableToAllocateEven	TaskEvent_Alloc	us-multisignal-verified
+004017C0	TaskEvent_Alloc	uint32_t TaskEvent_Alloc(uint16_t type)	qtask	PASS	5/6	callgraph	0.986	QTask_UnableToAllocateEven	TaskEvent_Alloc	us-multisignal-verified
 00401810	TaskEvent_Alloc2	int TaskEvent_Alloc2(uint16_t uint16Value)	qtask	PASS	5/6	callgraph	1.000	QTask_UnableToAllocateEven_2	TaskEvent_Alloc2	us-multisignal-verified
 00401860	TaskEvent_Set	void TaskEvent_Set(uint16_t uint16Value, uint8_t byteValue)	qtask	PASS	5/6	callgraph	1.0	QTask_CleanupEvents	TaskEvent_Set	reference-verified-callgraph
 00401890	TaskEvent_Set2	void TaskEvent_Set2(uint16_t uint16Value, int intValue)	qtask	PASS	5/6	callgraph	1.0	QTask_ProcessQueue	TaskEvent_Set2	reference-verified-callgraph

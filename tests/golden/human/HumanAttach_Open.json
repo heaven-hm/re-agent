@@ -1,0 +1,167 @@
+{
+ "cases": [
+  {
+   "case_id": "test_HumanAttach_Open_registers_its_task_type_and_handlers-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5477704,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5509756,
+      "bytes": "0d"
+     },
+     {
+      "addr": 5570356,
+      "bytes": "01"
+     },
+     {
+      "addr": 5570740,
+      "bytes": "01"
+     },
+     {
+      "addr": 5574196,
+      "bytes": "01"
+     },
+     {
+      "addr": 5574580,
+      "bytes": "01"
+     },
+     {
+      "addr": 5574964,
+      "bytes": "01"
+     },
+     {
+      "addr": 5575348,
+      "bytes": "01"
+     },
+     {
+      "addr": 6020168,
+      "bytes": "0000"
+     },
+     {
+      "addr": 11102944,
+      "bytes": "c05a4600"
+     },
+     {
+      "addr": 11104480,
+      "bytes": "e05a4600"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "005b4600"
+     },
+     {
+      "addr": 11119840,
+      "bytes": "20f94500"
+     },
+     {
+      "addr": 11121376,
+      "bytes": "20f94500"
+     },
+     {
+      "addr": 11122912,
+      "bytes": "805b4600"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "f0f453004001000081010000"
+     },
+     {
+      "addr": 11493108,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11493124,
+      "bytes": "0001"
+     },
+     {
+      "addr": 11493128,
+      "bytes": "ffff"
+     },
+     {
+      "addr": 12222596,
+      "bytes": "8101"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "6e3babedabb267d70c31963bf070f40c84cdabee9c9599edd3999fdecfe0d7b2",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5477704,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5477705,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5477709,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5509756,
+      "bytes": "0d"
+     },
+     {
+      "addr": 12222596,
+      "bytes": "8101"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "HumanAttach_Open:0",
+    "test_node": "tests/native/test_HumanAttach_Open.py::test_HumanAttach_Open_registers_its_task_type_and_handlers"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "09f1a1dc86578e8d4dfb1beec7f31142bda0983eddff0605e05733076a4cb8fb",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-26T02:44:17Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "56c356f516937f366f25113a1dd7c05409f3d8c3ddeea2db09ee6aca3a1bf8c4",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@ba35a3ff1"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4610576,
+  "arg_is_ptr": [],
+  "module": "human",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void HumanAttach_Open(void)",
+  "source": "src/human/HumanAttach_Open.c",
+  "symbol": "HumanAttach_Open"
+ }
+}
