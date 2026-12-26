@@ -1166,6 +1166,7 @@ Script_Shutdown	0x004B8CC0	cdecl	jmp at 0x004b8cd4 to the final callee (tail cal
 NoiseQTask_Create	0x00520200	cdecl	bare ret at 0x005202ed -- the arguments are popped by the caller (initialises the embedded VarString and the noise station fields)
 BinocularOverlay_InitGrid	0x00471280	cdecl	bare ret at 0x004712d7 -- the arguments are popped by the caller (fills the 0x40-column grid from the template and stores the mode)
 Sprite_StringWidth	0x004B7050	cdecl	add esp, 8 then ret at 0x004B70E0 -- the callee pops both dword arguments after the result is in eax; signature from symbols/symbols.tsv
+AsciiBox_Wrap	0x0041CB40	cdecl	ret at 0x0041CC08 -- plain cdecl return after pop edi, pop ebp, pop ecx; the caller cleans the four arguments; signature from symbols/symbols.tsv
 Container_Init	0x00505C90	cdecl	c3 at 0x00505D26 -- bare ret, the caller pops the leftover words (void Container_Init(void))
 MenuItem_Open	0x00505630	cdecl	c3 at 0x00505708 -- bare ret, the caller pops the leftover words (void MenuItem_Open(void))
 AnimObj_Open	0x0052AAF0	cdecl	c3 at 0x0052ABCB -- bare ret, the caller pops the leftover words (void AnimObj_Open(void))

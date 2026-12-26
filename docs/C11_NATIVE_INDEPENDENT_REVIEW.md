@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1209 |
-| - oracle bucket | 1209 |
+| VERIFIED (total) | 1210 |
+| - oracle bucket | 1210 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1209 |
+| VERIFIED | 1210 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14536,6 +14536,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
 - Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the text cursor and totals were raw pointer locals).
 
+### `AsciiBox_Wrap` @ `0x0041CB40`
+
+- Source: `src/menu/AsciiBox_Wrap.c`
+- Test: `tests/native/test_AsciiBox_Wrap.py::test_AsciiBox_Wrap`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x0041CB40: retail at 0x0041CB40 walks the string word by word, temporarily NUL-terminating each word to measure it through Text_SetString plus Text_GetWidth, breaks a line when the measured width exceeds the limit, and counts the lines as it goes.
+- Fixture provenance: tests/native/test_AsciiBox_Wrap.py a Text pointing at a Grid (16 columns, 16 rows, a sprite pointer and a pixel buffer), a sprite whose frame 1 advance is 3, a glyph table, and the strings "ab cd", "ab\ncd", "solo" and the empty string.
+- Observables compared: the return (eax, the line count) versus retail, the Text, Grid, sprite, frames and glyph blocks for byte for byte versus retail, the string buffer for byte for byte versus retail (the temporary NUL terminators must be restored), eflags after the call (not compared by the harness)
+- Side effects: each word is measured, the line breaks land where retail puts them and the line count matches
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the word cursor and line start were raw pointer locals).
+
 ### `Computer_Init` @ `0x0046BA60`
 
 - Source: `src/menu/Computer_Init.c`
@@ -14686,7 +14698,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2606 retail-evidenced functions; only the entries
+1. Manually inspect the 2607 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

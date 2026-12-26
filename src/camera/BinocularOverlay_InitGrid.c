@@ -17,7 +17,8 @@
 
 void BinocularOverlay_InitGrid(char * text, int intValue)
 {
-  uint32_t grid_address = (uint32_t)igi_guest_addr((const void *)(text));
+  rt_native_method_enter(0x00471280u, "BinocularOverlay_InitGrid", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(text)), (uint64_t)(uint32_t)(intValue));
+  uint32_t grid_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((text)))));
   uint32_t template_address = 0x00534038;
   uint32_t cell;
   int32_t row_index;

@@ -26588,6 +26588,31 @@
    "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
    "reviewed_at": "2026-12-26"
   },
+  "AsciiBox_Wrap": {
+   "test_node": "tests/native/test_AsciiBox_Wrap.py::test_AsciiBox_Wrap",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0041CB40: retail at 0x0041CB40 walks the string word by word, temporarily NUL-terminating each word to measure it through Text_SetString plus Text_GetWidth, breaks a line when the measured width exceeds the limit, and counts the lines as it goes.",
+   "fixture_provenance": "tests/native/test_AsciiBox_Wrap.py a Text pointing at a Grid (16 columns, 16 rows, a sprite pointer and a pixel buffer), a sprite whose frame 1 advance is 3, a glyph table, and the strings \"ab cd\", \"ab\\ncd\", \"solo\" and the empty string.",
+   "observables": [
+    "the return (eax, the line count) versus retail",
+    "the Text, Grid, sprite, frames and glyph blocks for byte for byte versus retail",
+    "the string buffer for byte for byte versus retail (the temporary NUL terminators must be restored)",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "each word is measured, the line breaks land where retail puts them and the line count matches"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the word cursor and line start were raw pointer locals).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
+   "reviewed_at": "2026-12-26"
+  },
   "Container_Init": {
    "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
    "review_commit": "627bd1d7f",

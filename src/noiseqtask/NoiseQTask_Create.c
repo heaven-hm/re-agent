@@ -17,7 +17,8 @@
 
 void NoiseQTask_Create(NoiseQTask * noiseQTask)
 {
-  uint32_t task_address = (uint32_t)igi_guest_addr((const void *)(noiseQTask));
+  rt_native_method_enter(0x00520200u, "NoiseQTask_Create", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(noiseQTask)));
+  uint32_t task_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((noiseQTask)))));
 
   VarString_Init((VarString *)igi_ptr((uintptr_t)(task_address + 0xd8)));
   *(uint32_t *)igi_ptr((uintptr_t)(task_address + 0x20)) = 0;
