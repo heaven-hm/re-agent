@@ -17,10 +17,13 @@
 
 ScriptValue * Config_ResetGraphicOptions(ScriptValue * scriptValue)
 {
+  rt_native_method_enter(0x00403B70u, "Config_ResetGraphicOptions", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scriptValue)));
   uint32_t * out = (uint32_t *)igi_ptr((uintptr_t)(scriptValue));
   int32_t active;
-  uint8_t ** uintPtrPtr2;
-  uint8_t * localVar_18 [6];
+  uint32_t * uintPtrPtr2;
+  uint32_t * localVar_18;
+  localVar_18 = (uint32_t *)igi_ptr(scratch_alloc(24u, 4u));
+
 
   active = Profile_GetActive();
   *((uint8_t *)igi_ptr((uintptr_t)((active + 0x1d)))) = 1;
@@ -42,16 +45,16 @@ ScriptValue * Config_ResetGraphicOptions(ScriptValue * scriptValue)
   *((uint32_t *)igi_ptr((uintptr_t)((active + 0x220)))) = 0x3f800000;
   active = Profile_GetActive();
   *((uint32_t *)igi_ptr((uintptr_t)((active + 0x18)))) = 0;
-  localVar_18[0] = (uint8_t *)0x0;
-  localVar_18[2] = (uint8_t *)0x0;
-  localVar_18[3] = (uint8_t *)0x0;
-  localVar_18[4] = &globalData_00567c74;
+  localVar_18[0] = 0;
+  localVar_18[2] = 0;
+  localVar_18[3] = 0;
+  localVar_18[4] = (uint32_t)igi_guest_addr((const void *)&globalData_00567c74);
   uintPtrPtr2 = localVar_18;
   for (active = 6; active != 0; active = active + -1) {
     *out = *uintPtrPtr2;
-    uintPtrPtr2 = uintPtrPtr2 + 1;
+    uintPtrPtr2 = igi_ptr((uintptr_t)(uintPtrPtr2 + 1));
     out = out + 1;
   }
-  return (ScriptValue *)igi_guest_ptr((uint32_t)(0));
+  return scriptValue;
 
 }

@@ -1,7 +1,7 @@
 {
  "cases": [
   {
-   "case_id": "test_AmbientArea_Set_copies_the_geometry_and_the_sound_name-0",
+   "case_id": "test_AmbientArea_Set_copies_vectors_matrix_and_sound_name-0",
    "expected": {
     "eax": 0,
     "ebp": "uncompared",
@@ -11,64 +11,64 @@
     "esp_delta": "uncompared",
     "mem": [
      {
-      "addr": 33554448,
-      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee0104070a0d101316191c1f2225282b2e3134373a3d40434602070c11161b20252a2f34393e43484d52575c61666b7075040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e15eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee77696e645f6c6f6f7000eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "addr": 11534336,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f00000010000000110000001200000013000000140000001500000016000000aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa616d6269656e7400aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
      },
      {
-      "addr": 33554752,
-      "bytes": "0104070a0d101316191c1f2225282b2e3134373a3d404346"
+      "addr": 11538432,
+      "bytes": "010000000200000003000000040000000500000006000000"
      },
      {
-      "addr": 33554800,
-      "bytes": "02070c11161b20252a2f34393e43484d52575c61666b7075"
+      "addr": 11542528,
+      "bytes": "0700000008000000090000000a0000000b0000000c000000"
      },
      {
-      "addr": 33554848,
-      "bytes": "040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e15"
+      "addr": 11546624,
+      "bytes": "0d0000000e0000000f00000010000000110000001200000013000000140000001500000016000000"
      },
      {
-      "addr": 33554912,
-      "bytes": "77696e645f6c6f6f7000ffffffffffffffffffffffffffffffffffffffffffff"
+      "addr": 11550720,
+      "bytes": "616d6269656e7400"
      }
     ],
     "status": "IDENTICAL",
     "x87": null
    },
-   "fixture_sha256": "c6d5c4bba9f7269f9bd9a21f8df840873b6d48c5adc956ad29e76dfa1f673004",
+   "fixture_sha256": "55031162d3c44cb29bc016ef8519e35c21922466fc2d453ed316b3e75c694e60",
    "inputs": {
     "args": [
-     33554448,
-     33554752,
-     33554848,
-     33554800,
-     33554912
+     11534336,
+     11538432,
+     11546624,
+     11542528,
+     11550720
     ],
     "mem": [
      {
-      "addr": 33554448,
-      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      "addr": 11534336,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
      },
      {
-      "addr": 33554752,
-      "bytes": "0104070a0d101316191c1f2225282b2e3134373a3d404346"
+      "addr": 11538432,
+      "bytes": "010000000200000003000000040000000500000006000000"
      },
      {
-      "addr": 33554800,
-      "bytes": "02070c11161b20252a2f34393e43484d52575c61666b7075"
+      "addr": 11542528,
+      "bytes": "0700000008000000090000000a0000000b0000000c000000"
      },
      {
-      "addr": 33554848,
-      "bytes": "040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e15"
+      "addr": 11546624,
+      "bytes": "0d0000000e0000000f00000010000000110000001200000013000000140000001500000016000000"
      },
      {
-      "addr": 33554912,
-      "bytes": "77696e645f6c6f6f7000ffffffffffffffffffffffffffffffffffffffffffff"
+      "addr": 11550720,
+      "bytes": "616d6269656e7400"
      }
     ]
    },
    "provenance": {
     "fixture_id": "AmbientArea_Set:0",
-    "test_node": "tests/native/test_AmbientArea_Set.py::test_AmbientArea_Set_copies_the_geometry_and_the_sound_name"
+    "test_node": "tests/native/test_AmbientArea_Set.py::test_AmbientArea_Set_copies_vectors_matrix_and_sound_name"
    },
    "uncompared": {
     "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
@@ -79,15 +79,15 @@
    }
   }
  ],
- "content_hash": "7019c90a3378140ba5a430436ecab271e80bce8ade7e5fa90be2d63f93f523a3",
+ "content_hash": "3b3e03a8ada0c53a0e3b0281de151a8d44617e0e9e820b398240fa92d2766ef9",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-26T00:00:43Z",
+  "at": "2026-12-25T23:28:55Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "2cf6625183b6eb7b099a1065b6c6c39397f6d1a288943694c7bca7d887722f81",
+  "igi1_sha256": "804f54a79ce4d811ac6291a3295c9169e6cd69cc3e01e28154d12679e9a14507",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
   "tree": "HEAD@385dae1bc"
  },

@@ -25,9 +25,9 @@ void D3DQVertex_Init(void)
   RenderMode_SetMethod(renderMode);
   globalData_00a7da00 = 0xffffffff;
   globalData_00a7da04 = 0;
-  globalData_00a7ced8 = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcade8), (void *)(uintptr_t)(D3DQVertex_SetTextureStates));
-  globalData_00a7d9f8 = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcad7c), (void *)(uintptr_t)(D3DQVertex_SetBlendStates));
-  globalData_00a7d9f4 = PtrList_Add((PtrList *)(uintptr_t)(globalData_00bcadac), (void *)(uintptr_t)(D3DQVertex_SetRenderStates));
+  globalData_00a7ced8 = PtrList_Add(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcade8)))), ((void *)igi_ptr((uintptr_t)((D3DQVertex_SetTextureStates)))));
+  globalData_00a7d9f8 = PtrList_Add(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcad7c)))), ((void *)igi_ptr((uintptr_t)((D3DQVertex_SetBlendStates)))));
+  globalData_00a7d9f4 = PtrList_Add(((PtrList *)igi_ptr((uintptr_t)((globalData_00bcadac)))), ((void *)igi_ptr((uintptr_t)((D3DQVertex_SetRenderStates)))));
   return;
 
 }
