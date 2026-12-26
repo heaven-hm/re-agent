@@ -328115,6 +328115,123 @@
    "status": "VERIFIED"
   },
   {
+   "symbol": "AsciiBox_Wrap",
+   "address": "0x0041CB40",
+   "module": "menu",
+   "source": "src/menu/AsciiBox_Wrap.c",
+   "signature": "int AsciiBox_Wrap(Text * text2, Sprite * sprite, char * text3, int intValue)",
+   "return_type": "int",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_AsciiBox_Wrap.py::test_AsciiBox_Wrap"
+   ],
+   "test_files": [
+    "tests/native/test_AsciiBox_Wrap.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_AsciiBox_Wrap.py::test_AsciiBox_Wrap": "handwritten"
+   },
+   "fixture_markers": {
+    "setup": [
+     "tests/native/test_AsciiBox_Wrap.py"
+    ],
+    "direct_check": [
+     "tests/native/test_AsciiBox_Wrap.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 4,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 4,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 4
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 0041CB40: AsciiBox_Wrap"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/menu/AsciiBox_Wrap.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "1 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 4"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 4"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
+    "review_commit": "",
+    "reviewed_at": "2026-12-26",
+    "test_node": "tests/native/test_AsciiBox_Wrap.py::test_AsciiBox_Wrap",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x0041CB40: retail at 0x0041CB40 walks the string word by word, temporarily NUL-terminating each word to measure it through Text_SetString plus Text_GetWidth, breaks a line when the measured width exceeds the limit, and counts the lines as it goes.",
+    "fixture_provenance": "tests/native/test_AsciiBox_Wrap.py a Text pointing at a Grid (16 columns, 16 rows, a sprite pointer and a pixel buffer), a sprite whose frame 1 advance is 3, a glyph table, and the strings \"ab cd\", \"ab\\ncd\", \"solo\" and the empty string.",
+    "observables": [
+     "the return (eax, the line count) versus retail",
+     "the Text, Grid, sprite, frames and glyph blocks for byte for byte versus retail",
+     "the string buffer for byte for byte versus retail (the temporary NUL terminators must be restored)",
+     "eflags after the call (not compared by the harness)"
+    ],
+    "side_effects": [
+     "each word is measured, the line breaks land where retail puts them and the line count matches"
+    ],
+    "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+    "limitations": [
+     "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+     "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+    ],
+    "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the word cursor and line start were raw pointer locals).",
+    "accepted": true
+   },
+   "status": "VERIFIED"
+  },
+  {
    "symbol": "TaskEvent_Alloc",
    "address": "0x004017C0",
    "module": "qtask",
@@ -330517,8 +330634,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1206,
-  "VERIFIED_oracle_bucket": 1206,
+  "VERIFIED_total": 1207,
+  "VERIFIED_oracle_bucket": 1207,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -330526,7 +330643,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2856
+  "total_records": 2857
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -330540,7 +330657,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1206,
+  "VERIFIED": 1207,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,
