@@ -26564,6 +26564,30 @@
    "notes": "",
    "accepted": true
   },
+  "Sprite_StringWidth": {
+   "test_node": "tests/native/test_Sprite_StringWidth.py::test_Sprite_StringWidth",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B7050: retail at 0x004B7050 measures the text, asks Sprite_Advance for the default advance, then asks Grid_Get for each character glyph index: index 0 falls back to the advance, any other index reads the int16 width at frames-0x14+index*0x24 and adds it to the running total.",
+   "fixture_provenance": "tests/native/test_Sprite_StringWidth.py a sprite whose grid maps A to glyph 1 and B to glyph 3, a frames block with advance 5 at frame 1 and glyph widths 7 and 11, and the texts ABZ, A, Z and the empty string.",
+   "observables": [
+    "the return (eax, the summed width) versus retail",
+    "the sprite, grid and frames blocks for byte for byte versus retail (they must be unchanged)",
+    "eflags after the call (not compared by the harness)"
+   ],
+   "side_effects": [
+    "the glyph-index lookup, the advance fallback and the running width total match retail on every case"
+   ],
+   "test_result": "dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE",
+   "limitations": [
+    "Only the documented fixture states are swept; memory the fixture never seeds is not compared.",
+    "ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them."
+   ],
+   "notes": "The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the text cursor and totals were raw pointer locals).",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - implicit-int-to-ptr lane",
+   "reviewed_at": "2026-12-26"
+  },
   "TaskEvent_Alloc": {
    "accepted": true,
    "fixture_provenance": "tests/native/test_TaskEvent_Alloc.py seeds the 6-byte event record for slot 0x20 at 0x0054F9F0 as zeroed (free) and, in the second case, marks its flag byte at 0x0054F9F2 as used with slot 0x21 free. Both cases pass a type word in the argument slot (0x2345 and 0x12345 so the upper half is garbage), watch the record region and assert the returned slot and the written record.",
