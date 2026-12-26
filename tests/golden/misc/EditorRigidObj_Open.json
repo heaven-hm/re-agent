@@ -1,0 +1,167 @@
+{
+ "cases": [
+  {
+   "case_id": "test_EditorRigidObj_Open_registers_its_task_type_and_handlers-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 5538166,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5538167,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5538880,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5563956,
+      "bytes": "0000"
+     },
+     {
+      "addr": 5568808,
+      "bytes": "8101"
+     },
+     {
+      "addr": 5571892,
+      "bytes": "01"
+     },
+     {
+      "addr": 5573044,
+      "bytes": "01"
+     },
+     {
+      "addr": 5573428,
+      "bytes": "01"
+     },
+     {
+      "addr": 5573812,
+      "bytes": "01"
+     },
+     {
+      "addr": 5574196,
+      "bytes": "01"
+     },
+     {
+      "addr": 5574580,
+      "bytes": "01"
+     },
+     {
+      "addr": 5574964,
+      "bytes": "01"
+     },
+     {
+      "addr": 11109088,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11113696,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11115232,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11116768,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11118304,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11119840,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11121376,
+      "bytes": "00000000"
+     },
+     {
+      "addr": 11493088,
+      "bytes": "38e654002000000081010000"
+     },
+     {
+      "addr": 11493108,
+      "bytes": "00000000000000000000000000000000"
+     },
+     {
+      "addr": 11493124,
+      "bytes": "0001"
+     },
+     {
+      "addr": 11493128,
+      "bytes": "0080"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "b65f8ff05056a7bf2e5b25723579bde2c7071529dec415493bd163d66433c08f",
+   "inputs": {
+    "args": [],
+    "mem": [
+     {
+      "addr": 5538166,
+      "bytes": "0c"
+     },
+     {
+      "addr": 5538167,
+      "bytes": "0b"
+     },
+     {
+      "addr": 5538880,
+      "bytes": "0a"
+     },
+     {
+      "addr": 5568808,
+      "bytes": "8101"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "EditorRigidObj_Open:0",
+    "test_node": "tests/native/test_EditorRigidObj_Open.py::test_EditorRigidObj_Open_registers_its_task_type_and_handlers"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7bef97cd269c9eeeb4e785410afbf7c4914fda3c29afbe42fc9c34718265ef2a",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-26T02:44:17Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "56c356f516937f366f25113a1dd7c05409f3d8c3ddeea2db09ee6aca3a1bf8c4",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@ba35a3ff1"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 5256176,
+  "arg_is_ptr": [],
+  "module": "misc",
+  "nargs": 0,
+  "ret_mask": 0,
+  "signature": "void EditorRigidObj_Open(void)",
+  "source": "src/misc/EditorRigidObj_Open.c",
+  "symbol": "EditorRigidObj_Open"
+ }
+}
