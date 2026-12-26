@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1201 |
-| - oracle bucket | 1201 |
+| VERIFIED (total) | 1205 |
+| - oracle bucket | 1205 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1201 |
+| VERIFIED | 1205 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14488,6 +14488,54 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: Recorded from the dedicated differential fixture on this head.
 - Notes: 
 
+### `Script_Shutdown` @ `0x004B8CC0`
+
+- Source: `src/script/Script_Shutdown.c`
+- Test: `tests/native/test_Script_Shutdown.py::test_Script_Shutdown_frees_an_empty_symbol_chain`
+- Oracle provenance: The body 004b8cc0 call 0x4c1780; 004b8cc5 call 0x4c1780; 004b8cca call 0x4c1780; 004b8ccf call 0x4c1780; 004b8cd4 jmp 0x4bad40
+- Fixture provenance: tests/native/test_Script_Shutdown.py seeds the symbol globals at 0x00A43E88/0x00A43EA0/0x00A43E8C with an empty chain and watches them.
+- Observables compared: the symbol table globals after Script_FreeSymbols versus retail
+- Side effects: logs four messages and frees the script symbol table
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One empty symbol chain is swept.
+- Notes: 
+
+### `NoiseQTask_Create` @ `0x00520200`
+
+- Source: `src/noiseqtask/NoiseQTask_Create.c`
+- Test: `tests/native/test_NoiseQTask_Create.py::test_NoiseQTask_Create_initialises_the_embedded_string_and_fields`
+- Oracle provenance: The body 00520200 push esi; 00520201 mov esi, dword ptr [esp + 8]; 00520205 lea eax, [esi + 0xd8]; 0052020b push eax; 0052020c call 0x4f1320; 00520211 mov ecx, 0x3f800000; 00520216 xor eax, eax; 00520218 mov dword ptr [esi + 0x38], ecx; 0052021b mov dword ptr [esi + 0x48], ecx; 0052021e mov dword ptr [esi + 0x58], ecx; 00520221 add esp, 4; 00520224 mov ecx, 0x3ff00000; 00520229 mov dword ptr [esi + 0x20], eax; 0052022c mov dword ptr [esi + 0x28], eax; 0052022f mov dword ptr [esi + 0x30], eax; 00520232 mov dword ptr [esi + 0x60], eax; 00520235 mov dword ptr [esi + 0x70], eax; 00520238 mov dword ptr [esi + 0x68], eax; 0052023b mov dword ptr [esi + 0x78], eax; 0052023e mov dword ptr [esi + 0xa0], eax; 00520244 mov dword ptr [esi + 0x98], eax; 0052024a mov dword ptr [esi + 0x88], eax; 00520250 mov dword ptr [esi + 0x90], eax; 00520256 mov dword ptr [esi + 0xb0], eax; 0052025c mov dword ptr [esi + 0xa8], eax; 00520262 mov dword ptr [esi + 0xc0], eax; 00520268 mov dword ptr [esi + 0xc8], eax; 0052026e mov dword ptr [esi + 0xd0], eax; 00520274 mov dword ptr [esi + 0x24], eax; 00520277 mov dword ptr [esi + 0x2c], eax; 0052027a mov dword ptr [esi + 0x34], eax; 0052027d mov dword ptr [esi + 0x3c], eax; 00520280 mov dword ptr [esi + 0x40], eax; 00520283 mov dword ptr [esi + 0x44], eax; 00520286 mov dword ptr [esi + 0x4c], eax; 00520289 mov dword ptr [esi + 0x50], eax; 0052028c mov dword ptr [esi + 0x54], eax; 0052028f mov dword ptr [esi + 0x5c], eax; 00520292 mov byte ptr [esi + 0x128], al; 00520298 mov dword ptr [esi + 0xbc], eax; 0052029e mov dword ptr [esi + 0xb8], eax; 005202a4 mov dword ptr [esi + 0x64], eax; 005202a7 mov dword ptr [esi + 0x74], eax; 005202aa mov dword ptr [esi + 0x6c], eax; 005202ad mov dword ptr [esi + 0x7c], eax; 005202b0 mov dword ptr [esi + 0xa4], eax; 005202b6 mov dword ptr [esi + 0x9c], eax; 005202bc mov dword ptr [esi + 0x8c], eax; 005202c2 mov dword ptr [esi + 0x94], eax; 005202c8 mov dword ptr [esi + 0xb4], eax; 005202ce mov dword ptr [esi + 0xac], eax; 005202d4 mov dword ptr [esi + 0x80], eax; 005202da mov dword ptr [esi + 0xc4], eax; 005202e0 mov dword ptr [esi + 0xcc], ecx; 005202e6 mov dword ptr [esi + 0xd4], ecx; 005202ec pop esi; 005202ed ret
+- Fixture provenance: tests/native/test_NoiseQTask_Create.py seeds a 0x140-byte NoiseQTask with 0xEE and watches the whole task; VarString_Init runs for real on both sides.
+- Observables compared: the cleared fields, the three 0x3f800000 and two 0x3ff00000 constants versus retail, the VarString fields initialised at +0xd8 versus retail
+- Side effects: initialises the embedded VarString and the noise station fields
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded NoiseQTask is swept.
+- Notes: 
+
+### `BinocularOverlay_InitGrid` @ `0x00471280`
+
+- Source: `src/camera/BinocularOverlay_InitGrid.c`
+- Test: `tests/native/test_BinocularOverlay_InitGrid.py::test_BinocularOverlay_InitGrid_fills_the_grid_from_the_template`
+- Oracle provenance: The body 00471280 push ebx; 00471281 mov ebx, dword ptr [esp + 8]; 00471285 push esi; 00471286 push edi; 00471287 lea eax, [ebx + 0xe00]; 0047128d mov edx, 0x40; 00471292 lea edi, [eax + 0xe00]; 00471298 mov ecx, 0xe; 0047129d mov esi, 0x534038; 004712a2 rep movsd dword ptr es:[edi], dword ptr [esi]; 004712a4 mov ecx, 0xe; 004712a9 mov esi, 0x534038; 004712ae mov edi, eax; 004712b0 rep movsd dword ptr es:[edi], dword ptr [esi]; 004712b2 lea edi, [eax - 0xe00]; 004712b8 mov ecx, 0xe; 004712bd mov esi, 0x534038; 004712c2 add eax, 0x38; 004712c5 dec edx; 004712c6 rep movsd dword ptr es:[edi], dword ptr [esi]; 004712c8 jne 0x471292; 004712ca mov eax, dword ptr [esp + 0x14]; 004712ce pop edi; 004712cf mov dword ptr [ebx + 0x2a00], eax; 004712d5 pop esi; 004712d6 pop ebx; 004712d7 ret
+- Fixture provenance: tests/native/test_BinocularOverlay_InitGrid.py seeds a 0x1c40-byte grid with 0xEE and the 0xe-dword template at 0x00534038, and watches the whole grid.
+- Observables compared: the 0x40 rows of template copies versus retail, the mode stored at +0x2a00 versus retail
+- Side effects: fills the binocular grid from the template
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded grid and template are swept.
+- Notes: 
+
+### `Sprite_StringWidth` @ `0x004B7050`
+
+- Source: `src/render/Sprite_StringWidth.c`
+- Test: `tests/native/test_Sprite_StringWidth.py::test_Sprite_StringWidth`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B7050: retail at 0x004B7050 measures the text, asks Sprite_Advance for the default advance, then asks Grid_Get for each character glyph index: index 0 falls back to the advance, any other index reads the int16 width at frames-0x14+index*0x24 and adds it to the running total.
+- Fixture provenance: tests/native/test_Sprite_StringWidth.py a sprite whose grid maps A to glyph 1 and B to glyph 3, a frames block with advance 5 at frame 1 and glyph widths 7 and 11, and the texts ABZ, A, Z and the empty string.
+- Observables compared: the return (eax, the summed width) versus retail, the sprite, grid and frames blocks for byte for byte versus retail (they must be unchanged), eflags after the call (not compared by the harness)
+- Side effects: the glyph-index lookup, the advance fallback and the running width total match retail on every case
+- Test result: dedicated case green against the retail oracle at the batch head; the golden vector for this native was recorded at that head and replays in required CI without IGI.EXE
+- Limitations: Only the documented fixture states are swept; memory the fixture never seeds is not compared.; ebp/ebx/edi/esi and esp_delta are recorded as uncompared in the golden vectors because no runtime in this build reports them.
+- Notes: The source bridge refused the decompiled body at implicit-int-to-ptr-assign (the text cursor and totals were raw pointer locals).
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14590,7 +14638,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2598 retail-evidenced functions; only the entries
+1. Manually inspect the 2602 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
