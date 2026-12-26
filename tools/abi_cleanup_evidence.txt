@@ -1167,4 +1167,10 @@ NoiseQTask_Create	0x00520200	cdecl	bare ret at 0x005202ed -- the arguments are p
 BinocularOverlay_InitGrid	0x00471280	cdecl	bare ret at 0x004712d7 -- the arguments are popped by the caller (fills the 0x40-column grid from the template and stores the mode)
 Sprite_StringWidth	0x004B7050	cdecl	add esp, 8 then ret at 0x004B70E0 -- the callee pops both dword arguments after the result is in eax; signature from symbols/symbols.tsv
 AsciiBox_Wrap	0x0041CB40	cdecl	ret at 0x0041CC08 -- plain cdecl return after pop edi, pop ebp, pop ecx; the caller cleans the four arguments; signature from symbols/symbols.tsv
+Container_Init	0x00505C90	cdecl	c3 at 0x00505D26 -- bare ret, the caller pops the leftover words (void Container_Init(void))
+MenuItem_Open	0x00505630	cdecl	c3 at 0x00505708 -- bare ret, the caller pops the leftover words (void MenuItem_Open(void))
+AnimObj_Open	0x0052AAF0	cdecl	c3 at 0x0052ABCB -- bare ret, the caller pops the leftover words (void AnimObj_Open(void))
+Computer_Init	0x0046BA60	cdecl	c3 at 0x0046BB06 -- bare ret, the caller pops the leftover words (void Computer_Init(void))
+Body_Init	0x004ECEA0	cdecl	c3 at the end of the frame -- cdecl (void Body_Init(Body * body, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue))
+HumanAI_FreeEvent	0x0044FE50	cdecl	c3 at 0x0044FEBB -- bare `ret`, caller pops the 2 argument(s)
 TaskEvent_Alloc	0x004017C0	cdecl	c3 at 0x0040180B -- bare ret, caller cleans the one argument (uint16_t type)
