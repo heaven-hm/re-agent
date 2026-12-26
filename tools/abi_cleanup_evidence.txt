@@ -1157,4 +1157,9 @@ Matrix_SetAxisAngle	0x004B3EF0	cdecl	c3 at 0x004B4005 -- `ret` with no immediate
 AreaActivate_Contains	0x005042B0	cdecl	c3 at 0x005043AD -- `ret` with no immediate, cdecl
 AmbientArea_Set	0x0044C860	cdecl	c3 at 0x0044C8B9 -- `ret` with no immediate, cdecl (void AmbientArea_Set(AmbientArea * ambientArea, const Vec3d * pos, const Matrix * matrix2, const Vec3d * vec3D, const char * text))
 Scene_Select	0x00497620	cdecl	c3 at 0x00497666 -- `ret` with no immediate, cdecl (void Scene_Select(Scene * scene, int intValue))
+Graph_PreDelete	0x004FADB0	cdecl	ret at 0x004FAE34 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Binocular_Unzoom	0x00470840	cdecl	c3 (`ret`) at 0047088A -- cdecl return with no immediate; the callee pops no arguments
+ComputerObject_Notify	0x00467900	cdecl	c3 (`ret`) at 00467956 -- cdecl return with no immediate; the callee pops no arguments
+Heli_RemoveFromWorld	0x00432F90	cdecl	c3 (`ret`) at 00432FF6 -- cdecl return with no immediate; the callee pops no arguments
+MenuManager_CheckLanguage	0x00418790	cdecl	c3 (`ret`) at 004187E1 -- cdecl return with no immediate; the callee pops no arguments
 TaskEvent_Alloc	0x004017C0	cdecl	c3 at 0x0040180B -- bare ret, caller cleans the one argument (uint16_t type)
