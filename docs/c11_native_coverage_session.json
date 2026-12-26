@@ -42,9 +42,9 @@
  "measured_tree_note": "the tree of 4c50cfcc7, recorded so the measurement stays identifiable after this branch was rebased onto the sweep-fix branch; the rebased head differs from it only by tests/test_sweep_entry_point_lookup.py",
  "dispatch_current": {
   "compiled": 5724,
-  "active": 2841,
-  "measured_head": "merge of develop a72281eb7 with implicit-int-to-ptr batch 25",
+  "active": 2862,
+  "measured_head": "develop c553878df",
   "measured_at": "2026-12-26",
-  "source": "develop session record plus this branch's activated native (AsciiBox_Wrap)"
+  "source": "fresh configure of develop c553878df (g_src_compiled_total, g_src_active_total)"
  }
 }
