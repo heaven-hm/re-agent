@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1211 |
-| - oracle bucket | 1211 |
+| VERIFIED (total) | 1212 |
+| - oracle bucket | 1212 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1211 |
+| VERIFIED | 1212 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14608,6 +14608,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The maxForces argument is 0 so Body_AllocForces takes its no-allocation branch; the Mem_Alloc path is not compared.; EFLAGS are not compared by the harness.
 - Notes: Body fix for the float-param-converted-to-int bucket: the decompiled body converted the four float parameters to integers first; it now forwards floatValue..floatValue4 unchanged to Body_SetBox (retail pushes the float stack slots straight through).
 
+### `HumanAI_FreeEvent` @ `0x0044FE50`
+
+- Source: `src/human/HumanAI_FreeEvent.c`
+- Test: `tests/native/test_HumanAI_FreeEvent.py::test_HumanAI_FreeEvent_returns_the_node_to_the_free_list`
+- Oracle provenance: Retail unlinks the event node from its list, drops the two task references it carries, then puts the node on the HumanAI free list at +0x810 and decrements the event count at +0x8e0. The host-width counter access was rewritten through igi_ptr. 0044fe50 push esi; 0044fe51 mov esi, dword ptr [esp + 0xc]; 0044fe55 push esi; 0044fe56 call 0x4af960; 0044fe5b mov eax, dword ptr [esi + 0x2c]; 0044fe5e add esp, 4; 0044fe61 test eax, eax; 0044fe63 je 0x44fe75; 0044fe65 push eax; 0044fe66 call 0x401b20; 0044fe6b add esp, 4; 0044fe6e mov dword ptr [esi + 0x2c], 0; 0044fe75 mov eax, dword ptr [esi + 0x28]; 0044fe78 test eax, eax; 0044fe7a je 0x44fe8c; 0044fe7c push eax; 0044fe7d call 0x401b20; 0044fe82 add esp, 4; 0044fe85 mov dword ptr [esi + 0x28], 0; 0044fe8c mov dword ptr [esi + 4], 0; 0044fe93 mov dword ptr [esi], 0; 0044fe99 push esi; 0044fe9a mov esi, dword ptr [esp + 0xc]; 0044fe9e lea eax, [esi + 0x810]; 0044fea4 push eax; 0044fea5 call 0x4af8f0; 0044feaa mov eax, dword ptr [esi + 0x8e0]; 0044feb0 add esp, 8; 0044feb3 dec eax; 0044feb4 mov dword ptr [esi + 0x8e0], eax; 0044feba pop esi; 0044febb ret
+- Fixture provenance: tests/native/test_HumanAI_FreeEvent.py seeds a 0x1000-byte HumanAI with the free-list tail at +0x818 and a count of 3 at +0x8e0, plus an event node linked between a previous and next node.
+- Observables compared: eax versus retail, the free list and event count after the call versus retail
+- Side effects: writes into guest memory only (see observable list)
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: The node carries no task references (both reference words zero).
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14710,7 +14722,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2608 retail-evidenced functions; only the entries
+1. Manually inspect the 2609 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

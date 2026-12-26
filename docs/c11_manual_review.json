@@ -26721,6 +26721,29 @@
    "status": "VERIFIED",
    "test_node": "tests/native/test_Body_Init.py::test_Body_Init_sets_the_box_and_allocates_forces",
    "test_result": "2 cases pass; oracle_verified on this branch. Two mutants killed with the mutated body re-read on disk and the native still in build/gen/src_dispatch.c: the first two float arguments swapped (DIFFERENT on the box), and the Body_AllocForces call dropped (DIFFERENT on the force count word)."
+  },
+  "HumanAI_FreeEvent": {
+   "reviewer": "Particle-1 (Capy ABI-signature lane; AGENTS.md section 11 evidence inspected against US retail)",
+   "review_commit": "0ec8e4bf5",
+   "reviewed_at": "2026-12-25",
+   "test_node": "tests/native/test_HumanAI_FreeEvent.py::test_HumanAI_FreeEvent_returns_the_node_to_the_free_list",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "Retail unlinks the event node from its list, drops the two task references it carries, then puts the node on the HumanAI free list at +0x810 and decrements the event count at +0x8e0. The host-width counter access was rewritten through igi_ptr. 0044fe50 push esi; 0044fe51 mov esi, dword ptr [esp + 0xc]; 0044fe55 push esi; 0044fe56 call 0x4af960; 0044fe5b mov eax, dword ptr [esi + 0x2c]; 0044fe5e add esp, 4; 0044fe61 test eax, eax; 0044fe63 je 0x44fe75; 0044fe65 push eax; 0044fe66 call 0x401b20; 0044fe6b add esp, 4; 0044fe6e mov dword ptr [esi + 0x2c], 0; 0044fe75 mov eax, dword ptr [esi + 0x28]; 0044fe78 test eax, eax; 0044fe7a je 0x44fe8c; 0044fe7c push eax; 0044fe7d call 0x401b20; 0044fe82 add esp, 4; 0044fe85 mov dword ptr [esi + 0x28], 0; 0044fe8c mov dword ptr [esi + 4], 0; 0044fe93 mov dword ptr [esi], 0; 0044fe99 push esi; 0044fe9a mov esi, dword ptr [esp + 0xc]; 0044fe9e lea eax, [esi + 0x810]; 0044fea4 push eax; 0044fea5 call 0x4af8f0; 0044feaa mov eax, dword ptr [esi + 0x8e0]; 0044feb0 add esp, 8; 0044feb3 dec eax; 0044feb4 mov dword ptr [esi + 0x8e0], eax; 0044feba pop esi; 0044febb ret",
+   "fixture_provenance": "tests/native/test_HumanAI_FreeEvent.py seeds a 0x1000-byte HumanAI with the free-list tail at +0x818 and a count of 3 at +0x8e0, plus an event node linked between a previous and next node.",
+   "observables": [
+    "eax versus retail",
+    "the free list and event count after the call versus retail"
+   ],
+   "side_effects": [
+    "writes into guest memory only (see observable list)"
+   ],
+   "test_result": "1 dedicated differential case(s) green against the US retail oracle on this head.",
+   "limitations": [
+    "The node carries no task references (both reference words zero)."
+   ],
+   "notes": "",
+   "accepted": true
   }
  },
  "reviewed_at": "2026-12-25",

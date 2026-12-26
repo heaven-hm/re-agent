@@ -1172,3 +1172,4 @@ MenuItem_Open	0x00505630	cdecl	c3 at 0x00505708 -- bare ret, the caller pops the
 AnimObj_Open	0x0052AAF0	cdecl	c3 at 0x0052ABCB -- bare ret, the caller pops the leftover words (void AnimObj_Open(void))
 Computer_Init	0x0046BA60	cdecl	c3 at 0x0046BB06 -- bare ret, the caller pops the leftover words (void Computer_Init(void))
 Body_Init	0x004ECEA0	cdecl	c3 at the end of the frame -- cdecl (void Body_Init(Body * body, float floatValue, float floatValue2, float floatValue3, float floatValue4, int intValue))
+HumanAI_FreeEvent	0x0044FE50	cdecl	c3 at 0x0044FEBB -- bare `ret`, caller pops the 2 argument(s)
