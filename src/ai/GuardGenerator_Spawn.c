@@ -17,19 +17,16 @@
 
 void GuardGenerator_Spawn(GuardGenerator * guardGenerator)
 {
-  int32_t group = (int32_t)igi_guest_addr((const void *)(guardGenerator));
-  int32_t intValue1;
-  uint32_t changedEvent;
+  rt_native_method_enter(0x00488000u, "GuardGenerator_Spawn", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(guardGenerator)));
+  uint32_t group = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((guardGenerator)))));
 
-  intValue1 = group;
-  if (*(int32_t *)(group + 0x7c) != 0) {
-    Mem_PushMode(1);
-    GuardTemplate_Spawn((GuardTemplate *)(uintptr_t)(*(uint32_t *)(intValue1 + 0x7c)), (Task *)(uintptr_t)(intValue1));
-    group = ((uint32_t)(((uint64_t)(igi_subpiece32((const void *)&(group), 1)) << 8) | ((uint64_t)(1) & 0xFFULL)));
-    changedEvent = Param_GetChangedEvent(&group);
-    Task_BroadcastChildren((Task *)(uintptr_t)((Task *)(intValue1)), (uint8_t)((uint8_t)(changedEvent)), (void *)(uintptr_t)((void *)0));
-    Mem_PopMode();
+  if (*(uint32_t *)igi_ptr((uintptr_t)(group + 0x7cu)) == 0u) {
+    return;
   }
-  return;
-
+  Mem_PushMode(1);
+  GuardTemplate_Spawn(((GuardTemplate *)igi_ptr((uintptr_t)(igi_guest_ptr(*(uint32_t *)igi_ptr((uintptr_t)(group + 0x7cu)))))),
+                      ((Task *)igi_ptr((uintptr_t)(igi_guest_ptr(group)))));
+  uint8_t changedEvent = Param_GetChangedEvent();
+  Task_BroadcastChildren(((Task *)igi_ptr((uintptr_t)(igi_guest_ptr(group)))), changedEvent, (void *)0);
+  Mem_PopMode();
 }

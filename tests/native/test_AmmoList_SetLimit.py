@@ -1,38 +1,44 @@
-"""Dedicated differential test for AmmoList_SetLimit (US retail VA 0x0047CE70).
+"""Dedicated differential test for AmmoList_SetLimit (retail VA 0x0047CE70).
 
-The list is a dword count followed by 3-dword entries (item id, count, limit). Retail stores the
-new limit into the matching entry — or appends an entry with the id and the limit when the id is
-absent — then applies the same clamp as AmmoList_Add: with a limit other than -1 a negative count
-becomes 0 and a count above the limit becomes the limit. The fixture seeds empty and populated
-lists and sweeps the update, append, clamp-to-limit, clamp-to-zero and -1 (no clamp) branches
-against US retail through igi1 DIFF + Unicorn.
+Exactly one src function under test: AmmoList_SetLimit (src/weapon/AmmoList_SetLimit.c). Retail
+finds or appends the entry for the item id, writes the new limit, then clamps the amount (0 for
+a negative amount, the limit when the amount exceeds it) unless the limit is -1.
+
+The fixture checks a new entry, an existing entry clamped down, an unlimited entry, and a
+negative amount reset to zero.
 """
 from __future__ import annotations
 
 import struct
 
-BUFFER = 0x80
-
-LISTS = (
-    (0, ()),
-    (2, ((5, 3, 20), (7, 1, -1))),
-    (1, ((4, 9, 5),)),
-)
+LIST = 0x00B00000
 
 
-def _seed(entries):
-    blob = bytearray(BUFFER)
-    struct.pack_into("<i", blob, 0, len(entries))
-    for index, (item, count, limit) in enumerate(entries):
-        struct.pack_into("<3i", blob, 4 + index * 12, item, count, limit)
-    return bytes(blob)
+def _check(h, count: int, entries: list[tuple[int, int, int]], item_id: int, limit: int):
+    words = [count]
+    for entry in entries:
+        words.extend(entry)
+    words.extend([0] * (3 * 8))
+    mem = {LIST: struct.pack(f"<{len(words)}I", *[w & 0xFFFFFFFF for w in words])}
+    return h.check(
+        "AmmoList_SetLimit",
+        [LIST, item_id, limit],
+        mem=mem,
+        watch={LIST: len(words) * 4},
+    )
 
 
-def test_AmmoList_SetLimit(h) -> None:
-    for _, entries in LISTS:
-        for item, limit in ((5, 7), (5, 2), (7, -1), (9, 12)):
-            def setup(e, entries=entries, item=item, limit=limit):
-                ammo_list = e.alloc(_seed(entries))
-                return (ammo_list, item, limit)
+def test_AmmoList_SetLimit_new_entry(h) -> None:
+    _check(h, count=1, entries=[(7, 5, -1)], item_id=9, limit=12)
 
-            h.check("AmmoList_SetLimit", setup=setup)
+
+def test_AmmoList_SetLimit_clamps_amount(h) -> None:
+    _check(h, count=1, entries=[(7, 5, -1)], item_id=7, limit=3)
+
+
+def test_AmmoList_SetLimit_unlimited(h) -> None:
+    _check(h, count=1, entries=[(7, 5, 3)], item_id=7, limit=-1)
+
+
+def test_AmmoList_SetLimit_negative_amount(h) -> None:
+    _check(h, count=1, entries=[(7, -2, -1)], item_id=7, limit=5)

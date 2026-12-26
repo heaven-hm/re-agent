@@ -17,26 +17,22 @@
 
 void ComputerObject_Notify(ObjList * objList)
 {
-  int32_t * length = (int32_t *)igi_ptr((uintptr_t)(objList));
-  int32_t intValue1;
-  uint32_t event2;
-  int32_t intValue3;
-
-  intValue3 = 0;
-  if (0 < length[1]) {
-    do {
-      if (*(char *)(*length + intValue3 * 8) == '\x04') {
-        intValue1 = *(int32_t *)(*length + intValue3 * 8 + 4);
-        event2 = ComputerObject_GetEvent2();
-        if ((CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)] !=
-            (CodePointer *)0x0) {
-          (*(CodePointer *)(&globalData_00a96ae0)[(event2 & 0xff) * 0x180 + (uint32_t)*(uint16_t *)(intValue1 + 0x1c)])
-                    (intValue1,0);
-        }
+  rt_native_method_enter(0x00467900u, "ComputerObject_Notify", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(objList)));
+  uint32_t list = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((objList)))));
+  for (uint32_t index = 0u; ; index = index + 1u) {
+    if (!((int32_t)index < *(int32_t *)igi_ptr((uintptr_t)(list + 4u))))
+      break;
+    uint32_t entry = *(uint32_t *)igi_ptr((uintptr_t)list) + index * 8u;
+    if (*(uint8_t *)igi_ptr((uintptr_t)entry) == 4u) {
+      uint32_t node = *(uint32_t *)igi_ptr((uintptr_t)(entry + 4u));
+      uint32_t event_id = (uint32_t)ComputerObject_GetEvent2() & 0xffu;
+      uint32_t slot = event_id * 0x180u + (uint32_t)(uint16_t)*(uint32_t *)igi_ptr((uintptr_t)(node + 0x1cu));
+      GuestCodePointer handler = igi_guest_code_pointer(0x00A96AE0u + slot * 4u);
+      if (handler != 0u) {
+        uint32_t arguments[2] = { node, 0u };
+        (void)igi_call_guest(handler, 2u, arguments);
       }
-      intValue3 = intValue3 + 1;
-    } while (intValue3 < length[1]);
+    }
   }
   return;
-
 }

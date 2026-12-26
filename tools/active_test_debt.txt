@@ -20,7 +20,7 @@
 # count measured from `src/` at HEAD. The gate refuses the register when those three disagree, so
 # a ceiling below its own row count cannot hide beside the rows it is supposed to cap.
 
-ceiling_active_untested	213
+ceiling_active_untested	208
 
 # addammo: 2
 AddAmmo_Changed	no tests/native/test_AddAmmo_Changed.py and no evidence record; nothing compares this body against retail
@@ -159,14 +159,11 @@ LocalDevice_Unregister	no tests/native/test_LocalDevice_Unregister.py and no evi
 # mem: 1
 Mem_Free	no tests/native/test_Mem_Free.py and no evidence record; nothing compares this body against retail
 
-# menu: 23
+# menu: 20
 ComputerHilight_Delete	no tests/native/test_ComputerHilight_Delete.py and no evidence record; nothing compares this body against retail
 ComputerLimit_Close	no tests/native/test_ComputerLimit_Close.py and no evidence record; nothing compares this body against retail
-ComputerLog_New	no tests/native/test_ComputerLog_New.py and no evidence record; nothing compares this body against retail
-ComputerMap_New	no tests/native/test_ComputerMap_New.py and no evidence record; nothing compares this body against retail
 ComputerObjective_Changed	no tests/native/test_ComputerObjective_Changed.py and no evidence record; nothing compares this body against retail
 ComputerObjective_Close	no tests/native/test_ComputerObjective_Close.py and no evidence record; nothing compares this body against retail
-ComputerObjectives_New	no tests/native/test_ComputerObjectives_New.py and no evidence record; nothing compares this body against retail
 Computer_Delete	no tests/native/test_Computer_Delete.py and no evidence record; nothing compares this body against retail
 MenuButton_Run	no tests/native/test_MenuButton_Run.py and no evidence record; nothing compares this body against retail
 MenuManager_CollectItems	no tests/native/test_MenuManager_CollectItems.py and no evidence record; nothing compares this body against retail
@@ -184,7 +181,7 @@ Text_Delete	no tests/native/test_Text_Delete.py and no evidence record; nothing 
 Text_Load	no tests/native/test_Text_Load.py and no evidence record; nothing compares this body against retail
 Text_SetString	no tests/native/test_Text_SetString.py and no evidence record; nothing compares this body against retail
 
-# misc: 16
+# misc: 15
 EditHazeLayer_Delete	no tests/native/test_EditHazeLayer_Delete.py and no evidence record; nothing compares this body against retail
 FadeOutEnd_Draw	no tests/native/test_FadeOutEnd_Draw.py and no evidence record; nothing compares this body against retail
 FadeOutStart_Delete	no tests/native/test_FadeOutStart_Delete.py and no evidence record; nothing compares this body against retail
@@ -198,7 +195,6 @@ Pool_Free	no tests/native/test_Pool_Free.py and no evidence record; nothing comp
 Pool_Init	no tests/native/test_Pool_Init.py and no evidence record; nothing compares this body against retail
 PtrList_New	no tests/native/test_PtrList_New.py and no evidence record; nothing compares this body against retail
 Shadow_Delete	no tests/native/test_Shadow_Delete.py and no evidence record; nothing compares this body against retail
-TerraDrawTask_New	no tests/native/test_TerraDrawTask_New.py and no evidence record; nothing compares this body against retail
 TerraDraw_Draw	no tests/native/test_TerraDraw_Draw.py and no evidence record; nothing compares this body against retail
 TexSet_Free	no tests/native/test_TexSet_Free.py and no evidence record; nothing compares this body against retail
 
@@ -269,7 +265,7 @@ SymbolTable_Destroy	no tests/native/test_SymbolTable_Destroy.py and no evidence 
 
 # sortrender: 0
 
-# sound: 9
+# sound: 8
 ConditionalContainer_Changed	no tests/native/test_ConditionalContainer_Changed.py and no evidence record; nothing compares this body against retail
 ConditionalContainer_Close	no tests/native/test_ConditionalContainer_Close.py and no evidence record; nothing compares this body against retail
 ConditionalSound_Changed	no tests/native/test_ConditionalSound_Changed.py and no evidence record; nothing compares this body against retail
@@ -278,7 +274,6 @@ ConditionalSound_Play	no tests/native/test_ConditionalSound_Play.py; its INSUFFI
 EnvironmentSound_Changed	no tests/native/test_EnvironmentSound_Changed.py and no evidence record; nothing compares this body against retail
 SoundManager_Close	no tests/native/test_SoundManager_Close.py and no evidence record; nothing compares this body against retail
 SoundParams_New	no tests/native/test_SoundParams_New.py and no evidence record; nothing compares this body against retail
-SoundSys_NewDef	no tests/native/test_SoundSys_NewDef.py and no evidence record; nothing compares this body against retail
 
 # sublevel: 2
 SubLevel_Close	no tests/native/test_SubLevel_Close.py and no evidence record; nothing compares this body against retail

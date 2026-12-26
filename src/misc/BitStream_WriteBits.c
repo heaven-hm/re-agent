@@ -17,6 +17,7 @@
 
 void BitStream_WriteBits(BitStream * bitStream, uint32_t uintValue, int intValue)
 {
+  rt_native_method_enter(0x00530850u, "BitStream_WriteBits", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(bitStream)), (uint64_t)(uint32_t)(uintValue), (uint64_t)(uint32_t)(intValue));
   int32_t * baseValue = (int32_t *)igi_ptr((uintptr_t)(bitStream));
   uint32_t value = (uint32_t)(uintValue);
   int32_t count = (int32_t)(intValue);
@@ -24,7 +25,7 @@ void BitStream_WriteBits(BitStream * bitStream, uint32_t uintValue, int intValue
   uint32_t uintValue2;
 
   for (uintValue2 = 1 << (count - 1U & 0x1f); uintValue2 != 0; uintValue2 = uintValue2 >> 1) {
-    if ((value & uintValue2) != 0) {
+    if ((value & (uintValue2)) != 0) {
       baseValue[2] = baseValue[2] | baseValue[1];
     }
     intValue1 = baseValue[1];

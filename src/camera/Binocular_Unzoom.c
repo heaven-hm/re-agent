@@ -17,16 +17,15 @@
 
 void Binocular_Unzoom(Binocular * binocular)
 {
-  int32_t valueB = (int32_t)igi_guest_addr((const void *)(binocular));
-  uint16_t type;
-  int32_t deselectEvent;
-
-  Binocular_StopSound((Binocular *)(uintptr_t)(valueB));
-  *(uint32_t *)(valueB + 0x1b0) = 0;
-  *(uint32_t *)(valueB + 0x1b8) = 1;
-  type = Gun_GetType();
-  deselectEvent = Weapon_GetDeselectEvent();
-  (*(CodePointer *)(&globalData_00a96ae0)[(uint32_t)type + deselectEvent * 0x180])(valueB);
+  rt_native_method_enter(0x00470840u, "Binocular_Unzoom", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(binocular)));
+  uint32_t task = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((binocular)))));
+  Binocular_StopSound((Binocular *)igi_ptr((uintptr_t)task));
+  *(uint32_t *)igi_ptr((uintptr_t)(task + 0x1b0u)) = 0u;
+  *(uint32_t *)igi_ptr((uintptr_t)(task + 0x1b8u)) = 1u;
+  uint32_t type = (uint32_t)Gun_GetType() & 0xffffu;
+  uint32_t event_id = Weapon_GetDeselectEvent();
+  GuestCodePointer handler = igi_guest_code_pointer(0x00A96AE0u + (event_id * 0x180u + type) * 4u);
+  uint32_t arguments[1] = { task };
+  (void)igi_call_guest(handler, 1u, arguments);
   return;
-
 }
