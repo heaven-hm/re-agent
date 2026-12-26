@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1184 |
-| - oracle bucket | 1184 |
+| VERIFIED (total) | 1189 |
+| - oracle bucket | 1189 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1184 |
+| VERIFIED | 1189 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14284,6 +14284,66 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `Scene_Select` @ `0x00497620`
+
+- Source: `src/render/Scene_Select.c`
+- Test: `tests/native/test_Scene_Select.py::test_Scene_Select_copies_the_scene_and_links_it_when_selected`
+- Oracle provenance: The body 00497620 mov eax, dword ptr [esp + 4]; 00497624 mov edx, dword ptr [0x684110]; 0049762a push esi; 0049762b push edi; 0049762c mov ecx, 0x13; 00497631 mov esi, eax; 00497633 mov edi, 0xbcaba0; 00497638 inc edx; 00497639 rep movsd dword ptr es:[edi], dword ptr [esi]; 0049763b mov ecx, dword ptr [esp + 0x10]; 0049763f pop edi; 00497640 test ecx, ecx; 00497642 mov dword ptr [0x684110], edx; 00497648 pop esi; 00497649 je 0x497666; 0049764b push eax; 0049764c push 0x684100; 00497651 mov dword ptr [eax + 4], 0; 00497658 mov dword ptr [eax], 0; 0049765e call 0x4af8f0; 00497663 add esp, 8; 00497666 ret
+- Fixture provenance: tests/native/test_Scene_Select.py seeds a 0x60-byte scene, the selection counter at 0x00684110 and a self-linked list header at 0x00684100, and sweeps both the link and the no-link branch.
+- Observables compared: the 0x13 dwords copied into the selected-scene block versus retail, the selection counter and the list link versus retail
+- Side effects: copies the scene into the selected-scene global and links it when selected
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Two selection states (link, no link) are swept.
+- Notes: 
+
+### `Script_Shutdown` @ `0x004B8CC0`
+
+- Source: `src/script/Script_Shutdown.c`
+- Test: `tests/native/test_Script_Shutdown.py::test_Script_Shutdown_frees_an_empty_symbol_chain`
+- Oracle provenance: The body 004b8cc0 call 0x4c1780; 004b8cc5 call 0x4c1780; 004b8cca call 0x4c1780; 004b8ccf call 0x4c1780; 004b8cd4 jmp 0x4bad40
+- Fixture provenance: tests/native/test_Script_Shutdown.py seeds the symbol globals at 0x00A43E88/0x00A43EA0/0x00A43E8C with an empty chain and watches them.
+- Observables compared: the symbol table globals after Script_FreeSymbols versus retail
+- Side effects: logs four messages and frees the script symbol table
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One empty symbol chain is swept.
+- Notes: 
+
+### `NoiseQTask_Create` @ `0x00520200`
+
+- Source: `src/noiseqtask/NoiseQTask_Create.c`
+- Test: `tests/native/test_NoiseQTask_Create.py::test_NoiseQTask_Create_initialises_the_embedded_string_and_fields`
+- Oracle provenance: The body 00520200 push esi; 00520201 mov esi, dword ptr [esp + 8]; 00520205 lea eax, [esi + 0xd8]; 0052020b push eax; 0052020c call 0x4f1320; 00520211 mov ecx, 0x3f800000; 00520216 xor eax, eax; 00520218 mov dword ptr [esi + 0x38], ecx; 0052021b mov dword ptr [esi + 0x48], ecx; 0052021e mov dword ptr [esi + 0x58], ecx; 00520221 add esp, 4; 00520224 mov ecx, 0x3ff00000; 00520229 mov dword ptr [esi + 0x20], eax; 0052022c mov dword ptr [esi + 0x28], eax; 0052022f mov dword ptr [esi + 0x30], eax; 00520232 mov dword ptr [esi + 0x60], eax; 00520235 mov dword ptr [esi + 0x70], eax; 00520238 mov dword ptr [esi + 0x68], eax; 0052023b mov dword ptr [esi + 0x78], eax; 0052023e mov dword ptr [esi + 0xa0], eax; 00520244 mov dword ptr [esi + 0x98], eax; 0052024a mov dword ptr [esi + 0x88], eax; 00520250 mov dword ptr [esi + 0x90], eax; 00520256 mov dword ptr [esi + 0xb0], eax; 0052025c mov dword ptr [esi + 0xa8], eax; 00520262 mov dword ptr [esi + 0xc0], eax; 00520268 mov dword ptr [esi + 0xc8], eax; 0052026e mov dword ptr [esi + 0xd0], eax; 00520274 mov dword ptr [esi + 0x24], eax; 00520277 mov dword ptr [esi + 0x2c], eax; 0052027a mov dword ptr [esi + 0x34], eax; 0052027d mov dword ptr [esi + 0x3c], eax; 00520280 mov dword ptr [esi + 0x40], eax; 00520283 mov dword ptr [esi + 0x44], eax; 00520286 mov dword ptr [esi + 0x4c], eax; 00520289 mov dword ptr [esi + 0x50], eax; 0052028c mov dword ptr [esi + 0x54], eax; 0052028f mov dword ptr [esi + 0x5c], eax; 00520292 mov byte ptr [esi + 0x128], al; 00520298 mov dword ptr [esi + 0xbc], eax; 0052029e mov dword ptr [esi + 0xb8], eax; 005202a4 mov dword ptr [esi + 0x64], eax; 005202a7 mov dword ptr [esi + 0x74], eax; 005202aa mov dword ptr [esi + 0x6c], eax; 005202ad mov dword ptr [esi + 0x7c], eax; 005202b0 mov dword ptr [esi + 0xa4], eax; 005202b6 mov dword ptr [esi + 0x9c], eax; 005202bc mov dword ptr [esi + 0x8c], eax; 005202c2 mov dword ptr [esi + 0x94], eax; 005202c8 mov dword ptr [esi + 0xb4], eax; 005202ce mov dword ptr [esi + 0xac], eax; 005202d4 mov dword ptr [esi + 0x80], eax; 005202da mov dword ptr [esi + 0xc4], eax; 005202e0 mov dword ptr [esi + 0xcc], ecx; 005202e6 mov dword ptr [esi + 0xd4], ecx; 005202ec pop esi; 005202ed ret
+- Fixture provenance: tests/native/test_NoiseQTask_Create.py seeds a 0x140-byte NoiseQTask with 0xEE and watches the whole task; VarString_Init runs for real on both sides.
+- Observables compared: the cleared fields, the three 0x3f800000 and two 0x3ff00000 constants versus retail, the VarString fields initialised at +0xd8 versus retail
+- Side effects: initialises the embedded VarString and the noise station fields
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded NoiseQTask is swept.
+- Notes: 
+
+### `AmbientArea_Set` @ `0x0044C860`
+
+- Source: `src/ambientarea/AmbientArea_Set.c`
+- Test: `tests/native/test_AmbientArea_Set.py::test_AmbientArea_Set_copies_the_geometry_and_the_sound_name`
+- Oracle provenance: The body 0044c860 mov eax, dword ptr [esp + 4]; 0044c864 push esi; 0044c865 mov esi, dword ptr [esp + 0xc]; 0044c869 push edi; 0044c86a lea edi, [eax + 0x20]; 0044c86d mov ecx, 6; 0044c872 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044c874 mov esi, dword ptr [esp + 0x18]; 0044c878 lea edi, [eax + 0x38]; 0044c87b mov ecx, 6; 0044c880 lea edx, [eax + 0x94]; 0044c886 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044c888 mov esi, dword ptr [esp + 0x14]; 0044c88c lea edi, [eax + 0x50]; 0044c88f mov ecx, 0xa; 0044c894 xor eax, eax; 0044c896 rep movsd dword ptr es:[edi], dword ptr [esi]; 0044c898 mov edi, dword ptr [esp + 0x1c]; 0044c89c or ecx, 0xffffffff; 0044c89f repne scasb al, byte ptr es:[edi]; 0044c8a1 not ecx; 0044c8a3 sub edi, ecx; 0044c8a5 mov eax, ecx; 0044c8a7 mov esi, edi; 0044c8a9 mov edi, edx; 0044c8ab shr ecx, 2; 0044c8ae rep movsd dword ptr es:[edi], dword ptr [esi]; 0044c8b0 mov ecx, eax; 0044c8b2 and ecx, 3; 0044c8b5 rep movsb byte ptr es:[edi], byte ptr [esi]; 0044c8b7 pop edi; 0044c8b8 pop esi; 0044c8b9 ret
+- Fixture provenance: tests/native/test_AmbientArea_Set.py seeds a 0x120-byte area, 0x18-byte position and size vectors, a 0x28-byte matrix and a NUL-terminated sound name, and watches the area.
+- Observables compared: the copied position, size and matrix versus retail, the copied sound name and its terminator versus retail
+- Side effects: writes the ambient area geometry and sound name
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded area and geometry are swept.
+- Notes: 
+
+### `BinocularOverlay_InitGrid` @ `0x00471280`
+
+- Source: `src/camera/BinocularOverlay_InitGrid.c`
+- Test: `tests/native/test_BinocularOverlay_InitGrid.py::test_BinocularOverlay_InitGrid_fills_the_grid_from_the_template`
+- Oracle provenance: The body 00471280 push ebx; 00471281 mov ebx, dword ptr [esp + 8]; 00471285 push esi; 00471286 push edi; 00471287 lea eax, [ebx + 0xe00]; 0047128d mov edx, 0x40; 00471292 lea edi, [eax + 0xe00]; 00471298 mov ecx, 0xe; 0047129d mov esi, 0x534038; 004712a2 rep movsd dword ptr es:[edi], dword ptr [esi]; 004712a4 mov ecx, 0xe; 004712a9 mov esi, 0x534038; 004712ae mov edi, eax; 004712b0 rep movsd dword ptr es:[edi], dword ptr [esi]; 004712b2 lea edi, [eax - 0xe00]; 004712b8 mov ecx, 0xe; 004712bd mov esi, 0x534038; 004712c2 add eax, 0x38; 004712c5 dec edx; 004712c6 rep movsd dword ptr es:[edi], dword ptr [esi]; 004712c8 jne 0x471292; 004712ca mov eax, dword ptr [esp + 0x14]; 004712ce pop edi; 004712cf mov dword ptr [ebx + 0x2a00], eax; 004712d5 pop esi; 004712d6 pop ebx; 004712d7 ret
+- Fixture provenance: tests/native/test_BinocularOverlay_InitGrid.py seeds a 0x1c40-byte grid with 0xEE and the 0xe-dword template at 0x00534038, and watches the whole grid.
+- Observables compared: the 0x40 rows of template copies versus retail, the mode stored at +0x2a00 versus retail
+- Side effects: fills the binocular grid from the template
+- Test result: 1 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: One seeded grid and template are swept.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14386,7 +14446,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2581 retail-evidenced functions; only the entries
+1. Manually inspect the 2586 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
