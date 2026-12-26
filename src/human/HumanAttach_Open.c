@@ -17,25 +17,25 @@
 
 void HumanAttach_Open(void)
 {
+  rt_native_method_enter(0x00465A10u, "HumanAttach_Open", 0u);
   uint32_t type;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
-  uint16_t extraOutVar02;
 
-  type = EditRigidObjAttachedToBone_GetType(0,0);
-  type = TaskType_New(string_HumanAttach_0053f4f0,0x140,type);
+  /* Retail takes the parent from EditRigidObjAttachedToBone_GetType(), builds the task type
+     with pool_count 0 and stores the 16-bit type at 0x5BDC48, registers slot 0 with
+     HumanAttach_Create, slot 1 with HumanAttach_Run, the event 9 through Game_GetEvent9
+     with HumanAttach_Detach, the events 8 and 13 through Game_GetEvent8 and Game_GetEvent13
+     with Task_FalseHandler, and the detection event through AIDetection_GetEvent0 with
+     HumanAttach_Detect. The decompiled body built the slot types from uninitialised host
+     locals and passed bare callbacks; the body now passes the 16-bit type global and
+     igi_guest_function callbacks. */
+  type = EditRigidObjAttachedToBone_GetType();
+  type = TaskType_New(string_HumanAttach_0053f4f0,0x140,type,0,0);
   globalData_005bdc48 = (uint16_t)type;
-  TaskType_SetHandler(type,0,HumanAttach_Create);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),1,HumanAttach_Run);
-  type = Game_GetEvent9(HumanAttach_Detach);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),type);
-  type = Game_GetEvent8(Task_FalseHandler);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),type);
-  type = Game_GetEvent13(Task_FalseHandler);
-  TaskType_SetHandler(globalData_005bdc48,type);
-  type = AIDetection_GetEvent0(HumanAttach_Detect);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_005bdc48) & 0xFFFFULL))),type);
+  TaskType_SetHandler(globalData_005bdc48,0,(uint32_t)igi_guest_function("HumanAttach_Create"));
+  TaskType_SetHandler2(globalData_005bdc48,1,(uint32_t)igi_guest_function("HumanAttach_Run"));
+  TaskType_SetHandler(globalData_005bdc48,Game_GetEvent9(),(uint32_t)igi_guest_function("HumanAttach_Detach"));
+  TaskType_SetHandler(globalData_005bdc48,Game_GetEvent8(),(uint32_t)igi_guest_function("Task_FalseHandler"));
+  TaskType_SetHandler(globalData_005bdc48,Game_GetEvent13(),(uint32_t)igi_guest_function("Task_FalseHandler"));
+  TaskType_SetHandler(globalData_005bdc48,AIDetection_GetEvent0(),(uint32_t)igi_guest_function("HumanAttach_Detect"));
   return;
-
 }
