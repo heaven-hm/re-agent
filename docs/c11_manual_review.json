@@ -26745,6 +26745,30 @@
    "notes": "",
    "accepted": true
   },
+  "Path_GetExtension": {
+   "test_node": "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_with_extension",
+   "source_inspected": true,
+   "retail_disassembly_inspected": true,
+   "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B1E90: measure the source path, walk backwards from the terminator to the last '.' above index 0 (index 0 is never tested, so a path with no dot leaves the whole path as the answer), then when the caller passed an output buffer copy that tail with the retail strncpy (0x004A5500, bounded by size-1) and terminate the buffer's last byte at out[size-1]; the tail pointer is returned in every case.",
+   "fixture_provenance": "tests/native/test_Path_GetExtension.py seeds a source string and a zeroed 64-byte output buffer and checks six cases: a dotted name, a name with no dot, a leading dot, a directory path, a NULL output buffer, and a size too small for the tail (size 4).",
+   "observables": [
+    "eax versus retail for all six cases",
+    "the whole 64-byte output buffer and the source string, byte for byte, versus retail",
+    "eflags is not compared by the differential harness (difftest.c does not report it)"
+   ],
+   "side_effects": [
+    "writes the tail into the caller's output buffer and terminates it at out[size-1]"
+   ],
+   "test_result": "passed at 6fc8efe21: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+   "limitations": [
+    "The bounded copy is inlined instead of calling 0x004A5500 because the CRT shim is rejected as an unsafe-param-type callee; the differential run compares the resulting buffer, which is the observable the callee produces.",
+    "A size below 1 is not exercised: retail passes a wrapped count to strncpy there and the fixture keeps size >= 4."
+   ],
+   "notes": "The decompiled body boxed the guest path pointer as a host char * and indexed path[uintValue2] through it; the rewrite keeps the length scan, the backward dot search and the bounded copy in guest space through igi_ptr, and inlines the strncpy zero-fill so the whole output buffer matches retail.",
+   "accepted": true,
+   "reviewer": "Particle-1 (AI agent, Capy) - x87 ledger lane",
+   "reviewed_at": "2026-12-25"
+  },
   "PhysicsObj_Open": {
    "reviewer": "Particle-1 (Capy extraOutVar handler-registration lane; AGENTS.md section 11 evidence inspected against US retail)",
    "review_commit": "56483f4ee",

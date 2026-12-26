@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1216 |
-| - oracle bucket | 1216 |
+| VERIFIED (total) | 1217 |
+| - oracle bucket | 1217 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1216 |
+| VERIFIED | 1217 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14620,6 +14620,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The node carries no task references (both reference words zero).
 - Notes: 
 
+### `Path_GetExtension` @ `0x004B1E90`
+
+- Source: `src/misc/Path_GetExtension.c`
+- Test: `tests/native/test_Path_GetExtension.py::test_Path_GetExtension_with_extension`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x004B1E90: measure the source path, walk backwards from the terminator to the last '.' above index 0 (index 0 is never tested, so a path with no dot leaves the whole path as the answer), then when the caller passed an output buffer copy that tail with the retail strncpy (0x004A5500, bounded by size-1) and terminate the buffer's last byte at out[size-1]; the tail pointer is returned in every case.
+- Fixture provenance: tests/native/test_Path_GetExtension.py seeds a source string and a zeroed 64-byte output buffer and checks six cases: a dotted name, a name with no dot, a leading dot, a directory path, a NULL output buffer, and a size too small for the tail (size 4).
+- Observables compared: eax versus retail for all six cases, the whole 64-byte output buffer and the source string, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: writes the tail into the caller's output buffer and terminates it at out[size-1]
+- Test result: passed at 6fc8efe21: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: The bounded copy is inlined instead of calling 0x004A5500 because the CRT shim is rejected as an unsafe-param-type callee; the differential run compares the resulting buffer, which is the observable the callee produces.; A size below 1 is not exercised: retail passes a wrapped count to strncpy there and the fixture keeps size >= 4.
+- Notes: The decompiled body boxed the guest path pointer as a host char * and indexed path[uintValue2] through it; the rewrite keeps the length scan, the backward dot search and the bounded copy in guest space through igi_ptr, and inlines the strncpy zero-fill so the whole output buffer matches retail.
+
 ### `HumanAttach_Open` @ `0x00465A10`
 
 - Source: `src/human/HumanAttach_Open.c`
@@ -14770,7 +14782,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2613 retail-evidenced functions; only the entries
+1. Manually inspect the 2614 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
