@@ -527,19 +527,195 @@
     "esi": "the harness did not report the stack delta and callee-saved registers for this call",
     "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
    }
+  },
+  {
+   "case_id": "test_AmmoList_Add_appends_new_item-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "020000000700000005000000ffffffff090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "802f0ab82fca5145e8340cb2b9d6247e49b403cc71c8634452d577263a001906",
+   "inputs": {
+    "args": [
+     11534336,
+     9,
+     4
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "010000000700000005000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AmmoList_Add:0",
+    "test_node": "tests/native/test_AmmoList_Add.py::test_AmmoList_Add_appends_new_item"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AmmoList_Add_adds_to_existing-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "010000000700000009000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "4821028716b559912793e9c604bf96e03050cecdf2c9d4b08475127fc87eae76",
+   "inputs": {
+    "args": [
+     11534336,
+     7,
+     4
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "010000000700000005000000ffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AmmoList_Add:1",
+    "test_node": "tests/native/test_AmmoList_Add.py::test_AmmoList_Add_adds_to_existing"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AmmoList_Add_clamps_to_limit-2",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "01000000070000000600000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "95a7975742966d83ff029e2e7ea3bf642857c9e5d34a5f73cdcca4b30c56224e",
+   "inputs": {
+    "args": [
+     11534336,
+     7,
+     4
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "01000000070000000500000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AmmoList_Add:2",
+    "test_node": "tests/native/test_AmmoList_Add.py::test_AmmoList_Add_clamps_to_limit"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_AmmoList_Add_negative_resets_to_zero-3",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "01000000070000000000000009000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "e2a15e9d176532465925e6c0dcfb30b8cd3dbe4c73e39c5a2039751d0c39a875",
+   "inputs": {
+    "args": [
+     11534336,
+     7,
+     -5
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "01000000070000000200000009000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AmmoList_Add:3",
+    "test_node": "tests/native/test_AmmoList_Add.py::test_AmmoList_Add_negative_resets_to_zero"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
   }
  ],
- "content_hash": "45f02949c9bd0ce7215ffd954694aff5703d2089f4cc2a610bc954c1cbcea9ee",
+ "content_hash": "169ea80d96b797ff3ffd57bf84ab3aa16cb48a90612e6b762271118444d58927",
  "observables_unavailable": [
   "eflags"
  ],
  "recorded": {
-  "at": "2026-12-25T03:47:55Z",
+  "at": "2026-12-25T13:24:12Z",
   "by": "tools/record_golden_vectors.py",
   "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
-  "igi1_sha256": "20f31462fdf096ede824c664d3af39a5c081845ba531a3b382f60292411c5615",
+  "igi1_sha256": "901d96b8d8538fa49cf62b2acdb57f7f40a29049264b1f30b2aec4a1e45a535d",
   "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
-  "tree": "HEAD@cf76cf4cf"
+  "tree": "HEAD@125a0d3fe"
  },
  "schema": "igi-golden-vector/1",
  "target": {

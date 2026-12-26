@@ -17,18 +17,21 @@
 
 void Config_ResetProfiles(void)
 {
+  rt_native_method_enter(0x00405300u, "Config_ResetProfiles", 0u);
   char * _Str1;
   int32_t german;
   uint32_t * uintPtr2;
   uint32_t * uintPtr3;
-  uint8_t ** _Str2;
-  uint8_t localVar_18 [24];
+  uint8_t * _Str2;
+  uint8_t * localVar_18;
+  localVar_18 = (uint8_t *)igi_ptr(scratch_alloc(24u, 4u));
+
 
   globalData_00bc2384 = 0;
   _globalData_00bc28c8 = globalPointer_globalData_005382d8;
   globalData_00bc2380 = 1;
   _globalData_00bc28e8 = Mission_GetFirst();
-  _Str2 = &globalPointer_005382c8;
+  _Str2 = (uint8_t *)igi_ptr((uintptr_t)(&globalPointer_005382c8));
   _globalData_00bc2388 = 1;
   _Str1 = ((char *)igi_ptr((uintptr_t)(AppContext_GetCountry())));
   german = Crt_StringCompareInsensitive(_Str1,((char *)igi_ptr((uintptr_t)(_Str2))));
@@ -42,7 +45,7 @@ void Config_ResetProfiles(void)
     german = AppContext_IsGerman();
     globalData_00bc2390 = german == 0;
   }
-  Config_ResetGraphicOptions((ScriptValue *)(uintptr_t)((ScriptValue *)(localVar_18)));
+  Config_ResetGraphicOptions(((ScriptValue *)igi_ptr((uintptr_t)((((ScriptValue *)igi_ptr((uintptr_t)((localVar_18)))))))));
   globalData_00bc25b9 = 1;
   globalData_00bc25bb = 0;
   globalData_00bc25b8 = 1;
@@ -55,8 +58,8 @@ void Config_ResetProfiles(void)
   uintPtr3 = &globalData_00bc25bc;
   for (german = 0x51; german != 0; german = german + -1) {
     *uintPtr3 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr3 = uintPtr3 + 1;
+    uintPtr2 = igi_ptr((uintptr_t)(uintPtr2 + 1));
+    uintPtr3 = igi_ptr((uintptr_t)(uintPtr3 + 1));
   }
   _globalData_00bc28c0 = 1;
   _globalData_00bc28c4 = 0x3ecccccd;

@@ -17,22 +17,20 @@
 
 void MenuManager_CheckLanguage(MenuManager * menuManager)
 {
-  int32_t minimap = (int32_t)igi_guest_addr((const void *)(menuManager));
-  int32_t intValue1;
-  int32_t loadEvent;
-  int32_t language;
-
-  intValue1 = *(int32_t *)(uintptr_t)(int64_t)((minimap + 0x27e4));
-  language = *(int32_t *)(minimap + 0x30);
-  loadEvent = MenuWindow_GetLoadEvent();
-  if ((CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)*(uint16_t *)(language + 0x1c)] != (CodePointer *)0x0) {
-    (*(CodePointer *)(&globalData_00a96ae0)[loadEvent * 0x180 + (uint32_t)*(uint16_t *)(language + 0x1c)])(language);
+  rt_native_method_enter(0x00418790u, "MenuManager_CheckLanguage", 1u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(menuManager)));
+  uint32_t manager = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((menuManager)))));
+  uint32_t previous_language = *(uint32_t *)igi_ptr((uintptr_t)(manager + 0x27e4u));
+  uint32_t window = *(uint32_t *)igi_ptr((uintptr_t)(manager + 0x30u));
+  uint32_t event_id = (uint32_t)MenuWindow_GetLoadEvent();
+  uint32_t slot = event_id * 0x180u + (uint32_t)(uint16_t)*(uint32_t *)igi_ptr((uintptr_t)(window + 0x1cu));
+  GuestCodePointer handler = igi_guest_code_pointer(0x00A96AE0u + slot * 4u);
+  if (handler != 0u) {
+    uint32_t arguments[1] = { window };
+    (void)igi_call_guest(handler, 1u, arguments);
   }
-  language = Profile_GetLanguage();
-  *(int32_t *)(uintptr_t)(int64_t)((minimap + 0x27e4)) = language;
-  if (language != intValue1) {
-    MenuManager_Refresh((MenuManager *)(uintptr_t)(minimap), (int)(1));
-  }
+  uint32_t language = (uint32_t)Profile_GetLanguage();
+  *(uint32_t *)igi_ptr((uintptr_t)(manager + 0x27e4u)) = language;
+  if (language != previous_language)
+    MenuManager_Refresh((MenuManager *)igi_ptr((uintptr_t)manager), 1);
   return;
-
 }

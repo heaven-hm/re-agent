@@ -1151,4 +1151,15 @@ BitStream_ReadBits	0x005308F0	cdecl	c3 at 0x00530941 -- `ret` with no immediate,
 Str_ToInt	0x00517510	cdecl	c3 at 0x00517534 -- `ret` with no immediate, cdecl (int32_t Str_ToInt(char * text))
 D3DTex_GetTextureSize	0x0050A830	cdecl	c3 at 0x0050A90D -- `ret` with no immediate, cdecl (void D3DTex_GetTextureSize(TexSize * texSize))
 ControlsMenu_FindKey	0x00423860	cdecl	c3 at 0x004238AA -- `ret` with no immediate, cdecl (int ControlsMenu_FindKey(int intValue, int intValue3))
+GuardGenerator_Spawn	0x00488000	cdecl	ret at 0x0048803F -- plain ret with no immediate, cdecl
+Quat_SetEuler	0x004B45A0	cdecl	c3 at 0x004B465A -- `ret` with no immediate, cdecl
+Matrix_SetAxisAngle	0x004B3EF0	cdecl	c3 at 0x004B4005 -- `ret` with no immediate, cdecl
+AreaActivate_Contains	0x005042B0	cdecl	c3 at 0x005043AD -- `ret` with no immediate, cdecl
+AmbientArea_Set	0x0044C860	cdecl	c3 at 0x0044C8B9 -- `ret` with no immediate, cdecl (void AmbientArea_Set(AmbientArea * ambientArea, const Vec3d * pos, const Matrix * matrix2, const Vec3d * vec3D, const char * text))
+Scene_Select	0x00497620	cdecl	c3 at 0x00497666 -- `ret` with no immediate, cdecl (void Scene_Select(Scene * scene, int intValue))
+Graph_PreDelete	0x004FADB0	cdecl	ret at 0x004FAE34 -- the function returns through a plain ret with the standard cdecl caller cleanup; signature from symbols/symbols.tsv
+Binocular_Unzoom	0x00470840	cdecl	c3 (`ret`) at 0047088A -- cdecl return with no immediate; the callee pops no arguments
+ComputerObject_Notify	0x00467900	cdecl	c3 (`ret`) at 00467956 -- cdecl return with no immediate; the callee pops no arguments
+Heli_RemoveFromWorld	0x00432F90	cdecl	c3 (`ret`) at 00432FF6 -- cdecl return with no immediate; the callee pops no arguments
+MenuManager_CheckLanguage	0x00418790	cdecl	c3 (`ret`) at 004187E1 -- cdecl return with no immediate; the callee pops no arguments
 HumanAI_FreeEvent	0x0044FE50	cdecl	c3 at 0x0044FEBB -- bare `ret`, caller pops the 2 argument(s)

@@ -15,63 +15,54 @@
  */
 #include "world.h"
 
+#define IGI_F32_SINGLE(value) ((__typeof__(1.0))igi_bits_float(igi_float_bits(value)))
+
 char AreaActivate_Contains(AreaActivate * areaActivate, Vec3d * pos)
 {
-  int32_t valueA = (int32_t)igi_guest_addr((const void *)(areaActivate));
-  double * position = (double *)igi_ptr((uintptr_t)(pos));
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  uint3 uintValue5;
-  long double floatValue6;
-  long double floatValue7;
-  long double floatValue8;
+  rt_native_method_enter(0x005042B0u, "AreaActivate_Contains", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(areaActivate)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(pos)));
+  uint8_t * area = (uint8_t *)igi_ptr((uintptr_t)areaActivate);
+  uint8_t * position = (uint8_t *)igi_ptr((uintptr_t)pos);
+  __typeof__(1.0) deltaX = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(position + 0x00))) - *((__typeof__(1.0) *)igi_ptr((uintptr_t)(area + 0x50)));
+  __typeof__(1.0) deltaY = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(position + 0x08))) - *((__typeof__(1.0) *)igi_ptr((uintptr_t)(area + 0x58)));
+  __typeof__(1.0) deltaZ = *((__typeof__(1.0) *)igi_ptr((uintptr_t)(position + 0x10))) - *((__typeof__(1.0) *)igi_ptr((uintptr_t)(area + 0x60)));
+  __typeof__(1.0) extentX;
+  __typeof__(1.0) extentY;
+  __typeof__(1.0) extentZ;
+  __typeof__(1.0) dotX;
+  __typeof__(1.0) dotY;
+  __typeof__(1.0) dotZ;
 
-  floatValue6 = (long double)*position - (long double)*(double *)(valueA + 0x50);
-  floatValue7 = (long double)position[1] - (long double)*(double *)(valueA + 0x58);
-  floatValue8 = (long double)position[2] - (long double)*(double *)(valueA + 0x60);
-  floatValue1 = (float)(floatValue6 * (long double)*(float *)(valueA + 0x68) +
-                 floatValue7 * (long double)*(float *)(valueA + 0x74) +
-                 floatValue8 * (long double)*(float *)(valueA + 0x80));
-  floatValue2 = (float)(floatValue6 * (long double)*(float *)(valueA + 0x6c) +
-                 floatValue7 * (long double)*(float *)(valueA + 0x78) +
-                 floatValue8 * (long double)*(float *)(valueA + 0x84));
-  floatValue3 = (float)(floatValue6 * (long double)*(float *)(valueA + 0x70) +
-                 floatValue7 * (long double)*(float *)(valueA + 0x7c) +
-                 floatValue8 * (long double)*(float *)(valueA + 0x88));
-  floatValue4 = *(float *)(valueA + 0x90);
-  if (floatValue1 >= floatValue4 && (floatValue1 == floatValue4) == 0) {
-    return (char)((uint32_t)(uint16_t)((uint16_t)(floatValue1 < floatValue4) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue4)) << 10 |
-                         (uint16_t)(floatValue1 == floatValue4) << 0xe));
+  /* The three 3x4 rows at area+0x68..+0x88 project the offset onto the box axes;
+   * each projection is stored to a dword (single precision) before the compares. */
+  dotX = IGI_F32_SINGLE(deltaZ * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x80))))
+                      + deltaY * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x74))))
+                      + deltaX * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x68)))));
+  dotY = IGI_F32_SINGLE(deltaZ * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x84))))
+                      + deltaY * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x78))))
+                      + deltaX * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x6C)))));
+  dotZ = IGI_F32_SINGLE(deltaZ * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x88))))
+                      + deltaY * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x7C))))
+                      + deltaX * (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x70)))));
+  extentX = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x90))));
+  extentY = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x94))));
+  extentZ = (__typeof__(1.0))igi_bits_float(*((uint32_t *)igi_ptr((uintptr_t)(area + 0x98))));
+  if (dotX > extentX) {
+    return 0;
   }
-  floatValue4 = *(float *)(valueA + 0x94);
-  if (floatValue2 >= floatValue4 && (floatValue2 == floatValue4) == 0) {
-    return (char)((uint32_t)(uint16_t)((uint16_t)(floatValue2 < floatValue4) << 8 | (uint16_t)(igi_nan_cmp(floatValue2) || igi_nan_cmp(floatValue4)) << 10 |
-                         (uint16_t)(floatValue2 == floatValue4) << 0xe));
+  if (dotY > extentY) {
+    return 0;
   }
-  floatValue4 = *(float *)(valueA + 0x98);
-  if (floatValue3 >= floatValue4 && (floatValue3 == floatValue4) == 0) {
-    return (char)((uint32_t)(uint16_t)((uint16_t)(floatValue3 < floatValue4) << 8 | (uint16_t)(igi_nan_cmp(floatValue3) || igi_nan_cmp(floatValue4)) << 10 |
-                         (uint16_t)(floatValue3 == floatValue4) << 0xe));
+  if (dotZ > extentZ) {
+    return 0;
   }
-  floatValue4 = -*(float *)(valueA + 0x90);
-  if (floatValue4 >= floatValue1 && (floatValue4 == floatValue1) == 0) {
-    return (char)((uint32_t)(uint16_t)((uint16_t)(floatValue4 < floatValue1) << 8 | (uint16_t)(igi_nan_cmp(floatValue4) || igi_nan_cmp(floatValue1)) << 10 |
-                         (uint16_t)(floatValue4 == floatValue1) << 0xe));
+  if (-extentX > dotX) {
+    return 0;
   }
-  floatValue1 = -*(float *)(valueA + 0x94);
-  if (floatValue1 >= floatValue2 && (floatValue1 == floatValue2) == 0) {
-    return (char)((uint32_t)(uint16_t)((uint16_t)(floatValue1 < floatValue2) << 8 | (uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue2)) << 10 |
-                         (uint16_t)(floatValue1 == floatValue2) << 0xe));
+  if (-extentY > dotY) {
+    return 0;
   }
-  floatValue1 = -*(float *)(valueA + 0x98);
-  uintValue5 = (uint3)(uint8_t)(floatValue1 < floatValue3 |
-                        (uint8_t)((uint16_t)((uint16_t)(igi_nan_cmp(floatValue1) || igi_nan_cmp(floatValue3)) << 10) >> 8) |
-                       (uint8_t)((uint16_t)((uint16_t)(floatValue1 == floatValue3) << 0xe) >> 8));
-  if (floatValue1 < floatValue3 || (floatValue1 == floatValue3) != 0) {
-    return (char)(((uint32_t)(((uint64_t)(uintValue5) << 8) | ((uint64_t)(1) & 0xFFULL))));
+  if (-extentZ > dotZ) {
+    return 0;
   }
-  return (char)((uint32_t)uintValue5 << 8);
-
+  return 1;
 }
