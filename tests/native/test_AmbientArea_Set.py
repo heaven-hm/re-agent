@@ -1,53 +1,38 @@
-"""Dedicated record for ``AmbientArea_Set`` (``src/ambientarea/AmbientArea_Set.c``).
+"""Dedicated differential test for AmbientArea_Set (US retail VA 0x0044C860).
 
-This native is not active: the source bridge rejects it at the ``gate-fail`` stage, so no
-differential comparison of its C11 body against the retail x86 is possible. Its honest
-status is BLOCKED, recorded in ``docs/US_VERIFIED_BLOCKED.md``.
+Source under test: src/ambientarea/AmbientArea_Set.c
+US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
 
-This file is a **tripwire, not evidence**: it is not a differential test and proves
-nothing about retail behaviour. It pins two facts about
-this one function so neither can drift silently:
-
-  1. the BLOCKED record still exists, and the function is not simultaneously claimed as
-     verified in a manifest;
-  2. the recovered body still has no unsigned pointer rewind -- the defect the sweep
-     fixed -- which is a property of this file, not a copy of the ledger.
+Retail copies the position (six dwords) to +0x20 and the size (six dwords) to +0x38, the
+matrix (ten dwords) to +0x50, and the NUL-terminated sound name to +0x94.
 """
 from __future__ import annotations
 
-import re
-from pathlib import Path
-
-REPO_ROOT = Path(__file__).resolve().parents[2]
-BLOCKED = REPO_ROOT / "docs" / "US_VERIFIED_BLOCKED.md"
-SOURCE = REPO_ROOT / "src/ambientarea/AmbientArea_Set.c"
-NAME = "AmbientArea_Set"
-REWIND = re.compile(r"\+\s*-[A-Za-z_]\w*")
-MANIFESTS = (
-    "tools/us_verified_catalog.txt",
-    "tools/us_verified_native_batch.txt",
-    "tools/x87_verified_functions.txt",
-)
+AREA_SIZE = 0x120
 
 
-def test_AmbientArea_Set_is_recorded_blocked_and_rewind_free() -> None:
-    assert BLOCKED.is_file(), f"{BLOCKED} is missing"
-    text = BLOCKED.read_text()
-    assert f"## {NAME} — " in text or f"## {NAME} - " in text, (
-        f"{NAME} has no BLOCKED record; if it now has a retail differential test, "
-        "delete this file and add the real test instead"
-    )
-    for rel in MANIFESTS:
-        path = REPO_ROOT / rel
-        if path.is_file() and NAME in path.read_text():
-            raise AssertionError(
-                f"{NAME} is BLOCKED but listed in {rel}; a manifest entry would claim "
-                "retail evidence that does not exist"
-            )
-    body = SOURCE.read_text(errors="ignore")
-    hits = [
-        f"{n}: {line.strip()}"
-        for n, line in enumerate(body.splitlines(), 1)
-        if REWIND.search(line) and not line.lstrip().startswith(("//", "*", "/*"))
-    ]
-    assert not hits, f"{NAME} rewinds a pointer with an unsigned negation: {hits[:4]}"
+def test_AmbientArea_Set_copies_the_geometry_and_the_sound_name(h) -> None:
+    assert h.emu.has_func("AmbientArea_Set"), "AmbientArea_Set left the active table"
+    area = h.alloc(AREA_SIZE)
+    pos = h.alloc(0x18)
+    size = h.alloc(0x18)
+    matrix = h.alloc(0x28)
+    text = h.alloc(0x20)
+    pos_bytes = bytes((index * 3 + 1) & 0xFF for index in range(0x18))
+    size_bytes = bytes((index * 5 + 2) & 0xFF for index in range(0x18))
+    matrix_bytes = bytes((index * 7 + 4) & 0xFF for index in range(0x28))
+    name = b"wind_loop\x00"
+    mem = {
+        area: b"\xee" * AREA_SIZE,
+        pos: pos_bytes,
+        size: size_bytes,
+        matrix: matrix_bytes,
+        text: name + b"\xff" * (0x20 - len(name)),
+    }
+    result = h.check("AmbientArea_Set", [area, pos, matrix, size, text], mem=mem,
+                     watch={area: AREA_SIZE})
+    assert result.status == "IDENTICAL", result.status
+    assert h.emu.read(area + 0x20, 0x18) == pos_bytes
+    assert h.emu.read(area + 0x38, 0x18) == size_bytes
+    assert h.emu.read(area + 0x50, 0x28) == matrix_bytes
+    assert h.emu.read(area + 0x94, len(name)) == name

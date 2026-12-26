@@ -17,25 +17,22 @@
 
 void Scene_Select(Scene * scene, int intValue)
 {
-  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(scene));
-  int32_t add = (int32_t)(intValue);
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
+  rt_native_method_enter(0x00497620u, "Scene_Select", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scene)), (uint64_t)(uint32_t)(intValue));
+  uint32_t scene_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((scene)))));
+  int32_t link_it = (int32_t)(intValue);
+  int32_t word_index;
 
-  globalData_00684110 = globalData_00684110 + 1;
-  uintPtr2 = text;
-  uintPtr3 = &globalData_00bcaba0;
-  for (intValue1 = 0x13; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr3 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr3 = uintPtr3 + 1;
+  *(uint32_t *)igi_ptr((uintptr_t)(0x00684110)) =
+      *(uint32_t *)igi_ptr((uintptr_t)(0x00684110)) + 1;
+  for (word_index = 0; word_index < 0x13; word_index = word_index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(0x00bcaba0 + word_index * 4)) =
+        *(uint32_t *)igi_ptr((uintptr_t)(scene_address + word_index * 4));
   }
-  if (add != 0) {
-    text[1] = 0;
-    *text = 0;
-    List_AddTail((List *)(uintptr_t)(&globalData_00684100), (Node *)(uintptr_t)(text));
+  if (link_it != 0) {
+    *(uint32_t *)igi_ptr((uintptr_t)(scene_address + 4)) = 0;
+    *(uint32_t *)igi_ptr((uintptr_t)(scene_address)) = 0;
+    List_AddTail((List *)igi_ptr((uintptr_t)(0x00684100)),
+                 (Node *)igi_ptr((uintptr_t)(scene_address)));
   }
   return;
-
 }

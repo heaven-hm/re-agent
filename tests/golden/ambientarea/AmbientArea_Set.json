@@ -1,0 +1,111 @@
+{
+ "cases": [
+  {
+   "case_id": "test_AmbientArea_Set_copies_the_geometry_and_the_sound_name-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee0104070a0d101316191c1f2225282b2e3134373a3d40434602070c11161b20252a2f34393e43484d52575c61666b7075040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e15eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee77696e645f6c6f6f7000eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     },
+     {
+      "addr": 33554752,
+      "bytes": "0104070a0d101316191c1f2225282b2e3134373a3d404346"
+     },
+     {
+      "addr": 33554800,
+      "bytes": "02070c11161b20252a2f34393e43484d52575c61666b7075"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e15"
+     },
+     {
+      "addr": 33554912,
+      "bytes": "77696e645f6c6f6f7000ffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c6d5c4bba9f7269f9bd9a21f8df840873b6d48c5adc956ad29e76dfa1f673004",
+   "inputs": {
+    "args": [
+     33554448,
+     33554752,
+     33554848,
+     33554800,
+     33554912
+    ],
+    "mem": [
+     {
+      "addr": 33554448,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     },
+     {
+      "addr": 33554752,
+      "bytes": "0104070a0d101316191c1f2225282b2e3134373a3d404346"
+     },
+     {
+      "addr": 33554800,
+      "bytes": "02070c11161b20252a2f34393e43484d52575c61666b7075"
+     },
+     {
+      "addr": 33554848,
+      "bytes": "040b121920272e353c434a51585f666d747b828990979ea5acb3bac1c8cfd6dde4ebf2f900070e15"
+     },
+     {
+      "addr": 33554912,
+      "bytes": "77696e645f6c6f6f7000ffffffffffffffffffffffffffffffffffffffffffff"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "AmbientArea_Set:0",
+    "test_node": "tests/native/test_AmbientArea_Set.py::test_AmbientArea_Set_copies_the_geometry_and_the_sound_name"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "7019c90a3378140ba5a430436ecab271e80bce8ade7e5fa90be2d63f93f523a3",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-26T00:00:43Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "2cf6625183b6eb7b099a1065b6c6c39397f6d1a288943694c7bca7d887722f81",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@385dae1bc"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4507744,
+  "arg_is_ptr": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "module": "ambientarea",
+  "nargs": 5,
+  "ret_mask": 0,
+  "signature": "void AmbientArea_Set(AmbientArea * ambientArea, const Vec3d * pos, const Matrix * matrix2, const Vec3d * vec3D, const char * text)",
+  "source": "src/ambientarea/AmbientArea_Set.c",
+  "symbol": "AmbientArea_Set"
+ }
+}

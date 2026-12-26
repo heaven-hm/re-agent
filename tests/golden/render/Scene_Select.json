@@ -1,0 +1,163 @@
+{
+ "cases": [
+  {
+   "case_id": "test_Scene_Select_copies_the_scene_and_links_it_when_selected-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6832384,
+      "bytes": "000000001000000210000002"
+     },
+     {
+      "addr": 6832400,
+      "bytes": "08000000"
+     },
+     {
+      "addr": 12364704,
+      "bytes": "010a131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "044168000441680049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "f238bacbeb5d0bf61dd024b64320c945b93c17629f81473539a32427647b0cb9",
+   "inputs": {
+    "args": [
+     33554448,
+     1
+    ],
+    "mem": [
+     {
+      "addr": 6832384,
+      "bytes": "000000000000000004416800"
+     },
+     {
+      "addr": 6832400,
+      "bytes": "07000000"
+     },
+     {
+      "addr": 12364704,
+      "bytes": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "010a131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18212a333c454e576069727b848d969fa8b1bac3ccd5dee7f0f9020b141d262f38414a535c656e778089929ba4adb6bfc8d1dae3ecf5fe071019222b343d464f58"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Scene_Select:0",
+    "test_node": "tests/native/test_Scene_Select.py::test_Scene_Select_copies_the_scene_and_links_it_when_selected"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  },
+  {
+   "case_id": "test_Scene_Select_leaves_the_list_alone_when_not_selected-1",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 6832384,
+      "bytes": "000000000000000004416800"
+     },
+     {
+      "addr": 6832400,
+      "bytes": "02000000"
+     },
+     {
+      "addr": 12364704,
+      "bytes": "03080d12171c21262b30353a3f44494e53585d62676c71767b80858a8f94999ea3a8adb2b7bcc1c6cbd0d5dadfe4e9eef3f8fd02070c11161b20252a2f34393e43484d52575c61666b70757a"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "03080d12171c21262b30353a3f44494e53585d62676c71767b80858a8f94999ea3a8adb2b7bcc1c6cbd0d5dadfe4e9eef3f8fd02070c11161b20252a2f34393e43484d52575c61666b70757a7f84898e93989da2a7acb1b6bbc0c5cacfd4d9de"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "c7ab9d9c7db30563e8ae5b4f51abb9a4d3522e6f65c94068f72890e61828c426",
+   "inputs": {
+    "args": [
+     33554448,
+     0
+    ],
+    "mem": [
+     {
+      "addr": 6832384,
+      "bytes": "000000000000000004416800"
+     },
+     {
+      "addr": 6832400,
+      "bytes": "01000000"
+     },
+     {
+      "addr": 12364704,
+      "bytes": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+     },
+     {
+      "addr": 33554448,
+      "bytes": "03080d12171c21262b30353a3f44494e53585d62676c71767b80858a8f94999ea3a8adb2b7bcc1c6cbd0d5dadfe4e9eef3f8fd02070c11161b20252a2f34393e43484d52575c61666b70757a7f84898e93989da2a7acb1b6bbc0c5cacfd4d9de"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "Scene_Select:1",
+    "test_node": "tests/native/test_Scene_Select.py::test_Scene_Select_leaves_the_list_alone_when_not_selected"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "50d657c16e5d3bc0c6379038939af40d9a0fe84167cf1c4ef5c7247dbffc7ab9",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-26T00:00:43Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "2cf6625183b6eb7b099a1065b6c6c39397f6d1a288943694c7bca7d887722f81",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@385dae1bc"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4814368,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "render",
+  "nargs": 2,
+  "ret_mask": 0,
+  "signature": "void Scene_Select(Scene * scene, int intValue)",
+  "source": "src/render/Scene_Select.c",
+  "symbol": "Scene_Select"
+ }
+}
