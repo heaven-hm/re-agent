@@ -17,29 +17,29 @@
 
 void AnimObj_Open(void)
 {
+  rt_native_method_enter(0x0052AAF0u, "AnimObj_Open", 0u);
   uint32_t type;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
-  uint16_t extraOutVar02;
-  uint16_t extraOutVar03;
 
-  type = RigidDynCubeObj_GetType(0,0);
-  type = TaskType_New(string_AnimRigidDynCubeObj_0054f678,0x158,type);
+  /* Retail takes the parent from RigidDynCubeObj_GetType(), builds the task type with
+     pool_count 0 and stores the 16-bit type at 0x54F498, registers slot 1, slot 0 and slot 2
+     with Task_Nothing, the control event through Vehicle_GetControlEvent with
+     AnimObj_Control, the input-info event through Vehicle_GetInputInfoEvent with
+     AnimObj_GetInputInfo, the state-size event through Vehicle_GetStateSizeEvent with
+     AnimObj_GetStateSize, the save event through Vehicle_GetSaveEvent with
+     AnimObj_SaveState and the load event through Vehicle_GetLoadEvent with
+     AnimObj_LoadState. The decompiled body built the slot types from uninitialised host
+     locals and passed bare callbacks; the body now passes the 16-bit type global and
+     igi_guest_function callbacks. */
+  type = RigidDynCubeObj_GetType();
+  type = TaskType_New(string_AnimRigidDynCubeObj_0054f678,0x158,type,0,0);
   globalData_0054f498 = (uint16_t)type;
-  TaskType_SetHandler2(type,1,Task_Nothing);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),0,Task_Nothing);
-  TaskType_SetHandler2(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),2,Task_Nothing);
-  type = Vehicle_GetControlEvent(AnimObj_Control);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),type);
-  type = Vehicle_GetInputInfoEvent(AnimObj_GetInputInfo);
-  TaskType_SetHandler(globalData_0054f498,type);
-  type = Vehicle_GetStateSizeEvent(AnimObj_GetStateSize);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),type);
-  type = Vehicle_GetSaveEvent(AnimObj_SaveState);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054f498) & 0xFFFFULL))),type);
-  type = Vehicle_GetLoadEvent(AnimObj_LoadState);
-  TaskType_SetHandler(globalData_0054f498,type);
+  TaskType_SetHandler2(globalData_0054f498,1,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler(globalData_0054f498,0,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler2(globalData_0054f498,2,(uint32_t)igi_guest_function("Task_Nothing"));
+  TaskType_SetHandler(globalData_0054f498,Vehicle_GetControlEvent(),(uint32_t)igi_guest_function("AnimObj_Control"));
+  TaskType_SetHandler(globalData_0054f498,Vehicle_GetInputInfoEvent(),(uint32_t)igi_guest_function("AnimObj_GetInputInfo"));
+  TaskType_SetHandler(globalData_0054f498,Vehicle_GetStateSizeEvent(),(uint32_t)igi_guest_function("AnimObj_GetStateSize"));
+  TaskType_SetHandler(globalData_0054f498,Vehicle_GetSaveEvent(),(uint32_t)igi_guest_function("AnimObj_SaveState"));
+  TaskType_SetHandler(globalData_0054f498,Vehicle_GetLoadEvent(),(uint32_t)igi_guest_function("AnimObj_LoadState"));
   return;
-
 }
