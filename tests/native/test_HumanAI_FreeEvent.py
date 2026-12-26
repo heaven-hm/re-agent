@@ -1,4 +1,4 @@
-"""Differential test for HumanAI_FreeEvent (US retail VA 0x00451A00).
+"""Differential test for HumanAI_FreeEvent (US retail VA 0x0044FE50).
 
 Source under test: src/human/HumanAI_FreeEvent.c
 US retail IGI.EXE v1.0, SHA-256 dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01.
