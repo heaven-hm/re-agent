@@ -328941,6 +328941,135 @@
     "accepted": true
    },
    "status": "VERIFIED"
+  },
+  {
+   "symbol": "Path_GetExtension",
+   "address": "0x004B1E90",
+   "module": "misc",
+   "source": "src/misc/Path_GetExtension.c",
+   "signature": "char * Path_GetExtension(char * out, int32_t size, char * path)",
+   "return_type": "char *",
+   "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+   "test_nodes": [
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_directory_path",
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_leading_dot",
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_no_extension",
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_no_output_buffer",
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_truncated_tail",
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_with_extension"
+   ],
+   "test_files": [
+    "tests/native/test_Path_GetExtension.py"
+   ],
+   "test_kinds": {
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_directory_path": "handwritten",
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_leading_dot": "handwritten",
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_no_extension": "handwritten",
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_no_output_buffer": "handwritten",
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_truncated_tail": "handwritten",
+    "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_with_extension": "handwritten"
+   },
+   "fixture_markers": {
+    "mem": [
+     "tests/native/test_Path_GetExtension.py"
+    ],
+    "watch": [
+     "tests/native/test_Path_GetExtension.py"
+    ],
+    "direct_check": [
+     "tests/native/test_Path_GetExtension.py"
+    ]
+   },
+   "ledger": {
+    "status": "oracle_verified",
+    "counts": {
+     "diff_identical": 6,
+     "diff_different": 0,
+     "diff_fault": 0,
+     "src_identical": 0,
+     "src_different": 0,
+     "src_fault": 0,
+     "oracle_ok": 6,
+     "oracle_unsupported": 0,
+     "oracle_fault": 0
+    },
+    "detail": "",
+    "verified_cases": 6
+   },
+   "observable_comparison": {
+    "return_eax_vs_retail": true,
+    "memory_vs_retail": true,
+    "faked_calls_vs_retail": true,
+    "callee_saved_stack_x87top_c11_vs_recompiled": true,
+    "x87_return_value": true,
+    "edx_high_return": true,
+    "eflags": false
+   },
+   "oracle_blocked_cases": 0,
+   "automated_checks": [
+    {
+     "check": "symbol_address",
+     "ok": true,
+     "detail": "symbols.tsv 004B1E90: Path_GetExtension"
+    },
+    {
+     "check": "source_provenance",
+     "ok": true,
+     "detail": "src/misc/Path_GetExtension.c: address/name header"
+    },
+    {
+     "check": "test_nodes_exist",
+     "ok": true,
+     "detail": "6 nodes in 1 files (1 existing)"
+    },
+    {
+     "check": "c11_executed",
+     "ok": true,
+     "detail": "src cases: 6"
+    },
+    {
+     "check": "retail_oracle_executed",
+     "ok": true,
+     "detail": "oracle_ok: 6"
+    },
+    {
+     "check": "ledger_status_matches",
+     "ok": true,
+     "detail": "ledger status: oracle_verified"
+    },
+    {
+     "check": "not_faked_in_own_test",
+     "ok": true,
+     "detail": "function under test must not be a fake"
+    }
+   ],
+   "reasons": [],
+   "manual_review": {
+    "reviewer": "Particle-1 (AI agent, Capy) - x87 ledger lane",
+    "review_commit": "6fc8efe21",
+    "reviewed_at": "2026-12-25",
+    "test_node": "tests/native/test_Path_GetExtension.py::test_Path_GetExtension_with_extension",
+    "source_inspected": true,
+    "retail_disassembly_inspected": true,
+    "oracle_provenance": "UnicornOracle executes US retail IGI.EXE at 0x004B1E90: measure the source path, walk backwards from the terminator to the last '.' above index 0 (index 0 is never tested, so a path with no dot leaves the whole path as the answer), then when the caller passed an output buffer copy that tail with the retail strncpy (0x004A5500, bounded by size-1) and terminate the buffer's last byte at out[size-1]; the tail pointer is returned in every case.",
+    "fixture_provenance": "tests/native/test_Path_GetExtension.py seeds a source string and a zeroed 64-byte output buffer and checks six cases: a dotted name, a name with no dot, a leading dot, a directory path, a NULL output buffer, and a size too small for the tail (size 4).",
+    "observables": [
+     "eax versus retail for all six cases",
+     "the whole 64-byte output buffer and the source string, byte for byte, versus retail",
+     "eflags is not compared by the differential harness (difftest.c does not report it)"
+    ],
+    "side_effects": [
+     "writes the tail into the caller's output buffer and terminates it at out[size-1]"
+    ],
+    "test_result": "passed at 6fc8efe21: 6 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.",
+    "limitations": [
+     "The bounded copy is inlined instead of calling 0x004A5500 because the CRT shim is rejected as an unsafe-param-type callee; the differential run compares the resulting buffer, which is the observable the callee produces.",
+     "A size below 1 is not exercised: retail passes a wrapped count to strncpy there and the fixture keeps size >= 4."
+    ],
+    "notes": "The decompiled body boxed the guest path pointer as a host char * and indexed path[uintValue2] through it; the rewrite keeps the length scan, the backward dot search and the bounded copy in guest space through igi_ptr, and inlines the strncpy zero-fill so the whole output buffer matches retail.",
+    "accepted": true
+   },
+   "status": "VERIFIED"
   }
  ],
  "harness": [
@@ -331221,8 +331350,8 @@
  },
  "headline": {
   "ENTRY_POINT_BLOCKED": 1,
-  "VERIFIED_total": 1212,
-  "VERIFIED_oracle_bucket": 1212,
+  "VERIFIED_total": 1213,
+  "VERIFIED_oracle_bucket": 1213,
   "VERIFIED_fault_bucket": 0,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE_total": 1463,
@@ -331230,7 +331359,7 @@
   "INSUFFICIENT_EVIDENCE_harness_bucket": 67,
   "BLOCKED": 186,
   "NOT_REVIEWED": 0,
-  "total_records": 2862
+  "total_records": 2863
  },
  "retail_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
  "review_base_commit": "9ac71a599",
@@ -331244,7 +331373,7 @@
   "oracle_verified": 1441
  },
  "summary": {
-  "VERIFIED": 1212,
+  "VERIFIED": 1213,
   "REVIEW_FAILED": 0,
   "INSUFFICIENT_EVIDENCE": 1396,
   "BLOCKED": 0,
