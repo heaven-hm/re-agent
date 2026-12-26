@@ -43,3 +43,4 @@
 00530470 Lzss_InitTree src/lzss/Lzss_InitTree.c  # mov ax, word [esp+0xc] -- the int16Value argument is read as one 16-bit word
 00530580 Lzss_ReplaceNode src/lzss/Lzss_ReplaceNode.c  # mov dx, word [esp+8]; mov dx, word [esp+0x1c] -- both node arguments are read as 16-bit words
 0x004017C0 TaskEvent_Alloc src/qtask/TaskEvent_Alloc.c  # mov dx, word [esp+4]; ... mov [ecx*6+0x54F930], dx (signature declares uint16_t type)
+0x00453300 AIClaim_Set src/ai/AIClaim_Set.c  # mov al, byte [esp+8]; test al, al -- the character argument is read as one byte

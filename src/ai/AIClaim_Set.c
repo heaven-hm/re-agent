@@ -17,39 +17,39 @@
 
 Claim * AIClaim_Set(void * dataPtr, char character)
 {
-  int32_t task = (int32_t)igi_guest_addr((const void *)(dataPtr));
-  int32_t claim = (int32_t)(character);
-  uint32_t * uintPtr1;
-  int32_t * ptrVal2;
-  uint32_t * uintPtr3;
-  uint32_t * uintPtr4;
-
-  ptrVal2 = globalData_0057d758;
-  if (claim == '\0') {
-    uintPtr1 = (uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda28));
-    uintPtr4 = globalData_005bda28;
-    if ((uint32_t *)(*(uint32_t *)igi_ptr((uintptr_t)globalData_005bda28)) != (uint32_t *)0x0) {
-      while (uintPtr3 = uintPtr1, uintPtr4[2] != task) {
-        uintPtr1 = ((uint32_t *)igi_ptr((uintptr_t)(*uintPtr3)));
-        uintPtr4 = uintPtr3;
-        if (uintPtr1 == (uint32_t *)0x0) {
-          return (Claim *)((int32_t *)0x0);
-        }
-      }
-      List_Remove((Node *)(uintptr_t)(uintPtr4));
-      uintPtr4[1] = 0;
-      *uintPtr4 = 0;
-      List_AddTail((List *)(uintptr_t)(&globalData_0057d758), (Node *)(uintptr_t)(uintPtr4));
+  rt_native_method_enter(0x00453300u, "AIClaim_Set", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(dataPtr)), (uint64_t)(uint32_t)(character));
+  uint32_t task = igi_guest_addr((const void *)igi_ptr((uintptr_t)(dataPtr)));
+  if (character != '\0') {
+    /* Claiming: the single claim node held at 0x0057D758 moves to the tail of the claimed
+       list at 0x005BDA28 when it is still linked (a non-null successor). */
+    uint32_t claim = *(uint32_t *)igi_ptr(0x0057d758u);
+    if (*(uint32_t *)igi_ptr((uintptr_t)(claim)) == 0) {
+      return (Claim *)0;
+    }
+    List_Remove(((Node *)igi_ptr((uintptr_t)((claim)))));
+    *(uint32_t *)igi_ptr((uintptr_t)(claim + 4u)) = 0;
+    *(uint32_t *)igi_ptr((uintptr_t)(claim)) = 0;
+    List_AddTail(((List *)igi_ptr((uintptr_t)((0x005bda28u)))), ((Node *)igi_ptr((uintptr_t)((claim)))));
+    *(uint32_t *)igi_ptr((uintptr_t)(claim + 8u)) = task;
+    return (Claim *)igi_ptr((uintptr_t)(claim));
+  }
+  /* Releasing: walk the claimed list from 0x005BDA28 for the node carrying the caller's
+     task word and hand it back to 0x0057D758. */
+  uint32_t claim = *(uint32_t *)igi_ptr(0x005bda28u);
+  uint32_t next = *(uint32_t *)igi_ptr((uintptr_t)(claim));
+  if (next == 0) {
+    return (Claim *)0;
+  }
+  while (*(uint32_t *)igi_ptr((uintptr_t)(claim + 8u)) != task) {
+    claim = next;
+    next = *(uint32_t *)igi_ptr((uintptr_t)(claim));
+    if (next == 0) {
+      return (Claim *)0;
     }
   }
-  else if ((*(uint32_t *)igi_ptr((uintptr_t)globalData_0057d758)) != 0) {
-    List_Remove((Node *)(uintptr_t)(globalData_0057d758));
-    ptrVal2[1] = 0;
-    *ptrVal2 = 0;
-    List_AddTail((List *)(uintptr_t)(&globalData_005bda28), (Node *)(uintptr_t)(ptrVal2));
-    ptrVal2[2] = task;
-    return (Claim *)(ptrVal2);
-  }
-  return (Claim *)((int32_t *)0x0);
-
+  List_Remove(((Node *)igi_ptr((uintptr_t)((claim)))));
+  *(uint32_t *)igi_ptr((uintptr_t)(claim + 4u)) = 0;
+  *(uint32_t *)igi_ptr((uintptr_t)(claim)) = 0;
+  List_AddTail(((List *)igi_ptr((uintptr_t)((0x0057d758u)))), ((Node *)igi_ptr((uintptr_t)((claim)))));
+  return (Claim *)0;
 }

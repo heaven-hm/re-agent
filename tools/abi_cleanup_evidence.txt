@@ -1182,3 +1182,4 @@ TaskEvent_Alloc	0x004017C0	cdecl	c3 at 0x0040180B -- bare ret, caller cleans the
 
 EditCamera_Create	0x00508290	cdecl	c3 at 0x0050840C -- `ret` with no immediate, cdecl (void EditCamera_Create(EditCamera * editCamera))
 Vehicle_CountInCriteria	0x004F4560	cdecl	c3 at 0x004F45A6 -- `ret` with no immediate, cdecl (void Vehicle_CountInCriteria(CountMsg * msg))
+AIClaim_Set	0x00453300	cdecl	c3 at 0x00453387 -- `ret` with no immediate, cdecl (Claim * AIClaim_Set(void * dataPtr, char character))

@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1226 |
-| - oracle bucket | 1226 |
+| VERIFIED (total) | 1227 |
+| - oracle bucket | 1227 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1226 |
+| VERIFIED | 1227 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14788,6 +14788,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: The candidate list is seeded flat and never mutated by the callee in this fixture; a callee that relocates the list is not exercised.
 - Notes: The decompiled body read the candidate list through a host pointer and passed host pointers to the active AreaActivate_Contains callee; the rewrite keeps the list walk, the per-iteration reload of the global and the message counter in guest space through igi_ptr.
 
+### `AIClaim_Set` @ `0x00453300`
+
+- Source: `src/ai/AIClaim_Set.c`
+- Test: `tests/native/test_AIClaim_Set.py::test_AIClaim_Set_claims_node`
+- Oracle provenance: UnicornOracle executes US retail IGI.EXE at 0x00453300: read the low byte of the second argument, and with a non-zero byte move the claim node held at 0x0057D758 (when its successor link is non-null) to the tail of the list at 0x005BDA28 and stamp the task word at node+8 while returning the node; with a zero byte walk the list at 0x005BDA28 for the node whose task word matches, move it to 0x0057D758 and return zero; a null node or an exhausted walk returns zero untouched.
+- Fixture provenance: tests/native/test_AIClaim_Set.py seeds both list headers with valid tail sentinels and linked claim nodes, and checks the claim path, the unlinked claim node, the release path at the head and at a second node, and the exhausted walk.
+- Observables compared: eax versus retail for all five cases, the claim slot, the claimed-list header and every seeded node, byte for byte, versus retail, eflags is not compared by the differential harness (difftest.c does not report it)
+- Side effects: relinks the claim node between the two list heads and stamps the task word at node+8
+- Test result: passed at 6fc8efe21: 5 dedicated cases IDENTICAL against the US retail oracle at this head; golden vectors recorded from the same run and replayed by required CI without IGI.EXE.
+- Limitations: Both list headers are seeded with sentinel tails; a list whose tail is null is not exercised.
+- Notes: The decompiled body followed the guest list links as host pointers and read the claim node's task word through them; the rewrite keeps the list walk, the relink and the task store in guest space through igi_ptr, and the narrow character argument is registered in tools/narrow_param_verified.txt.
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14890,7 +14902,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2623 retail-evidenced functions; only the entries
+1. Manually inspect the 2624 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.
