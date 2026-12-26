@@ -1,0 +1,71 @@
+{
+ "cases": [
+  {
+   "case_id": "test_GuardGenerator_Spawn_returns_when_no_guard_template_is_attached-0",
+   "expected": {
+    "eax": 0,
+    "ebp": "uncompared",
+    "ebx": "uncompared",
+    "edi": "uncompared",
+    "esi": "uncompared",
+    "esp_delta": "uncompared",
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ],
+    "status": "IDENTICAL",
+    "x87": null
+   },
+   "fixture_sha256": "5b1f0e5fdb78275348622a2433d813163af720af9279b6bbbbeceb06d5f1f7f4",
+   "inputs": {
+    "args": [
+     11534336
+    ],
+    "mem": [
+     {
+      "addr": 11534336,
+      "bytes": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a500000000a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+     }
+    ]
+   },
+   "provenance": {
+    "fixture_id": "GuardGenerator_Spawn:0",
+    "test_node": "tests/native/test_GuardGenerator_Spawn.py::test_GuardGenerator_Spawn_returns_when_no_guard_template_is_attached"
+   },
+   "uncompared": {
+    "ebp": "the harness did not report the stack delta and callee-saved registers for this call",
+    "ebx": "the harness did not report the stack delta and callee-saved registers for this call",
+    "edi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esi": "the harness did not report the stack delta and callee-saved registers for this call",
+    "esp_delta": "the harness did not report the stack delta and callee-saved registers for this call"
+   }
+  }
+ ],
+ "content_hash": "a04d0ade395f2293e25b3170e110067a4b8565694e673954a0cab406d89a019d",
+ "observables_unavailable": [
+  "eflags"
+ ],
+ "recorded": {
+  "at": "2026-12-25T18:34:42Z",
+  "by": "tools/record_golden_vectors.py",
+  "exe_sha256": "dea34892d417715873ea61d7b2ba5556655f1ad65385104348146f9679915a01",
+  "igi1_sha256": "7aca497ade373e16c620748280ac8b85d46daa2bbf24ec58cb29bad65bf33476",
+  "session": "from-scratch build, retail exe present, fixture replayed through tests/harness.py",
+  "tree": "HEAD@804cf723c"
+ },
+ "schema": "igi-golden-vector/1",
+ "target": {
+  "address": 4751360,
+  "arg_is_ptr": [
+   0
+  ],
+  "module": "ai",
+  "nargs": 1,
+  "ret_mask": 0,
+  "signature": "void GuardGenerator_Spawn(GuardGenerator * guardGenerator)",
+  "source": "src/ai/GuardGenerator_Spawn.c",
+  "symbol": "GuardGenerator_Spawn"
+ }
+}

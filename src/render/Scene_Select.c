@@ -17,24 +17,19 @@
 
 void Scene_Select(Scene * scene, int intValue)
 {
-  uint32_t * text = (uint32_t *)igi_ptr((uintptr_t)(scene));
-  int32_t add = (int32_t)(intValue);
-  int32_t intValue1;
-  uint32_t * uintPtr2;
-  uint32_t * uintPtr3;
+  rt_native_method_enter(0x00497620u, "Scene_Select", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(scene)), (uint64_t)(uint32_t)(intValue));
+  uint32_t scene_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)(scene))));
+  const uint32_t * source = (const uint32_t *)igi_ptr((uintptr_t)(scene_address));
+  uint32_t index;
 
   globalData_00684110 = globalData_00684110 + 1;
-  uintPtr2 = text;
-  uintPtr3 = &globalData_00bcaba0;
-  for (intValue1 = 0x13; intValue1 != 0; intValue1 = intValue1 + -1) {
-    *uintPtr3 = *uintPtr2;
-    uintPtr2 = uintPtr2 + 1;
-    uintPtr3 = uintPtr3 + 1;
+  for (index = 0; index < 0x13; index = index + 1) {
+    *(uint32_t *)igi_ptr((uintptr_t)(0x00bcaba0u + index * 4u)) = source[index];
   }
-  if (add != 0) {
-    text[1] = 0;
-    *text = 0;
-    List_AddTail((List *)(uintptr_t)(&globalData_00684100), (Node *)(uintptr_t)(text));
+  if (intValue != 0) {
+    *(uint32_t *)igi_ptr((uintptr_t)(scene_address)) = 0;
+    *(uint32_t *)igi_ptr((uintptr_t)(scene_address + 4u)) = 0;
+    List_AddTail(((List *)igi_ptr((uintptr_t)((&globalData_00684100)))), ((Node *)igi_ptr((uintptr_t)((scene_address)))));
   }
   return;
 

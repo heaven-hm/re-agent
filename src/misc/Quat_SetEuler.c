@@ -17,36 +17,26 @@
 
 void Quat_SetEuler(Quat * quat2, float floatValue, float floatValue10, float floatValue11)
 {
-  float * quat = (float *)igi_ptr((uintptr_t)(quat2));
-  double axisX = (double)(floatValue);
-  double axisY = (double)(floatValue10);
-  double axisZ = (double)(floatValue11);
-  float floatValue1;
-  float floatValue2;
-  float floatValue3;
-  float floatValue4;
-  long double floatValue5;
-  long double floatValue6;
-  long double floatValue7;
-  long double floatValue8;
-  long double floatValue9;
-
-  floatValue5 = (long double)fsin((long double)axisX * (long double)0.5);
-  quat[4] = 0.0;
-  floatValue6 = (long double)fcos((long double)axisX * (long double)0.5);
-  floatValue7 = (long double)fsin((long double)axisY * (long double)0.5);
-  floatValue8 = (long double)fcos((long double)axisY * (long double)0.5);
-  floatValue9 = (long double)fsin((long double)axisZ * (long double)0.5);
-  floatValue1 = (float)floatValue9;
-  floatValue9 = (long double)fcos((long double)axisZ * (long double)0.5);
-  floatValue2 = (float)floatValue9;
-  floatValue3 = (float)(floatValue8 * (long double)(float)floatValue5);
-  floatValue4 = (float)((long double)(float)floatValue7 * floatValue6);
-  floatValue5 = (long double)(float)floatValue7 * (long double)(float)floatValue5;
-  *quat = floatValue3 * floatValue2 - floatValue4 * floatValue1;
-  quat[1] = floatValue3 * floatValue1 + floatValue4 * floatValue2;
-  quat[2] = (float)(floatValue8 * floatValue6 * (long double)floatValue1 - floatValue5 * (long double)floatValue2);
-  quat[3] = (float)(floatValue5 * (long double)floatValue1 + floatValue8 * floatValue6 * (long double)floatValue2);
+  rt_native_method_enter(0x004B45A0u, "Quat_SetEuler", 4u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(quat2)), (uint64_t)(uint32_t)(floatValue), (uint64_t)(uint32_t)(floatValue10), (uint64_t)(uint32_t)(floatValue11));
+  uint32_t * quat = (uint32_t *)igi_ptr((uintptr_t)(quat2));
+  __typeof__(1.0) axisX = (__typeof__(1.0))(floatValue);
+  __typeof__(1.0) axisY = (__typeof__(1.0))(floatValue10);
+  __typeof__(1.0) axisZ = (__typeof__(1.0))(floatValue11);
+  __typeof__(1.0) sinX = (__typeof__(1.0))fsin(axisX * 0.5);
+  __typeof__(1.0) cosX = (__typeof__(1.0))fcos(axisX * 0.5);
+  __typeof__(1.0) sinY = (__typeof__(1.0))fsin(axisY * 0.5);
+  __typeof__(1.0) cosY = (__typeof__(1.0))fcos(axisY * 0.5);
+  __typeof__(1.0f) sinZ = (__typeof__(1.0f))((__typeof__(1.0))fsin(axisZ * 0.5));
+  __typeof__(1.0f) cosZ = (__typeof__(1.0f))((__typeof__(1.0))fcos(axisZ * 0.5));
+  __typeof__(1.0f) sinXSingle = (__typeof__(1.0f))sinX;
+  __typeof__(1.0f) sinYSingle = (__typeof__(1.0f))sinY;
+  __typeof__(1.0f) f3 = (__typeof__(1.0f))(cosY * (__typeof__(1.0))sinXSingle);
+  __typeof__(1.0f) f4 = (__typeof__(1.0f))((__typeof__(1.0))sinYSingle * cosX);
+  __typeof__(1.0) f5 = (__typeof__(1.0))sinYSingle * (__typeof__(1.0))sinXSingle;
+  quat[4] = 0;
+  quat[0] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))f3 * (__typeof__(1.0))cosZ - (__typeof__(1.0))f4 * (__typeof__(1.0))sinZ));
+  quat[1] = igi_float_bits((__typeof__(1.0f))((__typeof__(1.0))f3 * (__typeof__(1.0))sinZ + (__typeof__(1.0))f4 * (__typeof__(1.0))cosZ));
+  quat[2] = igi_float_bits((__typeof__(1.0f))(cosY * cosX * (__typeof__(1.0))sinZ - f5 * (__typeof__(1.0))cosZ));
+  quat[3] = igi_float_bits((__typeof__(1.0f))(f5 * (__typeof__(1.0))sinZ + cosY * cosX * (__typeof__(1.0))cosZ));
   return;
-
 }
