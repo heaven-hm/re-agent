@@ -1145,3 +1145,7 @@ HumanAI_ClearMove	0x0044FF40	cdecl	c3 at 0x0044FF7D -- bare `ret`, caller pops t
 Grid_UpdateRow	0x004B7730	cdecl	c3 at 0x004B7796 -- bare `ret`, caller pops the 2 argument(s)
 Script_ClearRefs	0x004BAA90	cdecl	c3 at 0x004BAAB4 -- bare `ret`, caller pops the 1 argument(s)
 Sound_LoadResourceEntry	0x004E67B0	cdecl	c3 at 0x004E67C3 after `add esp,8` -- `ret` with no immediate, cdecl (void Sound_LoadResourceEntry(ResourceEntry * resourceEntry))
+Container_Init	0x00505C90	cdecl	c3 at 0x00505D26 -- bare ret, the caller pops the leftover words (void Container_Init(void))
+MenuItem_Open	0x00505630	cdecl	c3 at 0x00505708 -- bare ret, the caller pops the leftover words (void MenuItem_Open(void))
+AnimObj_Open	0x0052AAF0	cdecl	c3 at 0x0052ABCB -- bare ret, the caller pops the leftover words (void AnimObj_Open(void))
+Computer_Init	0x0046BA60	cdecl	c3 at 0x0046BB06 -- bare ret, the caller pops the leftover words (void Computer_Init(void))
