@@ -17,42 +17,40 @@
 
 int Sprite_StringWidth(Sprite * sprite, const char * text3)
 {
-  int32_t text = (int32_t)igi_guest_addr((const void *)(sprite));
-  char * text2 = (char *)igi_ptr((uintptr_t)(text3));
-  char charValue1;
-  char * charPtr2;
-  uint8_t get;
-  int32_t intValue4;
-  int32_t intValue5;
-  uint32_t uintValue6;
-  int32_t intValue7;
+  rt_native_method_enter(0x004B7050u, "Sprite_StringWidth", 2u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(sprite)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(text3)));
+  uint32_t sprite_address = (uint32_t)igi_guest_addr(((const void *)igi_ptr((uintptr_t)((sprite)))));
+  char * text = (char *)igi_ptr((uintptr_t)(text3));
+  uint32_t length = 0xffffffffu;
+  uint32_t scan = 0;
+  char value;
+  int32_t advance;
+  int32_t total = 0;
+  int32_t position = 0;
+  uint8_t glyph;
+  int32_t glyph_width;
 
-  charPtr2 = text2;
-  uintValue6 = 0xffffffff;
   do {
-    if (uintValue6 == 0) break;
-    uintValue6 = uintValue6 - 1;
-    charValue1 = *text2;
-    text2 = text2 + 1;
-  } while (charValue1 != '\0');
-  intValue4 = Sprite_Advance((Sprite *)(uintptr_t)(text));
-  intValue5 = 0;
-  intValue7 = 0;
-  text2 = (char *)0x0;
-  if (0 < (int32_t)(~uintValue6 - 1)) {
-    do {
-      get = Grid_Get((Grid *)(uintptr_t)(*(uint32_t *)(text + 0xc)), (int)(charPtr2[intValue7]), (int)(0));
-      if (get == 0) {
-        intValue5 = intValue4;
-      }
-      else {
-        intValue5 = (int32_t)*(int16_t *)(*(int32_t *)(text + 8) + -0x14 + (uint32_t)get * 0x24);
-      }
-      intValue5 = (int32_t)text2 + intValue5;
-      intValue7 = intValue7 + 1;
-      text2 = (char *)intValue5;
-    } while (intValue7 < (int32_t)(~uintValue6 - 1));
-  }
-  return (int)(intValue5);
+    if (length == 0) break;
+    length = length - 1;
+    value = text[scan];
+    scan = scan + 1;
+  } while (value != '\0');
+  length = ~length - 1;
 
+  advance = Sprite_Advance((Sprite *)igi_ptr((uintptr_t)(sprite_address)));
+  if (0 < (int32_t)length) {
+    do {
+      glyph = Grid_Get((Grid *)igi_ptr((uintptr_t)(*(const uint32_t *)igi_ptr((uintptr_t)(sprite_address + 0xc)))),
+                       (int)(text[position]), (int)(0));
+      if (glyph == 0) {
+        glyph_width = advance;
+      } else {
+        glyph_width = (int32_t)*(const int16_t *)igi_ptr((uintptr_t)(*(const uint32_t *)igi_ptr((uintptr_t)(sprite_address + 8)) +
+                      -0x14 + (uint32_t)glyph * 0x24));
+      }
+      total = total + glyph_width;
+      position = position + 1;
+    } while (position < (int32_t)length);
+  }
+  return total;
 }
