@@ -17,29 +17,26 @@
 
 void EditorRigidObj_Open(void)
 {
+  rt_native_method_enter(0x005033F0u, "EditorRigidObj_Open", 0u);
   uint32_t rootType;
-  uint16_t extraOutVar;
-  uint16_t extraOutVar00;
-  uint16_t extraOutVar01;
-  uint16_t extraOutVar02;
-  uint16_t extraOutVar03;
-  uint16_t extraOutVar04;
 
-  rootType = Task_GetRootType(0,0);
-  rootType = TaskType_New(string_EditorRigidObj_0054e638,0x20,rootType);
+  /* Retail builds the task type from Task_GetRootType() with pool_count 0 and stores the
+     16-bit type at 0x54E634, registers slots 4, 9, 0xA, 0xB, 7 and 8 and the near-clip and
+     both world events with a null handler, reading the near-clip event through
+     QCube_GetNearClipEvent and the two world events through World_GetEvent1 and
+     World_GetEvent0. The decompiled body built the slot types from uninitialised host
+     locals; the body now passes the 16-bit type global. */
+  rootType = Task_GetRootType();
+  rootType = TaskType_New(string_EditorRigidObj_0054e638,0x20,rootType,0,0);
   globalData_0054e634 = (uint16_t)rootType;
-  TaskType_SetHandler(rootType,4,0);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar) << 16) | ((uint64_t)(globalData_0054e634) & 0xFFFFULL))),9,0);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar00) << 16) | ((uint64_t)(globalData_0054e634) & 0xFFFFULL))),10,0);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar03) << 16) | ((uint64_t)(globalData_0054e634) & 0xFFFFULL))),0xb,0);
-  rootType = QCube_GetNearClipEvent(0);
-  TaskType_SetHandler(globalData_0054e634,rootType);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar01) << 16) | ((uint64_t)(globalData_0054e634) & 0xFFFFULL))),7,0);
-  rootType = World_GetEvent1(0);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar04) << 16) | ((uint64_t)(globalData_0054e634) & 0xFFFFULL))),rootType);
-  rootType = World_GetEvent0(0);
-  TaskType_SetHandler(globalData_0054e634,rootType);
-  TaskType_SetHandler(((uint32_t)(((uint64_t)(extraOutVar02) << 16) | ((uint64_t)(globalData_0054e634) & 0xFFFFULL))),8,0);
+  TaskType_SetHandler(globalData_0054e634,4,0);
+  TaskType_SetHandler(globalData_0054e634,9,0);
+  TaskType_SetHandler(globalData_0054e634,0xa,0);
+  TaskType_SetHandler(globalData_0054e634,0xb,0);
+  TaskType_SetHandler(globalData_0054e634,QCube_GetNearClipEvent(),0);
+  TaskType_SetHandler(globalData_0054e634,7,0);
+  TaskType_SetHandler(globalData_0054e634,World_GetEvent1(),0);
+  TaskType_SetHandler(globalData_0054e634,World_GetEvent0(),0);
+  TaskType_SetHandler(globalData_0054e634,8,0);
   return;
-
 }
