@@ -38,8 +38,8 @@ retail-derived fixture built for a function that used to fault):
 
 | Rollup | Count |
 |---|---:|
-| VERIFIED (total) | 1217 |
-| - oracle bucket | 1217 |
+| VERIFIED (total) | 1218 |
+| - oracle bucket | 1218 |
 | - fault bucket | 0 |
 | INSUFFICIENT_EVIDENCE (total) | 1463 |
 | - oracle bucket | 1396 |
@@ -52,7 +52,7 @@ Oracle bucket (1441 retail-evidenced functions):
 
 | Status | Count |
 |---|---:|
-| VERIFIED | 1217 |
+| VERIFIED | 1218 |
 | REVIEW_FAILED | 0 |
 | INSUFFICIENT_EVIDENCE | 1396 |
 | BLOCKED | 0 |
@@ -14680,6 +14680,18 @@ Oracle bucket (1441 retail-evidenced functions):
 - Limitations: none recorded
 - Notes: 
 
+### `TaskEvent_Alloc` @ `0x004017C0`
+
+- Source: `src/qtask/TaskEvent_Alloc.c`
+- Test: `tests/native/test_TaskEvent_Alloc.py::test_TaskEvent_Alloc_returns_the_first_free_slot`
+- Oracle provenance: Retail 0x004017C0 scans the 6-byte event records from 0x0054F9F2 (slot 0x20) for a zero flag byte, and when found writes the 16-bit type to 0x0054F930+slot*6 with 1 at +2 and +3 and returns the slot index: 004017C0 mov eax, 0x20; 004017C5 mov ecx, 0x54f9f2; 004017CA cmp byte ptr [ecx], 0; 004017CD je 0x4017ea; 004017CF add ecx, 6; 004017D2 inc eax; 004017D3 cmp ecx, 0x54ff26; 004017D9 jl 0x4017ca; ... 004017EE mov si, word ptr [esp + 8]; 004017F7 mov byte ptr [ecx + 0x54f932], dl; 004017FD mov word ptr [ecx + 0x54f930], si; 00401804 mov byte ptr [ecx + 0x54f933], dl; 0040180B ret.
+- Fixture provenance: tests/native/test_TaskEvent_Alloc.py seeds the 6-byte event record for slot 0x20 at 0x0054F9F0 as zeroed (free) and, in the second case, marks its flag byte at 0x0054F9F2 as used with slot 0x21 free. Both cases pass a type word in the argument slot (0x2345 and 0x12345 so the upper half is garbage), watch the record region and assert the returned slot and the written record.
+- Observables compared: eax (the allocated slot index) versus retail, the 16-bit type word at 0x0054F930+slot*6 versus retail, the flag bytes at +2 and +3 versus retail, the watched record region byte for byte
+- Side effects: writes the type word and two flag bytes of the allocated 6-byte record; no calls on the free-slot path (the full-table path calls Error_Show)
+- Test result: 2 dedicated differential case(s) green against the US retail oracle on this head.
+- Limitations: Two record-table rows are seeded; the 0x0054F930 event table is a synthetic region of the two records the scan touches.
+- Notes: 
+
 ## Faulted functions
 
 Review status counts: {"BLOCKED": 186}
@@ -14782,7 +14794,7 @@ Review status counts: {"INSUFFICIENT_EVIDENCE": 67}
 
 ## Remaining work (prioritized)
 
-1. Manually inspect the 2614 retail-evidenced functions; only the entries
+1. Manually inspect the 2615 retail-evidenced functions; only the entries
    accepted so far are VERIFIED.
 2. Build retail-derived fixtures for the faulted functions, highest
    runtime hook count first.

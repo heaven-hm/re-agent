@@ -3,7 +3,7 @@
  *
  * Name      : TaskEvent_Alloc
  * Module    : qtask
- * Signature : uint32_t TaskEvent_Alloc(uint32_t type)
+ * Signature : uint32_t TaskEvent_Alloc(uint16_t type)
  * Evidence  : CFG gate PASS, structural score 0.0, confidence 5/6
  * Naming    : us-multisignal-verified (callgraph)
  * Target    : IGI.EXE, US retail v1.0
@@ -15,28 +15,26 @@
  */
 #include "qtask.h"
 
-uint32_t TaskEvent_Alloc(uint32_t type)
+uint32_t TaskEvent_Alloc(uint16_t type)
 {
-  int32_t intValue1;
-  int32_t slot;
-  char * charPtr2;
+  rt_native_method_enter(0x004017C0u, "TaskEvent_Alloc", 1u, (uint64_t)(uint32_t)(type));
+  uint32_t slot = 0x20u;
+  uint32_t record = 0x0054f9f2u;
 
-  intValue1 = 0x20;
-  charPtr2 = &globalData_0054f9f2;
-  do {
-    if (*charPtr2 == '\0') {
-      slot = intValue1;
-      intValue1 = intValue1 * 6;
-      (&globalData_0054f932)[intValue1] = 1;
-      *((uint16_t *)igi_ptr((uintptr_t)((&globalData_0054f930 + intValue1)))) = type;
-      (&globalData_0054f933)[intValue1] = 1;
+  while (record < 0x0054ff26u) {
+    if (*((uint8_t *)igi_ptr((uintptr_t)record)) == 0) {
+      uint32_t entry = 0x0054f930u + slot * 6u;
+      uint8_t *entry_ptr = (uint8_t *)igi_ptr((uintptr_t)entry);
+
+      entry_ptr[2] = 1;
+      *(((uint16_t *)igi_ptr((uintptr_t)(entry_ptr)))) = type;
+      entry_ptr[3] = 1;
       return slot;
     }
-    charPtr2 = charPtr2 + 6;
-    intValue1 = intValue1 + 1;
-  } while ((int32_t)charPtr2 < 0x54ff26);
-  Error_Show((const char *)(uintptr_t)(string_Unable_to_allocate_event_005361a8));
-  do {
-                    // WARNING: Do nothing block with infinite loop
-  } while( true );
+    record += 6u;
+    slot += 1u;
+  }
+  Error_Show((const char *)igi_ptr((uintptr_t)(string_Unable_to_allocate_event_005361a8)));
+  for (;;) {
+  }
 }

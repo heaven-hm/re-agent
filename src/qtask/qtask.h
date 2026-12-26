@@ -99,7 +99,7 @@ void SmoothQTask_GetParams(void * dataPtr, void ** dataPtr2);
 void SmoothQTask_Open(void);
 void SmoothQTask_ParamsChanged(SmoothQTask * smoothQTask, char * text);
 void SmoothQTask_Run(SmoothQTask * smoothQTask);
-uint32_t TaskEvent_Alloc();
+uint32_t TaskEvent_Alloc(uint16_t type);
 int TaskEvent_Alloc2(uint16_t uint16Value);
 uint32_t TaskEvent_Free(uint32_t index);
 uint32_t TaskEvent_Free2(uint32_t index);

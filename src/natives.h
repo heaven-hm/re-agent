@@ -4935,7 +4935,7 @@ void TagItem_Init(void);
 void TagItem_OnChanged(TagItem * tagItem);
 void TagItem_SetParamType(TagItem * tagItem, void * paramType);
 void TagItem_Shutdown(void);
-uint32_t TaskEvent_Alloc();
+uint32_t TaskEvent_Alloc(uint16_t type);
 int TaskEvent_Alloc2(uint16_t uint16Value);
 uint32_t TaskEvent_Free();
 uint32_t TaskEvent_Free2();
