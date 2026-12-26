@@ -1162,3 +1162,4 @@ Binocular_Unzoom	0x00470840	cdecl	c3 (`ret`) at 0047088A -- cdecl return with no
 ComputerObject_Notify	0x00467900	cdecl	c3 (`ret`) at 00467956 -- cdecl return with no immediate; the callee pops no arguments
 Heli_RemoveFromWorld	0x00432F90	cdecl	c3 (`ret`) at 00432FF6 -- cdecl return with no immediate; the callee pops no arguments
 MenuManager_CheckLanguage	0x00418790	cdecl	c3 (`ret`) at 004187E1 -- cdecl return with no immediate; the callee pops no arguments
+Sprite_StringWidth	0x004B7050	cdecl	add esp, 8 then ret at 0x004B70E0 -- the callee pops both dword arguments after the result is in eax; signature from symbols/symbols.tsv

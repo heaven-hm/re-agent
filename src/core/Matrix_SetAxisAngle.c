@@ -17,6 +17,7 @@
 
 void Matrix_SetAxisAngle(Matrix * matrix2, const Vec3f * vec3F, float floatValue)
 {
+  rt_native_method_enter(0x004B3EF0u, "Matrix_SetAxisAngle", 3u, (uint64_t)(uint32_t)igi_guest_addr((const void *)(matrix2)), (uint64_t)(uint32_t)igi_guest_addr((const void *)(vec3F)), (uint64_t)(uint32_t)(floatValue));
   uint32_t * matrix = (uint32_t *)igi_ptr((uintptr_t)(matrix2));
   uint32_t * axis = (uint32_t *)igi_ptr((uintptr_t)(vec3F));
   __typeof__(1.0) angle = (__typeof__(1.0))(floatValue);
